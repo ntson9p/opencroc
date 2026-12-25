@@ -5,7 +5,7 @@ import { forgetLink } from "../address.ts";
 import { PART_LIST, partButtonId } from "../bench.ts";
 import { printScene, toPng, toSvg } from "../export.ts";
 import { chooseFile, download, fileNameFor, saveFile } from "../files.ts";
-import { keepFocus, leaveField } from "../focus.ts";
+import { focusButtons, keepFocus, leaveField } from "../focus.ts";
 import { useRun, useTools, useWords, useWorkbench } from "../hooks.ts";
 import { type Language, useTranslator } from "../i18n.ts";
 import { emptyLab } from "../labs.ts";
@@ -44,6 +44,7 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
   useEffect(() => {
     const stop = new AbortController();
     keepFocus(stop.signal);
+    focusButtons(stop.signal);
     return () => stop.abort();
   }, []);
   usePageKeys();

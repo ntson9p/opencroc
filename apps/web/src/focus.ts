@@ -13,6 +13,34 @@ const CAN_HAVE_FOCUS =
   "button:enabled, input:enabled, select:enabled, textarea:enabled, a[href], summary, [tabindex='0']";
 
 /**
+ * Other browsers give the focus to a button that is clicked, but Safari does not. Without
+ * it, Escape would not close a menu, and windows could not give the focus back.
+ */
+export function focusButtons(signal: AbortSignal): void {
+  let pressed: HTMLElement | undefined;
+  const buttonAt = ({ target }: Event) =>
+    (target instanceof Element && target.closest<HTMLElement>("button")) || undefined;
+  document.addEventListener(
+    "mousedown",
+    (event) => {
+      pressed = event.defaultPrevented ? undefined : buttonAt(event);
+    },
+    { signal },
+  );
+  document.addEventListener(
+    "click",
+    (event) => {
+      const button = buttonAt(event);
+      if (button && button === pressed && document.activeElement !== button) {
+        button.focus({ preventScroll: true });
+      }
+      pressed = undefined;
+    },
+    { signal, capture: true },
+  );
+}
+
+/**
  * When the thing with the focus disappears, for example because it was a button that
  * deletes its own row, browsers put the focus at the start of the page. People who use
  * the keyboard would have to go all the way back. Here, what now stands in its place
