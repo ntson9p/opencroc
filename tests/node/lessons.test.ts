@@ -14,6 +14,7 @@ import {
   standardParts,
   toEngineScene,
 } from "../../packages/model/src/index.ts";
+import { type Box, boxOf, LABEL_SIZE, prepare } from "../../packages/render/src/index.ts";
 
 /** What a student does in one step, and how long the lab runs after that. */
 interface Work {
@@ -139,6 +140,40 @@ describe("lessons", () => {
     for (const end of scene.connections.flat()) expect(ends).toContain(end);
     // Opening and saving changes nothing.
     expect(parseLab(formatLab(lab))).toEqual(lab);
+  });
+
+  test.each(names)("in %s, no text lies on another part or text", (name) => {
+    for (const scene of parseLab(read(name)).scenes) {
+      const drawing = prepare(scene, standardParts, {
+        style: "iec",
+        // About as long as in the app. The longest texts count.
+        words: {
+          title: ({ id }) => id.replace(/[a-z]+/g, ""),
+          text: () => "",
+          setting: () => "1,000 kΩ",
+          reading: () => "-0,0000 mA",
+          quantity: () => "",
+          time: () => "00:00.00",
+          width: (text, size) => text.length * size * 0.6,
+        },
+      });
+      const boxes: [string, Box][] = drawing.parts.flatMap((part) => [
+        [part.id, boxOf(part)] as [string, Box],
+        ...part.labels.map(({ at: [x, y], align, width }): [string, Box] => {
+          const left = align === "middle" ? x - width / 2 : x;
+          const half = LABEL_SIZE / 2;
+          return [part.id, { left, right: left + width, top: y - half, bottom: y + half }];
+        }),
+      ]);
+      for (const [one, a] of boxes) {
+        for (const [other, b] of boxes) {
+          if (one >= other) continue;
+          const isApart =
+            a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+          expect(isApart, `${one} and ${other}`).toBe(true);
+        }
+      }
+    }
   });
 
   test.each(names)("WB-50, WB-51: every step of %s can be done, and is not done before", (name) => {

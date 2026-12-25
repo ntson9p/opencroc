@@ -64,6 +64,6 @@ Each release publishes a page, created by the build, listing every test, its tol
 | Works in the public domain: US government publications, and books printed before 1931 such as the *International Critical Tables* | Allowed |
 | EU law on labelling | Hazard symbols and statements |
 | NIST Standard Reference Data | [Copyrighted](https://www.nist.gov/open/license). Use only to compare; never bulk copy |
-| Commercial handbooks, textbooks, other virtual labs | Not a data source |
+| Commercial handbooks, textbooks still under copyright, other virtual labs | Not a data source |
 
 The terms of each source must be confirmed and recorded in [`data/SOURCES.md`](../../data/SOURCES.md) before its first use.

@@ -6,8 +6,10 @@ import { expect, LOOP, labOf, onScreen, openLabIn, part, partsOn, test } from ".
 
 type Lesson = "light-a-lamp" | "ohms-law" | "discharging-a-capacitor";
 
+const lessonOf = (name: Lesson) => parseLab(readFileSync(`lessons/${name}.lab.json`, "utf8"));
+
 async function openLesson(page: Page, name: Lesson, mode = ""): Promise<void> {
-  const lab = parseLab(readFileSync(`lessons/${name}.lab.json`, "utf8"));
+  const lab = lessonOf(name);
   await page.goto(`/${mode}${labToHash({ lab, assets: new Map() })}`);
   await expect(page.getByRole("region", { name: "Activity" })).toBeVisible();
 }
@@ -109,19 +111,20 @@ for (const [width, height] of [
     await openLesson(page, "ohms-law");
     const slider = partsOn(page, /^Slider/);
     const bench = await placeOf(page, ".bench");
-    // Only the lower half of the slider moves the knob. It stands at 90 mm, and the knob
-    // can move 60 mm.
+    // Only the lower half of the slider moves the knob, which can move 60 mm.
+    const at = lessonOf("ohms-law").scenes[0]?.parts.find(({ id }) => id === "slider1")?.at;
+    const knob = (at?.[1] ?? Number.NaN) + 4;
     for (const [from, volts] of [
       [-30, "2.5"],
       [-20, "5"],
       [0, "7.5"],
     ] as const) {
       await page.locator(".bench").scrollIntoViewIfNeeded();
-      const [x, y] = await onScreen(page, [from, 94]);
+      const [x, y] = await onScreen(page, [from, knob]);
       expect(
         await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.tagName, [x, y] as const),
       ).toBe("CANVAS");
-      const [right] = await onScreen(page, [-30 + 6 * Number(volts), 94]);
+      const [right] = await onScreen(page, [-30 + 6 * Number(volts), knob]);
       await page.mouse.move(x, y);
       await page.mouse.down();
       await page.mouse.move(right, y, { steps: 3 });

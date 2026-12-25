@@ -122,7 +122,7 @@
         {
           "id": "slider1",
           "type": "common.slider",
-          "at": [0, 90],
+          "at": [0, 105],
           "props": {
             "target": "dcSupply1.voltage",
             "min": 0,
