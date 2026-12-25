@@ -1,0 +1,109 @@
+{
+  "id": "goethite-dissolving",
+  "equation": "FeO(OH)(s) + 3 H+(aq) = Fe+3(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Goethite, line 11009",
+          "text": "Goethite FeOOH + 3 H+ = Fe+3 + 2 H2O log_k 0.491",
+          "value": 0.491,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Goethite, line 12604",
+          "text": "Goethite FeOOH + 3 H+ = Fe+3 + 2 H2O log_k 0.5345",
+          "value": 0.5345,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Goethite, line 10479",
+          "text": "Goethite FeOOH = Fe+3 - 3 H+ + 2 H2O log_k 0.17",
+          "value": 0.17,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Goethite, line 9281",
+          "text": "Goethite FeOOH + 3.000H+ = 1.000Fe+3 + 2.000H2O log_k 0.362",
+          "value": 0.362,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Goethite 110, line 2201",
+          "text": "Goethite 110 FeOOH + 3 H+ = Fe+3 + 2 H2O log_k -1",
+          "value": -1,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Goethite, line 1161",
+          "text": "Goethite FeOOH + 3 H+ = Fe+3 + 2 H2O -log_k -1",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -1,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Goethite, line 11010",
+          "text": "Goethite FeOOH + 3 H+ = Fe+3 + 2 H2O log_k 0.491 delta_h -60.5843 kJ",
+          "value": -60.5843,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Goethite, line 12605",
+          "text": "Goethite FeOOH + 3 H+ = Fe+3 + 2 H2O log_k 0.5345 -delta_H -61.9291 kJ/mol # Calculated enthalpy of reaction Goethite",
+          "value": -61.9291,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Goethite, line 10480",
+          "text": "Goethite FeOOH = Fe+3 - 3 H+ + 2 H2O log_k 0.17 delta_h -61.256 #kJ/mol",
+          "value": -61.256,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Goethite, line 9282",
+          "text": "Goethite FeOOH + 3.000H+ = 1.000Fe+3 + 2.000H2O log_k 0.362 delta_h -60.660 #kJ/mol #03maj/gre",
+          "value": -60.66,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Goethite 110, line 2202",
+          "text": "Goethite 110 FeOOH + 3 H+ = Fe+3 + 2 H2O log_k -1 delta_h -14.48 kcal",
+          "origin": "phreeqc-minteq4",
+          "note": "Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": -14.48,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Goethite, line 1162",
+          "text": "Goethite FeOOH + 3 H+ = Fe+3 + 2 H2O -log_k -1 -delta_h -14.48 kcal",
+          "origin": "phreeqc-minteq4",
+          "note": "Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": -14.48,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

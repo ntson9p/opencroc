@@ -1,0 +1,63 @@
+{
+  "id": "silver-hydrolysis-2",
+  "equation": "Ag+(aq) + 2 H2O(l) = Ag(OH)2-(aq) + 2 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 887 (source: NIST46.3)",
+          "text": "Ag+ + 2 H2O = Ag(OH)2- + 2 H+ log_k -24.004",
+          "value": -24.004,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1249",
+          "text": "Ag+ + 2 H2O = Ag(OH)2- + 2 H+ log_k -24",
+          "value": -24,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1461",
+          "text": "Ag+ - 2 H+ + 2 H2O = Ag(OH)2- log_k -24 #76BAE/MES",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -24,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1307",
+          "text": "1.000Ag+ + 2.000H2O = Ag(OH)2- + 2.000H+ -llnl_gamma 3.6 log_k -24.211",
+          "value": -24.211,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1462",
+          "text": "Ag+ - 2 H+ + 2 H2O = Ag(OH)2- log_k -24 #76BAE/MES delta_h 111.635 #kJ/mol",
+          "value": 111.635,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1308",
+          "text": "1.000Ag+ + 2.000H2O = Ag(OH)2- + 2.000H+ -llnl_gamma 3.6 log_k -24.211 delta_h 93.954 #kJ/mol #01aki/zot",
+          "value": 93.954,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

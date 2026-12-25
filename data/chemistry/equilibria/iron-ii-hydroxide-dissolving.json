@@ -1,0 +1,68 @@
+{
+  "id": "iron-ii-hydroxide-dissolving",
+  "equation": "Fe(OH)2(s) + 2 H+(aq) = Fe+2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Fe(OH)2, line 10997",
+          "text": "Fe(OH)2 Fe(OH)2 + 2 H+ = Fe+2 + 2 H2O log_k 13.564",
+          "value": 13.564,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Fe(OH)2, line 12344",
+          "text": "Fe(OH)2 Fe(OH)2 + 2 H+ = Fe+2 + 2 H2O log_k 13.9045",
+          "value": 13.9045,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Fe(OH)2(cr), line 10284",
+          "text": "Fe(OH)2(cr) Fe(OH)2 = Fe+2 - 2 H+ + 2 H2O log_k 12.78",
+          "value": 12.78,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Fe(OH)2, line 8975",
+          "text": "Fe(OH)2 Fe(OH)2 + 2.000H+ = 1.000Fe+2 + 2.000H2O log_k 12.852",
+          "value": 12.852,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Fe(OH)2, line 12345",
+          "text": "Fe(OH)2 Fe(OH)2 + 2 H+ = Fe+2 + 2 H2O log_k 13.9045 -delta_H -95.4089 kJ/mol # Calculated enthalpy of reaction Fe(OH)2",
+          "value": -95.4089,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Fe(OH)2(cr), line 10285",
+          "text": "Fe(OH)2(cr) Fe(OH)2 = Fe+2 - 2 H+ + 2 H2O log_k 12.78 delta_h -87.915 #kJ/mol",
+          "value": -87.915,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Fe(OH)2, line 8976",
+          "text": "Fe(OH)2 Fe(OH)2 + 2.000H+ = 1.000Fe+2 + 2.000H2O log_k 12.852 delta_h -88.121 #kJ/mol #Internal calculation",
+          "value": -88.121,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

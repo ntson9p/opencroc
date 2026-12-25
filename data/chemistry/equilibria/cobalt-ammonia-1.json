@@ -1,0 +1,21 @@
+{
+  "id": "cobalt-ammonia-1",
+  "equation": "Co+2(aq) + NH4+(aq) = Co(NH3)+2(aq) + H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3497 (source: NIST46.4)",
+          "text": "Co+2 + NH4+ = Co(NH3)+2 + H+ log_k -7.164",
+          "note": "The heat of reaction in the file has the sign of the ammonium step turned round, so we left it out.",
+          "value": -7.164,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

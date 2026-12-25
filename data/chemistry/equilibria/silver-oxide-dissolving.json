@@ -1,0 +1,61 @@
+{
+  "id": "silver-oxide-dissolving",
+  "equation": "Ag2O(s) + 2 H+(aq) = 2 Ag+(aq) + H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Ag2O 443, line 3074",
+          "text": "Ag2O 443 Ag2O + 2 H+ = 2 Ag+ + H2O log_k 12.58",
+          "value": 12.58,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ag2O, line 10969",
+          "text": "Ag2O Ag2O + 2 H+ = 2 Ag+ + H2O log_k 12.574",
+          "value": 12.574,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Ag2O, line 7283",
+          "text": "Ag2O Ag2O + 2.000H+ = 2.000Ag+ + 1.000H2O log_k 12.570",
+          "value": 12.57,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Ag2O 443, line 3075",
+          "text": "Ag2O 443 Ag2O + 2 H+ = 2 Ag+ + H2O log_k 12.58 delta_h -10.43 kcal",
+          "value": -10.43,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ag2O, line 10970",
+          "text": "Ag2O Ag2O + 2 H+ = 2 Ag+ + H2O log_k 12.574 delta_h -45.62 kJ",
+          "value": -45.62,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Ag2O, line 7284",
+          "text": "Ag2O Ag2O + 2.000H+ = 2.000Ag+ + 1.000H2O log_k 12.570 delta_h -43.307 #kJ/mol #Internal calculation",
+          "value": -43.307,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

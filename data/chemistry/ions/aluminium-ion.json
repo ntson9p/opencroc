@@ -1,0 +1,108 @@
+{
+  "id": "aluminium-ion",
+  "names": {
+    "iupac": "aluminium(3+)",
+    "en": "Aluminium ion",
+    "vi": "Ion nhôm",
+    "alsoEn": ["aluminum ion"],
+    "alsoVi": []
+  },
+  "formula": "Al+3",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Al+3 (aq)",
+          "text": "Al+3 aq -538.4",
+          "value": -538.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 29(1), printed page 207, Al+3, aq",
+          "text": "-127. | -116. | -76.9",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -127,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Al+3 (aqueous ion), printed page 5",
+          "text": "-332 | -538.4 | -489.4",
+          "origin": "codata-key",
+          "value": -489.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 29(1), printed page 207, Al+3, aq",
+          "text": "-127. | -116. | -76.9",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -116,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Al+3 (aq)",
+          "text": "± 1.5 | -325",
+          "value": -325,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Al+3 (aqueous ion), printed page 5",
+          "text": "-332 | -538.4 | -489.4",
+          "origin": "codata-key",
+          "note": "The book names CODATA as its source, which prints -325.",
+          "value": -332,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 29(1), printed page 207, Al+3, aq",
+          "text": "-127. | -116. | -76.9",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -76.9,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "page 580",
+          "text": "Aluminion is colourless",
+          "note": "\"Aluminion\" is the aluminium ion.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

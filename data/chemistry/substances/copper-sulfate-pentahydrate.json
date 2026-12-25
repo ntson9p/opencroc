@@ -1,0 +1,272 @@
+{
+  "id": "copper-sulfate-pentahydrate",
+  "names": {
+    "iupac": "copper(II) sulfate pentahydrate",
+    "en": "Copper(II) sulfate pentahydrate",
+    "vi": "Đồng(II) sunfat ngậm 5 nước",
+    "alsoEn": ["blue vitriol", "bluestone", "hydrated copper(II) sulfate"],
+    "alsoVi": ["phèn xanh", "Đồng(II) sunfat pentahiđrat"]
+  },
+  "formula": "CuSO4·5H2O",
+  "cas": "7758-99-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, chalcanthite, volume",
+          "text": "108.97",
+          "value": 108.97,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 122, no. 961, CuSO4·5H2O",
+          "text": "2.286",
+          "note": "read from the scan. At 15.6 °C",
+          "value": 2.286,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 24463, Density",
+          "text": "2.284 (NTP, 1992)",
+          "value": 2.284,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24463, Density",
+          "text": "2.3 g/cm³",
+          "value": 2.3,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24463, Density",
+          "text": "2.286 @ 15.6 °C/4 °C",
+          "value": 2.286,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24463, Decomposition",
+          "text": "110 °C",
+          "note": "It loses crystal water and turns white. The last water leaves at about 250 °C (Merck Index)",
+          "value": 110,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 24463, Physical Description",
+          "text": "Melting point 110 °C (with decomposition)",
+          "value": 110,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24463, Other Experimental Properties",
+          "text": "Loses 2H2O @ 30 °C",
+          "note": "First step, slow and only in dry air: the same entry calls the crystals efflorescent",
+          "value": 30,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 122, no. 961, CuSO4·5H2O",
+          "text": "d. 20",
+          "note": "read from the scan. Seems to mean slow loss of water in dry air, because the crystals keep at room temperature",
+          "value": 20,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, chalcanthite",
+          "text": "-2279.7",
+          "note": "The bulletin cites a compilation of 1982 and the NBS tables. The number is that of the NBS",
+          "value": -2279.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 18, CuSO4·5H2O",
+          "text": "-544.85",
+          "note": "read from the scan",
+          "value": -544.85,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 187, CuSO4·5H2O",
+          "text": "2257.1",
+          "note": "read from the scan. Printed as heat given off, at 18 °C. All sulfates of this table from 1929 are about 20 kJ/mol per sulfate closer to zero than in newer tables",
+          "value": -2257.1,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, chalcanthite",
+          "text": "-1880.0",
+          "note": "The bulletin cites a compilation of 1982 and the NBS tables. The number is that of the NBS",
+          "value": -1880.0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 18, CuSO4·5H2O",
+          "text": "-449.344",
+          "note": "read from the scan",
+          "value": -449.344,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, chalcanthite",
+          "text": "301.2",
+          "value": 301.2,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 18, CuSO4·5H2O",
+          "text": "71.8",
+          "note": "read from the scan",
+          "value": 71.8,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "CuSO4·5H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 222, CuSO4",
+          "text": "M ± 2%, 20: 1.30",
+          "note": "read from the scan. The table has two crystal forms of the pentahydrate, which change into each other at 56 °C",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 0.88],
+            [10, 1.08],
+            [20, 1.3],
+            [25, 1.408],
+            [30, 1.53],
+            [40, 1.8],
+            [50, 2.09],
+            [56, 2.29],
+            [60, 2.44],
+            [70, 2.84],
+            [80, 3.39],
+            [90, 4.22],
+            [100, 4.72]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 272, copper sulfate",
+          "text": "20: 20.7",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 14.3],
+            [10, 17.4],
+            [20, 20.7],
+            [25, 22.7],
+            [30, 25],
+            [40, 28.5],
+            [50, 33.3],
+            [60, 40],
+            [80, 55],
+            [100, 75.4]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24463, Physical Description",
+          "text": "BLUE SOLID IN VARIOUS FORMS.",
+          "colour": "blue"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 24463, Physical Description",
+          "text": "Copper sulfate pentahydrate appears as blue crystalline granules or powder.",
+          "colour": "blue"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24463, Color/Form",
+          "text": "Large, blue or ultramarine, triclinic crystals or blue granules or light-blue powder",
+          "colour": "blue"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS05", "GHS07", "GHS09"],
+      "statements": ["H302", "H318", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 029-023-00-4",
+          "text": "copper sulphate pentahydrate 231-847-6 7758-99-8"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

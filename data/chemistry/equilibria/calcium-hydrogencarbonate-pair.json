@@ -1,0 +1,61 @@
+{
+  "id": "calcium-hydrogencarbonate-pair",
+  "equation": "Ca+2(aq) + HCO3-(aq) = CaHCO3+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 440",
+          "text": "Ca+2 + HCO3- = CaHCO3+ log_k 1.106",
+          "value": 1.106,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2168",
+          "text": "HCO3- + Ca+2 = CaHCO3+ -llnl_gamma 4 log_k 1.0467",
+          "value": 1.0467,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1697",
+          "text": "1.000HCO3- + 1.000Ca+2 = Ca(HCO3)+ -llnl_gamma 4.1 log_k 1.103",
+          "value": 1.103,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 441",
+          "text": "Ca+2 + HCO3- = CaHCO3+ log_k 1.106 delta_h 2.69 kcal",
+          "value": 2.69,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2169",
+          "text": "HCO3- + Ca+2 = CaHCO3+ -llnl_gamma 4 log_k 1.0467 -delta_H 1.45603 kJ/mol # Calculated enthalpy of reaction CaHCO3+",
+          "value": 1.45603,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1698",
+          "text": "1.000HCO3- + 1.000Ca+2 = Ca(HCO3)+ -llnl_gamma 4.1 log_k 1.103 delta_h -8.895 #kJ/mol #Internal calculation",
+          "value": -8.895,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

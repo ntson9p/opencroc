@@ -1,0 +1,158 @@
+{
+  "id": "copper-oxide",
+  "names": {
+    "iupac": "copper(II) oxide",
+    "en": "Copper(II) oxide",
+    "vi": "Đồng(II) oxit",
+    "alsoEn": [
+      "cupric oxide",
+      "black copper oxide",
+      "tenorite"
+    ],
+    "alsoVi": [
+      "đồng oxit",
+      "bột đồng oxit đen"
+    ]
+  },
+  "formula": "CuO",
+  "cas": "1317-38-0",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, tenorite, volume",
+          "text": "12.22",
+          "value": 12.22,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 121, no. 935, CuO, tenorite",
+          "text": "6.40",
+          "note": "read from the scan",
+          "value": 6.4,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 137, row 24",
+          "text": "6.3-.4",
+          "note": "read from the scan. The book gives the range 6.3 to 6.4",
+          "value": 6.3,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 121, no. 935, CuO, tenorite",
+          "text": "d. 1026",
+          "note": "read from the scan. It loses oxygen and becomes copper(I) oxide. Printed for an oxygen pressure of 153 mm of mercury",
+          "value": 1026,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 137, row 24",
+          "text": "-O, 1040",
+          "note": "read from the scan. It gives off oxygen",
+          "value": 1040,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, tenorite",
+          "text": "-156.1",
+          "value": -156.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 13, table 36(1), CuO",
+          "text": "-37.6",
+          "note": "read from the scan",
+          "value": -37.6,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Tenorite, line 16167",
+          "text": "Enthalpy of formation: -37.2 kcal/mol",
+          "value": -37.2,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 104",
+          "text": "Cupric oxide, CuO , black",
+          "colour": "black"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 389",
+          "text": "black hygroscopic powder",
+          "colour": "black"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 136, row 24",
+          "text": "reg. monocl., blk.",
+          "note": "read from the scan",
+          "colour": "black"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": [
+        "GHS09"
+      ],
+      "statements": [
+        "H410"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 029-016-00-6",
+          "text": "copper(II) oxide"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Practically insoluble. No measured value in pure water in ICT 4 and Seidell 1919, and PubChem CID 14829 has no entry that we may use."
+    }
+  ],
+  "reviewedBy": []
+}

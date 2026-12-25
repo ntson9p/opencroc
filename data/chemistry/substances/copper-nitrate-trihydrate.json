@@ -1,0 +1,177 @@
+{
+  "id": "copper-nitrate-trihydrate",
+  "names": {
+    "iupac": "copper(II) nitrate trihydrate",
+    "en": "Copper(II) nitrate trihydrate",
+    "vi": "Đồng(II) nitrat ngậm 3 nước",
+    "alsoEn": ["cupric nitrate trihydrate"],
+    "alsoVi": ["Đồng(II) nitrat trihiđrat"]
+  },
+  "formula": "Cu(NO3)2·3H2O",
+  "cas": "10031-43-3",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 122, no. 974, Cu(NO3)2·3H2O",
+          "text": "2.047",
+          "note": "read from the scan",
+          "value": 2.047,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 18616, Other Experimental Properties",
+          "text": "density 2.05",
+          "value": 2.05,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 18616, Density",
+          "text": "2.32 at 68 °F (USCG, 1999)",
+          "note": "The page is for copper(II) nitrate. Its melting point is that of the trihydrate, but the density does not fit",
+          "value": 2.32,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 122, no. 974, Cu(NO3)2·3H2O",
+          "text": "114.49",
+          "note": "read from the scan",
+          "value": 114.49,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 18616, Melting Point",
+          "text": "238.1 °F (USCG, 1999)",
+          "value": 238.1,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 18616, Other Experimental Properties",
+          "text": "melting point 114.5 °C",
+          "value": 114.5,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 20, Cu(NO3)2·3H2O",
+          "text": "-290.9",
+          "note": "read from the scan",
+          "value": -290.9,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 187, Cu(NO3)2·3H2O",
+          "text": "1216",
+          "note": "read from the scan. Printed as heat given off, at 18 °C",
+          "value": -1216,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Cu(NO3)2·6H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 222, Cu(NO3)2",
+          "text": "M ± 3%, 20: 6.56",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 4.37], [10, 5.18], [20, 6.56], [25, 8]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 271, copper nitrate",
+          "text": "20: 55.58",
+          "note": "read from the scan. Funk 1900",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[0, 45], [10, 48.79], [18, 53.86], [20, 55.58], [26.4, 63.39]]
+        }
+      ]
+    },
+    {
+      "solid": "Cu(NO3)2·3H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 222, Cu(NO3)2",
+          "text": "M ± 3%, 40: 8.52",
+          "note": "read from the scan. The last point is the melting point of the crystals",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [25, 8],
+            [30, 8.15],
+            [40, 8.52],
+            [50, 8.98],
+            [60, 9.55],
+            [70, 10.25],
+            [80, 11.08],
+            [100, 13.28],
+            [114.5, 18.5]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 271, copper nitrate",
+          "text": "40: 61.51",
+          "note": "read from the scan. Funk 1900",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[25, 60.01], [40, 61.51], [60, 64.17], [80, 67.51], [114.5, 77.59]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 18616, Other Experimental Properties",
+          "text": "Blue, deliquescent, rhombic plates",
+          "colour": "blue"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "hazards",
+      "why": "Annex VI of the EU regulation lists neither the CAS number nor this group of nitrates. No safety card (ICSC) exists either. An empty list would wrongly suggest that it is harmless."
+    }
+  ],
+  "reviewedBy": []
+}

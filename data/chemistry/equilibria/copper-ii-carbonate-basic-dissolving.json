@@ -1,0 +1,62 @@
+{
+  "id": "copper-ii-carbonate-basic-dissolving",
+  "equation": "Cu2(OH)2CO3(s) + 3 H+(aq) = 2 Cu+2(aq) + 2 H2O(l) + HCO3-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Malachite 235, line 2465",
+          "text": "Malachite 235 Cu2(OH)2CO3 + 3 H+ = 2 Cu+2 + 2 H2O + HCO3- log_k 5.15",
+          "note": "Malachite. minteq.v4.dat and sit.dat write the reaction with 2 H+ and CO3-2 and have log K -5.306 and -5.18.",
+          "value": 5.15,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Malachite, line 13458",
+          "text": "Malachite Cu2CO3(OH)2 + 3 H+ = HCO3- + 2 Cu+2 + 2 H2O log_k 5.9399",
+          "value": 5.9399,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Malachite, line 10262",
+          "text": "Malachite Cu2(OH)2(CO3) + 3.000H+ = 1.000HCO3- + 2.000Cu+2 + 2.000H2O log_k 5.172",
+          "value": 5.172,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Malachite 235, line 2466",
+          "text": "Malachite 235 Cu2(OH)2CO3 + 3 H+ = 2 Cu+2 + 2 H2O + HCO3- log_k 5.15 delta_h -19.76 kcal",
+          "value": -19.76,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Malachite, line 13459",
+          "text": "Malachite Cu2CO3(OH)2 + 3 H+ = HCO3- + 2 Cu+2 + 2 H2O log_k 5.9399 -delta_H -76.2827 kJ/mol # Calculated enthalpy of reaction Malachite",
+          "value": -76.2827,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Malachite, line 10263",
+          "text": "Malachite Cu2(OH)2(CO3) + 3.000H+ = 1.000HCO3- + 2.000Cu+2 + 2.000H2O log_k 5.172 delta_h -65.926 #kJ/mol #Internal calculation",
+          "value": -65.926,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

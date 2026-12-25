@@ -1,0 +1,72 @@
+{
+  "id": "iron-ii-sulfide-dissolving",
+  "equation": "FeS(s) + H+(aq) = Fe+2(aq) + HS-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, FeS(ppt), line 10547",
+          "text": "FeS(ppt) FeS + H+ = Fe+2 + HS- log_k -2.95",
+          "value": -2.95,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, FeS(ppt) 119, line 2241",
+          "text": "FeS(ppt) 119 FeS + H+ = Fe+2 + HS- log_k -3.915",
+          "value": -3.915,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, FeS(ppt), line 1174",
+          "text": "FeS(ppt) FeS + H+ = Fe+2 + HS- -log_k -3.915",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -3.915,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, FeS(am), line 10390",
+          "text": "FeS(am) FeS = Fe+2 - H+ + HS- log_k -2.95 #91DAV",
+          "origin": "phreeqc-minteq4",
+          "note": "Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": -2.95,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, FeS(am), line 9122",
+          "text": "FeS(am) FeS + 1.000H+ = 1.000Fe+2 + 1.000HS- log_k -2.990",
+          "value": -2.99,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, FeS(ppt), line 10548",
+          "text": "FeS(ppt) FeS + H+ = Fe+2 + HS- log_k -2.95 delta_h -11 kJ",
+          "value": -11,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, FeS(am), line 9123",
+          "text": "FeS(am) FeS + 1.000H+ = 1.000Fe+2 + 1.000HS- log_k -2.990 delta_h -13.944 #kJ/mol #Internal calculation",
+          "value": -13.944,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,128 @@
+{
+  "id": "calcium-sulfate-2-water-dissolving",
+  "equation": "CaSO4·2H2O(s) = Ca+2(aq) + SO4-2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Gypsum 18, line 1956",
+          "text": "Gypsum 18 CaSO4:2H2O = Ca+2 + SO4-2 + 2 H2O log_k -4.58",
+          "value": -4.58,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Gypsum, line 1010",
+          "text": "Gypsum CaSO4:2H2O = Ca+2 + SO4-2 + 2 H2O -log_k -4.55; -delta_h -6.70",
+          "value": -4.55,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Gypsum, line 11973",
+          "text": "Gypsum CaSO4:2H2O = Ca+2 + SO4-2 + 2 H2O log_k -4.61",
+          "value": -4.61,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Gypsum, line 12628",
+          "text": "Gypsum CaSO4:2H2O = Ca+2 + SO4-2 + 2 H2O log_k -4.4823",
+          "value": -4.4823,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Gypsum, line 10515",
+          "text": "Gypsum CaSO4:2H2O = Ca+2 + SO4-2 + 2 H2O log_k -4.61",
+          "origin": "codata-key",
+          "note": "Same number as the Thermoddem file, which names CODATA.",
+          "value": -4.61,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Gypsum, line 9372",
+          "text": "Gypsum CaSO4:2H2O = 1.000Ca+2 + 1.000SO4-2 + 2.000H2O log_k -4.605",
+          "origin": "codata-key",
+          "value": -4.605,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "PHASES, Gypsum, line 331",
+          "text": "Gypsum CaSO4:2H2O = Ca+2 + SO4-2 + 2 H2O -log_k -4.58; -delta_h -0.109 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -4.58,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Gypsum 18, line 1957",
+          "text": "Gypsum 18 CaSO4:2H2O = Ca+2 + SO4-2 + 2 H2O log_k -4.58 delta_h -0.109 kcal",
+          "value": -0.109,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Gypsum, line 1010",
+          "text": "Gypsum CaSO4:2H2O = Ca+2 + SO4-2 + 2 H2O -log_k -4.55; -delta_h -6.70",
+          "note": "Slope of a curve through data over a wide range of temperature. No unit is printed; PHREEQC then means kJ/mol.",
+          "value": -6.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Gypsum, line 11974",
+          "text": "Gypsum CaSO4:2H2O = Ca+2 + SO4-2 + 2 H2O log_k -4.61 delta_h 1 kJ",
+          "value": 1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Gypsum, line 12629",
+          "text": "Gypsum CaSO4:2H2O = Ca+2 + SO4-2 + 2 H2O log_k -4.4823 -delta_H -1.66746 kJ/mol # Calculated enthalpy of reaction Gypsum",
+          "value": -1.66746,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Gypsum, line 10516",
+          "text": "Gypsum CaSO4:2H2O = Ca+2 + SO4-2 + 2 H2O log_k -4.61 delta_h -1.05 #kJ/mol",
+          "origin": "codata-key",
+          "note": "Same number as the Thermoddem file, which names CODATA.",
+          "value": -1.05,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Gypsum, line 9373",
+          "text": "Gypsum CaSO4:2H2O = 1.000Ca+2 + 1.000SO4-2 + 2.000H2O log_k -4.605 delta_h -1.054 #kJ/mol #CODATA87",
+          "origin": "codata-key",
+          "value": -1.054,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "PHASES, Gypsum, line 331",
+          "text": "Gypsum CaSO4:2H2O = Ca+2 + SO4-2 + 2 H2O -log_k -4.58; -delta_h -0.109 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -0.109,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

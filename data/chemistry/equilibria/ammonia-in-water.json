@@ -1,0 +1,72 @@
+{
+  "id": "ammonia-in-water",
+  "equation": "NH3(g) = NH3(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, NH3(g), line 3467",
+          "text": "NH3(g) NH3 = NH3 log_k 1.77",
+          "value": 1.77,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, NH3(g), line 1256",
+          "text": "NH3(g) NH3 = NH3 -log_k 1.7966",
+          "value": 1.7966,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, NH3(g), line 18361",
+          "text": "NH3(g) NH3 = NH3 log_k 1.7966",
+          "origin": "phreeqc-dat",
+          "note": "Same number as phreeqc.dat, so it counts as the same source.",
+          "value": 1.7966,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, NH3(g), line 12414",
+          "text": "NH3(g) NH3 = 1.000NH3 log_k 1.810",
+          "origin": "codata-key",
+          "value": 1.81,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, NH3(g), line 3468",
+          "text": "NH3(g) NH3 = NH3 log_k 1.77 delta_h -8.17 kcal",
+          "value": -8.17,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, NH3(g), line 18362",
+          "text": "NH3(g) NH3 = NH3 log_k 1.7966 -delta_H -35.2251 kJ/mol # Calculated enthalpy of reaction NH3(g)",
+          "value": -35.2251,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, NH3(g), line 12415",
+          "text": "NH3(g) NH3 = 1.000NH3 log_k 1.810 delta_h -35.627 #kJ/mol #89cox/wag",
+          "origin": "codata-key",
+          "value": -35.627,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

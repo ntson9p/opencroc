@@ -1,0 +1,59 @@
+{
+  "id": "ethanoic-acid-dissociation",
+  "equation": "CH3COOH(aq) = H+(aq) + CH3COO-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 8721 (source: NIST46.4)",
+          "text": "H+ + Acetate- = H(Acetate) log_k 4.757",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -4.757,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 1618",
+          "text": "HAcetate = Acetate- + H+ -llnl_gamma 4.5 log_k -4.7572",
+          "value": -4.7572,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4217",
+          "text": "H+ + Acetate- = HAcetate log_k 4.76",
+          "origin": "phreeqc-minteq4",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": -4.76,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 8722 (source: NIST46.4)",
+          "text": "H+ + Acetate- = H(Acetate) log_k 4.757 delta_h 0.41 kJ",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -0.41,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4218",
+          "text": "H+ + Acetate- = HAcetate log_k 4.76 delta_h 0.25 #kJ/mol",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -0.25,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

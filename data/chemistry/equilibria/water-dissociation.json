@@ -1,0 +1,94 @@
+{
+  "id": "water-dissociation",
+  "equation": "H2O(l) = H+(aq) + OH-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 535 (source: NIST46.4)",
+          "text": "H2O = OH- + H+ log_k -13.997",
+          "value": -13.997,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 677",
+          "text": "H2O = OH- + H+ log_k -14",
+          "value": -14,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 213",
+          "text": "H2O = OH- + H+ -log_k -14; -delta_h 56.4",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -14,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 6439",
+          "text": "H2O = OH- + H+ -llnl_gamma 3.5 log_k -13.9951",
+          "value": -13.9951,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5269",
+          "text": "1.000H2O = OH- + 1.000H+ -llnl_gamma 3.5 log_k -14.002",
+          "origin": "codata-key",
+          "value": -14.002,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 536 (source: NIST46.4)",
+          "text": "H2O = OH- + H+ log_k -13.997 delta_h 55.81 kJ",
+          "value": 55.81,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 678",
+          "text": "H2O = OH- + H+ log_k -14 delta_h 13.362 kcal",
+          "value": 13.362,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 213",
+          "text": "H2O = OH- + H+ -log_k -14; -delta_h 56.4",
+          "note": "No unit is printed; PHREEQC then means kJ/mol.",
+          "value": 56.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 6440",
+          "text": "H2O = OH- + H+ -llnl_gamma 3.5 log_k -13.9951 -delta_H 55.8146 kJ/mol # Calculated enthalpy of reaction OH-",
+          "value": 55.8146,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5270",
+          "text": "1.000H2O = OH- + 1.000H+ -llnl_gamma 3.5 log_k -14.002 delta_h 55.815 #kJ/mol #89cox/wag",
+          "origin": "codata-key",
+          "value": 55.815,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

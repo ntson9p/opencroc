@@ -1,0 +1,53 @@
+{
+  "id": "sulfur-dioxide-gas-dissociation",
+  "equation": "SO2(g) + H2O(l) = 2 H+(aq) + SO3-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, SO2(g), line 12435",
+          "text": "SO2(g) SO2 + 1.000H2O = 1.000SO3-2 + 2.000H+ log_k -8.936",
+          "origin": "codata-key",
+          "value": -8.936,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, SO2(g), line 14344",
+          "text": "SO2(g) SO2 = 2 H+ + SO3-2 - H2O log_k -8.94",
+          "origin": "codata-key",
+          "note": "Same number as the Thermoddem file, which names CODATA.",
+          "value": -8.94,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, SO2(g), line 12436",
+          "text": "SO2(g) SO2 + 1.000H2O = 1.000SO3-2 + 2.000H+ log_k -8.936 delta_h -48.420 #kJ/mol #89cox/wag",
+          "origin": "codata-key",
+          "value": -48.42,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, SO2(g), line 14345",
+          "text": "SO2(g) SO2 = 2 H+ + SO3-2 - H2O log_k -8.94 delta_h -48.42 #kJ/mol",
+          "origin": "codata-key",
+          "note": "Same number as the Thermoddem file, which names CODATA.",
+          "value": -48.42,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

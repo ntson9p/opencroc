@@ -1,0 +1,83 @@
+{
+  "id": "calcium-carbonate-pair",
+  "equation": "Ca+2(aq) + CO3-2(aq) = CaCO3(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4833 (source: NIST46.3)",
+          "text": "CO3-2 + Ca+2 = CaCO3 log_k 3.2",
+          "value": 3.2,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 447",
+          "text": "Ca+2 + CO3-2 = CaCO3 log_k 3.224",
+          "value": 3.224,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 365",
+          "text": "Ca+2 + CO3-2 = CaCO3 -log_k 3.224; -delta_h 3.545 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 3.224,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2448",
+          "text": "Ca+2 + CO3-2 = CaCO3 log_k 3.22 #96BOU1",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 3.22,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4834 (source: NIST46.3)",
+          "text": "CO3-2 + Ca+2 = CaCO3 log_k 3.2 delta_h 16 kJ",
+          "value": 16,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 448",
+          "text": "Ca+2 + CO3-2 = CaCO3 log_k 3.224 delta_h 3.545 kcal",
+          "value": 3.545,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 365",
+          "text": "Ca+2 + CO3-2 = CaCO3 -log_k 3.224; -delta_h 3.545 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 3.545,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2449",
+          "text": "Ca+2 + CO3-2 = CaCO3 log_k 3.22 #96BOU1 delta_h 14.83 #kJ/mol",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 14.83,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

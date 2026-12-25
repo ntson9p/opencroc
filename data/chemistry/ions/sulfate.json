@@ -1,0 +1,113 @@
+{
+  "id": "sulfate",
+  "names": {
+    "iupac": "sulfate",
+    "en": "Sulfate ion",
+    "vi": "Ion sunfat",
+    "alsoEn": ["sulphate ion"],
+    "alsoVi": []
+  },
+  "formula": "SO4-2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, SO4-2 (aq)",
+          "text": "SO4-2 aq -909.34",
+          "value": -909.34,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(5), printed page 47, SO4-2, aq",
+          "text": "-217.32 | -177.97 | 4.8",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -217.32,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, SO4-2 (aqueous ion), printed page 18",
+          "text": "18.5 | -909.3 | -744.0",
+          "origin": "codata-key",
+          "value": -744.0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(5), printed page 47, SO4-2, aq",
+          "text": "-217.32 | -177.97 | 4.8",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -177.97,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, SO4-2 (aq)",
+          "text": "± 0.40 | 18.50",
+          "value": 18.5,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(5), printed page 47, SO4-2, aq",
+          "text": "-217.32 | -177.97 | 4.8",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 4.8,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 375",
+          "text": "but most of them are colorless",
+          "note": "The list after these words names SO4-2.",
+          "colour": "colourless"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 317",
+          "text": "both these ions are colourless",
+          "note": "About HSO4- and SO4-2.",
+          "colour": "colourless"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "The colourless ions include Cl′, I′, Br′; CyS′, NO3′; PO4‴; ClO3′; K·; Na·; Ca··; Mg··; Fe···; Pb··; SO4″; etc.",
+          "note": "Words read from the scan.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

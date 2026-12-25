@@ -1,0 +1,182 @@
+{
+  "id": "argon",
+  "names": {
+    "iupac": "argon",
+    "en": "Argon",
+    "vi": "Agon",
+    "alsoEn": [],
+    "alsoVi": ["khí agon"]
+  },
+  "formula": "Ar",
+  "cas": "7440-37-1",
+  "roomState": "gas",
+  "values": [
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 32, argon, melting point",
+          "text": "83.80",
+          "note": "read from the scan",
+          "value": 83.8,
+          "unit": "K"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 23968, Melting Point",
+          "text": "-189.2 °C",
+          "value": -189.2,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 103, Ar",
+          "text": "-189.2",
+          "note": "read from the scan",
+          "value": -189.2,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 23968, Melting Point",
+          "text": "-186.36 °C triple point (69 kPa)",
+          "note": "3 °C above all others; probably a slip for -189.36",
+          "value": -186.36,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 32, argon, boiling point",
+          "text": "87.30",
+          "note": "read from the scan",
+          "value": 87.3,
+          "unit": "K"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 23968, Boiling Point",
+          "text": "-185.9 °C",
+          "value": -185.9,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 23968, Boiling Point",
+          "text": "-185.847 °C",
+          "value": -185.847,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Ar, boiling",
+          "text": "-185.7",
+          "note": "read from the scan",
+          "value": -185.7,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "gas",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, argon",
+          "text": "Ar g 0 154.846",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 17, table 5(1), Ar",
+          "text": "0",
+          "note": "read from the scan",
+          "value": 0,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Ar",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 97, argon, Estreicher",
+          "text": "20: 0.0066",
+          "note": "read from the scan. total pressure 760 mm, with the water vapour. icsc has 3.4 ml/100ml at 20 °C, hsdb 33.6 cu cm/kg water (Merck): volumes, which this format lacks",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 0.0102],
+            [5, 0.009],
+            [10, 0.0079],
+            [15, 0.0072],
+            [20, 0.0066],
+            [25, 0.006],
+            [30, 0.0056],
+            [35, 0.0052],
+            [40, 0.0048],
+            [45, 0.0045],
+            [50, 0.0041]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "gas",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 23968, Color/Form",
+          "text": "Colorless monatomic gas",
+          "colour": "colourless"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 23968, Physical Description",
+          "text": "ODOURLESS COLOURLESS LIQUEFIED GAS.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "odourless",
+      "vi": "không mùi"
+    },
+    "from": [
+      {
+        "source": "hsdb",
+        "origin": "hawley",
+        "place": "PubChem CID 23968, Odor",
+        "text": "Odorless"
+      },
+      {
+        "source": "icsc",
+        "place": "PubChem CID 23968, Physical Description",
+        "text": "ODOURLESS COLOURLESS LIQUEFIED GAS."
+      }
+    ]
+  },
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,98 @@
+{
+  "id": "chromate",
+  "names": {
+    "iupac": "chromate",
+    "en": "Chromate(VI) ion",
+    "vi": "Ion cromat",
+    "alsoEn": ["chromate ion"],
+    "alsoVi": []
+  },
+  "formula": "CrO4-2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "place": "table 51(2), printed page 121, CrO4-2, aq",
+          "text": "-210.60 | -173.96 | 12.00",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -210.6,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, CrO4-2",
+          "text": "Enthalpy of formation: -879.000 kJ/mol",
+          "value": -879.0,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "place": "table 51(2), printed page 121, CrO4-2, aq",
+          "text": "-210.60 | -173.96 | 12.00",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -173.96,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "place": "table 51(2), printed page 121, CrO4-2, aq",
+          "text": "-210.60 | -173.96 | 12.00",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 12.0,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 863",
+          "text": "which are yellow and red, respectively",
+          "note": "About CrO4-2 (yellow) and Cr2O7-2 (red).",
+          "colour": "yellow"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 636",
+          "text": "is of a pure and strongly yellow colour",
+          "note": "About \"chromanion\", the chromate ion.",
+          "colour": "yellow"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "CrO4″ yellow",
+          "note": "Words read from the scan.",
+          "colour": "yellow"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

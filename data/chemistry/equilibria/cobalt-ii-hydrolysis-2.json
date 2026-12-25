@@ -1,0 +1,47 @@
+{
+  "id": "cobalt-ii-hydrolysis-2",
+  "equation": "Co+2(aq) + 2 H2O(l) = Co(OH)2(aq) + 2 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 927 (source: NIST46.4)",
+          "text": "Co+2 + 2 H2O = Co(OH)2 + 2 H+ log_k -18.794",
+          "value": -18.794,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2748",
+          "text": "2 H2O + Co+2 = Co(OH)2 + 2 H+ -llnl_gamma 3 log_k -18.8",
+          "value": -18.8,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2912",
+          "text": "Co+2 - 2 H+ + 2 H2O = Co(OH)2 log_k -18.6 #98PLY/ZHA1",
+          "value": -18.6,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2913",
+          "text": "Co+2 - 2 H+ + 2 H2O = Co(OH)2 log_k -18.6 #98PLY/ZHA1 delta_h 105.707 #kJ/mol",
+          "value": 105.707,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

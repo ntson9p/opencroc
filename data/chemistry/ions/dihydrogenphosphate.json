@@ -1,0 +1,92 @@
+{
+  "id": "dihydrogenphosphate",
+  "names": {
+    "iupac": "dihydrogenphosphate",
+    "en": "Dihydrogenphosphate ion",
+    "vi": "Ion đihiđrophotphat",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "H2PO4-",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, H2PO4- (aq)",
+          "text": "H2PO4- aq -1302.6",
+          "value": -1302.6,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 19(3), printed page 86, H2PO4-, aq",
+          "text": "-309.82 | -260.17 | 21.6",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -309.82,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "place": "table 19-3, printed page 74, H2PO4-, aq",
+          "text": "-311.3 | -271.3 | 198.86 | 21.3",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -271.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 19(3), printed page 86, H2PO4-, aq",
+          "text": "-309.82 | -260.17 | 21.6",
+          "origin": "nbs",
+          "note": "Doubtful, probably a printing error of 10 kcal/mol: it does not fit the enthalpy and entropy of the same line. Value read from the scan.",
+          "value": -260.17,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, H2PO4- (aq)",
+          "text": "± 1.5 | 92.5",
+          "value": 92.5,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 19(3), printed page 86, H2PO4-, aq",
+          "text": "-309.82 | -260.17 | 21.6",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 21.6,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [],
+  "missing": [
+    {
+      "what": "looks",
+      "why": "Looked in the books of Smith (1922), Ostwald (1914) and Mellor (1918), three older textbooks of analysis and the PubChem entries of its common salts. None states the colour of the ion or of its solution."
+    }
+  ],
+  "reviewedBy": []
+}

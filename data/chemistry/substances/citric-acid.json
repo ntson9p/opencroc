@@ -1,0 +1,148 @@
+{
+  "id": "citric-acid",
+  "names": {
+    "iupac": "2-hydroxypropane-1,2,3-tricarboxylic acid",
+    "en": "Citric acid",
+    "vi": "Axit xitric",
+    "alsoVi": ["axit citric"]
+  },
+  "formula": "C6H8O7",
+  "cas": "77-92-9",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 200, citric acid",
+          "text": "153",
+          "note": "read from the scan",
+          "value": 153,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 311, Melting Point",
+          "text": "153 °C",
+          "value": 153,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 311, Melting Point",
+          "text": "307 °F (anhydrous) (NTP, 1992)",
+          "value": 307,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 311, Melting Point",
+          "text": "153 °C",
+          "value": 153,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 311, Decomposition",
+          "text": "175 °C",
+          "value": 175,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "icsc",
+          "place": "PubChem CID 311, Decomposition",
+          "text": "Decomposes at 175 °C",
+          "note": "International Programme on Chemical Safety, which also writes the first source",
+          "value": 175,
+          "unit": "°C"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "C6H8O7·H2O",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 254, citric acid",
+          "text": "25: 67.5",
+          "note": "read from the scan. Counted with the crystal water, as the table says",
+          "unit": "g/100 g solution",
+          "counts": "crystals",
+          "points": [[25, 67.5]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 311, Solubility",
+          "text": "Solubility in water: 54.0% w/w at 10 °C; 59.2% at 20 °C; 64.3% at 30 °C",
+          "note": "Counted without crystal water. It goes on with 68.6% at 40 °C, 73.5% at 60 °C, 78.8% at 80 °C and 84.0% at 100 °C, where the solid has no water",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[10, 54.0], [20, 59.2], [30, 64.3]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 311, Physical Description",
+          "text": "COLOURLESS CRYSTALS.",
+          "colour": "colourless"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 311, Physical Description",
+          "text": "Citric acid appears as colorless, odorless crystals with an acid taste.",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 311, Color/Form",
+          "text": "Colorless, translucent crystals or powder",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07"],
+      "statements": ["H319", "H335"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 607-750-00-3",
+          "text": "citric acid 201-069-1 77-92-9 Eye Irrit. 2 H319"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "density",
+      "why": "Only the CRC Handbook has it (PubChem CID 311: 1.665 g/cu cm at 20 °C), and it may only confirm. The 1.542 of ICT volume 1 and the 1.54 of the US Coast Guard are the density of the monohydrate"
+    },
+    {
+      "what": "formationEnthalpy",
+      "why": "We looked in NBS Technical Note 270, USGS Bulletin 2131, ICT volume 5 (which has only the heat of burning) and PubChem. The CRC Handbook gives −1543.8 kJ/mol (PubChem CID 311), but it may only confirm"
+    }
+  ],
+  "reviewedBy": []
+}

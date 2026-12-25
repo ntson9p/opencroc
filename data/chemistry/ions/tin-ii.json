@@ -1,0 +1,98 @@
+{
+  "id": "tin-ii",
+  "names": {
+    "iupac": "tin(2+)",
+    "en": "Tin(II) ion",
+    "vi": "Ion thiếc(II)",
+    "alsoEn": ["stannous ion"],
+    "alsoVi": []
+  },
+  "formula": "Sn+2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Sn+2 (aq)",
+          "text": "Sn+2 aq -8.9",
+          "value": -8.9,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 26(1), printed page 181, Sn+2, aq",
+          "text": "-2.1 | -6.5 | -4.",
+          "origin": "nbs",
+          "note": "For a solution in hydrochloric acid. Value read from the scan.",
+          "value": -2.1,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, Sn+2",
+          "text": "Enthalpy of formation: -9.617 kJ/mol 12GAM/GAJ",
+          "value": -9.617,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 26(1), printed page 181, Sn+2, aq",
+          "text": "-2.1 | -6.5 | -4.",
+          "origin": "nbs",
+          "note": "For a solution in hydrochloric acid. Value read from the scan.",
+          "value": -6.5,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Sn+2 (aq)",
+          "text": "± 1.0 | -16.7",
+          "value": -16.7,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 26(1), printed page 181, Sn+2, aq",
+          "text": "-2.1 | -6.5 | -4.",
+          "origin": "nbs",
+          "note": "For a solution in hydrochloric acid. Value read from the scan.",
+          "value": -4,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "page 754",
+          "text": "Distannion is colourless",
+          "note": "\"Distannion\" is the tin(II) ion.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

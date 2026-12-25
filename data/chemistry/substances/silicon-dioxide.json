@@ -1,0 +1,175 @@
+{
+  "id": "silicon-dioxide",
+  "names": {
+    "iupac": "silicon dioxide",
+    "en": "Silicon dioxide",
+    "vi": "Silic đioxit",
+    "alsoEn": [
+      "silica",
+      "quartz",
+      "sand"
+    ],
+    "alsoVi": [
+      "thạch anh",
+      "cát trắng",
+      "silica",
+      "Silic(IV) oxit"
+    ]
+  },
+  "formula": "SiO2",
+  "cas": "14808-60-7",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, quartz, volume",
+          "text": "22.69",
+          "value": 22.69,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 112, no. 342, SiO2, quartz",
+          "text": "2.651",
+          "note": "read from the scan",
+          "value": 2.651,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-handbook",
+          "place": "PubChem CID 24261, Density",
+          "text": "Density = 2.648 /alpha-Quartz/",
+          "note": "IARC Monographs",
+          "value": 2.648,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 629, table 24-1, SiO2, quartz (c, I)",
+          "text": "1610",
+          "note": "read from the scan. If it is heated slowly, it turns into other crystal forms first. The same table has 1680 °C for tridymite and 1728 °C for cristobalite",
+          "value": 1610,
+          "unit": "°C"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "page 214, quartz",
+          "text": "The melting point is estimated to be 1700 K",
+          "note": "1427 °C, an estimate",
+          "value": 1700,
+          "unit": "K"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 112, no. 342, SiO2, quartz",
+          "text": "<1470",
+          "note": "read from the scan. Only an upper limit, for quartz that does not turn into another form",
+          "value": 1470,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24261, Boiling Point",
+          "text": "2230 °C",
+          "note": "The card is about cristobalite, another crystal form. The liquid that boils is the same",
+          "value": 2230,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 24261, Boiling Point",
+          "text": "4046 °F",
+          "note": "Entry for amorphous silica. The liquid that boils is the same",
+          "value": 4046,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "sax",
+          "place": "PubChem CID 24261, Boiling Point",
+          "text": "2230 °C",
+          "value": 2230,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, quartz",
+          "text": "-910.7",
+          "value": -910.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Quartz, line 15087",
+          "text": "Enthalpy of formation: -217.65 kcal/mol",
+          "value": -217.65,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 171, table 24(1), SiO2, alpha-quartz",
+          "text": "-217.72",
+          "note": "read from the scan",
+          "value": -217.72,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "page 770",
+          "text": "rock crystal — are colourless",
+          "note": "Rock crystal is the purest quartz. Traces of oxides give it other colours",
+          "colour": "colourless"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 186, row 23",
+          "text": "colorl. cryst.",
+          "note": "read from the scan",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Practically insoluble in water. No measured value for quartz in ICT 4 and Seidell 1919, and none in PubChem CID 24261."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,93 @@
+{
+  "id": "calcium-hydroxide-dissolving",
+  "equation": "Ca(OH)2(s) + 2 H+(aq) = Ca+2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Portlandite 539, line 3245",
+          "text": "Portlandite 539 Ca(OH)2 + 2 H+ = Ca+2 + 2 H2O log_k 22.8",
+          "value": 22.8,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Portlandite, line 11117",
+          "text": "Portlandite Ca(OH)2 + 2 H+ = Ca+2 + 2 H2O log_k 22.804",
+          "value": 22.804,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Portlandite, line 14877",
+          "text": "Portlandite Ca(OH)2 + 2 H+ = Ca+2 + 2 H2O log_k 22.5552",
+          "value": 22.5552,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Portlandite, line 12729",
+          "text": "Portlandite Ca(OH)2 = Ca+2 - 2 H+ + 2 H2O log_k 22.81 #10BLA/BOU1",
+          "value": 22.81,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Portlandite, line 11120",
+          "text": "Portlandite Ca(OH)2 + 2.000H+ = 1.000Ca+2 + 2.000H2O log_k 22.812",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 22.812,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Portlandite 539, line 3246",
+          "text": "Portlandite 539 Ca(OH)2 + 2 H+ = Ca+2 + 2 H2O log_k 22.8 delta_h -31 kcal",
+          "value": -31,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Portlandite, line 11118",
+          "text": "Portlandite Ca(OH)2 + 2 H+ = Ca+2 + 2 H2O log_k 22.804 delta_h -128.62 kJ",
+          "value": -128.62,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Portlandite, line 14878",
+          "text": "Portlandite Ca(OH)2 + 2 H+ = Ca+2 + 2 H2O log_k 22.5552 -delta_H -128.686 kJ/mol # Calculated enthalpy of reaction Portlandite",
+          "value": -128.686,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Portlandite, line 12730",
+          "text": "Portlandite Ca(OH)2 = Ca+2 - 2 H+ + 2 H2O log_k 22.81 #10BLA/BOU1 delta_h -130.107 #kJ/mol",
+          "value": -130.107,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Portlandite, line 11121",
+          "text": "Portlandite Ca(OH)2 + 2.000H+ = 1.000Ca+2 + 2.000H2O log_k 22.812 delta_h -130.108 #kJ/mol #Internal calculation",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": -130.108,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

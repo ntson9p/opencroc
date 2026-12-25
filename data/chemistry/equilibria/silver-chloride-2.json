@@ -1,0 +1,91 @@
+{
+  "id": "silver-chloride-2",
+  "equation": "Ag+(aq) + 2 Cl-(aq) = AgCl2-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2103 (source: NIST46.3)",
+          "text": "Ag+ + 2 Cl- = AgCl2- log_k 5.25",
+          "value": 5.25,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1211",
+          "text": "Ag+ + 2 Cl- = AgCl2- log_k 5.27",
+          "value": 5.27,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 1666",
+          "text": "2 Cl- + Ag+ = AgCl2- -llnl_gamma 4 log_k 5.2989",
+          "value": 5.2989,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1517",
+          "text": "Ag+ + 2 Cl- = AgCl2- log_k 5.27 #91BAL/NOR; Uncertainty to include available data.",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 5.27,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1321",
+          "text": "1.000Ag+ + 2.000Cl- = AgCl2- -llnl_gamma 3.6 log_k 5.170",
+          "value": 5.17,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2104 (source: NIST46.3)",
+          "text": "Ag+ + 2 Cl- = AgCl2- log_k 5.25 delta_h -16 kJ",
+          "value": -16,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1212",
+          "text": "Ag+ + 2 Cl- = AgCl2- log_k 5.27 delta_h -3.93 kcal",
+          "value": -3.93,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 1667",
+          "text": "2 Cl- + Ag+ = AgCl2- -llnl_gamma 4 log_k 5.2989 -delta_H -27.3592 kJ/mol # Calculated enthalpy of reaction AgCl2-",
+          "value": -27.3592,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1518",
+          "text": "Ag+ + 2 Cl- = AgCl2- log_k 5.27 #91BAL/NOR; Uncertainty to include available data. delta_h -28.754 #kJ/mol",
+          "value": -28.754,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1322",
+          "text": "1.000Ag+ + 2.000Cl- = AgCl2- -llnl_gamma 3.6 log_k 5.170 delta_h -23.043 #kJ/mol #01aki/zot, d'apres 97tag/zot",
+          "value": -23.043,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

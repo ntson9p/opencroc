@@ -1,0 +1,33 @@
+{
+  "id": "copper-ammonia-2",
+  "equation": "Cu+2(aq) + 2 NH3(aq) = Cu(NH3)2+2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2980",
+          "text": "2 NH3 + Cu+2 = Cu(NH3)2+2 -llnl_gamma 4.5 log_k 7.4512",
+          "value": 7.4512,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2981",
+          "text": "2 NH3 + Cu+2 = Cu(NH3)2+2 -llnl_gamma 4.5 log_k 7.4512 -delta_H -45.1269 kJ/mol # Calculated enthalpy of reaction Cu(NH3)2+2",
+          "value": -45.1269,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

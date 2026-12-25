@@ -1,0 +1,239 @@
+{
+  "id": "potassium",
+  "names": {
+    "iupac": "potassium",
+    "en": "Potassium",
+    "vi": "Kali",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "K",
+  "cas": "7440-09-7",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, potassium, volume",
+          "text": "64.67 45.36 0.0",
+          "value": 45.36,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5462222, Density",
+          "text": "0.862 at 20 °C",
+          "value": 0.862,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5462222, Density",
+          "text": "0.86 at 68 °F (USCG, 1999)",
+          "value": 0.86,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5462222, Density",
+          "text": "0.856 g/cm³",
+          "value": 0.856,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, K",
+          "text": "0.86",
+          "note": "read from the scan. at 20 °C",
+          "value": 0.86,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 92, potassium",
+          "text": "melting point 336.4 K",
+          "value": 336.4,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5462222, Melting Point",
+          "text": "63.5 °C",
+          "value": 63.5,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5462222, Melting Point",
+          "text": "63.2 °C",
+          "value": 63.2,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5462222, Melting Point",
+          "text": "145 °F (USCG, 1999)",
+          "value": 145,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, K",
+          "text": "62.3",
+          "note": "read from the scan",
+          "value": 62.3,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 92, potassium",
+          "text": "boiling point 1039.5 K",
+          "value": 1039.5,
+          "unit": "K"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5462222, Boiling Point",
+          "text": "765.5 °C",
+          "value": 765.5,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5462222, Boiling Point",
+          "text": "759 °C",
+          "value": 759,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5462222, Boiling Point",
+          "text": "1425 °F at 760 mmHg (USCG, 1999)",
+          "value": 1425,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, K, boiling",
+          "text": "760",
+          "note": "read from the scan",
+          "value": 760,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, potassium",
+          "text": "K cr 0 64.68",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, potassium, enthalpy",
+          "text": "0.0",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5462222, Color/Form",
+          "text": "Soft, silvery-white metal; body centered cubic structure",
+          "colour": "silver"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5462222, Physical Description",
+          "text": "WHITE-TO-GREY LUMPS.",
+          "note": "lumps with a dull surface",
+          "colour": "grey"
+        }
+      ]
+    },
+    {
+      "state": "flame",
+      "from": [
+        {
+          "source": "penfield-1898",
+          "place": "page 105",
+          "text": "compounds color the flame pale violet",
+          "colour": "violet"
+        },
+        {
+          "source": "duncan-2025",
+          "place": "table 1",
+          "text": "potassium lilac 766.5",
+          "note": "lilac is a pale violet",
+          "colour": "violet"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5462222, Other Experimental Properties",
+          "text": "Potassium and its salts impart a violet color to flames",
+          "colour": "violet"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 50",
+          "text": "with a flame tinged violet",
+          "colour": "violet"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS02", "GHS05"],
+      "statements": ["H260", "H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 019-001-00-2",
+          "text": "7440-09-7 Water-react. 1 H260 GHS02 H260 EUH014",
+          "note": "Also EUH014: reacts violently with water"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Reacts with water, so there is no solubility."
+    }
+  ],
+  "reviewedBy": []
+}

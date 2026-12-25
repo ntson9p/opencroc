@@ -1,0 +1,306 @@
+{
+  "id": "ammonium-nitrate",
+  "names": {
+    "iupac": "ammonium nitrate",
+    "en": "Ammonium nitrate",
+    "vi": "Amoni nitrat",
+    "alsoEn": ["Norway saltpetre"],
+    "alsoVi": []
+  },
+  "formula": "NH4NO3",
+  "cas": "6484-52-2",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, ammonia-niter, volume",
+          "text": "46.49",
+          "value": 46.49,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 108, no. 118, NH4NO3, beta",
+          "text": "1.725",
+          "note": "read from the scan. The same line gives 1.66 for another crystal form, alpha",
+          "value": 1.725,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 22985, Density",
+          "text": "1.72 at 68 °F (USCG, 1999)",
+          "value": 1.72,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 22985, Density",
+          "text": "1.7 g/cm³",
+          "value": 1.7,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 22985, Density",
+          "text": "1.72 at 25 °C",
+          "value": 1.72,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 280, ammonia-niter",
+          "text": "It melts at 442.8",
+          "value": 442.8,
+          "unit": "K"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 108, no. 118, NH4NO3",
+          "text": "169.6",
+          "note": "read from the scan",
+          "value": 169.6,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 22985, Melting Point",
+          "text": "337.8 °F (USCG, 1999)",
+          "value": 337.8,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 22985, Melting Point",
+          "text": "170 °C",
+          "value": 170,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 22985, Melting Point",
+          "text": "169.7 °C",
+          "value": 169.7,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 22985, Decomposition",
+          "text": "> 210 °C",
+          "value": 210,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 22985, Boiling Point",
+          "text": "Decomposes at 200-260 °C",
+          "value": 200,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 22985, Decomposition",
+          "text": "Decomposes @ 210 °C, with evolution of nitrous oxide.",
+          "value": 210,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, ammonia-niter",
+          "text": "-365.6",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": -365.6,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 67, NH4NO3",
+          "text": "-87.37",
+          "note": "read from the scan",
+          "value": -87.37,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 22985, Other Experimental Properties",
+          "text": "-365.6 kJ/mol at 25 °C",
+          "value": -365.6,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 179, NH4NO3, form IV",
+          "text": "368.0",
+          "note": "read from the scan. Printed as heat given off, at 18 °C",
+          "value": -368.0,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, ammonia-niter",
+          "text": "-183.8",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": -183.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 67, NH4NO3",
+          "text": "-43.98",
+          "note": "read from the scan",
+          "value": -43.98,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, ammonia-niter",
+          "text": "151.1",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": 151.1,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 67, NH4NO3",
+          "text": "36.11",
+          "note": "read from the scan",
+          "value": 36.11,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "NH4NO3",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 217, NH4NO3",
+          "text": "x ± 2%, 20: 0.305",
+          "note": "read from the scan. The crystal form changes at 32.3 and 84 °C",
+          "unit": "mole fraction",
+          "counts": "dry",
+          "points": [
+            [0, 0.218],
+            [10, 0.262],
+            [20, 0.305],
+            [30, 0.349],
+            [32.3, 0.358],
+            [40, 0.392],
+            [60, 0.484],
+            [80, 0.59],
+            [84, 0.613],
+            [90, 0.646],
+            [100, 0.7]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 55, ammonium nitrate",
+          "text": "25: 214.2",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 118.3],
+            [12.2, 153.4],
+            [20.2, 192.4],
+            [25, 214.2],
+            [30, 241.8],
+            [32.1, 256.9],
+            [35, 265.8],
+            [40, 297],
+            [50, 344],
+            [60, 421],
+            [70, 499],
+            [80, 580],
+            [90, 740],
+            [100, 871]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 22985, Physical Description",
+          "text": "COLOURLESS-TO-WHITE HYGROSCOPIC SOLID IN VARIOUS FORMS.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 22985, Color/Form",
+          "text": "White hygroscopic crystals; orthorhombic",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 22985, Color/Form",
+          "text": "Colorless crystals",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "hazards",
+      "why": "Annex VI of the EU regulation lists neither the CAS number nor its group. The safety card ICSC 0216 calls it a strong oxidant (UN class 5.1) and has a label in words only: makes fires stronger, irritates skin and eyes, may harm the blood. An empty list would wrongly suggest that it is harmless."
+    }
+  ],
+  "reviewedBy": []
+}

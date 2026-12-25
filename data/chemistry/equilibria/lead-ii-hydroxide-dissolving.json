@@ -1,0 +1,99 @@
+{
+  "id": "lead-ii-hydroxide-dissolving",
+  "equation": "Pb(OH)2(s) + 2 H+(aq) = Pb+2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Pb(OH)2, line 2930",
+          "text": "Pb(OH)2 Pb(OH)2 + 2 H+ = Pb+2 + 2 H2O log_k 13.514",
+          "origin": "phreeqc-thermoddem",
+          "note": "The value replaces 8.15, which the file calls \"not correct\".",
+          "value": 13.514,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Pb(OH)2, line 10859",
+          "text": "Pb(OH)2 Pb(OH)2 + 2 H+ = Pb+2 + 2 H2O log_k 13.514",
+          "origin": "phreeqc-thermoddem",
+          "value": 13.514,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Pb(OH)2 389, line 1336",
+          "text": "Pb(OH)2 389 Pb(OH)2 + 2 H+ = Pb+2 + 2 H2O -log_k 8.15",
+          "note": "wateq4f.dat and minteq.v4.dat had this value too and now call it \"not correct\".",
+          "value": 8.15,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Pb(OH)2(s), line 12483",
+          "text": "Pb(OH)2(s) Pb(OH)2 = Pb+2 - 2 H+ + 2 H2O log_k 13.51",
+          "origin": "phreeqc-thermoddem",
+          "value": 13.51,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Pb(OH)2, line 10950",
+          "text": "Pb(OH)2 Pb(OH)2 + 2.000H+ = 1.000Pb+2 + 2.000H2O log_k 13.514",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 13.514,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Pb(OH)2, line 2931",
+          "text": "Pb(OH)2 Pb(OH)2 + 2 H+ = Pb+2 + 2 H2O log_k 13.514 delta_h -56.140 #kJ/mol #52lat",
+          "origin": "phreeqc-thermoddem",
+          "value": -56.14,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Pb(OH)2, line 10860",
+          "text": "Pb(OH)2 Pb(OH)2 + 2 H+ = Pb+2 + 2 H2O log_k 13.514 delta_h -56.140 #kJ/mol #52lat",
+          "origin": "phreeqc-thermoddem",
+          "value": -56.14,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Pb(OH)2 389, line 1337",
+          "text": "Pb(OH)2 389 Pb(OH)2 + 2 H+ = Pb+2 + 2 H2O -log_k 8.15 -delta_h -13.99 kcal",
+          "value": -13.99,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Pb(OH)2(s), line 12484",
+          "text": "Pb(OH)2(s) Pb(OH)2 = Pb+2 - 2 H+ + 2 H2O log_k 13.51 delta_h -56.14 #kJ/mol",
+          "origin": "phreeqc-thermoddem",
+          "value": -56.14,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Pb(OH)2, line 10951",
+          "text": "Pb(OH)2 Pb(OH)2 + 2.000H+ = 1.000Pb+2 + 2.000H2O log_k 13.514 delta_h -56.140 #kJ/mol #52lat",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -56.14,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

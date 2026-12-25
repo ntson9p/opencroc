@@ -1,0 +1,214 @@
+{
+  "id": "calcium-hydroxide",
+  "names": {
+    "iupac": "calcium hydroxide",
+    "en": "Calcium hydroxide",
+    "vi": "Canxi hiđroxit",
+    "alsoEn": ["slaked lime", "hydrated lime"],
+    "alsoVi": ["vôi tôi"]
+  },
+  "formula": "Ca(OH)2",
+  "cas": "1305-62-0",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, portlandite, volume",
+          "text": "33.06",
+          "value": 33.06,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 6093208, Density",
+          "text": "2.24 at 68 °F (USCG, 1999)",
+          "value": 2.24,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 6093208, Density",
+          "text": "2.24",
+          "value": 2.24,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 6093208, Density",
+          "text": "Approximately 2.2 g/cu cm",
+          "value": 2.2,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 6093208, Density",
+          "text": "Relative density (water = 1): 2.2",
+          "value": 2.2,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 143, Ca(OH)2",
+          "text": "2.343",
+          "note": "read from the scan. Older than the others",
+          "value": 2.343,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 6093208, Decomposition",
+          "text": "580 °C",
+          "note": "It turns into calcium oxide and water",
+          "value": 580,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 6093208, Melting Point",
+          "text": "1076 °F (Decomposes) (Loses H2O)",
+          "value": 1076,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "sax",
+          "place": "PubChem CID 6093208, Other Experimental Properties",
+          "text": "Loses water at 580 °C",
+          "value": 580,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, portlandite",
+          "text": "-986.1",
+          "value": -986.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 31, Ca(OH)2",
+          "text": "-235.68",
+          "note": "read from the scan",
+          "value": -235.68,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 196, Ca(OH)2",
+          "text": "988",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -988,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "Portlandite, enthalpy of formation",
+          "text": "Enthalpy of formation: -986.074 kJ/mol",
+          "value": -986.074,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Ca(OH)2",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 229, Ca(OH)2",
+          "text": "20: 0.0218",
+          "note": "read from the scan. The table gives ± 3%. Straight line from 30 to 100 °C",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 0.0239], [10, 0.023], [20, 0.0218], [30, 0.0202], [100, 0.009]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 202, calcium hydroxide",
+          "text": "20: 0.165",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 0.185],
+            [10, 0.176],
+            [20, 0.165],
+            [25, 0.159],
+            [30, 0.153],
+            [40, 0.141],
+            [50, 0.128],
+            [60, 0.116],
+            [70, 0.106],
+            [80, 0.094],
+            [90, 0.085],
+            [100, 0.077]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 6093208, Solubility",
+          "text": "In water, 0.160 g/100 g water at 20 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[20, 0.16]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 6093208, Physical Description",
+          "text": "COLOURLESS CRYSTALS OR WHITE POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 6093208, Physical Description",
+          "text": "White, odorless powder.",
+          "colour": "white"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 6093208, Physical Description",
+          "text": "Calcium hydroxide is an odorless white granules.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 6093208, Color/Form",
+          "text": "Soft, white crystalline powder",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

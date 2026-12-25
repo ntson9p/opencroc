@@ -1,0 +1,74 @@
+{
+  "id": "iron-iii-chloride-2",
+  "equation": "Fe+3(aq) + 2 Cl-(aq) = FeCl2+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2167 (source: NIST46.3)",
+          "text": "Fe+3 + 2 Cl- = FeCl2+ log_k 2.13",
+          "value": 2.13,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 280",
+          "text": "Fe+3 + 2 Cl- = FeCl2+ log_k 2.13",
+          "origin": "phreeqc-minteq4",
+          "note": "Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": 2.13,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 566",
+          "text": "Fe+3 + 2 Cl- = FeCl2+ -log_k 2.13",
+          "origin": "phreeqc-minteq4",
+          "note": "Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": 2.13,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 3967",
+          "text": "2 Cl- + Fe+3 = FeCl2+ -llnl_gamma 4 log_k 2.13",
+          "origin": "phreeqc-minteq4",
+          "note": "Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": 2.13,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3898",
+          "text": "Fe+3 + 2 Cl- = FeCl2+ log_k 2.22 #13LEM/BER",
+          "value": 2.22,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3136",
+          "text": "2.000Cl- + 1.000Fe+3 = FeCl2+ -llnl_gamma 4.1 log_k 0.700",
+          "value": 0.7,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3137",
+          "text": "2.000Cl- + 1.000Fe+3 = FeCl2+ -llnl_gamma 4.1 log_k 0.700 delta_h 22.180 #kJ/mol #17bbla",
+          "value": 22.18,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

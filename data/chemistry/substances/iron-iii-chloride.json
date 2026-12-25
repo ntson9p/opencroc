@@ -1,0 +1,310 @@
+{
+  "id": "iron-iii-chloride",
+  "names": {
+    "iupac": "iron(III) chloride",
+    "en": "Iron(III) chloride",
+    "vi": "Sắt(III) clorua",
+    "alsoEn": ["ferric chloride"]
+  },
+  "formula": "FeCl3",
+  "cas": "7705-08-0",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, molysite, volume",
+          "text": "57.86",
+          "value": 57.86,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 128, FeCl3",
+          "text": "2.8",
+          "note": "read from the scan",
+          "value": 2.8,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24380, Density",
+          "text": "2.8 at 68 °F (anhydrous solid) (USCG, 1999)",
+          "value": 2.8,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24380, Density",
+          "text": "2.90 at 25 °C",
+          "value": 2.9,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24380, Density",
+          "text": "2.9 g/cm³",
+          "value": 2.9,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 250, molysite",
+          "text": "Crystals 298.15 to melting point 577 K; liquid 577 to boiling point 605 K",
+          "value": 577,
+          "unit": "K"
+        },
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 695, FeCl3",
+          "text": "304",
+          "note": "read from the scan. At a pressure of 582 mm Hg",
+          "value": 304,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 24380, Melting Point",
+          "text": "583 °F (NTP, 1992)",
+          "value": 583,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24380, Melting Point",
+          "text": "304 °C",
+          "value": 304,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 128, FeCl3",
+          "text": "282",
+          "note": "read from the scan. Older than the others",
+          "value": 282,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24380, Melting Point",
+          "text": "37 °C",
+          "note": "This is the melting point of FeCl3·6H2O",
+          "value": 37,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 695, FeCl3",
+          "text": "319",
+          "note": "read from the scan",
+          "value": 319,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 24380, Boiling Point",
+          "text": "599 °F at 760 mmHg (Decomposes) (NTP, 1992)",
+          "value": 599,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24380, Boiling Point",
+          "text": "About 316 °C",
+          "value": 316,
+          "unit": "°C"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "page 250, molysite",
+          "text": "Crystals 298.15 to melting point 577 K; liquid 577 to boiling point 605 K",
+          "note": "13 °C above the three others",
+          "value": 605,
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, molysite",
+          "text": "-399.5",
+          "value": -399.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 76, FeCl3",
+          "text": "-95.48",
+          "note": "read from the scan",
+          "value": -95.48,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 191, FeCl3",
+          "text": "403",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed. Older than the first value, which later measurements changed",
+          "value": -403,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24380, Other Experimental Properties",
+          "text": "-399.5 kJ/mol (crystal)",
+          "value": -399.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "Molysite, enthalpy of formation",
+          "text": "Enthalpy of formation: -399.24 kJ/mol",
+          "value": -399.24,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "FeCl3·6H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 224, FeCl3",
+          "text": "20: 5.68",
+          "note": "read from the scan. The table gives ± 5%. At 37 °C the crystals melt",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 4.5], [10, 5.08], [20, 5.68], [30, 6.6], [35, 7.54], [37, 9.25]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 337, ferric chloride",
+          "text": "20: 91.85",
+          "note": "read from the scan. Measured by Roozeboom. The table writes Fe2Cl6·12H2O",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 74.39], [20, 91.85], [30, 106.8], [37, 150.0]]
+        }
+      ]
+    },
+    {
+      "solid": "2FeCl3·5H2O",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 337, ferric chloride",
+          "text": "35: 281.6",
+          "note": "read from the scan. Measured by Roozeboom. For this solid the ICT (volume 4, page 224) give moles per 1000 g of water, which our program cannot compare for a formula with half a water. They read 50 °C: 19.48",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[35, 281.6], [50, 315.2], [55, 344.8]]
+        }
+      ]
+    },
+    {
+      "solid": "FeCl3·2H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 224, FeCl3",
+          "text": "55: 22.5",
+          "note": "read from the scan. The table gives ± 5%. At 73.5 °C the crystals melt",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[55, 22.5], [60, 22.9], [70, 24.6], [73.5, 27.8]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 337, ferric chloride",
+          "text": "55: 365.9",
+          "note": "read from the scan. Measured by Roozeboom. The table writes Fe2Cl6·4H2O",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[55, 365.9], [60, 372.8], [69, 387.7], [73.5, 450.2]]
+        }
+      ]
+    },
+    {
+      "solid": "FeCl3",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 224, FeCl3",
+          "text": "66: 32.2",
+          "note": "read from the scan. The table gives ± 5%",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[66, 32.2], [70, 32.5], [80, 32.6], [90, 32.8], [100, 33.1]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 337, ferric chloride",
+          "text": "66: 525.9",
+          "note": "read from the scan. Measured by Roozeboom",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[66, 525.9], [75, 511.4], [80, 525.9], [100, 535.8]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24380, Physical Description",
+          "text": "BLACK-TO-BROWN HYGROSCOPIC CRYSTALS.",
+          "colour": "black"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24380, Color/Form",
+          "text": "Hexagonal red by transmitted light, green by reflected light; sometimes appears brownish-black; dark leaflets or plates.",
+          "colour": "black"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 604",
+          "text": "dark-green crystals with a metallic lustre",
+          "note": "The crystals look green in reflected light and dark red against the light",
+          "colour": "green"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

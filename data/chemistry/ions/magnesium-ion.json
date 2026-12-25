@@ -1,0 +1,113 @@
+{
+  "id": "magnesium-ion",
+  "names": {
+    "iupac": "magnesium(2+)",
+    "en": "Magnesium ion",
+    "vi": "Ion magie",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Mg+2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Mg+2 (aq)",
+          "text": "Mg+2 aq -467.0",
+          "value": -467.0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-6",
+          "place": "table 93(1), printed page 9, Mg+2, aq",
+          "text": "-111.58 | -108.7 | -33.0",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -111.58,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Mg+2 (aqueous ion), printed page 8",
+          "text": "-137.0 | -467.0 | -455.4",
+          "origin": "codata-key",
+          "value": -455.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-6",
+          "place": "table 93(1), printed page 9, Mg+2, aq",
+          "text": "-111.58 | -108.7 | -33.0",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -108.7,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Mg+2 (aq)",
+          "text": "± 0.6 | -137",
+          "value": -137,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-6",
+          "place": "table 93(1), printed page 9, Mg+2, aq",
+          "text": "-111.58 | -108.7 | -33.0",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -33.0,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 768",
+          "text": "is colorless and bivalent",
+          "note": "About the magnesium ion.",
+          "colour": "colourless"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 562",
+          "text": "This is colourless, and can be detected",
+          "note": "About \"magnesion\", the magnesium ion.",
+          "colour": "colourless"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "The colourless ions include Cl′, I′, Br′; CyS′, NO3′; PO4‴; ClO3′; K·; Na·; Ca··; Mg··; Fe···; Pb··; SO4″; etc.",
+          "note": "Words read from the scan.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

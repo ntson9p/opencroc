@@ -1,0 +1,81 @@
+{
+  "id": "lead-ii-hydrolysis-3",
+  "equation": "Pb+2(aq) + 3 H2O(l) = Pb(OH)3-(aq) + 3 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 623 (source: NIST46.3)",
+          "text": "Pb+2 + 3 H2O = Pb(OH)3- + 3 H+ log_k -28.091",
+          "value": -28.091,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1126",
+          "text": "Pb+2 + 3 H2O = Pb(OH)3- + 3 H+ log_k -28.06",
+          "value": -28.06,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 914",
+          "text": "Pb+2 + 3 H2O = Pb(OH)3- + 3 H+ -log_k -28.06",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -28.06,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 6515",
+          "text": "3 H2O + Pb+2 = Pb(OH)3- + 3 H+ -llnl_gamma 4 log_k -28.0852",
+          "value": -28.0852,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5860",
+          "text": "Pb+2 - 3 H+ + 3 H2O = Pb(OH)3- log_k -27.2 #01PER/HEF",
+          "value": -27.2,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4122",
+          "text": "1.000Pb+2 + 2.000H2O = HPbO2- + 3.000H+ -llnl_gamma 3.6 log_k -27.202",
+          "origin": "phreeqc-sit",
+          "note": "The file writes HPbO2-, which is Pb(OH)3- without one H2O. Same number as sit.dat, so it counts as the same source.",
+          "value": -27.202,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5861",
+          "text": "Pb+2 - 3 H+ + 3 H2O = Pb(OH)3- log_k -27.2 #01PER/HEF delta_h 130.485 #kJ/mol",
+          "value": 130.485,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4123",
+          "text": "1.000Pb+2 + 2.000H2O = HPbO2- + 3.000H+ -llnl_gamma 3.6 log_k -27.202 delta_h 130.486 #kJ/mol #Internal calculation",
+          "origin": "phreeqc-sit",
+          "note": "The file writes HPbO2-, which is Pb(OH)3- without one H2O. Same number as sit.dat, so it counts as the same source.",
+          "value": 130.486,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

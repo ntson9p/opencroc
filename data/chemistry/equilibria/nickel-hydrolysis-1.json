@@ -1,0 +1,75 @@
+{
+  "id": "nickel-hydrolysis-1",
+  "equation": "Ni+2(aq) + H2O(l) = NiOH+(aq) + H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 895 (source: NIST46.3)",
+          "text": "Ni+2 + H2O = NiOH+ + H+ log_k -9.897",
+          "value": -9.897,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1180",
+          "text": "Ni+2 + H2O = NiOH+ + H+ log_k -9.86",
+          "value": -9.86,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5230",
+          "text": "Ni+2 - H+ + H2O = Ni(OH)+ log_k -9.54 #05GAM/BUG",
+          "value": -9.54,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5234",
+          "text": "1.000Ni+2 + 1.000H2O = NiOH+ + 1.000H+ -llnl_gamma 4.1 log_k -9.501",
+          "value": -9.501,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 896 (source: NIST46.3)",
+          "text": "Ni+2 + H2O = NiOH+ + H+ log_k -9.897 delta_h 51.81 kJ",
+          "value": 51.81,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1181",
+          "text": "Ni+2 + H2O = NiOH+ + H+ log_k -9.86 delta_h 12.42 kcal",
+          "value": 12.42,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5231",
+          "text": "Ni+2 - H+ + H2O = Ni(OH)+ log_k -9.54 #05GAM/BUG delta_h 53.8 #kJ/mol 05GAM/BUG",
+          "value": 53.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5235",
+          "text": "1.000Ni+2 + 1.000H2O = NiOH+ + 1.000H+ -llnl_gamma 4.1 log_k -9.501 delta_h 35.577 #kJ/mol #Internal calculation",
+          "value": 35.577,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

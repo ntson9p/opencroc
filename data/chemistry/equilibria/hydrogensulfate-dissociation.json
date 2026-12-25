@@ -1,0 +1,137 @@
+{
+  "id": "hydrogensulfate-dissociation",
+  "equation": "HSO4-(aq) = H+(aq) + SO4-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2961 (source: NIST46.3)",
+          "text": "H+ + SO4-2 = HSO4- log_k 1.99",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -1.99,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 522",
+          "text": "H+ + SO4-2 = HSO4- log_k 1.988",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -1.988,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 262",
+          "text": "SO4-2 + H+ = HSO4- -log_k 1.988; -delta_h 3.85 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -1.988,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 4601",
+          "text": "SO4-2 + H+ = HSO4- -llnl_gamma 4 log_k 1.9791",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -1.9791,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4018",
+          "text": "H+ + SO4-2 = H(SO4)- log_k 1.98",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -1.98,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4212",
+          "text": "1.000SO4-2 + 1.000H+ = HSO4- -llnl_gamma 3.6 log_k 1.982",
+          "origin": "phreeqc-sit",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as sit.dat, so it counts as the same source.",
+          "value": -1.982,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "SOLUTION_SPECIES, line 147",
+          "text": "SO4-2 + H+ = HSO4- -log_k 1.988; -delta_h 3.85 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -1.988,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2962 (source: NIST46.3)",
+          "text": "H+ + SO4-2 = HSO4- log_k 1.99 delta_h 22 kJ",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -22,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 523",
+          "text": "H+ + SO4-2 = HSO4- log_k 1.988 delta_h 3.85 kcal",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -3.85,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 262",
+          "text": "SO4-2 + H+ = HSO4- -log_k 1.988; -delta_h 3.85 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -3.85,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 4602",
+          "text": "SO4-2 + H+ = HSO4- -llnl_gamma 4 log_k 1.9791 -delta_H 20.5016 kJ/mol # Calculated enthalpy of reaction HSO4-",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -20.5016,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4019",
+          "text": "H+ + SO4-2 = H(SO4)- log_k 1.98 delta_h 22.44 #kJ/mol",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -22.44,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4213",
+          "text": "1.000SO4-2 + 1.000H+ = HSO4- -llnl_gamma 3.6 log_k 1.982 delta_h 22.440 #kJ/mol #04chi",
+          "origin": "phreeqc-sit",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as sit.dat, so it counts as the same source.",
+          "value": -22.44,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "SOLUTION_SPECIES, line 147",
+          "text": "SO4-2 + H+ = HSO4- -log_k 1.988; -delta_h 3.85 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -3.85,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

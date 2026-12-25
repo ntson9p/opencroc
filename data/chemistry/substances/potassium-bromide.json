@@ -1,0 +1,238 @@
+{
+  "id": "potassium-bromide",
+  "names": {
+    "iupac": "potassium bromide",
+    "en": "Potassium bromide",
+    "vi": "Kali bromua"
+  },
+  "formula": "KBr",
+  "cas": "7758-02-3",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, KBr, volume",
+          "text": "43.28",
+          "value": 43.28,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 154, KBr",
+          "text": "2.75",
+          "note": "read from the scan",
+          "value": 2.75,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 253877, Density",
+          "text": "2.75 at 77 °F (NTP, 1992)",
+          "value": 2.75,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 253877, Density",
+          "text": "2.74 g/cu cm at 25 °C",
+          "value": 2.74,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 804, table 93-2, KBr",
+          "text": "735",
+          "note": "read from the scan",
+          "value": 735,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 154, KBr",
+          "text": "730",
+          "note": "read from the scan",
+          "value": 730,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 253877, Melting Point",
+          "text": "1346 °F (NTP, 1992)",
+          "value": 1346,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 253877, Melting Point",
+          "text": "730 °C",
+          "value": 730,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 804, table 93-2, KBr",
+          "text": "1383",
+          "note": "read from the scan",
+          "value": 1383,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-3",
+          "place": "page 214, KBr",
+          "text": "1381",
+          "note": "read from the scan",
+          "value": 1381,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 253877, Boiling Point",
+          "text": "2615 °F at 760 mmHg (NTP, 1992)",
+          "value": 2615,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 253877, Boiling Point",
+          "text": "1435 °C",
+          "value": 1435,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, KBr",
+          "text": "-393.8",
+          "value": -393.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 58, KBr",
+          "text": "-94.120",
+          "value": -94.12,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 204, KBr",
+          "text": "393.5",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -393.5,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "KBr",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 239, KBr",
+          "text": "20: 5.42",
+          "note": "read from the scan. The table gives ± 1%. Straight line from 40 to 100 °C",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 4.49], [10, 4.97], [20, 5.42], [30, 5.88], [40, 6.31], [100, 8.84]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 504, potassium bromide",
+          "text": "20: 65.2",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 53.5],
+            [5, 56.5],
+            [10, 59.5],
+            [15, 62.5],
+            [20, 65.2],
+            [25, 67.7],
+            [30, 70.6],
+            [40, 75.5],
+            [50, 80.2],
+            [60, 85.5],
+            [70, 90.0],
+            [80, 95.0],
+            [90, 99.2],
+            [100, 104.0]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 253877, Solubility",
+          "text": "In water, 67.8 g/100 g at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[25, 67.8]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 253877, Physical Description",
+          "text": "Potassium bromide appears as odorless colorless crystals or white crystalline powder",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 253877, Color/Form",
+          "text": "Colorless crystals or white granules or powder",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 253877, Color/Form",
+          "text": "Colorless cubic crystals",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

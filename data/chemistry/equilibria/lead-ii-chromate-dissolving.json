@@ -1,0 +1,79 @@
+{
+  "id": "lead-ii-chromate-dissolving",
+  "equation": "PbCrO4(s) = Pb+2(aq) + CrO4-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, PbCrO4, line 12005",
+          "text": "PbCrO4 PbCrO4 = Pb+2 + CrO4-2 log_k -12.6",
+          "value": -12.6,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Crocoite, line 11794",
+          "text": "Crocoite PbCrO4 = CrO4-2 + Pb+2 log_k -12.7177",
+          "value": -12.7177,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Crocoite, line 9842",
+          "text": "Crocoite PbCrO4 = Pb+2 + CrO4-2 log_k -12.55 #42KOL/PER",
+          "value": -12.55,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Crocoite, line 8685",
+          "text": "Crocoite PbCrO4 = 1.000CrO4-2 + 1.000Pb+2 log_k -12.550",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": -12.55,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, PbCrO4, line 12006",
+          "text": "PbCrO4 PbCrO4 = Pb+2 + CrO4-2 log_k -12.6 delta_h 44.18 kJ",
+          "value": 44.18,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Crocoite, line 11795",
+          "text": "Crocoite PbCrO4 = CrO4-2 + Pb+2 log_k -12.7177 -delta_H 48.6181 kJ/mol # Calculated enthalpy of reaction Crocoite",
+          "value": 48.6181,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Crocoite, line 9843",
+          "text": "Crocoite PbCrO4 = Pb+2 + CrO4-2 log_k -12.55 #42KOL/PER delta_h 48.94 #kJ/mol",
+          "value": 48.94,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Crocoite, line 8686",
+          "text": "Crocoite PbCrO4 = 1.000CrO4-2 + 1.000Pb+2 log_k -12.550 delta_h 48.940 #kJ/mol #76del/hep",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 48.94,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

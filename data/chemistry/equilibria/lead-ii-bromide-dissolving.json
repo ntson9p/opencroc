@@ -1,0 +1,61 @@
+{
+  "id": "lead-ii-bromide-dissolving",
+  "equation": "PbBr2(s) = Pb+2(aq) + 2 Br-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, PbBr2 465, line 3123",
+          "text": "PbBr2 465 PbBr2 = Pb+2 + 2 Br- log_k -5.18",
+          "value": -5.18,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, PbBr2, line 11489",
+          "text": "PbBr2 PbBr2 = Pb+2 + 2 Br- log_k -5.3",
+          "value": -5.3,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, PbBr2, line 14659",
+          "text": "PbBr2 PbBr2 = Pb+2 + 2 Br- log_k -5.2413",
+          "value": -5.2413,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, PbBr2 465, line 3124",
+          "text": "PbBr2 465 PbBr2 = Pb+2 + 2 Br- log_k -5.18 delta_h 8.1 kcal",
+          "value": 8.1,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, PbBr2, line 11490",
+          "text": "PbBr2 PbBr2 = Pb+2 + 2 Br- log_k -5.3 delta_h 35.499 kJ",
+          "value": 35.499,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, PbBr2, line 14660",
+          "text": "PbBr2 PbBr2 = Pb+2 + 2 Br- log_k -5.2413 -delta_H 36.3838 kJ/mol # Calculated enthalpy of reaction PbBr2",
+          "value": 36.3838,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

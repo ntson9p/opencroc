@@ -1,0 +1,219 @@
+{
+  "id": "barium-hydroxide-octahydrate",
+  "names": {
+    "iupac": "barium hydroxide octahydrate",
+    "en": "Barium hydroxide octahydrate",
+    "vi": "Bari hiđroxit ngậm 8 nước"
+  },
+  "formula": "Ba(OH)2·8H2O",
+  "cas": "12230-71-6",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 147, Ba(OH)2·8H2O",
+          "text": "2.13",
+          "note": "read from the scan",
+          "value": 2.13,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 6093286, Other Experimental Properties",
+          "text": "Colorless monoclinic crystals; density: 2.18 g/cu cm",
+          "value": 2.18,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 147, Ba(OH)2·8H2O",
+          "text": "77.9",
+          "note": "read from the scan",
+          "value": 77.9,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 6093286, Other Experimental Properties",
+          "text": "Transparent crystals or white masses; MP: 78 °C",
+          "value": 78,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 6093286, Other Experimental Properties",
+          "text": "MP: 78 °C, losing its water of crystallization /Barium hydroxide, octahydrate/",
+          "value": 78,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 79, Ba(OH)2·8H2O",
+          "text": "-798.8",
+          "note": "read from the scan",
+          "value": -798.8,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 198, Ba(OH)2·8H2O",
+          "text": "3344",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -3344,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "Ba(OH)2:8H2O, enthalpy of formation",
+          "text": "Enthalpy of formation: -3340.59 kJ/mol",
+          "value": -3340.59,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Ba(OH)2·8H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 232, Ba(OH)2",
+          "text": "20: 0.233",
+          "note": "read from the scan. The table gives ± 2%. At 78 °C the solid changes",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 0.099],
+            [5, 0.125],
+            [10, 0.158],
+            [15, 0.193],
+            [20, 0.233],
+            [25, 0.275],
+            [30, 0.33],
+            [40, 0.48],
+            [50, 0.76],
+            [60, 1.24],
+            [65, 1.58],
+            [70, 2.24]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 113, barium hydroxide",
+          "text": "20: 3.89",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 1.67],
+            [5, 1.95],
+            [10, 2.48],
+            [15, 3.23],
+            [20, 3.89],
+            [25, 4.68],
+            [30, 5.59],
+            [40, 8.22],
+            [50, 13.12],
+            [60, 20.94],
+            [75, 63.51]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 6093286, Solubility",
+          "text": "4.91 g/100 g water at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[25, 4.91]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 6093286, Solubility",
+          "text": "1.65%, 0 °C",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[0, 1.65]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 6093286, Solubility",
+          "text": "3.74%, 20 °C",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[20, 3.74]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 6093286, Solubility",
+          "text": "7.60%, 40 °C",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[40, 7.6]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 6093286, Solubility",
+          "text": "17.32%, 60 °C",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[60, 17.32]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 6093286, Other Experimental Properties",
+          "text": "Colorless monoclinic crystals; density: 2.18 g/cu cm",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 6093286, Other Experimental Properties",
+          "text": "Transparent crystals or white masses; MP: 78 °C",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "hazards",
+      "why": "Annex VI has no entry for barium hydroxide (CAS 17194-00-2, 12230-71-6). It has one for barium salts (056-002-00-7: H332, H302), and it is not clear whether a hydroxide counts as a salt. The entry also says nothing about burns. An expert must decide"
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,95 @@
+{
+  "id": "lithium-ion",
+  "names": {
+    "iupac": "lithium(1+)",
+    "en": "Lithium ion",
+    "vi": "Ion liti",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Li+",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Li+ (aq)",
+          "text": "Li+ aq -278.47",
+          "value": -278.47,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "place": "table 98, printed page 13, Li+, aq",
+          "text": "-66.56 | -70.10 | 3.2",
+          "origin": "nbs",
+          "value": -66.56,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Li+ (aqueous ion), printed page 7",
+          "text": "12.24 | -278.5 | -292.9",
+          "origin": "codata-key",
+          "value": -292.9,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "place": "table 98, printed page 13, Li+, aq",
+          "text": "-66.56 | -70.10 | 3.2",
+          "origin": "nbs",
+          "value": -70.1,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Li+ (aq)",
+          "text": "± 0.08 | 12.24",
+          "value": 12.24,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-8",
+          "place": "table 98, printed page 13, Li+, aq",
+          "text": "-66.56 | -70.10 | 3.2",
+          "origin": "nbs",
+          "value": 3.2,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "page 529",
+          "text": "lithium forms a univalent, colourless ion",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

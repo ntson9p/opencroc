@@ -1,0 +1,124 @@
+{
+  "id": "barium-sulfate-dissolving",
+  "equation": "BaSO4(s) = Ba+2(aq) + SO4-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Barite 144, line 2287",
+          "text": "Barite 144 BaSO4 = Ba+2 + SO4-2 log_k -9.97",
+          "value": -9.97,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Barite, line 1026",
+          "text": "Barite BaSO4 = Ba+2 + SO4-2 -log_k -9.88; -delta_h 19.3",
+          "value": -9.88,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Barite, line 11981",
+          "text": "Barite BaSO4 = Ba+2 + SO4-2 log_k -9.98",
+          "value": -9.98,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Barite, line 10469",
+          "text": "Barite BaSO4 = Ba+2 + SO4-2 log_k -9.9711",
+          "value": -9.9711,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Barite, line 8659",
+          "text": "Barite Ba(SO4) = Ba+2 + SO4-2 log_k -9.97 #85LAN/MEL in 90NOR/PLU; Uncertainty to include available data.",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -9.97,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Barite, line 7624",
+          "text": "Barite BaSO4 = 1.000Ba+2 + 1.000SO4-2 log_k -10.051",
+          "value": -10.051,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "PHASES, Barite, line 239",
+          "text": "Barite BaSO4 = Ba+2 + SO4-2 log_k -9.97; delta_h 6.35 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -9.97,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Barite 144, line 2288",
+          "text": "Barite 144 BaSO4 = Ba+2 + SO4-2 log_k -9.97 delta_h 6.35 kcal",
+          "value": 6.35,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Barite, line 1026",
+          "text": "Barite BaSO4 = Ba+2 + SO4-2 -log_k -9.88; -delta_h 19.3",
+          "note": "No unit is printed; PHREEQC then means kJ/mol.",
+          "value": 19.3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Barite, line 11982",
+          "text": "Barite BaSO4 = Ba+2 + SO4-2 log_k -9.98 delta_h 23 kJ",
+          "value": 23,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Barite, line 10470",
+          "text": "Barite BaSO4 = Ba+2 + SO4-2 log_k -9.9711 -delta_H 25.9408 kJ/mol # Calculated enthalpy of reaction Barite",
+          "value": 25.9408,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Barite, line 8660",
+          "text": "Barite Ba(SO4) = Ba+2 + SO4-2 log_k -9.97 #85LAN/MEL in 90NOR/PLU; Uncertainty to include available data. delta_h 26.46 #kJ/mol 85LAN/MEL in 90NOR/PLU",
+          "value": 26.46,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Barite, line 7625",
+          "text": "Barite BaSO4 = 1.000Ba+2 + 1.000SO4-2 log_k -10.051 delta_h 26.335 #kJ/mol #Internal calculation",
+          "value": 26.335,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "PHASES, Barite, line 239",
+          "text": "Barite BaSO4 = Ba+2 + SO4-2 log_k -9.97; delta_h 6.35 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 6.35,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

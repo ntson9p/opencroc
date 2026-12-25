@@ -1,0 +1,90 @@
+{
+  "id": "aluminium-chloride-hexahydrate",
+  "names": {
+    "iupac": "aluminium chloride hexahydrate",
+    "en": "Aluminium chloride hexahydrate",
+    "vi": "Nhôm clorua ngậm 6 nước",
+    "alsoEn": ["aluminum chloride hexahydrate"]
+  },
+  "formula": "AlCl3·6H2O",
+  "cas": "7784-13-6",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-circular-539-7",
+          "place": "page 3, aluminum chloride hexahydrate",
+          "text": "1.666 at 25° C",
+          "note": "read from the scan. Calculated from the X-ray pattern",
+          "value": 1.666,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 210, table 29(4), AlCl3·6H2O",
+          "text": "-643.3",
+          "note": "read from the scan",
+          "value": -643.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 194, AlCl3·6H2O",
+          "text": "2686",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -2686,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "AlCl3·6H2O",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 25, aluminium chloride",
+          "text": "15: 41.13",
+          "note": "read from the scan. One old measurement (Gerlach 1869) that nobody confirms. It is not certain that the solution was saturated",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[15, 41.13]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "nbs-circular-539-7",
+          "place": "page 3, aluminum chloride hexahydrate",
+          "text": "The sample is colorless and optically negative",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "decomposition",
+      "why": "Books agree that it breaks up into water, hydrogen chloride and aluminium oxide without melting, but none gives a temperature. We looked in ICT volume 1, NBS Circular 500, PubChem CID 24564 and 24012"
+    }
+  ],
+  "reviewedBy": []
+}

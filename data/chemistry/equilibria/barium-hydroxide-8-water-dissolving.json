@@ -1,0 +1,61 @@
+{
+  "id": "barium-hydroxide-8-water-dissolving",
+  "equation": "Ba(OH)2·8H2O(s) + 2 H+(aq) = Ba+2(aq) + 10 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ba(OH)2:8H2O, line 11121",
+          "text": "Ba(OH)2:8H2O Ba(OH)2:8H2O + 2 H+ = Ba+2 + 10 H2O log_k 24.394",
+          "value": 24.394,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Ba(OH)2:8H2O, line 10289",
+          "text": "Ba(OH)2:8H2O Ba(OH)2:8H2O + 2 H+ = Ba+2 + 10 H2O log_k 24.4911",
+          "value": 24.4911,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Ba(OH)2:8H2O(cr), line 8589",
+          "text": "Ba(OH)2:8H2O(cr) Ba(OH)2:8H2O = Ba+2 - 2 H+ + 10 H2O log_k 23.87",
+          "value": 23.87,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ba(OH)2:8H2O, line 11122",
+          "text": "Ba(OH)2:8H2O Ba(OH)2:8H2O + 2 H+ = Ba+2 + 10 H2O log_k 24.394 delta_h -54.32 kJ",
+          "value": -54.32,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Ba(OH)2:8H2O, line 10290",
+          "text": "Ba(OH)2:8H2O Ba(OH)2:8H2O + 2 H+ = Ba+2 + 10 H2O log_k 24.4911 -delta_H -55.4363 kJ/mol # Calculated enthalpy of reaction Ba(OH)2:8H2O",
+          "value": -55.4363,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Ba(OH)2:8H2O(cr), line 8590",
+          "text": "Ba(OH)2:8H2O(cr) Ba(OH)2:8H2O = Ba+2 - 2 H+ + 10 H2O log_k 23.87 delta_h -52.506 #kJ/mol",
+          "value": -52.506,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

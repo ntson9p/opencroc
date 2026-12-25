@@ -1,0 +1,77 @@
+{
+  "id": "copper-ii-hydroxide-dissolving",
+  "equation": "Cu(OH)2(s) + 2 H+(aq) = Cu+2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Cu(OH)2 234, line 2460",
+          "text": "Cu(OH)2 234 Cu(OH)2 + 2 H+ = Cu+2 + 2 H2O log_k 8.64",
+          "value": 8.64,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Cu(OH)2, line 10961",
+          "text": "Cu(OH)2 Cu(OH)2 + 2 H+ = Cu+2 + 2 H2O log_k 8.674",
+          "value": 8.674,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Cu(OH)2(s), line 9954",
+          "text": "Cu(OH)2(s) Cu(OH)2 = Cu+2 - 2 H+ + 2 H2O log_k 8.64 #97BEV/PUI",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 8.64,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Cu(OH)2, line 8725",
+          "text": "Cu(OH)2 Cu(OH)2 + 2.000H+ = 1.000Cu+2 + 2.000H2O log_k 8.672",
+          "value": 8.672,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Cu(OH)2 234, line 2461",
+          "text": "Cu(OH)2 234 Cu(OH)2 + 2 H+ = Cu+2 + 2 H2O log_k 8.64 delta_h -15.25 kcal",
+          "value": -15.25,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Cu(OH)2, line 10962",
+          "text": "Cu(OH)2 Cu(OH)2 + 2 H+ = Cu+2 + 2 H2O log_k 8.674 delta_h -56.42 kJ",
+          "value": -56.42,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Cu(OH)2(s), line 9955",
+          "text": "Cu(OH)2(s) Cu(OH)2 = Cu+2 - 2 H+ + 2 H2O log_k 8.64 #97BEV/PUI delta_h -62.764 #kJ/mol",
+          "value": -62.764,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Cu(OH)2, line 8726",
+          "text": "Cu(OH)2 Cu(OH)2 + 2.000H+ = 1.000Cu+2 + 2.000H2O log_k 8.672 delta_h -62.658 #kJ/mol #Internal calculation",
+          "value": -62.658,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

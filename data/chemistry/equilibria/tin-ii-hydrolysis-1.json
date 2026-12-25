@@ -1,0 +1,61 @@
+{
+  "id": "tin-ii-hydrolysis-1",
+  "equation": "Sn+2(aq) + H2O(l) = SnOH+(aq) + H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 7837",
+          "text": "Sn+2 + H2O = SnOH+ + H+ -llnl_gamma 4 log_k -3.9851",
+          "value": -3.9851,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 6955",
+          "text": "Sn+2 - H+ + H2O = Sn(OH)+ log_k -3.53 #12GAM/GAJ",
+          "value": -3.53,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 6331",
+          "text": "1.000Sn+2 + 1.000H2O = SnOH+ + 1.000H+ -llnl_gamma 4.1 log_k -3.408",
+          "value": -3.408,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 7838",
+          "text": "Sn+2 + H2O = SnOH+ + H+ -llnl_gamma 4 log_k -3.9851 -delta_H 21.2045 kJ/mol # Calculated enthalpy of reaction SnOH+",
+          "value": 21.2045,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 6956",
+          "text": "Sn+2 - H+ + H2O = Sn(OH)+ log_k -3.53 #12GAM/GAJ delta_h 18.611 #kJ/mol",
+          "value": 18.611,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 6332",
+          "text": "1.000Sn+2 + 1.000H2O = SnOH+ + 1.000H+ -llnl_gamma 4.1 log_k -3.408 delta_h 27.532 #kJ/mol #97asho/sas",
+          "value": 27.532,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

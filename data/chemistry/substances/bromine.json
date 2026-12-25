@@ -1,0 +1,309 @@
+{
+  "id": "bromine",
+  "names": {
+    "iupac": "bromine",
+    "en": "Bromine",
+    "vi": "Brom",
+    "alsoEn": ["dibromine"],
+    "alsoVi": []
+  },
+  "formula": "Br2",
+  "cas": "7726-95-6",
+  "roomState": "liquid",
+  "values": [
+    {
+      "property": "density",
+      "state": "liquid",
+      "celsius": 20,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 102, Br, liquid",
+          "text": "3.119",
+          "note": "read from the scan. at 20 °C",
+          "value": 3.119,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 24408, Density",
+          "text": "3.12",
+          "value": 3.12,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24408, Density",
+          "text": "3.1023 at 25 °C/4 °C",
+          "value": 3.1023,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24408, Density",
+          "text": "Relative density (water = 1): 3.1",
+          "value": 3.1,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, bromine, volume",
+          "text": "152.20 54.58 0.0",
+          "note": "at 25 °C. This means 2.93 g/cm3, 6 % less than all other sources; probably a mistake in the bulletin",
+          "value": 54.58,
+          "unit": "cm3/mol"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 75, bromine",
+          "text": "Melting T 265.9 K",
+          "value": 265.9,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24408, Melting Point",
+          "text": "-7.2 °C",
+          "value": -7.2,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 24408, Melting Point",
+          "text": "19 °F",
+          "value": 19,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 103, Br",
+          "text": "-7.2",
+          "note": "read from the scan",
+          "value": -7.2,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 75, bromine",
+          "text": "boiling point 332.5 K",
+          "value": 332.5,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24408, Boiling Point",
+          "text": "58.8 °C",
+          "value": 58.8,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 24408, Boiling Point",
+          "text": "139 °F",
+          "value": 139,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Br, boiling",
+          "text": "58.78",
+          "note": "read from the scan",
+          "value": 58.78,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "liquid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, bromine",
+          "text": "Br 2 l 0 152.21",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, bromine, enthalpy",
+          "text": "0.0",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Br2",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 158, bromine, Winkler",
+          "text": "0: 4.17",
+          "note": "read from the scan. The next column, from Roozeboom, Dancer and Dietze, is lower above 10 °C: 3.20 at 20 °C, 3.17 at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 4.17],
+            [5, 3.92],
+            [10, 3.74],
+            [15, 3.65],
+            [20, 3.58],
+            [25, 3.48],
+            [30, 3.44],
+            [40, 3.45],
+            [50, 3.52]
+          ]
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 261",
+          "text": "100 grams of water dissolve 4'3 grams of bromine at 0°, and 3-2 grams at 20°",
+          "note": "the recognised text writes decimal points as ' and -",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 4.3], [20, 3.2]]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24408, Solubility",
+          "text": "Solubility in water, g/100ml at 20 °C: 4.0",
+          "note": "hsdb quotes 33.6 g/L at 25 °C (Kirk-Othmer), which agrees with the first curve",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[20, 4.0]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "liquid",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 24408, Physical Description",
+          "text": "Dark reddish-brown, fuming liquid with suffocating, irritating fumes.",
+          "colour": "red-brown"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24408, Color/Form",
+          "text": "Dark reddish-brown, volatile, mobile diatomic liquid; vaporizes at room temperature",
+          "colour": "red-brown"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 261",
+          "text": "bromine is a heavy mobile reddish-brown liquid",
+          "colour": "red-brown"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 24408, Color/Form",
+          "text": "Dense, dark red, mobile liquid",
+          "note": "a dark red that others call red-brown",
+          "colour": "red"
+        }
+      ]
+    },
+    {
+      "state": "gas",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "page 261",
+          "text": "gives off a dark reddish-brown vapour at ordinary temperatures",
+          "colour": "red-brown"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 252",
+          "text": "the brown-yellow vapour produced remains at the bottom",
+          "note": "in thin layers",
+          "colour": "brown"
+        },
+        {
+          "source": "smith-1922",
+          "place": "page 270",
+          "text": "forming a deep-red vapor",
+          "note": "the vapour of boiling bromine",
+          "colour": "red"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 24408, Color/Form",
+          "text": "vaporizes readily at room temperature to give a red vapor",
+          "colour": "red"
+        }
+      ]
+    },
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "page 253",
+          "text": "Bromine dissolves in water, forming a yellow to brown coloured liquid",
+          "note": "yellow if weak, brown if strong",
+          "colour": "orange"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "suffocating, irritating",
+      "vi": "ngạt, gây kích ứng"
+    },
+    "from": [
+      {
+        "source": "niosh",
+        "place": "PubChem CID 24408, Physical Description",
+        "text": "Dark reddish-brown, fuming liquid with suffocating, irritating fumes."
+      },
+      {
+        "source": "hsdb",
+        "origin": "merck-index",
+        "place": "PubChem CID 24408, Odor",
+        "text": "Suffocating odor"
+      }
+    ]
+  },
+  "hazards": [
+    {
+      "applies": "liquid",
+      "pictograms": ["GHS06", "GHS05", "GHS09"],
+      "statements": ["H330", "H314", "H400"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 035-001-00-5",
+          "text": "7726-95-6 Acute Tox. 2 * H330 GHS06 H330"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

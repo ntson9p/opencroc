@@ -1,0 +1,63 @@
+{
+  "id": "silver-hydrolysis-1",
+  "equation": "Ag+(aq) + H2O(l) = AgOH(aq) + H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 879 (source: NIST46.3)",
+          "text": "Ag+ + H2O = AgOH + H+ log_k -11.997",
+          "value": -11.997,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1245",
+          "text": "Ag+ + H2O = AgOH + H+ log_k -12",
+          "value": -12,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1455",
+          "text": "Ag+ - H+ + H2O = Ag(OH) log_k -12 #76BAE/MES",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -12,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1377",
+          "text": "1.000Ag+ + 1.000H2O = AgOH + 1.000H+ -llnl_gamma 3.4 log_k -11.899",
+          "value": -11.899,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1456",
+          "text": "Ag+ - H+ + H2O = Ag(OH) log_k -12 #76BAE/MES delta_h 47.198 #kJ/mol",
+          "value": 47.198,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1378",
+          "text": "1.000Ag+ + 1.000H2O = AgOH + 1.000H+ -llnl_gamma 3.4 log_k -11.899 delta_h 49.628 #kJ/mol #01aki/zot",
+          "value": 49.628,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,143 @@
+{
+  "id": "magnesium-chloride-hexahydrate",
+  "names": {
+    "iupac": "magnesium chloride hexahydrate",
+    "en": "Magnesium chloride hexahydrate",
+    "vi": "Magie clorua ngậm 6 nước",
+    "alsoEn": ["bischofite"]
+  },
+  "formula": "MgCl2·6H2O",
+  "cas": "7791-18-6",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-monograph-25-11",
+          "place": "page 37, magnesium chloride hydrate",
+          "text": "1.585",
+          "note": "read from the scan. Calculated from the X-ray pattern",
+          "value": 1.585,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 141, MgCl2·6H2O",
+          "text": "1.56",
+          "note": "read from the scan",
+          "value": 1.56,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 772, table 86-1, MgCl2·6H2O",
+          "text": "117",
+          "note": "read from the scan",
+          "value": 117,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 141, MgCl2·6H2O",
+          "text": "118 d.",
+          "note": "read from the scan. “d.” means that it breaks up",
+          "value": 118,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 12, MgCl2·6H2O",
+          "text": "-597.28",
+          "note": "read from the scan",
+          "value": -597.28,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 195, MgCl2·6H2O",
+          "text": "2495.8",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -2495.8,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "MgCl2·6H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 228, MgCl2",
+          "text": "20: 5.76",
+          "note": "read from the scan. The table gives ± 2%. Straight line from 20 to 60 °C",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 5.5], [20, 5.76], [60, 6.39], [80, 6.82], [100, 7.59]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 387, magnesium chloride",
+          "text": "20: 54.5",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 52.8],
+            [10, 53.5],
+            [20, 54.5],
+            [25, 56.7],
+            [40, 57.5],
+            [60, 61.0],
+            [80, 66.0],
+            [100, 73.0]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 5360315, Solubility",
+          "text": "In water, 54.6 g/100 g @ 20 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[20, 54.6]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "nbs-monograph-25-11",
+          "place": "page 37, magnesium chloride hydrate",
+          "text": "Colorless",
+          "note": "read from the scan",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

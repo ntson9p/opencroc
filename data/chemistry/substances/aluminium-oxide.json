@@ -1,0 +1,220 @@
+{
+  "id": "aluminium-oxide",
+  "names": {
+    "iupac": "aluminium oxide",
+    "en": "Aluminium oxide",
+    "vi": "Nhôm oxit",
+    "alsoEn": [
+      "alumina",
+      "corundum",
+      "aluminum oxide"
+    ],
+    "alsoVi": [
+      "alumina",
+      "corundum"
+    ]
+  },
+  "formula": "Al2O3",
+  "cas": "1344-28-1",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, corundum, volume",
+          "text": "25.58",
+          "value": 25.58,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 136, no. 1858, Al2O3, corundum",
+          "text": "4.00",
+          "note": "read from the scan",
+          "value": 4,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 9989226, Density",
+          "text": "3.97 g/cm³",
+          "value": 3.97,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 9989226, Density",
+          "text": "4.0",
+          "value": 4,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 9989226, Other Experimental Properties",
+          "text": "Density: 3.97 g/cu cm; Mohs' hardness: 9",
+          "note": "For corundum",
+          "value": 3.97,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 9989226, Melting Point",
+          "text": "2054 °C",
+          "value": 2054,
+          "unit": "°C"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "page 174, corundum",
+          "text": "Melting T 2345 K",
+          "value": 2345,
+          "unit": "K"
+        },
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 731, table 59-1, Al2O3",
+          "text": "2040",
+          "note": "read from the scan",
+          "value": 2040,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 136, no. 1858, Al2O3, corundum",
+          "text": "2050",
+          "note": "read from the scan",
+          "value": 2050,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 9989226, Other Experimental Properties",
+          "text": "White powder, hexagonal; MP: 2054 °C",
+          "value": 2054,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 9989226, Melting Point",
+          "text": "2030 °C",
+          "value": 2030,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 9989226, Melting Point",
+          "text": "3632 °F",
+          "value": 3632,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 9989226, Boiling Point",
+          "text": "3000 °C",
+          "value": 3000,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 9989226, Boiling Point",
+          "text": "5396 °F",
+          "value": 5396,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "sax",
+          "place": "PubChem CID 9989226, Boiling Point",
+          "text": "2977 °C",
+          "value": 2977,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, corundum",
+          "text": "-1675.7",
+          "value": -1675.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "origin": "nbs",
+          "place": "PHASES, Corundum, line 11692",
+          "text": "Enthalpy of formation: -400.5 kcal/mol",
+          "note": "The same number as in the NBS tables",
+          "value": -400.5,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 208, table 29(2), Al2O3, corundum",
+          "text": "-400.5",
+          "note": "read from the scan",
+          "value": -400.5,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 9989226, Physical Description",
+          "text": "WHITE POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 9989226, Physical Description",
+          "text": "White, odorless, crystalline powder.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 9989226, Color/Form",
+          "text": "White crystalline powder",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Insoluble in water (ICSC and NIOSH entries of PubChem CID 9989226). No measured value in ICT 4 and Seidell 1919."
+    }
+  ],
+  "reviewedBy": []
+}

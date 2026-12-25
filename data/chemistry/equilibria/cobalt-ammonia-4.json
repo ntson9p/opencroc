@@ -1,0 +1,20 @@
+{
+  "id": "cobalt-ammonia-4",
+  "equation": "Co+2(aq) + 4 NH4+(aq) = Co(NH3)4+2(aq) + 4 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3521 (source: NIST46.4)",
+          "text": "Co+2 + 4 NH4+ = Co(NH3)4+2 + 4 H+ log_k -31.446",
+          "value": -31.446,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

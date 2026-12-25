@@ -1,0 +1,207 @@
+{
+  "id": "magnesium",
+  "names": {
+    "iupac": "magnesium",
+    "en": "Magnesium",
+    "vi": "Magie",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Mg",
+  "cas": "7439-95-4",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, magnesium, volume",
+          "text": "32.67 13.996 0.0",
+          "value": 13.996,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5462224, Density",
+          "text": "1.738 @ 20 °C",
+          "note": "icsc gives the rounded value 1.7",
+          "value": 1.738,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5462224, Density",
+          "text": "1.74 at 68 °F (USCG, 1999)",
+          "value": 1.74,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, Mg",
+          "text": "1.74",
+          "note": "read from the scan. at 20 °C",
+          "value": 1.74,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 94, magnesium",
+          "text": "melting point 923 K",
+          "value": 923,
+          "unit": "K"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5462224, Melting Point",
+          "text": "649 °C",
+          "value": 649,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5462224, Melting Point",
+          "text": "651 °C",
+          "value": 651,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5462224, Melting Point",
+          "text": "1202 °F (USCG, 1999)",
+          "value": 1202,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, Mg",
+          "text": "651",
+          "note": "read from the scan",
+          "value": 651,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 94, magnesium",
+          "text": "boiling point 1366.1 K",
+          "note": "printed three times on this page; one line says 1361.1 K",
+          "value": 1366.1,
+          "unit": "K"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5462224, Boiling Point",
+          "text": "2012 °F at 760 mmHg (USCG, 1999)",
+          "value": 2012,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5462224, Boiling Point",
+          "text": "1100 °C",
+          "value": 1100,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Mg, boiling",
+          "text": "1110",
+          "note": "read from the scan. value of the 1920s, clearly different from later measurements",
+          "value": 1110,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, magnesium",
+          "text": "Mg cr 0 32.67",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, magnesium, enthalpy",
+          "text": "0.0",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5462224, Color/Form",
+          "text": "Silvery-white metal",
+          "colour": "silver"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5462224, Physical Description",
+          "text": "SILVERY-WHITE METALLIC SOLID IN VARIOUS FORMS.",
+          "note": "the same record calls the powder grey",
+          "colour": "silver"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "powder or turnings",
+      "pictograms": ["GHS02"],
+      "statements": ["H228", "H261", "H252"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 012-002-00-9",
+          "text": "magnesium, powder or turnings 231-104-6"
+        }
+      ]
+    },
+    {
+      "applies": "powder that ignites by itself in air (pyrophoric)",
+      "pictograms": ["GHS02"],
+      "statements": ["H260", "H250"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 012-001-00-3",
+          "text": "7439-95-4 Water-react. 1 H260 GHS02 H260"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "The metal does not dissolve in water; icsc says \"reaction\". So there is no number."
+    }
+  ],
+  "reviewedBy": []
+}

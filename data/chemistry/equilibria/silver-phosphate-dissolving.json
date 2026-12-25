@@ -1,0 +1,27 @@
+{
+  "id": "silver-phosphate-dissolving",
+  "equation": "Ag3PO4(s) = 3 Ag+(aq) + PO4-3(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Ag3PO4 444, line 3079",
+          "text": "Ag3PO4 444 Ag3PO4 = 3 Ag+ + PO4-3 log_k -17.55",
+          "value": -17.55,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ag3PO4, line 12321",
+          "text": "Ag3PO4 Ag3PO4 = 3 Ag+ + PO4-3 log_k -17.59",
+          "value": -17.59,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

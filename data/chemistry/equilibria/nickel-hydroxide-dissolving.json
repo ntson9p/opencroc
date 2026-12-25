@@ -1,0 +1,90 @@
+{
+  "id": "nickel-hydroxide-dissolving",
+  "equation": "Ni(OH)2(s) + 2 H+(aq) = Ni+2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ni(OH)2, line 10973",
+          "text": "Ni(OH)2 Ni(OH)2 + 2 H+ = Ni+2 + 2 H2O log_k 12.794",
+          "value": 12.794,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Ni(OH)2, line 14253",
+          "text": "Ni(OH)2 Ni(OH)2 + 2 H+ = Ni+2 + 2 H2O log_k 12.7485",
+          "value": 12.7485,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Ni(OH)2 411, line 2997",
+          "text": "Ni(OH)2 411 Ni(OH)2 + 2 H+ = Ni+2 + 2 H2O log_k 10.8",
+          "value": 10.8,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Ni(OH)2(s), line 12143",
+          "text": "Ni(OH)2(s) Ni(OH)2 = Ni+2 - 2 H+ + 2 H2O log_k 11.03",
+          "value": 11.03,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Ni(OH)2, line 10715",
+          "text": "Ni(OH)2 Ni(OH)2 + 2.000H+ = 1.000Ni+2 + 2.000H2O log_k 11.672",
+          "value": 11.672,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ni(OH)2, line 10974",
+          "text": "Ni(OH)2 Ni(OH)2 + 2 H+ = Ni+2 + 2 H2O log_k 12.794 delta_h -95.96 kJ",
+          "value": -95.96,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Ni(OH)2, line 14254",
+          "text": "Ni(OH)2 Ni(OH)2 + 2 H+ = Ni+2 + 2 H2O log_k 12.7485 -delta_H -95.6523 kJ/mol # Calculated enthalpy of reaction Ni(OH)2",
+          "value": -95.6523,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Ni(OH)2 411, line 2998",
+          "text": "Ni(OH)2 411 Ni(OH)2 + 2 H+ = Ni+2 + 2 H2O log_k 10.8 delta_h 30.45 kcal",
+          "note": "The other files have a negative value, so the sign is probably a mistake in this file.",
+          "value": 30.45,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Ni(OH)2(s), line 12144",
+          "text": "Ni(OH)2(s) Ni(OH)2 = Ni+2 - 2 H+ + 2 H2O log_k 11.03 delta_h -84.389 #kJ/mol",
+          "value": -84.389,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Ni(OH)2, line 10716",
+          "text": "Ni(OH)2 Ni(OH)2 + 2.000H+ = 1.000Ni+2 + 2.000H2O log_k 11.672 delta_h -82.100 #kJ/mol #10pal/gam",
+          "value": -82.1,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

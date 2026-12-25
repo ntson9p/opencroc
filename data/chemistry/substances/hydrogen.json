@@ -1,0 +1,207 @@
+{
+  "id": "hydrogen",
+  "names": {
+    "iupac": "hydrogen",
+    "en": "Hydrogen",
+    "vi": "Hiđro",
+    "alsoEn": ["dihydrogen"],
+    "alsoVi": ["khí hiđro"]
+  },
+  "formula": "H2",
+  "cas": "1333-74-0",
+  "roomState": "gas",
+  "values": [
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 89, hydrogen",
+          "text": "Melting T 13.80",
+          "value": 13.8,
+          "unit": "K"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 783, Melting Point",
+          "text": "-259 °C",
+          "value": -259,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 783, Melting Point",
+          "text": "-434 °F (USCG, 1999)",
+          "value": -434,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, H",
+          "text": "-259.14",
+          "note": "read from the scan",
+          "value": -259.14,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 783, Boiling Point",
+          "text": "-259.16 °C",
+          "note": "hsdb prints this under \"Boiling Point\" and -252.762 °C under \"Melting Point\"; the two are exchanged",
+          "value": -259.16,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 89, hydrogen",
+          "text": "Boiling T 20.27",
+          "value": 20.27,
+          "unit": "K"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 783, Boiling Point",
+          "text": "-253 °C",
+          "value": -253,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 783, Boiling Point",
+          "text": "-423 °F at 760 mmHg (USCG, 1999)",
+          "value": -423,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 53, fixed points",
+          "text": "-252.75",
+          "note": "read from the scan",
+          "value": -252.75,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 783, Melting Point",
+          "text": "-252.762 °C",
+          "note": "hsdb prints this under \"Melting Point\"; see the note under melting",
+          "value": -252.762,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "gas",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, hydrogen",
+          "text": "H 2 g 0 130.680",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, hydrogen, enthalpy",
+          "text": "0.0",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "H2",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 316, hydrogen",
+          "text": "20: 0.000162",
+          "note": "read from the scan. total pressure 760 mm, with the water vapour. hsdb quotes 1.62 mg/L at 21 °C (Venable and Fuwa 1922), which agrees; this format has no mg/L",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 0.000193],
+            [5, 0.000184],
+            [10, 0.000176],
+            [15, 0.000169],
+            [20, 0.000162],
+            [25, 0.000156],
+            [30, 0.000147],
+            [40, 0.000139],
+            [50, 0.000129],
+            [60, 0.000119],
+            [80, 7.9e-5],
+            [100, 0]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "gas",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 783, Color/Form",
+          "text": "Colorless gas",
+          "colour": "colourless"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 783, Physical Description",
+          "text": "ODOURLESS COLOURLESS COMPRESSED GAS.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "odourless",
+      "vi": "không mùi"
+    },
+    "from": [
+      {
+        "source": "hsdb",
+        "origin": "sax",
+        "place": "PubChem CID 783, Odor",
+        "text": "Odorless"
+      },
+      {
+        "source": "icsc",
+        "place": "PubChem CID 783, Physical Description",
+        "text": "ODOURLESS COLOURLESS COMPRESSED GAS."
+      }
+    ]
+  },
+  "hazards": [
+    {
+      "applies": "gas",
+      "pictograms": ["GHS02", "GHS04"],
+      "statements": ["H220"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 001-001-00-9",
+          "text": "1333-74-0 Flam. Gas 1 H220 GHS02 H220"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

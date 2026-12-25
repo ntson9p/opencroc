@@ -1,0 +1,160 @@
+{
+  "id": "zinc-oxide",
+  "names": {
+    "iupac": "zinc oxide",
+    "en": "Zinc oxide",
+    "vi": "Kẽm oxit",
+    "alsoEn": [
+      "zinc white",
+      "zincite"
+    ],
+    "alsoVi": [
+      "bột kẽm oxit"
+    ]
+  },
+  "formula": "ZnO",
+  "cas": "1314-13-2",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, zincite, volume",
+          "text": "14.34",
+          "value": 14.34,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 118, no. 744, ZnO, zincite",
+          "text": "5.606",
+          "note": "read from the scan. The next line gives 5.47 for zinc oxide that is not the mineral",
+          "value": 5.606,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 213, row 12",
+          "text": "5.42-.78",
+          "note": "read from the scan. The book gives the range 5.42 to 5.78",
+          "value": 5.42,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 227, zincite",
+          "text": "Melting T 2242 K",
+          "value": 2242,
+          "unit": "K"
+        },
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 667, table 31-1, ZnO",
+          "text": "1975",
+          "note": "read from the scan. ICT 1 (page 118, no. 744) only says that it is above 1800 °C",
+          "value": 1975,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, zincite",
+          "text": "-350.5",
+          "value": -350.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 233, table 33(1), ZnO",
+          "text": "-83.24",
+          "note": "read from the scan",
+          "value": -83.24,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Zincite, line 17737",
+          "text": "Enthalpy of formation: -350.46 kJ/mol",
+          "value": -350.46,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "page 345",
+          "text": "zinc oxide is white when cold, yellow when hot",
+          "note": "It is yellow while it is hot, and white again when cold",
+          "colour": "white"
+        },
+        {
+          "source": "usp-1916",
+          "place": "page 492",
+          "text": "fine, amorphous, white or yellowish-white powder",
+          "colour": "white"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 212, row 12",
+          "text": "wh. hex. or amor.",
+          "note": "read from the scan",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": [
+        "GHS09"
+      ],
+      "statements": [
+        "H410"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 030-013-00-7",
+          "text": "zinc oxide"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Practically insoluble. The only number found is in the CRC Handbook of 1926: 0.001 g per 100 parts of cold water, without a temperature. A commercial handbook may not be the only source."
+    },
+    {
+      "what": "boiling",
+      "why": "No boiling or sublimation point in NBS Circular 500, ICT 1 and USGS 2131, and PubChem CID 14806 has no entry that we may use."
+    }
+  ],
+  "reviewedBy": []
+}

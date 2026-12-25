@@ -1,0 +1,104 @@
+{
+  "id": "copper-chloride-4",
+  "equation": "Cu+2(aq) + 4 Cl-(aq) = CuCl4-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 874",
+          "text": "Cu+2 + 4 Cl- = CuCl4-2 log_k -4.59",
+          "value": -4.59,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 767",
+          "text": "Cu+2 + 4 Cl- = CuCl4-2 -log_k -4.59",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -4.59,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2063",
+          "text": "Cu+2 + 4 Cl- = CuCl4-2 log_k -4.59",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -4.59,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 3054",
+          "text": "4 Cl- + Cu+2 = CuCl4-2 -llnl_gamma 4 log_k -4.5681",
+          "value": -4.5681,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3322",
+          "text": "Cu+2 + 4 Cl- = CuCl4-2 log_k -3.98 #97WAN/ZHA",
+          "value": -3.98,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2535",
+          "text": "4.000Cl- + 1.000Cu+2 = CuCl4-2 -llnl_gamma 4.7 log_k -3.980",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": -3.98,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 875",
+          "text": "Cu+2 + 4 Cl- = CuCl4-2 log_k -4.59 delta_h 17.78 kcal",
+          "value": 17.78,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 768",
+          "text": "Cu+2 + 4 Cl- = CuCl4-2 -log_k -4.59 -delta_h 17.78 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 17.78,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2064",
+          "text": "Cu+2 + 4 Cl- = CuCl4-2 log_k -4.59 delta_h 32.5515 kJ",
+          "value": 32.5515,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3323",
+          "text": "Cu+2 + 4 Cl- = CuCl4-2 log_k -3.98 #97WAN/ZHA delta_h 28 #kJ/mol 97WAN/ZHA",
+          "value": 28,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2536",
+          "text": "4.000Cl- + 1.000Cu+2 = CuCl4-2 -llnl_gamma 4.7 log_k -3.980 delta_h 27.657 #kJ/mol #Internal calculation",
+          "value": 27.657,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

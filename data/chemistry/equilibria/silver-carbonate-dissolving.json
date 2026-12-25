@@ -1,0 +1,61 @@
+{
+  "id": "silver-carbonate-dissolving",
+  "equation": "Ag2CO3(s) = 2 Ag+(aq) + CO3-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Ag2CO3 440, line 3059",
+          "text": "Ag2CO3 440 Ag2CO3 = 2 Ag+ + CO3-2 log_k -11.07",
+          "value": -11.07,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ag2CO3, line 11657",
+          "text": "Ag2CO3 Ag2CO3 = 2 Ag+ + CO3-2 log_k -11.09",
+          "value": -11.09,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Ag2(CO3)(s), line 8199",
+          "text": "Ag2(CO3)(s) Ag2(CO3) = 2 Ag+ + CO3-2 log_k -11.05",
+          "value": -11.05,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Ag2CO3 440, line 3060",
+          "text": "Ag2CO3 440 Ag2CO3 = 2 Ag+ + CO3-2 log_k -11.07 delta_h 9.53 kcal",
+          "value": 9.53,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ag2CO3, line 11658",
+          "text": "Ag2CO3 Ag2CO3 = 2 Ag+ + CO3-2 log_k -11.09 delta_h 42.15 kJ",
+          "value": 42.15,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Ag2(CO3)(s), line 8200",
+          "text": "Ag2(CO3)(s) Ag2(CO3) = 2 Ag+ + CO3-2 log_k -11.05 delta_h 42.072 #kJ/mol",
+          "value": 42.072,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

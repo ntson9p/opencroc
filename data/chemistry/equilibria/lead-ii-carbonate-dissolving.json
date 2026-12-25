@@ -1,0 +1,81 @@
+{
+  "id": "lead-ii-carbonate-dissolving",
+  "equation": "PbCO3(s) = Pb+2(aq) + CO3-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Cerussite 365, line 2817",
+          "text": "Cerussite 365 PbCO3 = Pb+2 + CO3-2 log_k -13.13",
+          "value": -13.13,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Cerussite 365, line 1328",
+          "text": "Cerussite 365 PbCO3 = Pb+2 + CO3-2 -log_k -13.13",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -13.13,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Cerussite, line 11601",
+          "text": "Cerussite PbCO3 = Pb+2 + CO3-2 log_k -13.13",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -13.13,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Cerussite, line 9383",
+          "text": "Cerussite Pb(CO3) = Pb+2 + CO3-2 log_k -13.29",
+          "value": -13.29,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Cerussite 365, line 2818",
+          "text": "Cerussite 365 PbCO3 = Pb+2 + CO3-2 log_k -13.13 delta_h 4.86 kcal",
+          "value": 4.86,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Cerussite 365, line 1329",
+          "text": "Cerussite 365 PbCO3 = Pb+2 + CO3-2 -log_k -13.13 -delta_h 4.86 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 4.86,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Cerussite, line 11602",
+          "text": "Cerussite PbCO3 = Pb+2 + CO3-2 log_k -13.13 delta_h 24.79 kJ",
+          "value": 24.79,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Cerussite, line 9384",
+          "text": "Cerussite Pb(CO3) = Pb+2 + CO3-2 log_k -13.29 delta_h 27.425 #kJ/mol",
+          "value": 27.425,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

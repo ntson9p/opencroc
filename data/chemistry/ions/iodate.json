@@ -1,0 +1,76 @@
+{
+  "id": "iodate",
+  "names": {
+    "iupac": "iodate",
+    "en": "Iodate(V) ion",
+    "vi": "Ion iotat",
+    "alsoEn": ["iodate ion"],
+    "alsoVi": []
+  },
+  "formula": "IO3-",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 12(2), printed page 37, IO3-, aq",
+          "text": "-52.9 | -30.6 | 28.3",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -52.9,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, IO3-",
+          "text": "Enthalpy of formation: -219.700 kJ/mol 92GRE/FUG",
+          "value": -219.7,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 12(2), printed page 37, IO3-, aq",
+          "text": "-52.9 | -30.6 | 28.3",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -30.6,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 12(2), printed page 37, IO3-, aq",
+          "text": "-52.9 | -30.6 | 28.3",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 28.3,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [],
+  "missing": [
+    {
+      "what": "looks",
+      "why": "Looked in the books of Smith (1922), Ostwald (1914) and Mellor (1918), three older textbooks of analysis and the PubChem entries of its common salts. None states the colour of the ion or of its solution."
+    }
+  ],
+  "reviewedBy": []
+}

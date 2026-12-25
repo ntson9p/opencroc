@@ -1,0 +1,78 @@
+{
+  "id": "peroxodisulfate",
+  "names": {
+    "iupac": "peroxydisulfate",
+    "en": "Peroxodisulfate ion",
+    "vi": "Ion peoxođisunfat",
+    "alsoEn": ["persulfate ion"],
+    "alsoVi": ["ion pesunfat"]
+  },
+  "formula": "S2O8-2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(5), printed page 47, S2O8-2, aq",
+          "text": "-320.0 | -265.4 | 59.3",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -320.0,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, S2O8-2",
+          "text": "Enthalpy of formation: -1344.700 kJ/mol 82WAG/EVA",
+          "origin": "nbs",
+          "note": "The file names the tables of the National Bureau of Standards of 1982.",
+          "value": -1344.7,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(5), printed page 47, S2O8-2, aq",
+          "text": "-320.0 | -265.4 | 59.3",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -265.4,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(5), printed page 47, S2O8-2, aq",
+          "text": "-320.0 | -265.4 | 59.3",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 59.3,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [],
+  "missing": [
+    {
+      "what": "looks",
+      "why": "Looked in the books of Smith (1922), Ostwald (1914) and Mellor (1918), three older textbooks of analysis and the PubChem entries of its common salts. None states the colour of the ion or of its solution."
+    }
+  ],
+  "reviewedBy": []
+}

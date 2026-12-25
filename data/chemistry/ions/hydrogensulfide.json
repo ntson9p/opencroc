@@ -1,0 +1,108 @@
+{
+  "id": "hydrogensulfide",
+  "names": {
+    "iupac": "hydrogen(sulfide)(1−)",
+    "en": "Hydrogensulfide ion",
+    "vi": "Ion hiđrosunfua",
+    "alsoEn": ["bisulfide ion"],
+    "alsoVi": []
+  },
+  "formula": "HS-",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, HS- (aq)",
+          "text": "HS- aq -16.3",
+          "value": -16.3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(5), printed page 47, HS-, aq",
+          "text": "-4.2 | 2.88 | 15.0",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -4.2,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "solution species, HS-",
+          "text": "Enthalpy of formation: -3.85 kcal/mol",
+          "value": -3.85,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, HS- (aqueous ion), printed page 12",
+          "text": "67.0 | 16.3 | 44.8",
+          "origin": "codata-key",
+          "note": "The minus sign is missing here: CODATA, which the book names as its source, prints -16.3.",
+          "value": 16.3,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(5), printed page 47, HS-, aq",
+          "text": "-4.2 | 2.88 | 15.0",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 2.88,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, HS- (aqueous ion), printed page 12",
+          "text": "67.0 | 16.3 | 44.8",
+          "origin": "codata-key",
+          "note": "Doubtful: it belongs to the enthalpy 16.3 kJ/mol without its minus sign (see there).",
+          "value": 44.8,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, HS- (aq)",
+          "text": "± 1.5 | 67",
+          "value": 67,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(5), printed page 47, HS-, aq",
+          "text": "-4.2 | 2.88 | 15.0",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 15.0,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [],
+  "missing": [
+    {
+      "what": "looks",
+      "why": "Looked in the books of Smith (1922), Ostwald (1914) and Mellor (1918), three older textbooks of analysis and the PubChem entries of its common salts. None states the colour of the ion or of its solution."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,77 @@
+{
+  "id": "zinc-hydroxide-crystal-dissolving",
+  "equation": "Zn(OH)2(s) + 2 H+(aq) = Zn+2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Zn(OH)2-e 275, line 2585",
+          "text": "Zn(OH)2-e 275 Zn(OH)2 + 2 H+ = Zn+2 + 2 H2O log_k 11.5",
+          "value": 11.5,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Zn(OH)2(e), line 1298",
+          "text": "Zn(OH)2(e) Zn(OH)2 + 2 H+ = Zn+2 + 2 H2O -log_k 11.5",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 11.5,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Zn(OH)2(epsilon), line 10921",
+          "text": "Zn(OH)2(epsilon) Zn(OH)2 + 2 H+ = Zn+2 + 2 H2O log_k 11.534",
+          "value": 11.534,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Zn(OH)2(epsilon), line 17795",
+          "text": "Zn(OH)2(epsilon) Zn(OH)2 + 2 H+ = Zn+2 + 2 H2O log_k 11.6625",
+          "value": 11.6625,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Zn(OH)2_e, line 12231",
+          "text": "Zn(OH)2_e Zn(OH)2 + 2.000H+ = 1.000Zn+2 + 2.000H2O log_k 11.382",
+          "value": 11.382,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Zn(OH)2(epsilon), line 10922",
+          "text": "Zn(OH)2(epsilon) Zn(OH)2 + 2 H+ = Zn+2 + 2 H2O log_k 11.534 delta_h -81.8 kJ",
+          "value": -81.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Zn(OH)2(epsilon), line 17796",
+          "text": "Zn(OH)2(epsilon) Zn(OH)2 + 2 H+ = Zn+2 + 2 H2O log_k 11.6625 -delta_H -81.7811 kJ/mol # Calculated enthalpy of reaction Zn(OH)2(epsilon)",
+          "value": -81.7811,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Zn(OH)2_e, line 12232",
+          "text": "Zn(OH)2_e Zn(OH)2 + 2.000H+ = 1.000Zn+2 + 2.000H2O log_k 11.382 delta_h -100.000 #kJ/mol #13pow/bro",
+          "value": -100,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

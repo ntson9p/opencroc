@@ -1,0 +1,68 @@
+{
+  "id": "sodium-carbonate-pair",
+  "equation": "Na+(aq) + CO3-2(aq) = NaCO3-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4873 (source: NIST46.3)",
+          "text": "Na+ + CO3-2 = NaCO3- log_k 1.27",
+          "value": 1.27,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 394",
+          "text": "Na+ + CO3-2 = NaCO3- log_k 1.27",
+          "origin": "phreeqc-minteq4",
+          "note": "Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": 1.27,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4999",
+          "text": "Na+ + CO3-2 = Na(CO3)- log_k 1.27 #90NOR/PLU",
+          "origin": "phreeqc-minteq4",
+          "note": "Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": 1.27,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 395",
+          "text": "Na+ + CO3-2 = NaCO3- log_k 1.27 delta_h 8.91 kcal",
+          "value": 8.91,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4874 (source: NIST2.1.1)",
+          "text": "Na+ + CO3-2 = NaCO3- log_k 1.27 delta_h -20.35 kJ",
+          "note": "The other files have a positive value.",
+          "value": -20.35,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5000",
+          "text": "Na+ + CO3-2 = Na(CO3)- log_k 1.27 #90NOR/PLU delta_h 37.279 #kJ/mol 90NOR/PLU",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 37.279,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

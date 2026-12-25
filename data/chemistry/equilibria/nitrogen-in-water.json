@@ -1,0 +1,70 @@
+{
+  "id": "nitrogen-in-water",
+  "equation": "N2(g) = N2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, N2(g), line 1238",
+          "text": "N2(g) N2 = N2 -log_k -3.1864",
+          "value": -3.1864,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, N2(g), line 3452",
+          "text": "N2(g) N2 = N2 log_k -3.26",
+          "value": -3.26,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, N2(g), line 18354",
+          "text": "N2 = N2 log_k -3.1864",
+          "origin": "phreeqc-dat",
+          "note": "Same number as phreeqc.dat, so it counts as the same source.",
+          "value": -3.1864,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, N2(g), line 12400",
+          "text": "N2(g) N2 = 1.000N2 log_k -3.181",
+          "value": -3.181,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, N2(g), line 18355",
+          "text": "N2 = N2 log_k -3.1864 -delta_H -10.4391 kJ/mol # Calculated enthalpy of reaction N2(g)",
+          "value": -10.4391,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, N2(g), line 3453",
+          "text": "N2(g) N2 = N2 log_k -3.26 delta_h -1.358 kcal",
+          "value": -1.358,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, N2(g), line 12401",
+          "text": "N2(g) N2 = 1.000N2 log_k -3.181 delta_h -10.374 #kJ/mol #By convention",
+          "value": -10.374,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

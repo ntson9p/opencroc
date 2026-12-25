@@ -1,0 +1,111 @@
+{
+  "id": "bromide",
+  "names": {
+    "iupac": "bromide",
+    "en": "Bromide ion",
+    "vi": "Ion bromua",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Br-",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Br- (aq)",
+          "text": "Br- aq -121.41",
+          "value": -121.41,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 11(1), printed page 31, Br-, aq",
+          "text": "-29.05 | -24.85 | 19.7",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -29.05,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Br- (aqueous ion), printed page 5",
+          "text": "82.55 | -121.4 | -103.8",
+          "origin": "codata-key",
+          "value": -103.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 11(1), printed page 31, Br-, aq",
+          "text": "-29.05 | -24.85 | 19.7",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -24.85,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Br- (aq)",
+          "text": "± 0.15 | 82.55",
+          "value": 82.55,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 11(1), printed page 31, Br-, aq",
+          "text": "-29.05 | -24.85 | 19.7",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 19.7,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 378",
+          "text": "shows that bromide-ion Br~ is without color",
+          "colour": "colourless"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 255",
+          "text": "bromidion is not coloured",
+          "colour": "colourless"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "The colourless ions include Cl′, I′, Br′; CyS′, NO3′; PO4‴; ClO3′; K·; Na·; Ca··; Mg··; Fe···; Pb··; SO4″; etc.",
+          "note": "Words read from the scan.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

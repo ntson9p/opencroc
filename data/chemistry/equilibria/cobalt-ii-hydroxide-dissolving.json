@@ -1,0 +1,57 @@
+{
+  "id": "cobalt-ii-hydroxide-dissolving",
+  "equation": "Co(OH)2(s) + 2 H+(aq) = Co+2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Co(OH)2, line 10985",
+          "text": "Co(OH)2 Co(OH)2 + 2 H+ = Co+2 + 2 H2O log_k 13.094",
+          "note": "The file does not say which form it means; the value is that of the pink form that is not well crystallised.",
+          "value": 13.094,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Co(OH)2(s,rose2), line 9602",
+          "text": "Co(OH)2(s,rose2) Co(OH)2 = Co+2 - 2 H+ + 2 H2O log_k 13.2 #98PLY/ZHA1; Uncertainty by analogy with Co(OH)2(s,rose1).",
+          "value": 13.2,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Co(OH)2(pink-pc), line 8426",
+          "text": "Co(OH)2(pink-pc) Co(OH)2 + 2.000H+ = 1.000Co+2 + 2.000H2O log_k 13.205",
+          "value": 13.205,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Co(OH)2(s,rose2), line 9603",
+          "text": "Co(OH)2(s,rose2) Co(OH)2 = Co+2 - 2 H+ + 2 H2O log_k 13.2 #98PLY/ZHA1; Uncertainty by analogy with Co(OH)2(s,rose1). delta_h -93.56 #kJ/mol",
+          "value": -93.56,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Co(OH)2(pink-pc), line 8427",
+          "text": "Co(OH)2(pink-pc) Co(OH)2 + 2.000H+ = 1.000Co+2 + 2.000H2O log_k 13.205 delta_h -93.560 #kJ/mol #98ply/zha",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": -93.56,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

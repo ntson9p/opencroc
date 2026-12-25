@@ -1,0 +1,30 @@
+{
+  "id": "starch",
+  "names": {
+    "iupac": "starch",
+    "en": "Starch",
+    "vi": "Hồ tinh bột",
+    "alsoEn": ["starch solution"],
+    "alsoVi": ["tinh bột"]
+  },
+  "cas": "9005-25-8",
+  "values": [],
+  "looks": [],
+  "changes": [],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "colour with iodine",
+      "why": "Two sources agree on dark blue: \"a deep-blue color is produced\" (smith-1922, page 276) and \"becomes of a dark-blue colour with starch solution\" (ostwald-1914, page 260). The format has no field for a colour with another substance."
+    },
+    {
+      "what": "changes",
+      "why": "Starch shows iodine, not pH."
+    },
+    {
+      "what": "look",
+      "why": "The colour of the powder: smith-1922, ostwald-1914 and mellor-1918 do not name it. PubChem was not searched, because its name search was out of service in December 2026."
+    }
+  ],
+  "reviewedBy": []
+}

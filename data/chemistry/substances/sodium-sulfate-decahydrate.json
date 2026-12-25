@@ -1,0 +1,183 @@
+{
+  "id": "sodium-sulfate-decahydrate",
+  "names": {
+    "iupac": "sodium sulfate decahydrate",
+    "en": "Sodium sulfate decahydrate",
+    "vi": "Natri sunfat ngậm 10 nước",
+    "alsoEn": ["Glauber's salt", "mirabilite"],
+    "alsoVi": ["muối Glauber"]
+  },
+  "formula": "Na2SO4·10H2O",
+  "cas": "7727-73-3",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, mirabilite, volume",
+          "text": "219.80",
+          "value": 219.8,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 150, no. 2693, Na2SO4·10H2O",
+          "text": "1.464",
+          "note": "read from the scan. No. 2694, the natural mineral mirabilite, has 1.48",
+          "value": 1.464,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24436, Other Experimental Properties",
+          "text": "Density: 1.46",
+          "value": 1.46,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 236, Na2SO4",
+          "text": "32.48",
+          "note": "read from the scan. Transition point: the crystals fall apart into Na2SO4 and its saturated solution, which looks like melting",
+          "value": 32.48,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 150, no. 2693, Na2SO4·10H2O",
+          "text": "d. 32.4",
+          "note": "read from the scan",
+          "value": 32.4,
+          "unit": "°C"
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 667, sodium sulfate",
+          "text": "32.5 tr. pt.",
+          "note": "read from the scan. Berkeley",
+          "value": 32.5,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24436, Other Experimental Properties",
+          "text": "mp: 32.38 °C",
+          "value": 32.38,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, mirabilite",
+          "text": "-4327.3",
+          "value": -4327.3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 32, Na2SO4·10H2O",
+          "text": "-1034.24",
+          "note": "read from the scan",
+          "value": -1034.24,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 201, Na2SO4·10H2O",
+          "text": "4309.0",
+          "note": "read from the scan. Printed as heat given off, at 18 °C. All sulfates of this table from 1929 are about 20 kJ/mol per sulfate closer to zero than in newer tables",
+          "value": -4309.0,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, mirabilite",
+          "text": "-3645.8",
+          "value": -3645.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 32, Na2SO4·10H2O",
+          "text": "-871.75",
+          "note": "read from the scan",
+          "value": -871.75,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, mirabilite",
+          "text": "591.9",
+          "value": 591.9,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 32, Na2SO4·10H2O",
+          "text": "141.5",
+          "note": "read from the scan",
+          "value": 141.5,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24436, Other Experimental Properties",
+          "text": "Transparent, monoclinic crystals",
+          "note": "The source says transparent and names no colour",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Not repeated here: the record sodium-sulfate has the whole curve, with this solid up to 32.4 °C and Na2SO4 above."
+    }
+  ],
+  "reviewedBy": []
+}

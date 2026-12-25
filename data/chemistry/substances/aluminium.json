@@ -1,0 +1,205 @@
+{
+  "id": "aluminium",
+  "names": {
+    "iupac": "aluminium",
+    "en": "Aluminium",
+    "vi": "Nhôm",
+    "alsoEn": ["aluminum"],
+    "alsoVi": []
+  },
+  "formula": "Al",
+  "cas": "7429-90-5",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, aluminium, volume",
+          "text": "28.30 9.999",
+          "value": 9.999,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5359268, Density",
+          "text": "2.70",
+          "value": 2.7,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5359268, Density",
+          "text": "2.7 g/cm³",
+          "value": 2.7,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 103, Al",
+          "text": "2.702",
+          "note": "read from the scan. at 20 °C",
+          "value": 2.702,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 68, aluminium",
+          "text": "melting point 933.5",
+          "value": 933.5,
+          "unit": "K"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5359268, Melting Point",
+          "text": "1220 °F",
+          "value": 1220,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5359268, Melting Point",
+          "text": "660 °C",
+          "value": 660,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 103, Al",
+          "text": "660.0",
+          "note": "read from the scan",
+          "value": 660.0,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 31, aluminium, boiling point",
+          "text": "2793",
+          "note": "read from the scan",
+          "value": 2793,
+          "unit": "K"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5359268, Boiling Point",
+          "text": "4221 °F",
+          "value": 4221,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5359268, Boiling Point",
+          "text": "2327 °C",
+          "value": 2327,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Al, boiling",
+          "text": "1800",
+          "note": "read from the scan. value of the 1920s, clearly different from later measurements",
+          "value": 1800,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, aluminium",
+          "text": "Al cr 0 28.30",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, aluminium, enthalpy",
+          "text": "0.0",
+          "note": "read from the scan",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5359268, Physical Description",
+          "text": "Silvery-white, malleable, ductile, odorless metal.",
+          "colour": "silver"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5359268, Color/Form",
+          "text": "Silver white ductile metal, cubic",
+          "colour": "silver"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5359268, Physical Description",
+          "text": "SILVERY-WHITE-TO-GREY POWDER.",
+          "colour": "silver"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "powder (stabilised)",
+      "pictograms": ["GHS02"],
+      "statements": ["H261", "H228"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 013-002-00-1",
+          "text": "7429-90-5 Water-react. 2 H261 GHS02 H261"
+        }
+      ]
+    },
+    {
+      "applies": "powder that ignites by itself in air (pyrophoric)",
+      "pictograms": ["GHS02"],
+      "statements": ["H261", "H250"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 013-001-00-6",
+          "text": "7429-90-5 Water-react. 2 H261 GHS02 H261"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "A metal: it does not dissolve in water without a chemical reaction, so there is no number."
+    }
+  ],
+  "reviewedBy": []
+}

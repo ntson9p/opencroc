@@ -1,0 +1,238 @@
+{
+  "id": "manganese-sulfate-monohydrate",
+  "names": {
+    "iupac": "manganese(II) sulfate monohydrate",
+    "en": "Manganese(II) sulfate monohydrate",
+    "vi": "Mangan(II) sunfat ngậm 1 nước",
+    "alsoEn": ["manganous sulfate"],
+    "alsoVi": ["Mangan sunfat monohiđrat"]
+  },
+  "formula": "MnSO4·H2O",
+  "cas": "10034-96-5",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 127, no. 1276, MnSO4·H2O",
+          "text": "2.954",
+          "note": "read from the scan",
+          "value": 2.954,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 177577, Density",
+          "text": "Relative density (water = 1): 2.95",
+          "value": 2.95,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 177577, Density",
+          "text": "2.95 (NTP, 1992)",
+          "value": 2.95,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 177577, Melting Point",
+          "text": "400-450 °C",
+          "note": "Listed as melting point. The Merck Index calls it the loss of the crystal water",
+          "value": 400,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 177577, Melting Point",
+          "text": "greater than 752 °F (NTP, 1992)",
+          "value": 752,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24580, Solubility",
+          "text": "loses all water @ 400-450 °C",
+          "value": 400,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 110, MnSO4·H2O, alpha",
+          "text": "-329.0",
+          "note": "read from the scan. A second form, beta, has -322.2",
+          "value": -329.0,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 190, MnSO4·H2O",
+          "text": "1345",
+          "note": "read from the scan. Printed as heat given off, at 18 °C. All sulfates of this table from 1929 are about 20 kJ/mol per sulfate closer to zero than in newer tables. It does not say which form",
+          "value": -1345,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "MnSO4·7H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 224, MnSO4",
+          "text": "M ± 1%, 0: 3.53",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 3.53], [9, 3.92]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 403, manganese sulfate",
+          "text": "5: 56.24",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 53.23], [5, 56.24], [9, 59.33]]
+        }
+      ]
+    },
+    {
+      "solid": "MnSO4·5H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 224, MnSO4",
+          "text": "M ± 1%, 20: 4.16",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[9, 3.92], [10, 3.94], [20, 4.16], [27, 4.36]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 403, manganese sulfate",
+          "text": "25: 64.78",
+          "note": "read from the scan. The last point is above the change to MnSO4·H2O",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[9, 59.19], [15, 61.08], [25, 64.78], [30, 67.76]]
+        }
+      ]
+    },
+    {
+      "solid": "MnSO4·H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 224, MnSO4",
+          "text": "M ± 1%, 50: 3.85",
+          "note": "read from the scan. It dissolves less when it is hotter. MnSO4·4H2O also exists, but only as a less stable solid",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [27, 4.36],
+            [30, 4.31],
+            [40, 4.1],
+            [50, 3.85],
+            [60, 3.6],
+            [70, 3.32],
+            [80, 3.02],
+            [90, 2.52],
+            [100, 2.39]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 403, manganese sulfate",
+          "text": "50: 58.17",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [41.4, 60.87],
+            [50, 58.17],
+            [60, 55],
+            [70, 52],
+            [80, 48],
+            [90, 42.5],
+            [100, 34]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 177577, Physical Description",
+          "text": "PINK HYGROSCOPIC CRYSTALS.",
+          "colour": "pink"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 177577, Physical Description",
+          "text": "odorless pale red slightly efflorescent crystals or light pink powder",
+          "colour": "pale pink"
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 24580, Other Experimental Properties",
+          "text": "Mono-, tetra-, penta-, and hepta- hydrates are pink.",
+          "colour": "pink"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24580, Solubility",
+          "text": "Pale red, slightly efflorescent crystals",
+          "colour": "pale pink"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS08", "GHS09"],
+      "statements": ["H373", "H411"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 025-003-00-4",
+          "text": "manganese sulphate 232-089-9 7785-87-7",
+          "note": "Entry for the sulfate without crystal water. The safety card ICSC 0290 for the monohydrate adds eye irritation"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

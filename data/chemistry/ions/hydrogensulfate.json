@@ -1,0 +1,98 @@
+{
+  "id": "hydrogensulfate",
+  "names": {
+    "iupac": "hydrogensulfate",
+    "en": "Hydrogensulfate ion",
+    "vi": "Ion hiđrosunfat",
+    "alsoEn": ["bisulfate ion"],
+    "alsoVi": ["ion bisunfat"]
+  },
+  "formula": "HSO4-",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, HSO4- (aq)",
+          "text": "HSO4- aq -886.9",
+          "value": -886.9,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(6), printed page 48, HSO4-, aq",
+          "text": "-212.08 | -180.69 | 31.5",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -212.08,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "solution species, HSO4-",
+          "text": "Enthalpy of formation: -212.5 kcal/mol",
+          "value": -212.5,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(6), printed page 48, HSO4-, aq",
+          "text": "-212.08 | -180.69 | 31.5",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -180.69,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, HSO4- (aq)",
+          "text": "± 1.0 | 131.7",
+          "value": 131.7,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(6), printed page 48, HSO4-, aq",
+          "text": "-212.08 | -180.69 | 31.5",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 31.5,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "page 317",
+          "text": "both these ions are colourless",
+          "note": "About HSO4- and SO4-2.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

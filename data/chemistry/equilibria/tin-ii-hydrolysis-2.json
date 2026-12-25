@@ -1,0 +1,55 @@
+{
+  "id": "tin-ii-hydrolysis-2",
+  "equation": "Sn+2(aq) + 2 H2O(l) = Sn(OH)2(aq) + 2 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 543 (source: NIST46.4)",
+          "text": "Sn(OH)2 + 2 H+ = Sn+2 + 2 H2O log_k 7.094",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -7.094,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 7737",
+          "text": "2 H2O + Sn+2 = Sn(OH)2 + 2 H+ -llnl_gamma 3 log_k -7.9102",
+          "value": -7.9102,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 6961",
+          "text": "Sn+2 - 2 H+ + 2 H2O = Sn(OH)2 log_k -7.68 #12GAM/GAJ",
+          "value": -7.68,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 7738",
+          "text": "2 H2O + Sn+2 = Sn(OH)2 + 2 H+ -llnl_gamma 3 log_k -7.9102 -delta_H 42.0534 kJ/mol # Calculated enthalpy of reaction Sn(OH)2",
+          "value": 42.0534,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 6962",
+          "text": "Sn+2 - 2 H+ + 2 H2O = Sn(OH)2 log_k -7.68 #12GAM/GAJ delta_h 40.762 #kJ/mol",
+          "value": 40.762,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,219 @@
+{
+  "id": "copper",
+  "names": {
+    "iupac": "copper",
+    "en": "Copper",
+    "vi": "Đồng",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Cu",
+  "cas": "7440-50-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, copper, volume",
+          "text": "33.14 7.113 0.0",
+          "value": 7.113,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 23978, Density",
+          "text": "8.94 (NIOSH, 2024)",
+          "value": 8.94,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23978, Density",
+          "text": "8.94",
+          "value": 8.94,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 23978, Density",
+          "text": "Relative density (water = 1): 8.9",
+          "value": 8.9,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, Cu",
+          "text": "8.92",
+          "note": "read from the scan. at 20 °C",
+          "value": 8.92,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 85, copper",
+          "text": "melting point 1357.8 K",
+          "value": 1357.8,
+          "unit": "K"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 23978, Melting Point",
+          "text": "1981 °F",
+          "value": 1981,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23978, Melting Point",
+          "text": "1083 °C",
+          "value": 1083,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 53, fixed points",
+          "text": "1083",
+          "note": "read from the scan",
+          "value": 1083,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 49, copper, boiling point",
+          "text": "2836",
+          "note": "read from the scan",
+          "value": 2836,
+          "unit": "K"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 23978, Boiling Point",
+          "text": "4703 °F",
+          "value": 4703,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23978, Boiling Point",
+          "text": "2595 °C",
+          "value": 2595,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Cu, boiling",
+          "text": "2300",
+          "note": "read from the scan. value of the 1920s, clearly different from later measurements",
+          "value": 2300,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, copper",
+          "text": "Cu cr 0 33.15",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, copper, enthalpy",
+          "text": "0.0",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 23978, Physical Description",
+          "text": "Reddish, lustrous, malleable, odorless solid.",
+          "colour": "red-brown"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23978, Color/Form",
+          "text": "Reddish, lustrous, ductile, malleable metal",
+          "colour": "red-brown"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 23978, Color/Form",
+          "text": "Red metal; cubic",
+          "colour": "red-brown"
+        }
+      ]
+    },
+    {
+      "state": "flame",
+      "from": [
+        {
+          "source": "duncan-2025",
+          "place": "table 1",
+          "text": "copper green 510.6",
+          "colour": "green"
+        },
+        {
+          "source": "penfield-1898",
+          "place": "page 72",
+          "text": "it imparts to it an emerald-green color",
+          "note": "with hydrochloric acid the flame is azure-blue, tinged with green",
+          "colour": "green"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "granules (0.9 to 6 mm long, 0.5 to 0.95 mm wide)",
+      "pictograms": ["GHS09"],
+      "statements": ["H411"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 029-024-00-X",
+          "text": "7440-50-8 Aquatic Chronic 2 H411 GHS09 H411",
+          "note": "Annex VI has nothing for wire, foil or turnings. Copper flakes coated with aliphatic acid have an entry of their own (029-019-01-X)"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "A metal: it does not dissolve in water without a chemical reaction, so there is no number."
+    }
+  ],
+  "reviewedBy": []
+}

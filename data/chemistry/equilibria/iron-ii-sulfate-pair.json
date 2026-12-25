@@ -1,0 +1,104 @@
+{
+  "id": "iron-ii-sulfate-pair",
+  "equation": "Fe+2(aq) + SO4-2(aq) = FeSO4(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3097 (source: NIST46.3)",
+          "text": "Fe+2 + SO4-2 = FeSO4 log_k 2.39",
+          "value": 2.39,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 288",
+          "text": "Fe+2 + SO4-2 = FeSO4 log_k 2.25",
+          "value": 2.25,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 518",
+          "text": "Fe+2 + SO4-2 = FeSO4 -log_k 2.25; -delta_h 3.23 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 2.25,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 4069",
+          "text": "SO4-2 + Fe+2 = FeSO4 -llnl_gamma 3 log_k 2.2",
+          "value": 2.2,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3842",
+          "text": "Fe+2 + SO4-2 = Fe(SO4) log_k 2.44 #13LEM/BER",
+          "value": 2.44,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3313",
+          "text": "1.000Fe+2 + 1.000SO4-2 = FeSO4 -llnl_gamma 3.4 log_k 2.440",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 2.44,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3098 (source: NIST46.3)",
+          "text": "Fe+2 + SO4-2 = FeSO4 log_k 2.39 delta_h 8 kJ",
+          "value": 8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 289",
+          "text": "Fe+2 + SO4-2 = FeSO4 log_k 2.25 delta_h 3.23 kcal",
+          "value": 3.23,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 518",
+          "text": "Fe+2 + SO4-2 = FeSO4 -log_k 2.25; -delta_h 3.23 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 3.23,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3843",
+          "text": "Fe+2 + SO4-2 = Fe(SO4) log_k 2.44 #13LEM/BER delta_h 8.4 #kJ/mol 13LEM/BER",
+          "value": 8.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3314",
+          "text": "1.000Fe+2 + 1.000SO4-2 = FeSO4 -llnl_gamma 3.4 log_k 2.440 delta_h 8.400 #kJ/mol #17bbla",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 8.4,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

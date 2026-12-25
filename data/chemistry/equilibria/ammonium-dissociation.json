@@ -1,0 +1,115 @@
+{
+  "id": "ammonium-dissociation",
+  "equation": "NH4+(aq) = H+(aq) + NH3(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3417 (source: NIST46.3)",
+          "text": "NH4+ = NH3 + H+ log_k -9.244",
+          "value": -9.244,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 343",
+          "text": "NH4+ = NH3 + H+ log_k -9.252",
+          "value": -9.252,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 310",
+          "text": "NH4+ = NH3 + H+ -log_k -9.252; -delta_h 12.48 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -9.252,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 5649",
+          "text": "NH3 + H+ = NH4+ -llnl_gamma 2.5 log_k 9.241",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -9.241,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5118",
+          "text": "H+ + NH3 = NH4+ log_k 9.24",
+          "origin": "phreeqc-llnl",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -9.24,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5141",
+          "text": "1.000NH3 + 1.000H+ = NH4+ -llnl_gamma 2.5 log_k 9.241",
+          "origin": "phreeqc-llnl",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -9.241,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3418 (source: NIST46.3)",
+          "text": "NH4+ = NH3 + H+ log_k -9.244 delta_h 52 kJ",
+          "value": 52,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 344",
+          "text": "NH4+ = NH3 + H+ log_k -9.252 delta_h 12.48 kcal",
+          "value": 12.48,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 310",
+          "text": "NH4+ = NH3 + H+ -log_k -9.252; -delta_h 12.48 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 12.48,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 5650",
+          "text": "NH3 + H+ = NH4+ -llnl_gamma 2.5 log_k 9.241 -delta_H -51.9234 kJ/mol # Calculated enthalpy of reaction NH4+",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 51.9234,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5119",
+          "text": "H+ + NH3 = NH4+ log_k 9.24 delta_h -52.09 #kJ/mol",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 52.09,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5142",
+          "text": "1.000NH3 + 1.000H+ = NH4+ -llnl_gamma 2.5 log_k 9.241 delta_h -51.750 #kJ/mol #97asho/sas",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 51.75,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

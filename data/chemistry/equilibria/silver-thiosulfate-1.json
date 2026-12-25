@@ -1,0 +1,33 @@
+{
+  "id": "silver-thiosulfate-1",
+  "equation": "Ag+(aq) + S2O3-2(aq) = Ag(S2O3)-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1467",
+          "text": "Ag+ + S2O3-2 = Ag(S2O3)- log_k 9.23 #74BEL/MAR in 82HÖG",
+          "value": 9.23,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1468",
+          "text": "Ag+ + S2O3-2 = Ag(S2O3)- log_k 9.23 #74BEL/MAR in 82HÖG delta_h -58.994 #kJ/mol 74BEL/MAR in 82HÖG",
+          "value": -58.994,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

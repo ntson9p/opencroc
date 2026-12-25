@@ -1,0 +1,98 @@
+{
+  "id": "dichromate",
+  "names": {
+    "iupac": "dichromate",
+    "en": "Dichromate(VI) ion",
+    "vi": "Ion đicromat",
+    "alsoEn": ["dichromate ion"],
+    "alsoVi": []
+  },
+  "formula": "Cr2O7-2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "place": "table 51(2), printed page 121, Cr2O7-2, aq",
+          "text": "-356.2 | -311.0 | 62.6",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -356.2,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, Cr2O7-2",
+          "text": "Enthalpy of formation: -1475.923 kJ/mol",
+          "note": "14 kJ/mol from the table of 1969. The file names no source.",
+          "value": -1475.923,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "place": "table 51(2), printed page 121, Cr2O7-2, aq",
+          "text": "-356.2 | -311.0 | 62.6",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -311.0,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "place": "table 51(2), printed page 121, Cr2O7-2, aq",
+          "text": "-356.2 | -311.0 | 62.6",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 62.6,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "page 637",
+          "text": "the orange colour of dichromanion",
+          "colour": "orange"
+        },
+        {
+          "source": "smith-1922",
+          "place": "page 375",
+          "text": "(dichromate-ion) orange",
+          "note": "Page 863 of the same book calls the ion red.",
+          "colour": "orange"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "Cr2O7″ orange red",
+          "note": "Words read from the scan.",
+          "colour": "orange"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

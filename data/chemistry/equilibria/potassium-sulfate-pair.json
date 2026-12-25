@@ -1,0 +1,92 @@
+{
+  "id": "potassium-sulfate-pair",
+  "equation": "K+(aq) + SO4-2(aq) = KSO4-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3273 (source: NIST46.3)",
+          "text": "K+ + SO4-2 = KSO4- log_k 0.85",
+          "value": 0.85,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 410",
+          "text": "K+ + SO4-2 = KSO4- log_k 0.85",
+          "origin": "phreeqc-minteq4",
+          "note": "Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": 0.85,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 493",
+          "text": "K+ + SO4-2 = KSO4- -log_k 1.18; -delta_h 3",
+          "value": 1.18,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 4955",
+          "text": "SO4-2 + K+ = KSO4- -llnl_gamma 4 log_k 0.8796",
+          "value": 0.8796,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4413",
+          "text": "1.000K+ + 1.000SO4-2 = KSO4- -llnl_gamma 3.6 log_k 0.880",
+          "value": 0.88,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3274 (source: NIST46.3)",
+          "text": "K+ + SO4-2 = KSO4- log_k 0.85 delta_h 4.1 kJ",
+          "value": 4.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 411",
+          "text": "K+ + SO4-2 = KSO4- log_k 0.85 delta_h 2.25 kcal",
+          "value": 2.25,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 493",
+          "text": "K+ + SO4-2 = KSO4- -log_k 1.18; -delta_h 3",
+          "note": "No unit is printed; PHREEQC then means kJ/mol.",
+          "value": 3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 4956",
+          "text": "SO4-2 + K+ = KSO4- -llnl_gamma 4 log_k 0.8796 -delta_H 2.88696 kJ/mol # Calculated enthalpy of reaction KSO4-",
+          "value": 2.88696,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4414",
+          "text": "1.000K+ + 1.000SO4-2 = KSO4- -llnl_gamma 3.6 log_k 0.880 delta_h 2.949 #kJ/mol #Internal calculation",
+          "value": 2.949,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,104 @@
+{
+  "id": "iron-iii-hydrolysis-dimer",
+  "equation": "2 Fe+3(aq) + 2 H2O(l) = Fe2(OH)2+4(aq) + 2 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 1039 (source: NIST46.3)",
+          "text": "2 Fe+3 + 2 H2O = Fe2(OH)2+4 + 2 H+ log_k -2.854",
+          "value": -2.854,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1068",
+          "text": "2 Fe+3 + 2 H2O = Fe2(OH)2+4 + 2 H+ log_k -2.95",
+          "value": -2.95,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 556",
+          "text": "2 Fe+3 + 2 H2O = Fe2(OH)2+4 + 2 H+ -log_k -2.95",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -2.95,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 3909",
+          "text": "2 H2O + 2 Fe+3 = Fe2(OH)2+4 + 2 H+ -llnl_gamma 5.5 log_k -2.95",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -2.95,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3866",
+          "text": "2 Fe+3 - 2 H+ + 2 H2O = Fe2(OH)2+4 log_k -2.82 #13LEM/BER",
+          "value": -2.82,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3101",
+          "text": "2.000Fe+3 + 2.000H2O = Fe2(OH)2+4 + 2.000H+ -llnl_gamma 11.6 log_k -2.922",
+          "value": -2.922,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 1040 (source: NIST46.3)",
+          "text": "2 Fe+3 + 2 H2O = Fe2(OH)2+4 + 2 H+ log_k -2.854 delta_h 57.62 kJ",
+          "value": 57.62,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1069",
+          "text": "2 Fe+3 + 2 H2O = Fe2(OH)2+4 + 2 H+ log_k -2.95 delta_h 13.5 kcal",
+          "value": 13.5,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 557",
+          "text": "2 Fe+3 + 2 H2O = Fe2(OH)2+4 + 2 H+ -log_k -2.95 -delta_h 13.5 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 13.5,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3867",
+          "text": "2 Fe+3 - 2 H+ + 2 H2O = Fe2(OH)2+4 log_k -2.82 #13LEM/BER delta_h 44 #kJ/mol 13LEM/BER",
+          "value": 44,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3102",
+          "text": "2.000Fe+3 + 2.000H2O = Fe2(OH)2+4 + 2.000H+ -llnl_gamma 11.6 log_k -2.922 delta_h 56.480 #kJ/mol #76bae/mes",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 56.48,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

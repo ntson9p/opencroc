@@ -1,0 +1,63 @@
+{
+  "id": "tin-ii-hydrolysis-3",
+  "equation": "Sn+2(aq) + 3 H2O(l) = Sn(OH)3-(aq) + 3 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 7761",
+          "text": "3 H2O + Sn+2 = Sn(OH)3- + 3 H+ -llnl_gamma 4 log_k -17.4052",
+          "value": -17.4052,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 6967",
+          "text": "Sn+2 - 3 H+ + 3 H2O = Sn(OH)3- log_k -16.43",
+          "value": -16.43,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4198",
+          "text": "1.000Sn+2 + 2.000H2O = HSnO2- + 3.000H+ -llnl_gamma 3.6 log_k -16.587",
+          "note": "The file writes HSnO2-, which is Sn(OH)3- without one H2O.",
+          "value": -16.587,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 7762",
+          "text": "3 H2O + Sn+2 = Sn(OH)3- + 3 H+ -llnl_gamma 4 log_k -17.4052 -delta_H 94.7007 kJ/mol # Calculated enthalpy of reaction Sn(OH)3-",
+          "value": 94.7007,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 6968",
+          "text": "Sn+2 - 3 H+ + 3 H2O = Sn(OH)3- log_k -16.43 delta_h 89.189 #kJ/mol",
+          "value": 89.189,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4199",
+          "text": "1.000Sn+2 + 2.000H2O = HSnO2- + 3.000H+ -llnl_gamma 3.6 log_k -16.587 delta_h 69.671 #kJ/mol #97asho/sas",
+          "note": "The file writes HSnO2-, which is Sn(OH)3- without one H2O.",
+          "value": 69.671,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

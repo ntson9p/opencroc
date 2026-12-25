@@ -1,0 +1,106 @@
+{
+  "id": "zinc-ion",
+  "names": {
+    "iupac": "zinc(2+)",
+    "en": "Zinc ion",
+    "vi": "Ion kẽm",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Zn+2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Zn+2 (aq)",
+          "text": "Zn+2 aq -153.39",
+          "value": -153.39,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 33(1), printed page 233, Zn+2, aq",
+          "text": "-36.78 | -35.14 | -26.8",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -36.78,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Zn+2 (aqueous ion), printed page 10",
+          "text": "-109.8 | -153.4 | -147.3",
+          "origin": "codata-key",
+          "value": -147.3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 33(1), printed page 233, Zn+2, aq",
+          "text": "-36.78 | -35.14 | -26.8",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -35.14,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Zn+2 (aq)",
+          "text": "± 0.20 | -109.8",
+          "value": -109.8,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 33(1), printed page 233, Zn+2, aq",
+          "text": "-36.78 | -35.14 | -26.8",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -26.8,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 375",
+          "text": "but most of them are colorless",
+          "note": "The list after these words names Zn+2.",
+          "colour": "colourless"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 651",
+          "text": "Like the latter it is colourless",
+          "note": "\"Zincion\" compared with the magnesium ion.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

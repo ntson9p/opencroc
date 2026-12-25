@@ -1,0 +1,56 @@
+{
+  "id": "litmus",
+  "names": {
+    "iupac": "litmus",
+    "en": "Litmus",
+    "vi": "Quỳ tím",
+    "alsoEn": ["litmus paper"],
+    "alsoVi": ["giấy quỳ tím", "giấy quỳ"]
+  },
+  "cas": "1393-92-6",
+  "values": [],
+  "looks": [],
+  "changes": [
+    {
+      "below": "red",
+      "above": "blue",
+      "from": [
+        {
+          "source": "kolthoff-1926",
+          "origin": "sorensen-1909",
+          "place": "page 71, azolitmin and litmus",
+          "text": "from red to blue lies in range pu 5.0-8.0",
+          "note": "the book writes pH as \"pu\" in the recognised text",
+          "low": 5.0,
+          "high": 8.0
+        },
+        {
+          "source": "ict-1",
+          "origin": "sorensen-1909",
+          "place": "page 88, no. 177, azolitmin",
+          "text": "r 4.5-8.3 b",
+          "note": "read from the scan. Litmus is a natural mixture of dyes, so its limits are less sharp than those of other indicators",
+          "low": 4.5,
+          "high": 8.3
+        },
+        {
+          "source": "erban-2010",
+          "origin": "other-handbook",
+          "place": "table of pH indicators",
+          "text": "transition range = 5.0–8.0",
+          "note": "the authors compiled this from handbooks and websites. Elsewhere the paper says 4.5 to 8.3",
+          "low": 5.0,
+          "high": 8.0
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "look",
+      "why": "The colour of neutral litmus paper is purple (ostwald-1914, page 213: \"will leave its purple colour unchanged\"), but the format has no state for paper. No source for the dry dye."
+    }
+  ],
+  "reviewedBy": []
+}

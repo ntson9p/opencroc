@@ -1,0 +1,214 @@
+{
+  "id": "iron-iii-chloride-hexahydrate",
+  "names": {
+    "iupac": "iron(III) chloride hexahydrate",
+    "en": "Iron(III) chloride hexahydrate",
+    "vi": "Sắt(III) clorua ngậm 6 nước",
+    "alsoEn": ["ferric chloride hexahydrate"]
+  },
+  "formula": "FeCl3·6H2O",
+  "cas": "10025-77-1",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-monograph-25-17",
+          "place": "page 40, iron chloride hydrate",
+          "text": "1.844",
+          "note": "read from the scan. Calculated from the X-ray pattern",
+          "value": 1.844,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24380, Density",
+          "text": "Density of 1.82; very hygroscopic; readily soluble in water, alcohol, acetone, ether /Hexahydrate/",
+          "value": 1.82,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 695, FeCl3·6H2O",
+          "text": "37",
+          "note": "read from the scan",
+          "value": 37,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-4",
+          "place": "page 224, FeCl3",
+          "text": "37",
+          "note": "read from the scan",
+          "value": 37,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24380, Melting Point",
+          "text": "mp: about 37 °C. /Hexahydrate/",
+          "value": 37,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24380, Melting Point",
+          "text": "37 °C",
+          "note": "Printed on the card of the salt without water",
+          "value": 37,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 77, FeCl3·6H2O",
+          "text": "-531.5",
+          "note": "read from the scan",
+          "value": -531.5,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 191, FeCl3·6H2O",
+          "text": "2229",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -2229,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "FeCl3·6H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 224, FeCl3",
+          "text": "20: 5.68",
+          "note": "read from the scan. The table gives ± 5%. At 37 °C the crystals melt",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 4.5], [10, 5.08], [20, 5.68], [30, 6.6], [35, 7.54], [37, 9.25]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 337, ferric chloride",
+          "text": "20: 91.85",
+          "note": "read from the scan. Measured by Roozeboom. The table writes Fe2Cl6·12H2O",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 74.39], [20, 91.85], [30, 106.8], [37, 150.0]]
+        }
+      ]
+    },
+    {
+      "solid": "2FeCl3·5H2O",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 337, ferric chloride",
+          "text": "35: 281.6",
+          "note": "read from the scan. Measured by Roozeboom. For this solid the ICT (volume 4, page 224) give moles per 1000 g of water, which our program cannot compare for a formula with half a water. They read 50 °C: 19.48",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[35, 281.6], [50, 315.2], [55, 344.8]]
+        }
+      ]
+    },
+    {
+      "solid": "FeCl3·2H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 224, FeCl3",
+          "text": "55: 22.5",
+          "note": "read from the scan. The table gives ± 5%. At 73.5 °C the crystals melt",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[55, 22.5], [60, 22.9], [70, 24.6], [73.5, 27.8]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 337, ferric chloride",
+          "text": "55: 365.9",
+          "note": "read from the scan. Measured by Roozeboom. The table writes Fe2Cl6·4H2O",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[55, 365.9], [60, 372.8], [69, 387.7], [73.5, 450.2]]
+        }
+      ]
+    },
+    {
+      "solid": "FeCl3",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 224, FeCl3",
+          "text": "66: 32.2",
+          "note": "read from the scan. The table gives ± 5%",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[66, 32.2], [70, 32.5], [80, 32.6], [90, 32.8], [100, 33.1]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 337, ferric chloride",
+          "text": "66: 525.9",
+          "note": "read from the scan. Measured by Roozeboom",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[66, 525.9], [75, 511.4], [80, 525.9], [100, 535.8]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "nbs-monograph-25-17",
+          "place": "page 40, iron chloride hydrate",
+          "text": "Deep orange yellow",
+          "note": "read from the scan",
+          "colour": "yellow"
+        },
+        {
+          "source": "smith-1922",
+          "place": "page 895",
+          "text": "a yellow, deliquescent hexahydrate of ferric chloride",
+          "colour": "yellow"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24380, Melting Point",
+          "text": "Brownish-yellow or orange monoclinic crystals",
+          "colour": "yellow"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

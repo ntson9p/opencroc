@@ -1,0 +1,94 @@
+{
+  "id": "calcium-carbonate-dissolving",
+  "equation": "CaCO3(s) = Ca+2(aq) + CO3-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Calcite 12, line 1944",
+          "text": "Calcite 12 CaCO3 = Ca+2 + CO3-2 log_k -8.48",
+          "note": "Calcite. phreeqc.dat, pitzer.dat and sit.dat name Plummer and Busenberg 1982, so all count as one source.",
+          "value": -8.48,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Calcite, line 971",
+          "text": "Calcite CaCO3 = CO3-2 + Ca+2 -log_k -8.45; -delta_h -3.15 kcal",
+          "origin": "phreeqc-wateq4f",
+          "value": -8.45,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Calcite, line 11701",
+          "text": "Calcite CaCO3 = Ca+2 + CO3-2 log_k -8.48",
+          "origin": "phreeqc-wateq4f",
+          "value": -8.48,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Calcite, line 9195",
+          "text": "Calcite CaCO3 = Ca+2 + CO3-2 log_k -8.48 #82PLUM/BUS",
+          "origin": "phreeqc-wateq4f",
+          "value": -8.48,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "PHASES, Calcite, line 263",
+          "text": "Calcite CaCO3 = CO3-2 + Ca+2 log_k -8.44; -delta_h -2.94 kcal",
+          "origin": "phreeqc-wateq4f",
+          "value": -8.44,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Calcite 12, line 1945",
+          "text": "Calcite 12 CaCO3 = Ca+2 + CO3-2 log_k -8.48 delta_h -2.297 kcal",
+          "value": -2.297,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Calcite, line 971",
+          "text": "Calcite CaCO3 = CO3-2 + Ca+2 -log_k -8.45; -delta_h -3.15 kcal",
+          "value": -3.15,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Calcite, line 11702",
+          "text": "Calcite CaCO3 = Ca+2 + CO3-2 log_k -8.48 delta_h -8 kJ",
+          "value": -8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Calcite, line 9196",
+          "text": "Calcite CaCO3 = Ca+2 + CO3-2 log_k -8.48 #82PLUM/BUS delta_h -10.62 #kJ/mol 82PLUM/BUS",
+          "value": -10.62,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "PHASES, Calcite, line 263",
+          "text": "Calcite CaCO3 = CO3-2 + Ca+2 log_k -8.44; -delta_h -2.94 kcal",
+          "value": -2.94,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

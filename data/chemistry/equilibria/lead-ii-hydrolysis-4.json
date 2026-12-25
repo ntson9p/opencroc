@@ -1,0 +1,72 @@
+{
+  "id": "lead-ii-hydrolysis-4",
+  "equation": "Pb+2(aq) + 4 H2O(l) = Pb(OH)4-2(aq) + 4 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1321",
+          "text": "Pb+2 + 4 H2O = Pb(OH)4-2 + 4 H+ log_k -39.7",
+          "value": -39.7,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 916",
+          "text": "Pb+2 + 4 H2O = Pb(OH)4-2 + 4 H+ -log_k -39.7",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -39.7,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 647",
+          "text": "Pb+2 + 4 H2O = Pb(OH)4-2 + 4 H+ log_k -39.699",
+          "value": -39.699,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5866",
+          "text": "Pb+2 - 4 H+ + 4 H2O = Pb(OH)4-2 log_k -38.9 #01PER/HEF",
+          "value": -38.9,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5316",
+          "text": "1.000Pb+2 + 4.000H2O = Pb(OH)4-2 + 4.000H+ -llnl_gamma 4.7 log_k -38.904",
+          "value": -38.904,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5867",
+          "text": "Pb+2 - 4 H+ + 4 H2O = Pb(OH)4-2 log_k -38.9 #01PER/HEF delta_h 197.474 #kJ/mol",
+          "value": 197.474,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5317",
+          "text": "1.000Pb+2 + 4.000H2O = Pb(OH)4-2 + 4.000H+ -llnl_gamma 4.7 log_k -38.904 delta_h 197.475 #kJ/mol #Internal calculation",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 197.475,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

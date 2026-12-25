@@ -1,0 +1,68 @@
+{
+  "id": "carbon-dioxide-in-water",
+  "equation": "CO2(g) = CO2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, CO2(g), line 3433",
+          "text": "CO2(g) CO2 = CO2 log_k -1.468",
+          "value": -1.468,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, CO2(g), line 1215",
+          "text": "CO2(g) CO2 = CO2 -log_k -1.468",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -1.468,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "PHASES, CO2(g), line 477",
+          "text": "CO2(g) CO2 = CO2 log_k -1.465; delta_h -20.19 kJ",
+          "origin": "phreeqc-wateq4f",
+          "note": "The same authors made phreeqc.dat.",
+          "value": -1.465,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, CO2(g), line 3434",
+          "text": "CO2(g) CO2 = CO2 log_k -1.468 delta_h -4.776 kcal",
+          "value": -4.776,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, CO2(g), line 1216",
+          "text": "CO2(g) CO2 = CO2 -log_k -1.468 -delta_h -4.776 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -4.776,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "PHASES, CO2(g), line 477",
+          "text": "CO2(g) CO2 = CO2 log_k -1.465; delta_h -20.19 kJ",
+          "origin": "phreeqc-wateq4f",
+          "value": -20.19,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,194 @@
+{
+  "id": "nitrogen",
+  "names": {
+    "iupac": "nitrogen",
+    "en": "Nitrogen",
+    "vi": "Nitơ",
+    "alsoEn": ["dinitrogen"],
+    "alsoVi": ["khí nitơ"]
+  },
+  "formula": "N2",
+  "cas": "7727-37-9",
+  "roomState": "gas",
+  "values": [
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 97, nitrogen",
+          "text": "Melting T 63.14 K",
+          "value": 63.14,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 947, Melting Point",
+          "text": "-210.01 °C (63.14K)",
+          "value": -210.01,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 947, Melting Point",
+          "text": "-210 °C",
+          "value": -210,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, N",
+          "text": "-209.86",
+          "note": "read from the scan",
+          "value": -209.86,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 947, Melting Point",
+          "text": "-354 °F (USCG, 1999)",
+          "note": "4 °C below all others",
+          "value": -354,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 97, nitrogen",
+          "text": "Boiling T 77.35",
+          "value": 77.35,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 947, Boiling Point",
+          "text": "-195.79 °C (77.36 K)",
+          "value": -195.79,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 947, Boiling Point",
+          "text": "-196 °C",
+          "value": -196,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 947, Boiling Point",
+          "text": "-320.1 °F at 760 mmHg (USCG, 1999)",
+          "value": -320.1,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 53, fixed points",
+          "text": "-195.80",
+          "note": "read from the scan",
+          "value": -195.8,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "gas",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, nitrogen",
+          "text": "N 2 g 0 191.609",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, nitrogen, enthalpy",
+          "text": "0.0",
+          "note": "read from the scan",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "N2",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 457, nitrogen",
+          "text": "20: 0.00189",
+          "note": "read from the scan. total pressure 760 mm, with the water vapour. The table prints 0.00239 at 0 °C, out of line with its neighbours, so this point is left out. hsdb has \"1.81X10+4 mg/L at 21 °C\", 1000 times too much",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [5, 0.00259],
+            [10, 0.0023],
+            [15, 0.00208],
+            [20, 0.00189],
+            [25, 0.00174],
+            [30, 0.00161],
+            [35, 0.00148],
+            [40, 0.00139],
+            [50, 0.00121],
+            [60, 0.00105],
+            [80, 0.00069],
+            [100, 0]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "gas",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 947, Color/Form",
+          "text": "Colorless gas",
+          "colour": "colourless"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 947, Physical Description",
+          "text": "ODOURLESS COLOURLESS COMPRESSED GAS.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "odourless",
+      "vi": "không mùi"
+    },
+    "from": [
+      {
+        "source": "hsdb",
+        "origin": "merck-index",
+        "place": "PubChem CID 947, Odor",
+        "text": "Odorless gas"
+      },
+      {
+        "source": "icsc",
+        "place": "PubChem CID 947, Physical Description",
+        "text": "ODOURLESS COLOURLESS COMPRESSED GAS."
+      }
+    ]
+  },
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

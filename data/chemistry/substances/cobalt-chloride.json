@@ -1,0 +1,198 @@
+{
+  "id": "cobalt-chloride",
+  "names": {
+    "iupac": "cobalt(II) chloride",
+    "en": "Cobalt(II) chloride",
+    "vi": "Coban(II) clorua",
+    "alsoEn": ["cobaltous chloride"]
+  },
+  "formula": "CoCl2",
+  "cas": "7646-79-9",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 130, CoCl2",
+          "text": "3.356",
+          "note": "read from the scan",
+          "value": 3.356,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 3032536, Density",
+          "text": "3.36 at 25 °C/4 °C",
+          "value": 3.36,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 692, CoCl2",
+          "text": "724",
+          "note": "read from the scan",
+          "value": 724,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 3032536, Melting Point",
+          "text": "735 °C",
+          "value": 735,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 692, CoCl2",
+          "text": "1050",
+          "note": "read from the scan",
+          "value": 1050,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 3032536, Boiling Point",
+          "text": "1049 °C",
+          "value": 1049,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 55, CoCl2",
+          "text": "-74.7",
+          "note": "read from the scan",
+          "value": -74.7,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 191, CoCl2",
+          "text": "322.0",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed. Older than the first value, which later measurements changed",
+          "value": -322.0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "CoCl2, enthalpy of formation",
+          "text": "Enthalpy of formation: -312.722 kJ/mol",
+          "value": -312.722,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "CoCl2·6H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 225, CoCl2",
+          "text": "20: 3.95",
+          "note": "read from the scan. The table gives ± 3%. At 56 °C the solid changes to CoCl2·2H2O",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 3.2], [10, 3.55], [20, 3.95], [30, 4.42], [40, 5.03], [50, 6.0], [56, 7.3]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 256, cobalt chloride",
+          "text": "20: 33.5",
+          "note": "read from the scan. Measured by Etard. From 35 °C he names another solid: 40 °C: 41.0, 50 °C: 47.0",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[0, 29.5], [10, 31.5], [20, 33.5], [25, 34.5], [30, 35.5]]
+        }
+      ]
+    },
+    {
+      "solid": "CoCl2·2H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 225, CoCl2",
+          "text": "60: 7.3",
+          "note": "read from the scan. The table gives ± 3%",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[60, 7.3], [70, 7.39], [80, 7.52], [90, 7.7], [100, 7.96]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 256, cobalt chloride",
+          "text": "60: 47.5",
+          "note": "read from the scan. Measured by Etard, who calls the solid CoCl2·H2O",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[60, 47.5], [80, 49.5], [100, 51.0]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 3032536, Color/Form",
+          "text": "Pale-blue hygroscopic leaflets; colorless in very thin layers",
+          "colour": "pale blue"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 3032536, Color/Form",
+          "text": "Blue hexagonal leaflets",
+          "colour": "blue"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS08", "GHS07", "GHS09"],
+      "statements": ["H350i", "H341", "H360F", "H302", "H334", "H317", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 027-004-00-5",
+          "text": "cobalt dichloride 231-589-4 7646-79-9",
+          "note": "Specific limit: solutions of at least 0.01% count as causing cancer when breathed in (H350i)"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

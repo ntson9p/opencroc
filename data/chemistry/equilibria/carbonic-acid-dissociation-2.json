@@ -1,0 +1,136 @@
+{
+  "id": "carbonic-acid-dissociation-2",
+  "equation": "HCO3-(aq) = H+(aq) + CO3-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4601 (source: NIST46.4)",
+          "text": "H+ + CO3-2 = HCO3- log_k 10.329",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -10.329,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 387",
+          "text": "H+ + CO3-2 = HCO3- log_k 10.329",
+          "origin": "phreeqc-minteq4",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": -10.329,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 236",
+          "text": "CO3-2 + H+ = HCO3- log_k 10.329; -delta_h -3.561 kcal",
+          "origin": "phreeqc-minteq4",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": -10.329,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2094",
+          "text": "HCO3- = CO3-2 + H+ -llnl_gamma 4.5 log_k -10.3288",
+          "value": -10.3288,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4227",
+          "text": "H+ + CO3-2 = HCO3- log_k 10.33",
+          "origin": "codata-key",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as the Thermoddem file, which names CODATA.",
+          "value": -10.33,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2152",
+          "text": "1.000HCO3- = CO3-2 + 1.000H+ -llnl_gamma 4.5 log_k -10.327",
+          "origin": "codata-key",
+          "value": -10.327,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "SOLUTION_SPECIES, line 135",
+          "text": "CO3-2 + H+ = HCO3- log_k 10.329; -delta_h -3.561 kcal",
+          "origin": "phreeqc-minteq4",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": -10.329,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4602 (source: NIST46.4)",
+          "text": "H+ + CO3-2 = HCO3- log_k 10.329 delta_h -14.6 kJ",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 14.6,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 388",
+          "text": "H+ + CO3-2 = HCO3- log_k 10.329 delta_h -3.561 kcal",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 3.561,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 236",
+          "text": "CO3-2 + H+ = HCO3- log_k 10.329; -delta_h -3.561 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 3.561,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2095",
+          "text": "HCO3- = CO3-2 + H+ -llnl_gamma 4.5 log_k -10.3288 -delta_H 14.6984 kJ/mol # Calculated enthalpy of reaction CO3-2",
+          "value": 14.6984,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4228",
+          "text": "H+ + CO3-2 = HCO3- log_k 10.33 delta_h -14.7 #kJ/mol",
+          "origin": "codata-key",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as the Thermoddem file, which names CODATA.",
+          "value": 14.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2153",
+          "text": "1.000HCO3- = CO3-2 + 1.000H+ -llnl_gamma 4.5 log_k -10.327 delta_h 14.700 #kJ/mol #89cox/wag",
+          "origin": "codata-key",
+          "value": 14.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "SOLUTION_SPECIES, line 135",
+          "text": "CO3-2 + H+ = HCO3- log_k 10.329; -delta_h -3.561 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 3.561,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,89 @@
+{
+  "id": "nickel-sulfate-pair",
+  "equation": "Ni+2(aq) + SO4-2(aq) = NiSO4(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3073 (source: NIST46.3)",
+          "text": "Ni+2 + SO4-2 = NiSO4 log_k 2.3",
+          "value": 2.3,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1193",
+          "text": "Ni+2 + SO4-2 = NiSO4 log_k 2.29",
+          "value": 2.29,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 6121",
+          "text": "SO4-2 + Ni+2 = NiSO4 -llnl_gamma 3 log_k 2.1257",
+          "value": 2.1257,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5282",
+          "text": "Ni+2 + SO4-2 = Ni(SO4) log_k 2.35 #05GAM/BUG",
+          "value": 2.35,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5248",
+          "text": "1.000Ni+2 + 1.000SO4-2 = NiSO4 -llnl_gamma 3.4 log_k 2.420",
+          "value": 2.42,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3074 (source: NIST46.3)",
+          "text": "Ni+2 + SO4-2 = NiSO4 log_k 2.3 delta_h 5.8 kJ",
+          "value": 5.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1194",
+          "text": "Ni+2 + SO4-2 = NiSO4 log_k 2.29 delta_h 1.52 kcal",
+          "value": 1.52,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 6122",
+          "text": "SO4-2 + Ni+2 = NiSO4 -llnl_gamma 3 log_k 2.1257 -delta_H 2.36814 kJ/mol # Calculated enthalpy of reaction NiSO4",
+          "value": 2.36814,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5283",
+          "text": "Ni+2 + SO4-2 = Ni(SO4) log_k 2.35 #05GAM/BUG delta_h 5.66 #kJ/mol 05GAM/BUG",
+          "value": 5.66,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5249",
+          "text": "1.000Ni+2 + 1.000SO4-2 = NiSO4 -llnl_gamma 3.4 log_k 2.420 delta_h 10.150 #kJ/mol #05gam/bug",
+          "value": 10.15,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

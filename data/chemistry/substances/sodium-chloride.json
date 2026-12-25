@@ -54,6 +54,36 @@
       ]
     },
     {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 796, table 92-1, NaCl",
+          "text": "1465",
+          "note": "read from the scan",
+          "value": 1465,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5234, Boiling Point",
+          "text": "1465 °C",
+          "value": 1465,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-3",
+          "place": "page 214, NaCl",
+          "text": "1439",
+          "note": "read from the scan. Older than the first value",
+          "value": 1439,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
       "property": "formationEnthalpy",
       "state": "solid",
       "celsius": 25,
@@ -149,11 +179,6 @@
     }
   ],
   "hazards": [],
-  "missing": [
-    {
-      "what": "boiling",
-      "why": "Not looked up yet."
-    }
-  ],
+  "missing": [],
   "reviewedBy": []
 }

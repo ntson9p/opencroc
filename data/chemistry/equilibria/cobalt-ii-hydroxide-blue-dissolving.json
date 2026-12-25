@@ -1,0 +1,29 @@
+{
+  "id": "cobalt-ii-hydroxide-blue-dissolving",
+  "equation": "Co(OH)2(s) + 2 H+(aq) = Co+2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Co(OH)2(blue), line 8420",
+          "text": "Co(OH)2(blue) Co(OH)2 + 2.000H+ = 1.000Co+2 + 2.000H2O log_k 13.801",
+          "value": 13.801,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Co(OH)2(s,blue), line 9590",
+          "text": "Co(OH)2(s,blue) Co(OH)2 = Co+2 - 2 H+ + 2 H2O log_k 13.8 #98PLY/ZHA1; Uncertainty by analogy with Co(OH)2(s,rose1).",
+          "origin": "phreeqc-thermoddem",
+          "note": "Same number as the Thermoddem file, so it counts as the same source.",
+          "value": 13.8,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,105 @@
+{
+  "id": "lead-ii",
+  "names": {
+    "iupac": "lead(2+)",
+    "en": "Lead(II) ion",
+    "vi": "Ion chì(II)",
+    "alsoEn": ["plumbous ion"],
+    "alsoVi": []
+  },
+  "formula": "Pb+2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Pb+2 (aq)",
+          "text": "Pb+2 aq 0.92",
+          "value": 0.92,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 27(1), printed page 187, Pb+2, aq",
+          "text": "-0.4 | -5.83 | 2.5",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -0.4,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Pb+2 (aqueous ion), printed page 8",
+          "text": "18.5 | 0.9 | -24.2",
+          "origin": "codata-key",
+          "value": -24.2,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 27(1), printed page 187, Pb+2, aq",
+          "text": "-0.4 | -5.83 | 2.5",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -5.83,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Pb+2 (aq)",
+          "text": "± 0.25 | 18.5",
+          "value": 18.5,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 27(1), printed page 187, Pb+2, aq",
+          "text": "-0.4 | -5.83 | 2.5",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 2.5,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "page 678",
+          "text": "Plumbion, Pb\", is colourless",
+          "colour": "colourless"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "The colourless ions include Cl′, I′, Br′; CyS′, NO3′; PO4‴; ClO3′; K·; Na·; Ca··; Mg··; Fe···; Pb··; SO4″; etc.",
+          "note": "Words read from the scan.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

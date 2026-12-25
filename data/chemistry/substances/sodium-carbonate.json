@@ -1,0 +1,502 @@
+{
+  "id": "sodium-carbonate",
+  "names": {
+    "iupac": "sodium carbonate",
+    "en": "Sodium carbonate",
+    "vi": "Natri cacbonat",
+    "alsoEn": [
+      "soda ash",
+      "anhydrous sodium carbonate",
+      "washing soda"
+    ],
+    "alsoVi": [
+      "sô-đa",
+      "xô-đa",
+      "sô-đa khan"
+    ]
+  },
+  "formula": "Na2CO3",
+  "cas": "497-19-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, sodium carbonate, volume",
+          "text": "41.60",
+          "value": 41.6,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 151, no. 2750, Na2CO3",
+          "text": "2.533",
+          "note": "read from the scan",
+          "value": 2.533,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10340, Density",
+          "text": "2.5 g/cm³",
+          "value": 2.5,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10340, Density",
+          "text": "2.54 g/cu cm",
+          "value": 2.54,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 191, row 30",
+          "text": "2.476",
+          "note": "read from the scan",
+          "value": 2.476,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 799, table 92-4, Na2CO3",
+          "text": "854",
+          "note": "read from the scan",
+          "value": 854,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 151, no. 2750, Na2CO3",
+          "text": "851",
+          "note": "read from the scan",
+          "value": 851,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10340, Melting Point",
+          "text": "851 °C",
+          "value": 851,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10340, Melting Point",
+          "text": "856 °C",
+          "value": 856,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 191, row 30",
+          "text": "852",
+          "note": "read from the scan",
+          "value": 852,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10340, Decomposition",
+          "text": ">400 °C",
+          "note": "Above this temperature it slowly begins to give off carbon dioxide",
+          "value": 400,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-handbook",
+          "place": "PubChem CID 10340, Decomposition",
+          "text": "Begins to decompose at 400 degrees C",
+          "note": "ITII, Toxic and Hazardous Industrial Chemicals Safety Manual",
+          "value": 400,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, sodium carbonate",
+          "text": "-1129.2",
+          "value": -1129.2,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 38, table 99, Na2CO3",
+          "text": "-270.24",
+          "note": "read from the scan",
+          "value": -270.24,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Na2CO3, line 13959",
+          "text": "Enthalpy of formation: -1130.68 kJ/mol",
+          "value": -1130.68,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 10340, Other Experimental Properties",
+          "text": "-1131 (soda ash)",
+          "value": -1131,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Na2CO3·10H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 237, Na2CO3",
+          "text": "20: 2.09",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              0.66
+            ],
+            [
+              5,
+              0.84
+            ],
+            [
+              10,
+              1.14
+            ],
+            [
+              15,
+              1.55
+            ],
+            [
+              20,
+              2.09
+            ],
+            [
+              25,
+              2.77
+            ],
+            [
+              28,
+              3.27
+            ],
+            [
+              30,
+              3.7
+            ],
+            [
+              32,
+              4.29
+            ]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 633, sodium carbonate",
+          "text": "20: 21.5",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              7
+            ],
+            [
+              5,
+              9.5
+            ],
+            [
+              10,
+              12.5
+            ],
+            [
+              15,
+              16.4
+            ],
+            [
+              20,
+              21.5
+            ],
+            [
+              27.84,
+              34.2
+            ],
+            [
+              29.33,
+              37.4
+            ],
+            [
+              30.35,
+              40.12
+            ],
+            [
+              31.45,
+              43.25
+            ],
+            [
+              32.06,
+              45.64
+            ]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 10340, Solubility",
+          "text": "Solubility in water at 0, 10, 20 and 30 °C is 6, 8.5, 17 and 28 wt %",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              6
+            ],
+            [
+              10,
+              8.5
+            ],
+            [
+              20,
+              17
+            ],
+            [
+              30,
+              28
+            ]
+          ]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10340, Solubility",
+          "text": "Solubility in water, g/100ml at 20 °C: 30",
+          "note": "This is the value for 25 °C in the other sources",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [
+            [
+              20,
+              30
+            ]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10340, Solubility",
+          "text": "In water, 30.7 g/100 g water at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              25,
+              30.7
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "solid": "Na2CO3·7H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 237, Na2CO3",
+          "text": "34: 4.51",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [
+              32,
+              4.29
+            ],
+            [
+              34,
+              4.51
+            ],
+            [
+              35.37,
+              4.69
+            ]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 633, sodium carbonate",
+          "text": "34.76: 48.98",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              32.86,
+              46.28
+            ],
+            [
+              34.76,
+              48.98
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "solid": "Na2CO3·H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 237, Na2CO3",
+          "text": "60: 4.38",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [
+              35.37,
+              4.69
+            ],
+            [
+              40,
+              4.61
+            ],
+            [
+              50,
+              4.48
+            ],
+            [
+              60,
+              4.38
+            ],
+            [
+              80,
+              4.28
+            ],
+            [
+              100,
+              4.26
+            ]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 633, sodium carbonate",
+          "text": "60: 46.4",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              36.45,
+              49.36
+            ],
+            [
+              37.91,
+              49.11
+            ],
+            [
+              41.94,
+              48.51
+            ],
+            [
+              43.94,
+              47.98
+            ],
+            [
+              60,
+              46.4
+            ],
+            [
+              80,
+              45.8
+            ],
+            [
+              100,
+              45.5
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10340, Physical Description",
+          "text": "WHITE HYGROSCOPIC POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10340, Color/Form",
+          "text": "White hygroscopic powder",
+          "colour": "white"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 190, row 30",
+          "text": "wh. powd.",
+          "note": "read from the scan",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": [
+        "GHS07"
+      ],
+      "statements": [
+        "H319"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 011-005-00-2",
+          "text": "sodium carbonate"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

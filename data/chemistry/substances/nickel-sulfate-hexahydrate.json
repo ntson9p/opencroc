@@ -1,0 +1,274 @@
+{
+  "id": "nickel-sulfate-hexahydrate",
+  "names": {
+    "iupac": "nickel(II) sulfate hexahydrate",
+    "en": "Nickel(II) sulfate hexahydrate",
+    "vi": "Niken(II) sunfat ngậm 6 nước",
+    "alsoEn": [],
+    "alsoVi": ["Niken sunfat hexahiđrat"]
+  },
+  "formula": "NiSO4·6H2O",
+  "cas": "10101-97-0",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, retgersite, volume",
+          "text": "126.60",
+          "value": 126.6,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 131, no. 1547, NiSO4·6H2O",
+          "text": "2.07",
+          "note": "read from the scan",
+          "value": 2.07,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 5284429, Density",
+          "text": "2.07 (NTP, 1992)",
+          "value": 2.07,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 24586, Density",
+          "text": "Density: 2.03 g/cu cm /Hexahydrate/",
+          "value": 2.03,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 5284429, Physical Description",
+          "text": "Greenish-yellow anhydrous salt is formed at 536 °F.",
+          "note": "All water is gone here. According to the Merck Index 5 of 6 H2O leave at about 100 °C already",
+          "value": 536,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24586, Other Experimental Properties",
+          "text": "greenish-yellow anhydrous salt formed @ 280 °C",
+          "value": 280,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, retgersite",
+          "text": "-2683.4",
+          "value": -2683.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 47, NiSO4·6H2O, tetragonal",
+          "text": "-641.21",
+          "note": "read from the scan. The monoclinic form has -638.7",
+          "value": -641.21,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, retgersite",
+          "text": "-2225.1",
+          "value": -2225.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 47, NiSO4·6H2O, tetragonal",
+          "text": "-531.78",
+          "note": "read from the scan",
+          "value": -531.78,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, retgersite",
+          "text": "334.5",
+          "value": 334.5,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 47, NiSO4·6H2O, tetragonal",
+          "text": "79.94",
+          "note": "read from the scan",
+          "value": 79.94,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "NiSO4·7H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 226, NiSO4",
+          "text": "M ± 3%, 20: 2.37",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[-5, 1.66], [10, 2.06], [20, 2.37], [30, 2.76], [31.5, 2.82]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 453, nickel sulfate",
+          "text": "22.6: 37.90",
+          "note": "read from the scan. Steele and Johnson 1904",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 27.22], [9, 31.55], [22.6, 37.9], [30, 42.46]]
+        }
+      ]
+    },
+    {
+      "solid": "NiSO4·6H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 226, NiSO4",
+          "text": "M ± 3%, 40: 2.93",
+          "note": "read from the scan. The form that is stable up to 53.6 °C is called blue, the one above it green. Straight line from 60 to 100 °C",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [31.5, 2.82],
+            [35, 2.84],
+            [40, 2.93],
+            [50, 3.24],
+            [53.6, 3.39],
+            [55, 3.41],
+            [60, 3.65],
+            [100, 4.79]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 453, nickel sulfate",
+          "text": "50: 50.15",
+          "note": "read from the scan. Steele and Johnson 1904, blue and green form",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [32.3, 43.57],
+            [33, 43.35],
+            [34, 43.83],
+            [35.6, 43.79],
+            [44.7, 48.05],
+            [50, 50.15],
+            [53, 52.34],
+            [54.5, 52.5],
+            [57, 53.4],
+            [60, 54.8],
+            [70, 59.44],
+            [80, 63.17],
+            [99, 76.71]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 5284429, Physical Description",
+          "text": "Nickel sulfate hexahydrate appears as blue or emerald-green crystalline material.",
+          "note": "The source names both colours, because there are two crystal forms",
+          "colour": "blue-green"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24586, Other Experimental Properties",
+          "text": "alpha-Form blue to blue-green tetragonal crystals",
+          "note": "The beta form, stable above 53 °C, is green",
+          "colour": "blue-green"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24586, Other Experimental Properties",
+          "text": "Blue, tetragonal (alpha form); green monoclinic (beta form)",
+          "note": "For the alpha form. The sources do not agree which of the two forms is the blue one",
+          "colour": "blue"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07", "GHS08", "GHS09"],
+      "statements": [
+        "H350i",
+        "H341",
+        "H360D",
+        "H372",
+        "H332",
+        "H302",
+        "H315",
+        "H334",
+        "H317",
+        "H410"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 028-009-00-5",
+          "text": "nickel sulfate 232-104-9 7786-81-4",
+          "note": "Entry for the sulfate without crystal water. Limits for mixtures: H372 from 1%, H373 from 0.1%, H315 from 20%, H317 from 0.01%"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,113 @@
+{
+  "id": "air",
+  "names": {
+    "iupac": "air",
+    "en": "Air",
+    "vi": "Không khí",
+    "alsoEn": ["dry air"],
+    "alsoVi": ["không khí khô"]
+  },
+  "parts": [
+    {
+      "substance": "nitrogen",
+      "from": [
+        {
+          "source": "us-standard-atmosphere",
+          "place": "page 3, table 3",
+          "text": "N2 0.78084",
+          "note": "read from the scan. Clean, dry air at sea level",
+          "share": 0.78084
+        },
+        {
+          "source": "nasa-earth-facts",
+          "origin": "us-standard-atmosphere",
+          "place": "Terrestrial Atmosphere",
+          "text": "78.08% Nitrogen (N2)",
+          "note": "printed in %. Repeats the first source",
+          "share": 0.7808
+        }
+      ]
+    },
+    {
+      "substance": "oxygen",
+      "from": [
+        {
+          "source": "aoki-2019",
+          "place": "abstract, O2 in µmol/mol",
+          "text": "209339.1±1.1",
+          "note": "printed in µmol/mol. Mean of 2015 at Hateruma island, Japan",
+          "share": 0.2093391
+        },
+        {
+          "source": "us-standard-atmosphere",
+          "place": "page 3, table 3",
+          "text": "O2 .209476",
+          "note": "read from the scan",
+          "share": 0.209476
+        },
+        {
+          "source": "nasa-earth-facts",
+          "origin": "us-standard-atmosphere",
+          "place": "Terrestrial Atmosphere",
+          "text": "20.95% Oxygen (O2)",
+          "note": "printed in %",
+          "share": 0.2095
+        }
+      ]
+    },
+    {
+      "substance": "argon",
+      "from": [
+        {
+          "source": "aoki-2019",
+          "place": "abstract, Ar in µmol/mol",
+          "text": "9334.4±0.7",
+          "note": "printed in µmol/mol. Mean of 2015 at Hateruma island, Japan",
+          "share": 0.0093344
+        },
+        {
+          "source": "us-standard-atmosphere",
+          "place": "page 3, table 3",
+          "text": "Ar .00934",
+          "note": "read from the scan",
+          "share": 0.00934
+        },
+        {
+          "source": "nasa-earth-facts",
+          "origin": "us-standard-atmosphere",
+          "place": "Terrestrial Atmosphere",
+          "text": "Argon (Ar) - 9340",
+          "note": "printed in ppm",
+          "share": 0.00934
+        }
+      ]
+    },
+    {
+      "substance": "carbon-dioxide",
+      "from": [
+        {
+          "source": "noaa-co2",
+          "place": "global annual mean of 2024",
+          "text": "2024 422.79 0.09",
+          "note": "printed in ppm. Rises every year",
+          "share": 0.00042279
+        },
+        {
+          "source": "nasa-earth-facts",
+          "place": "Terrestrial Atmosphere",
+          "text": "Carbon Dioxide (CO2) - 420",
+          "note": "printed in ppm",
+          "share": 0.00042
+        },
+        {
+          "source": "us-standard-atmosphere",
+          "place": "page 3, table 3",
+          "text": "CO2 .000314",
+          "note": "read from the scan. The old value of the edition of 1976. The share rises every year",
+          "share": 0.000314
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,91 @@
+{
+  "id": "copper-ii-sulfide-dissolving",
+  "equation": "CuS(s) + H+(aq) = Cu+2(aq) + HS-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Covellite 246, line 2516",
+          "text": "Covellite 246 CuS + H+ = Cu+2 + HS- log_k -22.27",
+          "value": -22.27,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Covellite, line 10515",
+          "text": "Covellite CuS + H+ = Cu+2 + HS- log_k -22.3",
+          "value": -22.3,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Covellite, line 11706",
+          "text": "Covellite CuS + H+ = Cu+2 + HS- log_k -22.831",
+          "value": -22.831,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Covellite, line 9753",
+          "text": "Covellite CuS = Cu+2 - H+ + HS- log_k -22.06 #94THO/HEL",
+          "value": -22.06,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Covellite, line 8595",
+          "text": "Covellite CuS + 1.000H+ = 1.000Cu+2 + 1.000HS- log_k -22.060",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": -22.06,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Covellite 246, line 2517",
+          "text": "Covellite 246 CuS + H+ = Cu+2 + HS- log_k -22.27 delta_h 24.01 kcal",
+          "value": 24.01,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Covellite, line 10516",
+          "text": "Covellite CuS + H+ = Cu+2 + HS- log_k -22.3 delta_h 97 kJ",
+          "value": 97,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Covellite, line 11707",
+          "text": "Covellite CuS + H+ = Cu+2 + HS- log_k -22.831 -delta_H 101.88 kJ/mol # Calculated enthalpy of reaction Covellite",
+          "value": 101.88,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Covellite, line 9754",
+          "text": "Covellite CuS = Cu+2 - H+ + HS- log_k -22.06 #94THO/HEL delta_h 97.475 #kJ/mol",
+          "value": 97.475,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Covellite, line 8596",
+          "text": "Covellite CuS + 1.000H+ = 1.000Cu+2 + 1.000HS- log_k -22.060 delta_h 96.859 #kJ/mol #Internal calculation",
+          "value": 96.859,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

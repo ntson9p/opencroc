@@ -1,0 +1,43 @@
+{
+  "id": "citrate",
+  "names": {
+    "iupac": "2-hydroxypropane-1,2,3-tricarboxylate",
+    "en": "Citrate ion",
+    "vi": "Ion xitrat",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "C6H5O7-3",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, Cit-3",
+          "text": "Enthalpy of formation: -1519.920 kJ/mol 05HUM/AND",
+          "value": -1519.92,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [],
+  "missing": [
+    {
+      "what": "formationGibbs",
+      "why": "Not in USGS 2131, CODATA or the NBS tables; the PHREEQC files print only an enthalpy."
+    },
+    {
+      "what": "entropy",
+      "why": "Not in USGS 2131, CODATA or the NBS tables, and the PHREEQC files print no entropies."
+    },
+    {
+      "what": "looks",
+      "why": "Looked in the books of Smith (1922), Ostwald (1914) and Mellor (1918), three older textbooks of analysis and the PubChem entries of its common salts. None states the colour of the ion or of its solution."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,89 @@
+{
+  "id": "magnesium-hydroxide-crystal-dissolving",
+  "equation": "Mg(OH)2(s) + 2 H+(aq) = Mg+2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Brucite 19, line 1962",
+          "text": "Brucite 19 Mg(OH)2 + 2 H+ = Mg+2 + 2 H2O log_k 16.84",
+          "value": 16.84,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Brucite, line 11101",
+          "text": "Brucite Mg(OH)2 + 2 H+ = Mg+2 + 2 H2O log_k 16.844",
+          "value": 16.844,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Brucite, line 10681",
+          "text": "Brucite Mg(OH)2 + 2 H+ = Mg+2 + 2 H2O log_k 16.298",
+          "value": 16.298,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Brucite, line 8888",
+          "text": "Brucite Mg(OH)2 = Mg+2 - 2 H+ + 2 H2O log_k 17.1 #03ALT/MET",
+          "value": 17.1,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Brucite, line 7782",
+          "text": "Brucite Mg(OH)2 + 2.000H+ = 1.000Mg+2 + 2.000H2O log_k 17.112",
+          "value": 17.112,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Brucite 19, line 1963",
+          "text": "Brucite 19 Mg(OH)2 + 2 H+ = Mg+2 + 2 H2O log_k 16.84 delta_h -27.1 kcal",
+          "value": -27.1,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Brucite, line 11102",
+          "text": "Brucite Mg(OH)2 + 2 H+ = Mg+2 + 2 H2O log_k 16.844 delta_h -113.996 kJ",
+          "value": -113.996,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Brucite, line 10682",
+          "text": "Brucite Mg(OH)2 + 2 H+ = Mg+2 + 2 H2O log_k 16.298 -delta_H -111.34 kJ/mol # Calculated enthalpy of reaction Brucite",
+          "value": -111.34,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Brucite, line 8889",
+          "text": "Brucite Mg(OH)2 = Mg+2 - 2 H+ + 2 H2O log_k 17.1 #03ALT/MET delta_h -114.16 #kJ/mol",
+          "value": -114.16,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Brucite, line 7783",
+          "text": "Brucite Mg(OH)2 + 2.000H+ = 1.000Mg+2 + 2.000H2O log_k 17.112 delta_h -114.518 #kJ/mol #08bla",
+          "value": -114.518,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

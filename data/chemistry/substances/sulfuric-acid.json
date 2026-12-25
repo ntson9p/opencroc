@@ -1,0 +1,266 @@
+{
+  "id": "sulfuric-acid",
+  "names": {
+    "iupac": "sulfuric acid",
+    "en": "Sulfuric acid",
+    "vi": "Axit sunfuric",
+    "alsoEn": ["oil of vitriol"],
+    "alsoVi": ["axit sunfuric đặc"]
+  },
+  "formula": "H2SO4",
+  "cas": "7664-93-9",
+  "roomState": "liquid",
+  "values": [
+    {
+      "property": "density",
+      "state": "liquid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, H2SO4 liquid, volume",
+          "text": "53.57",
+          "value": 53.57,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 1118, Density",
+          "text": "1.8302 g/cu cm",
+          "value": 1.8302,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 107, H2SO4",
+          "text": "1.834",
+          "note": "read from the scan",
+          "value": 1.834,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 1118, Density",
+          "text": "1.84 (96-98% acid)",
+          "value": 1.84,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 1118, Density",
+          "text": "Relative density (water = 1): 1.8 (20 °C)",
+          "value": 1.8,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1118, Density",
+          "text": "1.39 at 68 °F (USCG, 1999)",
+          "note": "Clearly a diluted acid: the same page says that it boils at 212 °F",
+          "value": 1.39,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 553, table 14-2, H2SO4",
+          "text": "10.35",
+          "note": "read from the scan",
+          "value": 10.35,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 107, H2SO4",
+          "text": "10.49",
+          "note": "read from the scan",
+          "value": 10.49,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 1118, Melting Point",
+          "text": "10.31 °C",
+          "value": 10.31,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 1118, Melting Point",
+          "text": "51 °F",
+          "value": 51,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 1118, Melting Point",
+          "text": "10 °C",
+          "value": 10,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 1118, Boiling Point",
+          "text": "554 °F",
+          "note": "The hot acid breaks up into sulfur trioxide and water, so books differ",
+          "value": 554,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 1118, Boiling Point",
+          "text": "337 °C",
+          "value": 337,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1118, Boiling Point",
+          "text": "212 °F at 760 mmHg (USCG, 1999)",
+          "note": "Clearly a diluted acid",
+          "value": 212,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 1118, Decomposition",
+          "text": "340 °C",
+          "value": 340,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 1118, Other Experimental Properties",
+          "text": "Decomposes at 340 °C into sulfur trioxide and water",
+          "value": 340,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "liquid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, H2SO4 liquid",
+          "text": "-814.0",
+          "value": -814.0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 49, H2SO4 liquid",
+          "text": "-194.548",
+          "note": "read from the scan",
+          "value": -194.548,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 178, H2SO4 liquid",
+          "text": "794.1",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed. Older than the first value, which later measurements changed",
+          "value": -794.1,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "liquid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 1118, Physical Description",
+          "text": "ODOURLESS COLOURLESS OILY HYGROSCOPIC LIQUID.",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 1118, Color/Form",
+          "text": "Colorless, oily liquid",
+          "colour": "colourless"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 1118, Physical Description",
+          "text": "Colorless to dark-brown, oily, odorless liquid.",
+          "note": "Impurities make it brown",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "liquid",
+      "pictograms": ["GHS05"],
+      "statements": ["H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 016-020-00-8",
+          "text": "sulphuric acid … % 231-639-5 7664-93-9 Skin Corr. 1A H314"
+        }
+      ]
+    },
+    {
+      "applies": "solution of at least 15%",
+      "pictograms": ["GHS05"],
+      "statements": ["H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 016-020-00-8",
+          "text": "H314: C ≥ 15 %"
+        }
+      ]
+    },
+    {
+      "applies": "solution from 5% to below 15%",
+      "pictograms": ["GHS07"],
+      "statements": ["H315", "H319"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 016-020-00-8",
+          "text": "Skin Irrit. 2; H315: 5 % ≤ C < 15 % Eye Irrit. 2; H319: 5 % ≤ C < 15 %",
+          "note": "The law gives only the statement for this range. The symbol is that of its hazard class"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "It mixes with water in every proportion, so there is no saturated solution (ICSC: \"miscible\", PubChem CID 1118)"
+    }
+  ],
+  "reviewedBy": []
+}

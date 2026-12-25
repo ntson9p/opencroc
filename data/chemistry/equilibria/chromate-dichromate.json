@@ -1,0 +1,79 @@
+{
+  "id": "chromate-dichromate",
+  "equation": "2 CrO4-2(aq) + 2 H+(aq) = Cr2O7-2(aq) + H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 5001 (source: NIST46.4)",
+          "text": "2 CrO4-2 + 2 H+ = Cr2O7-2 + H2O log_k 14.56",
+          "value": 14.56,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2860",
+          "text": "2 H+ + 2 CrO4-2 = Cr2O7-2 + H2O -llnl_gamma 4 log_k 14.5192",
+          "value": 14.5192,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3092",
+          "text": "2 H+ + 2 CrO4-2 - H2O = Cr2O7-2 log_k 14.75 #87PAL/WES, 04CHI",
+          "value": 14.75,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2321",
+          "text": "2.000CrO4-2 + 2.000H+ = Cr2O7-2 + 1.000H2O -llnl_gamma 4.7 log_k 14.751",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 14.751,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 5002 (source: NIST46.4)",
+          "text": "2 CrO4-2 + 2 H+ = Cr2O7-2 + H2O log_k 14.56 delta_h -15 kJ",
+          "value": -15,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2861",
+          "text": "2 H+ + 2 CrO4-2 = Cr2O7-2 + H2O -llnl_gamma 4 log_k 14.5192 -delta_H -13.8783 kJ/mol # Calculated enthalpy of reaction Cr2O7-2",
+          "value": -13.8783,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3093",
+          "text": "2 H+ + 2 CrO4-2 - H2O = Cr2O7-2 log_k 14.75 #87PAL/WES, 04CHI delta_h -3.752 #kJ/mol",
+          "value": -3.752,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2322",
+          "text": "2.000CrO4-2 + 2.000H+ = Cr2O7-2 + 1.000H2O -llnl_gamma 4.7 log_k 14.751 delta_h -3.753 #kJ/mol #Internal calculation",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": -3.753,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

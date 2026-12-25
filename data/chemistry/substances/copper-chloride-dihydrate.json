@@ -1,0 +1,166 @@
+{
+  "id": "copper-chloride-dihydrate",
+  "names": {
+    "iupac": "copper(II) chloride dihydrate",
+    "en": "Copper(II) chloride dihydrate",
+    "vi": "Đồng(II) clorua ngậm 2 nước",
+    "alsoEn": ["cupric chloride dihydrate"]
+  },
+  "formula": "CuCl2·2H2O",
+  "cas": "10125-13-0",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-monograph-25-18",
+          "place": "page 33, copper chloride hydrate",
+          "text": "2.516",
+          "note": "read from the scan. Calculated from the X-ray pattern",
+          "value": 2.516,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24014, Density",
+          "text": "2.54 at 68 °F (USCG, 1999)",
+          "note": "The page covers both forms of the salt. This is the number of the hydrate",
+          "value": 2.54,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-handbook",
+          "place": "PubChem CID 24014, Other Experimental Properties",
+          "text": "Density: 2.54; solubility: 76 parts/100 parts water @ 25 °C /Dihydrate/",
+          "note": "Dean, Handbook of Organic Chemistry",
+          "value": 2.54,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 122, CuCl2·2H2O",
+          "text": "2.390",
+          "note": "read from the scan. At 22.4 °C. Older than the first value",
+          "value": 2.39,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 122, CuCl2·2H2O",
+          "text": "110 d.",
+          "note": "read from the scan. The crystals lose their water",
+          "value": 110,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24014, Solubility",
+          "text": "water loss occurs from 70-200 °C; mp 100 °C",
+          "value": 100,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 15, CuCl2·2H2O",
+          "text": "-196.3",
+          "note": "read from the scan",
+          "value": -196.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 187, CuCl2·2H2O",
+          "text": "816.2",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed. Older than the first value, which later measurements changed",
+          "value": -816.2,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "CuCl2·2H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 222, CuCl2",
+          "text": "20: 5.58",
+          "note": "read from the scan. The table gives ± 2%. Straight lines from −20 to 20 °C and from 25 to 70 °C",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[-20, 4.53], [20, 5.58], [25, 5.7], [70, 6.96], [90, 7.56]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 264, cupric chloride",
+          "text": "20: 43.5",
+          "note": "read from the scan",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [
+            [0, 41.4],
+            [10, 42.45],
+            [17, 43.06],
+            [20, 43.5],
+            [25, 44],
+            [30, 44.55],
+            [40, 45.6],
+            [50, 46.65],
+            [60, 47.7],
+            [80, 49.8],
+            [100, 51.9]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "nbs-monograph-25-18",
+          "place": "page 33, copper chloride hydrate",
+          "text": "Brilliant bluish green",
+          "note": "read from the scan",
+          "colour": "blue-green"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24014, Solubility",
+          "text": "Green to blue powder or orthorhombic, bipyramidal crystals",
+          "colour": "blue-green"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 546",
+          "text": "green cupric chloride, CuCl2.2H20",
+          "colour": "green"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

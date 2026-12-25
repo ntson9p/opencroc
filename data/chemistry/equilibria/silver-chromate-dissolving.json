@@ -1,0 +1,33 @@
+{
+  "id": "silver-chromate-dissolving",
+  "equation": "Ag2CrO4(s) = 2 Ag+(aq) + CrO4-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ag2CrO4, line 12021",
+          "text": "Ag2CrO4 Ag2CrO4 = 2 Ag+ + CrO4-2 log_k -11.59",
+          "value": -11.59,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ag2CrO4, line 12022",
+          "text": "Ag2CrO4 Ag2CrO4 = 2 Ag+ + CrO4-2 log_k -11.59 delta_h 62 kJ",
+          "value": 62,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

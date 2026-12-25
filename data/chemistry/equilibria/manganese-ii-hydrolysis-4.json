@@ -1,0 +1,36 @@
+{
+  "id": "manganese-ii-hydrolysis-4",
+  "equation": "Mn+2(aq) + 4 H2O(l) = Mn(OH)4-2(aq) + 4 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 1071 (source: NIST46.4)",
+          "text": "Mn+2 + 4 H2O = Mn(OH)4-2 + 4 H+ log_k -48.288",
+          "value": -48.288,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 5531",
+          "text": "4 H2O + Mn+2 = Mn(OH)4-2 + 4 H+ -llnl_gamma 4 log_k -48.3",
+          "value": -48.3,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4865: Mn+2 - 4 H+ + 4 H2O = Mn(OH)4-2",
+          "text": "log_k -48.3 #NAGRA, TR 91-18; F.J. PEARSON, U. BERNER, W. HUMMEL; Nagra thermochemical data base, supplemental data 05/91PEA/BER 11891 EN; Nagra TR 91-18 (mai 1",
+          "origin": "phreeqc-llnl",
+          "note": "Same number as llnl.dat, so it counts as the same source.",
+          "value": -48.3,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

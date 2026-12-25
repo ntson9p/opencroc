@@ -1,0 +1,200 @@
+{
+  "id": "calcium-chloride-hexahydrate",
+  "names": {
+    "iupac": "calcium chloride hexahydrate",
+    "en": "Calcium chloride hexahydrate",
+    "vi": "Canxi clorua ngậm 6 nước"
+  },
+  "formula": "CaCl2·6H2O",
+  "cas": "7774-34-7",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-monograph-25-12",
+          "place": "page 16, calcium chloride hydrate",
+          "text": "1.712",
+          "note": "read from the scan. Calculated from the X-ray pattern",
+          "value": 1.712,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 143, CaCl2·6H2O",
+          "text": "1.68",
+          "note": "read from the scan. At 17 °C",
+          "value": 1.68,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 143, CaCl2·6H2O",
+          "text": "29.92",
+          "note": "read from the scan",
+          "value": 29.92,
+          "unit": "°C"
+        },
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 778, table 87-1, CaCl2·6H2O",
+          "text": "30.2",
+          "note": "read from the scan",
+          "value": 30.2,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 33, CaCl2·6H2O",
+          "text": "-623.3",
+          "note": "read from the scan",
+          "value": -623.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 196, CaCl2·6H2O",
+          "text": "2609.1",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -2609.1,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "CaCl2·6H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 229, CaCl2",
+          "text": "20: 6.7",
+          "note": "read from the scan. The table gives ± 2%. At 30 °C the solid changes to CaCl2·4H2O",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 5.35], [10, 5.85], [20, 6.7], [25, 7.38], [30.0, 9.14]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 196, calcium chloride",
+          "text": "20: 74.5",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 59.5], [10, 65.0], [20, 74.5], [30.2, 102.7]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5284359, Solubility",
+          "text": "81.3 g/100 g water at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[25, 81.3]]
+        }
+      ]
+    },
+    {
+      "solid": "CaCl2·4H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 229, CaCl2",
+          "text": "30: 9.14",
+          "note": "read from the scan. The table gives ± 2%. Stable form, called α",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[30, 9.14], [35, 9.74], [40, 10.41], [45.5, 11.73]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 196, calcium chloride",
+          "text": "29.8: 100.6",
+          "note": "read from the scan. Stable form, called α",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[29.8, 100.6], [40, 115.3], [45.3, 130.2]]
+        }
+      ]
+    },
+    {
+      "solid": "CaCl2·2H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 229, CaCl2",
+          "text": "45.5: 11.73",
+          "note": "read from the scan. The table gives ± 2%",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[45.5, 11.73], [60, 12.3], [80, 13.2], [100, 14.2]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 196, calcium chloride",
+          "text": "45.3: 130.2",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [45.3, 130.2],
+            [60, 136.8],
+            [70, 141.7],
+            [80, 147.0],
+            [90, 152.7],
+            [100, 159.0]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "nbs-monograph-25-12",
+          "place": "page 16, calcium chloride hydrate",
+          "text": "Colorless",
+          "note": "read from the scan",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07"],
+      "statements": ["H319"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 017-013-00-2",
+          "text": "calcium chloride 233-140-8 10043-52-4 Eye Irrit. 2 H319",
+          "note": "The law says that entries for salts cover the forms with and without crystal water"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

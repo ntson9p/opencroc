@@ -1,0 +1,126 @@
+{
+  "id": "iron-ii",
+  "names": {
+    "iupac": "iron(2+)",
+    "en": "Iron(II) ion",
+    "vi": "Ion sắt(II)",
+    "alsoEn": ["ferrous ion"],
+    "alsoVi": []
+  },
+  "formula": "Fe+2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Fe+2 (aqueous ion), printed page 7",
+          "text": "-107.1 | -91.1 | -90.0",
+          "value": -91.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 41(1), printed page 74, Fe+2, aq",
+          "text": "-21.3 | -18.85 | -32.9",
+          "origin": "nbs",
+          "note": "Table of 1969; USGS 2131 names measurements of 1980. Value read from the scan.",
+          "value": -21.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, Fe+2",
+          "text": "Enthalpy of formation: -90.295 kJ/mol 13LEM/BER",
+          "value": -90.295,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "solution species, Fe+2",
+          "text": "Enthalpy of formation: -22.05 kcal/mol",
+          "value": -22.05,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Fe+2 (aqueous ion), printed page 7",
+          "text": "-107.1 | -91.1 | -90.0",
+          "value": -90.0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 41(1), printed page 74, Fe+2, aq",
+          "text": "-21.3 | -18.85 | -32.9",
+          "origin": "nbs",
+          "note": "Table of 1969; USGS 2131 names measurements of 1980. Value read from the scan.",
+          "value": -18.85,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Fe+2 (aqueous ion), printed page 7",
+          "text": "-107.1 | -91.1 | -90.0",
+          "value": -107.1,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 41(1), printed page 74, Fe+2, aq",
+          "text": "-21.3 | -18.85 | -32.9",
+          "origin": "nbs",
+          "note": "Table of 1969; USGS 2131 names measurements of 1980. Value read from the scan.",
+          "value": -32.9,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 899",
+          "text": "which is very pale-green",
+          "note": "About the ion Fe+2.",
+          "colour": "pale green"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "Fe··, Ni··, Cr···, MnO4″ are green",
+          "note": "Words read from the scan.",
+          "colour": "green"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 596",
+          "text": "Diferrion in the pure state is almost colourless",
+          "note": "The next sentence says that most salts with the ion are greenish.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

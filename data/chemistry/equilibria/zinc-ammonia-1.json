@@ -1,0 +1,20 @@
+{
+  "id": "zinc-ammonia-1",
+  "equation": "Zn+2(aq) + NH3(aq) = Zn(NH3)+2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 9415",
+          "text": "Zn+2 + NH3 = Zn(NH3)+2 -llnl_gamma 4.5 log_k 2.0527",
+          "value": 2.0527,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

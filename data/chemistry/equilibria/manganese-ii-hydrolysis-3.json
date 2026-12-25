@@ -1,0 +1,54 @@
+{
+  "id": "manganese-ii-hydrolysis-3",
+  "equation": "Mn+2(aq) + 3 H2O(l) = Mn(OH)3-(aq) + 3 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 770",
+          "text": "Mn+2 + 3 H2O = Mn(OH)3- + 3 H+ log_k -34.8",
+          "value": -34.8,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 602",
+          "text": "Mn+2 + 3 H2O = Mn(OH)3- + 3 H+ -log_k -34.8",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -34.8,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 1063",
+          "text": "Mn+2 + 3 H2O = Mn(OH)3- + 3 H+ log_k -34.8",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -34.8,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 5525",
+          "text": "3 H2O + Mn+2 = Mn(OH)3- + 3 H+ -llnl_gamma 4 log_k -34.2278",
+          "value": -34.2278,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4861",
+          "text": "Mn+2 - 3 H+ + 3 H2O = Mn(OH)3- log_k -34.8 #95CHI",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -34.8,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

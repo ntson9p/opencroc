@@ -1,0 +1,385 @@
+{
+  "id": "sodium-hydroxide",
+  "names": {
+    "iupac": "sodium hydroxide",
+    "en": "Sodium hydroxide",
+    "vi": "Natri hiđroxit",
+    "alsoEn": ["caustic soda"],
+    "alsoVi": ["xút", "xút ăn da"]
+  },
+  "formula": "NaOH",
+  "cas": "1310-73-2",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, NaOH, volume",
+          "text": "18.78",
+          "value": 18.78,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 150, NaOH",
+          "text": "2.130",
+          "note": "read from the scan",
+          "value": 2.13,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 14798, Density",
+          "text": "2.13 g/cu cm 25 °C",
+          "value": 2.13,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 14798, Density",
+          "text": "2.13 at 68 °F (USCG, 1999)",
+          "value": 2.13,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 14798, Density",
+          "text": "2.13",
+          "value": 2.13,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14798, Density",
+          "text": "2.1 g/cm³",
+          "value": 2.1,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 796, table 92-1, NaOH",
+          "text": "320",
+          "note": "read from the scan",
+          "value": 320,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 150, NaOH",
+          "text": "318.4",
+          "note": "read from the scan",
+          "value": 318.4,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 14798, Melting Point",
+          "text": "323 °C",
+          "value": 323,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14798, Melting Point",
+          "text": "318 °C",
+          "value": 318,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 14798, Melting Point",
+          "text": "604 °F (USCG, 1999)",
+          "value": 604,
+          "unit": "°F"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 14798, Melting Point",
+          "text": "605 °F",
+          "value": 605,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "ict-3",
+          "place": "page 214, NaOH",
+          "text": "1390",
+          "note": "read from the scan",
+          "value": 1390,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 14798, Boiling Point",
+          "text": "2534 °F",
+          "value": 2534,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14798, Boiling Point",
+          "text": "1388 °C",
+          "value": 1388,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 14798, Boiling Point",
+          "text": "1388 °C",
+          "value": 1388,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, NaOH",
+          "text": "-425.8",
+          "value": -425.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 23, NaOH",
+          "text": "-101.723",
+          "value": -101.723,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 200, NaOH",
+          "text": "426.5",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -426.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 14798, Other Experimental Properties",
+          "text": "Heat of Formation: -425.8 kK/mol at 298.15 K (crystal)",
+          "note": "“kK” is a misprint for kJ",
+          "value": -425.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 14798, Other Experimental Properties",
+          "text": "Alpha form, kJ/mol = 422.46",
+          "note": "Printed without the minus sign",
+          "value": -422.46,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "NaOH·4H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 235, NaOH",
+          "text": "3.6: 11.4",
+          "note": "read from the scan. Stable form, called α",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 10.5], [3.6, 11.4]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 653, sodium hydroxide",
+          "text": "5: 47.5",
+          "note": "read from the scan. Stable form, called α",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 42.0], [5, 47.5]]
+        }
+      ]
+    },
+    {
+      "solid": "2NaOH·7H2O",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 653, sodium hydroxide",
+          "text": "15.5: 63.53",
+          "note": "read from the scan. For this solid the ICT (volume 4, page 235) give moles per 1000 g of water, which our program cannot compare for a formula with half a water. They read 10 °C: 12.80",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[5, 47.5], [10, 51.5], [15.5, 63.53]]
+        }
+      ]
+    },
+    {
+      "solid": "NaOH·H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 235, NaOH",
+          "text": "20: 27.2",
+          "note": "read from the scan. At 64.5 °C the crystals melt",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [12.2, 25.5],
+            [15, 26.3],
+            [20, 27.2],
+            [25, 28.3],
+            [30, 29.6],
+            [35, 31.0],
+            [40, 32.2],
+            [45, 34.1],
+            [50, 36.2],
+            [55, 39.4],
+            [60, 44.0],
+            [64, 51.6]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 653, sodium hydroxide",
+          "text": "20: 109",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [12, 103.0],
+            [20, 109],
+            [30, 119],
+            [40, 129],
+            [50, 145],
+            [60, 174],
+            [64.3, 222.3]
+          ]
+        }
+      ]
+    },
+    {
+      "solid": "NaOH",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 235, NaOH",
+          "text": "60: 73.0",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[60, 73.0], [80, 78.5], [100, 84.7]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 653, sodium hydroxide",
+          "text": "61.8: 288",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[61.8, 288], [80, 313], [110, 365]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14798, Physical Description",
+          "text": "WHITE HYGROSCOPIC SOLID IN VARIOUS FORMS.",
+          "colour": "white"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 14798, Physical Description",
+          "text": "Colorless to white, odorless solid (flakes, beads, granular form).",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 14798, Color/Form",
+          "text": "White, orthogonal crystals",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS05"],
+      "statements": ["H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 011-002-00-6",
+          "text": "sodium hydroxide; 215-185-5 1310-73-2 Skin Corr. 1A H314"
+        }
+      ]
+    },
+    {
+      "applies": "solution of at least 5%",
+      "pictograms": ["GHS05"],
+      "statements": ["H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 011-002-00-6",
+          "text": "H314: C ≥ 5 %"
+        }
+      ]
+    },
+    {
+      "applies": "solution from 2% to below 5%",
+      "pictograms": ["GHS05"],
+      "statements": ["H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 011-002-00-6",
+          "text": "H314 2 % ≤ C < 5 %"
+        }
+      ]
+    },
+    {
+      "applies": "solution from 0.5% to below 2%",
+      "pictograms": ["GHS07"],
+      "statements": ["H315", "H319"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 011-002-00-6",
+          "text": "H315: 0,5 % ≤ C < 2 % Eye Irrit.2; H319: 0,5 % ≤ C < 2%",
+          "note": "The law gives only the statement for this range. The symbol is that of its hazard class"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

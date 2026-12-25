@@ -1,0 +1,283 @@
+{
+  "id": "iron-ii-sulfate-heptahydrate",
+  "names": {
+    "iupac": "iron(II) sulfate heptahydrate",
+    "en": "Iron(II) sulfate heptahydrate",
+    "vi": "Sắt(II) sunfat ngậm 7 nước",
+    "alsoEn": ["green vitriol", "copperas", "ferrous sulfate", "melanterite"],
+    "alsoVi": ["Sắt(II) sunfat heptahiđrat"]
+  },
+  "formula": "FeSO4·7H2O",
+  "cas": "7782-63-0",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, melanterite, volume",
+          "text": "146.50",
+          "value": 146.5,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 128, no. 1356, FeSO4·7H2O",
+          "text": "1.89",
+          "note": "read from the scan",
+          "value": 1.89,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24393, Density",
+          "text": "1.9 at 59 °F (USCG, 1999)",
+          "note": "The page is for iron(II) sulfate, but the density is that of the heptahydrate",
+          "value": 1.9,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24393, Other Experimental Properties",
+          "text": "density 1.897",
+          "value": 1.897,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 225, FeSO4",
+          "text": "56.6",
+          "note": "read from the scan. Under its solution it changes to FeSO4·4H2O here",
+          "value": 56.6,
+          "unit": "°C"
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 343, ferrous sulfate",
+          "text": "56.56 tr. pt.",
+          "note": "read from the scan. Fraenckel",
+          "value": 56.56,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24393, Other Experimental Properties",
+          "text": "forms tetrahydrate @ 56.6 °C",
+          "value": 56.6,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, melanterite",
+          "text": "-3014.3",
+          "value": -3014.3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 80, FeSO4·7H2O",
+          "text": "-720.50",
+          "note": "read from the scan",
+          "value": -720.5,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 191, FeSO4·7H2O",
+          "text": "2992.7",
+          "note": "read from the scan. Printed as heat given off, at 18 °C. All sulfates of this table from 1929 are about 20 kJ/mol per sulfate closer to zero than in newer tables",
+          "value": -2992.7,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, melanterite",
+          "text": "-2509.5",
+          "value": -2509.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 80, FeSO4·7H2O",
+          "text": "-599.97",
+          "note": "read from the scan",
+          "value": -599.97,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, melanterite",
+          "text": "409.2",
+          "value": 409.2,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 80, FeSO4·7H2O",
+          "text": "97.8",
+          "note": "read from the scan",
+          "value": 97.8,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "FeSO4·7H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 224, FeSO4",
+          "text": "M ± 2%, 20: 1.74",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 1.03],
+            [10, 1.35],
+            [20, 1.74],
+            [30, 2.16],
+            [40, 2.65],
+            [50, 3.17],
+            [56.6, 3.6]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 343, ferrous sulfate",
+          "text": "20.13: 26.56",
+          "note": "read from the scan. Fraenckel 1907",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 15.65],
+            [10, 20.51],
+            [15.25, 23.86],
+            [20.13, 26.56],
+            [25.02, 29.6],
+            [30.03, 32.93],
+            [35.07, 36.87],
+            [40.05, 40.2],
+            [45.18, 44.32],
+            [50.21, 48.6],
+            [52, 50.2],
+            [54.03, 52.07],
+            [56.56, 54.58]
+          ]
+        }
+      ]
+    },
+    {
+      "solid": "FeSO4·4H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 225, FeSO4",
+          "text": "M ± 2%, 60: 3.62",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[56.6, 3.6], [60, 3.62], [64, 3.66]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 343, ferrous sulfate",
+          "text": "60.01: 54.95",
+          "note": "read from the scan. Fraenckel 1907. The last point is just above the change to FeSO4·H2O",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[56.56, 54.58], [60.01, 54.95], [65, 55.59]]
+        }
+      ]
+    },
+    {
+      "solid": "FeSO4·H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 225, FeSO4",
+          "text": "M ± 2%, 80: 2.88",
+          "note": "read from the scan. Above 64 °C it dissolves less when it is hotter",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[64, 3.66], [70, 3.36], [80, 2.88], [90, 2.46]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 343, ferrous sulfate",
+          "text": "80.41: 43.58",
+          "note": "read from the scan. Fraenckel 1907",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[68.02, 52.31], [77, 45.9], [80.41, 43.58], [85.02, 40.46], [90.13, 37.27]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24393, Other Experimental Properties",
+          "text": "Pale, bluish-green monoclinic odorless crystals or granules.",
+          "colour": "pale green"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07"],
+      "statements": ["H302", "H319", "H315"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 026-003-01-4",
+          "text": "iron (II) sulfate (1:1) heptahy",
+          "note": "For mixtures, H315 begins at 25%"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

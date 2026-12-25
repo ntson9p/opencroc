@@ -1,0 +1,113 @@
+{
+  "id": "aluminium-hydroxide-crystal-dissolving",
+  "equation": "Al(OH)3(s) + 3 H+(aq) = Al+3(aq) + 3 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Gibbsite 51, line 2074",
+          "text": "Gibbsite 51 Al(OH)3 + 3 H+ = Al+3 + 3 H2O log_k 8.11",
+          "value": 8.11,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Gibbsite, line 1089",
+          "text": "Gibbsite Al(OH)3 + 3 H+ = Al+3 + 3 H2O -log_k 8.11",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 8.11,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Gibbsite, line 10885",
+          "text": "Gibbsite Al(OH)3 + 3 H+ = Al+3 + 3 H2O log_k 8.291",
+          "value": 8.291,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Gibbsite, line 12584",
+          "text": "Gibbsite Al(OH)3 + 3 H+ = Al+3 + 3 H2O log_k 7.756",
+          "value": 7.756,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Gibbsite, line 10441",
+          "text": "Gibbsite Al(OH)3 = Al+3 - 3 H+ + 3 H2O log_k 7.74 #95POK/HEL",
+          "origin": "phreeqc-llnl",
+          "value": 7.74,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Gibbsite, line 9225",
+          "text": "Gibbsite Al(OH)3 + 3.000H+ = 1.000Al+3 + 3.000H2O log_k 7.738",
+          "origin": "phreeqc-llnl",
+          "value": 7.738,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Gibbsite 51, line 2075",
+          "text": "Gibbsite 51 Al(OH)3 + 3 H+ = Al+3 + 3 H2O log_k 8.11 delta_h -22.8 kcal",
+          "value": -22.8,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Gibbsite, line 1090",
+          "text": "Gibbsite Al(OH)3 + 3 H+ = Al+3 + 3 H2O -log_k 8.11 -delta_h -22.8 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -22.8,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Gibbsite, line 10886",
+          "text": "Gibbsite Al(OH)3 + 3 H+ = Al+3 + 3 H2O log_k 8.291 delta_h -95.3952 kJ",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -95.3952,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Gibbsite, line 12585",
+          "text": "Gibbsite Al(OH)3 + 3 H+ = Al+3 + 3 H2O log_k 7.756 -delta_H -102.788 kJ/mol # Calculated enthalpy of reaction Gibbsite",
+          "value": -102.788,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Gibbsite, line 10442",
+          "text": "Gibbsite Al(OH)3 = Al+3 - 3 H+ + 3 H2O log_k 7.74 #95POK/HEL delta_h -102.784 #kJ/mol",
+          "origin": "phreeqc-llnl",
+          "value": -102.784,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Gibbsite, line 9226",
+          "text": "Gibbsite Al(OH)3 + 3.000H+ = 1.000Al+3 + 3.000H2O log_k 7.738 delta_h -102.759 #kJ/mol #Internal calculation",
+          "origin": "phreeqc-llnl",
+          "value": -102.759,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

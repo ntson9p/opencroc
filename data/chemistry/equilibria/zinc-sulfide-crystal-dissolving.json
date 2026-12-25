@@ -1,0 +1,93 @@
+{
+  "id": "zinc-sulfide-crystal-dissolving",
+  "equation": "ZnS(s) + H+(aq) = Zn+2(aq) + HS-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Sphalerite, line 10471",
+          "text": "Sphalerite ZnS + H+ = Zn+2 + HS- log_k -11.45",
+          "value": -11.45,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Sphalerite, line 15749",
+          "text": "Sphalerite ZnS + H+ = HS- + Zn+2 log_k -11.44",
+          "value": -11.44,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Sphalerite 286, line 2633",
+          "text": "Sphalerite 286 ZnS + H+ = Zn+2 + HS- log_k -11.618",
+          "value": -11.618,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Sphalerite, line 1305",
+          "text": "Sphalerite ZnS + H+ = Zn+2 + HS- -log_k -11.618",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -11.618,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Sphalerite, line 11564",
+          "text": "Sphalerite ZnS + 1.000H+ = 1.000HS- + 1.000Zn+2 log_k -11.145",
+          "value": -11.145,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Sphalerite, line 10472",
+          "text": "Sphalerite ZnS + H+ = Zn+2 + HS- log_k -11.45 delta_h 30 kJ",
+          "value": 30,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Sphalerite, line 15750",
+          "text": "Sphalerite ZnS + H+ = HS- + Zn+2 log_k -11.44 -delta_H 35.5222 kJ/mol # Calculated enthalpy of reaction Sphalerite",
+          "value": 35.5222,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Sphalerite 286, line 2634",
+          "text": "Sphalerite 286 ZnS + H+ = Zn+2 + HS- log_k -11.618 delta_h 8.25 kcal",
+          "value": 8.25,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Sphalerite, line 1306",
+          "text": "Sphalerite ZnS + H+ = Zn+2 + HS- -log_k -11.618 -delta_h 8.25 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 8.25,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Sphalerite, line 11565",
+          "text": "Sphalerite ZnS + 1.000H+ = 1.000HS- + 1.000Zn+2 log_k -11.145 delta_h 33.421 #kJ/mol #14aki/tag",
+          "value": 33.421,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,75 @@
+{
+  "id": "lead-ii-iodide-dissolving",
+  "equation": "PbI2(s) = Pb+2(aq) + 2 I-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, PbI2 467, line 3132",
+          "text": "PbI2 467 PbI2 = Pb+2 + 2 I- log_k -8.07",
+          "value": -8.07,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, PbI2, line 11549",
+          "text": "PbI2 PbI2 = Pb+2 + 2 I- log_k -8.1",
+          "value": -8.1,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, PbI2, line 14703",
+          "text": "PbI2 PbI2 = Pb+2 + 2 I- log_k -8.0418",
+          "value": -8.0418,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, PbI2(cr), line 12547",
+          "text": "PbI2(cr) PbI2 = Pb+2 + 2 I- log_k -8.05",
+          "value": -8.05,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, PbI2 467, line 3133",
+          "text": "PbI2 467 PbI2 = Pb+2 + 2 I- log_k -8.07 delta_h 15.16 kcal",
+          "value": 15.16,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, PbI2, line 11550",
+          "text": "PbI2 PbI2 = Pb+2 + 2 I- log_k -8.1 delta_h 62 kJ",
+          "value": 62,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, PbI2, line 14704",
+          "text": "PbI2 PbI2 = Pb+2 + 2 I- log_k -8.0418 -delta_H 62.5717 kJ/mol # Calculated enthalpy of reaction PbI2",
+          "value": 62.5717,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, PbI2(cr), line 12548",
+          "text": "PbI2(cr) PbI2 = Pb+2 + 2 I- log_k -8.05 delta_h 62.816 #kJ/mol",
+          "value": 62.816,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

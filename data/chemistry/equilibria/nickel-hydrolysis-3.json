@@ -1,0 +1,56 @@
+{
+  "id": "nickel-hydrolysis-3",
+  "equation": "Ni+2(aq) + 3 H2O(l) = Ni(OH)3-(aq) + 3 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 911 (source: NIST46.3)",
+          "text": "Ni+2 + 3 H2O = Ni(OH)3- + 3 H+ log_k -29.991",
+          "value": -29.991,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1189",
+          "text": "Ni+2 + 3 H2O = Ni(OH)3- + 3 H+ log_k -30",
+          "value": -30,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 6061",
+          "text": "3 H2O + Ni+2 = Ni(OH)3- + 3 H+ -llnl_gamma 4 log_k -30.9852",
+          "value": -30.9852,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3975",
+          "text": "1.000Ni+2 + 2.000H2O = HNiO2- + 3.000H+ -llnl_gamma 3.6 log_k -31.502",
+          "note": "The file writes HNiO2-, which is Ni(OH)3- without one H2O.",
+          "value": -31.502,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3976",
+          "text": "1.000Ni+2 + 2.000H2O = HNiO2- + 3.000H+ -llnl_gamma 3.6 log_k -31.502 delta_h 128.446 #kJ/mol #Internal calculation",
+          "note": "The file writes HNiO2-, which is Ni(OH)3- without one H2O.",
+          "value": 128.446,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

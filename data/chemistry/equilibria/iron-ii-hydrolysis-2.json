@@ -1,0 +1,86 @@
+{
+  "id": "iron-ii-hydrolysis-2",
+  "equation": "Fe+2(aq) + 2 H2O(l) = Fe(OH)2(aq) + 2 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 991 (source: NIST46.3)",
+          "text": "Fe+2 + 2 H2O = Fe(OH)2 + 2 H+ log_k -20.494",
+          "value": -20.494,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 579",
+          "text": "Fe+2 + 2 H2O = Fe(OH)2 + 2 H+ log_k -20.57",
+          "value": -20.57,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 553",
+          "text": "Fe+2 + 2 H2O = Fe(OH)2 + 2 H+ -log_k -20.57",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -20.57,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 3867",
+          "text": "2 H2O + Fe+2 = Fe(OH)2 + 2 H+ -llnl_gamma 3 log_k -20.6",
+          "value": -20.6,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3744",
+          "text": "Fe+2 - 2 H+ + 2 H2O = Fe(OH)2 log_k -20.84 #21RIB/BEG",
+          "value": -20.84,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 992 (source: NIST46.3)",
+          "text": "Fe+2 + 2 H2O = Fe(OH)2 + 2 H+ log_k -20.494 delta_h 119.62 kJ",
+          "value": 119.62,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 580",
+          "text": "Fe+2 + 2 H2O = Fe(OH)2 + 2 H+ log_k -20.57 delta_h 28.565 kcal",
+          "value": 28.565,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 554",
+          "text": "Fe+2 + 2 H2O = Fe(OH)2 + 2 H+ -log_k -20.57 -delta_h 28.565 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 28.565,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3745",
+          "text": "Fe+2 - 2 H+ + 2 H2O = Fe(OH)2 log_k -20.84 #21RIB/BEG delta_h 114.131 #kJ/mol 21RIB/BEG",
+          "value": 114.131,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

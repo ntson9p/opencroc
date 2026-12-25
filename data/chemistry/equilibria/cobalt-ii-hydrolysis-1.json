@@ -1,0 +1,58 @@
+{
+  "id": "cobalt-ii-hydrolysis-1",
+  "equation": "Co+2(aq) + H2O(l) = CoOH+(aq) + H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 919 (source: NIST46.4)",
+          "text": "Co+2 + H2O = CoOH+ + H+ log_k -9.697",
+          "value": -9.697,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2906",
+          "text": "Co+2 - H+ + H2O = Co(OH)+ log_k -9.23 #98PLY/ZHA1",
+          "value": -9.23,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2260",
+          "text": "1.000Co+2 + 1.000H2O = CoOH+ + 1.000H+ -llnl_gamma 4.1 log_k -9.231",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": -9.231,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2907",
+          "text": "Co+2 - H+ + H2O = Co(OH)+ log_k -9.23 #98PLY/ZHA1 delta_h 45.962 #kJ/mol",
+          "value": 45.962,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2261",
+          "text": "1.000Co+2 + 1.000H2O = CoOH+ + 1.000H+ -llnl_gamma 4.1 log_k -9.231 delta_h 45.961 #kJ/mol #Internal calculation",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 45.961,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

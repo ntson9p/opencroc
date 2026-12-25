@@ -1,0 +1,290 @@
+{
+  "id": "sodium-sulfite",
+  "names": {
+    "iupac": "sodium sulfite",
+    "en": "Sodium sulfite",
+    "vi": "Natri sunfit",
+    "alsoEn": [
+      "sodium sulphite"
+    ],
+    "alsoVi": []
+  },
+  "formula": "Na2SO3",
+  "cas": "7757-83-7",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 24437, Density",
+          "text": "2.633 at 59 °F",
+          "note": "At 15 °C",
+          "value": 2.633,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24437, Density",
+          "text": "2.63 g/cm³",
+          "value": 2.63,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24437, Density",
+          "text": "2.63 g/cu cm",
+          "value": 2.63,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 195, row 26",
+          "text": "2.633",
+          "note": "read from the scan",
+          "value": 2.633,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24437, Decomposition",
+          "text": "600 °C",
+          "note": "The CRC Handbook in the same entry of PubChem prints a melting point of 911 °C, NTP writes that it decomposes",
+          "value": 600,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 195, row 26",
+          "text": "150 d.",
+          "note": "read from the scan. Hawley (PubChem CID 24437) has 150 °C as the point where the crystals with 7 H2O lose their water, so this line may be mixed up",
+          "value": 150,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 31, table 99, Na2SO3",
+          "text": "-263.1",
+          "note": "read from the scan. The older NBS Circular 500 has -260.6",
+          "value": -263.1,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Na2SO3·7H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 236, Na2SO3",
+          "text": "M ± 1%, 20: 2.08",
+          "note": "read from the scan. The last point is the change into Na2SO3",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              1.09
+            ],
+            [
+              10,
+              1.52
+            ],
+            [
+              20,
+              2.08
+            ],
+            [
+              30,
+              2.8
+            ],
+            [
+              33.4,
+              3.09
+            ]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 673, sodium sulfite",
+          "text": "18.2: 25.31",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              2,
+              14.82
+            ],
+            [
+              5.9,
+              17.61
+            ],
+            [
+              10.6,
+              20.01
+            ],
+            [
+              18.2,
+              25.31
+            ]
+          ]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24437, Solubility",
+          "text": "Solubility in water, g/100ml at 20 °C: 22",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [
+            [
+              20,
+              22
+            ]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24437, Solubility",
+          "text": "In water, 30.7 g/100 g water at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              25,
+              30.7
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "solid": "Na2SO3",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 236, Na2SO3",
+          "text": "M ± 1%, 60: 2.59",
+          "note": "read from the scan. It dissolves less in hot water",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [
+              33.4,
+              3.09
+            ],
+            [
+              40,
+              2.95
+            ],
+            [
+              50,
+              2.76
+            ],
+            [
+              60,
+              2.59
+            ],
+            [
+              70,
+              2.43
+            ],
+            [
+              80,
+              2.3
+            ],
+            [
+              90,
+              2.2
+            ],
+            [
+              100,
+              2.14
+            ]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 673, sodium sulfite",
+          "text": "47: 28.13",
+          "note": "read from the scan. Much less than in ICT 4 at 40 °C, and nearly the same at all temperatures",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              37,
+              28.04
+            ],
+            [
+              47,
+              28.13
+            ],
+            [
+              55.6,
+              28.21
+            ],
+            [
+              59.8,
+              28.76
+            ],
+            [
+              84,
+              28.26
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24437, Physical Description",
+          "text": "WHITE CRYSTALS OR POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "usp-1916",
+          "place": "page 399",
+          "text": "occurs as a white powder",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24437, Color/Form",
+          "text": "White hexagonal crystals",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

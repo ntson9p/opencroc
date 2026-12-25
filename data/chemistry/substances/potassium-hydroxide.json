@@ -1,0 +1,344 @@
+{
+  "id": "potassium-hydroxide",
+  "names": {
+    "iupac": "potassium hydroxide",
+    "en": "Potassium hydroxide",
+    "vi": "Kali hiđroxit",
+    "alsoEn": ["caustic potash"]
+  },
+  "formula": "KOH",
+  "cas": "1310-58-3",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, KOH, volume",
+          "text": "27.45",
+          "value": 27.45,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 154, KOH",
+          "text": "2.044",
+          "note": "read from the scan",
+          "value": 2.044,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 14797, Density",
+          "text": "2.044 g/cu cm",
+          "value": 2.044,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 14797, Density",
+          "text": "2.04 at 59 °F (USCG, 1999)",
+          "value": 2.04,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 14797, Density",
+          "text": "2.04",
+          "value": 2.04,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14797, Density",
+          "text": "2.04 g/cm³",
+          "value": 2.04,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 803, table 93-1, KOH",
+          "text": "400",
+          "note": "read from the scan. Lower values are probably of solid with some water in it: KOH of 90% melts at about 250 °C (Ullmann in PubChem CID 14797)",
+          "value": 400,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 14797, Melting Point",
+          "text": "Melting point: 406 °C",
+          "value": 406,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 154, KOH",
+          "text": "380",
+          "note": "read from the scan",
+          "value": 380,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14797, Melting Point",
+          "text": "380 °C",
+          "value": 380,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 14797, Melting Point",
+          "text": "716 °F",
+          "value": 716,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 14797, Melting Point",
+          "text": "about 360 °C; about 380 °C when anhydrous",
+          "value": 380,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 14797, Melting Point",
+          "text": "680 °F approximately (NTP, 1992)",
+          "value": 680,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 803, table 93-1, KOH",
+          "text": "1327",
+          "note": "read from the scan",
+          "value": 1327,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-3",
+          "place": "page 214, KOH",
+          "text": "1322",
+          "note": "read from the scan",
+          "value": 1322,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 14797, Boiling Point",
+          "text": "1327 °C",
+          "value": 1327,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14797, Boiling Point",
+          "text": "1324 °C",
+          "value": 1324,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 14797, Boiling Point",
+          "text": "2415 °F",
+          "value": 2415,
+          "unit": "°F"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 14797, Boiling Point",
+          "text": "2408 °F at 760 mmHg (NTP, 1992)",
+          "value": 2408,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, KOH",
+          "text": "-424.7",
+          "value": -424.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 54, KOH",
+          "text": "-101.521",
+          "value": -101.521,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 203, KOH",
+          "text": "426.9",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed. Older than the first value",
+          "value": -426.9,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "KOH·2H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 239, KOH",
+          "text": "20: 19.9",
+          "note": "read from the scan. The table gives ± 2%. At 33 °C the solid changes to KOH·H2O",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 17.3], [10, 18.4], [20, 19.9], [30, 22.5], [33, 24.0]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 535, potassium hydroxide",
+          "text": "20: 112",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 97], [10, 103], [15, 107], [20, 112], [30, 126], [32.5, 135]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 14797, Solubility",
+          "text": "Solubility in water, 121 g/100 g water at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[25, 121]]
+        }
+      ]
+    },
+    {
+      "solid": "KOH·H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 239, KOH",
+          "text": "33: 24.0",
+          "note": "read from the scan. The table gives ± 2%",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[33, 24.0], [40, 24.4], [60, 26.0], [80, 28.4], [100, 31.6]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 535, potassium hydroxide",
+          "text": "32.5: 135",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[32.5, 135], [50, 140], [100, 178]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14797, Physical Description",
+          "text": "WHITE HYGROSCOPIC SOLID IN VARIOUS FORMS.",
+          "colour": "white"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 14797, Physical Description",
+          "text": "Odorless, white or slightly yellow lumps, rods, flakes, sticks, or pellets.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 14797, Color/Form",
+          "text": "White rhombic crystals",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS05", "GHS07"],
+      "statements": ["H302", "H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 019-002-00-8",
+          "text": "potassium hydroxide; 215-181-3 1310-58-3"
+        }
+      ]
+    },
+    {
+      "applies": "solution of at least 5%",
+      "pictograms": ["GHS05"],
+      "statements": ["H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 019-002-00-8",
+          "text": "H314: C ≥ 5 %",
+          "note": "H302 (harmful if swallowed) has no limit here. It must be calculated for each solution"
+        }
+      ]
+    },
+    {
+      "applies": "solution from 2% to below 5%",
+      "pictograms": ["GHS05"],
+      "statements": ["H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 019-002-00-8",
+          "text": "H314: 2 % ≤ C < 5%"
+        }
+      ]
+    },
+    {
+      "applies": "solution from 0.5% to below 2%",
+      "pictograms": ["GHS07"],
+      "statements": ["H315", "H319"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 019-002-00-8",
+          "text": "Skin Irrit. 2; H315: 0,5 % ≤ C < 2 % Eye Irrit. 2; H319: 0,5 % ≤ C < 2 %",
+          "note": "The law gives only the statement for this range. The symbol is that of its hazard class"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,111 @@
+{
+  "id": "lead-ii-chloride-2",
+  "equation": "Pb+2(aq) + 2 Cl-(aq) = PbCl2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 1839 (source: NIST46.3)",
+          "text": "Pb+2 + 2 Cl- = PbCl2 log_k 2.2",
+          "value": 2.2,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1083",
+          "text": "Pb+2 + 2 Cl- = PbCl2 log_k 1.8",
+          "value": 1.8,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 924",
+          "text": "Pb+2 + 2 Cl- = PbCl2 -log_k 1.8",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 1.8,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 6597",
+          "text": "2 Cl- + Pb+2 = PbCl2 -llnl_gamma 3 log_k 2.0026",
+          "value": 2.0026,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5934",
+          "text": "Pb+2 + 2 Cl- = PbCl2 log_k 2 #97SVE/SHO; Uncertainty to include available data.",
+          "value": 2,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5363",
+          "text": "2.000Cl- + 1.000Pb+2 = PbCl2 -llnl_gamma 3.4 log_k 2.000",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 2,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 1840 (source: NIST46.3)",
+          "text": "Pb+2 + 2 Cl- = PbCl2 log_k 2.2 delta_h 12 kJ",
+          "value": 12,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1084",
+          "text": "Pb+2 + 2 Cl- = PbCl2 log_k 1.8 delta_h 1.08 kcal",
+          "value": 1.08,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 925",
+          "text": "Pb+2 + 2 Cl- = PbCl2 -log_k 1.8 -delta_h 1.08 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 1.08,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 6598",
+          "text": "2 Cl- + Pb+2 = PbCl2 -llnl_gamma 3 log_k 2.0026 -delta_H 8.14206 kJ/mol # Calculated enthalpy of reaction PbCl2",
+          "value": 8.14206,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5935",
+          "text": "Pb+2 + 2 Cl- = PbCl2 log_k 2 #97SVE/SHO; Uncertainty to include available data. delta_h 7.948 #kJ/mol",
+          "value": 7.948,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5364",
+          "text": "2.000Cl- + 1.000Pb+2 = PbCl2 -llnl_gamma 3.4 log_k 2.000 delta_h 7.948 #kJ/mol #Internal calculation",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 7.948,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,162 @@
+{
+  "id": "iron-ii-chloride-tetrahydrate",
+  "names": {
+    "iupac": "iron(II) chloride tetrahydrate",
+    "en": "Iron(II) chloride tetrahydrate",
+    "vi": "Sắt(II) clorua ngậm 4 nước",
+    "alsoEn": ["ferrous chloride tetrahydrate"]
+  },
+  "formula": "FeCl2·4H2O",
+  "cas": "13478-10-9",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 20,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 128, FeCl2·4H2O",
+          "text": "1.93",
+          "note": "read from the scan",
+          "value": 1.93,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24458, Density",
+          "text": "1.93 at 68 °F (USCG, 1999)",
+          "note": "The page is about the salt without water, whose density is 3.16 g/cm3 there. So this is the hydrate",
+          "value": 1.93,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 224, FeCl2",
+          "text": "65",
+          "note": "read from the scan. In contact with its solution it changes to FeCl2·2H2O",
+          "value": 65,
+          "unit": "°C"
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 337, ferrous chloride",
+          "text": "87",
+          "note": "read from the scan. Etard: the tetrahydrate and the next solid together",
+          "value": 87,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 76, table 41(3), FeCl2·4H2O",
+          "text": "-370.3",
+          "note": "read from the scan",
+          "value": -370.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 191, FeCl2·4H2O",
+          "text": "1550",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -1550,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "FeCl2·4H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 224, FeCl2",
+          "text": "20: 5.18",
+          "note": "read from the scan. The table gives ± 5%. Straight line from 20 to 60 °C. At 65 °C the solid changes to FeCl2·2H2O",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[10, 4.74], [20, 5.18], [60, 6.98], [65, 7.2]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 337, ferrous chloride",
+          "text": "15: 40.0",
+          "note": "read from the scan. Measured by Etard, who puts the change of the solid at 87 °C",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [
+            [10, 39.2],
+            [15, 40.0],
+            [25, 41.5],
+            [30, 42.2],
+            [40, 43.6],
+            [50, 45.2],
+            [60, 47.0],
+            [80, 50.0],
+            [87, 51.2]
+          ]
+        }
+      ]
+    },
+    {
+      "solid": "FeCl2·2H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 224, FeCl2",
+          "text": "65: 7.2",
+          "note": "read from the scan. The table gives ± 5%. Straight line from 70 to 110 °C",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[65, 7.2], [70, 7.32], [110, 8.26]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 337, ferrous chloride",
+          "text": "90: 51.3",
+          "note": "read from the scan. Measured by Etard, who calls the solid FeCl2 without water",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[90, 51.3], [100, 51.4]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 893",
+          "text": "pale-blue hydrate FeCl2,4H2O (turning green in the air)",
+          "colour": "pale blue"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 257",
+          "text": "deposits pale bluish-green crystals of FeCl2.4H20",
+          "colour": "blue-green"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

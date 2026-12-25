@@ -1,0 +1,88 @@
+{
+  "id": "zinc-hydrolysis-1",
+  "equation": "Zn+2(aq) + H2O(l) = ZnOH+(aq) + H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 751 (source: NIST46.3)",
+          "text": "Zn+2 + H2O = ZnOH+ + H+ log_k -8.997",
+          "value": -8.997,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 945",
+          "text": "Zn+2 + H2O = ZnOH+ + H+ log_k -8.96",
+          "value": -8.96,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 793",
+          "text": "Zn+2 + H2O = ZnOH+ + H+ -log_k -8.96",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -8.96,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 9603",
+          "text": "Zn+2 + H2O = ZnOH+ + H+ -llnl_gamma 4 log_k -8.96",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -8.96,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 7191",
+          "text": "1.000Zn+2 + 1.000H2O = ZnOH+ + 1.000H+ -llnl_gamma 4.1 log_k -8.674",
+          "value": -8.674,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 752 (source: NIST46.3)",
+          "text": "Zn+2 + H2O = ZnOH+ + H+ log_k -8.997 delta_h 55.81 kJ",
+          "value": 55.81,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 946",
+          "text": "Zn+2 + H2O = ZnOH+ + H+ log_k -8.96 delta_h 13.4 kcal",
+          "value": 13.4,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 794",
+          "text": "Zn+2 + H2O = ZnOH+ + H+ -log_k -8.96 -delta_h 13.4 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 13.4,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 7192",
+          "text": "1.000Zn+2 + 1.000H2O = ZnOH+ + 1.000H+ -llnl_gamma 4.1 log_k -8.674 delta_h 46.781 #kJ/mol #14aki/tag",
+          "value": 46.781,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,47 @@
+{
+  "id": "cobalt-ii-hydrolysis-4",
+  "equation": "Co+2(aq) + 4 H2O(l) = Co(OH)4-2(aq) + 4 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 943 (source: NIST46.4)",
+          "text": "Co+2 + 4 H2O = Co(OH)4-2 + 4 H+ log_k -46.288",
+          "value": -46.288,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2754",
+          "text": "4 H2O + Co+2 = Co(OH)4-2 + 4 H+ -llnl_gamma 4 log_k -45.7803",
+          "value": -45.7803,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2924",
+          "text": "Co+2 - 4 H+ + 4 H2O = Co(OH)4-2 log_k -46.42 #98PLY/ZHA1",
+          "value": -46.42,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2925",
+          "text": "Co+2 - 4 H+ + 4 H2O = Co(OH)4-2 log_k -46.42 #98PLY/ZHA1 delta_h 214.483 #kJ/mol",
+          "value": 214.483,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

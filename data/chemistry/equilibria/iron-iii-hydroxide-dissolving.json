@@ -1,0 +1,87 @@
+{
+  "id": "iron-iii-hydroxide-dissolving",
+  "equation": "Fe(OH)3(s) + 3 H+(aq) = Fe+3(aq) + 3 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Fe(OH)3(a) 112, line 2210",
+          "text": "Fe(OH)3(a) 112 Fe(OH)3 + 3 H+ = Fe+3 + 3 H2O log_k 4.891",
+          "note": "Fresh iron(III) hydroxide changes while it stands, so the files differ from 3.2 to 5.7.",
+          "value": 4.891,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Fe(OH)3(a), line 1166",
+          "text": "Fe(OH)3(a) Fe(OH)3 + 3 H+ = Fe+3 + 3 H2O -log_k 4.891",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 4.891,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ferrihydrite, line 11001",
+          "text": "Ferrihydrite Fe(OH)3 + 3 H+ = Fe+3 + 3 H2O log_k 3.191",
+          "value": 3.191,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Fe(OH)3, line 12352",
+          "text": "Fe(OH)3 Fe(OH)3 + 3 H+ = Fe+3 + 3 H2O log_k 5.6556",
+          "value": 5.6556,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Ferrihydrite(am), line 10363",
+          "text": "Ferrihydrite(am) Fe(OH)3 = Fe+3 - 3 H+ + 3 H2O log_k 3.92 #21RIB/BEG from 04MAJ/NAV",
+          "note": "The file also has crystals of ferrihydrite with 1.22.",
+          "value": 3.92,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Ferrihydrite(2L), line 9073",
+          "text": "Ferrihydrite(2L) Fe(OH)3 + 3.000H+ = 1.000Fe+3 + 3.000H2O log_k 3.403",
+          "note": "The file names it \"2L\"; for a second kind, \"6L\", it has 3.003.",
+          "value": 3.403,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ferrihydrite, line 11002",
+          "text": "Ferrihydrite Fe(OH)3 + 3 H+ = Fe+3 + 3 H2O log_k 3.191 delta_h -73.374 kJ",
+          "value": -73.374,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Fe(OH)3, line 12353",
+          "text": "Fe(OH)3 Fe(OH)3 + 3 H+ = Fe+3 + 3 H2O log_k 5.6556 -delta_H -84.0824 kJ/mol # Calculated enthalpy of reaction Fe(OH)3",
+          "value": -84.0824,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Ferrihydrite(2L), line 9074",
+          "text": "Ferrihydrite(2L) Fe(OH)3 + 3.000H+ = 1.000Fe+3 + 3.000H2O log_k 3.403 delta_h -79.390 #kJ/mol #04maj/nav",
+          "value": -79.39,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

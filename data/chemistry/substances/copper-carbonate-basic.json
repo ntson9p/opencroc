@@ -1,0 +1,140 @@
+{
+  "id": "copper-carbonate-basic",
+  "names": {
+    "iupac": "copper(II) carbonate hydroxide",
+    "en": "Basic copper(II) carbonate",
+    "vi": "Đồng(II) cacbonat bazơ",
+    "alsoEn": [
+      "copper(II) carbonate",
+      "copper carbonate",
+      "malachite"
+    ],
+    "alsoVi": [
+      "Đồng(II) cacbonat",
+      "đồng cacbonat",
+      "malachit"
+    ]
+  },
+  "formula": "Cu2(OH)2CO3",
+  "cas": "12069-69-1",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, malachite, volume",
+          "text": "54.86",
+          "value": 54.86,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 123, no. 1027, malachite",
+          "text": "4.0",
+          "note": "read from the scan",
+          "value": 4,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 137, row 1",
+          "text": "3.7-4.0",
+          "note": "read from the scan. The book gives the range 3.7 to 4.0",
+          "value": 4,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, malachite",
+          "text": "-1054.0",
+          "value": -1054,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 24, table 36(12), CuCO3·Cu(OH)2, malachite",
+          "text": "-251.3",
+          "note": "read from the scan",
+          "value": -251.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Malachite, line 13460",
+          "text": "Enthalpy of formation: -251.9 kcal/mol",
+          "value": -251.9,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 104",
+          "text": "green malachite",
+          "note": "The mineral",
+          "colour": "green"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 136, row 1",
+          "text": "dk. grn. monocl.",
+          "note": "read from the scan",
+          "colour": "green"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": [
+        "GHS07",
+        "GHS09"
+      ],
+      "statements": [
+        "H332",
+        "H302",
+        "H319",
+        "H410"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 029-020-00-8",
+          "text": "copper(II) carbonate"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Practically insoluble. Seidell 1919 (page 263) has only water that contains carbon dioxide or other salts."
+    },
+    {
+      "what": "decomposition",
+      "why": "The CRC Handbook of 1926 only says that it decomposes. No temperature in ICT 1, NBS Circular 500 and USGS 2131, and PubChem CID 25503 has no entry that we may use."
+    }
+  ],
+  "reviewedBy": []
+}

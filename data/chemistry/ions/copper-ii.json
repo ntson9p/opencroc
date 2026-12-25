@@ -1,0 +1,112 @@
+{
+  "id": "copper-ii",
+  "names": {
+    "iupac": "copper(2+)",
+    "en": "Copper(II) ion",
+    "vi": "Ion đồng(II)",
+    "alsoEn": ["cupric ion"],
+    "alsoVi": []
+  },
+  "formula": "Cu+2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Cu+2 (aq)",
+          "text": "Cu+2 aq 64.9",
+          "value": 64.9,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 36(1), printed page 13, Cu+2, aq",
+          "text": "15.48 | 15.66 | -23.8",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 15.48,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Cu+2 (aqueous ion), printed page 6",
+          "text": "-98.0 | 64.9 | 65.1",
+          "origin": "codata-key",
+          "value": 65.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 36(1), printed page 13, Cu+2, aq",
+          "text": "15.48 | 15.66 | -23.8",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 15.66,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Cu+2 (aq)",
+          "text": "± 1.0 | -98",
+          "value": -98,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 36(1), printed page 13, Cu+2, aq",
+          "text": "15.48 | 15.66 | -23.8",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -23.8,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 735",
+          "text": "cupric ion Cu++ is blue",
+          "colour": "blue"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "Cu·· is blue",
+          "note": "Words read from the scan.",
+          "colour": "blue"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 660",
+          "text": "dicuprion is greenish-blue in colour",
+          "note": "\"Dicuprion\" is the copper(II) ion.",
+          "colour": "blue-green"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

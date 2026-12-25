@@ -1,0 +1,219 @@
+{
+  "id": "zinc-nitrate-hexahydrate",
+  "names": {
+    "iupac": "zinc nitrate hexahydrate",
+    "en": "Zinc nitrate hexahydrate",
+    "vi": "Kẽm nitrat ngậm 6 nước",
+    "alsoEn": [],
+    "alsoVi": ["Kẽm nitrat hexahiđrat"]
+  },
+  "formula": "Zn(NO3)2·6H2O",
+  "cas": "10196-18-6",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 119, no. 768, Zn(NO3)2·6H2O",
+          "text": "2.065",
+          "note": "read from the scan. At 14 °C",
+          "value": 2.065,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24518, Density",
+          "text": "Relative density (water = 1): 2.07 (hexahydrate)",
+          "value": 2.07,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24518, Density",
+          "text": "2.07 at 68 °F (USCG, 1999)",
+          "value": 2.07,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24518, Other Experimental Properties",
+          "text": "DENSITY: 2.065 /HEXAHYDRATE/",
+          "value": 2.065,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 119, no. 768, Zn(NO3)2·6H2O",
+          "text": "36.4",
+          "note": "read from the scan. It melts in its own crystal water",
+          "value": 36.4,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24518, Melting Point",
+          "text": "97 °F (USCG, 1999)",
+          "value": 97,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-4",
+          "place": "page 221, Zn(NO3)2",
+          "text": "36.4",
+          "note": "read from the scan",
+          "value": 36.4,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 242, Zn(NO3)2·6H2O",
+          "text": "-551.30",
+          "note": "read from the scan",
+          "value": -551.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 185, Zn(NO3)2·6H2O",
+          "text": "2311.1",
+          "note": "read from the scan. Printed as heat given off, at 18 °C",
+          "value": -2311.1,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 242, Zn(NO3)2·6H2O",
+          "text": "-423.79",
+          "note": "read from the scan",
+          "value": -423.79,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 242, Zn(NO3)2·6H2O",
+          "text": "109.2",
+          "note": "read from the scan",
+          "value": 109.2,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Zn(NO3)2·6H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 221, Zn(NO3)2",
+          "text": "M ± 2%, 20: 6.23",
+          "note": "read from the scan. The last point is the melting point of the crystals",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 5], [10, 5.55], [20, 6.23], [30, 7.29], [35, 8.3], [36.4, 9.24]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 754, zinc nitrate",
+          "text": "25: 55.90",
+          "note": "read from the scan. Funk",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[0, 48.66], [12.5, 52], [18, 53.5], [25, 55.9], [36.4, 63.63]]
+        }
+      ]
+    },
+    {
+      "solid": "Zn(NO3)2·3H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 221, Zn(NO3)2",
+          "text": "M ± 2%, 40: 11.00",
+          "note": "read from the scan. The last point is the melting point of the crystals",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[34, 10.03], [35, 10.14], [40, 11], [45, 13], [45.5, 18.47]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 754, zinc nitrate",
+          "text": "40: 67.42",
+          "note": "read from the scan. Funk",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[37, 66.38], [40, 67.42], [41, 68.21], [43, 69.26], [45.5, 77.77]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "chris",
+          "place": "PubChem CID 24518, Other Experimental Properties",
+          "text": "WHITE SOLID /HEXAHYDRATE/",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24518, Other Experimental Properties",
+          "text": "COLORLESS TETRAGONAL CRYSTALS",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 24518, Other Experimental Properties",
+          "text": "COLORLESS LUMPS",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "hazards",
+      "why": "Annex VI of the EU regulation lists neither the CAS number nor its group. The safety card ICSC 1206, for the nitrate without crystal water, calls it a strong oxidant (UN class 5.1) and has a label in words only: makes fires stronger, harmful if swallowed, irritates skin, eyes and airways, very toxic for water life. An empty list would wrongly suggest that it is harmless."
+    }
+  ],
+  "reviewedBy": []
+}

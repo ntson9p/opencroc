@@ -1,0 +1,292 @@
+{
+  "id": "ethanoic-acid",
+  "names": {
+    "iupac": "acetic acid",
+    "en": "Ethanoic acid",
+    "vi": "Axit axetic",
+    "alsoEn": ["acetic acid", "glacial acetic acid"],
+    "alsoVi": ["giấm (dung dịch loãng)"]
+  },
+  "formula": "CH3COOH",
+  "cas": "64-19-7",
+  "roomState": "liquid",
+  "values": [
+    {
+      "property": "density",
+      "state": "liquid",
+      "celsius": 20,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 179, acetic acid",
+          "text": "1.049",
+          "note": "read from the scan",
+          "value": 1.049,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 176, Density",
+          "text": "1.051 at 68 °F (USCG, 1999)",
+          "value": 1.051,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 176, Density",
+          "text": "Relative density (water = 1): 1.05",
+          "value": 1.05,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 176, Density",
+          "text": "1.05",
+          "value": 1.05,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 176, Density",
+          "text": "1.0446 g/cu cm at 25 °C",
+          "value": 1.0446,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 600, table 23-16, acetic acid",
+          "text": "16.61",
+          "note": "read from the scan",
+          "value": 16.61,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 179, acetic acid",
+          "text": "16.6",
+          "note": "read from the scan",
+          "value": 16.6,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 176, Melting Point",
+          "text": "16.635 °C",
+          "value": 16.635,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 176, Melting Point",
+          "text": "16.7 °C",
+          "value": 16.7,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 176, Melting Point",
+          "text": "61.9 °F (NTP, 1992)",
+          "value": 61.9,
+          "unit": "°F"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 176, Melting Point",
+          "text": "62 °F",
+          "value": 62,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 600, table 23-16, acetic acid",
+          "text": "118.2",
+          "note": "read from the scan",
+          "value": 118.2,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 179, acetic acid",
+          "text": "118.1",
+          "note": "read from the scan",
+          "value": 118.1,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 176, Boiling Point",
+          "text": "117.9 °C",
+          "value": 117.9,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 176, Boiling Point",
+          "text": "118 °C",
+          "value": 118,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 176, Boiling Point",
+          "text": "244 °F at 760 mmHg (NTP, 1992)",
+          "value": 244,
+          "unit": "°F"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 176, Boiling Point",
+          "text": "244 °F",
+          "value": 244,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "liquid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 133, CH3COOH liquid",
+          "text": "-115.8",
+          "note": "read from the scan",
+          "value": -115.8,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 181, CH3COOH liquid",
+          "text": "492.6",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed. Older than the first value, which later measurements changed",
+          "value": -492.6,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "liquid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 176, Physical Description",
+          "text": "COLOURLESS LIQUID WITH PUNGENT ODOUR.",
+          "colour": "colourless"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 176, Physical Description",
+          "text": "Colorless liquid or crystals with a sour, vinegar-like odor.",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 176, Color/Form",
+          "text": "Clear, colorless liquid",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "sharp, like vinegar",
+      "vi": "chua gắt như giấm"
+    },
+    "from": [
+      {
+        "source": "niosh",
+        "place": "PubChem CID 176, Physical Description",
+        "text": "Colorless liquid or crystals with a sour, vinegar-like odor."
+      },
+      {
+        "source": "hsdb",
+        "origin": "merck-index",
+        "place": "PubChem CID 176, Odor",
+        "text": "Pungent"
+      }
+    ]
+  },
+  "hazards": [
+    {
+      "applies": "liquid",
+      "pictograms": ["GHS02", "GHS05"],
+      "statements": ["H226", "H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 607-002-00-6",
+          "text": "acetic acid … % 200-580-7 64-19-7 Flam. Liq. 3 H226"
+        }
+      ]
+    },
+    {
+      "applies": "solution of at least 90%",
+      "pictograms": ["GHS02", "GHS05"],
+      "statements": ["H226", "H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 607-002-00-6",
+          "text": "H314: C ≥90 %",
+          "note": "H226 (flammable) has no limit in the law. It depends on the flash point of the solution"
+        }
+      ]
+    },
+    {
+      "applies": "solution from 25% to below 90%",
+      "pictograms": ["GHS05"],
+      "statements": ["H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 607-002-00-6",
+          "text": "H314: 25 %≤ C <90 %"
+        }
+      ]
+    },
+    {
+      "applies": "solution from 10% to below 25%",
+      "pictograms": ["GHS07"],
+      "statements": ["H315", "H319"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 607-002-00-6",
+          "text": "Skin Irrit. 2; H315: 10 % ≤C <25 % Eye Irrit. 2; H319: 10 % ≤ C < 25 %",
+          "note": "The law gives only the statement for this range. The symbol is that of its hazard class"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "It mixes with water in every proportion, so there is no saturated solution (ICSC: \"miscible\", PubChem CID 176)"
+    }
+  ],
+  "reviewedBy": []
+}

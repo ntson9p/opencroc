@@ -1,0 +1,303 @@
+{
+  "id": "lithium-chloride",
+  "names": {
+    "iupac": "lithium chloride",
+    "en": "Lithium chloride",
+    "vi": "Liti clorua"
+  },
+  "formula": "LiCl",
+  "cas": "7447-41-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 149, LiCl",
+          "text": "2.068",
+          "note": "read from the scan",
+          "value": 2.068,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 433294, Density",
+          "text": "2.068 at 77 °F (NTP, 1992)",
+          "value": 2.068,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 433294, Density",
+          "text": "2.07 g/cu cm",
+          "value": 2.07,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 433294, Density",
+          "text": "Relative density (water = 1): 2.1",
+          "value": 2.1,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 792, table 91-1, LiCl",
+          "text": "610",
+          "note": "read from the scan",
+          "value": 610,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 149, LiCl",
+          "text": "613",
+          "note": "read from the scan",
+          "value": 613,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 433294, Melting Point",
+          "text": "610 °C",
+          "value": 610,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 433294, Melting Point",
+          "text": "1121 °F (NTP, 1992)",
+          "value": 1121,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 433294, Melting Point",
+          "text": "613 °C",
+          "value": 613,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 792, table 91-1, LiCl",
+          "text": "1382",
+          "note": "read from the scan",
+          "value": 1382,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 433294, Boiling Point",
+          "text": "1383 °C",
+          "value": 1383,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 433294, Boiling Point",
+          "text": "1360 °C",
+          "value": 1360,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-3",
+          "place": "page 214, LiCl",
+          "text": "1337",
+          "note": "read from the scan. Older than the first value",
+          "value": 1337,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 433294, Boiling Point",
+          "text": "2417 to 2480 °F at 760 mmHg (NTP, 1992)",
+          "note": "Upper end of the range",
+          "value": 2480,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 14, LiCl",
+          "text": "-97.66",
+          "value": -97.66,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 433294, Other Experimental Properties",
+          "text": "Standard molar enthalpy of formation at 298.15 K: -408.6 kJ/mol",
+          "value": -408.6,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 199, LiCl",
+          "text": "407.7",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -407.7,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "LiCl·2H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 233, LiCl",
+          "text": "12.5: 17.8",
+          "note": "read from the scan. The table gives ± 5%. 12.5 °C is the change to LiCl·H2O",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 15.3], [10, 17.3], [12.5, 17.8]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 370, lithium chloride",
+          "text": "10: 72",
+          "note": "read from the scan. The table does not name the solid",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 67], [10, 72]]
+        }
+      ]
+    },
+    {
+      "solid": "LiCl·H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 233, LiCl",
+          "text": "20: 18.8",
+          "note": "read from the scan. The table gives ± 5%. 98 °C is the change to LiCl",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[12.5, 17.8], [20, 18.8], [40, 21.2], [60, 24.0], [80, 27.1], [98, 30.7]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 370, lithium chloride",
+          "text": "20: 78.5",
+          "note": "read from the scan. The table does not name the solid",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [20, 78.5],
+            [25, 81.5],
+            [30, 84.5],
+            [40, 90.5],
+            [50, 97],
+            [60, 103],
+            [80, 115],
+            [100, 127.5]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 433294, Solubility",
+          "text": "In water (g/100g): 83.2 at 20 °C, 89.8 at 40 °C, 98.4 at 60 °C, 111.9 at 80 °C, 128.3 at 100 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[20, 83.2], [40, 89.8], [60, 98.4], [80, 111.9], [100, 128.3]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 433294, Solubility",
+          "text": "84.5 g/100 g water at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[25, 84.5]]
+        }
+      ]
+    },
+    {
+      "solid": "LiCl",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 233, LiCl",
+          "text": "98: 30.7",
+          "note": "read from the scan. The table gives ± 5%",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[98, 30.7], [100, 30.8]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 370, lithium chloride",
+          "text": "100: 127.5",
+          "note": "read from the scan. The table does not name the solid",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[100, 127.5]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 433294, Solubility",
+          "text": "128.3 at 100 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[100, 128.3]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 433294, Physical Description",
+          "text": "COLOURLESS-TO-WHITE HYGROSCOPIC AND DELIQUESCENT CRYSTALS OR POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 433294, Color/Form",
+          "text": "White cubic crystals or powder; hygroscopic",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

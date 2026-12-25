@@ -1,0 +1,61 @@
+{
+  "id": "iron-ii-sulfide-crystal-dissolving",
+  "equation": "FeS(s) + H+(aq) = Fe+2(aq) + HS-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Troilite, line 16523",
+          "text": "Troilite FeS + H+ = Fe+2 + HS- log_k -3.8184",
+          "value": -3.8184,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Troilite, line 13706",
+          "text": "Troilite FeS = Fe+2 - H+ + HS- log_k -3.99",
+          "value": -3.99,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Troilite, line 11926",
+          "text": "Troilite FeS + 1.000H+ = 1.000Fe+2 + 1.000HS- log_k -3.874",
+          "value": -3.874,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Troilite, line 16524",
+          "text": "Troilite FeS + H+ = Fe+2 + HS- log_k -3.8184 -delta_H -7.3296 kJ/mol # Calculated enthalpy of reaction Troilite",
+          "value": -7.3296,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Troilite, line 13707",
+          "text": "Troilite FeS = Fe+2 - H+ + HS- log_k -3.99 delta_h -5.685 #kJ/mol",
+          "value": -5.685,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Troilite, line 11927",
+          "text": "Troilite FeS + 1.000H+ = 1.000Fe+2 + 1.000HS- log_k -3.874 delta_h -6.179 #kJ/mol #05wal/pel",
+          "value": -6.179,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

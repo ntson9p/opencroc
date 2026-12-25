@@ -215,6 +215,312 @@
       "page": "https://www.wikidata.org",
       "terms": "CC0: no conditions. Values often come from other books, so every value also names its origin.",
       "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    },
+    "nbs-circular-500": {
+      "title": "Selected Values of Chemical Thermodynamic Properties, Circular 500",
+      "authors": "F. D. Rossini, D. D. Wagman, W. H. Evans, S. Levine, I. Jaffe, National Bureau of Standards",
+      "year": 1952,
+      "page": "https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular500.pdf",
+      "file": "https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular500.pdf",
+      "format": "pdf",
+      "terms": "Public domain in the USA: work of the US government. The NIST asks to be named as the source.",
+      "termsUrl": "https://www.nist.gov/open/license",
+      "sha256": "9e50354a5f1b44d5db68f2c0b98028bef51c90c89f06040d86530150a14e6cb4"
+    },
+    "nbs-270-3": {
+      "title": "Selected Values of Chemical Thermodynamic Properties, Technical Note 270-3 (O, H, halogens, S, N, P, C, Si, Pb, B, Al, Zn, …)",
+      "authors": "D. D. Wagman, W. H. Evans, V. B. Parker and others, National Bureau of Standards",
+      "year": 1968,
+      "page": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote270-3.pdf",
+      "file": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote270-3.pdf",
+      "format": "pdf",
+      "terms": "Public domain in the USA: work of the US government. The NIST asks to be named as the source.",
+      "termsUrl": "https://www.nist.gov/open/license",
+      "sha256": "2aac3298814cb8c904bd3c3fc6ee007898b07f5ae256d6bb83ee7a89177cbce8"
+    },
+    "nbs-270-4": {
+      "title": "Selected Values of Chemical Thermodynamic Properties, Technical Note 270-4 (Hg, Cu, Ag, Au, Ni, Co, Fe, …)",
+      "authors": "D. D. Wagman, W. H. Evans, V. B. Parker and others, National Bureau of Standards",
+      "year": 1969,
+      "page": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote270-4.pdf",
+      "file": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote270-4.pdf",
+      "format": "pdf",
+      "terms": "Public domain in the USA: work of the US government. The NIST asks to be named as the source.",
+      "termsUrl": "https://www.nist.gov/open/license",
+      "sha256": "132ee0a2041674698d66c014fb39500c3e8327de8f6ccba3570e7048f8e0128d"
+    },
+    "nbs-270-6": {
+      "title": "Selected Values of Chemical Thermodynamic Properties, Technical Note 270-6 (Be, Mg, Ca, Sr, Ba, Ra)",
+      "authors": "V. B. Parker, D. D. Wagman, W. H. Evans, National Bureau of Standards",
+      "year": 1971,
+      "page": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote270-6.pdf",
+      "file": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote270-6.pdf",
+      "format": "pdf",
+      "terms": "Public domain in the USA: work of the US government. The NIST asks to be named as the source.",
+      "termsUrl": "https://www.nist.gov/open/license",
+      "sha256": "901aad566738944c28cc3023eef22d06f6acebbbbe00373363e4e40800c3fef7"
+    },
+    "nbs-270-8": {
+      "title": "Selected Values of Chemical Thermodynamic Properties, Technical Note 270-8 (Li, Na, K, Rb, Cs, U, Th, …)",
+      "authors": "D. D. Wagman, W. H. Evans, V. B. Parker and others, National Bureau of Standards",
+      "year": 1981,
+      "page": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote270-8.pdf",
+      "file": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote270-8.pdf",
+      "format": "pdf",
+      "terms": "Public domain in the USA: work of the US government. The NIST asks to be named as the source.",
+      "termsUrl": "https://www.nist.gov/open/license",
+      "sha256": "2ba4a03d541ce2db7cf6803fa0aa5fc9388cd824fa9bdd4270f0b374adee8825"
+    },
+    "nbs-circular-539-7": {
+      "title": "Standard X-ray Diffraction Powder Patterns, Circular 539, volume 7",
+      "authors": "H. E. Swanson, N. T. Gilfrich, M. I. Cook, National Bureau of Standards",
+      "year": 1957,
+      "page": "https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular539v7.pdf",
+      "file": "https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular539v7.pdf",
+      "format": "pdf",
+      "terms": "Public domain in the USA: work of the US government. The NIST asks to be named as the source.",
+      "termsUrl": "https://www.nist.gov/open/license",
+      "sha256": "27c7569a92fa684061446ee21908b4a5c88503cbc833c6284af282d31756d0cb"
+    },
+    "nbs-monograph-25-11": {
+      "title": "Standard X-ray Diffraction Powder Patterns, Monograph 25, section 11",
+      "authors": "H. E. Swanson, H. F. McMurdie, M. C. Morris, E. H. Evans, B. Paretzkin, National Bureau of Standards",
+      "year": 1974,
+      "page": "https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph25-11.pdf",
+      "file": "https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph25-11.pdf",
+      "format": "pdf",
+      "terms": "Public domain in the USA: work of the US government. The NIST asks to be named as the source.",
+      "termsUrl": "https://www.nist.gov/open/license",
+      "sha256": "3a50f29c002ab9c5185d4a5f2c5393113c73eed8198f2005b607968dab11a80c"
+    },
+    "nbs-monograph-25-12": {
+      "title": "Standard X-ray Diffraction Powder Patterns, Monograph 25, section 12",
+      "authors": "H. F. McMurdie, M. C. Morris, E. H. Evans, B. Paretzkin, J. H. de Groot, C. R. Hubbard, S. J. Carmel, National Bureau of Standards",
+      "year": 1975,
+      "page": "https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph25-12.pdf",
+      "file": "https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph25-12.pdf",
+      "format": "pdf",
+      "terms": "Public domain in the USA: work of the US government. The NIST asks to be named as the source.",
+      "termsUrl": "https://www.nist.gov/open/license",
+      "sha256": "db66b9a952610f7616f84a1c2ade5fcae697194307ebb099e0e6d137e1649b2a"
+    },
+    "nbs-monograph-25-17": {
+      "title": "Standard X-ray Diffraction Powder Patterns, Monograph 25, section 17",
+      "authors": "M. C. Morris, H. F. McMurdie, E. H. Evans, B. Paretzkin, National Bureau of Standards",
+      "year": 1980,
+      "page": "https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph25-17.pdf",
+      "file": "https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph25-17.pdf",
+      "format": "pdf",
+      "terms": "Public domain in the USA: work of the US government. The NIST asks to be named as the source.",
+      "termsUrl": "https://www.nist.gov/open/license",
+      "sha256": "328a91de995b1e3d8e32fe8a2f7932c74dc4949ccb1a8ba4652e3ab5cf2dde00"
+    },
+    "nbs-monograph-25-18": {
+      "title": "Standard X-ray Diffraction Powder Patterns, Monograph 25, section 18",
+      "authors": "M. C. Morris, H. F. McMurdie, E. H. Evans, B. Paretzkin, H. S. Parker, N. C. Panagiotopoulos, National Bureau of Standards",
+      "year": 1981,
+      "page": "https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph25-18.pdf",
+      "file": "https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph25-18.pdf",
+      "format": "pdf",
+      "terms": "Public domain in the USA: work of the US government. The NIST asks to be named as the source.",
+      "termsUrl": "https://www.nist.gov/open/license",
+      "sha256": "2403fa43cc3542a306d23beebfeb73054528f0e31c1613683152267f79a08737"
+    },
+    "phreeqc-sit": {
+      "title": "PHREEQC data file sit.dat (ThermoChimie 12a)",
+      "authors": "Andra, Nuclear Waste Services, Ondraf",
+      "year": 2023,
+      "page": "https://www.usgs.gov/software/phreeqc-version-3",
+      "file": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/master/database/sit.dat",
+      "format": "text",
+      "terms": "Handed out by the USGS as part of PHREEQC, whose notice covers its data files: may be used, copied and changed. Changes must be stated, and the USGS notice must be passed on.",
+      "termsUrl": "https://water.usgs.gov/water-resources/software/PHREEQC/Phreeqc_UserRightsNotice.txt",
+      "sha256": "0b1f1c6731099de9a05f11e2c810d73da0a05b01e8dc6f1d34ab13b10392959b"
+    },
+    "phreeqc-thermoddem": {
+      "title": "PHREEQC data file PHREEQC_ThermoddemV1.10_15Dec2020.dat",
+      "authors": "BRGM (French geological survey)",
+      "year": 2020,
+      "page": "https://www.usgs.gov/software/phreeqc-version-3",
+      "file": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/master/database/PHREEQC_ThermoddemV1.10_15Dec2020.dat",
+      "format": "text",
+      "terms": "Handed out by the USGS as part of PHREEQC, whose notice covers its data files: may be used, copied and changed. Changes must be stated, and the USGS notice must be passed on.",
+      "termsUrl": "https://water.usgs.gov/water-resources/software/PHREEQC/Phreeqc_UserRightsNotice.txt",
+      "sha256": "063d44f93713d64798a9b629a91bdd423f57da3783b718b246cda6c403226a03"
+    },
+    "smith-1922": {
+      "title": "Introduction to Inorganic Chemistry",
+      "authors": "A. Smith",
+      "year": 1922,
+      "page": "https://archive.org/details/introductiontoin00smitrich",
+      "file": "https://archive.org/download/introductiontoin00smitrich/introductiontoin00smitrich_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "e4ebb6f7f899b482dc83ee3f7b3c9df7b2a7b2afdfd73cc984ba0d54cefff6e1"
+    },
+    "ostwald-1914": {
+      "title": "The Principles of Inorganic Chemistry, translated by A. Findlay",
+      "authors": "W. Ostwald",
+      "year": 1914,
+      "page": "https://archive.org/details/principlesofinor00ostwrich",
+      "file": "https://archive.org/download/principlesofinor00ostwrich/principlesofinor00ostwrich_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "f8f95f8dcb414eaf3d34600bb434e66f72a7f49eedacfd2f986560ceb52a2d08"
+    },
+    "mellor-1918": {
+      "title": "Modern Inorganic Chemistry",
+      "authors": "J. W. Mellor",
+      "year": 1918,
+      "page": "https://archive.org/details/cu31924055328623",
+      "file": "https://archive.org/download/cu31924055328623/cu31924055328623_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "f3cb5ed4fbbb62691055b447b13ecfd435f5296cdc4d8cb4a1ae40d534b9fb5e"
+    },
+    "mellor-1923": {
+      "title": "A Comprehensive Treatise on Inorganic and Theoretical Chemistry, volume 4 (Ra, Be, Mg, Zn, Cd, Hg)",
+      "authors": "J. W. Mellor",
+      "year": 1923,
+      "page": "https://archive.org/details/comprehensivetre04mell",
+      "file": "https://archive.org/download/comprehensivetre04mell/comprehensivetre04mell_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "010d04a035a33392a2a251465a7bb5c17efddc5dd4022fd91c703051d981f5d4"
+    },
+    "usgs-1452": {
+      "title": "Thermodynamic Properties of Minerals and Related Substances at 298.15 K and 1 Bar (10^5 Pascals) Pressure and at Higher Temperatures, Bulletin 1452",
+      "authors": "R. A. Robie, B. S. Hemingway, J. R. Fisher, U.S. Geological Survey",
+      "year": 1978,
+      "page": "https://pubs.usgs.gov/publication/b1452",
+      "file": "https://pubs.usgs.gov/bul/1452/report.pdf",
+      "format": "pdf",
+      "terms": "Public domain: work of the US government.",
+      "termsUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "sha256": "3e394cccef03515310ead8e3b363f631be3af4d60ceeec8f329ff86c74040622"
+    },
+    "kolthoff-1926": {
+      "title": "Indicators: Their Use in Quantitative Analysis and in the Colorimetric Determination of Hydrogen-Ion Concentration",
+      "authors": "I. M. Kolthoff, N. H. Furman",
+      "year": 1926,
+      "page": "https://archive.org/details/indicators031799mbp",
+      "file": "https://archive.org/download/indicators031799mbp/indicators031799mbp_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "03c4344787f67abbb61e7c8a62a38cc2cbc3ecc0fe4afceec7af4cb0e5e4995b"
+    },
+    "penfield-1898": {
+      "title": "Manual of Determinative Mineralogy, with an Introduction on Blowpipe Analysis, 16th edition",
+      "authors": "G. J. Brush, S. L. Penfield",
+      "year": 1898,
+      "page": "https://archive.org/details/manualofdetermin033327mbp",
+      "file": "https://archive.org/download/manualofdetermin033327mbp/manualofdetermin033327mbp_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "0d677f5bcee7ca597ff7c627f4f525678244d84554fd8c42b8afb3076c239f64"
+    },
+    "duncan-2025": {
+      "title": "Misconceptions and Insights about Flame Tests, J. Chem. Educ. 2025, doi 10.1021/acs.jchemed.5c00142",
+      "authors": "M. A. Duncan",
+      "year": 2025,
+      "page": "https://doi.org/10.1021/acs.jchemed.5c00142",
+      "file": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12529943/fullTextXML",
+      "format": "html",
+      "terms": "CC BY 4.0: free to use if the author is named.",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "f84a6741776ee7e5de92978f8517508a6234f1524aad0517b7306742732b21ab"
+    },
+    "erban-2010": {
+      "title": "Determination of pH in regions of the midguts of acaridid mites, J. Insect Sci. 10, article 42, doi 10.1673/031.010.4201 (table of pH indicators)",
+      "authors": "T. Erban, J. Hubert",
+      "year": 2010,
+      "page": "https://doi.org/10.1673/031.010.4201",
+      "file": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3014745/fullTextXML",
+      "format": "html",
+      "terms": "CC BY: free to use if the authors are named.",
+      "termsUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sha256": "b8c0f8bb512acbd5ec02947ae102ab02d570cca6ae6d3ceac2ac939c18deffcc"
+    },
+    "aoki-2019": {
+      "title": "Preparation of primary standard mixtures for atmospheric oxygen measurements, Atmos. Meas. Tech. 12, 2631, doi 10.5194/amt-12-2631-2019",
+      "authors": "N. Aoki, S. Ishidoya and others",
+      "year": 2019,
+      "page": "https://doi.org/10.5194/amt-12-2631-2019",
+      "file": "https://amt.copernicus.org/articles/12/2631/2019/",
+      "format": "html",
+      "terms": "CC BY 4.0: free to use if the authors are named.",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "us-standard-atmosphere": {
+      "title": "U.S. Standard Atmosphere, 1976 (NOAA-S/T 76-1562, NASA-TM-X-74335)",
+      "authors": "NOAA, NASA, U.S. Air Force",
+      "year": 1976,
+      "page": "https://ntrs.nasa.gov/citations/19770009539",
+      "file": "https://ntrs.nasa.gov/api/citations/19770009539/downloads/19770009539.pdf",
+      "format": "pdf",
+      "terms": "Public domain: work of the US government.",
+      "termsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sha256": "23eb6b68346d4abc6071fc598872d51c40cf8c613d1a5d1006c6261bcd09dcea"
+    },
+    "nasa-earth-facts": {
+      "title": "Earth Fact Sheet",
+      "authors": "D. R. Williams, NASA Space Science Data Coordinated Archive",
+      "year": 2024,
+      "page": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "file": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "format": "html",
+      "terms": "Public domain: work of the US government.",
+      "termsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    },
+    "noaa-co2": {
+      "title": "Trends in atmospheric carbon dioxide: global annual means",
+      "authors": "X. Lan, P. Tans, K. W. Thoning, NOAA Global Monitoring Laboratory",
+      "year": 2026,
+      "page": "https://gml.noaa.gov/ccgg/trends/",
+      "file": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.txt",
+      "format": "text",
+      "terms": "Public domain: work of the US government. \"Freely available to the public\"; NOAA asks to be named. The file grows every month.",
+      "termsUrl": "https://gml.noaa.gov/ccgg/trends/"
+    },
+    "prescott-johnson-1904": {
+      "title": "Qualitative Chemical Analysis, 6th edition",
+      "authors": "A. B. Prescott, O. C. Johnson",
+      "year": 1904,
+      "page": "https://archive.org/details/qualitativechemi00presuoft",
+      "file": "https://archive.org/download/qualitativechemi00presuoft/qualitativechemi00presuoft_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "c394c65ea32ef8a631c1e587ced87f6c1f8b6a5d50cb02af7db642de05450ef0"
+    },
+    "usp-1916": {
+      "title": "The Pharmacopoeia of the United States of America, ninth revision",
+      "authors": "United States Pharmacopoeial Convention",
+      "year": 1916,
+      "page": "https://archive.org/details/pharmacopoeiaofu0000vari",
+      "file": "https://archive.org/download/pharmacopoeiaofu0000vari/pharmacopoeiaofu0000vari_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "46dabd5ae765a958e61cce66681008abdaaf13200244c9b55c8e415ade115da8"
+    },
+    "crc-1926": {
+      "title": "Handbook of Chemistry and Physics, 11th edition",
+      "authors": "C. D. Hodgman, N. A. Lange",
+      "year": 1926,
+      "page": "https://archive.org/details/handbookofchemis00chem",
+      "file": "https://archive.org/download/handbookofchemis00chem/handbookofchemis00chem_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "5882f7e26e586061acd967837479fe85fea3d24a47d7e4a2f159340feb263612"
     }
   },
   "origins": {
@@ -257,6 +563,18 @@
     "pesticide-manual": {
       "title": "The Pesticide Manual, The Agrochemicals Handbook and similar",
       "confirmOnly": true
+    },
+    "nbs": {
+      "title": "National Bureau of Standards, selected values of thermodynamic properties: Circular 500, Technical Notes 270 and the tables of 1982, each a revision of the one before",
+      "confirmOnly": false
+    },
+    "janaf": {
+      "title": "JANAF Thermochemical Tables, as quoted by US government works",
+      "confirmOnly": false
+    },
+    "sorensen-1909": {
+      "title": "S. P. L. Sørensen, measurements of indicators with the hydrogen electrode, 1909–1912",
+      "confirmOnly": false
     }
   }
 }

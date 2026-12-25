@@ -1,0 +1,40 @@
+{
+  "id": "zinc-hydroxide-dissolving",
+  "equation": "Zn(OH)2(s) + 2 H+(aq) = Zn+2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Zn(OH)2-a 271, line 2569",
+          "text": "Zn(OH)2-a 271 Zn(OH)2 + 2 H+ = Zn+2 + 2 H2O log_k 12.45",
+          "value": 12.45,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Zn(OH)2(am), line 10905",
+          "text": "Zn(OH)2(am) Zn(OH)2 + 2 H+ = Zn+2 + 2 H2O log_k 12.474",
+          "value": 12.474,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Zn(OH)2(am), line 10906",
+          "text": "Zn(OH)2(am) Zn(OH)2 + 2 H+ = Zn+2 + 2 H2O log_k 12.474 delta_h -80.62 kJ",
+          "value": -80.62,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

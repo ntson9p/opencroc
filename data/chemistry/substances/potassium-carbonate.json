@@ -1,0 +1,328 @@
+{
+  "id": "potassium-carbonate",
+  "names": {
+    "iupac": "potassium carbonate",
+    "en": "Potassium carbonate",
+    "vi": "Kali cacbonat",
+    "alsoEn": [
+      "potash",
+      "pearl ash"
+    ],
+    "alsoVi": [
+      "bồ tạt",
+      "potat"
+    ]
+  },
+  "formula": "K2CO3",
+  "cas": "584-08-7",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 155, no. 2975, K2CO3",
+          "text": "2.29",
+          "note": "read from the scan",
+          "value": 2.29,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 11430, Density",
+          "text": "2.29 g/cm³",
+          "value": 2.29,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 11430, Density",
+          "text": "2.29 g/cu cm",
+          "value": 2.29,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 175, row 35",
+          "text": "2.33",
+          "note": "read from the scan. At 17 °C",
+          "value": 2.33,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 808, table 93-6, K2CO3",
+          "text": "896",
+          "note": "read from the scan",
+          "value": 896,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 155, no. 2975, K2CO3",
+          "text": "891",
+          "note": "read from the scan",
+          "value": 891,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 11430, Melting Point",
+          "text": "891 °C",
+          "value": 891,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 11430, Melting Point",
+          "text": "899 °C",
+          "value": 899,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 175, row 35",
+          "text": "909",
+          "note": "read from the scan",
+          "value": 909,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 66, table 100, K2CO3",
+          "text": "-275.1",
+          "note": "read from the scan. The edition of 1952 has -273.93",
+          "value": -275.1,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "K2CO3·2H2O",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 508, potassium carbonate",
+          "text": "20: 52.5",
+          "note": "read from the scan. Printed as K2CO3·2H2O. Other work writes K2CO3·1.5H2O for the same crystals (de Waal, page 509)",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              51.3
+            ],
+            [
+              10,
+              52
+            ],
+            [
+              20,
+              52.5
+            ],
+            [
+              25,
+              52.8
+            ],
+            [
+              30,
+              53.2
+            ],
+            [
+              40,
+              53.9
+            ],
+            [
+              50,
+              54.8
+            ],
+            [
+              60,
+              55.9
+            ],
+            [
+              70,
+              57.1
+            ],
+            [
+              80,
+              58.3
+            ],
+            [
+              90,
+              59.6
+            ],
+            [
+              100,
+              60.9
+            ]
+          ]
+        },
+        {
+          "source": "ict-4",
+          "place": "page 240, K2CO3",
+          "text": "20: 8.0",
+          "note": "read from the scan. Below about 7 °C this source has other crystals with more water and a lower value, 6.46 mol/kg at 0 °C",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [
+              10,
+              7.9
+            ],
+            [
+              20,
+              8.0
+            ],
+            [
+              30,
+              8.2
+            ],
+            [
+              40,
+              8.4
+            ],
+            [
+              50,
+              8.8
+            ],
+            [
+              60,
+              9.2
+            ],
+            [
+              70,
+              9.6
+            ],
+            [
+              80,
+              10.1
+            ],
+            [
+              90,
+              10.6
+            ],
+            [
+              100,
+              11.3
+            ]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 11430, Solubility",
+          "text": "105.5 at 0 °C; 108.0 at 10 °C; 110.5 at 20 °C; 113.7 at 30 °C; 155.7 at 100 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              105.5
+            ],
+            [
+              10,
+              108
+            ],
+            [
+              20,
+              110.5
+            ],
+            [
+              30,
+              113.7
+            ],
+            [
+              100,
+              155.7
+            ]
+          ]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 11430, Solubility",
+          "text": "Solubility in water, g/100ml at 20 °C: 112",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [
+            [
+              20,
+              112
+            ]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 11430, Solubility",
+          "text": "111 g/100 g water at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              25,
+              111
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 11430, Physical Description",
+          "text": "COLOURLESS HYGROSCOPIC CRYSTALS OR HYGROSCOPIC WHITE POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "usp-1916",
+          "place": "page 334",
+          "text": "white, granular powder",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 11430, Color/Form",
+          "text": "Colorless cubic crystals; hygroscopic",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "boiling",
+      "why": "It gives off carbon dioxide when it is strongly heated, but PubChem CID 11430, ICT 1, NBS Circular 500 and the CRC Handbook of 1926 give no temperature."
+    }
+  ],
+  "reviewedBy": []
+}

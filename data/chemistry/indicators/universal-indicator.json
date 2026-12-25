@@ -1,0 +1,28 @@
+{
+  "id": "universal-indicator",
+  "names": {
+    "iupac": "universal indicator",
+    "en": "Universal indicator",
+    "vi": "Chất chỉ thị vạn năng",
+    "alsoEn": ["universal indicator paper", "pH paper"],
+    "alsoVi": ["giấy chỉ thị vạn năng", "giấy pH"]
+  },
+  "values": [],
+  "looks": [],
+  "changes": [],
+  "missing": [
+    {
+      "what": "changes",
+      "why": "A mixture of several indicators that differs from maker to maker, so there is no single scale. Colour charts belong to the makers. Searched: Europe PMC, ict-1, kolthoff-1926, Clark 1922, Prideaux 1917."
+    },
+    {
+      "what": "look",
+      "why": "Depends on the maker, as above."
+    },
+    {
+      "what": "hazards",
+      "why": "Depends on the maker: the mixture has no number in the regulation."
+    }
+  ],
+  "reviewedBy": []
+}

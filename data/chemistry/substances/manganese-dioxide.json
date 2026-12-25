@@ -1,0 +1,166 @@
+{
+  "id": "manganese-dioxide",
+  "names": {
+    "iupac": "manganese(IV) oxide",
+    "en": "Manganese(IV) oxide",
+    "vi": "Mangan đioxit",
+    "alsoEn": [
+      "manganese dioxide",
+      "pyrolusite"
+    ],
+    "alsoVi": [
+      "Mangan(IV) oxit",
+      "quặng piroluzit"
+    ]
+  },
+  "formula": "MnO2",
+  "cas": "1313-13-9",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, pyrolusite, volume",
+          "text": "16.61",
+          "value": 16.61,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 127, no. 1260, MnO2",
+          "text": "5.026",
+          "note": "read from the scan",
+          "value": 5.026,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14801, Density",
+          "text": "5.0 g/cm³",
+          "value": 5,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 157, row 21",
+          "text": "5.026",
+          "note": "read from the scan",
+          "value": 5.026,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14801, Decomposition",
+          "text": "535 °C",
+          "note": "It gives off oxygen",
+          "value": 535,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 157, row 21",
+          "text": "-O, 535",
+          "note": "read from the scan",
+          "value": 535,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, pyrolusite",
+          "text": "-520.0",
+          "value": -520,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Pyrolusite, line 15051",
+          "text": "Enthalpy of formation: -520.031 kJ/mol",
+          "value": -520.031,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 106, table 48(1), MnO2",
+          "text": "-124.29",
+          "note": "read from the scan",
+          "value": -124.29,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14801, Physical Description",
+          "text": "BLACK-TO-BROWN POWDER.",
+          "note": "A fresh precipitate from permanganate is brown (Prescott and Johnson 1904)",
+          "colour": "black"
+        },
+        {
+          "source": "usp-1916",
+          "place": "page 266",
+          "text": "heavy, very fine, black powder",
+          "colour": "black"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 156, row 21",
+          "text": "tetrag. or rhomb. blk.",
+          "note": "read from the scan",
+          "colour": "black"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": [
+        "GHS07"
+      ],
+      "statements": [
+        "H332",
+        "H302"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 025-001-00-3",
+          "text": "manganese dioxide"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Insoluble in water (ICSC entry of PubChem CID 14801). No measured value in ICT 4 and Seidell 1919."
+    }
+  ],
+  "reviewedBy": []
+}

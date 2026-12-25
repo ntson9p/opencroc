@@ -1,0 +1,238 @@
+{
+  "id": "ammonium-chloride",
+  "names": {
+    "iupac": "ammonium chloride",
+    "en": "Ammonium chloride",
+    "vi": "Amoni clorua",
+    "alsoEn": ["sal ammoniac"]
+  },
+  "formula": "NH4Cl",
+  "cas": "12125-02-9",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, NH4Cl, volume",
+          "text": "35.06",
+          "value": 35.06,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 108, NH4Cl",
+          "text": "1.536",
+          "note": "read from the scan",
+          "value": 1.536,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 25517, Density",
+          "text": "1.519 g/cu cm",
+          "value": 1.519,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 25517, Density",
+          "text": "1.53 at 68 °F (USCG, 1999)",
+          "value": 1.53,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 25517, Density",
+          "text": "1.53",
+          "value": 1.53,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 25517, Density",
+          "text": "1.5 g/cm³",
+          "value": 1.5,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "sublimation",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 25517, Melting Point",
+          "text": "662 °F (Sublimes)",
+          "note": "It breaks up into ammonia and hydrogen chloride, which join again on a cold surface. The crystals melt only under pressure (HSDB: triple point 520.1 °C)",
+          "value": 662,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 25517, Boiling Point",
+          "text": "338 °C (sublimes)",
+          "value": 338,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 25517, Decomposition",
+          "text": "338 °C",
+          "note": "Listed as decomposition",
+          "value": 338,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, NH4Cl",
+          "text": "-314.4",
+          "value": -314.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 72, table 18(12), NH4Cl",
+          "text": "-75.15",
+          "note": "read from the scan",
+          "value": -75.15,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 179, NH4Cl",
+          "text": "314.2",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -314.2,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "NH4Cl",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 218, NH4Cl",
+          "text": "20: 6.97",
+          "note": "read from the scan. The table gives ± 1%. Straight line from 30 to 70 °C",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 5.55],
+            [10, 6.22],
+            [15, 6.58],
+            [20, 6.97],
+            [25, 7.38],
+            [30, 7.78],
+            [70, 11.2],
+            [80, 12.15],
+            [90, 13.2],
+            [100, 14.2]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 44, ammonium chloride",
+          "text": "20: 37.2",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 29.4],
+            [5, 31.2],
+            [10, 33.3],
+            [15, 35.2],
+            [20, 37.2],
+            [25, 39.3],
+            [30, 41.4],
+            [40, 45.8],
+            [50, 50.4],
+            [60, 55.2],
+            [70, 60.2],
+            [80, 65.6],
+            [90, 71.3],
+            [100, 77.3]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 25517, Solubility",
+          "text": "In water, 39.5 g/100 g water at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[25, 39.5]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 25517, Solubility",
+          "text": "28.3% (wt/wt) in water at 25 °C",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[25, 28.3]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 25517, Physical Description",
+          "text": "ODOURLESS COLOURLESS-TO-WHITE HYGROSCOPIC SOLID IN VARIOUS FORMS.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 25517, Color/Form",
+          "text": "Colorless crystals or crystalline masses, or white, granular powder",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 25517, Color/Form",
+          "text": "Colorless cubic crystals",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07"],
+      "statements": ["H302", "H319"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 017-014-00-8",
+          "text": "ammonium chloride 235-186-4 12125-02-9"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,49 @@
+{
+  "id": "cobalt-chloride-2",
+  "equation": "Co+2(aq) + 2 Cl-(aq) = CoCl2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2180",
+          "text": "2.000Cl- + 1.000Co+2 = CoCl2 -llnl_gamma 3.4 log_k 0.020",
+          "value": 0.02,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2960",
+          "text": "Co+2 + 2 Cl- = CoCl2 log_k 0.02 #06BLA/IGN; Uncertainty from 89PAN/SUS",
+          "origin": "phreeqc-thermoddem",
+          "note": "Same number as the Thermoddem file, so it counts as the same source.",
+          "value": 0.02,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2181",
+          "text": "2.000Cl- + 1.000Co+2 = CoCl2 -llnl_gamma 3.4 log_k 0.020 delta_h 4.070 #kJ/mol #89pan/sus",
+          "value": 4.07,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2961",
+          "text": "Co+2 + 2 Cl- = CoCl2 log_k 0.02 #06BLA/IGN; Uncertainty from 89PAN/SUS delta_h 4.074 #kJ/mol 06BLA/IGN",
+          "value": 4.074,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

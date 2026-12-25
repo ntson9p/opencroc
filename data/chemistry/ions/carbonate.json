@@ -1,0 +1,91 @@
+{
+  "id": "carbonate",
+  "names": {
+    "iupac": "carbonate",
+    "en": "Carbonate ion",
+    "vi": "Ion cacbonat",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "CO3-2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, CO3-2 (aq)",
+          "text": "CO3-2 aq -675.23",
+          "value": -675.23,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 23(2), printed page 107, CO3-2, aq",
+          "text": "-161.84 | -126.17 | -13.6",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -161.84,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, CO3-2 (aqueous ion), printed page 15",
+          "text": "-50.0 | -675.2 | -527.0",
+          "origin": "codata-key",
+          "value": -527.0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 23(2), printed page 107, CO3-2, aq",
+          "text": "-161.84 | -126.17 | -13.6",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -126.17,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, CO3-2 (aq)",
+          "text": "± 0.25 | -50.0",
+          "value": -50.0,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 23(2), printed page 107, CO3-2, aq",
+          "text": "-161.84 | -126.17 | -13.6",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -13.6,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [],
+  "missing": [
+    {
+      "what": "looks",
+      "why": "Looked in the books of Smith (1922), Ostwald (1914) and Mellor (1918), three older textbooks of analysis and the PubChem entries of its common salts. None states the colour of the ion or of its solution."
+    }
+  ],
+  "reviewedBy": []
+}

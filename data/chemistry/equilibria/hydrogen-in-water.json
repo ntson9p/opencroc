@@ -1,0 +1,80 @@
+{
+  "id": "hydrogen-in-water",
+  "equation": "H2(g) = H2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, H2(g), line 3447",
+          "text": "H2(g) H2 = H2 log_k -3.15",
+          "value": -3.15,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, H2(g), line 1233",
+          "text": "H2(g) H2 = H2 -log_k -3.1; -delta_h -3.3 # 5.7 at 100ºC",
+          "value": -3.1,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, H2(g), line 18232",
+          "text": "H2 = H2 log_k -3.105",
+          "value": -3.105,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "PHASES, Hdg(g), line 494",
+          "text": "Hdg(g) Hdg = Hdg -log_k -3.1; -delta_h -3.3 # 5.7 at 100ºC",
+          "origin": "phreeqc-dat",
+          "note": "Same number as phreeqc.dat, so it counts as the same source.",
+          "value": -3.1,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, H2(g), line 18233",
+          "text": "H2 = H2 log_k -3.105 -delta_H -4.184 kJ/mol # Calculated enthalpy of reaction H2(g)",
+          "value": -4.184,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, H2(g), line 3448",
+          "text": "H2(g) H2 = H2 log_k -3.15 delta_h -1.759 kcal",
+          "value": -1.759,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, H2(g), line 1233",
+          "text": "H2(g) H2 = H2 -log_k -3.1; -delta_h -3.3 # 5.7 at 100ºC",
+          "note": "No unit is printed; PHREEQC then means kJ/mol.",
+          "value": -3.3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "PHASES, Hdg(g), line 494",
+          "text": "Hdg(g) Hdg = Hdg -log_k -3.1; -delta_h -3.3 # 5.7 at 100ºC",
+          "origin": "phreeqc-dat",
+          "note": "Same number as phreeqc.dat, so it counts as the same source. No unit is printed; PHREEQC then means kJ/mol.",
+          "value": -3.3,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

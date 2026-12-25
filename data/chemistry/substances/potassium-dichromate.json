@@ -1,0 +1,372 @@
+{
+  "id": "potassium-dichromate",
+  "names": {
+    "iupac": "potassium dichromate",
+    "en": "Potassium dichromate(VI)",
+    "vi": "Kali đicromat",
+    "alsoEn": [
+      "potassium dichromate",
+      "potassium bichromate"
+    ],
+    "alsoVi": [
+      "Kali bicromat",
+      "Kali đicromat(VI)"
+    ]
+  },
+  "formula": "K2Cr2O7",
+  "cas": "7778-50-9",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 157, no. 3101, K2Cr2O7",
+          "text": "2.69",
+          "note": "read from the scan",
+          "value": 2.69,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24502, Density",
+          "text": "2.676 at 77 °F",
+          "value": 2.676,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24502, Density",
+          "text": "2.7 g/cm³",
+          "value": 2.7,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24502, Density",
+          "text": "2.676 at 25 °C",
+          "value": 2.676,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 177, row 13",
+          "text": "2.692",
+          "note": "read from the scan",
+          "value": 2.692,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 810, table 93-8, K2Cr2O7",
+          "text": "398",
+          "note": "read from the scan",
+          "value": 398,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 157, no. 3101, K2Cr2O7",
+          "text": "398",
+          "note": "read from the scan",
+          "value": 398,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24502, Melting Point",
+          "text": "398 °C",
+          "value": 398,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 24502, Melting Point",
+          "text": "748 °F",
+          "value": 748,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24502, Melting Point",
+          "text": "398 °C",
+          "value": 398,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 177, row 13",
+          "text": "396",
+          "note": "read from the scan",
+          "value": 396,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24502, Decomposition",
+          "text": "500 °C",
+          "value": 500,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 24502, Boiling Point",
+          "text": "Decomposes at 932 °F",
+          "value": 932,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24502, Boiling Point",
+          "text": "Decomposes at about 500 °C",
+          "value": 500,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 77, table 100, K2Cr2O7",
+          "text": "-492.7",
+          "note": "read from the scan. The older NBS Circular 500 has -485.90",
+          "value": -492.7,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "K2Cr2O7",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 242, K2Cr2O7",
+          "text": "M ± 5%, 20: 0.390",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              0.158
+            ],
+            [
+              10,
+              0.24
+            ],
+            [
+              20,
+              0.39
+            ],
+            [
+              30,
+              0.616
+            ],
+            [
+              40,
+              0.9
+            ],
+            [
+              50,
+              1.21
+            ],
+            [
+              60,
+              1.54
+            ],
+            [
+              80,
+              2.31
+            ],
+            [
+              100,
+              3.3
+            ]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 528, potassium dichromate",
+          "text": "30: 18.13",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              4.65
+            ],
+            [
+              30,
+              18.13
+            ],
+            [
+              60,
+              45.44
+            ],
+            [
+              104.8,
+              108.2
+            ]
+          ]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24502, Solubility",
+          "text": "Solubility in water, g/100ml at 20 °C: 12",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [
+            [
+              20,
+              12
+            ]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24502, Solubility",
+          "text": "4.3% at 0 °C; 11.7% at 20 °C; 20.9% at 40 °C; 50.2% at 100 °C",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              4.3
+            ],
+            [
+              20,
+              11.7
+            ],
+            [
+              40,
+              20.9
+            ],
+            [
+              100,
+              50.2
+            ]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24502, Solubility",
+          "text": "4.9 g/100 cc at 0 °C; 102 g/100 cc at 100 °C",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              4.9
+            ],
+            [
+              100,
+              102
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24502, Physical Description",
+          "text": "ORANGE-TO-RED CRYSTALS.",
+          "colour": "orange"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24502, Color/Form",
+          "text": "Orange-red triclinic crystals",
+          "colour": "orange"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24502, Color/Form",
+          "text": "Bright orange-red crystals",
+          "colour": "orange"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 176, row 13",
+          "text": "tricl. or monocl. red",
+          "note": "read from the scan",
+          "colour": "red"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": [
+        "GHS03",
+        "GHS06",
+        "GHS08",
+        "GHS05",
+        "GHS09"
+      ],
+      "statements": [
+        "H272",
+        "H350",
+        "H340",
+        "H360FD",
+        "H330",
+        "H301",
+        "H372",
+        "H312",
+        "H314",
+        "H334",
+        "H317",
+        "H410"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 024-002-00-6",
+          "text": "potassium dichromate",
+          "note": "Mixtures with at least 5% also have H335. It can cause cancer: school rules often forbid it or allow it to teachers only"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

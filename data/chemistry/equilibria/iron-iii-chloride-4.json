@@ -1,0 +1,27 @@
+{
+  "id": "iron-iii-chloride-4",
+  "equation": "Fe+3(aq) + 4 Cl-(aq) = FeCl4-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 3973",
+          "text": "4 Cl- + Fe+3 = FeCl4- -llnl_gamma 4 log_k -0.79",
+          "value": -0.79,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3906",
+          "text": "Fe+3 + 4 Cl- = FeCl4- log_k -0.98 #13LEM/BER",
+          "value": -0.98,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

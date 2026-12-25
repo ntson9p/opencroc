@@ -1,0 +1,90 @@
+{
+  "id": "permanganate",
+  "names": {
+    "iupac": "permanganate",
+    "en": "Manganate(VII) ion",
+    "vi": "Ion pemanganat",
+    "alsoEn": ["permanganate ion"],
+    "alsoVi": []
+  },
+  "formula": "MnO4-",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "place": "table 48(1), printed page 106, MnO4-, aq",
+          "text": "-129.4 | -106.9 | 45.7",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -129.4,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "place": "table 48(1), printed page 106, MnO4-, aq",
+          "text": "-129.4 | -106.9 | 45.7",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -106.9,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "place": "table 48(1), printed page 106, MnO4-, aq",
+          "text": "-129.4 | -106.9 | 45.7",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 45.7,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 883",
+          "text": "permanganate-ion MnO4~, which is purple",
+          "colour": "purple"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "MnO4′ purple",
+          "note": "Words read from the scan.",
+          "colour": "purple"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 626",
+          "text": "by their fine red-violet colour",
+          "note": "About solutions of the permanganates.",
+          "colour": "violet"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,105 @@
+{
+  "id": "carbonic-acid-dissociation-both",
+  "equation": "CO2(aq) + H2O(l) = 2 H+(aq) + CO3-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4609 (source: NIST46.4)",
+          "text": "2 H+ + CO3-2 = H2CO3 log_k 16.681",
+          "note": "The file writes H2CO3 for CO2 + H2O. The file has the opposite reaction, so the sign is changed.",
+          "value": -16.681,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 381",
+          "text": "CO3-2 + 2 H+ = CO2 + H2O log_k 16.681",
+          "origin": "phreeqc-minteq4",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": -16.681,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 243",
+          "text": "CO3-2 + 2 H+ = CO2 + H2O -log_k 16.681; -delta_h -5.738 kcal",
+          "origin": "phreeqc-minteq4",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": -16.681,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2936",
+          "text": "2 H+ + CO3-2 - H2O = CO2 log_k 16.68",
+          "origin": "phreeqc-minteq4",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": -16.68,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "SOLUTION_SPECIES, line 141",
+          "text": "CO3-2 + 2 H+ = CO2 + H2O log_k 16.6767; -delta_h -5.738 kcal",
+          "origin": "phreeqc-minteq4",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as sit.dat, so it counts as the same source.",
+          "value": -16.6767,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4610 (source: NIST46.4)",
+          "text": "2 H+ + CO3-2 = H2CO3 log_k 16.681 delta_h -23.76 kJ",
+          "note": "The file writes H2CO3 for CO2 + H2O. The file has the opposite reaction, so the sign is changed.",
+          "value": 23.76,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 382",
+          "text": "CO3-2 + 2 H+ = CO2 + H2O log_k 16.681 delta_h -5.738 kcal",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 5.738,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 243",
+          "text": "CO3-2 + 2 H+ = CO2 + H2O -log_k 16.681; -delta_h -5.738 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 5.738,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2937",
+          "text": "2 H+ + CO3-2 - H2O = CO2 log_k 16.68 delta_h -23.86 #kJ/mol",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 23.86,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "SOLUTION_SPECIES, line 141",
+          "text": "CO3-2 + 2 H+ = CO2 + H2O log_k 16.6767; -delta_h -5.738 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 5.738,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,67 @@
+{
+  "id": "zinc-carbonate-dissolving",
+  "equation": "ZnCO3(s) = Zn+2(aq) + CO3-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Smithsonite 268, line 2555",
+          "text": "Smithsonite 268 ZnCO3 = Zn+2 + CO3-2 log_k -10",
+          "value": -10,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Smithsonite, line 1301",
+          "text": "Smithsonite ZnCO3 = Zn+2 + CO3-2 -log_k -10",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -10,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Smithsonite, line 11625",
+          "text": "Smithsonite ZnCO3 = Zn+2 + CO3-2 log_k -10",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -10,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Smithsonite 268, line 2556",
+          "text": "Smithsonite 268 ZnCO3 = Zn+2 + CO3-2 log_k -10 delta_h -4.36 kcal",
+          "value": -4.36,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Smithsonite, line 1302",
+          "text": "Smithsonite ZnCO3 = Zn+2 + CO3-2 -log_k -10 -delta_h -4.36 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -4.36,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Smithsonite, line 11626",
+          "text": "Smithsonite ZnCO3 = Zn+2 + CO3-2 log_k -10 delta_h -15.84 kJ",
+          "value": -15.84,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

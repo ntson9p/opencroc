@@ -1,0 +1,291 @@
+{
+  "id": "zinc-sulfate-heptahydrate",
+  "names": {
+    "iupac": "zinc sulfate heptahydrate",
+    "en": "Zinc sulfate heptahydrate",
+    "vi": "Kẽm sunfat ngậm 7 nước",
+    "alsoEn": ["white vitriol"],
+    "alsoVi": []
+  },
+  "formula": "ZnSO4·7H2O",
+  "cas": "7446-20-0",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, goslarite, volume",
+          "text": "145.80",
+          "value": 145.8,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 118, no. 760, ZnSO4·7H2O",
+          "text": "1.97",
+          "note": "read from the scan",
+          "value": 1.97,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 62640, Density",
+          "text": "1.97 g/cm³",
+          "value": 1.97,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24424, Density",
+          "text": "1.96 at 68 °F (USCG, 1999)",
+          "note": "The page is for zinc sulfate, but the density is that of the heptahydrate",
+          "value": 1.96,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 62640, Melting Point",
+          "text": "100 °C",
+          "note": "Quickly heated. Kept warm in its solution it changes to other crystals at 39 °C already",
+          "value": 100,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24424, Melting Point",
+          "text": "212 °F (USCG, 1999)",
+          "note": "The page is for zinc sulfate, but the density there is that of the heptahydrate",
+          "value": 212,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24424, Other Experimental Properties",
+          "text": "mp: 100 °C (decomposes)",
+          "value": 100,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 118, no. 760, ZnSO4·7H2O",
+          "text": "Tr. 39.0",
+          "note": "read from the scan. Under its solution it changes to ZnSO4·6H2O here",
+          "value": 39,
+          "unit": "°C"
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 754, zinc sulfate",
+          "text": "39: 70.05",
+          "note": "read from the scan. Last point of ZnSO4·7H2O",
+          "value": 39,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, goslarite",
+          "text": "-3077.5",
+          "value": -3077.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 239, ZnSO4·7H2O",
+          "text": "-735.60",
+          "note": "read from the scan",
+          "value": -735.6,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 185, ZnSO4·7H2O",
+          "text": "3059.2",
+          "note": "read from the scan. Printed as heat given off, at 18 °C. All sulfates of this table from 1929 are about 20 kJ/mol per sulfate closer to zero than in newer tables",
+          "value": -3059.2,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, goslarite",
+          "text": "-2562.3",
+          "value": -2562.3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 239, ZnSO4·7H2O",
+          "text": "-612.59",
+          "note": "read from the scan",
+          "value": -612.59,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, goslarite",
+          "text": "388.7",
+          "value": 388.7,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 239, ZnSO4·7H2O",
+          "text": "92.9",
+          "note": "read from the scan",
+          "value": 92.9,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "ZnSO4·7H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 221, ZnSO4",
+          "text": "M ± 0.2%, 20: 3.358",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 2.595],
+            [5, 2.76],
+            [10, 2.952],
+            [15, 3.151],
+            [20, 3.358],
+            [25, 3.588],
+            [30, 3.844],
+            [35, 4.11],
+            [39, 4.34]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 754, zinc sulfate",
+          "text": "25: 57.90",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0.1, 41.93], [9.1, 47.09], [15, 50.88], [25, 57.9], [35, 66.61], [39, 70.05]]
+        }
+      ]
+    },
+    {
+      "solid": "ZnSO4·6H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 221, ZnSO4",
+          "text": "M ± 0.2%, 50: 4.76",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[39, 4.34], [40, 4.36], [50, 4.76], [60, 5.27]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 754, zinc sulfate",
+          "text": "50: 76.84",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[39, 70.06], [50, 76.84], [70, 88.7]]
+        }
+      ]
+    },
+    {
+      "solid": "ZnSO4·H2O",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 754, zinc sulfate",
+          "text": "80: 86.6",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[70, 88.7], [80, 86.6], [90, 83.7], [100, 80.8]]
+        },
+        {
+          "source": "ict-4",
+          "place": "page 221, ZnSO4",
+          "text": "M ± 10%, 100: 5.0",
+          "note": "read from the scan. The table is not sure which crystals these are",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[100, 5]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24424, Other Experimental Properties",
+          "text": "Colorless orthorhombic crystals; mp: 100 °C (decomposes)",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS05", "GHS07", "GHS09"],
+      "statements": ["H302", "H318", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 030-006-00-9",
+          "text": "zinc sulphate (hydrous) (mono-",
+          "note": "The entry names the crystals with 1, 6 and 7 H2O"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

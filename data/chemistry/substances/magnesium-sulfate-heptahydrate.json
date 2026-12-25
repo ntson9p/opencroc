@@ -1,0 +1,245 @@
+{
+  "id": "magnesium-sulfate-heptahydrate",
+  "names": {
+    "iupac": "magnesium sulfate heptahydrate",
+    "en": "Magnesium sulfate heptahydrate",
+    "vi": "Magie sunfat ngậm 7 nước",
+    "alsoEn": ["Epsom salt", "epsomite", "bitter salt"],
+    "alsoVi": ["muối Epsom"]
+  },
+  "formula": "MgSO4·7H2O",
+  "cas": "10034-99-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, epsomite, volume",
+          "text": "146.80",
+          "value": 146.8,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 141, no. 2145, MgSO4·7H2O",
+          "text": "1.68",
+          "note": "read from the scan",
+          "value": 1.68,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24083, Density",
+          "text": "density: 1.67",
+          "value": 1.67,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 228, MgSO4",
+          "text": "48.2",
+          "note": "read from the scan. Under its solution it changes to MgSO4·6H2O here. Dry crystals in air: the Merck Index says that 4 H2O leave at 70 to 80 °C, 6 H2O at 120 °C and the last at about 250 °C",
+          "value": 48.2,
+          "unit": "°C"
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 396, magnesium sulfate",
+          "text": "48: 33",
+          "note": "read from the scan. Last point of MgSO4·7H2O",
+          "value": 48,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, epsomite",
+          "text": "-3388.7",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": -3388.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 18, MgSO4·7H2O",
+          "text": "-809.92",
+          "note": "read from the scan",
+          "value": -809.92,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 195, MgSO4·7H2O",
+          "text": "3364.1",
+          "note": "read from the scan. Printed as heat given off, at 18 °C. All sulfates of this table from 1929 are about 20 kJ/mol per sulfate closer to zero than in newer tables",
+          "value": -3364.1,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, epsomite",
+          "text": "-2871.2",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": -2871.2,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 18, MgSO4·7H2O",
+          "text": "-686.4",
+          "note": "read from the scan",
+          "value": -686.4,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, epsomite",
+          "text": "372.0",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": 372.0,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 18, MgSO4·7H2O",
+          "text": "89.",
+          "note": "read from the scan",
+          "value": 89,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "MgSO4·7H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 228, MgSO4",
+          "text": "M, 20: 2.88",
+          "note": "read from the scan. Below 1.8 °C the solid is MgSO4·12H2O",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[1.8, 2.22], [10, 2.53], [20, 2.88], [30, 3.3], [40, 3.7], [48.2, 4.1]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 396, magnesium sulfate",
+          "text": "20: 26.2",
+          "note": "read from the scan",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [
+            [1.8, 21.1],
+            [10, 23.6],
+            [20, 26.2],
+            [25, 26.8],
+            [30, 29],
+            [40, 31.3],
+            [48, 33]
+          ]
+        }
+      ]
+    },
+    {
+      "solid": "MgSO4·6H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 228, MgSO4",
+          "text": "M, 60: 4.55",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[48.2, 4.1], [50, 4.15], [60, 4.55], [68, 4.88]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 396, magnesium sulfate",
+          "text": "60: 35.5",
+          "note": "read from the scan",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[50, 33.5], [55, 34.3], [60, 35.5], [68, 37]]
+        }
+      ]
+    },
+    {
+      "solid": "MgSO4·H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 228, MgSO4",
+          "text": "M, 80: 5.3",
+          "note": "read from the scan. The values above 68 °C have only two digits",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[68, 4.88], [80, 5.3], [100, 5.9]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 396, magnesium sulfate",
+          "text": "80: 38.6",
+          "note": "read from the scan",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[80, 38.6], [83, 40.2], [99.4, 40.6]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24083, Other Experimental Properties",
+          "text": "COLORLESS, RHOMBIC OR MONOCLINIC CRYSTALS /HEPTAHYDRATE/",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

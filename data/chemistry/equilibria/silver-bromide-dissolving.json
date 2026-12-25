@@ -1,0 +1,61 @@
+{
+  "id": "silver-bromide-dissolving",
+  "equation": "AgBr(s) = Ag+(aq) + Br-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Bromyrite 438, line 3049",
+          "text": "Bromyrite 438 AgBr = Ag+ + Br- log_k -12.27",
+          "value": -12.27,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Bromyrite, line 11525",
+          "text": "Bromyrite AgBr = Ag+ + Br- log_k -12.3",
+          "value": -12.3,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, AgBr(s), line 8246",
+          "text": "AgBr(s) AgBr = Ag+ + Br- log_k -12.29",
+          "value": -12.29,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Bromyrite 438, line 3050",
+          "text": "Bromyrite 438 AgBr = Ag+ + Br- log_k -12.27 delta_h 20.17 kcal",
+          "value": 20.17,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Bromyrite, line 11526",
+          "text": "Bromyrite AgBr = Ag+ + Br- log_k -12.3 delta_h 84.5 kJ",
+          "value": 84.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, AgBr(s), line 8247",
+          "text": "AgBr(s) AgBr = Ag+ + Br- log_k -12.29 delta_h 84.726 #kJ/mol",
+          "value": 84.726,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

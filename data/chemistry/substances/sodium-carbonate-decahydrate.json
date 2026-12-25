@@ -1,0 +1,189 @@
+{
+  "id": "sodium-carbonate-decahydrate",
+  "names": {
+    "iupac": "sodium carbonate decahydrate",
+    "en": "Sodium carbonate decahydrate",
+    "vi": "Natri cacbonat ngậm 10 nước",
+    "alsoEn": [
+      "washing soda",
+      "hydrated sodium carbonate",
+      "soda crystals",
+      "natron"
+    ],
+    "alsoVi": [
+      "sô-đa tinh thể",
+      "xô-đa kết tinh"
+    ]
+  },
+  "formula": "Na2CO3·10H2O",
+  "cas": "6132-02-1",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 151, no. 2753, Na2CO3·10H2O",
+          "text": "1.46",
+          "note": "read from the scan",
+          "value": 1.46,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 10340, Density",
+          "text": "density 1.46; MP 34 °C",
+          "value": 1.46,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10340, Other Experimental Properties",
+          "text": "density: 1.46 g/cu cm; solubility: 30.7",
+          "value": 1.46,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 191, row 32",
+          "text": "1.458",
+          "note": "read from the scan",
+          "value": 1.458,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 237, Na2CO3",
+          "text": "32.00",
+          "note": "read from the scan. Transition point: the crystals fall apart into a solid with less water and a saturated solution, which looks like melting",
+          "value": 32,
+          "unit": "°C"
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 633, sodium carbonate",
+          "text": "32.06",
+          "note": "read from the scan. Transition point",
+          "value": 32.06,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 10340, Density",
+          "text": "density 1.46; MP 34 °C",
+          "value": 34,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10340, Other Experimental Properties",
+          "text": "Colorless crystals; MP: 34 °C",
+          "value": 34,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 191, row 32",
+          "text": "-5H2O, 12.5, 34",
+          "note": "read from the scan",
+          "value": 34,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 39, table 99, Na2CO3·10H2O",
+          "text": "-975.46",
+          "note": "read from the scan",
+          "value": -975.46,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Natron, line 14151",
+          "text": "Enthalpy of formation: -4079.39 kJ/mol",
+          "value": -4079.39,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 10340, Other Experimental Properties",
+          "text": "-4082 (decahydrate)",
+          "value": -4082,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10340, Other Experimental Properties",
+          "text": "Colorless crystals; MP: 34 °C",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 10340, Density",
+          "text": "Transparent crystals; readily effloresces on exposure to air",
+          "note": "The source says transparent and names no colour",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": [
+        "GHS07"
+      ],
+      "statements": [
+        "H319"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 011-005-00-2",
+          "text": "sodium carbonate",
+          "note": "The law says that entries for salts also cover the forms with crystal water (Annex VI, part 1)"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Not repeated here: the record sodium-carbonate has the whole curve, with this solid up to 32 °C."
+    }
+  ],
+  "reviewedBy": []
+}

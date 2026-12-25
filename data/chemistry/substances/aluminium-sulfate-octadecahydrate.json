@@ -1,0 +1,160 @@
+{
+  "id": "aluminium-sulfate-octadecahydrate",
+  "names": {
+    "iupac": "aluminium sulfate octadecahydrate",
+    "en": "Aluminium sulfate octadecahydrate",
+    "vi": "Nhôm sunfat ngậm 18 nước",
+    "alsoEn": ["papermaker's alum", "cake alum"],
+    "alsoVi": []
+  },
+  "formula": "Al2(SO4)3·18H2O",
+  "cas": "7784-31-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 137, no. 1874, Al2(SO4)3·18H2O",
+          "text": "1.691",
+          "note": "read from the scan. At 17 °C. The crystal water of bought crystals is not well defined and often lower than 18 H2O",
+          "value": 1.691,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "chris",
+          "place": "PubChem CID 24850, Other Experimental Properties",
+          "text": "density: 1.69 at 17 °C",
+          "value": 1.69,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24850, Density",
+          "text": "1.61",
+          "note": "The entry does not say how much crystal water",
+          "value": 1.61,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "chris",
+          "place": "PubChem CID 24850, Other Experimental Properties",
+          "text": "mp 86.5 °C with decomposition",
+          "note": "It melts in its own crystal water",
+          "value": 86.5,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 212, Al2(SO4)3·18H2O",
+          "text": "-2122.1",
+          "note": "read from the scan",
+          "value": -2122.1,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 194, Al2(SO4)3·18H2O",
+          "text": "8816",
+          "note": "read from the scan. Printed as heat given off, at 18 °C. All sulfates of this table from 1929 are about 20 kJ/mol per sulfate closer to zero than in newer tables",
+          "value": -8816,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Al2(SO4)3·18H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 226, Al2(SO4)3",
+          "text": "M ± 3%, 20: 1.06",
+          "note": "read from the scan. Straight line from 60 to 100 °C. Books give the solid as 18 H2O, but its crystal water is not well defined",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 0.92],
+            [10, 0.98],
+            [20, 1.06],
+            [30, 1.18],
+            [40, 1.34],
+            [50, 1.52],
+            [60, 1.73],
+            [100, 2.6]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 29, aluminium sulfate",
+          "text": "20: 26.7",
+          "note": "read from the scan",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [
+            [0, 23.8],
+            [7.73, 24.8],
+            [10, 25.1],
+            [20, 26.7],
+            [30, 28.8],
+            [40, 31.4],
+            [50, 34.3],
+            [60, 37.2],
+            [70, 39.8],
+            [80, 42.2],
+            [90, 44.7],
+            [100, 47.1]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "chris",
+          "place": "PubChem CID 24850, Other Experimental Properties",
+          "text": "colorless, monoclinic crystals",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24850, Color/Form",
+          "text": "White, lustrous crystals, pieces, granules, or powder",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "hazards",
+      "why": "Annex VI of the EU regulation lists neither the CAS number nor its group. The safety card ICSC 1191, for the sulfate without crystal water, has a label in words only: eye and airway irritation, harms water life. An empty list would wrongly suggest that it is harmless."
+    }
+  ],
+  "reviewedBy": []
+}

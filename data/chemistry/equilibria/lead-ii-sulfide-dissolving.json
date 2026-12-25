@@ -1,0 +1,93 @@
+{
+  "id": "lead-ii-sulfide-dissolving",
+  "equation": "PbS(s) + H+(aq) = Pb+2(aq) + HS-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Galena, line 12518",
+          "text": "Galena PbS + H+ = HS- + Pb+2 log_k -14.8544",
+          "value": -14.8544,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Galena 385, line 2911",
+          "text": "Galena 385 PbS + H+ = Pb+2 + HS- log_k -12.78",
+          "value": -12.78,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Galena, line 10459",
+          "text": "Galena PbS + H+ = Pb+2 + HS- log_k -13.97",
+          "value": -13.97,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Galena, line 10427",
+          "text": "Galena PbS = Pb+2 - H+ + HS- log_k -14.84",
+          "value": -14.84,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Galena, line 9191",
+          "text": "Galena PbS + 1.000H+ = 1.000Pb+2 + 1.000HS- log_k -14.835",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": -14.835,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Galena, line 12519",
+          "text": "Galena PbS + H+ = HS- + Pb+2 log_k -14.8544 -delta_H 83.1361 kJ/mol # Calculated enthalpy of reaction Galena",
+          "value": 83.1361,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Galena 385, line 2912",
+          "text": "Galena 385 PbS + H+ = Pb+2 + HS- log_k -12.78 delta_h 19.4 kcal",
+          "value": 19.4,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Galena, line 10460",
+          "text": "Galena PbS + H+ = Pb+2 + HS- log_k -13.97 delta_h 80 kJ",
+          "value": 80,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Galena, line 10428",
+          "text": "Galena PbS = Pb+2 - H+ + HS- log_k -14.84 delta_h 82.94 #kJ/mol",
+          "value": 82.94,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Galena, line 9192",
+          "text": "Galena PbS + 1.000H+ = 1.000Pb+2 + 1.000HS- log_k -14.835 delta_h 82.940 #kJ/mol #98cha",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 82.94,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

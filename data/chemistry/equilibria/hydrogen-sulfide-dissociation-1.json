@@ -1,0 +1,119 @@
+{
+  "id": "hydrogen-sulfide-dissociation-1",
+  "equation": "H2S(aq) = H+(aq) + HS-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2671 (source: NIST46.3)",
+          "text": "H+ + HS- = H2S log_k 7.02",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -7.02,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 534",
+          "text": "H2S = HS- + H+ log_k -6.994",
+          "value": -6.994,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 279",
+          "text": "HS- + H+ = H2S -log_k 6.994; -delta_h -5.3 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -6.994,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 4337",
+          "text": "HS- + H+ = H2S -llnl_gamma 3 log_k 6.9877",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -6.9877,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4138",
+          "text": "H+ + HS- = H2S log_k 6.99",
+          "origin": "codata-key",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as the Thermoddem file, which names CODATA.",
+          "value": -6.99,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3508",
+          "text": "1.000HS- + 1.000H+ = H2S -llnl_gamma 3.4 log_k 6.989",
+          "origin": "codata-key",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -6.989,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2672 (source: NIST46.3)",
+          "text": "H+ + HS- = H2S log_k 7.02 delta_h -22 kJ",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 22,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 535",
+          "text": "H2S = HS- + H+ log_k -6.994 delta_h 5.3 kcal",
+          "value": 5.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 279",
+          "text": "HS- + H+ = H2S -log_k 6.994; -delta_h -5.3 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 5.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 4338",
+          "text": "HS- + H+ = H2S -llnl_gamma 3 log_k 6.9877 -delta_H -21.5518 kJ/mol # Calculated enthalpy of reaction H2S",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 21.5518,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4139",
+          "text": "H+ + HS- = H2S log_k 6.99 delta_h -22.3 #kJ/mol",
+          "origin": "codata-key",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as the Thermoddem file, which names CODATA.",
+          "value": 22.3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3509",
+          "text": "1.000HS- + 1.000H+ = H2S -llnl_gamma 3.4 log_k 6.989 delta_h -22.300 #kJ/mol #89cox/wag",
+          "origin": "codata-key",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 22.3,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

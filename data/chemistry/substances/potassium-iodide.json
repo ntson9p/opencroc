@@ -1,0 +1,203 @@
+{
+  "id": "potassium-iodide",
+  "names": {
+    "iupac": "potassium iodide",
+    "en": "Potassium iodide",
+    "vi": "Kali iotua"
+  },
+  "formula": "KI",
+  "cas": "7681-11-0",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 154, KI",
+          "text": "3.123",
+          "note": "read from the scan",
+          "value": 3.123,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 4875, Density",
+          "text": "3.13 at 59 °F (USCG, 1999)",
+          "value": 3.13,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 4875, Density",
+          "text": "3.12 g/cu cm",
+          "value": 3.12,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 804, table 93-2, KI",
+          "text": "685",
+          "note": "read from the scan",
+          "value": 685,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 4875, Melting Point",
+          "text": "1258 °F (USCG, 1999)",
+          "value": 1258,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 4875, Melting Point",
+          "text": "681 °C",
+          "value": 681,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 154, KI",
+          "text": "773",
+          "note": "read from the scan. Old value, far from all others",
+          "value": 773,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 804, table 93-2, KI",
+          "text": "1324",
+          "note": "read from the scan",
+          "value": 1324,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-3",
+          "place": "page 214, KI",
+          "text": "1331",
+          "note": "read from the scan",
+          "value": 1331,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 4875, Boiling Point",
+          "text": "1323 °C",
+          "value": 1323,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 59, KI",
+          "text": "-78.370",
+          "value": -78.37,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 204, KI",
+          "text": "329.6",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed. Older than the first value",
+          "value": -329.6,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "KI",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 239, KI",
+          "text": "20: 8.63",
+          "note": "read from the scan. The table gives ± 2%. Straight line from 40 to 100 °C",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 7.72], [10, 8.18], [20, 8.63], [30, 9.1], [40, 9.55], [100, 12.5]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 537, potassium iodide",
+          "text": "20: 144",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 127.5],
+            [10, 136],
+            [20, 144],
+            [25, 148],
+            [30, 152],
+            [40, 160],
+            [50, 168],
+            [60, 176],
+            [70, 184],
+            [80, 192],
+            [90, 200],
+            [100, 208]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 4875, Solubility",
+          "text": "148 g/100 g water at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[25, 148]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 4875, Physical Description",
+          "text": "Potassium iodide is an odorless white solid.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 4875, Color/Form",
+          "text": "Colorless or white, cubical crystals, white granules, or powder",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

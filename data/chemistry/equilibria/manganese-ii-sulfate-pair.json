@@ -1,0 +1,110 @@
+{
+  "id": "manganese-ii-sulfate-pair",
+  "equation": "Mn+2(aq) + SO4-2(aq) = MnSO4(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3121 (source: NIST46.3)",
+          "text": "Mn+2 + SO4-2 = MnSO4 log_k 2.25",
+          "value": 2.25,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 780",
+          "text": "Mn+2 + SO4-2 = MnSO4 log_k 2.25",
+          "origin": "phreeqc-minteq4",
+          "note": "Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": 2.25,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 622",
+          "text": "Mn+2 + SO4-2 = MnSO4 -gamma 0 -0.098 -log_k 1.408; -delta_h 21.55",
+          "value": 1.408,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 5627",
+          "text": "SO4-2 + Mn+2 = MnSO4 -llnl_gamma 3 log_k 2.3529",
+          "value": 2.3529,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4883",
+          "text": "Mn+2 + SO4-2 = Mn(SO4) log_k 2.25 #95CHI",
+          "origin": "phreeqc-minteq4",
+          "note": "Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": 2.25,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4851",
+          "text": "1.000Mn+2 + 1.000SO4-2 = MnSO4 -llnl_gamma 3.4 log_k 1.993",
+          "value": 1.993,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3122 (source: NIST46.3)",
+          "text": "Mn+2 + SO4-2 = MnSO4 log_k 2.25 delta_h 8.7 kJ",
+          "value": 8.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 781",
+          "text": "Mn+2 + SO4-2 = MnSO4 log_k 2.25 delta_h 3.37 kcal",
+          "value": 3.37,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 622",
+          "text": "Mn+2 + SO4-2 = MnSO4 -gamma 0 -0.098 -log_k 1.408; -delta_h 21.55",
+          "note": "No unit is printed; PHREEQC then means kJ/mol.",
+          "value": 21.55,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 5628",
+          "text": "SO4-2 + Mn+2 = MnSO4 -llnl_gamma 3 log_k 2.3529 -delta_H 14.1168 kJ/mol # Calculated enthalpy of reaction MnSO4",
+          "value": 14.1168,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4884",
+          "text": "Mn+2 + SO4-2 = Mn(SO4) log_k 2.25 #95CHI delta_h 14.1 #kJ/mol 95CHI",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 14.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4852",
+          "text": "1.000Mn+2 + 1.000SO4-2 = MnSO4 -llnl_gamma 3.4 log_k 1.993 delta_h 9.555 #kJ/mol #97sve/sho",
+          "value": 9.555,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,202 @@
+{
+  "id": "sulfur",
+  "names": {
+    "iupac": "sulfur",
+    "en": "Sulfur",
+    "vi": "Lưu huỳnh",
+    "alsoEn": ["sulphur", "brimstone"],
+    "alsoVi": ["lưu huỳnh tà phương"]
+  },
+  "formula": "S",
+  "cas": "7704-34-9",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, sulfur, orthorhombic, volume",
+          "text": "32.05 15.511 0.0",
+          "value": 15.511,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5362487, Density",
+          "text": "2.07 g/cu cm (Sulfur (rhombic)/; 2.00 (Sulfur (monoclinic)/",
+          "value": 2.07,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5362487, Density",
+          "text": "density: 2.06",
+          "value": 2.06,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5362487, Density",
+          "text": "2.1 g/cm³",
+          "value": 2.1,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, S, rhombic",
+          "text": "2.07",
+          "note": "read from the scan. at 20 °C",
+          "value": 2.07,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 104, sulfur",
+          "text": "melting point 388.36 K",
+          "note": "monoclinic crystals. The rhombic crystals change into them at 368.3 K. icsc has 120 °C for the amorphous form",
+          "value": 388.36,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5362487, Melting Point",
+          "text": "115.21 °C /Sulfur (monoclinic)/",
+          "value": 115.21,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, S, monoclinic",
+          "text": "119.0",
+          "note": "read from the scan",
+          "value": 119.0,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, S, rhombic",
+          "text": "112.8",
+          "note": "read from the scan. the rhombic crystals themselves",
+          "value": 112.8,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 53, fixed points",
+          "text": "444.60",
+          "note": "read from the scan. usgs-2131 gives 882.1 K only as a \"fictive\" boiling point of a gas of S2, so it is not listed here",
+          "value": 444.6,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5362487, Boiling Point",
+          "text": "444.61 °C",
+          "value": 444.61,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5362487, Boiling Point",
+          "text": "445 °C",
+          "value": 445,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, sulfur, orthorhombic",
+          "text": "S cr,rhombic 0 32.054",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, sulfur, orthorhombic, enthalpy",
+          "text": "0.0",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5362487, Color/Form",
+          "text": "Yellow orthorhombic crystals /Sulfur (rhombic) (alpha)/",
+          "colour": "yellow"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5362487, Physical Description",
+          "text": "YELLOW SOLID IN VARIOUS FORMS.",
+          "colour": "yellow"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "odourless when pure",
+      "vi": "không mùi khi tinh khiết"
+    },
+    "from": [
+      {
+        "source": "hsdb",
+        "origin": "chris",
+        "place": "PubChem CID 5362487, Odor",
+        "text": "Pure sulfur is odorless, but traces of hydrocarbon impurity may impart an oily and/or rotten egg odor"
+      }
+    ]
+  },
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07"],
+      "statements": ["H315"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 016-094-00-1",
+          "text": "7704-34-9 Skin Irrit. 2 H315 GHS07 H315"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Does not dissolve in water: hsdb \"Insoluble in water\" (crc-handbook, merck-index). No source gives a number."
+    }
+  ],
+  "reviewedBy": []
+}

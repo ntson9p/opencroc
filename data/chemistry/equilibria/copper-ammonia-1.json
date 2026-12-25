@@ -1,0 +1,20 @@
+{
+  "id": "copper-ammonia-1",
+  "equation": "Cu+2(aq) + NH3(aq) = Cu(NH3)+2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 3078",
+          "text": "NH3 + Cu+2 = CuNH3+2 -llnl_gamma 4.5 log_k 4.04",
+          "value": 4.04,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

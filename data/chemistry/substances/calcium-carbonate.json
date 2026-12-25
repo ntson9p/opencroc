@@ -1,0 +1,219 @@
+{
+  "id": "calcium-carbonate",
+  "names": {
+    "iupac": "calcium carbonate",
+    "en": "Calcium carbonate",
+    "vi": "Canxi cacbonat",
+    "alsoEn": [
+      "calcite",
+      "chalk",
+      "limestone",
+      "marble"
+    ],
+    "alsoVi": [
+      "đá vôi",
+      "đá phấn",
+      "cẩm thạch",
+      "canxit"
+    ]
+  },
+  "formula": "CaCO3",
+  "cas": "471-34-1",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, calcite, volume",
+          "text": "36.93",
+          "value": 36.93,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 143, no. 2285, CaCO3, calcite",
+          "text": "2.711",
+          "note": "read from the scan. At 25.2 °C. The other crystal form, aragonite, is heavier: ICSC and NIOSH give 2.7 to 2.95 for both together",
+          "value": 2.711,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 10112, Other Experimental Properties",
+          "text": "density: 2.7111 at 25.2 °C",
+          "note": "For calcite",
+          "value": 2.7111,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10112, Other Experimental Properties",
+          "text": "Density: 2.710 g/cu cm",
+          "note": "For calcite",
+          "value": 2.71,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10112, Decomposition",
+          "text": "825 °C",
+          "note": "It gives off carbon dioxide and becomes calcium oxide",
+          "value": 825,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 10112, Melting Point",
+          "text": "1517-2442 °F (Decomposes)",
+          "note": "The upper end, 1339 °C, is the melting point under pressure",
+          "value": 1517,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 10112, Decomposition",
+          "text": "At about 825 °C it decomposes into calcium oxide and carbon dioxide",
+          "value": 825,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10112, Other Experimental Properties",
+          "text": "Decomposes at 700 to 900 °C",
+          "note": "The range is 700 to 900 °C",
+          "value": 900,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, calcite",
+          "text": "-1207.4",
+          "value": -1207.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Calcite, line 10875",
+          "text": "Enthalpy of formation: -288.552 kcal/mol",
+          "value": -288.552,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "CaCO3",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 193, calcium carbonate",
+          "text": "20: 0.065",
+          "note": "read from the scan. Wells 1915, calcite in water in contact with air. Its carbon dioxide helps to dissolve it as hydrogencarbonate. In pure water less dissolves: 14 mg/L at 25 °C (ICSC in PubChem CID 10112)",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              0.081
+            ],
+            [
+              10,
+              0.07
+            ],
+            [
+              20,
+              0.065
+            ],
+            [
+              25,
+              0.056
+            ],
+            [
+              30,
+              0.052
+            ],
+            [
+              40,
+              0.044
+            ],
+            [
+              50,
+              0.038
+            ]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10112, Other Experimental Properties",
+          "text": "Solubility: 6.6X10-4 g/100 g water at 20 °C",
+          "note": "For calcite",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              20,
+              0.00066
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10112, Physical Description",
+          "text": "WHITE POWDER OR PELLETS.",
+          "colour": "white"
+        },
+        {
+          "source": "usp-1916",
+          "place": "page 90",
+          "text": "fine, white, micro-crystalline powder",
+          "colour": "white"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 10112, Physical Description",
+          "text": "White, odorless powder or colorless crystals.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10112, Color/Form",
+          "text": "White hexagonal crystals or powder (Calcite)",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

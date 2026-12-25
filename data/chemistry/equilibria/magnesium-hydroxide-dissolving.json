@@ -1,0 +1,21 @@
+{
+  "id": "magnesium-hydroxide-dissolving",
+  "equation": "Mg(OH)2(s) + 2 H+(aq) = Mg+2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Mg(OH)2(active), line 11109",
+          "text": "Mg(OH)2(active) Mg(OH)2 + 2 H+ = Mg+2 + 2 H2O log_k 18.794",
+          "note": "The file calls this solid \"active\"; it dissolves better than the crystal.",
+          "value": 18.794,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

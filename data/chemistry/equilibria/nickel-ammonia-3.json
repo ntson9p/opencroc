@@ -1,0 +1,20 @@
+{
+  "id": "nickel-ammonia-3",
+  "equation": "Ni+2(aq) + 3 NH3(aq) = Ni(NH3)3+2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5194",
+          "text": "Ni+2 + 3 NH3 = Ni(NH3)3+2 log_k 6.79 #70LET",
+          "value": 6.79,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

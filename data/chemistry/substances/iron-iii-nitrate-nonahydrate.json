@@ -1,0 +1,84 @@
+{
+  "id": "iron-iii-nitrate-nonahydrate",
+  "names": {
+    "iupac": "iron(III) nitrate nonahydrate",
+    "en": "Iron(III) nitrate nonahydrate",
+    "vi": "Sắt(III) nitrat ngậm 9 nước",
+    "alsoEn": ["ferric nitrate nonahydrate"],
+    "alsoVi": ["Sắt(III) nitrat nonahiđrat"]
+  },
+  "formula": "Fe(NO3)3·9H2O",
+  "cas": "7782-61-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 25251, Density",
+          "text": "1.7 at 68 °F (USCG, 1999)",
+          "note": "The page is for iron(III) nitrate, but its melting point shows that the crystals with 9 H2O are meant",
+          "value": 1.7,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 25251, Melting Point",
+          "text": "117 °F (USCG, 1999)",
+          "note": "It melts in its own crystal water",
+          "value": 117,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 25251, Melting Point",
+          "text": "MP: 47 °C.",
+          "value": 47,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 82, Fe(NO3)3·9H2O",
+          "text": "-785.2",
+          "note": "read from the scan",
+          "value": -785.2,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "ICT 4 has no table. Seidell 1919 (page 341) has only solutions at 25 °C with changing amounts of nitric acid: at the lowest, 15.22% Fe2O3 and 30.50% N2O5. HSDB says only \"freely soluble\"."
+    },
+    {
+      "what": "look",
+      "why": "Colour: only a description without a source in PubChem CID 25251 (CAMEO: violet). The Merck and CRC entries quoted there name no colour, and there is no safety card."
+    },
+    {
+      "what": "hazards",
+      "why": "Annex VI of the EU regulation lists neither the CAS number nor this group of nitrates. No safety card (ICSC) exists either. An empty list would wrongly suggest that it is harmless."
+    }
+  ],
+  "reviewedBy": []
+}

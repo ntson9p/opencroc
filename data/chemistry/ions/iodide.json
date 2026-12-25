@@ -1,0 +1,106 @@
+{
+  "id": "iodide",
+  "names": {
+    "iupac": "iodide",
+    "en": "Iodide ion",
+    "vi": "Ion iotua",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "I-",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, I- (aq)",
+          "text": "I- aq -56.78",
+          "value": -56.78,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 12(1), printed page 36, I-, aq",
+          "text": "-13.19 | -12.33 | 26.6",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -13.19,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, I- (aqueous ion), printed page 7",
+          "text": "106.45 | -56.8 | -51.7",
+          "origin": "codata-key",
+          "value": -51.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 12(1), printed page 36, I-, aq",
+          "text": "-13.19 | -12.33 | 26.6",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -12.33,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, I- (aq)",
+          "text": "± 0.05 | 106.45",
+          "value": 106.45,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 12(1), printed page 36, I-, aq",
+          "text": "-13.19 | -12.33 | 26.6",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 26.6,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 375",
+          "text": "but most of them are colorless",
+          "note": "The list after these words names I-.",
+          "colour": "colourless"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "The colourless ions include Cl′, I′, Br′; CyS′, NO3′; PO4‴; ClO3′; K·; Na·; Ca··; Mg··; Fe···; Pb··; SO4″; etc.",
+          "note": "Words read from the scan.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

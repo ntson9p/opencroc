@@ -1,0 +1,93 @@
+{
+  "id": "copper-ii-hydrolysis-dimer",
+  "equation": "2 Cu+2(aq) + 2 H2O(l) = Cu2(OH)2+2(aq) + 2 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 871 (source: NIST46.3)",
+          "text": "2 Cu+2 + 2 H2O = Cu2(OH)2+2 + 2 H+ log_k -10.594",
+          "value": -10.594,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 902",
+          "text": "2 Cu+2 + 2 H2O = Cu2(OH)2+2 + 2 H+ log_k -10.359",
+          "value": -10.359,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 783",
+          "text": "2 Cu+2 + 2 H2O = Cu2(OH)2+2 + 2 H+ -log_k -10.359",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -10.359,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3256",
+          "text": "2 Cu+2 - 2 H+ + 2 H2O = Cu2(OH)2+2 log_k -10.55 #97PLY/WAN",
+          "value": -10.55,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2465",
+          "text": "2.000Cu+2 + 2.000H2O = Cu2(OH)2+2 + 2.000H+ -llnl_gamma 5.7 log_k -10.432",
+          "value": -10.432,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 872 (source: NIST46.3)",
+          "text": "2 Cu+2 + 2 H2O = Cu2(OH)2+2 + 2 H+ log_k -10.594 delta_h 76.62 kJ",
+          "value": 76.62,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 903",
+          "text": "2 Cu+2 + 2 H2O = Cu2(OH)2+2 + 2 H+ log_k -10.359 delta_h 17.539 kcal",
+          "value": 17.539,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 784",
+          "text": "2 Cu+2 + 2 H2O = Cu2(OH)2+2 + 2 H+ -log_k -10.359 -delta_h 17.539 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 17.539,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3257",
+          "text": "2 Cu+2 - 2 H+ + 2 H2O = Cu2(OH)2+2 log_k -10.55 #97PLY/WAN delta_h 75.4 #kJ/mol 97PLY/WAN",
+          "value": 75.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2466",
+          "text": "2.000Cu+2 + 2.000H2O = Cu2(OH)2+2 + 2.000H+ -llnl_gamma 5.7 log_k -10.432 delta_h 73.916 #kJ/mol #Internal calculation",
+          "value": 73.916,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

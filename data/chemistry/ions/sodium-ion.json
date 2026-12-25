@@ -1,0 +1,109 @@
+{
+  "id": "sodium-ion",
+  "names": {
+    "iupac": "sodium(1+)",
+    "en": "Sodium ion",
+    "vi": "Ion natri",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Na+",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Na+ (aq)",
+          "text": "Na+ aq -240.34",
+          "value": -240.34,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "place": "table 99, printed page 23, Na+, aq",
+          "text": "-57.39 | -62.593 | 14.1",
+          "origin": "nbs",
+          "value": -57.39,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Na+ (aqueous ion), printed page 8",
+          "text": "58.45 | -240.3 | -261.5",
+          "origin": "codata-key",
+          "value": -261.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "place": "table 99, printed page 23, Na+, aq",
+          "text": "-57.39 | -62.593 | 14.1",
+          "origin": "nbs",
+          "value": -62.593,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Na+ (aq)",
+          "text": "± 0.06 | 58.45",
+          "value": 58.45,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-8",
+          "place": "table 99, printed page 23, Na+, aq",
+          "text": "-57.39 | -62.593 | 14.1",
+          "origin": "nbs",
+          "value": 14.1,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 692",
+          "text": "Sodium-ion is a colorless ionic material",
+          "colour": "colourless"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 500",
+          "text": "This also is a univalent ion, which is colourless",
+          "note": "About \"natrion\", the sodium ion.",
+          "colour": "colourless"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "The colourless ions include Cl′, I′, Br′; CyS′, NO3′; PO4‴; ClO3′; K·; Na·; Ca··; Mg··; Fe···; Pb··; SO4″; etc.",
+          "note": "Words read from the scan.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

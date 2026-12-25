@@ -1,0 +1,220 @@
+{
+  "id": "calcium",
+  "names": {
+    "iupac": "calcium",
+    "en": "Calcium",
+    "vi": "Canxi",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Ca",
+  "cas": "7440-70-2",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, calcium, volume",
+          "text": "42.90 26.19 0.0",
+          "value": 26.19,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5460341, Density",
+          "text": "1.55 at 68 °F (USCG, 1999)",
+          "value": 1.55,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5460341, Density",
+          "text": "1.54 @ 20 °C/4 °C",
+          "note": "icsc gives the same, printed \"1,54\"",
+          "value": 1.54,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, Ca",
+          "text": "1.55",
+          "note": "read from the scan. at 20 °C",
+          "value": 1.55,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 78, calcium",
+          "text": "melting point 1115 K",
+          "note": "icsc gives a range, 837-841 °C",
+          "value": 1115,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5460341, Melting Point",
+          "text": "842 °C",
+          "value": 842,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5460341, Melting Point",
+          "text": "1562 °F (USCG, 1999)",
+          "value": 1562,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, Ca",
+          "text": "810",
+          "note": "read from the scan. value of the 1920s, clearly different from later measurements",
+          "value": 810,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 78, calcium",
+          "text": "Boiling T 1774",
+          "note": "The heading of the same page says 1755 K",
+          "value": 1774,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5460341, Boiling Point",
+          "text": "1484 °C",
+          "value": 1484,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5460341, Boiling Point",
+          "text": "2714 °F at 760 mmHg (USCG, 1999)",
+          "value": 2714,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Ca, boiling",
+          "text": "1170",
+          "note": "read from the scan. value of the 1920s, clearly different from later measurements",
+          "value": 1170,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, calcium",
+          "text": "Ca cr 0 41.59",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, calcium, enthalpy",
+          "text": "0.0",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5460341, Color/Form",
+          "text": "Silvery-white metal",
+          "colour": "silver"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5460341, Color/Form",
+          "text": "Lustrous, silver-white surface (when freshly cut); face-centered cubic structure below 300 °C; acquires bluish-gray tarnish",
+          "colour": "silver"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5460341, Physical Description",
+          "text": "SILVERY-WHITE-TO-GREY POWDER.",
+          "colour": "silver"
+        }
+      ]
+    },
+    {
+      "state": "flame",
+      "from": [
+        {
+          "source": "duncan-2025",
+          "place": "table 1",
+          "text": "calcium orange 643.9",
+          "colour": "orange"
+        },
+        {
+          "source": "penfield-1898",
+          "place": "page 59",
+          "text": "give a yellowish-red coloration to the flame",
+          "colour": "orange"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5460341, Other Experimental Properties",
+          "text": "Burns with crimson flame.",
+          "note": "the burning metal, not a salt in a flame",
+          "colour": "red"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS02"],
+      "statements": ["H261"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 020-001-00-X",
+          "text": "7440-70-2 Water-react. 2 H261 GHS02 H261"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Reacts with water, so there is no solubility."
+    }
+  ],
+  "reviewedBy": []
+}

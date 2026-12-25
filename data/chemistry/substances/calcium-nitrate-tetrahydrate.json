@@ -1,0 +1,266 @@
+{
+  "id": "calcium-nitrate-tetrahydrate",
+  "names": {
+    "iupac": "calcium nitrate tetrahydrate",
+    "en": "Calcium nitrate tetrahydrate",
+    "vi": "Canxi nitrat ngậm 4 nước",
+    "alsoEn": ["lime nitrate", "Norwegian saltpetre"],
+    "alsoVi": ["Canxi nitrat tetrahiđrat"]
+  },
+  "formula": "Ca(NO3)2·4H2O",
+  "cas": "13477-34-4",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 143, no. 2259, Ca(NO3)2·4H2O",
+          "text": "1.82",
+          "note": "read from the scan",
+          "value": 1.82,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 24963, Density",
+          "text": "Density 1.82 /tetrahydrate/",
+          "value": 1.82,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 143, no. 2259, Ca(NO3)2·4H2O",
+          "text": "42.7",
+          "note": "read from the scan. It melts in its own crystal water. A second crystal form melts at 39.7 °C",
+          "value": 42.7,
+          "unit": "°C"
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 207, calcium nitrate",
+          "text": "42.7 (m. pt.)",
+          "note": "read from the scan. Taylor and Henderson 1915",
+          "value": 42.7,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 24963, Density",
+          "text": "MP= 42 °C",
+          "value": 42,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24963, Other Experimental Properties",
+          "text": "Melting @ 45 °C /Tetrahydrate/",
+          "value": 45,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 42, Ca(NO3)2·4H2O",
+          "text": "-509.64",
+          "note": "read from the scan",
+          "value": -509.64,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 196, Ca(NO3)2·4H2O",
+          "text": "2134",
+          "note": "read from the scan. Printed as heat given off, at 18 °C",
+          "value": -2134,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 42, Ca(NO3)2·4H2O",
+          "text": "-409.53",
+          "note": "read from the scan",
+          "value": -409.53,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 42, Ca(NO3)2·4H2O",
+          "text": "89.7",
+          "note": "read from the scan",
+          "value": 89.7,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Ca(NO3)2·4H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 230, Ca(NO3)2",
+          "text": "M ± 1%, 20: 7.88",
+          "note": "read from the scan. The last point is the melting point of the crystals",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 6.22],
+            [10, 7],
+            [20, 7.88],
+            [25, 8.41],
+            [30, 9.31],
+            [35, 10.32],
+            [40, 11.94],
+            [42.7, 13.9]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 207, calcium nitrate",
+          "text": "20: 56.39",
+          "note": "read from the scan. Bassett and Taylor 1912",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [
+            [0, 50.5],
+            [5, 51.97],
+            [10, 53.55],
+            [15, 54.94],
+            [20, 56.39],
+            [25, 57.98],
+            [30, 60.41],
+            [35, 62.88],
+            [40, 66.21],
+            [42.4, 68.68]
+          ]
+        }
+      ]
+    },
+    {
+      "solid": "Ca(NO3)2·3H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 230, Ca(NO3)2",
+          "text": "M ± 1%, 45: 15.25",
+          "note": "read from the scan. The last point is the melting point of the crystals",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[42.5, 14.84], [45, 15.25], [50, 17.15], [51.1, 18.5]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 207, calcium nitrate",
+          "text": "45: 71.45",
+          "note": "read from the scan. Bassett and Taylor 1912",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[45, 71.45], [50, 73.79], [51, 74.73]]
+        }
+      ]
+    },
+    {
+      "solid": "Ca(NO3)2·2H2O",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 207, calcium nitrate",
+          "text": "49: 77.49",
+          "note": "read from the scan. Bassett and Taylor 1912",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[49, 77.49], [51, 78.05]]
+        },
+        {
+          "source": "ict-4",
+          "place": "page 230, Ca(NO3)2",
+          "text": "M ± 1%, 48.4: 21.3",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[48.4, 21.3], [51.3, 21.65]]
+        }
+      ]
+    },
+    {
+      "solid": "Ca(NO3)2",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 230, Ca(NO3)2",
+          "text": "M ± 1%, 75: 22.0",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[51.3, 21.65], [75, 22], [100, 22.1]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 207, calcium nitrate",
+          "text": "80: 78.2",
+          "note": "read from the scan. Bassett and Taylor 1912",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[55, 78.16], [80, 78.2], [100, 78.43]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24963, Physical Description",
+          "text": "COLOURLESS-TO-WHITE HYGROSCOPIC CRYSTALS.",
+          "note": "The card counts for the crystals with and without water",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "hazards",
+      "why": "Annex VI of the EU regulation lists neither the CAS number nor this group of nitrates. The safety card ICSC 1037 calls it a strong oxidant (UN class 5.1) but gives no hazard statements. An empty list would wrongly suggest that it is harmless."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,47 @@
+{
+  "id": "bromothymol-blue",
+  "names": {
+    "iupac": "2-bromo-4-[3-(3-bromo-4-hydroxy-2-methyl-5-propan-2-ylphenyl)-1,1-dioxo-2,1λ6-benzoxathiol-3-yl]-3-methyl-6-propan-2-ylphenol",
+    "en": "Bromothymol blue",
+    "vi": "Xanh bromothymol",
+    "alsoEn": ["bromthymol blue", "dibromothymolsulfonphthalein"],
+    "alsoVi": ["bromthymol xanh"]
+  },
+  "formula": "C27H28Br2O5S",
+  "cas": "76-59-5",
+  "values": [],
+  "looks": [],
+  "changes": [
+    {
+      "below": "yellow",
+      "above": "blue",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 86, no. 139",
+          "text": "y 6.0-7.6 b",
+          "note": "read from the scan. Measured by Clark and Lubs",
+          "low": 6.0,
+          "high": 7.6
+        },
+        {
+          "source": "erban-2010",
+          "origin": "other-handbook",
+          "place": "table of pH indicators",
+          "text": "transition range = 6.0–7.6",
+          "note": "the authors compiled this from handbooks and websites",
+          "low": 6.0,
+          "high": 7.6
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "look",
+      "why": "The colour of the solid: PubChem has no entry of icsc, hsdb, niosh or chris, and a search of kolthoff-1926 for colour words found nothing."
+    }
+  ],
+  "reviewedBy": []
+}

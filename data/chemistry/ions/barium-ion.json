@@ -1,0 +1,111 @@
+{
+  "id": "barium-ion",
+  "names": {
+    "iupac": "barium(2+)",
+    "en": "Barium ion",
+    "vi": "Ion bari",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Ba+2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Ba+2 (aqueous ion), printed page 5",
+          "text": "8.40 | -532.5 | -555.4",
+          "value": -532.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-6",
+          "place": "table 96(1), printed page 78, Ba+2, aq",
+          "text": "-128.50 | -134.02 | 2.3",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -128.5,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, Ba+2",
+          "text": "Enthalpy of formation: -534.800 kJ/mol 95SIL/BID",
+          "value": -534.8,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Ba+2 (aqueous ion), printed page 5",
+          "text": "8.40 | -532.5 | -555.4",
+          "value": -555.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-6",
+          "place": "table 96(1), printed page 78, Ba+2, aq",
+          "text": "-128.50 | -134.02 | 2.3",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -134.02,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Ba+2 (aqueous ion), printed page 5",
+          "text": "8.40 | -532.5 | -555.4",
+          "value": 8.4,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-6",
+          "place": "table 96(1), printed page 78, Ba+2, aq",
+          "text": "-128.50 | -134.02 | 2.3",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 2.3,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 732",
+          "text": "is a colorless, bivalent ion",
+          "note": "About the barium ion.",
+          "colour": "colourless"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 572",
+          "text": "Barium forms only the bivalent ion Ba\", which is colourless",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

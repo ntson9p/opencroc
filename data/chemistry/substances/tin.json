@@ -1,0 +1,187 @@
+{
+  "id": "tin",
+  "names": {
+    "iupac": "tin",
+    "en": "Tin",
+    "vi": "Thiếc",
+    "alsoEn": ["white tin"],
+    "alsoVi": []
+  },
+  "formula": "Sn",
+  "cas": "7440-31-5",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, tin, white, volume",
+          "text": "51.18 16.29 0.0",
+          "value": 16.29,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5352426, Density",
+          "text": "7.28",
+          "value": 7.28,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5352426, Density",
+          "text": "7.265 (white); 5.769 (gray)",
+          "value": 7.265,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5352426, Density",
+          "text": "7.2 g/cm³",
+          "value": 7.2,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, Sn, white",
+          "text": "7.31",
+          "note": "read from the scan. at 20 °C",
+          "value": 7.31,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 109, tin",
+          "text": "melting point 505.1 K",
+          "value": 505.1,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5352426, Melting Point",
+          "text": "231.9 °C",
+          "value": 231.9,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5352426, Melting Point",
+          "text": "449 °F",
+          "value": 449,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 53, fixed points",
+          "text": "231.85",
+          "note": "read from the scan",
+          "value": 231.85,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 109, tin",
+          "text": "Boiling T 2876 K",
+          "value": 2876,
+          "unit": "K"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5352426, Boiling Point",
+          "text": "4545 °F",
+          "value": 4545,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5352426, Boiling Point",
+          "text": "2507 °C",
+          "value": 2507,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5352426, Boiling Point",
+          "text": "2260 °C",
+          "note": "the same as the value of the 1920s",
+          "value": 2260,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Sn, boiling",
+          "text": "2260",
+          "note": "read from the scan. value of the 1920s, clearly different from later measurements",
+          "value": 2260,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, tin, white",
+          "text": "Sn cr,white 0 51.18",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, tin, white, enthalpy",
+          "text": "0.0",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5352426, Physical Description",
+          "text": "Gray to almost silver-white, ductile, malleable, lustrous solid.",
+          "colour": "silver"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5352426, Color/Form",
+          "text": "Almost silver-white, lustrous soft, very malleable & ductile metal",
+          "colour": "silver"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "A metal: it does not dissolve in water without a chemical reaction, so there is no number."
+    }
+  ],
+  "reviewedBy": []
+}

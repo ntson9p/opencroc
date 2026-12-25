@@ -1,0 +1,99 @@
+{
+  "id": "iron-iii-hydrolysis-4",
+  "equation": "Fe+3(aq) + 4 H2O(l) = Fe(OH)4-(aq) + 4 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 1031 (source: NIST46.3)",
+          "text": "Fe+3 + 4 H2O = Fe(OH)4- + 4 H+ log_k -21.588",
+          "value": -21.588,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 573",
+          "text": "Fe+3 + 4 H2O = Fe(OH)4- + 4 H+ log_k -21.6",
+          "value": -21.6,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 549",
+          "text": "Fe+3 + 4 H2O = Fe(OH)4- + 4 H+ -log_k -21.6",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -21.6,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 3891",
+          "text": "4 H2O + Fe+3 = Fe(OH)4- + 4 H+ -llnl_gamma 4 log_k -21.6",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -21.6,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3788",
+          "text": "Fe+3 - 4 H+ + 4 H2O = Fe(OH)4- log_k -21.6 #76BAE/MES in 04CHI",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -21.6,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3094",
+          "text": "1.000Fe+3 + 4.000H2O = Fe(OH)4- + 4.000H+ -llnl_gamma 3.6 log_k -21.604",
+          "value": -21.604,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 574",
+          "text": "Fe+3 + 4 H2O = Fe(OH)4- + 4 H+ log_k -21.6 delta_h 31.9 kcal",
+          "value": 31.9,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 550",
+          "text": "Fe+3 + 4 H2O = Fe(OH)4- + 4 H+ -log_k -21.6 -delta_h 31.9 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 31.9,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3789",
+          "text": "Fe+3 - 4 H+ + 4 H2O = Fe(OH)4- log_k -21.6 #76BAE/MES in 04CHI delta_h 133.471 #kJ/mol 95BOU in 04CHI",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 133.471,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3095",
+          "text": "1.000Fe+3 + 4.000H2O = Fe(OH)4- + 4.000H+ -llnl_gamma 3.6 log_k -21.604 delta_h 144.982 #kJ/mol #Internal calculation",
+          "value": 144.982,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,33 @@
+{
+  "id": "hydrogen-sulfide-in-water",
+  "equation": "H2S(g) = H2S(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, H2S(g), line 3457",
+          "text": "H2S(g) H2S = H2S log_k -0.997",
+          "value": -0.997,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, H2S(g), line 3458",
+          "text": "H2S(g) H2S = H2S log_k -0.997 delta_h -4.57 kcal",
+          "value": -4.57,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

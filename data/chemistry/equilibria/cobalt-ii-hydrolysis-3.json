@@ -1,0 +1,65 @@
+{
+  "id": "cobalt-ii-hydrolysis-3",
+  "equation": "Co+2(aq) + 3 H2O(l) = Co(OH)3-(aq) + 3 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 935 (source: NIST46.4)",
+          "text": "Co+2 + 3 H2O = Co(OH)3- + 3 H+ log_k -31.491",
+          "value": -31.491,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 4507",
+          "text": "2 H2O + Co+2 = HCoO2- + 3 H+ -llnl_gamma 4 log_k -21.243",
+          "note": "Ten units away from the other files, probably a mistake in this file. The file writes HCoO2-, which is Co(OH)3- without one H2O.",
+          "value": -21.243,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2918",
+          "text": "Co+2 - 3 H+ + 3 H2O = Co(OH)3- log_k -31.7 #98PLY/ZHA1",
+          "value": -31.7,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3697",
+          "text": "1.000Co+2 + 2.000H2O = HCoO2- + 3.000H+ -llnl_gamma 3.6 log_k -31.702",
+          "origin": "phreeqc-sit",
+          "note": "The file writes HCoO2-, which is Co(OH)3- without one H2O. Same number as sit.dat, so it counts as the same source.",
+          "value": -31.702,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2919",
+          "text": "Co+2 - 3 H+ + 3 H2O = Co(OH)3- log_k -31.7 #98PLY/ZHA1 delta_h 160.297 #kJ/mol",
+          "value": 160.297,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3698",
+          "text": "1.000Co+2 + 2.000H2O = HCoO2- + 3.000H+ -llnl_gamma 3.6 log_k -31.702 delta_h 139.444 #kJ/mol #Internal calculation",
+          "note": "The file writes HCoO2-, which is Co(OH)3- without one H2O.",
+          "value": 139.444,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

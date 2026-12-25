@@ -1,0 +1,233 @@
+{
+  "id": "ammonia",
+  "names": {
+    "iupac": "ammonia",
+    "en": "Ammonia",
+    "vi": "Amoniac",
+    "alsoEn": ["azane"],
+    "alsoVi": ["khí amoniac"]
+  },
+  "formula": "NH3",
+  "cas": "7664-41-7",
+  "roomState": "gas",
+  "values": [
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 222, Melting Point",
+          "text": "-78 °C",
+          "value": -78,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 222, Melting Point",
+          "text": "-108 °F",
+          "value": -108,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 222, Melting Point",
+          "text": "-77.7 °C",
+          "value": -77.7,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 222, Boiling Point",
+          "text": "-28 °F",
+          "value": -28,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 222, Boiling Point",
+          "text": "-33 °C",
+          "value": -33,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 222, Boiling Point",
+          "text": "-33.35 °C at 760 mm Hg",
+          "value": -33.35,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "gas",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, NH3 gas",
+          "text": "NH 3 g -45.94",
+          "value": -45.94,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "origin": "janaf",
+          "place": "table 1, ammonia",
+          "text": "192.77 24789.7 -45.9",
+          "value": -45.9,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 62, table 18(2), NH3 gas",
+          "text": "-11.02",
+          "note": "read from the scan",
+          "value": -11.02,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "NH3",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 33, ammonia",
+          "text": "20: 52.6",
+          "note": "read from the scan. Pressure 760 mm",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 87.5],
+            [5, 77.5],
+            [10, 67.9],
+            [15, 60.0],
+            [20, 52.6],
+            [25, 46.0],
+            [30, 40.3],
+            [35, 35.5],
+            [40, 30.7],
+            [45, 27.0],
+            [50, 22.9],
+            [56, 18.5]
+          ]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 222, Solubility",
+          "text": "Solubility in water, g/100ml at 20 °C: 54",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[20, 54]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 222, Solubility",
+          "text": "In water, 47% at 0 °C; 38% at 15 °C; 34% at 20 °C; 31% at 25 °C; 28% at 30 °C; 18% at 50 °C",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[0, 47], [15, 38], [20, 34], [25, 31], [30, 28], [50, 18]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "gas",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 222, Color/Form",
+          "text": "Colorless gas",
+          "colour": "colourless"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 222, Physical Description",
+          "text": "Colorless gas with a pungent, suffocating odor.",
+          "colour": "colourless"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 222, Physical Description",
+          "text": "COLOURLESS GAS OR COMPRESSED LIQUEFIED GAS WITH PUNGENT ODOUR.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "pungent, suffocating",
+      "vi": "khai, xốc"
+    },
+    "from": [
+      {
+        "source": "niosh",
+        "place": "PubChem CID 222, Physical Description",
+        "text": "Colorless gas with a pungent, suffocating odor."
+      },
+      {
+        "source": "hsdb",
+        "origin": "merck-index",
+        "place": "PubChem CID 222, Odor",
+        "text": "Very pungent odor (characteristic of drying urine)."
+      }
+    ]
+  },
+  "hazards": [
+    {
+      "applies": "gas",
+      "pictograms": ["GHS04", "GHS06", "GHS05", "GHS09"],
+      "statements": ["H221", "H331", "H314", "H400"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 007-001-00-5",
+          "text": "7664-41-7 Flam. Gas 2 H221 GHS04 H221"
+        }
+      ]
+    },
+    {
+      "applies": "solution of at least 5%",
+      "pictograms": ["GHS05", "GHS09"],
+      "statements": ["H314", "H335", "H400"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 007-001-01-2",
+          "text": "1336-21-6 Skin Corr. 1B H314 GHS05 H314 STOT SE 3; H335",
+          "note": "The table prints no separate symbol for H335"
+        }
+      ]
+    },
+    {
+      "applies": "solution below 5%",
+      "pictograms": ["GHS05", "GHS09"],
+      "statements": ["H314", "H400"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 007-001-01-2",
+          "text": "1336-21-6 Skin Corr. 1B H314 GHS05 H314 STOT SE 3; H335",
+          "note": "The table gives a limit only for H335"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

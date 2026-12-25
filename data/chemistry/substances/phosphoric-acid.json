@@ -1,0 +1,280 @@
+{
+  "id": "phosphoric-acid",
+  "names": {
+    "iupac": "phosphoric acid",
+    "en": "Phosphoric acid",
+    "vi": "Axit photphoric",
+    "alsoEn": ["orthophosphoric acid"],
+    "alsoVi": ["axit orthophotphoric"]
+  },
+  "formula": "H3PO4",
+  "cas": "7664-38-2",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 109, H3PO4",
+          "text": "1.834",
+          "note": "read from the scan. At 18.2 °C",
+          "value": 1.834,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 1004, Density",
+          "text": "(77 °F): 1.87 (pure)",
+          "note": "Perhaps the liquid: the Merck Index gives 1.8741 for the solution of 100%",
+          "value": 1.87,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 1004, Density",
+          "text": "1.9 g/cm³",
+          "value": 1.9,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1004, Density",
+          "text": "1.892 at 77 °F (USCG, 1999)",
+          "value": 1.892,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 571, H3PO4",
+          "text": "42.35",
+          "note": "read from the scan",
+          "value": 42.35,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 109, H3PO4",
+          "text": "42.35",
+          "note": "read from the scan",
+          "value": 42.35,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 1004, Melting Point",
+          "text": "108 °F",
+          "value": 108,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 1004, Melting Point",
+          "text": "42.4 °C",
+          "value": 42.4,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 1004, Melting Point",
+          "text": "42 °C",
+          "value": 42,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 1004, Decomposition",
+          "text": "213 °C",
+          "note": "Two molecules join to diphosphoric acid and water. The CRC Handbook gives 407 °C as a boiling point",
+          "value": 213,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 1004, Boiling Point",
+          "text": "415 °F",
+          "note": "Listed as the boiling point",
+          "value": 415,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-handbook",
+          "place": "PubChem CID 1004, Decomposition",
+          "text": "converted to pyrophosphoric acid (H4P2O7) when heated to 213 °C",
+          "note": "American Conference of Governmental Industrial Hygienists",
+          "value": 213,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 86, table 19(3), H3PO4 crystals",
+          "text": "-305.7",
+          "note": "read from the scan",
+          "value": -305.7,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 1004, Other Experimental Properties",
+          "text": "Heat of formation (crystalline): -306.2 Kcal/mol",
+          "value": -306.2,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 180, H3PO4 crystals",
+          "text": "1268.6",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed. Older than the first value, which later measurements changed",
+          "value": -1268.6,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "2H3PO4·H2O",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 489, phosphoric acid",
+          "text": "24.03: 85.7",
+          "note": "read from the scan. Measured by Smith and Menzies. At 29.35 °C the crystals melt. The ICT (volume 4, page 218) give 0.484 as mole fraction at 20 °C, which our program cannot compare for this formula",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [
+            [0.5, 78.7],
+            [14.95, 81.7],
+            [24.03, 85.7],
+            [27, 87.7],
+            [29.15, 90.5],
+            [29.35, 91.6]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 1004, Solubility",
+          "text": "548 g/100 g water at 20 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[20, 548]]
+        }
+      ]
+    },
+    {
+      "solid": "H3PO4",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 218, H3PO4",
+          "text": "25: 0.777",
+          "note": "read from the scan. Above 42.35 °C the acid is liquid and mixes with water in every proportion",
+          "unit": "mole fraction",
+          "counts": "dry",
+          "points": [[25, 0.777], [30, 0.825], [35, 0.885], [40, 0.962]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 489, phosphoric acid",
+          "text": "26.23: 95.9",
+          "note": "read from the scan. Measured by Smith and Menzies",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [
+            [26.23, 95.9],
+            [27.02, 95.98],
+            [29.42, 96.15],
+            [29.77, 96.11],
+            [37.65, 97.8],
+            [39.35, 98.48]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 1004, Physical Description",
+          "text": "HYGROSCOPIC COLOURLESS CRYSTALS.",
+          "colour": "colourless"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 1004, Physical Description",
+          "text": "Thick, colorless, odorless, crystalline solid.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS05"],
+      "statements": ["H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 015-011-00-6",
+          "text": "7664-38-2 Skin Corr. 1B H314"
+        }
+      ]
+    },
+    {
+      "applies": "solution of at least 25%",
+      "pictograms": ["GHS05"],
+      "statements": ["H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 015-011-00-6",
+          "text": "H314: C ≥ 25 %"
+        }
+      ]
+    },
+    {
+      "applies": "solution from 10% to below 25%",
+      "pictograms": ["GHS07"],
+      "statements": ["H315", "H319"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 015-011-00-6",
+          "text": "Skin Irrit. 2; H315: 10 % ≤ C < 25 %",
+          "note": "The law gives only the statement for this range. The symbol is that of its hazard class"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

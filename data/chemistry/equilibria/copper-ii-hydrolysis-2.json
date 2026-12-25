@@ -1,0 +1,72 @@
+{
+  "id": "copper-ii-hydrolysis-2",
+  "equation": "Cu+2(aq) + 2 H2O(l) = Cu(OH)2(aq) + 2 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 847 (source: NIST46.3)",
+          "text": "Cu+2 + 2 H2O = Cu(OH)2 + 2 H+ log_k -16.194",
+          "value": -16.194,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 890",
+          "text": "Cu+2 + 2 H2O = Cu(OH)2 + 2 H+ log_k -13.68",
+          "value": -13.68,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 777",
+          "text": "Cu+2 + 2 H2O = Cu(OH)2 + 2 H+ -log_k -13.68",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -13.68,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3224",
+          "text": "Cu+2 - 2 H+ + 2 H2O = Cu(OH)2 log_k -16.23 #97PLY/WAN",
+          "value": -16.23,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2626",
+          "text": "1.000Cu+2 + 1.000H2O = CuO + 2.000H+ -llnl_gamma 3.4 log_k -16.201",
+          "note": "The file writes CuO, which is Cu(OH)2 without one H2O.",
+          "value": -16.201,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3225",
+          "text": "Cu+2 - 2 H+ + 2 H2O = Cu(OH)2 log_k -16.23 #97PLY/WAN delta_h 92.82 #kJ/mol 76ARE/CAL in 97PLY/WAN",
+          "value": 92.82,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2627",
+          "text": "1.000Cu+2 + 1.000H2O = CuO + 2.000H+ -llnl_gamma 3.4 log_k -16.201 delta_h 85.087 #kJ/mol #Internal calculation",
+          "note": "The file writes CuO, which is Cu(OH)2 without one H2O.",
+          "value": 85.087,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

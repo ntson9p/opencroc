@@ -1,0 +1,155 @@
+{
+  "id": "iron",
+  "names": {
+    "iupac": "iron",
+    "en": "Iron",
+    "vi": "Sắt",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Fe",
+  "cas": "7439-89-6",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, iron, volume",
+          "text": "27.09 7.092",
+          "value": 7.092,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 23925, Density",
+          "text": "7.87 g/cu cm",
+          "value": 7.87,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, Fe",
+          "text": "7.86",
+          "note": "read from the scan. at 20 °C",
+          "value": 7.86,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 87, iron",
+          "text": "melting point 1809 K",
+          "value": 1809,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 23925, Melting Point",
+          "text": "1,538 °C",
+          "value": 1538,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, Fe",
+          "text": "1535",
+          "note": "read from the scan",
+          "value": 1535,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 54, iron, boiling point",
+          "text": "3135",
+          "note": "read from the scan",
+          "value": 3135,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 23925, Boiling Point",
+          "text": "2,861 °C",
+          "value": 2861,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Fe, boiling",
+          "text": "3000",
+          "note": "read from the scan. value of the 1920s, clearly different from later measurements",
+          "value": 3000,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, iron, enthalpy",
+          "text": "0.0",
+          "note": "read from the scan. zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 74, table 41(1), Fe",
+          "text": "0",
+          "note": "read from the scan",
+          "value": 0,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23925, Color/Form",
+          "text": "Silvery-white or gray, soft, ductile, malleable metal ... In powder form it is black to gray",
+          "colour": "grey"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 23925, Color/Form",
+          "text": "Silver-white or gray metal",
+          "colour": "grey"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "A metal: it does not dissolve in water without a chemical reaction, so there is no number."
+    }
+  ],
+  "reviewedBy": []
+}

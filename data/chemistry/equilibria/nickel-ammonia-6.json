@@ -1,0 +1,33 @@
+{
+  "id": "nickel-ammonia-6",
+  "equation": "Ni+2(aq) + 6 NH3(aq) = Ni(NH3)6+2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 6039",
+          "text": "6 NH3 + Ni+2 = Ni(NH3)6+2 -llnl_gamma 4.5 log_k 8.7344",
+          "value": 8.7344,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 6040",
+          "text": "6 NH3 + Ni+2 = Ni(NH3)6+2 -llnl_gamma 4.5 log_k 8.7344 -delta_H -88.0436 kJ/mol # Calculated enthalpy of reaction Ni(NH3)6+2",
+          "value": -88.0436,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

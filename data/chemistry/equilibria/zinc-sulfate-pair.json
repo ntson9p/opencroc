@@ -1,0 +1,90 @@
+{
+  "id": "zinc-sulfate-pair",
+  "equation": "Zn+2(aq) + SO4-2(aq) = ZnSO4(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3017 (source: NIST46.3)",
+          "text": "Zn+2 + SO4-2 = ZnSO4 log_k 2.34",
+          "value": 2.34,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 974",
+          "text": "Zn+2 + SO4-2 = ZnSO4 log_k 2.37",
+          "value": 2.37,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 834",
+          "text": "Zn+2 + SO4-2 = ZnSO4 -gamma 0 0.1 -log_k 2.26; -delta_h 16.15",
+          "value": 2.26,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 9617",
+          "text": "Zn+2 + SO4-2 = ZnSO4 -llnl_gamma 3 log_k 2.3062",
+          "value": 2.3062,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 7204",
+          "text": "1.000SO4-2 + 1.000Zn+2 = ZnSO4 -llnl_gamma 3.4 log_k 2.460",
+          "value": 2.46,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3018 (source: NIST46.3)",
+          "text": "Zn+2 + SO4-2 = ZnSO4 log_k 2.34 delta_h 6.2 kJ",
+          "value": 6.2,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 975",
+          "text": "Zn+2 + SO4-2 = ZnSO4 log_k 2.37 delta_h 1.36 kcal",
+          "value": 1.36,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 834",
+          "text": "Zn+2 + SO4-2 = ZnSO4 -gamma 0 0.1 -log_k 2.26; -delta_h 16.15",
+          "note": "No unit is printed; PHREEQC then means kJ/mol.",
+          "value": 16.15,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 9618",
+          "text": "Zn+2 + SO4-2 = ZnSO4 -llnl_gamma 3 log_k 2.3062 -delta_H 15.277 kJ/mol # Calculated enthalpy of reaction ZnSO4",
+          "value": 15.277,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 7205",
+          "text": "1.000SO4-2 + 1.000Zn+2 = ZnSO4 -llnl_gamma 3.4 log_k 2.460 delta_h 14.000 #kJ/mol #18las/bla",
+          "value": 14,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

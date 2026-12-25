@@ -1,0 +1,69 @@
+{
+  "id": "sulfurous-acid-dissociation-both",
+  "equation": "SO2(aq) + H2O(l) = 2 H+(aq) + SO3-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 7452",
+          "text": "2 H+ + SO3-2 = SO2 + H2O -llnl_gamma 3 log_k 9.0656",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -9.0656,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 7079",
+          "text": "2 H+ + SO3-2 - H2O = SO2 log_k 9.03",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -9.03,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3550",
+          "text": "1.000SO3-2 + 2.000H+ = H2SO3 -llnl_gamma 3.4 log_k 9.030",
+          "origin": "phreeqc-sit",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as sit.dat, so it counts as the same source.",
+          "value": -9.03,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 7453",
+          "text": "2 H+ + SO3-2 = SO2 + H2O -llnl_gamma 3 log_k 9.0656 -delta_H 26.7316 kJ/mol # Calculated enthalpy of reaction SO2",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -26.7316,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 7080",
+          "text": "2 H+ + SO3-2 - H2O = SO2 log_k 9.03 delta_h 21.45 #kJ/mol",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -21.45,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3551",
+          "text": "1.000SO3-2 + 2.000H+ = H2SO3 -llnl_gamma 3.4 log_k 9.030 delta_h 21.452 #kJ/mol #Internal calculation",
+          "origin": "phreeqc-sit",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as sit.dat, so it counts as the same source.",
+          "value": -21.452,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

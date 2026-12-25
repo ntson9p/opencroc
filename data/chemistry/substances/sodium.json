@@ -1,0 +1,223 @@
+{
+  "id": "sodium",
+  "names": {
+    "iupac": "sodium",
+    "en": "Sodium",
+    "vi": "Natri",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Na",
+  "cas": "7440-23-5",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, sodium, volume",
+          "text": "51.46 23.81 0.0",
+          "value": 23.81,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5360545, Density",
+          "text": "0.968 g/cu cm at 20 °C",
+          "value": 0.968,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5360545, Density",
+          "text": "0.971 at 68 °F (USCG, 1999)",
+          "value": 0.971,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5360545, Density",
+          "text": "0.97 g/cm³",
+          "value": 0.97,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 98, sodium",
+          "text": "melting point 371 K",
+          "value": 371,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5360545, Melting Point",
+          "text": "97.82 °C",
+          "value": 97.82,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5360545, Melting Point",
+          "text": "97.4 °C",
+          "value": 97.4,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5360545, Melting Point",
+          "text": "207.5 °F (USCG, 1999)",
+          "value": 207.5,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, Na",
+          "text": "97.5",
+          "note": "read from the scan",
+          "value": 97.5,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 5360545, Boiling Point",
+          "text": "1621 °F at 760 mmHg (USCG, 1999)",
+          "note": "usgs-2131 gives 1170.5 K only as a \"fictive\" boiling point of a gas made of single atoms, so it is not listed here",
+          "value": 1621,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5360545, Boiling Point",
+          "text": "881.4 °C",
+          "value": 881.4,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5360545, Boiling Point",
+          "text": "880 °C",
+          "value": 880,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Na, boiling",
+          "text": "880",
+          "note": "read from the scan",
+          "value": 880,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, sodium",
+          "text": "Na cr 0 51.30",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, sodium, enthalpy",
+          "text": "0.0",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5360545, Color/Form",
+          "text": "Light, silvery-white metal; body-centered cubic structure; lustrous when freshly cut; tarnishes on exposure to air, becoming dull and gray",
+          "colour": "silver"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5360545, Physical Description",
+          "text": "SILVERY SOLID IN VARIOUS FORMS.",
+          "colour": "silver"
+        }
+      ]
+    },
+    {
+      "state": "flame",
+      "from": [
+        {
+          "source": "duncan-2025",
+          "place": "table 1",
+          "text": "sodium yellow 589.0",
+          "colour": "yellow"
+        },
+        {
+          "source": "penfield-1898",
+          "place": "page 115",
+          "text": "Volatile sodium compounds color the flame yellow",
+          "colour": "yellow"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 50",
+          "text": "with a yellow flame, owing to the contamination of the hydrogen",
+          "colour": "yellow"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5360545, UV Spectra",
+          "text": "Emits characteristic yellow color (589.2 nm) in flame",
+          "colour": "yellow"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS02", "GHS05"],
+      "statements": ["H260", "H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 011-001-00-0",
+          "text": "7440-23-5 Water-react. 1 H260 GHS02 H260 EUH014",
+          "note": "Also EUH014: reacts violently with water"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Reacts with water, so there is no solubility."
+    }
+  ],
+  "reviewedBy": []
+}

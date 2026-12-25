@@ -1,0 +1,81 @@
+{
+  "id": "manganese-ii-carbonate-crystal-dissolving",
+  "equation": "MnCO3(s) = Mn+2(aq) + CO3-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Rhodochrosite 564, line 3283",
+          "text": "Rhodochrosite 564 MnCO3 = Mn+2 + CO3-2 log_k -11.13",
+          "value": -11.13,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Rhodochrosite, line 993",
+          "text": "Rhodochrosite MnCO3 = Mn+2 + CO3-2 -log_k -11.13",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -11.13,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Rhodochrosite, line 11673",
+          "text": "Rhodochrosite MnCO3 = Mn+2 + CO3-2 log_k -10.58",
+          "value": -10.58,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Rhodochrosite, line 12948",
+          "text": "Rhodochrosite Mn(CO3) = Mn+2 + CO3-2 log_k -11.13 #92PEA/BER",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -11.13,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Rhodochrosite 564, line 3284",
+          "text": "Rhodochrosite 564 MnCO3 = Mn+2 + CO3-2 log_k -11.13 delta_h -1.43 kcal",
+          "value": -1.43,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Rhodochrosite, line 994",
+          "text": "Rhodochrosite MnCO3 = Mn+2 + CO3-2 -log_k -11.13 -delta_h -1.43 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -1.43,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Rhodochrosite, line 11674",
+          "text": "Rhodochrosite MnCO3 = Mn+2 + CO3-2 log_k -10.58 delta_h -1.88 kJ",
+          "value": -1.88,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Rhodochrosite, line 12949",
+          "text": "Rhodochrosite Mn(CO3) = Mn+2 + CO3-2 log_k -11.13 #92PEA/BER delta_h -5.899 #kJ/mol 92PEA/BER",
+          "value": -5.899,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

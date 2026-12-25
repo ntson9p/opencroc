@@ -1,0 +1,53 @@
+{
+  "id": "phosphoric-acid-dissociation-all",
+  "equation": "H3PO4(aq) = 3 H+(aq) + PO4-3(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4273 (source: NIST46.3)",
+          "text": "3 H+ + PO4-3 = H3PO4 log_k 21.721",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -21.721,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 350",
+          "text": "PO4-3 + 3 H+ = H3PO4 log_k 21.721 # log_k and delta_h from minteq.v4.dat, NIST46.3",
+          "origin": "phreeqc-minteq4",
+          "note": "The file names minteq.v4.dat as its source. The file has the opposite reaction, so the sign is changed.",
+          "value": -21.721,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4274 (source: NIST46.3)",
+          "text": "3 H+ + PO4-3 = H3PO4 log_k 21.721 delta_h -10.1 kJ",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 10.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 351",
+          "text": "PO4-3 + 3 H+ = H3PO4 log_k 21.721 # log_k and delta_h from minteq.v4.dat, NIST46.3 delta_h -10.1 kJ",
+          "origin": "phreeqc-minteq4",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 10.1,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

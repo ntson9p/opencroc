@@ -1,0 +1,61 @@
+{
+  "id": "silver-sulfate-dissolving",
+  "equation": "Ag2SO4(s) = 2 Ag+(aq) + SO4-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Ag2SO4 446, line 3088",
+          "text": "Ag2SO4 446 Ag2SO4 = 2 Ag+ + SO4-2 log_k -4.92",
+          "value": -4.92,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ag2SO4, line 11909",
+          "text": "Ag2SO4 Ag2SO4 = 2 Ag+ + SO4-2 log_k -4.82",
+          "value": -4.82,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Ag2(SO4)(s), line 8227",
+          "text": "Ag2(SO4)(s) Ag2(SO4) = 2 Ag+ + SO4-2 log_k -5.01",
+          "value": -5.01,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Ag2SO4 446, line 3089",
+          "text": "Ag2SO4 446 Ag2SO4 = 2 Ag+ + SO4-2 log_k -4.92 delta_h 4.25 kcal",
+          "value": 4.25,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ag2SO4, line 11910",
+          "text": "Ag2SO4 Ag2SO4 = 2 Ag+ + SO4-2 log_k -4.82 delta_h 17 kJ",
+          "value": 17,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Ag2(SO4)(s), line 8228",
+          "text": "Ag2(SO4)(s) Ag2(SO4) = 2 Ag+ + SO4-2 log_k -5.01 delta_h 18.163 #kJ/mol",
+          "value": 18.163,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

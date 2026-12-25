@@ -1,0 +1,89 @@
+{
+  "id": "hydrogen-sulfide-gas-dissociation",
+  "equation": "H2S(g) = H+(aq) + HS-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, H2S(g), line 12630",
+          "text": "H2S(g) H2S = H+ + HS- log_k -8.01",
+          "value": -8.01,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, H2S(g), line 18248",
+          "text": "H2S(g) H2S = H+ + HS- log_k -7.9759",
+          "value": -7.9759,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, H2S(g), line 14311",
+          "text": "H2S(g) H2S = H+ + HS- log_k -8",
+          "origin": "codata-key",
+          "note": "Same number as the Thermoddem file, which names CODATA.",
+          "value": -8,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, H2S(g), line 12351",
+          "text": "H2S(g) H2S = 1.000HS- + 1.000H+ log_k -7.998",
+          "origin": "codata-key",
+          "value": -7.998,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, H2S(g), line 1243",
+          "text": "H2S(g) H2S = H+ + HS- log_k -7.93",
+          "value": -7.93,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, H2S(g), line 18249",
+          "text": "H2S(g) H2S = H+ + HS- log_k -7.9759 -delta_H 4.5229 kJ/mol # Calculated enthalpy of reaction H2S(g)",
+          "value": 4.5229,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, H2S(g), line 14312",
+          "text": "H2S(g) H2S = H+ + HS- log_k -8 delta_h 4.3 #kJ/mol",
+          "origin": "codata-key",
+          "note": "Same number as the Thermoddem file, which names CODATA.",
+          "value": 4.3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, H2S(g), line 12352",
+          "text": "H2S(g) H2S = 1.000HS- + 1.000H+ log_k -7.998 delta_h 4.300 #kJ/mol #89cox/wag",
+          "origin": "codata-key",
+          "value": 4.3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, H2S(g), line 1244",
+          "text": "H2S(g) H2S = H+ + HS- log_k -7.93 -delta_h 9.1",
+          "note": "Slope of a curve through data from 0 to 300 °C. No unit is printed; PHREEQC then means kJ/mol.",
+          "value": 9.1,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

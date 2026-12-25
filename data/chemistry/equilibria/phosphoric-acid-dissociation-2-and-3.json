@@ -1,0 +1,85 @@
+{
+  "id": "phosphoric-acid-dissociation-2-and-3",
+  "equation": "H2PO4-(aq) = 2 H+(aq) + PO4-3(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4265 (source: NIST46.3)",
+          "text": "2 H+ + PO4-3 = H2PO4- log_k 19.573",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -19.573,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 313",
+          "text": "2 H+ + PO4-3 = H2PO4- log_k 19.553",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -19.553,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 344",
+          "text": "PO4-3 + 2 H+ = H2PO4- -log_k 19.553",
+          "origin": "phreeqc-wateq4f",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -19.553,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5533",
+          "text": "1.000H2PO4- = PO4-3 + 2.000H+ -llnl_gamma 4.0 log_k -19.560",
+          "origin": "codata-key",
+          "value": -19.56,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4266 (source: NIST46.3)",
+          "text": "2 H+ + PO4-3 = H2PO4- log_k 19.573 delta_h -18 kJ",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 18,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 314",
+          "text": "2 H+ + PO4-3 = H2PO4- log_k 19.553 delta_h -4.52 kcal",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 4.52,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 345",
+          "text": "PO4-3 + 2 H+ = H2PO4- -log_k 19.553 -delta_h -4.52 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 4.52,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5534",
+          "text": "1.000H2PO4- = PO4-3 + 2.000H+ -llnl_gamma 4.0 log_k -19.560 delta_h 18.200 #kJ/mol #89cox/wag",
+          "origin": "codata-key",
+          "value": 18.2,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

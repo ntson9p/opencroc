@@ -1,0 +1,194 @@
+{
+  "id": "magnesium-sulfate",
+  "names": {
+    "iupac": "magnesium sulfate",
+    "en": "Magnesium sulfate",
+    "vi": "Magie sunfat",
+    "alsoEn": ["anhydrous magnesium sulfate"],
+    "alsoVi": ["Magie sunfat khan"]
+  },
+  "formula": "MgSO4",
+  "cas": "7487-88-9",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24083, Density",
+          "text": "2.66 g/cm³",
+          "value": 2.66,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 141, no. 2141, MgSO4",
+          "text": "2.66",
+          "note": "read from the scan",
+          "value": 2.66,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 24083, Density",
+          "text": "2.66 g/cu cm",
+          "value": 2.66,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 292, magnesium sulfate",
+          "text": "Melting T 1400",
+          "note": "1127 °C, where other sources say that it decomposes",
+          "value": 1400,
+          "unit": "K"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 141, no. 2141, MgSO4",
+          "text": "1185",
+          "note": "read from the scan",
+          "value": 1185,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24083, Decomposition",
+          "text": "1124 °C",
+          "value": 1124,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 24083, Melting Point",
+          "text": "Decomposes @ 1124 °C",
+          "value": 1124,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, magnesium sulfate",
+          "text": "-1284.9",
+          "value": -1284.9,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 17, MgSO4",
+          "text": "-307.1",
+          "note": "read from the scan",
+          "value": -307.1,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 195, MgSO4",
+          "text": "1260",
+          "note": "read from the scan. Printed as heat given off, at 18 °C. All sulfates of this table from 1929 are about 20 kJ/mol per sulfate closer to zero than in newer tables",
+          "value": -1260,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, magnesium sulfate",
+          "text": "-1170.5",
+          "value": -1170.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 17, MgSO4",
+          "text": "-279.8",
+          "note": "read from the scan",
+          "value": -279.8,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "janaf",
+          "place": "table 1, magnesium sulfate",
+          "text": "91.4",
+          "note": "The bulletin cites the JANAF tables of 1985",
+          "value": 91.4,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 17, MgSO4",
+          "text": "21.9",
+          "note": "read from the scan",
+          "value": 21.9,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24083, Physical Description",
+          "text": "HYGROSCOPIC ODOURLESS WHITE CRYSTALS OR POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "ashford",
+          "place": "PubChem CID 24083, Color/Form",
+          "text": "Colorless crystalline solid",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Below 100 °C the solid that is stable under water has crystal water. The curves for all of them are in the record magnesium-sulfate-heptahydrate."
+    }
+  ],
+  "reviewedBy": []
+}

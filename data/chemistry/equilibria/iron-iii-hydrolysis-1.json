@@ -1,0 +1,104 @@
+{
+  "id": "iron-iii-hydrolysis-1",
+  "equation": "Fe+3(aq) + H2O(l) = FeOH+2(aq) + H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 1007 (source: NIST46.3)",
+          "text": "Fe+3 + H2O = FeOH+2 + H+ log_k -2.187",
+          "value": -2.187,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 250",
+          "text": "Fe+3 + H2O = FeOH+2 + H+ log_k -2.19",
+          "value": -2.19,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 538",
+          "text": "Fe+3 + H2O = FeOH+2 + H+ -log_k -2.19",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -2.19,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 4057",
+          "text": "H2O + Fe+3 = FeOH+2 + H+ -llnl_gamma 4.5 log_k -2.19",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -2.19,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3738",
+          "text": "Fe+3 - H+ + H2O = Fe(OH)+2 log_k -2.15 #13LEM/BER",
+          "value": -2.15,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3293",
+          "text": "1.000Fe+3 + 1.000H2O = FeOH+2 + 1.000H+ -llnl_gamma 5.7 log_k -2.191",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -2.191,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 1008 (source: NIST46.3)",
+          "text": "Fe+3 + H2O = FeOH+2 + H+ log_k -2.187 delta_h 41.81 kJ",
+          "value": 41.81,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 251",
+          "text": "Fe+3 + H2O = FeOH+2 + H+ log_k -2.19 delta_h 10.4 kcal",
+          "value": 10.4,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 539",
+          "text": "Fe+3 + H2O = FeOH+2 + H+ -log_k -2.19 -delta_h 10.4 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 10.4,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3739",
+          "text": "Fe+3 - H+ + H2O = Fe(OH)+2 log_k -2.15 #13LEM/BER delta_h 38.8 #kJ/mol 13LEM/BER",
+          "value": 38.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3294",
+          "text": "1.000Fe+3 + 1.000H2O = FeOH+2 + 1.000H+ -llnl_gamma 5.7 log_k -2.191 delta_h 35.903 #kJ/mol #Internal calculation",
+          "value": 35.903,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,84 @@
+{
+  "id": "hydrogenchromate-dissociation",
+  "equation": "HCrO4-(aq) = H+(aq) + CrO4-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4985 (source: NIST46.4)",
+          "text": "CrO4-2 + H+ = HCrO4- log_k 6.51",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -6.51,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 4513",
+          "text": "H+ + CrO4-2 = HCrO4- -llnl_gamma 4 log_k 6.4944",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -6.4944,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4233",
+          "text": "H+ + CrO4-2 = HCrO4- log_k 6.52 #87PAL/WES, 04CHI",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -6.52,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3711",
+          "text": "1.000CrO4-2 + 1.000H+ = HCrO4- -llnl_gamma 3.6 log_k 6.520",
+          "origin": "phreeqc-sit",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as sit.dat, so it counts as the same source.",
+          "value": -6.52,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4986 (source: NIST46.4)",
+          "text": "CrO4-2 + H+ = HCrO4- log_k 6.51 delta_h 2 kJ",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -2,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 4514",
+          "text": "H+ + CrO4-2 = HCrO4- -llnl_gamma 4 log_k 6.4944 -delta_H 2.9288 kJ/mol # Calculated enthalpy of reaction HCrO4-",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -2.9288,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4234",
+          "text": "H+ + CrO4-2 = HCrO4- log_k 6.52 #87PAL/WES, 04CHI delta_h 6.016 #kJ/mol",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -6.016,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3712",
+          "text": "1.000CrO4-2 + 1.000H+ = HCrO4- -llnl_gamma 3.6 log_k 6.520 delta_h 7.379 #kJ/mol #97asho/sas",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -7.379,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

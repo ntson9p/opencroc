@@ -1,0 +1,77 @@
+{
+  "id": "ethanoate",
+  "names": {
+    "iupac": "acetate",
+    "en": "Ethanoate ion",
+    "vi": "Ion axetat",
+    "alsoEn": ["acetate ion"],
+    "alsoVi": ["ion etanoat"]
+  },
+  "formula": "CH3COO-",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 23(27), printed page 132, CH3COO-, aq",
+          "text": "-116.16 | -88.29 | 20.7",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -116.16,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 23(27), printed page 132, CH3COO-, aq",
+          "text": "-116.16 | -88.29 | 20.7",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -88.29,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 23(27), printed page 132, CH3COO-, aq",
+          "text": "-116.16 | -88.29 | 20.7",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 20.7,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "page 427",
+          "text": "colourless acetanion",
+          "note": "\"Acetanion\" is the ethanoate ion.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

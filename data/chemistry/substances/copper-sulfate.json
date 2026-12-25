@@ -1,0 +1,210 @@
+{
+  "id": "copper-sulfate",
+  "names": {
+    "iupac": "copper(II) sulfate",
+    "en": "Copper(II) sulfate",
+    "vi": "Đồng(II) sunfat",
+    "alsoEn": ["anhydrous copper(II) sulfate"],
+    "alsoVi": ["Đồng(II) sunfat khan"]
+  },
+  "formula": "CuSO4",
+  "cas": "7758-98-7",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24462, Density",
+          "text": "3.6 g/cm³",
+          "value": 3.6,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 122, no. 958, CuSO4",
+          "text": "3.6",
+          "note": "read from the scan",
+          "value": 3.6,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24462, Density",
+          "text": "3.6",
+          "value": 3.6,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, chalcocyanite, volume",
+          "text": "40.88",
+          "note": "Gives 3.90 g/cm3 for the mineral without gaps. The other three sources give 3.6",
+          "value": 40.88,
+          "unit": "cm3/mol"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24462, Decomposition",
+          "text": "650 °C",
+          "value": 650,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24462, Melting Point",
+          "text": "590 °C",
+          "value": 590,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24462, Other Experimental Properties",
+          "text": "On heating dec above 560 degree",
+          "note": "The falling apart begins here and is fast only at higher temperatures",
+          "value": 560,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, chalcocyanite",
+          "text": "-771.4",
+          "note": "The bulletin cites two works. The number is that of the NBS",
+          "value": -771.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 16, CuSO4",
+          "text": "-184.36",
+          "note": "read from the scan",
+          "value": -184.36,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 187, CuSO4",
+          "text": "748.0",
+          "note": "read from the scan. Printed as heat given off, at 18 °C. All sulfates of this table from 1929 are about 20 kJ/mol per sulfate closer to zero than in newer tables",
+          "value": -748.0,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, chalcocyanite",
+          "text": "-662.3",
+          "value": -662.3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 16, CuSO4",
+          "text": "-158.2",
+          "note": "read from the scan",
+          "value": -158.2,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, chalcocyanite",
+          "text": "109.5",
+          "value": 109.5,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 16, CuSO4",
+          "text": "26.",
+          "note": "read from the scan",
+          "value": 26,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24462, Physical Description",
+          "text": "WHITE HYGROSCOPIC CRYSTALS.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24462, Color/Form",
+          "text": "White when dehydrated",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 24462, Color/Form",
+          "text": "Gray to white and has rhombic crystals",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07", "GHS09"],
+      "statements": ["H302", "H319", "H315", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 029-004-00-0",
+          "text": "copper sulphate 231-847-6 7758-98-7"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "It takes up water and becomes CuSO4·5H2O first. The curve up to 100 °C is in the record copper-sulfate-pentahydrate."
+    }
+  ],
+  "reviewedBy": []
+}

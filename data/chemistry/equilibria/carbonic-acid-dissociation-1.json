@@ -1,0 +1,53 @@
+{
+  "id": "carbonic-acid-dissociation-1",
+  "equation": "CO2(aq) + H2O(l) = H+(aq) + HCO3-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2086",
+          "text": "HCO3- + H+ = CO2 + H2O -CO2_llnl_gamma log_k 6.3447",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -6.3447,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2138",
+          "text": "1.000HCO3- + 1.000H+ = CO2 + 1.000H2O -CO2_llnl_gamma log_k 6.354",
+          "origin": "codata-key",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -6.354,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2087",
+          "text": "HCO3- + H+ = CO2 + H2O -CO2_llnl_gamma log_k 6.3447 -delta_H -9.7027 kJ/mol # Calculated enthalpy of reaction CO2",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 9.7027,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2139",
+          "text": "1.000HCO3- + 1.000H+ = CO2 + 1.000H2O -CO2_llnl_gamma log_k 6.354 delta_h -9.160 #kJ/mol #89cox/wag",
+          "origin": "codata-key",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 9.16,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

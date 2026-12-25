@@ -1,0 +1,69 @@
+{
+  "id": "nitrite",
+  "names": {
+    "iupac": "nitrite",
+    "en": "Nitrite ion",
+    "vi": "Ion nitrit",
+    "alsoEn": ["nitrate(III) ion"],
+    "alsoVi": []
+  },
+  "formula": "NO2-",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 18(1), printed page 61, NO2-, aq",
+          "text": "-25.0 | -8.9 | 33.5",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -25.0,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 18(1), printed page 61, NO2-, aq",
+          "text": "-25.0 | -8.9 | 33.5",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -8.9,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 18(1), printed page 61, NO2-, aq",
+          "text": "-25.0 | -8.9 | 33.5",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 33.5,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [],
+  "missing": [
+    {
+      "what": "looks",
+      "why": "Looked in the books of Smith (1922), Ostwald (1914) and Mellor (1918), three older textbooks of analysis and the PubChem entries of its common salts. None states the colour of the ion or of its solution."
+    }
+  ],
+  "reviewedBy": []
+}

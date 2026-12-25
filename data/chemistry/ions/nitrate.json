@@ -1,0 +1,112 @@
+{
+  "id": "nitrate",
+  "names": {
+    "iupac": "nitrate",
+    "en": "Nitrate ion",
+    "vi": "Ion nitrat",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "NO3-",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, NO3- (aq)",
+          "text": "NO3- aq -206.85",
+          "value": -206.85,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 18(1), printed page 61, NO3-, aq",
+          "text": "-49.56 | -26.61 | 35.0",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -49.56,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, NO3- (aqueous ion), printed page 17",
+          "text": "146.7 | -206.9 | -110.8",
+          "origin": "codata-key",
+          "value": -110.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 18(1), printed page 61, NO3-, aq",
+          "text": "-49.56 | -26.61 | 35.0",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -26.61,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, NO3- (aq)",
+          "text": "± 0.40 | 146.70",
+          "value": 146.7,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 18(1), printed page 61, NO3-, aq",
+          "text": "-49.56 | -26.61 | 35.0",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 35.0,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 375",
+          "text": "but most of them are colorless",
+          "note": "The list after these words names NO3-.",
+          "colour": "colourless"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 346",
+          "text": "colourless, univalent nitranion",
+          "colour": "colourless"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "The colourless ions include Cl′, I′, Br′; CyS′, NO3′; PO4‴; ClO3′; K·; Na·; Ca··; Mg··; Fe···; Pb··; SO4″; etc.",
+          "note": "Words read from the scan.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

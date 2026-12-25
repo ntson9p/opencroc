@@ -1,0 +1,105 @@
+{
+  "id": "ammonium",
+  "names": {
+    "iupac": "ammonium",
+    "en": "Ammonium ion",
+    "vi": "Ion amoni",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "NH4+",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, NH4+ (aq)",
+          "text": "NH4+ aq -133.26",
+          "value": -133.26,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 18(3), printed page 63, NH4+, aq",
+          "text": "-31.67 | -18.97 | 27.1",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -31.67,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, NH4+ (aqueous ion), printed page 10",
+          "text": "111.17 | -133.3 | -79.4",
+          "origin": "codata-key",
+          "value": -79.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 18(3), printed page 63, NH4+, aq",
+          "text": "-31.67 | -18.97 | 27.1",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -18.97,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, NH4+ (aq)",
+          "text": "± 0.25 | 111.17",
+          "value": 111.17,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 18(3), printed page 63, NH4+, aq",
+          "text": "-31.67 | -18.97 | 27.1",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 27.1,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 681",
+          "text": "Ionic ammonium is a colorless substance",
+          "colour": "colourless"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 531",
+          "text": "Like the latter, it is colourless",
+          "note": "\"Ammonion\" compared with the potassium ion.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

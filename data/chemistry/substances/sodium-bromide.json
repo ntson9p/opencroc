@@ -1,0 +1,208 @@
+{
+  "id": "sodium-bromide",
+  "names": {
+    "iupac": "sodium bromide",
+    "en": "Sodium bromide",
+    "vi": "Natri bromua"
+  },
+  "formula": "NaBr",
+  "cas": "7647-15-6",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 150, NaBr",
+          "text": "3.205",
+          "note": "read from the scan",
+          "value": 3.205,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 253881, Density",
+          "text": "3.21",
+          "value": 3.21,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 797, table 92-2, NaBr",
+          "text": "750",
+          "note": "read from the scan",
+          "value": 750,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 150, NaBr",
+          "text": "755",
+          "note": "read from the scan",
+          "value": 755,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 253881, Melting Point",
+          "text": "755 °C",
+          "value": 755,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 797, table 92-2, NaBr",
+          "text": "1392",
+          "note": "read from the scan",
+          "value": 1392,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-3",
+          "place": "page 214, NaBr",
+          "text": "1393",
+          "note": "read from the scan",
+          "value": 1393,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 253881, Boiling Point",
+          "text": "1390 °C",
+          "value": 1390,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 27, NaBr",
+          "text": "-86.296",
+          "value": -86.296,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 200, NaBr",
+          "text": "361.3",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -361.3,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "NaBr·2H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 235, NaBr",
+          "text": "20: 8.77",
+          "note": "read from the scan. The table gives ± 2%. At 50 °C the solid changes to NaBr",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 7.71], [10, 8.17], [20, 8.77], [30, 9.46], [40, 10.31], [50, 11.29]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 631, sodium bromide",
+          "text": "20: 47.5",
+          "note": "read from the scan",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [
+            [0, 44.3],
+            [16.4, 47],
+            [20, 47.5],
+            [30, 49.4],
+            [40, 51.4],
+            [50, 53.7],
+            [50.7, 53.9]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 253881, Solubility",
+          "text": "In water, 94.6 g/100 g water at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[25, 94.6]]
+        }
+      ]
+    },
+    {
+      "solid": "NaBr",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 235, NaBr",
+          "text": "50: 11.29",
+          "note": "read from the scan. The table gives ± 2%",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[50, 11.29], [60, 11.38], [80, 11.6], [100, 11.84]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 631, sodium bromide",
+          "text": "50.7: 53.9",
+          "note": "read from the scan",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[50.7, 53.9], [80, 54.2], [100, 54.8]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 253881, Color/Form",
+          "text": "White crystals, granules, or powder",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 253881, Color/Form",
+          "text": "White, cubic crystals",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,240 @@
+{
+  "id": "cobalt-chloride-hexahydrate",
+  "names": {
+    "iupac": "cobalt(II) chloride hexahydrate",
+    "en": "Cobalt(II) chloride hexahydrate",
+    "vi": "Coban(II) clorua ngậm 6 nước",
+    "alsoEn": ["cobaltous chloride hexahydrate"]
+  },
+  "formula": "CoCl2·6H2O",
+  "cas": "7791-13-1",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-monograph-25-11",
+          "place": "page 23, cobalt chloride hydrate",
+          "text": "1.907",
+          "note": "read from the scan. Calculated from the X-ray pattern",
+          "value": 1.907,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 130, CoCl2·6H2O",
+          "text": "1.924",
+          "note": "read from the scan. At 25 °C",
+          "value": 1.924,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 3032536, Other Experimental Properties",
+          "text": "red monoclinic crystals; density: 1.924 at 25 °C/25 °C",
+          "value": 1.924,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 3032536, Density",
+          "text": "1.924 at 68 °F (USCG, 1999)",
+          "value": 1.924,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 225, CoCl2",
+          "text": "56",
+          "note": "read from the scan. In contact with its solution it changes to violet CoCl2·2H2O",
+          "value": 56,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 3032536, Other Experimental Properties",
+          "text": "On heating loses 4H2O at 52-56 °",
+          "note": "Upper end of the range",
+          "value": 56,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 130, CoCl2·6H2O",
+          "text": "86",
+          "note": "read from the scan",
+          "value": 86,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 3032536, Melting Point",
+          "text": "187 °F (USCG, 1999)",
+          "value": 187,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 3032536, Other Experimental Properties",
+          "text": "MP: 86 °C (loses 6H2O)",
+          "value": 86,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 3032536, Other Experimental Properties",
+          "text": "melting point 87 °C",
+          "value": 87,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 56, table 40(3), CoCl2·6H2O",
+          "text": "-505.6",
+          "note": "read from the scan",
+          "value": -505.6,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 191, CoCl2·6H2O",
+          "text": "2128.2",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed. Older than the first value, which later measurements changed",
+          "value": -2128.2,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "CoCl2:6H2O, enthalpy of formation",
+          "text": "Enthalpy of formation: -2115.67 kJ/mol",
+          "value": -2115.67,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "CoCl2·6H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 225, CoCl2",
+          "text": "20: 3.95",
+          "note": "read from the scan. The table gives ± 3%. At 56 °C the solid changes to CoCl2·2H2O",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 3.2], [10, 3.55], [20, 3.95], [30, 4.42], [40, 5.03], [50, 6.0], [56, 7.3]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 256, cobalt chloride",
+          "text": "20: 33.5",
+          "note": "read from the scan. Measured by Etard. From 35 °C he names another solid: 40 °C: 41.0, 50 °C: 47.0",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[0, 29.5], [10, 31.5], [20, 33.5], [25, 34.5], [30, 35.5]]
+        }
+      ]
+    },
+    {
+      "solid": "CoCl2·2H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 225, CoCl2",
+          "text": "60: 7.3",
+          "note": "read from the scan. The table gives ± 3%",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[60, 7.3], [70, 7.39], [80, 7.52], [90, 7.7], [100, 7.96]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 256, cobalt chloride",
+          "text": "60: 47.5",
+          "note": "read from the scan. Measured by Etard, who calls the solid CoCl2·H2O",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[60, 47.5], [80, 49.5], [100, 51.0]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "nbs-monograph-25-11",
+          "place": "page 23, cobalt chloride hydrate",
+          "text": "Deep purplish red",
+          "note": "read from the scan",
+          "colour": "red"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 3032536, Other Experimental Properties",
+          "text": "pink to red, slightly deliquescent, monoclinic, prismatic crystals",
+          "colour": "red"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 3032536, Other Experimental Properties",
+          "text": "red monoclinic crystals",
+          "colour": "red"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 259",
+          "text": "ruby-red monoclinic crystals which are easily soluble in water",
+          "colour": "red"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS08", "GHS07", "GHS09"],
+      "statements": ["H350i", "H341", "H360F", "H302", "H334", "H317", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 027-004-00-5",
+          "text": "cobalt dichloride 231-589-4 7646-79-9",
+          "note": "The law says that entries for salts cover the forms with and without crystal water. Specific limit: solutions of at least 0.01% count as causing cancer when breathed in (H350i)"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

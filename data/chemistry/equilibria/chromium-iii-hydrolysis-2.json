@@ -1,0 +1,58 @@
+{
+  "id": "chromium-iii-hydrolysis-2",
+  "equation": "Cr+3(aq) + 2 H2O(l) = Cr(OH)2+(aq) + 2 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 527 (source: NIST46.3)",
+          "text": "Cr(OH)2+ + 2 H+ = Cr+3 + 2 H2O log_k 9.5688",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -9.5688,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2836",
+          "text": "2 H2O + Cr+3 = Cr(OH)2+ + 2 H+ -llnl_gamma 4 log_k -9.7",
+          "value": -9.7,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2374",
+          "text": "1.000Cr+3 + 1.000H2O = CrO+ + 2.000H+ -llnl_gamma 4.1 log_k -9.841",
+          "note": "The file writes CrO+, which is Cr(OH)2+ without one H2O.",
+          "value": -9.841,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 528 (source: NIST46.3)",
+          "text": "Cr(OH)2+ + 2 H+ = Cr+3 + 2 H2O log_k 9.5688 delta_h -129.62 kJ",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 129.62,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2375",
+          "text": "1.000Cr+3 + 1.000H2O = CrO+ + 2.000H+ -llnl_gamma 4.1 log_k -9.841 delta_h 98.557 #kJ/mol #Internal calculation",
+          "note": "The file writes CrO+, which is Cr(OH)2+ without one H2O.",
+          "value": 98.557,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

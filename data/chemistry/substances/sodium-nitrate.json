@@ -1,0 +1,295 @@
+{
+  "id": "sodium-nitrate",
+  "names": {
+    "iupac": "sodium nitrate",
+    "en": "Sodium nitrate",
+    "vi": "Natri nitrat",
+    "alsoEn": ["Chile saltpetre", "soda niter"],
+    "alsoVi": []
+  },
+  "formula": "NaNO3",
+  "cas": "7631-99-4",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, soda-niter, volume",
+          "text": "37.60",
+          "value": 37.6,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 150, no. 2705, NaNO3",
+          "text": "2.257",
+          "note": "read from the scan",
+          "value": 2.257,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24268, Density",
+          "text": "2.26 at 68 °F (USCG, 1999)",
+          "value": 2.26,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24268, Density",
+          "text": "2.3 g/cm³",
+          "value": 2.3,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24268, Density",
+          "text": "2.26",
+          "value": 2.26,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 281, soda-niter",
+          "text": "Liquid 583.2 to 700 K",
+          "value": 583.2,
+          "unit": "K"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 150, no. 2705, NaNO3",
+          "text": "308",
+          "note": "read from the scan",
+          "value": 308,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24268, Melting Point",
+          "text": "584.2 °F (USCG, 1999)",
+          "value": 584.2,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24268, Melting Point",
+          "text": "308 °C",
+          "value": 308,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24268, Melting Point",
+          "text": "308 °C",
+          "value": 308,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24268, Decomposition",
+          "text": "380 °C",
+          "note": "The liquid gives off oxygen above this temperature",
+          "value": 380,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24268, Boiling Point",
+          "text": "716 °F",
+          "value": 716,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "sax",
+          "place": "PubChem CID 24268, Boiling Point",
+          "text": "380 °C",
+          "value": 380,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, soda-niter",
+          "text": "-468.0",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": -468.0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 35, NaNO3",
+          "text": "-111.82",
+          "note": "read from the scan",
+          "value": -111.82,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 201, NaNO3",
+          "text": "470.6",
+          "note": "read from the scan. Printed as heat given off, at 18 °C",
+          "value": -470.6,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, soda-niter",
+          "text": "-367.1",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": -367.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 35, NaNO3",
+          "text": "-87.73",
+          "note": "read from the scan",
+          "value": -87.73,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, soda-niter",
+          "text": "116.5",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": 116.5,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 35, NaNO3",
+          "text": "27.85",
+          "note": "read from the scan",
+          "value": 27.85,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "NaNO3",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 237, NaNO3",
+          "text": "M ± 2%, 20: 10.31",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 8.62],
+            [10, 9.43],
+            [20, 10.31],
+            [25, 10.8],
+            [30, 11.31],
+            [40, 12.39],
+            [50, 13.5],
+            [60, 14.7],
+            [70, 16.02],
+            [80, 17.42],
+            [90, 18.96],
+            [100, 20.64]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 656, sodium nitrate",
+          "text": "20: 88",
+          "note": "read from the scan. Second column, Berkeley 1904. The first, Mulder, differs by at most 3%",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 73],
+            [10, 80.5],
+            [20, 88],
+            [25, 92],
+            [30, 96.2],
+            [40, 104.9],
+            [50, 114],
+            [60, 124],
+            [80, 148],
+            [100, 175.8]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24268, Physical Description",
+          "text": "COLOURLESS HYGROSCOPIC CRYSTALS.",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "sax",
+          "place": "PubChem CID 24268, Color/Form",
+          "text": "Colorless, trigonal or rhombohedr",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24268, Color/Form",
+          "text": "White granules or powder",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "hazards",
+      "why": "Annex VI of the EU regulation lists neither the CAS number nor this group of nitrates. The safety card ICSC 0185 calls it a strong oxidant (UN class 5.1) but gives no hazard statements. An empty list would wrongly suggest that it is harmless."
+    }
+  ],
+  "reviewedBy": []
+}

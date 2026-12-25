@@ -1,0 +1,120 @@
+{
+  "id": "manganese-ii",
+  "names": {
+    "iupac": "manganese(2+)",
+    "en": "Manganese(II) ion",
+    "vi": "Ion mangan(II)",
+    "alsoEn": ["manganous ion"],
+    "alsoVi": []
+  },
+  "formula": "Mn+2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Mn+2 (aqueous ion), printed page 8",
+          "text": "-73.60 | -220.8 | -228.1",
+          "origin": "nbs",
+          "value": -220.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 48(1), printed page 106, Mn+2, aq",
+          "text": "-52.76 | -54.5 | -17.6",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -52.76,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "solution species, Mn+2",
+          "text": "Enthalpy of formation: -52.724 kcal/mol",
+          "value": -52.724,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Mn+2 (aqueous ion), printed page 8",
+          "text": "-73.60 | -220.8 | -228.1",
+          "origin": "nbs",
+          "value": -228.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 48(1), printed page 106, Mn+2, aq",
+          "text": "-52.76 | -54.5 | -17.6",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -54.5,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Mn+2 (aqueous ion), printed page 8",
+          "text": "-73.60 | -220.8 | -228.1",
+          "origin": "nbs",
+          "value": -73.6,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 48(1), printed page 106, Mn+2, aq",
+          "text": "-52.76 | -54.5 | -17.6",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -17.6,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 883",
+          "text": "manganous-ion Mn++, which is very pale-pink in color",
+          "colour": "pale pink"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "Mn·· pale pink",
+          "note": "Words read from the scan.",
+          "colour": "pale pink"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 619",
+          "text": "Dimanganion has a pale reddish colour",
+          "colour": "pale pink"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

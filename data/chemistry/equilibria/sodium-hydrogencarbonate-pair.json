@@ -1,0 +1,70 @@
+{
+  "id": "sodium-hydrogencarbonate-pair",
+  "equation": "Na+(aq) + HCO3-(aq) = NaHCO3(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 400",
+          "text": "Na+ + HCO3- = NaHCO3 log_k -0.25",
+          "value": -0.25,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 449",
+          "text": "Na+ + HCO3- = NaHCO3 -log_k -0.433; -delta_h 11.4 kJ",
+          "value": -0.433,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 5751",
+          "text": "Na+ + HCO3- = NaHCO3 -llnl_gamma 3 log_k 0.1541",
+          "value": 0.1541,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4961",
+          "text": "1.000HCO3- + 1.000Na+ = NaHCO3 -llnl_gamma 3.4 log_k -0.247",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -0.247,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 449",
+          "text": "Na+ + HCO3- = NaHCO3 -log_k -0.433; -delta_h 11.4 kJ",
+          "value": 11.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 5752",
+          "text": "Na+ + HCO3- = NaHCO3 -llnl_gamma 3 log_k 0.1541 -delta_H -13.7741 kJ/mol # Calculated enthalpy of reaction NaHCO3",
+          "value": -13.7741,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4962",
+          "text": "1.000HCO3- + 1.000Na+ = NaHCO3 -llnl_gamma 3.4 log_k -0.247 delta_h 11.979 #kJ/mol #Internal calculation",
+          "value": 11.979,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

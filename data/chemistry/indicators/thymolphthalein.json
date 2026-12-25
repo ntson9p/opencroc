@@ -1,0 +1,48 @@
+{
+  "id": "thymolphthalein",
+  "names": {
+    "iupac": "3,3-bis(4-hydroxy-2-methyl-5-propan-2-ylphenyl)-2-benzofuran-1-one",
+    "en": "Thymolphthalein",
+    "vi": "Thymolphtalein",
+    "alsoEn": [],
+    "alsoVi": ["thymolphthalein"]
+  },
+  "formula": "C28H30O4",
+  "cas": "125-20-2",
+  "values": [],
+  "looks": [],
+  "changes": [
+    {
+      "below": "colourless",
+      "above": "blue",
+      "from": [
+        {
+          "source": "ict-1",
+          "origin": "sorensen-1909",
+          "place": "page 86, no. 122",
+          "text": "c 9.3-10.5 b(f)",
+          "note": "read from the scan. (f): the colour fades",
+          "low": 9.3,
+          "high": 10.5
+        },
+        {
+          "source": "kolthoff-1926",
+          "origin": "sorensen-1909",
+          "place": "page 68, thymolphthalein",
+          "text": "Changes from colorless to blue in range p n 9.3-10.5",
+          "note": "His own measurement on page 82 found the start at 9.2",
+          "low": 9.3,
+          "high": 10.5
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "look",
+      "why": "The colour of the solid: PubChem has no entry of icsc, hsdb, niosh or chris, and a search of kolthoff-1926 for colour words found nothing."
+    }
+  ],
+  "reviewedBy": []
+}

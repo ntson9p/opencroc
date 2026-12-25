@@ -1,0 +1,70 @@
+{
+  "id": "magnesium-carbonate-3-water-dissolving",
+  "equation": "MgCO3·3H2O(s) = Mg+2(aq) + CO3-2(aq) + 3 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Nesquehonite 149, line 2309",
+          "text": "Nesquehonite 149 MgCO3:3H2O = Mg+2 + CO3-2 + 3 H2O log_k -5.621",
+          "value": -5.621,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Nesquehonite, line 11693",
+          "text": "Nesquehonite MgCO3:3H2O = Mg+2 + CO3-2 + 3 H2O log_k -4.67",
+          "value": -4.67,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Nesquehonite, line 12096",
+          "text": "Nesquehonite Mg(CO3):3H2O = Mg+2 + CO3-2 + 3 H2O log_k -5.1",
+          "value": -5.1,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "PHASES, Nesquehonite, line 396",
+          "text": "Nesquehonite MgCO3:3H2O = CO3-2 + Mg+2 + 3 H2O log_k -5.167",
+          "value": -5.167,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Nesquehonite 149, line 2310",
+          "text": "Nesquehonite 149 MgCO3:3H2O = Mg+2 + CO3-2 + 3 H2O log_k -5.621 delta_h -5.789 kcal",
+          "value": -5.789,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Nesquehonite, line 11694",
+          "text": "Nesquehonite MgCO3:3H2O = Mg+2 + CO3-2 + 3 H2O log_k -4.67 delta_h -24.2212 kJ",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -24.2212,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Nesquehonite, line 12097",
+          "text": "Nesquehonite Mg(CO3):3H2O = Mg+2 + CO3-2 + 3 H2O log_k -5.1 delta_h -22.42 #kJ/mol",
+          "value": -22.42,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

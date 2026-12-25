@@ -1,0 +1,215 @@
+{
+  "id": "aluminium-chloride",
+  "names": {
+    "iupac": "aluminium chloride",
+    "en": "Aluminium chloride",
+    "vi": "Nhôm clorua",
+    "alsoEn": ["aluminum chloride"]
+  },
+  "formula": "AlCl3",
+  "cas": "7446-70-0",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 136, AlCl3",
+          "text": "2.44",
+          "note": "read from the scan. At 25 °C",
+          "value": 2.44,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24012, Density",
+          "text": "2.44 at 77 °F (USCG, 1999)",
+          "note": "The page also has 1.28, 230 °F and −30 °F, which belong to a solution",
+          "value": 2.44,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24012, Density",
+          "text": "2.44 g/cm³",
+          "value": 2.44,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24012, Density",
+          "text": "2.48",
+          "value": 2.48,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "sublimation",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 731, Al2Cl6",
+          "text": "180.1",
+          "note": "read from the scan. At 760 mm Hg",
+          "value": 180.1,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24012, Boiling Point",
+          "text": "182.7 °C at 752 mm Hg /Sublimation temperature/",
+          "value": 182.7,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 24012, Melting Point",
+          "text": "sublimes readily at 178 °C",
+          "value": 178,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 731, Al2Cl6",
+          "text": "192",
+          "note": "read from the scan. Only under pressure: 1625 mm Hg",
+          "value": 192,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 136, AlCl3",
+          "text": "194",
+          "note": "read from the scan",
+          "value": 194,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24012, Melting Point",
+          "text": "381 °F (USCG, 1999)",
+          "value": 381,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24012, Melting Point",
+          "text": "192.6 °C",
+          "value": 192.6,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 24012, Melting Point",
+          "text": "MP: 190 °C at 2.5 atmospheres",
+          "value": 190,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 209, AlCl3",
+          "text": "-168.3",
+          "note": "read from the scan",
+          "value": -168.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 194, AlCl3",
+          "text": "698",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed. Older than the first value, which later measurements changed",
+          "value": -698,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24012, Physical Description",
+          "text": "COLOURLESS-TO-WHITE POWDER. TURNS GREY-TO-YELLOW ON EXPOSURE TO MOISTURE.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24012, Color/Form",
+          "text": "White, hexagonal crystals or powder",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24012, Color/Form",
+          "text": "White when pure; ordinarily gray or yellow to greenish",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "like hydrogen chloride",
+      "vi": "như hiđro clorua"
+    },
+    "from": [
+      {
+        "source": "hsdb",
+        "origin": "merck-index",
+        "place": "PubChem CID 24012, Odor",
+        "text": "STRONG ODOR OF HYDROGEN CHLORIDE",
+        "note": "It reacts with the moisture of the air"
+      }
+    ]
+  },
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS05"],
+      "statements": ["H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 013-003-00-7",
+          "text": "aluminium chloride, anhydrous 231-208-1 7446-70-0 Skin Corr. 1B H314"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "It reacts with water and gives off much heat and hydrogen chloride (ICSC, PubChem CID 24012: \"Solubility in water: reaction\"). For the salt in water see AlCl3·6H2O"
+    }
+  ],
+  "reviewedBy": []
+}

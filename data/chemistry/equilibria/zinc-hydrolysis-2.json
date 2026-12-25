@@ -1,0 +1,65 @@
+{
+  "id": "zinc-hydrolysis-2",
+  "equation": "Zn+2(aq) + 2 H2O(l) = Zn(OH)2(aq) + 2 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 759 (source: NIST46.3)",
+          "text": "Zn+2 + 2 H2O = Zn(OH)2 + 2 H+ log_k -17.794",
+          "value": -17.794,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 950",
+          "text": "Zn+2 + 2 H2O = Zn(OH)2 + 2 H+ log_k -16.9",
+          "value": -16.9,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 796",
+          "text": "Zn+2 + 2 H2O = Zn(OH)2 + 2 H+ -log_k -16.9",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -16.9,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 9441",
+          "text": "2 H2O + Zn+2 = Zn(OH)2 + 2 H+ -llnl_gamma 3 log_k -17.3282",
+          "value": -17.3282,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 7177",
+          "text": "1.000Zn+2 + 1.000H2O = ZnO + 2.000H+ -llnl_gamma 3.4 log_k -19.173",
+          "note": "The file writes ZnO, which is Zn(OH)2 without one H2O.",
+          "value": -19.173,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 7178",
+          "text": "1.000Zn+2 + 1.000H2O = ZnO + 2.000H+ -llnl_gamma 3.4 log_k -19.173 delta_h 137.231 #kJ/mol #14aki/tag",
+          "note": "The file writes ZnO, which is Zn(OH)2 without one H2O.",
+          "value": 137.231,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

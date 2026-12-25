@@ -1,0 +1,133 @@
+{
+  "id": "phenolphthalein",
+  "names": {
+    "iupac": "3,3-bis(4-hydroxyphenyl)-2-benzofuran-1-one",
+    "en": "Phenolphthalein",
+    "vi": "Phenolphtalein",
+    "alsoEn": [],
+    "alsoVi": ["phenolphthalein"]
+  },
+  "formula": "C20H14O4",
+  "cas": "77-09-8",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 4764, Density",
+          "text": "1.299 at 77 °F (NTP, 1992)",
+          "value": 1.299,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-handbook",
+          "place": "PubChem CID 4764, Density",
+          "text": "1.277 @ 32 °C",
+          "note": "Handbook of Data on Organic Compounds",
+          "value": 1.277,
+          "unit": "g/cm3"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 4764, Color/Form",
+          "text": "White or yellowish-white minute, triclinic crystals, often twinned",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-handbook",
+          "place": "PubChem CID 4764, Color/Form",
+          "text": "White rhombic needles",
+          "note": "Handbook of Data on Organic Compounds",
+          "colour": "white"
+        },
+        {
+          "source": "smith-1922",
+          "place": "page 391",
+          "text": "a colorless substance and very feeble acid",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 4764, Color/Form",
+          "text": "Pale yellow powder",
+          "colour": "pale yellow"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "below": "colourless",
+      "above": "pink",
+      "from": [
+        {
+          "source": "ict-1",
+          "origin": "sorensen-1909",
+          "place": "page 86, no. 120",
+          "text": "c 8.3-10.0 r",
+          "note": "read from the scan. The table says red; smith-1922, page 391: \"red (when dilute, pink)\", as in a school test",
+          "low": 8.3,
+          "high": 10.0
+        },
+        {
+          "source": "kolthoff-1926",
+          "origin": "sorensen-1909",
+          "place": "page 68, phenolphthalein",
+          "text": "8.2-10.0. Becomes colorless in strongly alkaline solutions",
+          "low": 8.2,
+          "high": 10.0
+        },
+        {
+          "source": "erban-2010",
+          "origin": "other-handbook",
+          "place": "table of pH indicators",
+          "text": "transition range = 8.3–10.0",
+          "note": "the authors compiled this from handbooks and websites",
+          "low": 8.3,
+          "high": 10.0
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid, and solution of at least 1%",
+      "pictograms": ["GHS08"],
+      "statements": ["H350", "H341", "H361f"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 604-076-00-1",
+          "text": "77-09-8 Carc. 1B Muta. 2 H350 GHS08 H350",
+          "note": "The table gives the limit of 1 % for H350"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "second colour change",
+      "why": "In strong alkali it turns colourless again (kolthoff-1926, page 68; chris: \"Colorless in presence of large amounts of alkali\"). No source gives a range of pH."
+    },
+    {
+      "what": "melting",
+      "why": "chris (NTP) gives only a range, 496 to 504 °F; the 262.5 °C of a handbook in hsdb may only confirm."
+    }
+  ],
+  "reviewedBy": []
+}

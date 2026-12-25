@@ -1,0 +1,252 @@
+{
+  "id": "chlorine",
+  "names": {
+    "iupac": "chlorine",
+    "en": "Chlorine",
+    "vi": "Clo",
+    "alsoEn": ["dichlorine"],
+    "alsoVi": ["khí clo"]
+  },
+  "formula": "Cl2",
+  "cas": "7782-50-5",
+  "roomState": "gas",
+  "values": [
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 81, chlorine",
+          "text": "Melting T 172.16 K",
+          "value": 172.16,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24526, Melting Point",
+          "text": "-101.5 °C",
+          "value": -101.5,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24526, Melting Point",
+          "text": "-101 °C",
+          "value": -101,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 24526, Melting Point",
+          "text": "-150 °F",
+          "value": -150,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, Cl",
+          "text": "-101.6",
+          "note": "read from the scan",
+          "value": -101.6,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 81, chlorine",
+          "text": "Boiling T 239.1 K",
+          "value": 239.1,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24526, Boiling Point",
+          "text": "-34.04 °C",
+          "value": -34.04,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24526, Boiling Point",
+          "text": "-34 °C",
+          "value": -34,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 24526, Boiling Point",
+          "text": "-29 °F",
+          "value": -29,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Cl, boiling",
+          "text": "-34.6",
+          "note": "read from the scan",
+          "value": -34.6,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "gas",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, chlorine",
+          "text": "Cl 2 g 0 223.081",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, chlorine, enthalpy",
+          "text": "0.0",
+          "note": "read from the scan",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Cl2",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 245, chlorine, Winkler",
+          "text": "20: 0.716",
+          "note": "read from the scan. total pressure 760 mm, with the water vapour. Below 9.6 °C the crystals Cl2·8H2O form, so the curve starts at 10 °C. hsdb quotes 6,300 mg/L at 25 °C (a journal), which agrees; this format has no mg/L",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [10, 0.98],
+            [15, 0.835],
+            [20, 0.716],
+            [25, 0.63],
+            [30, 0.562],
+            [40, 0.451],
+            [50, 0.386],
+            [60, 0.324],
+            [70, 0.274],
+            [80, 0.219],
+            [90, 0.125],
+            [100, 0]
+          ]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24526, Solubility",
+          "text": "Solubility in water, g/100ml at 20 °C: 0.7",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[20, 0.7]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24526, Solubility",
+          "text": "0.57 g/100 cc water at 30 °C",
+          "note": "the same line has 1.46 at 0 °C, where the crystals Cl2·8H2O form",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[30, 0.57]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "gas",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 24526, Physical Description",
+          "text": "Greenish-yellow gas with a pungent, irritating odor.",
+          "note": "the list has no yellow-green; all sources mean the same colour",
+          "colour": "pale green"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24526, Color/Form",
+          "text": "Yellowish-green gas",
+          "note": "the list has no yellow-green; all sources mean the same colour",
+          "colour": "pale green"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24526, Physical Description",
+          "text": "GREENISH-YELLOW COMPRESSED LIQUEFIED GAS WITH PUNGENT ODOUR.",
+          "note": "the list has no yellow-green; all sources mean the same colour",
+          "colour": "pale green"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 237",
+          "text": "Chlorine is a yellowish-green gas",
+          "note": "the list has no yellow-green; all sources mean the same colour",
+          "colour": "pale green"
+        }
+      ]
+    },
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "page 237",
+          "text": "is yellowish-green in colour",
+          "note": "chlorine water. The list has no yellow-green",
+          "colour": "pale green"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "pungent, irritating",
+      "vi": "hắc, gây kích ứng"
+    },
+    "from": [
+      {
+        "source": "niosh",
+        "place": "PubChem CID 24526, Physical Description",
+        "text": "Greenish-yellow gas with a pungent, irritating odor."
+      },
+      {
+        "source": "hsdb",
+        "origin": "merck-index",
+        "place": "PubChem CID 24526, Odor",
+        "text": "Suffocating odor"
+      }
+    ]
+  },
+  "hazards": [
+    {
+      "applies": "gas",
+      "pictograms": ["GHS03", "GHS04", "GHS06", "GHS09"],
+      "statements": ["H270", "H331", "H319", "H335", "H315", "H400"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 017-001-00-7",
+          "text": "7782-50-5 Ox. Gas 1 H270 GHS03 H270"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,115 @@
+{
+  "id": "aluminium-hydrolysis-4",
+  "equation": "Al+3(aq) + 4 H2O(l) = Al(OH)4-(aq) + 4 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 711 (source: NIST46.3)",
+          "text": "Al+3 + 4 H2O = Al(OH)4- + 4 H+ log_k -22.688",
+          "value": -22.688,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 480",
+          "text": "Al+3 + 4 H2O = Al(OH)4- + 4 H+ log_k -22.7",
+          "value": -22.7,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 651",
+          "text": "Al+3 + 4 H2O = Al(OH)4- + 4 H+ -log_k -22.7",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -22.7,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 1790",
+          "text": "2 H2O + Al+3 = AlO2- + 4 H+ -llnl_gamma 4 log_k -22.8833",
+          "note": "The file writes AlO2-, which is Al(OH)4- without two H2O.",
+          "value": -22.8833,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1687",
+          "text": "Al+3 - 4 H+ + 4 H2O = Al(OH)4- log_k -22.87",
+          "origin": "phreeqc-llnl",
+          "value": -22.87,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1466",
+          "text": "1.000Al+3 + 2.000H2O = AlO2- + 4.000H+ -llnl_gamma 3.6 log_k -22.872",
+          "origin": "phreeqc-llnl",
+          "note": "The file writes AlO2-, which is Al(OH)4- without two H2O.",
+          "value": -22.872,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 712 (source: NIST46.3)",
+          "text": "Al+3 + 4 H2O = Al(OH)4- + 4 H+ log_k -22.688 delta_h 173.24 kJ",
+          "value": 173.24,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 481",
+          "text": "Al+3 + 4 H2O = Al(OH)4- + 4 H+ log_k -22.7 delta_h 42.3 kcal",
+          "value": 42.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 652",
+          "text": "Al+3 + 4 H2O = Al(OH)4- + 4 H+ -log_k -22.7 -delta_h 42.3 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 42.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 1791",
+          "text": "2 H2O + Al+3 = AlO2- + 4 H+ -llnl_gamma 4 log_k -22.8833 -delta_H 180.899 kJ/mol # Calculated enthalpy of reaction AlO2-",
+          "note": "The file writes AlO2-, which is Al(OH)4- without two H2O.",
+          "value": 180.899,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1688",
+          "text": "Al+3 - 4 H+ + 4 H2O = Al(OH)4- log_k -22.87 delta_h 180.881 #kJ/mol",
+          "origin": "phreeqc-llnl",
+          "value": 180.881,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1467",
+          "text": "1.000Al+3 + 2.000H2O = AlO2- + 4.000H+ -llnl_gamma 3.6 log_k -22.872 delta_h 180.865 #kJ/mol #Internal calculation",
+          "origin": "phreeqc-llnl",
+          "note": "The file writes AlO2-, which is Al(OH)4- without two H2O.",
+          "value": 180.865,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

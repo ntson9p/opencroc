@@ -1,0 +1,230 @@
+{
+  "id": "nickel",
+  "names": {
+    "iupac": "nickel",
+    "en": "Nickel",
+    "vi": "Niken",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Ni",
+  "cas": "7440-02-0",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, nickel, volume",
+          "text": "29.87 6.588",
+          "value": 6.588,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 935, Density",
+          "text": "8.90 (Metal)",
+          "value": 8.9,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 935, Density",
+          "text": "8.908 (NTP, 1992)",
+          "value": 8.908,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 935, Density",
+          "text": "8.9 g/cm³",
+          "value": 8.9,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, Ni",
+          "text": "8.90",
+          "note": "read from the scan. at 20 °C",
+          "value": 8.9,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 99, nickel",
+          "text": "melting point 1728 K",
+          "value": 1728,
+          "unit": "K"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 935, Melting Point",
+          "text": "2651 °F (NTP, 1992)",
+          "value": 2651,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 935, Melting Point",
+          "text": "1455 °C",
+          "value": 1455,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 54, fixed points",
+          "text": "1452",
+          "note": "read from the scan",
+          "value": 1452,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 935, Melting Point",
+          "text": "2831 °F",
+          "note": "100 °C above all others; probably a slip for 2651",
+          "value": 2831,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 79, nickel, boiling point",
+          "text": "3187",
+          "note": "read from the scan",
+          "value": 3187,
+          "unit": "K"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 935, Boiling Point",
+          "text": "5139 °F",
+          "value": 5139,
+          "unit": "°F"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 935, Boiling Point",
+          "text": "4946 °F at 760 mmHg (NTP, 1992)",
+          "value": 4946,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 935, Boiling Point",
+          "text": "2730 °C",
+          "value": 2730,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Ni, boiling",
+          "text": "2900",
+          "note": "read from the scan",
+          "value": 2900,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, nickel, enthalpy",
+          "text": "0.0",
+          "note": "read from the scan. zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 43, table 39(1), Ni",
+          "text": "0",
+          "note": "read from the scan",
+          "value": 0,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 935, Physical Description",
+          "text": "Metal: Lustrous, silvery, odorless solid.",
+          "colour": "silver"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 935, Color/Form",
+          "text": "SILVERY METAL",
+          "colour": "silver"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 935, Physical Description",
+          "text": "SILVERY METALLIC LUSTROUS SOLID IN VARIOUS FORMS.",
+          "colour": "silver"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS08", "GHS07"],
+      "statements": ["H351", "H372", "H317"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 028-002-00-7",
+          "text": "7440-02-0 Carc. 2 H351 GHS08 H351"
+        }
+      ]
+    },
+    {
+      "applies": "powder (grains below 1 mm)",
+      "pictograms": ["GHS08", "GHS07"],
+      "statements": ["H351", "H372", "H317", "H412"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 028-002-01-4",
+          "text": "7440-02-0 Carc. 2 H351 GHS08 H351"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "A metal: it does not dissolve in water without a chemical reaction. icsc prints 1.1 mg/l at 37 °C, \"practically insoluble\"."
+    }
+  ],
+  "reviewedBy": []
+}

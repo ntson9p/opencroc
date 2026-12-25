@@ -1,0 +1,211 @@
+{
+  "id": "lead",
+  "names": {
+    "iupac": "lead",
+    "en": "Lead",
+    "vi": "Chì",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Pb",
+  "cas": "7439-92-1",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, lead, volume",
+          "text": "64.8 18.267 0.0",
+          "value": 18.267,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5352425, Density",
+          "text": "11.34",
+          "value": 11.34,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 5352425, Density",
+          "text": "11.3437 at 61 °F (NTP, 1992)",
+          "value": 11.3437,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5352425, Density",
+          "text": "11.34 g/cm³",
+          "value": 11.34,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, Pb",
+          "text": "11.34",
+          "note": "read from the scan. at 20 °C",
+          "value": 11.34,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 102, lead",
+          "text": "Melting T 600.65 K",
+          "value": 600.65,
+          "unit": "K"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 5352425, Melting Point",
+          "text": "621.5 °F (NTP, 1992)",
+          "value": 621.5,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5352425, Melting Point",
+          "text": "327.5 °C",
+          "value": 327.5,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5352425, Melting Point",
+          "text": "621 °F",
+          "value": 621,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 53, fixed points",
+          "text": "327.4",
+          "note": "read from the scan",
+          "value": 327.4,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 102, lead",
+          "text": "Boiling T 2021 K",
+          "value": 2021,
+          "unit": "K"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 5352425, Boiling Point",
+          "text": "3164 °F at 760 mmHg (NTP, 1992)",
+          "value": 3164,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5352425, Boiling Point",
+          "text": "1740 °C",
+          "value": 1740,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Pb, boiling",
+          "text": "1620",
+          "note": "read from the scan. value of the 1920s, clearly different from later measurements",
+          "value": 1620,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, lead",
+          "text": "Pb cr 0 64.80",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, lead, enthalpy",
+          "text": "0.0",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5352425, Physical Description",
+          "text": "A heavy, ductile, soft, gray solid.",
+          "colour": "grey"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 5352425, Physical Description",
+          "text": "Soft silver-bluish white to gray metal. (NTP, 1992)",
+          "colour": "grey"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid (pieces of at least 1 mm)",
+      "pictograms": ["GHS08"],
+      "statements": ["H360FD", "H362"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 082-014-00-7",
+          "text": "lead massive: 231-100-4 7439-92-1 Repr. 1A H360FD GHS08 H360FD"
+        }
+      ]
+    },
+    {
+      "applies": "powder (grains below 1 mm)",
+      "pictograms": ["GHS08", "GHS09"],
+      "statements": ["H360FD", "H362", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 082-013-00-1",
+          "text": "231-100-4 7439-92-1 Repr. 1A H360FD GHS08 H360FD"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "A metal: it does not dissolve in water without a chemical reaction, so there is no number."
+    }
+  ],
+  "reviewedBy": []
+}

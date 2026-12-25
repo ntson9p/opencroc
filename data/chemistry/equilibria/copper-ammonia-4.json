@@ -1,0 +1,33 @@
+{
+  "id": "copper-ammonia-4",
+  "equation": "Cu+2(aq) + 4 NH3(aq) = Cu(NH3)4+2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2444",
+          "text": "1.000Cu+2 + 4.000NH3 = Cu(NH3)4+2 -llnl_gamma 5.7 log_k 12.350",
+          "value": 12.35,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2445",
+          "text": "1.000Cu+2 + 4.000NH3 = Cu(NH3)4+2 -llnl_gamma 5.7 log_k 12.350 delta_h -89.045 #kJ/mol #Internal calculation",
+          "value": -89.045,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,61 @@
+{
+  "id": "silver-iodide-dissolving",
+  "equation": "AgI(s) = Ag+(aq) + I-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Iodyrite 442, line 3069",
+          "text": "Iodyrite 442 AgI = Ag+ + I- log_k -16.07",
+          "value": -16.07,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Iodyrite, line 11585",
+          "text": "Iodyrite AgI = Ag+ + I- log_k -16.08",
+          "value": -16.08,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, AgI(s), line 8260",
+          "text": "AgI(s) AgI = Ag+ + I- log_k -16.04",
+          "value": -16.04,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Iodyrite 442, line 3070",
+          "text": "Iodyrite 442 AgI = Ag+ + I- log_k -16.07 delta_h 26.82 kcal",
+          "value": 26.82,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Iodyrite, line 11586",
+          "text": "Iodyrite AgI = Ag+ + I- log_k -16.08 delta_h 110 kJ",
+          "value": 110,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, AgI(s), line 8261",
+          "text": "AgI(s) AgI = Ag+ + I- log_k -16.04 delta_h 110.764 #kJ/mol",
+          "value": 110.764,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

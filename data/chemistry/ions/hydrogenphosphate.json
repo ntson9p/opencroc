@@ -1,0 +1,83 @@
+{
+  "id": "hydrogenphosphate",
+  "names": {
+    "iupac": "hydrogenphosphate",
+    "en": "Hydrogenphosphate ion",
+    "vi": "Ion hiđrophotphat",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "HPO4-2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, HPO4-2 (aq)",
+          "text": "HPO4-2 aq -1299.0",
+          "value": -1299.0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 19(3), printed page 86, HPO4-2, aq",
+          "text": "-308.83 | -260.34 | -8.0",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -308.83,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 19(3), printed page 86, HPO4-2, aq",
+          "text": "-308.83 | -260.34 | -8.0",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -260.34,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, HPO4-2 (aq)",
+          "text": "± 1.5 | -33.5",
+          "value": -33.5,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 19(3), printed page 86, HPO4-2, aq",
+          "text": "-308.83 | -260.34 | -8.0",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -8.0,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [],
+  "missing": [
+    {
+      "what": "looks",
+      "why": "Looked in the books of Smith (1922), Ostwald (1914) and Mellor (1918), three older textbooks of analysis and the PubChem entries of its common salts. None states the colour of the ion or of its solution."
+    }
+  ],
+  "reviewedBy": []
+}

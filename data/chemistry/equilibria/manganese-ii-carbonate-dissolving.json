@@ -1,0 +1,42 @@
+{
+  "id": "manganese-ii-carbonate-dissolving",
+  "equation": "MnCO3(s) = Mn+2(aq) + CO3-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Rhodochrosite(d) 190, line 2373",
+          "text": "Rhodochrosite(d) 190 MnCO3 = Mn+2 + CO3-2 log_k -10.39",
+          "note": "The file marks this solid with \"(d)\"; it dissolves better than the crystal.",
+          "value": -10.39,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Rhodochrosite(syn), line 12955",
+          "text": "Rhodochrosite(syn) Mn(CO3) = Mn+2 + CO3-2 log_k -10.49",
+          "note": "Made in the laboratory.",
+          "value": -10.49,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Rhodochrosite(syn), line 12956",
+          "text": "Rhodochrosite(syn) Mn(CO3) = Mn+2 + CO3-2 log_k -10.49 delta_h -6.842 #kJ/mol",
+          "value": -6.842,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,34 @@
+{
+  "id": "calcium-phosphate-dissolving",
+  "equation": "Ca3(PO4)2(s) = 3 Ca+2(aq) + 2 PO4-3(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ca3(PO4)2(beta), line 12381",
+          "text": "Ca3(PO4)2(beta) Ca3(PO4)2 = 3 Ca+2 + 2 PO4-3 log_k -28.92",
+          "note": "The crystals called beta. llnl.dat writes Ca3(PO4)2 + 2 H+ = 2 HPO4-2 + 3 Ca+2 and has log K -4.2249.",
+          "value": -28.92,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Ca3(PO4)2(beta), line 12382",
+          "text": "Ca3(PO4)2(beta) Ca3(PO4)2 = 3 Ca+2 + 2 PO4-3 log_k -28.92 delta_h 54 kJ",
+          "value": 54,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

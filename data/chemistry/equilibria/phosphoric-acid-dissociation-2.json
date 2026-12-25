@@ -1,0 +1,51 @@
+{
+  "id": "phosphoric-acid-dissociation-2",
+  "equation": "H2PO4-(aq) = H+(aq) + HPO4-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 4320",
+          "text": "HPO4-2 + H+ = H2PO4- -llnl_gamma 4 log_k 7.2054",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -7.2054,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4142",
+          "text": "1.000H2PO4- = HPO4-2 + 1.000H+ -llnl_gamma 4.0 log_k -7.212",
+          "origin": "codata-key",
+          "value": -7.212,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 4321",
+          "text": "HPO4-2 + H+ = H2PO4- -llnl_gamma 4 log_k 7.2054 -delta_H -4.20492 kJ/mol # Calculated enthalpy of reaction H2PO4-",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": 4.20492,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4143",
+          "text": "1.000H2PO4- = HPO4-2 + 1.000H+ -llnl_gamma 4.0 log_k -7.212 delta_h 3.600 #kJ/mol #89cox/wag",
+          "origin": "codata-key",
+          "value": 3.6,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

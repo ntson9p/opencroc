@@ -1,0 +1,95 @@
+{
+  "id": "silver-chloride-dissolving",
+  "equation": "AgCl(s) = Ag+(aq) + Cl-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Cerargyrite 439, line 3054",
+          "text": "Cerargyrite 439 AgCl = Ag+ + Cl- log_k -9.75",
+          "value": -9.75,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Cerargyrite, line 11413",
+          "text": "Cerargyrite AgCl = Ag+ + Cl- log_k -9.75",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -9.75,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Chlorargyrite, line 11241",
+          "text": "Chlorargyrite AgCl = Ag+ + Cl- log_k -9.7453",
+          "value": -9.7453,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, AgCl(cr), line 8253",
+          "text": "AgCl(cr) AgCl = Ag+ + Cl- log_k -9.75",
+          "origin": "codata-key",
+          "value": -9.75,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Chlorargyrite, line 8302",
+          "text": "Chlorargyrite AgCl = 1.000Ag+ + 1.000Cl- log_k -9.749",
+          "origin": "codata-key",
+          "value": -9.749,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Cerargyrite 439, line 3055",
+          "text": "Cerargyrite 439 AgCl = Ag+ + Cl- log_k -9.75 delta_h 15.652 kcal",
+          "value": 15.652,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Cerargyrite, line 11414",
+          "text": "Cerargyrite AgCl = Ag+ + Cl- log_k -9.75 delta_h 65.2 kJ",
+          "value": 65.2,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Chlorargyrite, line 11242",
+          "text": "Chlorargyrite AgCl = Ag+ + Cl- log_k -9.7453 -delta_H 65.739 kJ/mol # Calculated enthalpy of reaction Chlorargyrite",
+          "value": 65.739,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, AgCl(cr), line 8254",
+          "text": "AgCl(cr) AgCl = Ag+ + Cl- log_k -9.75 delta_h 65.72 #kJ/mol",
+          "origin": "codata-key",
+          "value": 65.72,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Chlorargyrite, line 8303",
+          "text": "Chlorargyrite AgCl = 1.000Ag+ + 1.000Cl- log_k -9.749 delta_h 65.704 #kJ/mol #89cox/wag",
+          "origin": "codata-key",
+          "value": 65.704,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,45 @@
+{
+  "id": "iron-iii-chloride-3",
+  "equation": "Fe+3(aq) + 3 Cl-(aq) = FeCl3(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 284",
+          "text": "Fe+3 + 3 Cl- = FeCl3 log_k 1.13",
+          "value": 1.13,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 569",
+          "text": "Fe+3 + 3 Cl- = FeCl3 -log_k 1.13",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 1.13,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2175",
+          "text": "Fe+3 + 3 Cl- = FeCl3 log_k 1.13",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 1.13,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3902",
+          "text": "Fe+3 + 3 Cl- = FeCl3 log_k 1.02 #13LEM/BER",
+          "value": 1.02,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

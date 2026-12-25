@@ -1,0 +1,80 @@
+{
+  "id": "chromium-iii",
+  "names": {
+    "iupac": "chromium(3+)",
+    "en": "Chromium(III) ion",
+    "vi": "Ion crom(III)",
+    "alsoEn": ["chromic ion"],
+    "alsoVi": []
+  },
+  "formula": "Cr+3",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, Cr+3",
+          "text": "Enthalpy of formation: -240.500 kJ/mol 04CHI",
+          "value": -240.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "solution species, Cr+3",
+          "text": "Enthalpy of formation: -57 kcal/mol",
+          "value": -57,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 863",
+          "text": "chromic salts give the bluish-violet chromic-ion Cr+++, or the green complex cations",
+          "colour": "violet"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 634",
+          "text": "Trichromion is violet coloured",
+          "note": "\"Trichromion\" is the chromium(III) ion.",
+          "colour": "violet"
+        },
+        {
+          "source": "nbs-circular-500",
+          "place": "table 49-1, printed page 284, description of the ion",
+          "text": "[Cr(6H2O)]+++ violet aq",
+          "origin": "nbs",
+          "note": "Words read from the scan.",
+          "colour": "violet"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "Fe··, Ni··, Cr···, MnO4″ are green",
+          "note": "Smith says that the green colour comes from other, complex ions of chromium. Words read from the scan.",
+          "colour": "green"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "formationGibbs",
+      "why": "Not in USGS 2131, CODATA, NBS 270-4 or NBS Circular 500; the PHREEQC files print only an enthalpy."
+    },
+    {
+      "what": "entropy",
+      "why": "Not in USGS 2131, CODATA, NBS 270-4 or NBS Circular 500, and the PHREEQC files print no entropies."
+    }
+  ],
+  "reviewedBy": []
+}

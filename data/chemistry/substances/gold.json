@@ -1,0 +1,155 @@
+{
+  "id": "gold",
+  "names": {
+    "iupac": "gold",
+    "en": "Gold",
+    "vi": "Vàng",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Au",
+  "cas": "7440-57-5",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, gold, volume",
+          "text": "10.215 0.0",
+          "value": 10.215,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23985, Density",
+          "text": "19.3",
+          "value": 19.3,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 103, Au",
+          "text": "19.3",
+          "note": "read from the scan. at 20 °C",
+          "value": 19.3,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 70, gold",
+          "text": "melting point 1336.15",
+          "value": 1336.15,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23985, Melting Point",
+          "text": "1064.76 deg C",
+          "value": 1064.76,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 53, fixed points",
+          "text": "1063",
+          "note": "read from the scan",
+          "value": 1063,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 34, gold, boiling point",
+          "text": "3130",
+          "note": "read from the scan",
+          "value": 3130,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23985, Boiling Point",
+          "text": "2700 deg C",
+          "value": 2700,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Au, boiling",
+          "text": "2600",
+          "note": "read from the scan. value of the 1920s, clearly different from later measurements",
+          "value": 2600,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, gold, enthalpy",
+          "text": "0.0",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 39, table 38(1), Au",
+          "text": "0",
+          "note": "read from the scan",
+          "value": 0,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 23985, Color/Form",
+          "text": "Soft, yellow metal",
+          "colour": "gold"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23985, Color/Form",
+          "text": "Yellow, soft metal, face-centered cubic structure",
+          "colour": "gold"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "A metal: it does not dissolve in water without a chemical reaction, so there is no number."
+    }
+  ],
+  "reviewedBy": []
+}

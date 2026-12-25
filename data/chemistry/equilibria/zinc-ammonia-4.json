@@ -1,0 +1,33 @@
+{
+  "id": "zinc-ammonia-4",
+  "equation": "Zn+2(aq) + 4 NH3(aq) = Zn(NH3)4+2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 9433",
+          "text": "4 NH3 + Zn+2 = Zn(NH3)4+2 -llnl_gamma 4.5 log_k 8.3738",
+          "value": 8.3738,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 9434",
+          "text": "4 NH3 + Zn+2 = Zn(NH3)4+2 -llnl_gamma 4.5 log_k 8.3738 -delta_H -54.9027 kJ/mol # Calculated enthalpy of reaction Zn(NH3)4+2",
+          "value": -54.9027,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

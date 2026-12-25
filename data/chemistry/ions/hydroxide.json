@@ -1,0 +1,107 @@
+{
+  "id": "hydroxide",
+  "names": {
+    "iupac": "hydroxide",
+    "en": "Hydroxide ion",
+    "vi": "Ion hiđroxit",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "OH-",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, OH- (aq)",
+          "text": "OH- aq -230.015",
+          "value": -230.015,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 2(1), printed page 12, OH-, aq",
+          "text": "-54.970 | -37.594 | -2.57",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -54.97,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, OH- (aqueous ion), printed page 16",
+          "text": "-10.7 | -230.0 | -157.3",
+          "origin": "codata-key",
+          "value": -157.3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 2(1), printed page 12, OH-, aq",
+          "text": "-54.970 | -37.594 | -2.57",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -37.594,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, OH- (aq)",
+          "text": "± 0.040 | -10.90",
+          "value": -10.9,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, OH- (aqueous ion), printed page 16",
+          "text": "-10.7 | -230.0 | -157.3",
+          "origin": "codata-key",
+          "note": "The book names CODATA as its source, which prints -10.9.",
+          "value": -10.7,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 2(1), printed page 12, OH-, aq",
+          "text": "-54.970 | -37.594 | -2.57",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -2.57,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 374",
+          "text": "Hydroxide-ion OH~ is a colorless substance",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

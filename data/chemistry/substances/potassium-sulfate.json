@@ -1,0 +1,268 @@
+{
+  "id": "potassium-sulfate",
+  "names": {
+    "iupac": "potassium sulfate",
+    "en": "Potassium sulfate",
+    "vi": "Kali sunfat",
+    "alsoEn": ["sulfate of potash"],
+    "alsoVi": []
+  },
+  "formula": "K2SO4",
+  "cas": "7778-80-5",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, arcanite, volume",
+          "text": "65.50",
+          "value": 65.5,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 154, no. 2938, K2SO4",
+          "text": "2.662",
+          "note": "read from the scan",
+          "value": 2.662,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24507, Density",
+          "text": "2.66 g/cm³",
+          "value": 2.66,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24507, Density",
+          "text": "2.66",
+          "value": 2.66,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 288, arcanite",
+          "text": "point 1342 K",
+          "value": 1342,
+          "unit": "K"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 154, no. 2938, K2SO4",
+          "text": "1067",
+          "note": "read from the scan",
+          "value": 1067,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24507, Melting Point",
+          "text": "1067 °C",
+          "value": 1067,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24507, Melting Point",
+          "text": "1067 °C",
+          "value": 1067,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24507, Boiling Point",
+          "text": "1689 °C",
+          "value": 1689,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24507, Boiling Point",
+          "text": "1689 °C",
+          "value": 1689,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "janaf",
+          "place": "table 1, arcanite",
+          "text": "-1437.7",
+          "note": "The bulletin cites the JANAF tables of 1985",
+          "value": -1437.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 62, K2SO4",
+          "text": "-343.64",
+          "note": "read from the scan",
+          "value": -343.64,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 204, K2SO4",
+          "text": "1417.1",
+          "note": "read from the scan. Printed as heat given off, at 18 °C. All sulfates of this table from 1929 are about 20 kJ/mol per sulfate closer to zero than in newer tables",
+          "value": -1417.1,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "janaf",
+          "place": "table 1, arcanite",
+          "text": "-1319.6",
+          "note": "The bulletin cites the JANAF tables of 1985",
+          "value": -1319.6,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 62, K2SO4",
+          "text": "-315.83",
+          "note": "read from the scan",
+          "value": -315.83,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "janaf",
+          "place": "table 1, arcanite",
+          "text": "175.6",
+          "note": "The bulletin cites the JANAF tables of 1985",
+          "value": 175.6,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 62, K2SO4",
+          "text": "41.96",
+          "note": "read from the scan",
+          "value": 41.96,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "K2SO4",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 239, K2SO4",
+          "text": "M, 20: 0.637",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 0.423],
+            [10, 0.53],
+            [20, 0.637],
+            [25, 0.69],
+            [30, 0.742],
+            [40, 0.848],
+            [60, 1.041],
+            [80, 1.22],
+            [100, 1.382]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 556, potassium sulfate",
+          "text": "20: 11.11",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 7.35],
+            [10, 9.22],
+            [20, 11.11],
+            [25, 12.04],
+            [30, 12.97],
+            [40, 14.76],
+            [50, 16.5],
+            [60, 18.17],
+            [70, 19.75],
+            [80, 21.4],
+            [90, 22.8],
+            [100, 24.1]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24507, Physical Description",
+          "text": "COLOURLESS-TO-WHITE CRYSTALS.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24507, Color/Form",
+          "text": "COLORLESS OR WHITE CRYSTALS, OR WHITE GRANULES OR POWDER",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24507, Color/Form",
+          "text": "COLORLESS, RHOMBIC OR HEXAGONAL CRYSTALS",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

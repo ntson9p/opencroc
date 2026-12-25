@@ -1,0 +1,65 @@
+{
+  "id": "zinc-hydrolysis-4",
+  "equation": "Zn+2(aq) + 4 H2O(l) = Zn(OH)4-2(aq) + 4 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 775 (source: NIST46.3)",
+          "text": "Zn+2 + 4 H2O = Zn(OH)4-2 + 4 H+ log_k -40.488",
+          "value": -40.488,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 958",
+          "text": "Zn+2 + 4 H2O = Zn(OH)4-2 + 4 H+ log_k -41.2",
+          "value": -41.2,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 800",
+          "text": "Zn+2 + 4 H2O = Zn(OH)4-2 + 4 H+ -log_k -41.2",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -41.2,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 9453",
+          "text": "4 H2O + Zn+2 = Zn(OH)4-2 + 4 H+ -llnl_gamma 4 log_k -41.6052",
+          "value": -41.6052,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 7184",
+          "text": "1.000Zn+2 + 2.000H2O = ZnO2-2 + 4.000H+ -llnl_gamma 4.7 log_k -40.518",
+          "note": "The file writes ZnO2-2, which is Zn(OH)4-2 without two H2O.",
+          "value": -40.518,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 7185",
+          "text": "1.000Zn+2 + 2.000H2O = ZnO2-2 + 4.000H+ -llnl_gamma 4.7 log_k -40.518 delta_h 172.339 #kJ/mol #14aki/tag",
+          "note": "The file writes ZnO2-2, which is Zn(OH)4-2 without two H2O.",
+          "value": 172.339,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

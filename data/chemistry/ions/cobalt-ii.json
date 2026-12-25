@@ -1,0 +1,96 @@
+{
+  "id": "cobalt-ii",
+  "names": {
+    "iupac": "cobalt(2+)",
+    "en": "Cobalt(II) ion",
+    "vi": "Ion coban(II)",
+    "alsoEn": ["cobaltous ion"],
+    "alsoVi": []
+  },
+  "formula": "Co+2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "place": "table 40(1), printed page 54, Co+2, aq",
+          "text": "-13.9 | -13.0 | -27.",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -13.9,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, Co+2",
+          "text": "Enthalpy of formation: -57.600 kJ/mol 98PLY/ZHA1",
+          "value": -57.6,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "place": "table 40(1), printed page 54, Co+2, aq",
+          "text": "-13.9 | -13.0 | -27.",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -13.0,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "place": "table 40(1), printed page 54, Co+2, aq",
+          "text": "-13.9 | -13.0 | -27.",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -27,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 903",
+          "text": "Cobaltous-ion Co++ is pink",
+          "colour": "pink"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 643",
+          "text": "the red colour is due to cobaltion",
+          "colour": "red"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "Co·· red",
+          "note": "Words read from the scan.",
+          "colour": "red"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,242 @@
+{
+  "id": "magnesium-nitrate-hexahydrate",
+  "names": {
+    "iupac": "magnesium nitrate hexahydrate",
+    "en": "Magnesium nitrate hexahydrate",
+    "vi": "Magie nitrat ngậm 6 nước",
+    "alsoEn": [],
+    "alsoVi": ["Magie nitrat hexahiđrat"]
+  },
+  "formula": "Mg(NO3)2·6H2O",
+  "cas": "13446-18-9",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 141, no. 2149, Mg(NO3)2·6H2O",
+          "text": "1.464",
+          "note": "read from the scan",
+          "value": 1.464,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 25212, Density",
+          "text": "1.46 (USCG, 1999)",
+          "note": "The page is for magnesium nitrate, but density and melting point are those of the hexahydrate",
+          "value": 1.46,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "sax",
+          "place": "PubChem CID 25212, Density",
+          "text": "density, 1.464",
+          "value": 1.464,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 25212, Other Experimental Properties",
+          "text": "DENSITY: 1.464",
+          "value": 1.464,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 228, Mg(NO3)2",
+          "text": "90: 9.25",
+          "note": "read from the scan. End of the solubility curve, marked as melting point. It melts in its own crystal water. The sources differ: 89, 90 and 95 °C",
+          "value": 90,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 25212, Melting Point",
+          "text": "192 °F (USCG, 1999)",
+          "value": 192,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 141, no. 2149, Mg(NO3)2·6H2O",
+          "text": "95",
+          "note": "read from the scan",
+          "value": 95,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "sax",
+          "place": "PubChem CID 25212, Density",
+          "text": "MP, 95 °C",
+          "value": 95,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 25212, Other Experimental Properties",
+          "text": "/MELTING POINT ABOUT/ 95 °C",
+          "value": 95,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 25212, Decomposition",
+          "text": "330 °C",
+          "note": "The card counts for the crystals with and without water",
+          "value": 330,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 25212, Boiling Point",
+          "text": "626 °F (USCG, 1999)",
+          "value": 626,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "sax",
+          "place": "PubChem CID 25212, Density",
+          "text": "decomposes @ 330 °C with loss of 5 H2O",
+          "value": 330,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 21, Mg(NO3)2·6H2O",
+          "text": "-624.59",
+          "note": "read from the scan",
+          "value": -624.59,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 195, Mg(NO3)2·6H2O",
+          "text": "2611",
+          "note": "read from the scan. Printed as heat given off, at 18 °C",
+          "value": -2611,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 21, Mg(NO3)2·6H2O",
+          "text": "-497.3",
+          "note": "read from the scan",
+          "value": -497.3,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 21, Mg(NO3)2·6H2O",
+          "text": "108.",
+          "note": "read from the scan",
+          "value": 108,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Mg(NO3)2·6H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 228, Mg(NO3)2",
+          "text": "M ± 2%, 20: 5.00",
+          "note": "read from the scan. The last point is the melting point of the crystals",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 4.48], [20, 5], [40, 5.66], [60, 6.52], [80, 7.72], [90, 9.25]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 395, magnesium nitrate",
+          "text": "18: 42.33",
+          "note": "read from the scan. Funk",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[0, 39.96], [18, 42.33], [40, 45.87], [80, 53.69], [90, 57.81]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 25212, Physical Description",
+          "text": "HYGROSCOPIC COLOURLESS OR WHITE CRYSTALS.",
+          "note": "The card counts for the crystals with and without water",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "sax",
+          "place": "PubChem CID 25212, Density",
+          "text": "Colorless, monoclinic, crystals",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 25212, Other Experimental Properties",
+          "text": "COLORLESS, CLEAR, DELIQUESC CRYSTALS",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "hazards",
+      "why": "Annex VI of the EU regulation lists neither the CAS number nor this group of nitrates. The safety card ICSC 1041 calls it a strong oxidant (UN class 5.1) but gives no hazard statements. An empty list would wrongly suggest that it is harmless."
+    }
+  ],
+  "reviewedBy": []
+}

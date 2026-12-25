@@ -1,0 +1,21 @@
+{
+  "id": "iron-ii-carbonate-dissolving",
+  "equation": "FeCO3(s) = Fe+2(aq) + CO3-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Siderite(d)(3) 9, line 1930",
+          "text": "Siderite(d)(3) 9 FeCO3 = Fe+2 + CO3-2 log_k -10.45",
+          "note": "The file marks this solid with \"(d)\"; it dissolves better than the crystal.",
+          "value": -10.45,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

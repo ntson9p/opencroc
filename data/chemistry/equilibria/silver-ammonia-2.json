@@ -1,0 +1,21 @@
+{
+  "id": "silver-ammonia-2",
+  "equation": "Ag+(aq) + 2 NH4+(aq) = Ag(NH3)2+(aq) + 2 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3433 (source: NIST46.4)",
+          "text": "Ag+ + 2 NH4+ = Ag(NH3)2+ + 2 H+ log_k -11.268",
+          "note": "The heat of reaction in the file has the sign of the ammonium step turned round, so we left it out.",
+          "value": -11.268,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

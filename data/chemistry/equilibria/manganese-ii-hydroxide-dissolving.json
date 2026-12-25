@@ -1,0 +1,70 @@
+{
+  "id": "manganese-ii-hydroxide-dissolving",
+  "equation": "Mn(OH)2(s) + 2 H+(aq) = Mn+2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Pyrochroite 188, line 2365",
+          "text": "Pyrochroite 188 Mn(OH)2 + 2 H+ = Mn+2 + 2 H2O log_k 15.2",
+          "value": 15.2,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Pyrochroite, line 1199",
+          "text": "Pyrochroite Mn(OH)2 + 2 H+ = Mn+2 + 2 H2O -log_k 15.2",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 15.2,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Pyrochroite, line 11025",
+          "text": "Pyrochroite Mn(OH)2 + 2 H+ = Mn+2 + 2 H2O log_k 15.194",
+          "value": 15.194,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Mn(OH)2(am), line 13716",
+          "text": "Mn(OH)2(am) Mn(OH)2 + 2 H+ = Mn+2 + 2 H2O log_k 15.3102",
+          "value": 15.3102,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Pyrochroite, line 12836",
+          "text": "Pyrochroite Mn(OH)2 = Mn+2 - 2 H+ + 2 H2O log_k 15.3 #96FAL/REA",
+          "value": 15.3,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Pyrochroite, line 11026",
+          "text": "Pyrochroite Mn(OH)2 + 2 H+ = Mn+2 + 2 H2O log_k 15.194 delta_h -97.0099 kJ",
+          "value": -97.0099,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Mn(OH)2(am), line 13717",
+          "text": "Mn(OH)2(am) Mn(OH)2 + 2 H+ = Mn+2 + 2 H2O log_k 15.3102 -delta_H -97.1779 kJ/mol # Calculated enthalpy of reaction Mn(OH)2(am)",
+          "value": -97.1779,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

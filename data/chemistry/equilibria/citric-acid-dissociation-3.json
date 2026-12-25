@@ -1,0 +1,52 @@
+{
+  "id": "citric-acid-dissociation-3",
+  "equation": "C6H6O7-2(aq) = H+(aq) + C6H5O7-3(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 6401 (source: NIST46.2)",
+          "text": "H+ + Citrate-3 = H(Citrate)-2 log_k 6.396",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -6.396,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3964",
+          "text": "H+ + Cit-3 = H(Cit)-2 log_k 6.36 #05HUM/AND",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -6.36,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 6402 (source: NIST46.2)",
+          "text": "H+ + Citrate-3 = H(Citrate)-2 log_k 6.396 delta_h 3.3472 kJ",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -3.3472,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3965",
+          "text": "H+ + Cit-3 = H(Cit)-2 log_k 6.36 #05HUM/AND delta_h 3.3 #kJ/mol 05HUM/AND",
+          "origin": "phreeqc-minteq4",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": -3.3,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,226 @@
+{
+  "id": "calcium-oxide",
+  "names": {
+    "iupac": "calcium oxide",
+    "en": "Calcium oxide",
+    "vi": "Canxi oxit",
+    "alsoEn": [
+      "quicklime",
+      "burnt lime",
+      "lime"
+    ],
+    "alsoVi": [
+      "vôi sống"
+    ]
+  },
+  "formula": "CaO",
+  "cas": "1305-78-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, lime, volume",
+          "text": "16.76",
+          "value": 16.76,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 143, no. 2232, CaO",
+          "text": "3.40",
+          "note": "read from the scan",
+          "value": 3.4,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 14778, Density",
+          "text": "3.34",
+          "value": 3.34,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 14778, Density",
+          "text": "3.3 at 68 °F",
+          "note": "At 20 °C",
+          "value": 3.3,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 14778, Density",
+          "text": "3.34 g/cu cm",
+          "value": 3.34,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 127, row 9",
+          "text": "3.306",
+          "note": "read from the scan",
+          "value": 3.306,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 778, table 87-1, CaO",
+          "text": "2600",
+          "note": "read from the scan",
+          "value": 2600,
+          "unit": "°C"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "page 182, lime",
+          "text": "Melting T 3200 K",
+          "note": "2927 °C, more than 300 °C above all other sources",
+          "value": 3200,
+          "unit": "K"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 143, no. 2232, CaO",
+          "text": "2572",
+          "note": "read from the scan",
+          "value": 2572,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14778, Melting Point",
+          "text": "2570 °C",
+          "value": 2570,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 14778, Melting Point",
+          "text": "4662 °F",
+          "value": 4662,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 14778, Melting Point",
+          "text": "2613 °C",
+          "value": 2613,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 127, row 9",
+          "text": "2570",
+          "note": "read from the scan",
+          "value": 2570,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14778, Boiling Point",
+          "text": "2850 °C",
+          "value": 2850,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 14778, Boiling Point",
+          "text": "5162 °F",
+          "value": 5162,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 14778, Boiling Point",
+          "text": "2850 °C",
+          "value": 2850,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, lime",
+          "text": "-635.1",
+          "value": -635.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Lime, line 13360",
+          "text": "Enthalpy of formation: -151.79 kcal/mol",
+          "value": -151.79,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14778, Physical Description",
+          "text": "WHITE HYGROSCOPIC CRYSTALLINE POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "usp-1916",
+          "place": "page 95",
+          "text": "hard, white or grayish-white masses",
+          "note": "The ordinary quality is often yellowish or brownish because of iron (Merck Index in PubChem CID 14778)",
+          "colour": "white"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 14778, Physical Description",
+          "text": "White or gray, odorless lumps or granular powder.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 14778, Color/Form",
+          "text": "Crystals, white or grayish white lumps, or granular powder",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "It reacts with water to calcium hydroxide and gives off much heat (ICSC and NIOSH entries of PubChem CID 14778). The solubility belongs to the record of calcium hydroxide."
+    }
+  ],
+  "reviewedBy": []
+}

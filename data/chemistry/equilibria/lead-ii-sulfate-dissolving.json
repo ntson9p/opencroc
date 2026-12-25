@@ -1,0 +1,115 @@
+{
+  "id": "lead-ii-sulfate-dissolving",
+  "equation": "PbSO4(s) = Pb+2(aq) + SO4-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Anglesite 384, line 2906",
+          "text": "Anglesite 384 PbSO4 = Pb+2 + SO4-2 log_k -7.79",
+          "value": -7.79,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Anglesite 384, line 1332",
+          "text": "Anglesite 384 PbSO4 = Pb+2 + SO4-2 -log_k -7.79",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -7.79,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Anglesite, line 11801",
+          "text": "Anglesite PbSO4 = Pb+2 + SO4-2 log_k -7.79",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -7.79,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Anglesite, line 10096",
+          "text": "Anglesite PbSO4 = Pb+2 + SO4-2 log_k -7.8527",
+          "value": -7.8527,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Anglesite, line 8458",
+          "text": "Anglesite Pb(SO4) = Pb+2 + SO4-2 log_k -7.85",
+          "origin": "codata-key",
+          "note": "Same number as the Thermoddem file, which names CODATA.",
+          "value": -7.85,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Anglesite, line 7395",
+          "text": "Anglesite PbSO4 = 1.000Pb+2 + 1.000SO4-2 log_k -7.848",
+          "origin": "codata-key",
+          "value": -7.848,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Anglesite 384, line 2907",
+          "text": "Anglesite 384 PbSO4 = Pb+2 + SO4-2 log_k -7.79 delta_h 2.15 kcal",
+          "value": 2.15,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Anglesite 384, line 1333",
+          "text": "Anglesite 384 PbSO4 = Pb+2 + SO4-2 -log_k -7.79 -delta_h 2.15 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 2.15,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Anglesite, line 11802",
+          "text": "Anglesite PbSO4 = Pb+2 + SO4-2 log_k -7.79 delta_h 12 kJ",
+          "value": 12,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Anglesite, line 10097",
+          "text": "Anglesite PbSO4 = Pb+2 + SO4-2 log_k -7.8527 -delta_H 11.255 kJ/mol # Calculated enthalpy of reaction Anglesite",
+          "value": 11.255,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Anglesite, line 8459",
+          "text": "Anglesite Pb(SO4) = Pb+2 + SO4-2 log_k -7.85 delta_h 11.55 #kJ/mol",
+          "origin": "codata-key",
+          "note": "Same number as the Thermoddem file, which names CODATA.",
+          "value": 11.55,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Anglesite, line 7396",
+          "text": "Anglesite PbSO4 = 1.000Pb+2 + 1.000SO4-2 log_k -7.848 delta_h 11.550 #kJ/mol #89cox/wag",
+          "origin": "codata-key",
+          "value": 11.55,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

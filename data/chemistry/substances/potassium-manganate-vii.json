@@ -1,0 +1,308 @@
+{
+  "id": "potassium-manganate-vii",
+  "names": {
+    "iupac": "potassium manganate(VII)",
+    "en": "Potassium manganate(VII)",
+    "vi": "Kali pemanganat",
+    "alsoEn": [
+      "potassium permanganate",
+      "Condy's crystals"
+    ],
+    "alsoVi": [
+      "thuốc tím",
+      "Kali manganat(VII)"
+    ]
+  },
+  "formula": "KMnO4",
+  "cas": "7722-64-7",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-circular-539-7",
+          "place": "page 42, potassium permanganate",
+          "text": "NBS lattice constants is 2.709",
+          "value": 2.709,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 157, no. 3077, KMnO4",
+          "text": "2.703",
+          "note": "read from the scan",
+          "value": 2.703,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 516875, Density",
+          "text": "2.7 at 59 °F",
+          "note": "At 15 °C",
+          "value": 2.7,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 516875, Density",
+          "text": "2.7 g/cm³",
+          "value": 2.7,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 516875, Density",
+          "text": "2.7 g/cu cm",
+          "value": 2.7,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 516875, Decomposition",
+          "text": "240 °C",
+          "note": "It gives off oxygen",
+          "value": 240,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 157, no. 3077, KMnO4",
+          "text": "d. <240",
+          "note": "read from the scan. The source says below 240 °C",
+          "value": 240,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 516875, Melting Point",
+          "text": "greater than 464 °F",
+          "value": 464,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 516875, Other Experimental Properties",
+          "text": "decomposes at approx 240 °C with evolution of oxygen",
+          "value": 240,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 76, table 100, KMnO4",
+          "text": "-200.1",
+          "note": "read from the scan. The older NBS Circular 500 has -194.4",
+          "value": -200.1,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "KMnO4",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 241, KMnO4",
+          "text": "20: 0.405",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              0.18
+            ],
+            [
+              10,
+              0.272
+            ],
+            [
+              20,
+              0.405
+            ],
+            [
+              25,
+              0.484
+            ],
+            [
+              30,
+              0.569
+            ],
+            [
+              40,
+              0.793
+            ],
+            [
+              50,
+              1.065
+            ],
+            [
+              65,
+              1.584
+            ]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 552, potassium permanganate",
+          "text": "19.8: 6.34",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              2.83
+            ],
+            [
+              9.8,
+              4.31
+            ],
+            [
+              19.8,
+              6.34
+            ],
+            [
+              24.8,
+              7.59
+            ],
+            [
+              29.8,
+              9.03
+            ],
+            [
+              34.8,
+              10.67
+            ],
+            [
+              40,
+              12.56
+            ],
+            [
+              45,
+              14.58
+            ],
+            [
+              50,
+              16.89
+            ],
+            [
+              55,
+              19.33
+            ],
+            [
+              65,
+              25.03
+            ]
+          ]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 516875, Solubility",
+          "text": "Solubility in water, g/100ml at 20 °C: 6.4",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [
+            [
+              20,
+              6.4
+            ]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 516875, Solubility",
+          "text": "25 g/100 @ 65 °C water",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [
+            [
+              65,
+              25
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 516875, Physical Description",
+          "text": "DARK PURPLE CRYSTALS.",
+          "note": "The crystals are so dark that they look almost black",
+          "colour": "purple"
+        },
+        {
+          "source": "nbs-circular-539-7",
+          "place": "page 42, potassium permanganate",
+          "text": "The sample has a dark brown-purple color.",
+          "colour": "purple"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 516875, Color/Form",
+          "text": "Purple orthorhombic crystals",
+          "colour": "purple"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 516875, Color/Form",
+          "text": "Dark purple or bronze-like crystals",
+          "colour": "purple"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": [
+        "GHS03",
+        "GHS08",
+        "GHS07",
+        "GHS09"
+      ],
+      "statements": [
+        "H272",
+        "H361d",
+        "H302",
+        "H410"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 025-002-00-9",
+          "text": "potassium permanganate"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

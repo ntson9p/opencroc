@@ -1,0 +1,110 @@
+{
+  "id": "potassium-ion",
+  "names": {
+    "iupac": "potassium(1+)",
+    "en": "Potassium ion",
+    "vi": "Ion kali",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "K+",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, K+ (aq)",
+          "text": "K+ aq -252.14",
+          "value": -252.14,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "place": "table 100, printed page 54, K+, aq",
+          "text": "-60.32 | -67.70 | 24.5",
+          "origin": "nbs",
+          "value": -60.32,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, K+ (aqueous ion), printed page 7",
+          "text": "101.20 | -252.1 | -282.5",
+          "origin": "codata-key",
+          "value": -282.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "place": "table 100, printed page 54, K+, aq",
+          "text": "-60.32 | -67.70 | 24.5",
+          "origin": "nbs",
+          "value": -67.7,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, K+ (aq)",
+          "text": "± 0.08 | 101.20",
+          "value": 101.2,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-8",
+          "place": "table 100, printed page 54, K+, aq",
+          "text": "-60.32 | -67.70 | 24.5",
+          "origin": "nbs",
+          "value": 24.5,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 675",
+          "text": "the potassium salts is a colorless substance",
+          "note": "About the \"positive ionic material\" of the salts.",
+          "colour": "colourless"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 467",
+          "text": "aqueous solutions containing kalion are colourless",
+          "note": "\"Kalion\" is the potassium ion.",
+          "colour": "colourless"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "The colourless ions include Cl′, I′, Br′; CyS′, NO3′; PO4‴; ClO3′; K·; Na·; Ca··; Mg··; Fe···; Pb··; SO4″; etc.",
+          "note": "Words read from the scan.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

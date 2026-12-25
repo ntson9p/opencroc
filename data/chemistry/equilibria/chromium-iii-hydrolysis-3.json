@@ -1,0 +1,42 @@
+{
+  "id": "chromium-iii-hydrolysis-3",
+  "equation": "Cr+3(aq) + 3 H2O(l) = Cr(OH)3(aq) + 3 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2842",
+          "text": "3 H2O + Cr+3 = Cr(OH)3 + 3 H+ -llnl_gamma 3 log_k -18",
+          "value": -18,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3704",
+          "text": "1.000Cr+3 + 2.000H2O = HCrO2 + 3.000H+ -llnl_gamma 3.4 log_k -16.192",
+          "note": "The file writes HCrO2, which is Cr(OH)3 without one H2O.",
+          "value": -16.192,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3705",
+          "text": "1.000Cr+3 + 2.000H2O = HCrO2 + 3.000H+ -llnl_gamma 3.4 log_k -16.192 delta_h 154.241 #kJ/mol #97asho/sas",
+          "note": "The file writes HCrO2, which is Cr(OH)3 without one H2O.",
+          "value": 154.241,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

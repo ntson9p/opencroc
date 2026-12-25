@@ -1,0 +1,268 @@
+{
+  "id": "hydrogen-peroxide",
+  "names": {
+    "iupac": "hydrogen peroxide",
+    "en": "Hydrogen peroxide",
+    "vi": "Hiđro peoxit",
+    "alsoEn": [
+      "perhydrol (30% solution)"
+    ],
+    "alsoVi": [
+      "nước oxi già (dung dịch 3%)",
+      "oxi già"
+    ]
+  },
+  "formula": "H2O2",
+  "cas": "7722-84-1",
+  "roomState": "liquid",
+  "values": [
+    {
+      "property": "density",
+      "state": "liquid",
+      "celsius": 20,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 106, no. 2, H2O2",
+          "text": "1.442",
+          "note": "read from the scan. The pure liquid at 20 °C. Solutions are lighter: about 1.11 with 30% (NTP and Merck in PubChem CID 784)",
+          "value": 1.442,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 784, Density",
+          "text": "1.44 g/cu cm 25 °C",
+          "note": "At 25 °C",
+          "value": 1.44,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 784, Melting Point",
+          "text": "31.3 °F",
+          "value": 31.3,
+          "unit": "°F"
+        },
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 539, table 2-1, H2O2",
+          "text": "-2.0",
+          "note": "read from the scan",
+          "value": -2,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 106, no. 2, H2O2",
+          "text": "-1.7",
+          "note": "read from the scan",
+          "value": -1.7,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 784, Melting Point",
+          "text": "-0.43 °C",
+          "note": "Water lowers it: ICSC has -11 °C for 90%",
+          "value": -0.43,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 784, Boiling Point",
+          "text": "302.4 °F at 760 mmHg",
+          "value": 302.4,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 784, Boiling Point",
+          "text": "150.2 °C",
+          "note": "Solutions boil lower: ICSC has 141 °C for 90%",
+          "value": 150.2,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "liquid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 13, table 2(2), H2O2, liquid",
+          "text": "-44.88",
+          "note": "read from the scan",
+          "value": -44.88,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "liquid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 784, Physical Description",
+          "text": "COLOURLESS LIQUID.",
+          "colour": "colourless"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 784, Physical Description",
+          "text": "Colorless liquid with a slightly sharp odor.",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 784, Color/Form",
+          "text": "Colorless liquid",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "slightly sharp",
+      "vi": "hơi hắc"
+    },
+    "from": [
+      {
+        "source": "niosh",
+        "place": "PubChem CID 784, Physical Description",
+        "text": "Colorless liquid with a slightly sharp odor."
+      }
+    ]
+  },
+  "hazards": [
+    {
+      "applies": "solution of at least 70%",
+      "pictograms": [
+        "GHS03",
+        "GHS05",
+        "GHS07"
+      ],
+      "statements": [
+        "H271",
+        "H332",
+        "H302",
+        "H314",
+        "H335"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 008-003-00-9",
+          "text": "hydrogen peroxide solution",
+          "note": "H335 comes from the limits: at least 35%"
+        }
+      ]
+    },
+    {
+      "applies": "solution from 50% to below 70%",
+      "pictograms": [
+        "GHS03",
+        "GHS05",
+        "GHS07"
+      ],
+      "statements": [
+        "H272",
+        "H314",
+        "H335"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 008-003-00-9",
+          "text": "50 % ≤ C < 70 %",
+          "note": "The law gives only the statements for this range. The symbols are those of their hazard classes. Whether H302 and H332 still apply must be calculated for each solution"
+        }
+      ]
+    },
+    {
+      "applies": "solution from 35% to below 50%",
+      "pictograms": [
+        "GHS05",
+        "GHS07"
+      ],
+      "statements": [
+        "H315",
+        "H318",
+        "H335"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 008-003-00-9",
+          "text": "35 % ≤ C < 50 %",
+          "note": "The law gives only the statements for this range. The symbols are those of their hazard classes. Whether H302 and H332 still apply must be calculated for each solution"
+        }
+      ]
+    },
+    {
+      "applies": "solution from 8% to below 35%",
+      "pictograms": [
+        "GHS05"
+      ],
+      "statements": [
+        "H318"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 008-003-00-9",
+          "text": "8 % ≤ C < 50 %",
+          "note": "The law gives only the statement for this range. The symbol is that of its hazard class. Whether H302 still applies must be calculated for each solution"
+        }
+      ]
+    },
+    {
+      "applies": "solution from 5% to below 8%",
+      "pictograms": [
+        "GHS07"
+      ],
+      "statements": [
+        "H319"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 008-003-00-9",
+          "text": "5 % ≤ C< 8 %",
+          "note": "The law gives only the statement for this range. The symbol is that of its hazard class"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "It mixes with water in every proportion (ICSC and NIOSH entries of PubChem CID 784), so there is no limit to measure."
+    }
+  ],
+  "reviewedBy": []
+}

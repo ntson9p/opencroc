@@ -1,0 +1,47 @@
+{
+  "id": "barium-chromate-dissolving",
+  "equation": "BaCrO4(s) = Ba+2(aq) + CrO4-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, BaCrO4, line 12037",
+          "text": "BaCrO4 BaCrO4 = Ba+2 + CrO4-2 log_k -9.67",
+          "value": -9.67,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, BaCrO4, line 10369",
+          "text": "BaCrO4 BaCrO4 = Ba+2 + CrO4-2 log_k -9.9322",
+          "value": -9.9322,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, BaCrO4, line 12038",
+          "text": "BaCrO4 BaCrO4 = Ba+2 + CrO4-2 log_k -9.67 delta_h 33 kJ",
+          "value": 33,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, BaCrO4, line 10370",
+          "text": "BaCrO4 BaCrO4 = Ba+2 + CrO4-2 log_k -9.9322 -delta_H 25.9115 kJ/mol # Calculated enthalpy of reaction BaCrO4",
+          "value": 25.9115,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

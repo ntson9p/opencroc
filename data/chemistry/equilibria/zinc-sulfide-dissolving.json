@@ -1,0 +1,51 @@
+{
+  "id": "zinc-sulfide-dissolving",
+  "equation": "ZnS(s) + H+(aq) = Zn+2(aq) + HS-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, ZnS(a) 285, line 2628",
+          "text": "ZnS(a) 285 ZnS + H+ = Zn+2 + HS- log_k -9.052",
+          "value": -9.052,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, ZnS(am), line 10467",
+          "text": "ZnS(am) ZnS + H+ = Zn+2 + HS- log_k -9.052",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -9.052,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, ZnS(a) 285, line 2629",
+          "text": "ZnS(a) 285 ZnS + H+ = Zn+2 + HS- log_k -9.052 delta_h 3.67 kcal",
+          "value": 3.67,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, ZnS(am), line 10468",
+          "text": "ZnS(am) ZnS + H+ = Zn+2 + HS- log_k -9.052 delta_h 15.3553 kJ",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 15.3553,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

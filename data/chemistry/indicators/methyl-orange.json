@@ -1,0 +1,57 @@
+{
+  "id": "methyl-orange",
+  "names": {
+    "iupac": "sodium 4-[[4-(dimethylamino)phenyl]diazenyl]benzenesulfonate",
+    "en": "Methyl orange",
+    "vi": "Metyl da cam",
+    "alsoEn": [],
+    "alsoVi": ["metyl cam", "da cam metyl"]
+  },
+  "formula": "C14H14N3NaO3S",
+  "cas": "547-58-0",
+  "values": [],
+  "looks": [],
+  "changes": [
+    {
+      "below": "red",
+      "above": "yellow",
+      "from": [
+        {
+          "source": "ict-1",
+          "origin": "sorensen-1909",
+          "place": "page 85, no. 44",
+          "text": "r 3.1-4.4 y",
+          "note": "read from the scan",
+          "low": 3.1,
+          "high": 4.4
+        },
+        {
+          "source": "kolthoff-1926",
+          "origin": "sorensen-1909",
+          "place": "page 64, methyl orange",
+          "text": "orange lies between pu 3.0-4.4",
+          "note": "his table on page 59 has 3.1 to 4.4, from Sørensen",
+          "low": 3.0,
+          "high": 4.4
+        },
+        {
+          "source": "erban-2010",
+          "origin": "other-handbook",
+          "place": "table of pH indicators",
+          "text": "transition range = 3.0–4.4",
+          "note": "the authors compiled this from handbooks and websites",
+          "low": 3.0,
+          "high": 4.4
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "look",
+      "why": "The colour of the solid: PubChem has no entry of icsc, hsdb, niosh or chris, and a search of kolthoff-1926 for colour words found nothing."
+    }
+  ],
+  "reviewedBy": []
+}

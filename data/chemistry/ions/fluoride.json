@@ -1,0 +1,91 @@
+{
+  "id": "fluoride",
+  "names": {
+    "iupac": "fluoride",
+    "en": "Fluoride ion",
+    "vi": "Ion florua",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "F-",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, F- (aq)",
+          "text": "F- aq -335.35",
+          "value": -335.35,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 9(1), printed page 21, F-, aq",
+          "text": "-79.50 | -66.64 | -3.3",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -79.5,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, F- (aqueous ion), printed page 6",
+          "text": "-13.8 | -335.4 | -281.5",
+          "origin": "codata-key",
+          "value": -281.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 9(1), printed page 21, F-, aq",
+          "text": "-79.50 | -66.64 | -3.3",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -66.64,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, F- (aq)",
+          "text": "± 0.65 | -13.8",
+          "value": -13.8,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 9(1), printed page 21, F-, aq",
+          "text": "-79.50 | -66.64 | -3.3",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -3.3,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [],
+  "missing": [
+    {
+      "what": "looks",
+      "why": "Looked in the books of Smith (1922), Ostwald (1914) and Mellor (1918), three older textbooks of analysis and the PubChem entries of its common salts. None states the colour of the ion or of its solution."
+    }
+  ],
+  "reviewedBy": []
+}

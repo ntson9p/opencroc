@@ -1,0 +1,53 @@
+{
+  "id": "phosphoric-acid-dissociation-1",
+  "equation": "H3PO4(aq) = H+(aq) + H2PO4-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3599",
+          "text": "1.000H2PO4- + 1.000H+ = H3PO4 -llnl_gamma 3.4 log_k 2.140",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -2.14,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4178",
+          "text": "H+ + H2(PO4)- = H3(PO4) log_k 2.14 #92GRE/FUG",
+          "origin": "phreeqc-thermoddem",
+          "note": "Both files name the same review (Grenthe and others 1992). The file has the opposite reaction, so the sign is changed. Same number as the Thermoddem file, so it counts as the same source.",
+          "value": -2.14,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3600",
+          "text": "1.000H2PO4- + 1.000H+ = H3PO4 -llnl_gamma 3.4 log_k 2.140 delta_h 8.480 #kJ/mol #92gre/fug",
+          "note": "The file has the opposite reaction, so the sign is changed.",
+          "value": -8.48,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4179",
+          "text": "H+ + H2(PO4)- = H3(PO4) log_k 2.14 #92GRE/FUG delta_h 8.48 #kJ/mol 92GRE/FUG",
+          "origin": "phreeqc-thermoddem",
+          "note": "The file has the opposite reaction, so the sign is changed. Same number as the Thermoddem file, so it counts as the same source.",
+          "value": -8.48,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,83 @@
+{
+  "id": "oxygen-in-water",
+  "equation": "O2(g) = O2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, O2(g), line 3442",
+          "text": "O2(g) O2 = O2 # log_k -2.960 # delta_h -1.844 kcal # log K from llnl.dat Aug 23, 2005 log_k -2.8983",
+          "value": -2.8983,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, O2(g), line 1228",
+          "text": "O2(g) O2 = O2 -log_k -2.8983",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -2.8983,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, O2(g), line 18401",
+          "text": "O2(g) O2 = O2 log_k -2.8983",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -2.8983,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, O2(g), line 14337",
+          "text": "O2(g) O2 = O2 log_k -2.9",
+          "origin": "phreeqc-wateq4f",
+          "value": -2.9,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, O2(g), line 12421",
+          "text": "O2(g) O2 = 1.000O2 log_k -2.893",
+          "origin": "phreeqc-wateq4f",
+          "value": -2.893,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, O2(g), line 18402",
+          "text": "O2(g) O2 = O2 log_k -2.8983 -delta_H -12.1336 kJ/mol # Calculated enthalpy of reaction O2(g)",
+          "value": -12.1336,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, O2(g), line 14338",
+          "text": "O2(g) O2 = O2 log_k -2.9 delta_h -12.134 #kJ/mol",
+          "origin": "phreeqc-llnl",
+          "value": -12.134,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, O2(g), line 12422",
+          "text": "O2(g) O2 = 1.000O2 log_k -2.893 delta_h -12.134 #kJ/mol #By convention",
+          "origin": "phreeqc-llnl",
+          "value": -12.134,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

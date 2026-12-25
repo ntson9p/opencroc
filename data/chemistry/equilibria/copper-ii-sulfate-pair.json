@@ -1,0 +1,106 @@
+{
+  "id": "copper-ii-sulfate-pair",
+  "equation": "Cu+2(aq) + SO4-2(aq) = CuSO4(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3057 (source: NIST46.3)",
+          "text": "Cu+2 + SO4-2 = CuSO4 log_k 2.36",
+          "value": 2.36,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 908",
+          "text": "Cu+2 + SO4-2 = CuSO4 log_k 2.31",
+          "value": 2.31,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 787",
+          "text": "Cu+2 + SO4-2 = CuSO4 -log_k 2.31",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 2.31,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 3108",
+          "text": "SO4-2 + Cu+2 = CuSO4 -llnl_gamma 0 log_k 2.36",
+          "origin": "phreeqc-minteq4",
+          "note": "Same number as minteq.v4.dat, so it counts as the same source.",
+          "value": 2.36,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3356",
+          "text": "Cu+2 + SO4-2 = CuSO4 log_k 2.31",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 2.31,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2654",
+          "text": "1.000Cu+2 + 1.000SO4-2 = CuSO4 -llnl_gamma 3.4 log_k 2.350",
+          "value": 2.35,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3058 (source: NIST46.3)",
+          "text": "Cu+2 + SO4-2 = CuSO4 log_k 2.36 delta_h 8.7 kJ",
+          "value": 8.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 909",
+          "text": "Cu+2 + SO4-2 = CuSO4 log_k 2.31 delta_h 1.22 kcal",
+          "value": 1.22,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 788",
+          "text": "Cu+2 + SO4-2 = CuSO4 -log_k 2.31 -delta_h 1.22 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 1.22,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3357",
+          "text": "Cu+2 + SO4-2 = CuSO4 log_k 2.31 delta_h 5.102 #kJ/mol",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 5.102,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2655",
+          "text": "1.000Cu+2 + 1.000SO4-2 = CuSO4 -llnl_gamma 3.4 log_k 2.350 delta_h 7.300 #kJ/mol #07pow/bro",
+          "value": 7.3,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

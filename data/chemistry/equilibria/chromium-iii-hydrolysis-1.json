@@ -1,0 +1,40 @@
+{
+  "id": "chromium-iii-hydrolysis-1",
+  "equation": "Cr+3(aq) + H2O(l) = CrOH+2(aq) + H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2904",
+          "text": "H2O + Cr+3 = CrOH+2 + H+ -llnl_gamma 4.5 log_k -4",
+          "value": -4,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2402",
+          "text": "1.000Cr+3 + 1.000H2O = CrOH+2 + 1.000H+ -llnl_gamma 5.7 log_k -3.571",
+          "value": -3.571,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2403",
+          "text": "1.000Cr+3 + 1.000H2O = CrOH+2 + 1.000H+ -llnl_gamma 5.7 log_k -3.571 delta_h 38.068 #kJ/mol #Internal calculation",
+          "value": 38.068,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

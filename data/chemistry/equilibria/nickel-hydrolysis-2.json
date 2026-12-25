@@ -1,0 +1,41 @@
+{
+  "id": "nickel-hydrolysis-2",
+  "equation": "Ni+2(aq) + 2 H2O(l) = Ni(OH)2(aq) + 2 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 903 (source: NIST46.3)",
+          "text": "Ni+2 + 2 H2O = Ni(OH)2 + 2 H+ log_k -18.994",
+          "value": -18.994,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1185",
+          "text": "Ni+2 + 2 H2O = Ni(OH)2 + 2 H+ log_k -19",
+          "value": -19,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 6055",
+          "text": "2 H2O + Ni+2 = Ni(OH)2 + 2 H+ -llnl_gamma 3 log_k -19.9902",
+          "value": -19.9902,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5236",
+          "text": "Ni+2 - 2 H+ + 2 H2O = Ni(OH)2 log_k -18 #49GAY/GAR reevaluated in 05GAM/BUG",
+          "value": -18,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

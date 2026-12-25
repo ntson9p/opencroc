@@ -1,0 +1,20 @@
+{
+  "id": "sulfur-dioxide-in-water",
+  "equation": "SO2(g) = SO2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, SO2(g), line 18455",
+          "text": "SO2(g) SO2 = SO2 log_k 0.17",
+          "value": 0.17,
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

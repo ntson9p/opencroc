@@ -1,0 +1,329 @@
+{
+  "id": "zinc-chloride",
+  "names": {
+    "iupac": "zinc chloride",
+    "en": "Zinc chloride",
+    "vi": "Kẽm clorua"
+  },
+  "formula": "ZnCl2",
+  "cas": "7646-85-7",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 118, ZnCl2",
+          "text": "2.91",
+          "note": "read from the scan. At 25 °C",
+          "value": 2.91,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5727, Density",
+          "text": "2.91 at 77 °F (USCG, 1999)",
+          "value": 2.91,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5727, Density",
+          "text": "(77 °F): 2.91",
+          "value": 2.91,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5727, Density",
+          "text": "2.907 at 25 °C",
+          "value": 2.907,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5727, Density",
+          "text": "2.9 g/cm³",
+          "value": 2.9,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5727, Melting Point",
+          "text": "554 °F",
+          "value": 554,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5727, Melting Point",
+          "text": "290 °C",
+          "value": 290,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5727, Melting Point",
+          "text": "Approximately 290 °C",
+          "value": 290,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5727, Melting Point",
+          "text": "541 °F (USCG, 1999)",
+          "value": 541,
+          "unit": "°F"
+        },
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 667, ZnCl2",
+          "text": "275",
+          "note": "read from the scan",
+          "value": 275,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 118, ZnCl2",
+          "text": "365",
+          "note": "read from the scan. Old value, far from all others",
+          "value": 365,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5727, Boiling Point",
+          "text": "1350 °F",
+          "value": 1350,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5727, Boiling Point",
+          "text": "732 °C",
+          "value": 732,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5727, Boiling Point",
+          "text": "732 °C",
+          "value": 732,
+          "unit": "°C"
+        },
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 667, ZnCl2",
+          "text": "756",
+          "note": "read from the scan. Older than the others",
+          "value": 756,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 234, table 33(2), ZnCl2",
+          "text": "-99.20",
+          "note": "read from the scan",
+          "value": -99.2,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 185, ZnCl2",
+          "text": "416.6",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -416.6,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "ZnCl2·3H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 221, ZnCl2",
+          "text": "6.5: 18.5",
+          "note": "read from the scan. The table gives ± 3%",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 15.3], [5, 16.9], [6.5, 18.5]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 750, zinc chloride",
+          "text": "6.5: 252.4",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 208], [5, 230], [6.5, 252.4]]
+        }
+      ]
+    },
+    {
+      "solid": "2ZnCl2·5H2O",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 750, zinc chloride",
+          "text": "12.5: 303",
+          "note": "read from the scan. For this solid the ICT (volume 4, page 221) give moles per 1000 g of water, which our program cannot compare for a formula with half a water. They read 10 °C: 19.9",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 235], [6.5, 252], [10, 272], [12.5, 303]]
+        }
+      ]
+    },
+    {
+      "solid": "2ZnCl2·3H2O",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 750, zinc chloride",
+          "text": "20: 368",
+          "note": "read from the scan. For this solid the ICT (volume 4, page 221) give moles per 1000 g of water, which our program cannot compare for a formula with half a water. They read 20 °C: 27.0",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[6, 298], [10, 330], [20, 368], [26, 423]]
+        }
+      ]
+    },
+    {
+      "solid": "ZnCl2·H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 221, ZnCl2",
+          "text": "26: 31.0",
+          "note": "read from the scan. The table gives ± 3%",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[26, 31.0], [28, 32.0]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 750, zinc chloride",
+          "text": "20: 396",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[20, 396], [28, 436]]
+        }
+      ]
+    },
+    {
+      "solid": "ZnCl2",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 221, ZnCl2",
+          "text": "28: 32.0",
+          "note": "read from the scan. The table gives ± 3%",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[28, 32.0], [30, 32.2], [40, 33.2], [60, 35.8], [80, 39.8], [100, 45.1]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 750, zinc chloride",
+          "text": "28: 436",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[28, 436], [40, 452], [60, 488], [80, 543], [100, 615]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5727, Solubility",
+          "text": "432 g/100 g water at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[25, 432]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5727, Solubility",
+          "text": "614 g/100 g water at 100 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[100, 614]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5727, Physical Description",
+          "text": "WHITE HYGROSCOPIC ODOURLESS SOLID IN VARIOUS FORMS.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5727, Color/Form",
+          "text": "White, very deliquesce granules, or fused pieces or rods",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5727, Color/Form",
+          "text": "White, hygroscopic crystals",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS05", "GHS07", "GHS09"],
+      "statements": ["H302", "H314", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 030-003-00-2",
+          "text": "zinc chloride 231-592-0 7646-85-7",
+          "note": "Specific limit: solutions of at least 5% also irritate the airways (H335)"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,93 @@
+{
+  "id": "lead-ii-chloride-dissolving",
+  "equation": "PbCl2(s) = Pb+2(aq) + 2 Cl-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Cotunnite 362, line 2803",
+          "text": "Cotunnite 362 PbCl2 = Pb+2 + 2 Cl- log_k -4.77",
+          "value": -4.77,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Cotunnite, line 11341",
+          "text": "Cotunnite PbCl2 = Pb+2 + 2 Cl- log_k -4.78",
+          "value": -4.78,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Cotunnite, line 11698",
+          "text": "Cotunnite PbCl2 = Pb+2 + 2 Cl- log_k -4.8406",
+          "value": -4.8406,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Cotunnite, line 9746",
+          "text": "Cotunnite PbCl2 = Pb+2 + 2 Cl- log_k -4.81",
+          "value": -4.81,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Cotunnite, line 8588",
+          "text": "Cotunnite PbCl2 = 2.000Cl- + 1.000Pb+2 log_k -4.807",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": -4.807,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Cotunnite 362, line 2804",
+          "text": "Cotunnite 362 PbCl2 = Pb+2 + 2 Cl- log_k -4.77 delta_h 5.6 kcal",
+          "value": 5.6,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Cotunnite, line 11342",
+          "text": "Cotunnite PbCl2 = Pb+2 + 2 Cl- log_k -4.78 delta_h 26.166 kJ",
+          "value": 26.166,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Cotunnite, line 11699",
+          "text": "Cotunnite PbCl2 = Pb+2 + 2 Cl- log_k -4.8406 -delta_H 26.1441 kJ/mol # Calculated enthalpy of reaction Cotunnite",
+          "value": 26.1441,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Cotunnite, line 9747",
+          "text": "Cotunnite PbCl2 = Pb+2 + 2 Cl- log_k -4.81 delta_h 26.16 #kJ/mol",
+          "value": 26.16,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Cotunnite, line 8589",
+          "text": "Cotunnite PbCl2 = 2.000Cl- + 1.000Pb+2 log_k -4.807 delta_h 26.160 #kJ/mol #98cha",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 26.16,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

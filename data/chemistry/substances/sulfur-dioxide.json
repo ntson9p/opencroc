@@ -1,0 +1,211 @@
+{
+  "id": "sulfur-dioxide",
+  "names": {
+    "iupac": "sulfur dioxide",
+    "en": "Sulfur dioxide",
+    "vi": "Lưu huỳnh đioxit",
+    "alsoEn": ["sulphur dioxide"],
+    "alsoVi": ["khí sunfurơ", "anhiđrit sunfurơ"]
+  },
+  "formula": "SO2",
+  "cas": "7446-09-5",
+  "roomState": "gas",
+  "values": [
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 212, sulfur dioxide, melting point",
+          "text": "197.64",
+          "note": "read from the scan",
+          "value": 197.64,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 1119, Melting Point",
+          "text": "-75.5 °C",
+          "value": -75.5,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 1119, Melting Point",
+          "text": "-104 °F",
+          "value": -104,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 107, SO2",
+          "text": "-72.7",
+          "note": "read from the scan. older than the others, and 3 °C higher",
+          "value": -72.7,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 212, sulfur dioxide, boiling point",
+          "text": "263.08",
+          "note": "read from the scan",
+          "value": 263.08,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 1119, Boiling Point",
+          "text": "-10.05 °C",
+          "value": -10.05,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 1119, Boiling Point",
+          "text": "-10 °C",
+          "value": -10,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 1119, Boiling Point",
+          "text": "14 °F",
+          "value": 14,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "gas",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, SO2 gas",
+          "text": "SO 2 g -296.81",
+          "value": -296.81,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 45, table 14(3), SO2 gas",
+          "text": "-70.944",
+          "note": "read from the scan",
+          "value": -70.944,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "origin": "codata-key",
+          "place": "table 1, sulfur dioxide",
+          "text": "248.2 24789.70 -296.8",
+          "value": -296.8,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "SO2",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 705, sulphur dioxide, Schönfeld",
+          "text": "20: 11.29",
+          "note": "read from the scan. Total pressure 760 mm. Sims (1861), on the same page, has 15.4 at 10 °C and 10.4 at 20 °C, 5 to 8 % less. In the cold, crystals of a hydrate can form",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 22.83],
+            [5, 19.31],
+            [10, 16.21],
+            [15, 13.54],
+            [20, 11.29],
+            [25, 9.41],
+            [30, 7.81],
+            [40, 5.41]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 1119, Solubility",
+          "text": "In water: 17.7% at 0 °C; 11.9% at 15 °C; 8.5% at 25 °C; 6.4% at 35 °C",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[0, 17.7], [15, 11.9], [25, 8.5], [35, 6.4]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "gas",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Colorless gas with a characteristic, irritating, pungent odor.",
+          "colour": "colourless"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "COLOURLESS GAS OR COMPRESSED LIQUEFIED GAS WITH PUNGENT ODOUR.",
+          "colour": "colourless"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 419",
+          "text": "Sulphur dioxide is a colourless gas",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "pungent, suffocating",
+      "vi": "hắc, gây ngạt"
+    },
+    "from": [
+      {
+        "source": "niosh",
+        "place": "PubChem CID 1119, Physical Description",
+        "text": "Colorless gas with a characteristic, irritating, pungent odor."
+      },
+      {
+        "source": "hsdb",
+        "origin": "merck-index",
+        "place": "PubChem CID 1119, Odor",
+        "text": "Strong suffocating odor"
+      }
+    ]
+  },
+  "hazards": [
+    {
+      "applies": "gas",
+      "pictograms": ["GHS04", "GHS06", "GHS05"],
+      "statements": ["H331", "H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 016-011-00-9",
+          "text": "7446-09-5 Press. Gas H331 GHS04 H331"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

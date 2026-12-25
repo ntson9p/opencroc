@@ -1,0 +1,223 @@
+{
+  "id": "water",
+  "names": {
+    "iupac": "water",
+    "en": "Water",
+    "vi": "Nước",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "H2O",
+  "cas": "7732-18-5",
+  "roomState": "liquid",
+  "values": [
+    {
+      "property": "density",
+      "state": "liquid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-3",
+          "place": "page 25, density of water",
+          "text": "25.0: 0.9970739",
+          "note": "read from the scan. In g/ml. The row prints only the last digits, 0739",
+          "value": 0.9970739,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, water, volume",
+          "text": "70.0 18.07 -285.8",
+          "value": 18.07,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 962, Density",
+          "text": "0.9950 g/cu cm at 25 °C",
+          "note": "differs from the other two in the third digit",
+          "value": 0.995,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 53, fixed points",
+          "text": "0.000",
+          "note": "read from the scan. the first fixed point of the old scale",
+          "value": 0,
+          "unit": "°C"
+        },
+        {
+          "source": "usgs-1452",
+          "place": "page 172, water, melting point",
+          "text": "273.15",
+          "note": "read from the scan",
+          "value": 273.15,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 962, Melting Point",
+          "text": "0 °C",
+          "value": 0,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 53, fixed points",
+          "text": "100.000",
+          "note": "read from the scan. the second fixed point of the old scale",
+          "value": 100,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 962, Boiling Point",
+          "text": "99.974 °C",
+          "value": 99.974,
+          "unit": "°C"
+        },
+        {
+          "source": "usgs-1452",
+          "place": "page 172, water, boiling point",
+          "text": "372.8",
+          "note": "read from the scan",
+          "value": 372.8,
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "liquid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, H2O liquid",
+          "text": "H 2 O l -285.830",
+          "value": -285.83,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 13, table 2(2), H2O liquid",
+          "text": "-68.315",
+          "note": "read from the scan",
+          "value": -68.315,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "origin": "codata-key",
+          "place": "table 1, water",
+          "text": "70.0 18.07 -285.8",
+          "value": -285.8,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "heatCapacity",
+      "state": "liquid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 172, water, heat capacity at 298.15 K",
+          "text": "75.19",
+          "note": "read from the scan",
+          "value": 75.19,
+          "unit": "J/(mol·K)"
+        }
+      ]
+    },
+    {
+      "property": "meltingEnthalpy",
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 172, water, heat of melting",
+          "text": "6.008",
+          "note": "read from the scan",
+          "value": 6.008,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "boilingEnthalpy",
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 172, water, heat of vaporization",
+          "text": "40.866",
+          "note": "read from the scan",
+          "value": 40.866,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "liquid",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "page 152",
+          "text": "At ordinary temperatures water is a transparent, colourless liquid",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 962, Color/Form",
+          "text": "Colorless liquid",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "odourless",
+      "vi": "không mùi"
+    },
+    "from": [
+      {
+        "source": "hsdb",
+        "origin": "sax",
+        "place": "PubChem CID 962, Odor",
+        "text": "Odorless"
+      },
+      {
+        "source": "mellor-1918",
+        "place": "page 152",
+        "text": "pure water is a tasteless and odourless liquid"
+      }
+    ]
+  },
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Water is the solvent itself."
+    }
+  ],
+  "reviewedBy": []
+}

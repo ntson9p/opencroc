@@ -1,0 +1,72 @@
+{
+  "id": "aluminium-sulfate-pair-2",
+  "equation": "Al+3(aq) + 2 SO4-2(aq) = Al(SO4)2-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 516",
+          "text": "Al+3 + 2 SO4-2 = Al(SO4)2- log_k 5",
+          "value": 5,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 661",
+          "text": "Al+3 + 2 SO4-2 = Al(SO4)2- -log_k 5",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 5,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3001",
+          "text": "Al+3 + 2 SO4-2 = Al(SO4)2- log_k 4.92",
+          "value": 4.92,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 1722",
+          "text": "2 SO4-2 + Al+3 = Al(SO4)2- -llnl_gamma 4 log_k 4.9",
+          "value": 4.9,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 517",
+          "text": "Al+3 + 2 SO4-2 = Al(SO4)2- log_k 5 delta_h 3.11 kcal",
+          "value": 3.11,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 662",
+          "text": "Al+3 + 2 SO4-2 = Al(SO4)2- -log_k 5 -delta_h 3.11 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 3.11,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3002",
+          "text": "Al+3 + 2 SO4-2 = Al(SO4)2- log_k 4.92 delta_h 11.9 kJ",
+          "value": 11.9,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

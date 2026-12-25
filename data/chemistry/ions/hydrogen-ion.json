@@ -1,0 +1,113 @@
+{
+  "id": "hydrogen-ion",
+  "names": {
+    "iupac": "hydrogen(1+)",
+    "en": "Hydrogen ion",
+    "vi": "Ion hiđro",
+    "alsoEn": ["proton", "hydron"],
+    "alsoVi": ["proton"]
+  },
+  "formula": "H+",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, H+ (aq)",
+          "text": "H+ aq 0 | 0",
+          "note": "Zero by agreement: the other ions are measured against it.",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, H+ (aqueous ion), printed page 7",
+          "text": "0.00 | 0 | 0.0 | 0.0",
+          "origin": "codata-key",
+          "value": 0.0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 2(1), printed page 12, H+, aq",
+          "text": "0 | 0 | 0",
+          "origin": "nbs",
+          "value": 0,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, H+ (aqueous ion), printed page 7",
+          "text": "0.00 | 0 | 0.0 | 0.0",
+          "origin": "codata-key",
+          "value": 0.0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 2(1), printed page 12, H+, aq",
+          "text": "0 | 0 | 0",
+          "origin": "nbs",
+          "value": 0,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, H+ (aq)",
+          "text": "H+ aq 0 | 0",
+          "note": "Zero by agreement: the other ions are measured against it.",
+          "value": 0,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, H+ (aqueous ion), printed page 7",
+          "text": "0.00 | 0 | 0.0 | 0.0",
+          "origin": "codata-key",
+          "value": 0.0,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 2(1), printed page 12, H+, aq",
+          "text": "0 | 0 | 0",
+          "origin": "nbs",
+          "value": 0,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 373",
+          "text": "Hydrogen-ion H+ is a colorless substance",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

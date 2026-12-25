@@ -1,0 +1,306 @@
+{
+  "id": "iodine",
+  "names": {
+    "iupac": "iodine",
+    "en": "Iodine",
+    "vi": "Iot",
+    "alsoEn": ["diiodine"],
+    "alsoVi": ["i-ốt"]
+  },
+  "formula": "I2",
+  "cas": "7553-56-2",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, iodine, volume",
+          "text": "116.14 51.29 0.0",
+          "value": 51.29,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 807, Density",
+          "text": "4.93",
+          "value": 4.93,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 807, Density",
+          "text": "Sp gr = 4.93 (solid at 20 °C)",
+          "value": 4.93,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 807, Density",
+          "text": "Relative density (water = 1): 4.9",
+          "value": 4.9,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, I",
+          "text": "4.93",
+          "note": "read from the scan. at 20 °C",
+          "value": 4.93,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 91, iodine",
+          "text": "melting point 386.8 K",
+          "value": 386.8,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 807, Melting Point",
+          "text": "113.7 °C",
+          "value": 113.7,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 807, Melting Point",
+          "text": "114 °C",
+          "value": 114,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 807, Melting Point",
+          "text": "236 °F",
+          "value": 236,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, I",
+          "text": "113.5",
+          "note": "read from the scan",
+          "value": 113.5,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 91, iodine",
+          "text": "boiling point 457.7 K",
+          "value": 457.7,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 807, Boiling Point",
+          "text": "184.4 °C",
+          "value": 184.4,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 807, Boiling Point",
+          "text": "184 °C",
+          "value": 184,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 807, Boiling Point",
+          "text": "365 °F",
+          "value": 365,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, I, boiling",
+          "text": "184.35",
+          "note": "read from the scan",
+          "value": 184.35,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, iodine",
+          "text": "I 2 cr 0 116.14",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, iodine, enthalpy",
+          "text": "0.0",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "I2",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 326, iodine, Herz and Paul",
+          "text": "25: 0.340",
+          "note": "read from the scan. Page 325 has Hartley's curve in grams per 1000 g of water, a unit that this format lacks: 0.2765 at 18 °C, 0.3395 at 25, 0.4661 at 35, 0.6474 at 45, 0.9222 at 55. It agrees",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [[25, 0.34]]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 807, Solubility",
+          "text": "Solubility in water, g/100ml at 20 °C: 0.03",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[20, 0.03]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 807, Color/Form",
+          "text": "Bluish-black scales or plates",
+          "colour": "black"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 807, Color/Form",
+          "text": "Bluish-black, lustrous solid",
+          "colour": "black"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 807, Physical Description",
+          "text": "BLUISH BLACK OR DARK PURPLE CRYSTALS WITH PUNGENT ODOUR.",
+          "colour": "black"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 807, Physical Description",
+          "text": "Violet solid with a sharp, characteristic odor.",
+          "note": "the vapour is violet, the crystals look almost black",
+          "colour": "violet"
+        }
+      ]
+    },
+    {
+      "state": "gas",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "page 257",
+          "text": "Iodine vapour is of a fine violet colour",
+          "colour": "violet"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 807, Stability/Shelf Life",
+          "text": "Readily sublimes at room temperature, forming violet corrosive vapor.",
+          "colour": "violet"
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 807, Analytic Laboratory Methods",
+          "text": "by the violet color of its vapor",
+          "colour": "violet"
+        }
+      ]
+    },
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 276",
+          "text": "When the pale-brown aqueous solution",
+          "colour": "brown"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 257",
+          "text": "sufficiently for the brown colour with which it passes into solution",
+          "colour": "brown"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 266",
+          "text": "is coloured a faint brown",
+          "colour": "brown"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "sharp, irritating",
+      "vi": "hắc, gây kích ứng"
+    },
+    "from": [
+      {
+        "source": "niosh",
+        "place": "PubChem CID 807, Physical Description",
+        "text": "Violet solid with a sharp, characteristic odor."
+      },
+      {
+        "source": "hsdb",
+        "origin": "merck-index",
+        "place": "PubChem CID 807, Odor",
+        "text": "Irritating odor"
+      }
+    ]
+  },
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07", "GHS09"],
+      "statements": ["H332", "H312", "H400"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 053-001-00-3",
+          "text": "7553-56-2 Acute Tox. 4 * H332 GHS07 H332"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,97 @@
+{
+  "id": "manganese-ii-hydrolysis-1",
+  "equation": "Mn+2(aq) + H2O(l) = MnOH+(aq) + H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 1055 (source: NIST46.3)",
+          "text": "Mn+2 + H2O = MnOH+ + H+ log_k -10.597",
+          "value": -10.597,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 764",
+          "text": "Mn+2 + H2O = MnOH+ + H+ log_k -10.59",
+          "value": -10.59,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 598",
+          "text": "Mn+2 + H2O = MnOH+ + H+ -log_k -10.59",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -10.59,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 5615",
+          "text": "Mn+2 + H2O = MnOH+ + H+ -llnl_gamma 4 log_k -10.59",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -10.59,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4853",
+          "text": "Mn+2 - H+ + H2O = Mn(OH)+ log_k -10.59 #95CHI",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -10.59,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4838",
+          "text": "1.000Mn+2 + 1.000H2O = MnOH+ + 1.000H+ -llnl_gamma 4.1 log_k -10.613",
+          "value": -10.613,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 1056 (source: NIST46.3)",
+          "text": "Mn+2 + H2O = MnOH+ + H+ log_k -10.597 delta_h 55.81 kJ",
+          "value": 55.81,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 765",
+          "text": "Mn+2 + H2O = MnOH+ + H+ log_k -10.59 delta_h 14.4 kcal",
+          "value": 14.4,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 599",
+          "text": "Mn+2 + H2O = MnOH+ + H+ -log_k -10.59 -delta_h 14.4 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 14.4,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4839",
+          "text": "1.000Mn+2 + 1.000H2O = MnOH+ + 1.000H+ -llnl_gamma 4.1 log_k -10.613 delta_h 60.303 #kJ/mol #97asho/sas",
+          "value": 60.303,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

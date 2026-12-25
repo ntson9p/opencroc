@@ -1,0 +1,221 @@
+{
+  "id": "silver",
+  "names": {
+    "iupac": "silver",
+    "en": "Silver",
+    "vi": "Bạc",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Ag",
+  "cas": "7440-22-4",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, silver, volume",
+          "text": "10.272 0.0",
+          "value": 10.272,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 23954, Density",
+          "text": "10.5 at 68 °F (NTP, 1992)",
+          "value": 10.5,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23954, Density",
+          "text": "10.49 @ 15 °C",
+          "value": 10.49,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 23954, Density",
+          "text": "Relative density (water = 1): 10.5",
+          "value": 10.5,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 103, Ag",
+          "text": "10.5",
+          "note": "read from the scan. at 20 °C",
+          "value": 10.5,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 67, silver",
+          "text": "melting point 1234.9 K",
+          "value": 1234.9,
+          "unit": "K"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 23954, Melting Point",
+          "text": "1763.5 °F (NTP, 1992)",
+          "value": 1763.5,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 23954, Melting Point",
+          "text": "962 °C",
+          "value": 962,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 23954, Melting Point",
+          "text": "1761 °F",
+          "value": 1761,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23954, Melting Point",
+          "text": "960.5 °C",
+          "value": 960.5,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 53, fixed points",
+          "text": "960.5",
+          "note": "read from the scan",
+          "value": 960.5,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 30, silver, boiling point",
+          "text": "2436",
+          "note": "read from the scan",
+          "value": 2436,
+          "unit": "K"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 23954, Boiling Point",
+          "text": "4014 °F at 760 mmHg (NTP, 1992)",
+          "value": 4014,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 23954, Boiling Point",
+          "text": "2212 °C",
+          "value": 2212,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 23954, Boiling Point",
+          "text": "3632 °F",
+          "note": "exactly 2000 °C, so a rounded value",
+          "value": 3632,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23954, Boiling Point",
+          "text": "Approx 2000 °C",
+          "value": 2000,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Ag, boiling",
+          "text": "1950",
+          "note": "read from the scan. value of the 1920s, clearly different from later measurements",
+          "value": 1950,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, silver",
+          "text": "Ag cr 0 42.55",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, silver, enthalpy",
+          "text": "0.0",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 23954, Physical Description",
+          "text": "Silvery metallic solid. (NTP, 1992)",
+          "colour": "silver"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 23954, Physical Description",
+          "text": "Metal: White, lustrous solid.",
+          "note": "\"white\" of a shiny metal means the colour of silver",
+          "colour": "silver"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23954, Color/Form",
+          "text": "White metal, face-centered cubic structure",
+          "note": "as above",
+          "colour": "silver"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "A metal: it does not dissolve in water without a chemical reaction, so there is no number."
+    }
+  ],
+  "reviewedBy": []
+}

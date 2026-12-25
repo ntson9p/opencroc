@@ -1,0 +1,290 @@
+{
+  "id": "sodium-sulfate",
+  "names": {
+    "iupac": "sodium sulfate",
+    "en": "Sodium sulfate",
+    "vi": "Natri sunfat",
+    "alsoEn": ["anhydrous sodium sulfate"],
+    "alsoVi": ["Natri sunfat khan"]
+  },
+  "formula": "Na2SO4",
+  "cas": "7757-82-6",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, thenardite, volume",
+          "text": "53.33",
+          "value": 53.33,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 150, no. 2692, Na2SO4",
+          "text": "2.698",
+          "note": "read from the scan. No. 2691 on the same page, the mineral thenardite, has 2.69",
+          "value": 2.698,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24436, Density",
+          "text": "2.7",
+          "value": 2.7,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 24436, Density",
+          "text": "2.671",
+          "value": 2.671,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 295, thenardite",
+          "text": "Melting T 1155 K",
+          "value": 1155,
+          "unit": "K"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 150, no. 2692, Na2SO4",
+          "text": "884",
+          "note": "read from the scan",
+          "value": 884,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24436, Melting Point",
+          "text": "884 °C",
+          "value": 884,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24436, Melting Point",
+          "text": "884 °C",
+          "value": 884,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, thenardite",
+          "text": "-1387.8",
+          "note": "The bulletin cites a compilation of 1986 and the NBS tables, but the number differs from that of the NBS",
+          "value": -1387.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 31, Na2SO4",
+          "text": "-331.52",
+          "note": "read from the scan",
+          "value": -331.52,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 24436, Other Experimental Properties",
+          "text": "Heat of formation: -1385",
+          "value": -1385,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 201, Na2SO4",
+          "text": "1365.6",
+          "note": "read from the scan. Printed as heat given off, at 18 °C. All sulfates of this table from 1929 are about 20 kJ/mol per sulfate closer to zero than in newer tables",
+          "value": -1365.6,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, thenardite",
+          "text": "-1269.8",
+          "note": "The bulletin cites a compilation of 1986 and the NBS tables, but the number differs from that of the NBS",
+          "value": -1269.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 31, Na2SO4",
+          "text": "-303.59",
+          "note": "read from the scan",
+          "value": -303.59,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, thenardite",
+          "text": "149.6",
+          "note": "The bulletin cites a compilation of 1986 and the NBS tables. The number is that of the NBS",
+          "value": 149.6,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 31, Na2SO4",
+          "text": "35.75",
+          "note": "read from the scan",
+          "value": 35.75,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Na2SO4·10H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 236, Na2SO4",
+          "text": "M ± 1%, 20: 1.33",
+          "note": "read from the scan. The last point is the change to Na2SO4 without water",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 0.342],
+            [5, 0.428],
+            [10, 0.628],
+            [15, 0.92],
+            [20, 1.33],
+            [25, 1.96],
+            [30, 2.88],
+            [32.48, 3.5]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 667, sodium sulfate",
+          "text": "20: 19.4",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 5],
+            [5, 6.4],
+            [10, 9],
+            [15, 13.4],
+            [20, 19.4],
+            [25, 28],
+            [27.5, 34],
+            [30, 40.8],
+            [31, 44],
+            [32, 47.8]
+          ]
+        }
+      ]
+    },
+    {
+      "solid": "Na2SO4",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 236, Na2SO4",
+          "text": "M ± 1%, 50: 3.28",
+          "note": "read from the scan. Above 32.4 °C it dissolves less when it is hotter",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [32.48, 3.5],
+            [35, 3.45],
+            [40, 3.4],
+            [50, 3.28],
+            [60, 3.19],
+            [70, 3.11],
+            [80, 3.05],
+            [90, 3],
+            [100, 2.97]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 667, sodium sulfate",
+          "text": "50: 46.7",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [33, 50.6],
+            [35, 50.2],
+            [40, 48.8],
+            [50, 46.7],
+            [60, 45.3],
+            [80, 43.7],
+            [100, 42.5]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24436, Physical Description",
+          "text": "WHITE HYGROSCOPIC SOLID IN VARIOUS FORMS.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24436, Color/Form",
+          "text": "White orthorhombic crystals or powder",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "boiling",
+      "why": "No boiling point found in ICT 1, USGS 2131 and PubChem CID 24436. The safety card ICSC 0952 says that it decomposes on heating, without a temperature."
+    }
+  ],
+  "reviewedBy": []
+}

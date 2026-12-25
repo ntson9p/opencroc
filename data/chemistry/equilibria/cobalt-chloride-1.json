@@ -1,0 +1,77 @@
+{
+  "id": "cobalt-chloride-1",
+  "equation": "Co+2(aq) + Cl-(aq) = CoCl+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2143 (source: NIST46.4)",
+          "text": "Co+2 + Cl- = CoCl+ log_k 0.539",
+          "value": 0.539,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2788",
+          "text": "Co+2 + Cl- = CoCl+ -llnl_gamma 4 log_k 0.1547",
+          "value": 0.1547,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2954",
+          "text": "Co+2 + Cl- = CoCl+ log_k 0.57 #81TUR/WHI; Uncertainty to include available data.",
+          "value": 0.57,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2173",
+          "text": "1.000Cl- + 1.000Co+2 = CoCl+ -llnl_gamma 4.1 log_k 0.570",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 0.57,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2144 (source: NIST46.4)",
+          "text": "Co+2 + Cl- = CoCl+ log_k 0.539 delta_h 2 kJ",
+          "value": 2,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 2789",
+          "text": "Co+2 + Cl- = CoCl+ -llnl_gamma 4 log_k 0.1547 -delta_H 1.71962 kJ/mol # Calculated enthalpy of reaction CoCl+",
+          "value": 1.71962,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 2955",
+          "text": "Co+2 + Cl- = CoCl+ log_k 0.57 #81TUR/WHI; Uncertainty to include available data. delta_h -2.18 #kJ/mol",
+          "value": -2.18,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 2174",
+          "text": "1.000Cl- + 1.000Co+2 = CoCl+ -llnl_gamma 4.1 log_k 0.570 delta_h -2.167 #kJ/mol #Internal calculation",
+          "value": -2.167,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

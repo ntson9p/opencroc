@@ -1,0 +1,215 @@
+{
+  "id": "iron-iii-oxide",
+  "names": {
+    "iupac": "iron(III) oxide",
+    "en": "Iron(III) oxide",
+    "vi": "Sắt(III) oxit",
+    "alsoEn": [
+      "ferric oxide",
+      "hematite",
+      "haematite",
+      "red iron oxide"
+    ],
+    "alsoVi": [
+      "sắt oxit đỏ",
+      "quặng hematit"
+    ]
+  },
+  "formula": "Fe2O3",
+  "cas": "1309-37-1",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, hematite, volume",
+          "text": "30.27",
+          "value": 30.27,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 518696, Density",
+          "text": "5.24 g/cm³",
+          "value": 5.24,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 518696, Density",
+          "text": "5.24",
+          "value": 5.24,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 128, no. 1334, Fe2O3",
+          "text": "5.12",
+          "note": "read from the scan",
+          "value": 5.12,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 518696, Density",
+          "text": "5.25 g/cu cm",
+          "value": 5.25,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 141, row 1",
+          "text": "5.12-.30",
+          "note": "read from the scan. The book gives the range 5.12 to 5.30",
+          "value": 5.12,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 518696, Melting Point",
+          "text": "1565 °C",
+          "value": 1565,
+          "unit": "°C"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "page 192, hematite",
+          "text": "1895",
+          "note": "1622 °C. The K after the number is badly recognised in the file",
+          "value": 1895,
+          "unit": "K"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 518696, Melting Point",
+          "text": "2849 °F",
+          "note": "Entry for the red powder. The entry for the dust has 2664 °F",
+          "value": 2849,
+          "unit": "°F"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 518696, Melting Point",
+          "text": "2664 °F",
+          "note": "Entry for the dust and fume",
+          "value": 2664,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 518696, Melting Point",
+          "text": "1539 °C",
+          "value": 1539,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 141, row 1",
+          "text": "1541",
+          "note": "read from the scan",
+          "value": 1541,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 128, no. 1334, Fe2O3",
+          "text": "1560 d.",
+          "note": "read from the scan. It melts and gives off oxygen at the same time",
+          "value": 1560,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, hematite",
+          "text": "-826.2",
+          "value": -826.2,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Hematite, line 12700",
+          "text": "Enthalpy of formation: -197.72 kcal/mol",
+          "value": -197.72,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 74, table 41(1), Fe2O3",
+          "text": "-197.0",
+          "note": "read from the scan",
+          "value": -197,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 518696, Other Experimental Properties",
+          "text": "Standard molar enthalpy of formation: -824.2 kJ/mol",
+          "value": -824.2,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 518696, Physical Description",
+          "text": "REDDISH BROWN-TO-BLACK CRYSTALS OR POWDER.",
+          "colour": "red-brown"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 518696, Physical Description",
+          "text": "Reddish-brown solid.",
+          "colour": "red-brown"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 518696, Color/Form",
+          "text": "Reddish-brown hexagonal crystals",
+          "colour": "red-brown"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Insoluble in water (ICSC and NIOSH entries of PubChem CID 518696). No measured value in ICT 4 and Seidell 1919."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,308 @@
+{
+  "id": "barium-nitrate",
+  "names": {
+    "iupac": "barium nitrate",
+    "en": "Barium nitrate",
+    "vi": "Bari nitrat",
+    "alsoEn": ["nitrobarite"],
+    "alsoVi": []
+  },
+  "formula": "Ba(NO3)2",
+  "cas": "10022-31-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, nitrobarite, volume",
+          "text": "80.58",
+          "value": 80.58,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 147, no. 2531, Ba(NO3)2",
+          "text": "3.244",
+          "note": "read from the scan. At 23 °C",
+          "value": 3.244,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24798, Density",
+          "text": "3.24 at 73.4 °F (USCG, 1999)",
+          "value": 3.24,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 24798, Density",
+          "text": "3.24",
+          "value": 3.24,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24798, Density",
+          "text": "3.24 g/cm³",
+          "value": 3.24,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24798, Density",
+          "text": "3.24 g/cu cm",
+          "value": 3.24,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 147, no. 2531, Ba(NO3)2",
+          "text": "592",
+          "note": "read from the scan",
+          "value": 592,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24798, Melting Point",
+          "text": "1098 °F (USCG, 1999)",
+          "value": 1098,
+          "unit": "°F"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 24798, Melting Point",
+          "text": "1094 °F",
+          "value": 1094,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24798, Melting Point",
+          "text": "590 °C",
+          "value": 590,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24798, Melting Point",
+          "text": "590 °C",
+          "value": 590,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, nitrobarite",
+          "text": "-992.1",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": -992.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 89, Ba(NO3)2",
+          "text": "-237.11",
+          "note": "read from the scan",
+          "value": -237.11,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24798, Other Experimental Properties",
+          "text": "Heat of formation: -988 kJ/mol",
+          "value": -988,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 198, Ba(NO3)2",
+          "text": "997.2",
+          "note": "read from the scan. Printed as heat given off, at 18 °C",
+          "value": -997.2,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, nitrobarite",
+          "text": "-796.6",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": -796.6,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 89, Ba(NO3)2",
+          "text": "-190.42",
+          "note": "read from the scan",
+          "value": -190.42,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24798, Other Experimental Properties",
+          "text": "Gibbs energy of formation: -792.67 kJ/mol",
+          "value": -792.67,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, nitrobarite",
+          "text": "213.8",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": 213.8,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 89, Ba(NO3)2",
+          "text": "51.1",
+          "note": "read from the scan",
+          "value": 51.1,
+          "unit": "cal/(mol·K)"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24798, Other Experimental Properties",
+          "text": "molar entropy: 214.0",
+          "value": 214.0,
+          "unit": "J/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Ba(NO3)2",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 232, Ba(NO3)2",
+          "text": "M ± 2%, 20: 0.359",
+          "note": "read from the scan. Straight line from 60 to 100 °C",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 0.19],
+            [10, 0.262],
+            [20, 0.359],
+            [30, 0.445],
+            [40, 0.55],
+            [50, 0.66],
+            [60, 0.78],
+            [100, 1.32]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 115, barium nitrate",
+          "text": "20: 9.2",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 5],
+            [10, 7],
+            [20, 9.2],
+            [25, 10.4],
+            [30, 11.6],
+            [40, 14.2],
+            [50, 17.1],
+            [60, 20.3],
+            [80, 27],
+            [100, 34.2]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24798, Physical Description",
+          "text": "COLOURLESS-TO-WHITE CRYSTALS OR CRYSTALLINE POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 24798, Physical Description",
+          "text": "White, odorless solid.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24798, Color/Form",
+          "text": "White cubic crystals",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07"],
+      "statements": ["H332", "H302"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 056-002-00-7",
+          "text": "barium salts, with the exception",
+          "note": "Group entry for barium salts. It does not mention that the nitrate is also a strong oxidant (safety card ICSC 1480, UN class 5.1)"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "decomposition",
+      "why": "It decomposes soon after melting. The NIOSH guide says \"Decomposes\" without a temperature, only the Merck Index gives one: above 590 °C (PubChem CID 24798)."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,109 @@
+{
+  "id": "graphite",
+  "names": {
+    "iupac": "graphite",
+    "en": "Graphite",
+    "vi": "Than chì",
+    "alsoEn": ["carbon (graphite)", "plumbago"],
+    "alsoVi": ["graphit"]
+  },
+  "formula": "C",
+  "cas": "7782-42-5",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, graphite, volume",
+          "text": "5.74 5.298 0.0",
+          "value": 5.298,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 103, C, graphite",
+          "text": "2.255",
+          "note": "read from the scan. at 20 °C",
+          "value": 2.255,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "sublimation",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5462310, Melting Point",
+          "text": "6602 °F (Sublimes)",
+          "note": "At ordinary pressure graphite does not melt. ict-1 of 1926 still gives melting 3500 °C (page 103) and boiling 4200 °C (page 102); icsc has \">3500 °C\" and \">4000 °C\"",
+          "value": 6602,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5462310, Boiling Point",
+          "text": "Sublimes at 3642 °C",
+          "value": 3642,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, graphite",
+          "text": "C cr,graphite 0 5.74",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, graphite, enthalpy",
+          "text": "0.0",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 5462310, Physical Description",
+          "text": "Steel gray to black, greasy feeling, odorless solid.",
+          "note": "the list has no dark grey",
+          "colour": "grey"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5462310, Physical Description",
+          "text": "BLACK POWDER OR SOLID IN VARIOUS FORMS. ODOURLESS WHEN PURE.",
+          "note": "carbon in general, also soot and charcoal",
+          "colour": "black"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Does not dissolve: niosh \"Insoluble\", icsc \"none\". No source gives a number."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,201 @@
+{
+  "id": "oxygen",
+  "names": {
+    "iupac": "oxygen",
+    "en": "Oxygen",
+    "vi": "Oxi",
+    "alsoEn": ["dioxygen"],
+    "alsoVi": ["khí oxi", "ôxy"]
+  },
+  "formula": "O2",
+  "cas": "7782-44-7",
+  "roomState": "gas",
+  "values": [
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 100, oxygen",
+          "text": "Melting T 54.35 K",
+          "value": 54.35,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 977, Melting Point",
+          "text": "-218.4 °C",
+          "value": -218.4,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 977, Melting Point",
+          "text": "-361 °F (USCG, 1999)",
+          "value": -361,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 104, O",
+          "text": "-218.4",
+          "note": "read from the scan",
+          "value": -218.4,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 100, oxygen",
+          "text": "Boiling T 90.18 K",
+          "value": 90.18,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 977, Boiling Point",
+          "text": "-182.96 °C",
+          "value": -182.96,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 977, Boiling Point",
+          "text": "-183 °C",
+          "value": -183,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 977, Boiling Point",
+          "text": "-297.3 °F at 760 mmHg (USCG, 1999)",
+          "value": -297.3,
+          "unit": "°F"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 53, fixed points",
+          "text": "-183.00",
+          "note": "read from the scan",
+          "value": -183.0,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "gas",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, oxygen",
+          "text": "O 2 g 0 205.152",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, oxygen, enthalpy",
+          "text": "0.0",
+          "note": "read from the scan",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "O2",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 470, oxygen",
+          "text": "20: 0.00434",
+          "note": "read from the scan. total pressure 760 mm, with the water vapour. Pure oxygen, not air",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 0.00695],
+            [5, 0.00607],
+            [10, 0.00537],
+            [15, 0.0048],
+            [20, 0.00434],
+            [25, 0.00393],
+            [30, 0.00359],
+            [40, 0.00308],
+            [50, 0.00266],
+            [60, 0.00227],
+            [70, 0.00186],
+            [80, 0.00138],
+            [90, 0.00079],
+            [100, 0]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "gas",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 977, Color/Form",
+          "text": "Colorless gas",
+          "colour": "colourless"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 133",
+          "text": "Oxygen, like air, is, at ordinary temperatures, a colourless, tasteless, and odourless gas",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "odourless",
+      "vi": "không mùi"
+    },
+    "from": [
+      {
+        "source": "hsdb",
+        "origin": "merck-index",
+        "place": "PubChem CID 977, Odor",
+        "text": "Odorless"
+      },
+      {
+        "source": "mellor-1918",
+        "place": "page 133",
+        "text": "a colourless, tasteless, and odourless gas"
+      }
+    ]
+  },
+  "hazards": [
+    {
+      "applies": "gas",
+      "pictograms": ["GHS03", "GHS04"],
+      "statements": ["H270"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 008-001-00-8",
+          "text": "7782-44-7 Ox. Gas 1 H270 GHS03 H270"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

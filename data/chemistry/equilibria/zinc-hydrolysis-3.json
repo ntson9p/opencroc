@@ -1,0 +1,65 @@
+{
+  "id": "zinc-hydrolysis-3",
+  "equation": "Zn+2(aq) + 3 H2O(l) = Zn(OH)3-(aq) + 3 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 767 (source: NIST46.3)",
+          "text": "Zn+2 + 3 H2O = Zn(OH)3- + 3 H+ log_k -28.091",
+          "value": -28.091,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 954",
+          "text": "Zn+2 + 3 H2O = Zn(OH)3- + 3 H+ log_k -28.4",
+          "value": -28.4,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 798",
+          "text": "Zn+2 + 3 H2O = Zn(OH)3- + 3 H+ -log_k -28.4",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -28.4,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 9447",
+          "text": "3 H2O + Zn+2 = Zn(OH)3- + 3 H+ -llnl_gamma 4 log_k -28.8369",
+          "value": -28.8369,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4275",
+          "text": "1.000Zn+2 + 2.000H2O = HZnO2- + 3.000H+ -llnl_gamma 3.6 log_k -28.140",
+          "note": "The file writes HZnO2-, which is Zn(OH)3- without one H2O.",
+          "value": -28.14,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4276",
+          "text": "1.000Zn+2 + 2.000H2O = HZnO2- + 3.000H+ -llnl_gamma 3.6 log_k -28.140 delta_h 144.668 #kJ/mol #14aki/tag",
+          "note": "The file writes HZnO2-, which is Zn(OH)3- without one H2O.",
+          "value": 144.668,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

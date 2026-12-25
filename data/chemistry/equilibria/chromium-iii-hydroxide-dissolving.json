@@ -1,0 +1,34 @@
+{
+  "id": "chromium-iii-hydroxide-dissolving",
+  "equation": "Cr(OH)3(s) + 3 H+(aq) = Cr+3(aq) + 3 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Cr(OH)3(s), line 8616",
+          "text": "Cr(OH)3(s) Cr(OH)3 + 3.000H+ = 1.000Cr+3 + 3.000H2O log_k 9.353",
+          "note": "minteq.v4.dat has another reaction of the fresh precipitate: Cr(OH)3(am) + H+ = Cr(OH)2+ + H2O, log K -0.75.",
+          "value": 9.353,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Cr(OH)3(s), line 8617",
+          "text": "Cr(OH)3(s) Cr(OH)3 + 3.000H+ = 1.000Cr+3 + 3.000H2O log_k 9.353 delta_h -115.301 #kJ/mol #Internal calculation",
+          "value": -115.301,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

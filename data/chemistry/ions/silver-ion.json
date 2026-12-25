@@ -1,0 +1,104 @@
+{
+  "id": "silver-ion",
+  "names": {
+    "iupac": "silver(1+)",
+    "en": "Silver ion",
+    "vi": "Ion bạc",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Ag+",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Ag+ (aq)",
+          "text": "Ag+ aq 105.79",
+          "value": 105.79,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 37(1), printed page 29, Ag+, aq",
+          "text": "25.234 | 18.433 | 17.37",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 25.234,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Ag+ (aqueous ion), printed page 5",
+          "text": "73.45 | 105.8 | 77.1",
+          "origin": "codata-key",
+          "value": 77.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 37(1), printed page 29, Ag+, aq",
+          "text": "25.234 | 18.433 | 17.37",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 18.433,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "table of key values, Ag+ (aq)",
+          "text": "± 0.08 | 73.45",
+          "value": 73.45,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 37(1), printed page 29, Ag+, aq",
+          "text": "25.234 | 18.433 | 17.37",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 17.37,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 757",
+          "text": "Argentic-ion Ag+ is colorless",
+          "colour": "colourless"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 706",
+          "text": "Argention is colourless",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

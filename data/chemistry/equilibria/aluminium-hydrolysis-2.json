@@ -1,0 +1,103 @@
+{
+  "id": "aluminium-hydrolysis-2",
+  "equation": "Al+3(aq) + 2 H2O(l) = Al(OH)2+(aq) + 2 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 695 (source: NIST46.3)",
+          "text": "Al+3 + 2 H2O = Al(OH)2+ + 2 H+ log_k -10.094",
+          "value": -10.094,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 467",
+          "text": "Al+3 + 2 H2O = Al(OH)2+ + 2 H+ log_k -10.1",
+          "value": -10.1,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 642",
+          "text": "Al+3 + 2 H2O = Al(OH)2+ + 2 H+ -log_k -10.1",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -10.1,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 1714",
+          "text": "2 H2O + Al+3 = Al(OH)2+ + 2 H+ -llnl_gamma 4 log_k -10.5945",
+          "value": -10.5945,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1659",
+          "text": "Al+3 - 2 H+ + 2 H2O = Al(OH)2+ log_k -10.58",
+          "origin": "phreeqc-llnl",
+          "value": -10.58,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1384",
+          "text": "1.000Al+3 + 2.000H2O = Al(OH)2+ + 2.000H+ -llnl_gamma 4.1 log_k -10.592",
+          "origin": "phreeqc-llnl",
+          "value": -10.592,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 468",
+          "text": "Al+3 + 2 H2O = Al(OH)2+ + 2 H+ log_k -10.1 delta_h 26.9 kcal",
+          "value": 26.9,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 643",
+          "text": "Al+3 + 2 H2O = Al(OH)2+ + 2 H+ -log_k -10.1 -delta_h 26.9 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 26.9,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 1715",
+          "text": "2 H2O + Al+3 = Al(OH)2+ + 2 H+ -llnl_gamma 4 log_k -10.5945 -delta_H 98.2822 kJ/mol # Calculated enthalpy of reaction Al(OH)2+",
+          "value": 98.2822,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1660",
+          "text": "Al+3 - 2 H+ + 2 H2O = Al(OH)2+ log_k -10.58 delta_h 98.264 #kJ/mol",
+          "origin": "phreeqc-llnl",
+          "value": 98.264,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1385",
+          "text": "1.000Al+3 + 2.000H2O = Al(OH)2+ + 2.000H+ -llnl_gamma 4.1 log_k -10.592 delta_h 111.289 #kJ/mol #Internal calculation",
+          "value": 111.289,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

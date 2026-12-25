@@ -1,0 +1,255 @@
+{
+  "id": "hydrogen-chloride",
+  "names": {
+    "iupac": "hydrogen chloride",
+    "en": "Hydrogen chloride",
+    "vi": "Hiđro clorua",
+    "alsoEn": ["hydrochloric acid (in water)"],
+    "alsoVi": ["khí hiđro clorua", "axit clohiđric (dung dịch)"]
+  },
+  "formula": "HCl",
+  "cas": "7647-01-0",
+  "roomState": "gas",
+  "values": [
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 313, Melting Point",
+          "text": "-114.2 °C",
+          "value": -114.2,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 313, Melting Point",
+          "text": "-174 °F",
+          "value": -174,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 313, Melting Point",
+          "text": "-114.22 °C",
+          "value": -114.22,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 106, HCl",
+          "text": "-111",
+          "note": "read from the scan. older than the others, and 3 °C higher",
+          "value": -111,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 313, Boiling Point",
+          "text": "-85.1 °C",
+          "value": -85.1,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 313, Boiling Point",
+          "text": "-121 °F",
+          "value": -121,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 313, Boiling Point",
+          "text": "-85.05 °C at 760 mm Hg",
+          "value": -85.05,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 313, Boiling Point",
+          "text": "-123 °F at 760 mmHg (USCG, 1999)",
+          "value": -123,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "gas",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, HCl gas",
+          "text": "HCl g -92.31",
+          "value": -92.31,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 25, table 10(2), HCl gas",
+          "text": "-22.062",
+          "note": "read from the scan",
+          "value": -22.062,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "origin": "codata-key",
+          "place": "table 1, hydrogen chloride",
+          "text": "186.9 24789.70 -92.3",
+          "value": -92.3,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "HCl",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 314, hydrochloric acid",
+          "text": "30: 67.3",
+          "note": "read from the scan. Pressure 760 mm",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 82.31],
+            [4, 79.73],
+            [8, 78.03],
+            [12, 76.3],
+            [14, 74.92],
+            [18, 73.41],
+            [23, 71.03],
+            [30, 67.3],
+            [40, 63.3],
+            [50, 59.6],
+            [60, 56.1]
+          ]
+        },
+        {
+          "source": "ict-3",
+          "place": "page 258, hydrochloric acid",
+          "text": "0: 84.2",
+          "note": "read from the scan. Printed as grams of HCl for 100 g of water at 760 mm",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 84.2]]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 313, Solubility",
+          "text": "Solubility in water, g/100ml at 30 °C: 67 (moderate)",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[30, 67]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "seidell-1919",
+          "place": "PubChem CID 313, Solubility",
+          "text": "Solubility in water, 82.3 g/100 g water at 0 °C; 67.3 g/100 g water at 30 °C; 63.3 g/100 g water at 40 °C; 59.6 g/100 g water",
+          "note": "The Merck Index, with the same numbers as Seidell, so the origin is the same old measurement",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 82.3], [30, 67.3], [40, 63.3], [50, 59.6]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "gas",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 313, Color/Form",
+          "text": "Colorless gas",
+          "colour": "colourless"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 313, Physical Description",
+          "text": "COLOURLESS COMPRESSED LIQUEFIED GAS WITH PUNGENT ODOUR.",
+          "colour": "colourless"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 313, Physical Description",
+          "text": "Colorless to slightly yellow gas with a pungent, irritating odor.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "pungent, irritating",
+      "vi": "xốc, gây kích ứng"
+    },
+    "from": [
+      {
+        "source": "niosh",
+        "place": "PubChem CID 313, Physical Description",
+        "text": "Colorless to slightly yellow gas with a pungent, irritating odor."
+      },
+      {
+        "source": "icsc",
+        "place": "PubChem CID 313, Physical Description",
+        "text": "COLOURLESS COMPRESSED LIQUEFIED GAS WITH PUNGENT ODOUR."
+      }
+    ]
+  },
+  "hazards": [
+    {
+      "applies": "gas",
+      "pictograms": ["GHS04", "GHS06", "GHS05"],
+      "statements": ["H331", "H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 017-002-00-2",
+          "text": "7647-01-0 Press. Gas H331 GHS04 H331"
+        }
+      ]
+    },
+    {
+      "applies": "solution of at least 25%",
+      "pictograms": ["GHS05", "GHS07"],
+      "statements": ["H314", "H335"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 017-002-01-X",
+          "text": "hydrochloric acid … % 231-595-7 — Skin Corr. 1B H314 GHS05 H314"
+        }
+      ]
+    },
+    {
+      "applies": "solution of at least 10% and below 25%",
+      "pictograms": ["GHS07"],
+      "statements": ["H315", "H319", "H335"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 017-002-01-X",
+          "text": "hydrochloric acid … % 231-595-7 — Skin Corr. 1B H314 GHS05 H314",
+          "note": "Below 10% the table lists nothing"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

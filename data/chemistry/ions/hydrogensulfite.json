@@ -1,0 +1,76 @@
+{
+  "id": "hydrogensulfite",
+  "names": {
+    "iupac": "hydrogensulfite",
+    "en": "Hydrogensulfite ion",
+    "vi": "Ion hiđrosunfit",
+    "alsoEn": ["bisulfite ion"],
+    "alsoVi": ["ion bisunfit"]
+  },
+  "formula": "HSO3-",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(6), printed page 48, HSO3-, aq",
+          "text": "-149.67 | -126.15 | 33.4",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -149.67,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, H(SO3)-",
+          "text": "Enthalpy of formation: -627.392 kJ/mol",
+          "value": -627.392,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(6), printed page 48, HSO3-, aq",
+          "text": "-149.67 | -126.15 | 33.4",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -126.15,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(6), printed page 48, HSO3-, aq",
+          "text": "-149.67 | -126.15 | 33.4",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 33.4,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [],
+  "missing": [
+    {
+      "what": "looks",
+      "why": "Looked in the books of Smith (1922), Ostwald (1914) and Mellor (1918), three older textbooks of analysis and the PubChem entries of its common salts. None states the colour of the ion or of its solution."
+    }
+  ],
+  "reviewedBy": []
+}

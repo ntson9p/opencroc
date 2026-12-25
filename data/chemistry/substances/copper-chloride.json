@@ -1,0 +1,167 @@
+{
+  "id": "copper-chloride",
+  "names": {
+    "iupac": "copper(II) chloride",
+    "en": "Copper(II) chloride",
+    "vi": "Đồng(II) clorua",
+    "alsoEn": ["cupric chloride"]
+  },
+  "formula": "CuCl2",
+  "cas": "7447-39-4",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 122, CuCl2",
+          "text": "3.054",
+          "note": "read from the scan. The two sources differ by 11%. The Merck Index is newer, but may only confirm",
+          "value": 3.054,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24014, Density",
+          "text": "3.39 @ 25 °C/4 °C",
+          "value": 3.39,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 122, CuCl2",
+          "text": "498",
+          "note": "read from the scan. Merck Index (PubChem CID 24014): 498 °C is the melting point of a mixture of CuCl2 and CuCl, because the hot salt gives off chlorine",
+          "value": 498,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24014, Melting Point",
+          "text": "630 °C (extrapolated)",
+          "value": 630,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 14, table 36(2), CuCl2",
+          "text": "-52.6",
+          "note": "read from the scan",
+          "value": -52.6,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 187, CuCl2",
+          "text": "215.2",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed. Older than the first value, which later measurements changed",
+          "value": -215.2,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "CuCl2, enthalpy of formation",
+          "text": "Enthalpy of formation: -219.874 kJ/mol",
+          "value": -219.874,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "CuCl2·2H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 222, CuCl2",
+          "text": "20: 5.58",
+          "note": "read from the scan. The table gives ± 2%. Straight lines from −20 to 20 °C and from 25 to 70 °C",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[-20, 4.53], [20, 5.58], [25, 5.7], [70, 6.96], [90, 7.56]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 264, cupric chloride",
+          "text": "20: 43.5",
+          "note": "read from the scan",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [
+            [0, 41.4],
+            [10, 42.45],
+            [17, 43.06],
+            [20, 43.5],
+            [25, 44],
+            [30, 44.55],
+            [40, 45.6],
+            [50, 46.65],
+            [60, 47.7],
+            [80, 49.8],
+            [100, 51.9]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24014, Color/Form",
+          "text": "Yellow to brown, microcrystalline powder",
+          "colour": "brown"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24014, Color/Form",
+          "text": "Yellow-brown, monoclinic crystals",
+          "colour": "brown"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 661",
+          "text": "yellow-brown powder",
+          "colour": "brown"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 249",
+          "text": "a dark brown solid",
+          "colour": "brown"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "boiling",
+      "why": "It gives off chlorine when hot. The Merck Index says above 300 °C, the CRC Handbook 993 °C (both in PubChem CID 24014). They may only confirm, and we found no other source"
+    }
+  ],
+  "reviewedBy": []
+}

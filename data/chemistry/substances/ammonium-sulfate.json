@@ -1,0 +1,221 @@
+{
+  "id": "ammonium-sulfate",
+  "names": {
+    "iupac": "ammonium sulfate",
+    "en": "Ammonium sulfate",
+    "vi": "Amoni sunfat",
+    "alsoEn": ["mascagnite"],
+    "alsoVi": ["đạm một lá"]
+  },
+  "formula": "(NH4)2SO4",
+  "cas": "7783-20-2",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, mascagnite, volume",
+          "text": "74.68",
+          "value": 74.68,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 109, no. 174, (NH4)2SO4",
+          "text": "1.769",
+          "note": "read from the scan",
+          "value": 1.769,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 6097028, Density",
+          "text": "1.78 at 59 °F (USCG, 1999)",
+          "value": 1.78,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 6097028, Density",
+          "text": "1.77 g/cu cm",
+          "value": 1.77,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, mascagnite",
+          "text": "-1182.7",
+          "note": "The bulletin cites a compilation of 1986 and the NBS tables, but the number differs from that of the NBS",
+          "value": -1182.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 81, (NH4)2SO4",
+          "text": "-282.23",
+          "note": "read from the scan",
+          "value": -282.23,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 179, (NH4)2SO4",
+          "text": "1162.0",
+          "note": "read from the scan. Printed as heat given off, at 18 °C. All sulfates of this table from 1929 are about 20 kJ/mol per sulfate closer to zero than in newer tables",
+          "value": -1162.0,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, mascagnite",
+          "text": "-903.5",
+          "note": "The bulletin cites a compilation of 1986 and the NBS tables, but the number differs from that of the NBS",
+          "value": -903.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 81, (NH4)2SO4",
+          "text": "-215.56",
+          "note": "read from the scan",
+          "value": -215.56,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, mascagnite",
+          "text": "220.5",
+          "note": "The bulletin cites a compilation of 1986 and the NBS tables, but the number differs from that of the NBS",
+          "value": 220.5,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 81, (NH4)2SO4",
+          "text": "52.6",
+          "note": "read from the scan",
+          "value": 52.6,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "(NH4)2SO4",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 218, (NH4)2SO4",
+          "text": "M ± 1%, 20: 5.73",
+          "note": "read from the scan. The table says that the curve is straight between 40 and 70 °C",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 5.35],
+            [10, 5.53],
+            [20, 5.73],
+            [25, 5.82],
+            [30, 5.91],
+            [40, 6.15],
+            [70, 6.94],
+            [80, 7.24],
+            [100, 7.82]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 63, ammonium sulfate",
+          "text": "20: 75.4",
+          "note": "read from the scan. Mulder",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 70.6],
+            [5, 71.8],
+            [10, 73],
+            [15, 74.2],
+            [20, 75.4],
+            [25, 76.7],
+            [30, 78],
+            [40, 81],
+            [60, 88],
+            [80, 95.3],
+            [100, 103.3]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 6097028, Physical Description",
+          "text": "Ammonium sulfate is a white odorless solid.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 6097028, Color/Form",
+          "text": "Orthorhombic crystals or white granules",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 6097028, Color/Form",
+          "text": "White or brown orthorhombic crystals",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 6097028, Color/Form",
+          "text": "Brownish gray to white crystals according to degree of purity",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "decomposition",
+      "why": "The sources differ too much to give one number. OECD report: begins at about 150 °C in the open and gives off ammonia. CRC Handbook: 280 °C, Merck Index: above 280 °C (all in PubChem CID 6097028). ICT 1, page 109: 513 °C, the only one that may lead, but it does not fit the others."
+    }
+  ],
+  "reviewedBy": []
+}

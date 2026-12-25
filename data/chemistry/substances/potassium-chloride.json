@@ -1,0 +1,269 @@
+{
+  "id": "potassium-chloride",
+  "names": {
+    "iupac": "potassium chloride",
+    "en": "Potassium chloride",
+    "vi": "Kali clorua",
+    "alsoEn": ["sylvite", "muriate of potash"]
+  },
+  "formula": "KCl",
+  "cas": "7447-40-7",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, sylvite, volume",
+          "text": "37.52",
+          "value": 37.52,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 154, KCl",
+          "text": "1.988",
+          "note": "read from the scan",
+          "value": 1.988,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 4873, Density",
+          "text": "1.988 g/cu cm",
+          "value": 1.988,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 4873, Density",
+          "text": "1.984 (NTP, 1992)",
+          "value": 1.984,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 4873, Density",
+          "text": "1.98 g/cm³",
+          "value": 1.98,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 54, fixed points",
+          "text": "770.3",
+          "value": 770.3,
+          "unit": "°C"
+        },
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 804, table 93-2, KCl",
+          "text": "772",
+          "note": "read from the scan",
+          "value": 772,
+          "unit": "°C"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "page 252, sylvite",
+          "text": "Cubic crystals 298.15 to 1043 K, melting point",
+          "value": 1043,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 4873, Melting Point",
+          "text": "771 °C",
+          "value": 771,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 4873, Melting Point",
+          "text": "1418 °F (NTP, 1992)",
+          "value": 1418,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 4873, Melting Point",
+          "text": "770-773 °C",
+          "note": "Lower end of the range",
+          "value": 770,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "ict-3",
+          "place": "page 214, KCl",
+          "text": "1416",
+          "note": "read from the scan",
+          "value": 1416,
+          "unit": "°C"
+        },
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 804, table 93-2, KCl",
+          "text": "1407",
+          "note": "read from the scan. USGS Bulletin 2131, page 252, prints 1475 K and 1750 K for the same point, so we leave it out",
+          "value": 1407,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 4873, Boiling Point",
+          "text": "Sublimes at 2732 °F (NTP, 1992)",
+          "note": "Most books say that the melted salt boils",
+          "value": 2732,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, sylvite",
+          "text": "-436.5",
+          "value": -436.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 56, KCl",
+          "text": "-104.385",
+          "value": -104.385,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 4873, Boiling Point",
+          "text": "Enthalpy of formation = -436.7 kJ/mol",
+          "value": -436.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 203, KCl",
+          "text": "436.5",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -436.5,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "KCl",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 239, KCl",
+          "text": "20: 4.61",
+          "note": "read from the scan. The table gives ± 0.5%",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 3.76],
+            [10, 4.19],
+            [20, 4.61],
+            [25, 4.81],
+            [30, 5.01],
+            [40, 5.4],
+            [60, 6.15],
+            [80, 6.83],
+            [100, 7.51]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 516, potassium chloride",
+          "text": "20: 34.0",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 27.6],
+            [5, 29.3],
+            [10, 31.0],
+            [15, 32.4],
+            [20, 34.0],
+            [25, 35.5],
+            [30, 37.0],
+            [40, 40.0],
+            [50, 42.6],
+            [60, 45.5],
+            [70, 48.3],
+            [80, 51.1],
+            [90, 54.0],
+            [100, 56.7]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 4873, Solubility",
+          "text": "In water, 35.5 g/100 g water at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[25, 35.5]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 4873, Physical Description",
+          "text": "COLOURLESS HYGROSCOPIC CRYSTALS.",
+          "colour": "colourless"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 4873, Physical Description",
+          "text": "Potassium chloride appears as white colorless cubic crystals.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 4873, Color/Form",
+          "text": "White crystals or crystalline powder",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

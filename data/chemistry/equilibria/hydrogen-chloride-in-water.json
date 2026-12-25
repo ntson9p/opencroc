@@ -1,0 +1,65 @@
+{
+  "id": "hydrogen-chloride-in-water",
+  "equation": "HCl(g) = H+(aq) + Cl-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, HCl(g), line 18264",
+          "text": "HCl(g) HCl = Cl- + H+ log_k 6.3055",
+          "value": 6.3055,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, HCl(g), line 14318",
+          "text": "HCl(g) HCl = H+ + Cl- log_k 6.29",
+          "origin": "codata-key",
+          "value": 6.29,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, HCl(g), line 12358",
+          "text": "HCl(g) HCl = 1.000Cl- + 1.000H+ log_k 6.299",
+          "origin": "codata-key",
+          "value": 6.299,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, HCl(g), line 18265",
+          "text": "HCl(g) HCl = Cl- + H+ log_k 6.3055 -delta_H -74.7697 kJ/mol # Calculated enthalpy of reaction HCl(g)",
+          "value": -74.7697,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, HCl(g), line 14319",
+          "text": "HCl(g) HCl = H+ + Cl- log_k 6.29 delta_h -74.77 #kJ/mol",
+          "origin": "codata-key",
+          "value": -74.77,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, HCl(g), line 12359",
+          "text": "HCl(g) HCl = 1.000Cl- + 1.000H+ log_k 6.299 delta_h -74.770 #kJ/mol #89cox/wag",
+          "origin": "codata-key",
+          "value": -74.77,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

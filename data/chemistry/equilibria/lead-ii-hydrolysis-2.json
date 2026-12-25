@@ -1,0 +1,63 @@
+{
+  "id": "lead-ii-hydrolysis-2",
+  "equation": "Pb+2(aq) + 2 H2O(l) = Pb(OH)2(aq) + 2 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 615 (source: NIST46.3)",
+          "text": "Pb+2 + 2 H2O = Pb(OH)2 + 2 H+ log_k -17.094",
+          "value": -17.094,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1122",
+          "text": "Pb+2 + 2 H2O = Pb(OH)2 + 2 H+ log_k -17.12",
+          "value": -17.12,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 912",
+          "text": "Pb+2 + 2 H2O = Pb(OH)2 + 2 H+ -log_k -17.12",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -17.12,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 6509",
+          "text": "2 H2O + Pb+2 = Pb(OH)2 + 2 H+ -llnl_gamma 3 log_k -17.0902",
+          "value": -17.0902,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5854",
+          "text": "Pb+2 - 2 H+ + 2 H2O = Pb(OH)2 log_k -16.95 #99LOT/OCH; Uncertainty to include available data.",
+          "value": -16.95,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 5855",
+          "text": "Pb+2 - 2 H+ + 2 H2O = Pb(OH)2 log_k -16.95 #99LOT/OCH; Uncertainty to include available data. delta_h 97.824 #kJ/mol",
+          "value": 97.824,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

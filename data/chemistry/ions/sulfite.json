@@ -1,0 +1,101 @@
+{
+  "id": "sulfite",
+  "names": {
+    "iupac": "sulfite",
+    "en": "Sulfite ion",
+    "vi": "Ion sunfit",
+    "alsoEn": ["sulfate(IV) ion"],
+    "alsoVi": []
+  },
+  "formula": "SO3-2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, SO3-2 (aqueous ion), printed page 18",
+          "text": "-29.0 | -635.5 | -486.5",
+          "origin": "nbs",
+          "value": -635.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(5), printed page 47, SO3-2, aq",
+          "text": "-151.9 | -116.3 | -7.",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -151.9,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, SO3-2",
+          "text": "Enthalpy of formation: -631.060 kJ/mol 85GOL/PAR",
+          "note": "4 kJ/mol from the older tables. The file names a source of 1985.",
+          "value": -631.06,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, SO3-2 (aqueous ion), printed page 18",
+          "text": "-29.0 | -635.5 | -486.5",
+          "origin": "nbs",
+          "value": -486.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(5), printed page 47, SO3-2, aq",
+          "text": "-151.9 | -116.3 | -7.",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -116.3,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, SO3-2 (aqueous ion), printed page 18",
+          "text": "-29.0 | -635.5 | -486.5",
+          "origin": "nbs",
+          "value": -29.0,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(5), printed page 47, SO3-2, aq",
+          "text": "-151.9 | -116.3 | -7.",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -7,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [],
+  "missing": [
+    {
+      "what": "looks",
+      "why": "Looked in the books of Smith (1922), Ostwald (1914) and Mellor (1918), three older textbooks of analysis and the PubChem entries of its common salts. None states the colour of the ion or of its solution."
+    }
+  ],
+  "reviewedBy": []
+}

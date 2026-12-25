@@ -1,0 +1,192 @@
+{
+  "id": "zinc",
+  "names": {
+    "iupac": "zinc",
+    "en": "Zinc",
+    "vi": "Kẽm",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Zn",
+  "cas": "7440-66-6",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, zinc, volume",
+          "text": "41.63 9.162 0.0",
+          "value": 9.162,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 23994, Density",
+          "text": "7.133 g/cu cm at 25 °C",
+          "value": 7.133,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 23994, Density",
+          "text": "7.1 g/cm³",
+          "value": 7.1,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 105, Zn",
+          "text": "7.140",
+          "note": "read from the scan. at 20 °C",
+          "value": 7.14,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 117, zinc",
+          "text": "melting point 692.7 K",
+          "value": 692.7,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 23994, Melting Point",
+          "text": "419.53 °C",
+          "value": 419.53,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 23994, Melting Point",
+          "text": "419 °C",
+          "value": 419,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 53, fixed points",
+          "text": "419.45",
+          "note": "read from the scan",
+          "value": 419.45,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 117, zinc",
+          "text": "boiling point 1180.2 K",
+          "note": "the table on the same page prints 1080.2, a slip of the printer",
+          "value": 1180.2,
+          "unit": "K"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 23994, Boiling Point",
+          "text": "907 °C",
+          "value": 907,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 102, Zn, boiling",
+          "text": "907",
+          "note": "read from the scan",
+          "value": 907,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, zinc",
+          "text": "Zn cr 0 41.63",
+          "note": "zero by definition: this is the usual state of the element",
+          "value": 0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, zinc, enthalpy",
+          "text": "0.0",
+          "value": 0,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23994, Color/Form",
+          "text": "Bluish-white, lustrous metal; distorted hexagonal close-packed structure",
+          "note": "the list has no bluish white of a shiny metal",
+          "colour": "silver"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 23994, Physical Description",
+          "text": "GREY-TO-BLUE POWDER.",
+          "colour": "grey"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "powder or dust (stabilised)",
+      "pictograms": ["GHS09"],
+      "statements": ["H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 030-001-01-9",
+          "text": "7440-66-6 Aquatic Acute 1 H400 GHS09 H410"
+        }
+      ]
+    },
+    {
+      "applies": "powder or dust that ignites by itself in air (pyrophoric)",
+      "pictograms": ["GHS02", "GHS09"],
+      "statements": ["H260", "H250", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 030-001-00-1",
+          "text": "7440-66-6 Water-react. 1 H260 GHS02 H260"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "A metal: it does not dissolve in water without a chemical reaction, so there is no number."
+    }
+  ],
+  "reviewedBy": []
+}

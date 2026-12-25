@@ -1,0 +1,146 @@
+{
+  "id": "citric-acid-monohydrate",
+  "names": {
+    "iupac": "2-hydroxypropane-1,2,3-tricarboxylic acid monohydrate",
+    "en": "Citric acid monohydrate",
+    "vi": "Axit xitric ngậm 1 nước",
+    "alsoVi": ["axit citric ngậm 1 nước"]
+  },
+  "formula": "C6H8O7·H2O",
+  "cas": "5949-29-1",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 20,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 200, citric acid",
+          "text": "1.542",
+          "note": "read from the scan. Printed under the formula without water, but all others give this number for the monohydrate",
+          "value": 1.542,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 311, Density",
+          "text": "Density: 1.542 g/cu cm /Citric acid monohydrate/",
+          "value": 1.542,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 311, Density",
+          "text": "1.54 at 68 °F (USCG, 1999)",
+          "note": "The page does not say which form",
+          "value": 1.54,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 22230, Density",
+          "text": "1.5 g/cm³",
+          "value": 1.5,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 22230, Melting Point",
+          "text": "135 °C",
+          "note": "The crystals lose their water while they are heated, so books differ",
+          "value": 135,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 311, Other Experimental Properties",
+          "text": "density = 1.542; melting point at about 100 °C",
+          "value": 100,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 22230, Decomposition",
+          "text": "175 °C",
+          "value": 175,
+          "unit": "°C"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "C6H8O7·H2O",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 254, citric acid",
+          "text": "25: 67.5",
+          "note": "read from the scan. Counted with the crystal water, as the table says",
+          "unit": "g/100 g solution",
+          "counts": "crystals",
+          "points": [[25, 67.5]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 311, Solubility",
+          "text": "Solubility in water: 54.0% w/w at 10 °C; 59.2% at 20 °C; 64.3% at 30 °C",
+          "note": "Counted without crystal water. It goes on with 68.6% at 40 °C, 73.5% at 60 °C, 78.8% at 80 °C and 84.0% at 100 °C, where the solid has no water",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[10, 54.0], [20, 59.2], [30, 64.3]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 22230, Physical Description",
+          "text": "SLIGHTLY DELIQUESCENT WHITE CRYSTALS.",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07"],
+      "statements": ["H319", "H335"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 607-750-00-3",
+          "text": "citric acid 201-069-1 77-92-9 Eye Irrit. 2 H319",
+          "note": "The law says that entries for salts cover the forms with and without crystal water. It is written for salts, but this acid is the same case"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "formationEnthalpy",
+      "why": "We looked in NBS Technical Note 270, USGS Bulletin 2131, ICT volume 5 (which has only the heat of burning) and PubChem."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,83 @@
+{
+  "id": "barium-carbonate-dissolving",
+  "equation": "BaCO3(s) = Ba+2(aq) + CO3-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Witherite 145, line 2293",
+          "text": "Witherite 145 BaCO3 = Ba+2 + CO3-2 log_k -8.562",
+          "value": -8.562,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Witherite, line 1004",
+          "text": "Witherite BaCO3 = Ba+2 + CO3-2 -log_k -8.562",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -8.562,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Witherite, line 11721",
+          "text": "Witherite BaCO3 = Ba+2 + CO3-2 log_k -8.57",
+          "value": -8.57,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Witherite, line 14088",
+          "text": "Witherite Ba(CO3) = Ba+2 + CO3-2 log_k -8.56 #86BUS/PLU",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -8.56,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Witherite 145, line 2294",
+          "text": "Witherite 145 BaCO3 = Ba+2 + CO3-2 log_k -8.562 delta_h 0.703 kcal",
+          "value": 0.703,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Witherite, line 1005",
+          "text": "Witherite BaCO3 = Ba+2 + CO3-2 -log_k -8.562 -delta_h 0.703 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 0.703,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Witherite, line 11722",
+          "text": "Witherite BaCO3 = Ba+2 + CO3-2 log_k -8.57 delta_h 4 kJ",
+          "value": 4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Witherite, line 14089",
+          "text": "Witherite Ba(CO3) = Ba+2 + CO3-2 log_k -8.56 #86BUS/PLU delta_h 2.941 #kJ/mol 86BUS/PLU",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 2.941,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

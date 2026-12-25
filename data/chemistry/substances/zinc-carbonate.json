@@ -1,0 +1,170 @@
+{
+  "id": "zinc-carbonate",
+  "names": {
+    "iupac": "zinc carbonate",
+    "en": "Zinc carbonate",
+    "vi": "Kẽm cacbonat",
+    "alsoEn": [
+      "smithsonite",
+      "calamine (mineral)"
+    ],
+    "alsoVi": [
+      "quặng smithsonit"
+    ]
+  },
+  "formula": "ZnCO3",
+  "cas": "3486-35-9",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, smithsonite, volume",
+          "text": "28.28",
+          "value": 28.28,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 119, no. 794, ZnCO3",
+          "text": "4.44",
+          "note": "read from the scan",
+          "value": 4.44,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 19005, Density",
+          "text": "4.398 at 68 °F",
+          "note": "At 20 °C",
+          "value": 4.398,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 19005, Density",
+          "text": "4.4 g/cu cm",
+          "value": 4.4,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 119, no. 794, ZnCO3",
+          "text": "d. 300",
+          "note": "read from the scan",
+          "value": 300,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 19005, Melting Point",
+          "text": "Loses CO2 at 572 °F",
+          "value": 572,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, smithsonite",
+          "text": "-817.0",
+          "value": -817,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 244, table 33(12), ZnCO3",
+          "text": "-194.26",
+          "note": "read from the scan",
+          "value": -194.26,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "origin": "nbs",
+          "place": "PHASES, Smithsonite, line 15649",
+          "text": "Enthalpy of formation: -194.26 kcal/mol",
+          "note": "The same number as in the NBS tables",
+          "value": -194.26,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "ZnCO3",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 749, zinc carbonate",
+          "text": "0.206 at 25",
+          "note": "read from the scan. Ageno and Valla",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [
+            [
+              25,
+              0.206
+            ]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 19005, Solubility",
+          "text": "0.001 G/100 G OF WATER AT 15 °C",
+          "note": "Twenty times less than the value of Seidell 1919. The source does not say how it was measured",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              15,
+              0.001
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 19005, Color/Form",
+          "text": "WHITE RHOMBIC CRYSTALS",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 19005, Color/Form",
+          "text": "WHITE, CRYSTALLINE POWDER",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

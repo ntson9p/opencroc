@@ -1,0 +1,79 @@
+{
+  "id": "iron-ii-carbonate-crystal-dissolving",
+  "equation": "FeCO3(s) = Fe+2(aq) + CO3-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Siderite 94, line 2142",
+          "text": "Siderite 94 FeCO3 = Fe+2 + CO3-2 log_k -10.89",
+          "value": -10.89,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Siderite, line 988",
+          "text": "Siderite FeCO3 = Fe+2 + CO3-2 -log_k -10.89",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -10.89,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Siderite, line 11669",
+          "text": "Siderite FeCO3 = Fe+2 + CO3-2 log_k -10.24",
+          "value": -10.24,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Siderite, line 13143",
+          "text": "Siderite Fe(CO3) = Fe+2 + CO3-2 log_k -10.68",
+          "value": -10.68,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Siderite 94, line 2143",
+          "text": "Siderite 94 FeCO3 = Fe+2 + CO3-2 log_k -10.89 delta_h -2.48 kcal",
+          "value": -2.48,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Siderite, line 989",
+          "text": "Siderite FeCO3 = Fe+2 + CO3-2 -log_k -10.89 -delta_h -2.48 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -2.48,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Siderite, line 11670",
+          "text": "Siderite FeCO3 = Fe+2 + CO3-2 log_k -10.24 delta_h -16 kJ",
+          "value": -16,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Siderite, line 13144",
+          "text": "Siderite Fe(CO3) = Fe+2 + CO3-2 log_k -10.68 delta_h -12.916 #kJ/mol",
+          "value": -12.916,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

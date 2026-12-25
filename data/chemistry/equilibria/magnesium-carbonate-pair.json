@@ -1,0 +1,96 @@
+{
+  "id": "magnesium-carbonate-pair",
+  "equation": "Mg+2(aq) + CO3-2(aq) = MgCO3(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4809 (source: NIST46.3)",
+          "text": "Mg+2 + CO3-2 = MgCO3 log_k 2.92",
+          "value": 2.92,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 417",
+          "text": "Mg+2 + CO3-2 = MgCO3 log_k 2.98",
+          "value": 2.98,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 404",
+          "text": "Mg+2 + CO3-2 = MgCO3 -log_k 2.98",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 2.98,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4608",
+          "text": "Mg+2 + CO3-2 = Mg(CO3) log_k 2.98 #97SVE/SHO",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 2.98,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "SOLUTION_SPECIES, line 186",
+          "text": "Mg+2 + CO3-2 = MgCO3 log_k 2.928",
+          "origin": "phreeqc-wateq4f",
+          "value": 2.928,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 4810 (source: NIST46.3)",
+          "text": "Mg+2 + CO3-2 = MgCO3 log_k 2.92 delta_h 12 kJ",
+          "value": 12,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 418",
+          "text": "Mg+2 + CO3-2 = MgCO3 log_k 2.98 delta_h 2.713 kcal",
+          "value": 2.713,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 405",
+          "text": "Mg+2 + CO3-2 = MgCO3 -log_k 2.98 -delta_h 2.713 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 2.713,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4609",
+          "text": "Mg+2 + CO3-2 = Mg(CO3) log_k 2.98 #97SVE/SHO delta_h 8.81 #kJ/mol",
+          "value": 8.81,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "SOLUTION_SPECIES, line 187",
+          "text": "Mg+2 + CO3-2 = MgCO3 log_k 2.928 delta_h 2.535 kcal",
+          "value": 2.535,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

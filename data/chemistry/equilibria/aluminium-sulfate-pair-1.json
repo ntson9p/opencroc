@@ -1,0 +1,104 @@
+{
+  "id": "aluminium-sulfate-pair-1",
+  "equation": "Al+3(aq) + SO4-2(aq) = AlSO4+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2993 (source: NIST46.3)",
+          "text": "Al+3 + SO4-2 = AlSO4+ log_k 3.89",
+          "value": 3.89,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 510",
+          "text": "Al+3 + SO4-2 = AlSO4+ log_k 3.5",
+          "value": 3.5,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 657",
+          "text": "Al+3 + SO4-2 = AlSO4+ -log_k 3.5",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 3.5,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 1806",
+          "text": "SO4-2 + Al+3 = AlSO4+ -llnl_gamma 4 log_k 3.01",
+          "value": 3.01,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1709",
+          "text": "Al+3 + SO4-2 = Al(SO4)+ log_k 3.17 #01TAG/SCH",
+          "value": 3.17,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1480",
+          "text": "1.000Al+3 + 1.000SO4-2 = AlSO4+ -llnl_gamma 4.1 log_k 3.170",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 3.17,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2994 (source: NIST46.3)",
+          "text": "Al+3 + SO4-2 = AlSO4+ log_k 3.89 delta_h 28 kJ",
+          "value": 28,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 511",
+          "text": "Al+3 + SO4-2 = AlSO4+ log_k 3.5 delta_h 2.29 kcal",
+          "value": 2.29,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 658",
+          "text": "Al+3 + SO4-2 = AlSO4+ -log_k 3.5 -delta_h 2.29 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 2.29,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1710",
+          "text": "Al+3 + SO4-2 = Al(SO4)+ log_k 3.17 #01TAG/SCH delta_h 18.869 #kJ/mol",
+          "value": 18.869,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1481",
+          "text": "1.000Al+3 + 1.000SO4-2 = AlSO4+ -llnl_gamma 4.1 log_k 3.170 delta_h 18.869 #kJ/mol #Internal calculation",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 18.869,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

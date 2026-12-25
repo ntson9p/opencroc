@@ -1,0 +1,306 @@
+{
+  "id": "potassium-nitrate",
+  "names": {
+    "iupac": "potassium nitrate",
+    "en": "Potassium nitrate",
+    "vi": "Kali nitrat",
+    "alsoEn": ["saltpetre", "saltpeter", "niter"],
+    "alsoVi": ["diêm tiêu"]
+  },
+  "formula": "KNO3",
+  "cas": "7757-79-1",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, niter, volume",
+          "text": "48.04",
+          "value": 48.04,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 155, no. 2959, KNO3",
+          "text": "2.11",
+          "note": "read from the scan. At 10.6 °C",
+          "value": 2.11,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24434, Density",
+          "text": "2.109 (USCG, 1999)",
+          "value": 2.109,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24434, Density",
+          "text": "2.1 g/cm³",
+          "value": 2.1,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24434, Density",
+          "text": "2.1 at 25 °C",
+          "value": 2.1,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 278, niter",
+          "text": "Melting T 610 K",
+          "value": 610,
+          "unit": "K"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 155, no. 2959, KNO3",
+          "text": "333",
+          "note": "read from the scan",
+          "value": 333,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24434, Melting Point",
+          "text": "633.2 °F (USCG, 1999)",
+          "value": 633.2,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24434, Melting Point",
+          "text": "333-334 °C",
+          "value": 333,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24434, Melting Point",
+          "text": "337 °C",
+          "value": 337,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24434, Decomposition",
+          "text": "400 °C",
+          "note": "The liquid gives off oxygen. The sources differ about where this begins",
+          "value": 400,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24434, Boiling Point",
+          "text": "752 °F at 760 mmHg (decomposes)",
+          "value": 752,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24434, Boiling Point",
+          "text": "400 °C (decomp)",
+          "value": 400,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 24434, Other Experimental Properties",
+          "text": "pure molten potassium nitrate is stable up to about 530 °C",
+          "note": "For the pure liquid in air",
+          "value": 530,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, niter",
+          "text": "-494.5",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": -494.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 64, KNO3",
+          "text": "-118.22",
+          "note": "read from the scan",
+          "value": -118.22,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 204, KNO3",
+          "text": "497.1",
+          "note": "read from the scan. Printed as heat given off, at 18 °C",
+          "value": -497.1,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, niter",
+          "text": "-394.6",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": -394.6,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 64, KNO3",
+          "text": "-94.39",
+          "note": "read from the scan",
+          "value": -94.39,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, niter",
+          "text": "133.1",
+          "note": "The bulletin cites the NBS tables of 1982",
+          "value": 133.1,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 64, KNO3",
+          "text": "31.80",
+          "note": "read from the scan",
+          "value": 31.8,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "KNO3",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 240, KNO3",
+          "text": "M ± 2%, 20: 3.08",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 1.3],
+            [10, 2.08],
+            [20, 3.08],
+            [25, 3.74],
+            [30, 4.47],
+            [40, 6.22],
+            [50, 8.42],
+            [60, 10.89],
+            [70, 13.72],
+            [80, 16.78],
+            [90, 20.4],
+            [100, 24.5]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 542, potassium nitrate",
+          "text": "20: 31.6",
+          "note": "read from the scan. Average of several authors",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 13.3],
+            [10, 20.9],
+            [20, 31.6],
+            [25, 37.3],
+            [30, 45.8],
+            [40, 63.9],
+            [50, 85.5],
+            [60, 110],
+            [70, 138],
+            [80, 169],
+            [90, 202],
+            [100, 246]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24434, Physical Description",
+          "text": "COLOURLESS-TO-WHITE CRYSTALLINE POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24434, Color/Form",
+          "text": "Colorless, rhombic or trigonal crystals",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24434, Color/Form",
+          "text": "White granular or crystalline powder",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "hazards",
+      "why": "Annex VI of the EU regulation lists neither the CAS number nor this group of nitrates. The safety card ICSC 0184 calls it a strong oxidant (UN class 5.1) but gives no hazard statements. An empty list would wrongly suggest that it is harmless."
+    }
+  ],
+  "reviewedBy": []
+}

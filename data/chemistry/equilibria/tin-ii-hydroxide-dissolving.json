@@ -1,0 +1,34 @@
+{
+  "id": "tin-ii-hydroxide-dissolving",
+  "equation": "Sn(OH)2(s) + 2 H+(aq) = Sn+2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Sn(OH)2, line 15663",
+          "text": "Sn(OH)2 Sn(OH)2 + 2 H+ = Sn+2 + 2 H2O log_k 1.84",
+          "note": "minteq.v4.dat has another reaction of the same solid: Sn(OH)2(s) = Sn(OH)2(aq), log K -5.4309.",
+          "value": 1.84,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Sn(OH)2, line 15664",
+          "text": "Sn(OH)2 Sn(OH)2 + 2 H+ = Sn+2 + 2 H2O log_k 1.84 -delta_H -19.6891 kJ/mol # Calculated enthalpy of reaction Sn(OH)2",
+          "value": -19.6891,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

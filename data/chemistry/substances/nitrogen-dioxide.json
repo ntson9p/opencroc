@@ -1,0 +1,209 @@
+{
+  "id": "nitrogen-dioxide",
+  "names": {
+    "iupac": "nitrogen dioxide",
+    "en": "Nitrogen dioxide",
+    "vi": "Nitơ đioxit",
+    "alsoEn": [],
+    "alsoVi": ["khí nitơ đioxit"]
+  },
+  "formula": "NO2",
+  "cas": "10102-44-0",
+  "roomState": "gas",
+  "values": [
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 192, nitrogen dioxide, melting point",
+          "text": "261.90",
+          "note": "read from the scan. The solid consists of N2O4",
+          "value": 261.9,
+          "unit": "K"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 3032552, Melting Point",
+          "text": "-11.2 °C",
+          "value": -11.2,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 3032552, Melting Point",
+          "text": "15 °F",
+          "value": 15,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 3032552, Melting Point",
+          "text": "-9.3 °C",
+          "value": -9.3,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 107, NO2",
+          "text": "-9.3",
+          "note": "read from the scan",
+          "value": -9.3,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "usgs-1452",
+          "place": "page 192, nitrogen dioxide, boiling point",
+          "text": "294.25",
+          "note": "read from the scan",
+          "value": 294.25,
+          "unit": "K"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 3032552, Boiling Point",
+          "text": "21.2 °C",
+          "value": 21.2,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 3032552, Boiling Point",
+          "text": "21.15 °C",
+          "value": 21.15,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 3032552, Boiling Point",
+          "text": "70 °F",
+          "value": 70,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "gas",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "janaf",
+          "place": "table 1, nitrogen dioxide",
+          "text": "240.1 24789.70 33.1",
+          "note": "For NO2 alone. The gas also contains N2O4; nbs-270-3 (page 62) gives 2.19 kcal/mol for N2O4 gas and -4.66 for the liquid",
+          "value": 33.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 61, table 18(1), NO2 gas",
+          "text": "7.93",
+          "note": "read from the scan",
+          "value": 7.93,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "gas",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "Yellowish-brown liquid or reddish-brown gas (above 70 °F) with a pungent, acrid odor.",
+          "colour": "red-brown"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "REDDISH-BROWN GAS OR BROWN OR YELLOW LIQUID WITH PUNGENT ODOUR.",
+          "colour": "red-brown"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 3032552, Color/Form",
+          "text": "Brown gas; equilibrium with N2O4",
+          "colour": "brown"
+        }
+      ]
+    },
+    {
+      "state": "liquid",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "Yellowish-brown liquid or reddish-brown gas (above 70 °F)",
+          "colour": "brown"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 3032552, Color/Form",
+          "text": "brown liquid below 21.1 °C",
+          "colour": "brown"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "REDDISH-BROWN GAS OR BROWN OR YELLOW LIQUID WITH PUNGENT ODOUR.",
+          "colour": "brown"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "pungent, acrid",
+      "vi": "hắc, xốc"
+    },
+    "from": [
+      {
+        "source": "niosh",
+        "place": "PubChem CID 3032552, Physical Description",
+        "text": "with a pungent, acrid odor."
+      },
+      {
+        "source": "hsdb",
+        "origin": "merck-index",
+        "place": "PubChem CID 3032552, Odor",
+        "text": "Irritating odor"
+      }
+    ]
+  },
+  "hazards": [
+    {
+      "applies": "gas",
+      "pictograms": ["GHS04", "GHS03", "GHS06", "GHS05"],
+      "statements": ["H270", "H330", "H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 007-002-00-0",
+          "text": "10102-44-0 [1] Press. Gas H270 GHS04 H270",
+          "note": "Also H335 from 0.5 % on. The entry includes N2O4"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Reacts with water (icsc \"reaction\", niosh \"Reacts\"), so there is no solubility."
+    }
+  ],
+  "reviewedBy": []
+}

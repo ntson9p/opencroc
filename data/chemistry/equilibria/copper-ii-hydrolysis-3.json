@@ -1,0 +1,72 @@
+{
+  "id": "copper-ii-hydrolysis-3",
+  "equation": "Cu+2(aq) + 3 H2O(l) = Cu(OH)3-(aq) + 3 H+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 855 (source: NIST46.3)",
+          "text": "Cu+2 + 3 H2O = Cu(OH)3- + 3 H+ log_k -26.879",
+          "value": -26.879,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 894",
+          "text": "Cu+2 + 3 H2O = Cu(OH)3- + 3 H+ log_k -26.9",
+          "value": -26.9,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 779",
+          "text": "Cu+2 + 3 H2O = Cu(OH)3- + 3 H+ -log_k -26.9",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -26.9,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3236",
+          "text": "Cu+2 - 3 H+ + 3 H2O = Cu(OH)3- log_k -26.63 #36DOW/JOH in 97PLY/WAN",
+          "value": -26.63,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3718",
+          "text": "1.000Cu+2 + 2.000H2O = HCuO2- + 3.000H+ -llnl_gamma 3.6 log_k -26.602",
+          "note": "The file writes HCuO2-, which is Cu(OH)3- without one H2O.",
+          "value": -26.602,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 3237",
+          "text": "Cu+2 - 3 H+ + 3 H2O = Cu(OH)3- log_k -26.63 #36DOW/JOH in 97PLY/WAN delta_h 114.482 #kJ/mol",
+          "value": 114.482,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 3719",
+          "text": "1.000Cu+2 + 2.000H2O = HCuO2- + 3.000H+ -llnl_gamma 3.6 log_k -26.602 delta_h 139.438 #kJ/mol #Internal calculation",
+          "note": "The file writes HCuO2-, which is Cu(OH)3- without one H2O.",
+          "value": 139.438,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

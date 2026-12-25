@@ -1,0 +1,127 @@
+{
+  "id": "ammonium-iron-ii-sulfate-hexahydrate",
+  "names": {
+    "iupac": "ammonium iron(II) sulfate hexahydrate",
+    "en": "Ammonium iron(II) sulfate hexahydrate",
+    "vi": "Amoni sắt(II) sunfat ngậm 6 nước",
+    "alsoEn": [
+      "Mohr's salt",
+      "ferrous ammonium sulfate"
+    ],
+    "alsoVi": [
+      "muối Mohr",
+      "phèn sắt(II) amoni"
+    ]
+  },
+  "formula": "(NH4)2Fe(SO4)2·6H2O",
+  "cas": "7783-85-9",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 128, no. 1368, (NH4)2SO4·FeSO4·6H2O",
+          "text": "1.864",
+          "note": "read from the scan",
+          "value": 1.864,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 141, row 18",
+          "text": "1.865",
+          "note": "read from the scan",
+          "value": 1.865,
+          "unit": "g/cm3"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "(NH4)2Fe(SO4)2·6H2O",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 67, ammonium iron sulfate",
+          "text": "15: 20.0",
+          "note": "read from the scan. Tobler. For 25 °C the same page also has 35.1 (Locke)",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              12.5
+            ],
+            [
+              15,
+              20.0
+            ],
+            [
+              25,
+              25.0
+            ],
+            [
+              40,
+              33.0
+            ],
+            [
+              50,
+              40
+            ],
+            [
+              70,
+              52
+            ]
+          ]
+        },
+        {
+          "source": "ict-4",
+          "place": "page 225, (NH4)2Fe(SO4)2",
+          "text": "25: 1.05",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [
+              25,
+              1.05
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 140, row 18",
+          "text": "monocl., bl.-grn.",
+          "note": "read from the scan",
+          "colour": "blue-green"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "melting",
+      "why": "ICT 1 (page 128, no. 1368) has no melting point, the CRC Handbook of 1926 only says that it decomposes. PubChem has no entry for it that we may use."
+    },
+    {
+      "what": "formationEnthalpy",
+      "why": "Not in NBS Technical Note 270-4 (iron tables, pages 74 to 83), USGS 2131 and llnl.dat."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,61 @@
+{
+  "id": "magnesium-hydrogencarbonate-pair",
+  "equation": "Mg+2(aq) + HCO3-(aq) = MgHCO3+(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 423",
+          "text": "Mg+2 + HCO3- = MgHCO3+ log_k 1.07",
+          "value": 1.07,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 5461",
+          "text": "Mg+2 + HCO3- = MgHCO3+ -llnl_gamma 4 log_k 1.0357",
+          "value": 1.0357,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4672",
+          "text": "1.000HCO3- + 1.000Mg+2 = Mg(HCO3)+ -llnl_gamma 4.1 log_k 1.038",
+          "value": 1.038,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 424",
+          "text": "Mg+2 + HCO3- = MgHCO3+ log_k 1.07 delta_h 0.79 kcal",
+          "value": 0.79,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 5462",
+          "text": "Mg+2 + HCO3- = MgHCO3+ -llnl_gamma 4 log_k 1.0357 -delta_H 2.15476 kJ/mol # Calculated enthalpy of reaction MgHCO3+",
+          "value": 2.15476,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4673",
+          "text": "1.000HCO3- + 1.000Mg+2 = Mg(HCO3)+ -llnl_gamma 4.1 log_k 1.038 delta_h 1.841 #kJ/mol #Internal calculation",
+          "value": 1.841,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

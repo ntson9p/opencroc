@@ -1,0 +1,86 @@
+{
+  "id": "thiosulfate",
+  "names": {
+    "iupac": "thiosulfate",
+    "en": "Thiosulfate ion",
+    "vi": "Ion thiosunfat",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "S2O3-2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(5), printed page 47, S2O3-2, aq",
+          "text": "-155.9",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -155.9,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "nbs-circular-500",
+          "place": "table 14-4, printed page 38, S2O3-2, aq",
+          "text": "-154. | -127.2 | 93.24 | 29.",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -154,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "place": "table 14-4, printed page 38, S2O3-2, aq",
+          "text": "-154. | -127.2 | 93.24 | 29.",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -127.2,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "place": "table 14-4, printed page 38, S2O3-2, aq",
+          "text": "-154. | -127.2 | 93.24 | 29.",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 29,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 6096946, Physical Description",
+          "text": "Ammonium thiosulfate solution (60% or less) appears as an odorless colorless liquid. (USCG, 1999)",
+          "note": "A solution of the ammonium salt.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,109 @@
+{
+  "id": "magnesium-sulfate-pair",
+  "equation": "Mg+2(aq) + SO4-2(aq) = MgSO4(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3233 (source: NIST46.3)",
+          "text": "Mg+2 + SO4-2 = MgSO4 log_k 2.26",
+          "value": 2.26,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 430",
+          "text": "Mg+2 + SO4-2 = MgSO4 log_k 2.37",
+          "value": 2.37,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 417",
+          "text": "Mg+2 + SO4-2 = MgSO4 -log_k 2.42; -delta_h 19.0",
+          "value": 2.42,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 5489",
+          "text": "SO4-2 + Mg+2 = MgSO4 -llnl_gamma 3 log_k 2.4117",
+          "value": 2.4117,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4759",
+          "text": "Mg+2 + SO4-2 = Mg(SO4) log_k 2.23 #76SMI/MAR",
+          "value": 2.23,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4770",
+          "text": "1.000Mg+2 + 1.000SO4-2 = MgSO4 -llnl_gamma 3.4 log_k 2.230",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 2.23,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3234 (source: NIST46.3)",
+          "text": "Mg+2 + SO4-2 = MgSO4 log_k 2.26 delta_h 5.8 kJ",
+          "value": 5.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 431",
+          "text": "Mg+2 + SO4-2 = MgSO4 log_k 2.37 delta_h 4.55 kcal",
+          "value": 4.55,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 417",
+          "text": "Mg+2 + SO4-2 = MgSO4 -log_k 2.42; -delta_h 19.0",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source. No unit is printed; PHREEQC then means kJ/mol.",
+          "value": 19,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 5490",
+          "text": "SO4-2 + Mg+2 = MgSO4 -llnl_gamma 3 log_k 2.4117 -delta_H 19.6051 kJ/mol # Calculated enthalpy of reaction MgSO4",
+          "value": 19.6051,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 4760",
+          "text": "Mg+2 + SO4-2 = Mg(SO4) log_k 2.23 #76SMI/MAR delta_h 5.858 #kJ/mol 76SMI/MAR",
+          "value": 5.858,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 4771",
+          "text": "1.000Mg+2 + 1.000SO4-2 = MgSO4 -llnl_gamma 3.4 log_k 2.230 delta_h 5.860 #kJ/mol #76smi/mar",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": 5.86,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

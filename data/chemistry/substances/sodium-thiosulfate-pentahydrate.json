@@ -1,0 +1,301 @@
+{
+  "id": "sodium-thiosulfate-pentahydrate",
+  "names": {
+    "iupac": "sodium thiosulfate pentahydrate",
+    "en": "Sodium thiosulfate pentahydrate",
+    "vi": "Natri thiosunfat ngậm 5 nước",
+    "alsoEn": [
+      "sodium thiosulphate",
+      "hypo"
+    ],
+    "alsoVi": [
+      "hypo",
+      "Natri thiosunfat",
+      "Natri thiosunfat pentahiđrat"
+    ]
+  },
+  "formula": "Na2S2O3·5H2O",
+  "cas": "10102-17-7",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 150, no. 2696, Na2S2O3·5H2O",
+          "text": "1.685",
+          "note": "read from the scan",
+          "value": 1.685,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24477, Density",
+          "text": "1.7 g/cm³",
+          "value": 1.7,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 195, row 35",
+          "text": "1.729",
+          "note": "read from the scan. At 17 °C",
+          "value": 1.729,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 798, table 92-3, Na2S2O3·5H2O",
+          "text": "48.5",
+          "note": "read from the scan",
+          "value": 48.5,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 150, no. 2696, Na2S2O3·5H2O",
+          "text": "d. 48.0",
+          "note": "read from the scan. It dissolves in its own crystal water, which looks like melting",
+          "value": 48,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24477, Melting Point",
+          "text": "48.5 °C",
+          "value": 48.5,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 195, row 35",
+          "text": "48",
+          "note": "read from the scan",
+          "value": 48,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 32, table 99, Na2S2O3·5H2O",
+          "text": "-623.31",
+          "note": "read from the scan. The older NBS Circular 500 has -621.89",
+          "value": -623.31,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Na2S2O3·5H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 236, Na2S2O3",
+          "text": "20: 4.43",
+          "note": "read from the scan. The last point is the change into the dihydrate",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              3.2
+            ],
+            [
+              10,
+              3.77
+            ],
+            [
+              20,
+              4.43
+            ],
+            [
+              30,
+              5.24
+            ],
+            [
+              40,
+              6.5
+            ],
+            [
+              45,
+              7.7
+            ],
+            [
+              48.2,
+              10.1
+            ]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 674, sodium thiosulfate",
+          "text": "20: 70.07",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              50.15
+            ],
+            [
+              10,
+              59.66
+            ],
+            [
+              20,
+              70.07
+            ],
+            [
+              25,
+              75.9
+            ],
+            [
+              35,
+              91.24
+            ],
+            [
+              45,
+              123.87
+            ]
+          ]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24477, Solubility",
+          "text": "Solubility in water, g/100ml at 20 °C: 20.9",
+          "note": "It contradicts both tables, which have about 70. Probably a mistake on the card",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [
+            [
+              20,
+              20.9
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "solid": "Na2S2O3·2H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 236, Na2S2O3",
+          "text": "60: 12.14",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [
+              48.2,
+              10.1
+            ],
+            [
+              50,
+              10.39
+            ],
+            [
+              60,
+              12.14
+            ],
+            [
+              65,
+              13.45
+            ]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 674, sodium thiosulfate",
+          "text": "60: 191.30",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              50,
+              165.11
+            ],
+            [
+              60,
+              191.3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "solid": "Na2S2O3",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 236, Na2S2O3",
+          "text": "80: 14.60",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [
+              70,
+              14.12
+            ],
+            [
+              80,
+              14.6
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24477, Physical Description",
+          "text": "COLOURLESS CRYSTALS.",
+          "colour": "colourless"
+        },
+        {
+          "source": "usp-1916",
+          "place": "page 400",
+          "text": "colorless, transparent, monoclinic prisms",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24477, Color/Form",
+          "text": "COLORLESS MONOCLINIC CRYSTALS",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

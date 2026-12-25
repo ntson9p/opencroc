@@ -1,0 +1,162 @@
+{
+  "id": "carbon-dioxide",
+  "names": {
+    "iupac": "carbon dioxide",
+    "en": "Carbon dioxide",
+    "vi": "Cacbon đioxit",
+    "alsoEn": ["dry ice (solid)"],
+    "alsoVi": ["khí cacbonic", "đá khô (thể rắn)"]
+  },
+  "formula": "CO2",
+  "cas": "124-38-9",
+  "roomState": "gas",
+  "values": [
+    {
+      "property": "sublimation",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 53, fixed points",
+          "text": "-78.51",
+          "note": "read from the scan",
+          "value": -78.51,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 280, Boiling Point",
+          "text": "-78.464 °C (sublimes)",
+          "value": -78.464,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 280, Melting Point",
+          "text": "-109 °F (Sublimes)",
+          "value": -109,
+          "unit": "°F"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 280, Melting Point",
+          "text": "-109.3 °F (USCG, 1999)",
+          "value": -109.3,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "gas",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "codata-key",
+          "place": "key values, CO2 gas",
+          "text": "CO 2 g -393.51",
+          "value": -393.51,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "origin": "janaf",
+          "place": "table 1, carbon dioxide",
+          "text": "213.8 24789.70 -393.5",
+          "value": -393.5,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "CO2",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 227, carbon dioxide",
+          "text": "20: 0.169",
+          "note": "read from the scan. total pressure 760 mm, with the water vapour. hsdb also has 2.9X10+3 mg/L at 25 °C (Yalkowsky), twice as much; icsc 2 g/l without a temperature; niosh the rounded 0.2 %",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 0.335],
+            [5, 0.277],
+            [10, 0.231],
+            [15, 0.197],
+            [20, 0.169],
+            [25, 0.145],
+            [30, 0.126],
+            [40, 0.097],
+            [50, 0.076],
+            [60, 0.058]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 280, Solubility",
+          "text": "Solubility in water: 0.704X10-3 mole fraction of CO2 in the liquid phase at 25 °C",
+          "note": "0.172 g in 100 g of water. That fits the first table at 20 °C, not at 25 °C",
+          "unit": "mole fraction",
+          "counts": "dry",
+          "points": [[25, 0.000704]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "gas",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 280, Color/Form",
+          "text": "Colorless gas",
+          "colour": "colourless"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 280, Physical Description",
+          "text": "Colorless, odorless gas.",
+          "colour": "colourless"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 280, Physical Description",
+          "text": "ODOURLESS COLOURLESS COMPRESSED LIQUEFIED GAS.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "odourless",
+      "vi": "không mùi"
+    },
+    "from": [
+      {
+        "source": "niosh",
+        "place": "PubChem CID 280, Physical Description",
+        "text": "Colorless, odorless gas."
+      },
+      {
+        "source": "icsc",
+        "place": "PubChem CID 280, Physical Description",
+        "text": "ODOURLESS COLOURLESS COMPRESSED LIQUEFIED GAS."
+      },
+      {
+        "source": "hsdb",
+        "origin": "kirk-othmer",
+        "place": "PubChem CID 280, Odor",
+        "text": "Faintly pungent odor"
+      }
+    ]
+  },
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

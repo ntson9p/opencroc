@@ -1,0 +1,121 @@
+{
+  "id": "nickel-ii",
+  "names": {
+    "iupac": "nickel(2+)",
+    "en": "Nickel(II) ion",
+    "vi": "Ion niken(II)",
+    "alsoEn": ["nickelous ion"],
+    "alsoVi": []
+  },
+  "formula": "Ni+2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Ni+2 (aqueous ion), printed page 8",
+          "text": "-128.9 | -54.0 | -45.6",
+          "origin": "nbs",
+          "value": -54.0,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 39(1), printed page 43, Ni+2, aq",
+          "text": "-12.9 | -10.9 | -30.8",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -12.9,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, Ni+2",
+          "text": "Enthalpy of formation: -55.012 kJ/mol 05GAM/BUG",
+          "value": -55.012,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Ni+2 (aqueous ion), printed page 8",
+          "text": "-128.9 | -54.0 | -45.6",
+          "origin": "nbs",
+          "value": -45.6,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 39(1), printed page 43, Ni+2, aq",
+          "text": "-12.9 | -10.9 | -30.8",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -10.9,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, Ni+2 (aqueous ion), printed page 8",
+          "text": "-128.9 | -54.0 | -45.6",
+          "origin": "nbs",
+          "value": -128.9,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-4",
+          "place": "table 39(1), printed page 43, Ni+2, aq",
+          "text": "-12.9 | -10.9 | -30.8",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -30.8,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "page 903",
+          "text": "the nickelous ion Ni++ green",
+          "colour": "green"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 648",
+          "text": "which is of a fine green colour",
+          "note": "About \"nickelion\", the nickel ion.",
+          "colour": "green"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "Fe··, Ni··, Cr···, MnO4″ are green",
+          "note": "Words read from the scan.",
+          "colour": "green"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

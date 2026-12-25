@@ -1,0 +1,163 @@
+{
+  "id": "magnesium-carbonate",
+  "names": {
+    "iupac": "magnesium carbonate",
+    "en": "Magnesium carbonate",
+    "vi": "Magie cacbonat",
+    "alsoEn": [
+      "magnesite",
+      "magnesia alba"
+    ],
+    "alsoVi": [
+      "quặng magiezit"
+    ]
+  },
+  "formula": "MgCO3",
+  "cas": "546-93-0",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, magnesite, volume",
+          "text": "28.02",
+          "value": 28.02,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 141, no. 2163, MgCO3, magnesite",
+          "text": "3.037",
+          "note": "read from the scan",
+          "value": 3.037,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 11029, Density",
+          "text": "2.96",
+          "value": 2.96,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 11029, Density",
+          "text": "Relative density (water = 1): 2.95",
+          "value": 2.95,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 11029, Density",
+          "text": "3.0",
+          "value": 3,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 11029, Decomposition",
+          "text": "350 °C",
+          "value": 350,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 11029, Melting Point",
+          "text": "662 °F (Decomposes)",
+          "note": "The CRC Handbook in the same entry of PubChem prints a melting point of 990 °C instead",
+          "value": 662,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, magnesite",
+          "text": "-1113.3",
+          "value": -1113.3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Magnesite, line 13444",
+          "text": "Enthalpy of formation: -265.63 kcal/mol",
+          "value": -265.63,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 11029, Other Experimental Properties",
+          "text": "Heat of Formation = -1096 kJ/mol",
+          "value": -1096,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "MgCO3",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 11029, Solubility",
+          "text": "Solubility in water, g/100ml at 20 °C: 0.01",
+          "note": "The CRC Handbook in the same entry of PubChem has 0.0106 g in 100 cm3 of cold water",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [
+            [
+              20,
+              0.01
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 11029, Physical Description",
+          "text": "WHITE POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 11029, Physical Description",
+          "text": "White, odorless, crystalline powder.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 11029, Color/Form",
+          "text": "Light, bulky, white powder",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

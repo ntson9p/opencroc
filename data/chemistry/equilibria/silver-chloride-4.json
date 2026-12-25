@@ -1,0 +1,79 @@
+{
+  "id": "silver-chloride-4",
+  "equation": "Ag+(aq) + 4 Cl-(aq) = AgCl4-3(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 1220",
+          "text": "Ag+ + 4 Cl- = AgCl4-3 log_k 5.51",
+          "value": 5.51,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 2119",
+          "text": "Ag+ + 4 Cl- = AgCl4-3 log_k 5.51",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 5.51,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 1682",
+          "text": "4 Cl- + Ag+ = AgCl4-3 -llnl_gamma 4 log_k 3.805",
+          "value": 3.805,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1529",
+          "text": "Ag+ + 4 Cl- = AgCl4-3 log_k 5.51 #91BAL/NOR; Uncertainty to include available data.",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 5.51,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1335",
+          "text": "1.000Ag+ + 4.000Cl- = AgCl4-3 -llnl_gamma 6.7 log_k 3.855",
+          "value": 3.855,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 1683",
+          "text": "4 Cl- + Ag+ = AgCl4-3 -llnl_gamma 4 log_k 3.805 -delta_H -32.4804 kJ/mol # Calculated enthalpy of reaction AgCl4-3",
+          "value": -32.4804,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "SOLUTION_SPECIES, line 1530",
+          "text": "Ag+ + 4 Cl- = AgCl4-3 log_k 5.51 #91BAL/NOR; Uncertainty to include available data. delta_h -26.099 #kJ/mol",
+          "value": -26.099,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 1336",
+          "text": "1.000Ag+ + 4.000Cl- = AgCl4-3 -llnl_gamma 6.7 log_k 3.855 delta_h -67.726 #kJ/mol #97sve/sho",
+          "value": -67.726,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

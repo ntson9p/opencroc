@@ -1,0 +1,108 @@
+{
+  "id": "sulfide",
+  "names": {
+    "iupac": "sulfide",
+    "en": "Sulfide ion",
+    "vi": "Ion sunfua",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "S-2",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, S-2 (aqueous ion), printed page 9",
+          "text": "-14.6 | 33.1 | 85.8",
+          "origin": "nbs",
+          "value": 33.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(1), printed page 43, S-2, aq",
+          "text": "7.9 | 20.5 | -3.5",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 7.9,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, S-2",
+          "text": "Enthalpy of formation: +56.978 kJ/mol",
+          "note": "Belongs to a newer view: this file gives log K = -17.1 for HS- = S-2 + H+, the older tables about -12.9.",
+          "value": 56.978,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "solution species, S-2",
+          "text": "Enthalpy of formation: 32.928 kJ/mol",
+          "value": 32.928,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, S-2 (aqueous ion), printed page 9",
+          "text": "-14.6 | 33.1 | 85.8",
+          "origin": "nbs",
+          "value": 85.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(1), printed page 43, S-2, aq",
+          "text": "7.9 | 20.5 | -3.5",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": 20.5,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, S-2 (aqueous ion), printed page 9",
+          "text": "-14.6 | 33.1 | 85.8",
+          "origin": "nbs",
+          "value": -14.6,
+          "unit": "J/(mol·K)"
+        },
+        {
+          "source": "nbs-270-3",
+          "place": "table 14(1), printed page 43, S-2, aq",
+          "text": "7.9 | 20.5 | -3.5",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -3.5,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [],
+  "missing": [
+    {
+      "what": "looks",
+      "why": "Looked in the books of Smith (1922), Ostwald (1914) and Mellor (1918), three older textbooks of analysis and the PubChem entries of its common salts. None states the colour of the ion or of its solution."
+    }
+  ],
+  "reviewedBy": []
+}

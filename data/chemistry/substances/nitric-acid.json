@@ -1,0 +1,251 @@
+{
+  "id": "nitric-acid",
+  "names": {
+    "iupac": "nitric acid",
+    "en": "Nitric acid",
+    "vi": "Axit nitric",
+    "alsoEn": ["aqua fortis"]
+  },
+  "formula": "HNO3",
+  "cas": "7697-37-2",
+  "roomState": "liquid",
+  "values": [
+    {
+      "property": "density",
+      "state": "liquid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 944, Density",
+          "text": "(77 °F): 1.50",
+          "value": 1.5,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 108, HNO3",
+          "text": "1.502",
+          "note": "read from the scan",
+          "value": 1.502,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 944, Density",
+          "text": "1.5129 g/cu cm at 20 °C",
+          "value": 1.5129,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 944, Density",
+          "text": "Relative density (water = 1): 1.4",
+          "note": "Probably acid of 68%, which has 1.41 (Merck Index in PubChem CID 944)",
+          "value": 1.4,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 563, HNO3",
+          "text": "-41.60",
+          "note": "read from the scan",
+          "value": -41.6,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 108, HNO3",
+          "text": "-42",
+          "note": "read from the scan",
+          "value": -42,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 944, Melting Point",
+          "text": "-41.6 °C",
+          "value": -41.6,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 944, Melting Point",
+          "text": "-44 °F",
+          "value": -44,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 944, Melting Point",
+          "text": "-41.6 °C",
+          "value": -41.6,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "niosh",
+          "place": "PubChem CID 944, Boiling Point",
+          "text": "181 °F",
+          "value": 181,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 944, Boiling Point",
+          "text": "83 °C",
+          "value": 83,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 944, Boiling Point",
+          "text": "121 °C",
+          "note": "Acid of 68%, not pure acid: it boils at 120.5 °C (Merck Index in PubChem CID 944)",
+          "value": 121,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "liquid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 64, table 18(4), HNO3 liquid",
+          "text": "-41.61",
+          "note": "read from the scan",
+          "value": -41.61,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 944, Other Experimental Properties",
+          "text": "Heat of formation at 25 °C: -174.10 kJ/mol",
+          "value": -174.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 179, HNO3 liquid",
+          "text": "177.3",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed. Older than the first value, which later measurements changed",
+          "value": -177.3,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "liquid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 944, Physical Description",
+          "text": "COLOURLESS-TO-YELLOW LIQUID WITH PUNGENT ODOUR.",
+          "note": "Light turns it yellow, because nitrogen dioxide forms",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 944, Color/Form",
+          "text": "Transparent, colorless, or yellowish, fuming, hygroscopic, corrosive liquid",
+          "colour": "colourless"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 944, Physical Description",
+          "text": "Colorless, yellow, or red, fuming liquid with an acrid, suffocating odor.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "smell": {
+    "words": {
+      "en": "sharp, choking",
+      "vi": "hắc, gây ngạt thở"
+    },
+    "from": [
+      {
+        "source": "niosh",
+        "place": "PubChem CID 944, Physical Description",
+        "text": "fuming liquid with an acrid, suffocating odor"
+      },
+      {
+        "source": "hsdb",
+        "origin": "merck-index",
+        "place": "PubChem CID 944, Odor",
+        "text": "Characteristic choking odor"
+      }
+    ]
+  },
+  "hazards": [
+    {
+      "applies": "liquid",
+      "pictograms": ["GHS03", "GHS06", "GHS05"],
+      "statements": ["H272", "H330", "H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 007-004-00-1",
+          "text": "nitric acid …% [C > 70 %] 231-714-2 7697-37-2 Ox. Liq. 2 H272",
+          "note": "More than 70% acid. Also EUH071: attacks the airways"
+        }
+      ]
+    },
+    {
+      "applies": "solution of at most 70%",
+      "pictograms": ["GHS03", "GHS06", "GHS05"],
+      "statements": ["H272", "H331", "H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 007-030-00-3",
+          "text": "nitric acid …% [C ≤ 70 %] 231-714-2 7697-37-2. Ox. Liq. 3 H272",
+          "note": "H272 (feeds fire) only from 65%. Also EUH071: attacks the airways"
+        }
+      ]
+    },
+    {
+      "applies": "solution of at least 5%",
+      "pictograms": ["GHS05"],
+      "statements": ["H314"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 007-030-00-3",
+          "text": "Skin Corr. 1B; H314: 5 % ≤ C < 20 %",
+          "note": "From 20% in the stronger class 1A. Whether H331 still applies must be calculated from the limit for vapour (2.65 mg/L), which we did not do"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "It mixes with water in every proportion, so there is no saturated solution (ICSC: \"miscible\", PubChem CID 944)"
+    }
+  ],
+  "reviewedBy": []
+}

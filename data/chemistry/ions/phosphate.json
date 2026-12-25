@@ -1,0 +1,112 @@
+{
+  "id": "phosphate",
+  "names": {
+    "iupac": "phosphate",
+    "en": "Phosphate ion",
+    "vi": "Ion photphat",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "PO4-3",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 19(2), printed page 85, PO4-3, aq",
+          "text": "-305.3 | -243.5 | -53.",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -305.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "solution species, PO4-3",
+          "text": "Enthalpy of formation: -1284.400 kJ/mol 89COX/WAG",
+          "origin": "codata-key",
+          "note": "The file names CODATA 1989 as its source. The CODATA table on the web does not list this ion.",
+          "value": -1284.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, PO4-3 (aqueous ion), printed page 18",
+          "text": "-222.0 | -1259.6 | -1001.6",
+          "origin": "nbs",
+          "note": "17.8 kJ/mol from the older table of the same office, although the book names the tables of that office as its source.",
+          "value": -1259.6,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 19(2), printed page 85, PO4-3, aq",
+          "text": "-305.3 | -243.5 | -53.",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -243.5,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, PO4-3 (aqueous ion), printed page 18",
+          "text": "-222.0 | -1259.6 | -1001.6",
+          "origin": "nbs",
+          "note": "Belongs to the enthalpy -1259.6 kJ/mol, which differs from the other sources.",
+          "value": -1001.6,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "aqueous",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "place": "table 19(2), printed page 85, PO4-3, aq",
+          "text": "-305.3 | -243.5 | -53.",
+          "origin": "nbs",
+          "note": "Value read from the scan.",
+          "value": -53,
+          "unit": "cal/(mol·K)"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, PO4-3 (aqueous ion), printed page 18",
+          "text": "-222.0 | -1259.6 | -1001.6",
+          "origin": "nbs",
+          "value": -222.0,
+          "unit": "J/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "aqueous",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "page 469",
+          "text": "The colourless ions include Cl′, I′, Br′; CyS′, NO3′; PO4‴; ClO3′; K·; Na·; Ca··; Mg··; Fe···; Pb··; SO4″; etc.",
+          "note": "Words read from the scan.",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

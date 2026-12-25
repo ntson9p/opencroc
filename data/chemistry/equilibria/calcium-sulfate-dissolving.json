@@ -1,0 +1,120 @@
+{
+  "id": "calcium-sulfate-dissolving",
+  "equation": "CaSO4(s) = Ca+2(aq) + SO4-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Anhydrite 17, line 1950",
+          "text": "Anhydrite 17 CaSO4 = Ca+2 + SO4-2 log_k -4.36",
+          "value": -4.36,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Anhydrite, line 1015",
+          "text": "Anhydrite CaSO4 = Ca+2 + SO4-2 log_k -4.25; -delta_h -22.4",
+          "value": -4.25,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Anhydrite, line 11969",
+          "text": "Anhydrite CaSO4 = Ca+2 + SO4-2 log_k -4.36",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -4.36,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Anhydrite, line 10104",
+          "text": "Anhydrite CaSO4 = Ca+2 + SO4-2 log_k -4.3064",
+          "value": -4.3064,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Anhydrite, line 8465",
+          "text": "Anhydrite Ca(SO4) = Ca+2 + SO4-2 log_k -4.44",
+          "value": -4.44,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Anhydrite, line 7402",
+          "text": "Anhydrite CaSO4 = 1.000Ca+2 + 1.000SO4-2 log_k -4.436",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": -4.436,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-pitzer",
+          "place": "PHASES, Anhydrite, line 207",
+          "text": "Anhydrite CaSO4 = Ca+2 + SO4-2 log_k -4.362",
+          "origin": "phreeqc-wateq4f",
+          "value": -4.362,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Anhydrite, line 10105",
+          "text": "Anhydrite CaSO4 = Ca+2 + SO4-2 log_k -4.3064 -delta_H -18.577 kJ/mol # Calculated enthalpy of reaction Anhydrite",
+          "value": -18.577,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "PHASES, Anhydrite 17, line 1951",
+          "text": "Anhydrite 17 CaSO4 = Ca+2 + SO4-2 log_k -4.36 delta_h -1.71 kcal",
+          "value": -1.71,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "PHASES, Anhydrite, line 1015",
+          "text": "Anhydrite CaSO4 = Ca+2 + SO4-2 log_k -4.25; -delta_h -22.4",
+          "note": "The curve of this file is meant for 50 to 160 °C. No unit is printed; PHREEQC then means kJ/mol.",
+          "value": -22.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-minteq4",
+          "place": "PHASES, Anhydrite, line 11970",
+          "text": "Anhydrite CaSO4 = Ca+2 + SO4-2 log_k -4.36 delta_h -7.2 kJ",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -7.2,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Anhydrite, line 8466",
+          "text": "Anhydrite Ca(SO4) = Ca+2 + SO4-2 log_k -4.44 delta_h -17.94 #kJ/mol",
+          "value": -17.94,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Anhydrite, line 7403",
+          "text": "Anhydrite CaSO4 = 1.000Ca+2 + 1.000SO4-2 log_k -4.436 delta_h -17.940 #kJ/mol #95rob/hem",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": -17.94,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

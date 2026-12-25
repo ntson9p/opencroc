@@ -1,0 +1,209 @@
+{
+  "id": "lead-nitrate",
+  "names": {
+    "iupac": "lead(II) nitrate",
+    "en": "Lead(II) nitrate",
+    "vi": "Chì(II) nitrat",
+    "alsoEn": ["plumbous nitrate"],
+    "alsoVi": ["Chì nitrat"]
+  },
+  "formula": "Pb(NO3)2",
+  "cas": "10099-74-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 115, no. 562, Pb(NO3)2",
+          "text": "4.53",
+          "note": "read from the scan",
+          "value": 4.53,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24924, Density",
+          "text": "4.53 at 68 °F (USCG, 1999)",
+          "value": 4.53,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24924, Density",
+          "text": "4.6",
+          "value": 4.6,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24924, Density",
+          "text": "4.53 g/cu cm",
+          "value": 4.53,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 115, no. 562, Pb(NO3)2",
+          "text": "470",
+          "note": "read from the scan. Falls apart before and while it melts",
+          "value": 470,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24924, Melting Point",
+          "text": "470 °C",
+          "value": 470,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24924, Decomposition",
+          "text": "290 °C",
+          "note": "Gives lead(II) oxide, brown nitrogen dioxide and oxygen. The sources differ about where it begins",
+          "value": 290,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 24924, Other Experimental Properties",
+          "text": "Above 205 °C, oxygen and nitrogen dioxide are driven off",
+          "note": "Basic lead nitrates form first",
+          "value": 205,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-handbook",
+          "place": "PubChem CID 24924, Decomposition",
+          "text": "Lead nitrate decomposes at 470 °C.",
+          "note": "WHO report",
+          "value": 470,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 191, Pb(NO3)2",
+          "text": "-108.0",
+          "note": "read from the scan",
+          "value": -108.0,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 183, Pb(NO3)2",
+          "text": "453.2",
+          "note": "read from the scan. Printed as heat given off, at 18 °C",
+          "value": -453.2,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Pb(NO3)2",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 220, Pb(NO3)2",
+          "text": "M ± 2%, 20: 1.66",
+          "note": "read from the scan. The table says that the curve is straight from 30 to 100 °C",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 1.217], [10, 1.43], [20, 1.66], [25, 1.8], [30, 1.94], [100, 3.79]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 360, lead nitrate",
+          "text": "20: 35.2",
+          "note": "read from the scan. Average of Mulder and Kremers, who differ by about 8%",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [
+            [0, 27.33],
+            [10, 31.6],
+            [17, 34.2],
+            [20, 35.2],
+            [25, 36.9],
+            [30, 38.8],
+            [40, 41.9],
+            [50, 45],
+            [60, 47.8],
+            [80, 52.7],
+            [100, 57.1]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24924, Physical Description",
+          "text": "WHITE OR COLOURLESS CRYSTALS.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24924, Color/Form",
+          "text": "White or colorless translucent crystals",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24924, Color/Form",
+          "text": "Colorless, cubic crystals",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07", "GHS08", "GHS09"],
+      "statements": ["H360Df", "H332", "H302", "H373", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 082-001-00-6",
+          "text": "lead compounds with the",
+          "note": "Group entry for lead compounds. It does not mention that the nitrate is also a strong oxidant (safety card ICSC 1000, UN class 5.1). Limits for mixtures, counted as lead: H373 from 0.5%, H361f from 2.5%"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

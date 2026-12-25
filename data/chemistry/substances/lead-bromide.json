@@ -1,0 +1,188 @@
+{
+  "id": "lead-bromide",
+  "names": {
+    "iupac": "lead(II) bromide",
+    "en": "Lead(II) bromide",
+    "vi": "Chì(II) bromua",
+    "alsoEn": ["plumbous bromide"]
+  },
+  "formula": "PbBr2",
+  "cas": "10031-22-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-monograph-25-17",
+          "place": "page 43, lead bromide",
+          "text": "6.695",
+          "note": "read from the scan. Calculated from the X-ray pattern",
+          "value": 6.695,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 115, PbBr2",
+          "text": "6.66",
+          "note": "read from the scan",
+          "value": 6.66,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 654, table 27-2, PbBr2",
+          "text": "370.0",
+          "note": "read from the scan",
+          "value": 370.0,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 115, PbBr2",
+          "text": "373",
+          "note": "read from the scan",
+          "value": 373,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 654, table 27-2, PbBr2",
+          "text": "914",
+          "note": "read from the scan",
+          "value": 914,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-3",
+          "place": "page 214, PbBr2",
+          "text": "916",
+          "note": "read from the scan",
+          "value": 916,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 189, PbBr2",
+          "text": "-66.6",
+          "note": "read from the scan",
+          "value": -66.6,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 183, PbBr2",
+          "text": "277.3",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed",
+          "value": -277.3,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "PbBr2",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 220, PbBr2",
+          "text": "20: 0.023",
+          "note": "read from the scan. The table gives ± 2%",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 0.0124],
+            [10, 0.0167],
+            [20, 0.023],
+            [30, 0.0313],
+            [40, 0.0412],
+            [60, 0.0642],
+            [80, 0.0913],
+            [100, 0.1294]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 351, lead bromide",
+          "text": "15: 0.7305",
+          "note": "read from the scan. Measured by Lichty",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 0.4554],
+            [15, 0.7305],
+            [25, 0.9744],
+            [35, 1.322],
+            [45, 1.7457],
+            [55, 2.1376],
+            [65, 2.574],
+            [80, 3.343],
+            [95, 4.3613],
+            [100, 4.751]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "nbs-monograph-25-17",
+          "place": "page 43, lead bromide",
+          "text": "Colorless",
+          "note": "read from the scan. Pure sample: less than 0.02% of other metals",
+          "colour": "colourless"
+        },
+        {
+          "source": "smith-1922",
+          "place": "page 379",
+          "text": "A pale yellow precipitate of lead bromide",
+          "note": "It formed in a brown solution of copper(II) bromide, which may have coloured it",
+          "colour": "pale yellow"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS08", "GHS07", "GHS09"],
+      "statements": ["H360Df", "H332", "H302", "H373", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index 082-001-00-6",
+          "text": "lead compounds with the",
+          "note": "Entry for all lead compounds without their own entry. Specific limits: H361f from 2.5%, H373 from 0.5%"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

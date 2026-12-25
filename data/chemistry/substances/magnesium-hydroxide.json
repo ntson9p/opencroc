@@ -1,0 +1,189 @@
+{
+  "id": "magnesium-hydroxide",
+  "names": {
+    "iupac": "magnesium hydroxide",
+    "en": "Magnesium hydroxide",
+    "vi": "Magie hiđroxit",
+    "alsoEn": ["milk of magnesia (mixed with water)"],
+    "alsoVi": ["sữa magie (khi trộn với nước)"]
+  },
+  "formula": "Mg(OH)2",
+  "cas": "1309-42-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, brucite, volume",
+          "text": "24.63",
+          "value": 24.63,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 141, MgO·H2O, brucite",
+          "text": "2.4",
+          "note": "read from the scan",
+          "value": 2.4,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 73981, Density",
+          "text": "2.36 g/mL",
+          "value": 2.36,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "page 291",
+          "text": "it does not lose its combined water in a dry atm. at 350°, but it does so between 350° and dull redness",
+          "note": "Measured by van Bemmelen. Lower end of the range",
+          "value": 350,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 73981, Melting Point",
+          "text": "350 °C (decomposes)",
+          "value": 350,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "ashford",
+          "place": "PubChem CID 73981, Other Experimental Properties",
+          "text": "Decomposes on heating above 120 °C",
+          "note": "Far below the others",
+          "value": 120,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 73981, Solubility",
+          "text": "at about 700 °C is converted to MgO",
+          "note": "Perhaps the temperature at which all of it has changed",
+          "value": 700,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "origin": "nbs",
+          "place": "table 1, brucite",
+          "text": "-924.5",
+          "value": -924.5,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 10, table 93(2), Mg(OH)2",
+          "text": "-220.97",
+          "note": "read from the scan",
+          "value": -220.97,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 73981, Other Experimental Properties",
+          "text": "Heat of formation: -924.54 kJ/mol",
+          "value": -924.54,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "Brucite, enthalpy of formation",
+          "text": "Enthalpy of formation: -221.39 kcal/mol",
+          "value": -221.39,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 195, Mg(OH)2, brucite",
+          "text": "935",
+          "note": "read from the scan. Heat evolved at 18 °C, so the sign is reversed. Older than the first value, which later measurements changed",
+          "value": -935,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 73981, Other Experimental Properties",
+          "text": "Heat of Formation = -1096 kJ/mol",
+          "note": "Far from all others",
+          "value": -1096,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Mg(OH)2",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 389, magnesium hydroxide",
+          "text": "18: 0.009",
+          "note": "read from the scan. Kohlrausch and Rose 1893, from the conductivity. The page also gives 0.012 g (Tamm 1910)",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [[18, 0.009]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 73981, Solubility",
+          "text": "0.0009 G SOL IN 100 CC WATER @ 18 °C; 0.004 G SOL IN 100 CC WATER @ 100 °C",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[18, 0.0009], [100, 0.004]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 73981, Color/Form",
+          "text": "White, hexagonal crystals",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 73981, Solubility",
+          "text": "White, friable masses or bulky, white powder",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

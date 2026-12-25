@@ -1,0 +1,302 @@
+{
+  "id": "lead-oxide",
+  "names": {
+    "iupac": "lead(II) oxide",
+    "en": "Lead(II) oxide",
+    "vi": "Chì(II) oxit",
+    "alsoEn": [
+      "litharge",
+      "lead monoxide",
+      "massicot (yellow form)"
+    ],
+    "alsoVi": [
+      "chì oxit"
+    ]
+  },
+  "formula": "PbO",
+  "cas": "1317-36-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, litharge, volume",
+          "text": "23.91",
+          "note": "The red form. The yellow form (massicot) has 23.15 cm3/mol",
+          "value": 23.91,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 115, no. 524, PbO, litharge",
+          "text": "9.53",
+          "note": "read from the scan. The yellow form, massicot, has 8.0 here",
+          "value": 9.53,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14827, Density",
+          "text": "9.5 g/cm³",
+          "value": 9.5,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 14827, Density",
+          "text": "9.5 at 68 °F",
+          "note": "At 20 °C",
+          "value": 9.5,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 14827, Density",
+          "text": "Density: 9.53 g/cu cm (alpha)",
+          "note": "The red form. The same entry has 9.6 for the yellow form",
+          "value": 9.53,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 14827, Density",
+          "text": "9.64 g/cu cm",
+          "note": "For the yellow form",
+          "value": 9.64,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 653, table 27-1, PbO",
+          "text": "886",
+          "note": "read from the scan. The red form turns into the yellow form at 489 °C, so it is the yellow form that melts",
+          "value": 886,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 115, no. 524, PbO, litharge",
+          "text": "888",
+          "note": "read from the scan",
+          "value": 888,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14827, Melting Point",
+          "text": "888 °C",
+          "value": 888,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 14827, Melting Point",
+          "text": "887 °C",
+          "value": 887,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 14827, Melting Point",
+          "text": "MP: 897 °C, begins to sublime before melting",
+          "value": 897,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 653, table 27-1, PbO",
+          "text": "1472",
+          "note": "read from the scan",
+          "value": 1472,
+          "unit": "°C"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14827, Boiling Point",
+          "text": "1470 °C",
+          "value": 1470,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 14827, Boiling Point",
+          "text": "1472 °C",
+          "value": 1472,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, litharge",
+          "text": "-219.0",
+          "note": "The red form. The yellow form (massicot) has -217.3",
+          "value": -219,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Litharge, line 13376",
+          "text": "Enthalpy of formation: -219.006 kJ/mol",
+          "value": -219.006,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 187, table 27(1), PbO, red",
+          "text": "-52.34",
+          "note": "read from the scan",
+          "value": -52.34,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "PbO",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 362, lead oxide",
+          "text": "0.068 gm. PbO at 18°",
+          "note": "read from the scan. Pleissner 1907. Ruer finds 0.012 g/L for the red and 0.023 g/L for the yellow form, without a temperature",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [
+            [
+              18,
+              0.068
+            ]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 14827, Solubility",
+          "text": "In water: 0.0504 g/L at 25 °C (alpha form); 0.1065 g/L at 25 °C (beta form)",
+          "note": "The alpha form is the red one",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [
+            [
+              25,
+              0.0504
+            ]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-handbook",
+          "place": "PubChem CID 14827, Solubility",
+          "text": "Water: 0.017 g/L at 20 °C",
+          "note": "IARC Monographs. They do not say which form",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [
+            [
+              20,
+              0.017
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "page 679",
+          "text": "reddish-yellow lustrous scales",
+          "note": "Litharge as it is sold. The words \"reddish-yellow\" mean orange",
+          "colour": "orange"
+        },
+        {
+          "source": "smith-1922",
+          "place": "page 831",
+          "text": "crystalline mass of yellowish-red color is sold as litharge",
+          "note": "The yellow powder is called massicot",
+          "colour": "orange"
+        },
+        {
+          "source": "usp-1916",
+          "place": "page 329",
+          "text": "yellowish or reddish-yellow powder",
+          "colour": "orange"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 14827, Physical Description",
+          "text": "RED-TO-YELLOW CRYSTALS.",
+          "note": "Red, yellow and everything between them",
+          "colour": "orange"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 150, row 16",
+          "text": "red hex.",
+          "note": "read from the scan. The pure red form. Row 15 is the yellow form: \"yel. rhombic\"",
+          "colour": "red"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": [
+        "GHS07",
+        "GHS08",
+        "GHS09"
+      ],
+      "statements": [
+        "H360Df",
+        "H332",
+        "H302",
+        "H373",
+        "H410"
+      ],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 082-001-00-6",
+          "text": "lead compounds with the",
+          "note": "Group entry for lead compounds. Limits for mixtures: H373 from 0.5%, H361f from 2.5%"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

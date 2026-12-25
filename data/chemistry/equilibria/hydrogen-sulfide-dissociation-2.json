@@ -1,0 +1,94 @@
+{
+  "id": "hydrogen-sulfide-dissociation-2",
+  "equation": "HS-(aq) = H+(aq) + S-2(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 487",
+          "text": "HS- = S-2 + H+ log_k -17.3",
+          "note": "Older tables have about -12.9. The files that name newer measurements (this one and ThermoddemV1.10) have about -17.",
+          "value": -17.3,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 541",
+          "text": "HS- = S-2 + H+ log_k -12.918",
+          "value": -12.918,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 268",
+          "text": "HS- = S-2 + H+ -log_k -12.918",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": -12.918,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 7436",
+          "text": "HS- = S-2 + H+ -llnl_gamma 5 log_k -12.9351",
+          "value": -12.9351,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 6023",
+          "text": "1.000HS- = S-2 + 1.000H+ -llnl_gamma 5.0 log_k -17.100",
+          "value": -17.1,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 488 (source: NIST2.1.1)",
+          "text": "HS- = S-2 + H+ log_k -17.3 delta_h 49.4 kJ",
+          "value": 49.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 542",
+          "text": "HS- = S-2 + H+ log_k -12.918 delta_h 12.1 kcal",
+          "value": 12.1,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 269",
+          "text": "HS- = S-2 + H+ -log_k -12.918 -delta_h 12.1 kcal",
+          "origin": "phreeqc-wateq4f",
+          "note": "Same number as wateq4f.dat, so it counts as the same source.",
+          "value": 12.1,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 7437",
+          "text": "HS- = S-2 + H+ -llnl_gamma 5 log_k -12.9351 -delta_H 49.0364 kJ/mol # Calculated enthalpy of reaction S-2",
+          "value": 49.0364,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 6024",
+          "text": "1.000HS- = S-2 + 1.000H+ -llnl_gamma 5.0 log_k -17.100 delta_h 73.277 #kJ/mol #Internal calculation",
+          "value": 73.277,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,261 @@
+{
+  "id": "silver-nitrate",
+  "names": {
+    "iupac": "silver nitrate",
+    "en": "Silver nitrate",
+    "vi": "Bạc nitrat",
+    "alsoEn": ["lunar caustic"],
+    "alsoVi": []
+  },
+  "formula": "AgNO3",
+  "cas": "7761-88-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 124, no. 1075, AgNO3",
+          "text": "4.352",
+          "note": "read from the scan. At 19 °C",
+          "value": 4.352,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24470, Density",
+          "text": "4.35 at 66.2 °F (USCG, 1999)",
+          "value": 4.35,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24470, Density",
+          "text": "4.35 g/ml",
+          "value": 4.35,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24470, Density",
+          "text": "5.35",
+          "note": "Probably a misprint for 4.35: all other sources agree",
+          "value": 5.35,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 124, no. 1075, AgNO3",
+          "text": "212",
+          "note": "read from the scan",
+          "value": 212,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 24470, Melting Point",
+          "text": "414 °F (NTP, 1992)",
+          "value": 414,
+          "unit": "°F"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24470, Melting Point",
+          "text": "212 °C",
+          "value": 212,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24470, Melting Point",
+          "text": "212 °C",
+          "value": 212,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24470, Decomposition",
+          "text": "444 °C",
+          "value": 444,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 24470, Boiling Point",
+          "text": "824 °F at 760 mmHg (Decomposes) (NTP, 1992)",
+          "value": 824,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24470, Boiling Point",
+          "text": "440 °C",
+          "value": 440,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 33, AgNO3",
+          "text": "-29.73",
+          "note": "read from the scan",
+          "value": -29.73,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "ict-5",
+          "place": "page 188, AgNO3, form II",
+          "text": "126",
+          "note": "read from the scan. Printed as heat given off, at 18 °C. Only three digits",
+          "value": -126,
+          "unit": "kJ/mol"
+        }
+      ]
+    },
+    {
+      "property": "formationGibbs",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 33, AgNO3",
+          "text": "-8.00",
+          "note": "read from the scan",
+          "value": -8,
+          "unit": "kcal/mol"
+        }
+      ]
+    },
+    {
+      "property": "entropy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 33, AgNO3",
+          "text": "33.68",
+          "note": "read from the scan",
+          "value": 33.68,
+          "unit": "cal/(mol·K)"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "AgNO3",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 617, silver nitrate",
+          "text": "20: 222",
+          "note": "read from the scan. Put first because it covers all temperatures",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 122],
+            [10, 170],
+            [20, 222],
+            [25, 257],
+            [30, 300],
+            [40, 376],
+            [50, 455],
+            [60, 525],
+            [80, 669],
+            [100, 952]
+          ]
+        },
+        {
+          "source": "ict-4",
+          "place": "page 223, AgNO3",
+          "text": "M ± 2%, 20: 12.30",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 6.65], [5, 7.8], [10, 9.2], [15, 10.75], [20, 12.3], [25, 14], [30, 15.95]]
+        },
+        {
+          "source": "ict-4",
+          "place": "page 223, AgNO3",
+          "text": "x ± 10%, 50: 0.30",
+          "note": "read from the scan. The table changes to mole fractions above 30 °C",
+          "unit": "mole fraction",
+          "counts": "dry",
+          "points": [[40, 0.259], [50, 0.3], [75, 0.41], [100, 0.51]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24470, Physical Description",
+          "text": "ODOURLESS COLOURLESS OR WHITE CRYSTALS. TURNS GREY ON EXPOSURE TO LIGHT.",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24470, Color/Form",
+          "text": "Colorless rhombic",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24470, Color/Form",
+          "text": "Transparent large crystals or white small crystals",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS03", "GHS05", "GHS09"],
+      "statements": ["H272", "H314", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 047-001-00-2",
+          "text": "silver nitrate 231-853-9 7761-88-8"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

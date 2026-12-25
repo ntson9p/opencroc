@@ -1,0 +1,57 @@
+{
+  "id": "cobalt-ii-hydroxide-crystal-dissolving",
+  "equation": "Co(OH)2(s) + 2 H+(aq) = Co+2(aq) + 2 H2O(l)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Co(OH)2, line 11504",
+          "text": "Co(OH)2 Co(OH)2 + 2 H+ = Co+2 + 2 H2O log_k 12.3",
+          "note": "The file does not say which form it means; the value is that of the pink crystals.",
+          "value": 12.3,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Co(OH)2(s,rose1), line 9595",
+          "text": "Co(OH)2(s,rose1) Co(OH)2 = Co+2 - 2 H+ + 2 H2O log_k 12.2 #98PLY/ZHA1",
+          "value": 12.2,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Co(OH)2(pink-wc), line 8433",
+          "text": "Co(OH)2(pink-wc) Co(OH)2 + 2.000H+ = 1.000Co+2 + 2.000H2O log_k 12.207",
+          "value": 12.207,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-sit",
+          "place": "PHASES, Co(OH)2(s,rose1), line 9596",
+          "text": "Co(OH)2(s,rose1) Co(OH)2 = Co+2 - 2 H+ + 2 H2O log_k 12.2 #98PLY/ZHA1 delta_h -88.46 #kJ/mol",
+          "value": -88.46,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "PHASES, Co(OH)2(pink-wc), line 8434",
+          "text": "Co(OH)2(pink-wc) Co(OH)2 + 2.000H+ = 1.000Co+2 + 2.000H2O log_k 12.207 delta_h -88.460 #kJ/mol #98ply/zha",
+          "origin": "phreeqc-sit",
+          "note": "Same number as sit.dat, so it counts as the same source.",
+          "value": -88.46,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

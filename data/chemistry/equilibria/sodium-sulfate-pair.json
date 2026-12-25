@@ -1,0 +1,85 @@
+{
+  "id": "sodium-sulfate-pair",
+  "equation": "Na+(aq) + SO4-2(aq) = NaSO4-(aq)",
+  "values": [
+    {
+      "property": "logK",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3265 (source: NIST46.3)",
+          "text": "Na+ + SO4-2 = NaSO4- log_k 0.73",
+          "value": 0.73,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 404",
+          "text": "Na+ + SO4-2 = NaSO4- log_k 0.7",
+          "value": 0.7,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 456",
+          "text": "Na+ + SO4-2 = NaSO4- -log_k 0.94; -delta_h 8.23",
+          "value": 0.94,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "SOLUTION_SPECIES, line 5801",
+          "text": "SO4-2 + Na+ = NaSO4- -llnl_gamma 4 log_k 0.82",
+          "value": 0.82,
+          "unit": ""
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5008",
+          "text": "1.000Na+ + 1.000SO4-2 = NaSO4- -llnl_gamma 4.5 log_k 0.936",
+          "origin": "phreeqc-dat",
+          "note": "Same number as phreeqc.dat, so it counts as the same source.",
+          "value": 0.936,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "property": "reactionEnthalpy",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "phreeqc-minteq4",
+          "place": "SOLUTION_SPECIES, line 3266 (source: NIST46.3)",
+          "text": "Na+ + SO4-2 = NaSO4- log_k 0.73 delta_h 1 kJ",
+          "value": 1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-wateq4f",
+          "place": "SOLUTION_SPECIES, line 405",
+          "text": "Na+ + SO4-2 = NaSO4- log_k 0.7 delta_h 1.12 kcal",
+          "value": 1.12,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-dat",
+          "place": "SOLUTION_SPECIES, line 456",
+          "text": "Na+ + SO4-2 = NaSO4- -log_k 0.94; -delta_h 8.23",
+          "note": "No unit is printed; PHREEQC then means kJ/mol.",
+          "value": 8.23,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-thermoddem",
+          "place": "SOLUTION_SPECIES, line 5009",
+          "text": "1.000Na+ + 1.000SO4-2 = NaSO4- -llnl_gamma 4.5 log_k 0.936 delta_h -2.788 #kJ/mol #Internal calculation",
+          "value": -2.788,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,339 @@
+{
+  "id": "sodium-hydrogencarbonate",
+  "names": {
+    "iupac": "sodium hydrogencarbonate",
+    "en": "Sodium hydrogencarbonate",
+    "vi": "Natri hiđrocacbonat",
+    "alsoEn": [
+      "sodium bicarbonate",
+      "baking soda",
+      "bicarbonate of soda"
+    ],
+    "alsoVi": [
+      "Natri bicacbonat",
+      "thuốc muối",
+      "muối nở",
+      "baking soda"
+    ]
+  },
+  "formula": "NaHCO3",
+  "cas": "144-55-8",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, nahcolite, volume",
+          "text": "38.08",
+          "value": 38.08,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 151, no. 2755, NaHCO3",
+          "text": "2.20",
+          "note": "read from the scan",
+          "value": 2.2,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 516892, Density",
+          "text": "2.159 (NTP, 1992)",
+          "value": 2.159,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 516892, Density",
+          "text": "2.1 g/cm³",
+          "value": 2.1,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 516892, Density",
+          "text": "2.20 g/cu cm",
+          "value": 2.2,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 191, row 33",
+          "text": "2.206",
+          "note": "read from the scan",
+          "value": 2.206,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 516892, Melting Point",
+          "text": "Decomposes at 228 °F",
+          "note": "It begins far below: slowly from about 50 °C. The sources name different points of the same slow change",
+          "value": 228,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 516892, Other Experimental Properties",
+          "text": "at 100 °C it is converted to sodium carbonate",
+          "note": "The same sentence says that it begins at about 50 °C",
+          "value": 100,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 516892, Melting Point",
+          "text": "Approximately 50 °C",
+          "note": "Where it begins",
+          "value": 50,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 191, row 33",
+          "text": "-CO2, 270",
+          "note": "read from the scan. Printed as the loss of carbon dioxide",
+          "value": 270,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, nahcolite",
+          "text": "-949.0",
+          "value": -949,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 39, table 99, NaHCO3",
+          "text": "-227.25",
+          "note": "read from the scan",
+          "value": -227.25,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Nahcolite, line 14127",
+          "text": "Enthalpy of formation: -226.4 kcal/mol",
+          "value": -226.4,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "NaHCO3",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 637, sodium bicarbonate",
+          "text": "20: 9.6",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              6.9
+            ],
+            [
+              10,
+              8.15
+            ],
+            [
+              20,
+              9.6
+            ],
+            [
+              25,
+              10.35
+            ],
+            [
+              30,
+              11.1
+            ],
+            [
+              40,
+              12.7
+            ],
+            [
+              50,
+              14.45
+            ],
+            [
+              60,
+              16.4
+            ]
+          ]
+        },
+        {
+          "source": "ict-4",
+          "place": "page 237, NaHCO3",
+          "text": "M ± 1%, 25: 1.22",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              0.82
+            ],
+            [
+              15,
+              1.05
+            ],
+            [
+              25,
+              1.22
+            ],
+            [
+              30,
+              1.31
+            ],
+            [
+              35,
+              1.41
+            ],
+            [
+              45,
+              1.62
+            ],
+            [
+              60,
+              1.96
+            ]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 516892, Solubility",
+          "text": "6.9, 8.2, 9.6, 11.1, 12.7, 14.5, 16.5, 19.7, and 23.6 g/100g H2O at 0, 10, 20, 30, 40, 50, 60, 80, and 100 °C",
+          "note": "Above 60 °C the solution gives off carbon dioxide",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              0,
+              6.9
+            ],
+            [
+              10,
+              8.2
+            ],
+            [
+              20,
+              9.6
+            ],
+            [
+              30,
+              11.1
+            ],
+            [
+              40,
+              12.7
+            ],
+            [
+              50,
+              14.5
+            ],
+            [
+              60,
+              16.5
+            ],
+            [
+              80,
+              19.7
+            ],
+            [
+              100,
+              23.6
+            ]
+          ]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 516892, Solubility",
+          "text": "Solubility in water, g/100ml at 20 °C: 9.3",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [
+            [
+              20,
+              9.3
+            ]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 516892, Solubility",
+          "text": "In water, 10.3 g/100 g water at 25 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [
+              25,
+              10.3
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 516892, Physical Description",
+          "text": "FINE WHITE CRYSTALLINE POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "usp-1916",
+          "place": "page 383",
+          "text": "white, opaque powder",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 516892, Color/Form",
+          "text": "White, monoclinic prisms",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}
