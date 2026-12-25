@@ -290,7 +290,11 @@ impl Solver {
             .skip(1)
             .fold(0.0f64, |most, amps| most.max(amps.abs()));
         let allowed = KIRCHHOFF.0.max(KIRCHHOFF.1 * largest);
-        if self.left.iter().all(|left| left.abs() <= allowed) {
+        // A larger leakage than usual must not take away more than that either.
+        let extra = leakage.0 - LEAK;
+        let nodes = x.iter().zip(&self.is_node).filter(|(_, is_node)| **is_node);
+        let highest = nodes.fold(0.0f64, |most, (x, _)| most.max(x.abs()));
+        if self.left.iter().all(|left| left.abs() <= allowed) && extra * highest <= allowed {
             Ok(())
         } else {
             Err(Failure::NoAnswer)

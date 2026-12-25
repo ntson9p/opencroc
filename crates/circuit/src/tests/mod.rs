@@ -1,5 +1,6 @@
 //! Tests from the outside: scenes in, quantities out.
 
+mod edits;
 mod parts;
 mod promises;
 mod random;
@@ -145,4 +146,28 @@ fn wrong_wires_and_loops_are_named() {
     assert_eq!(error.code, ErrorCode::CircuitConflict);
     assert!(error.message.contains("'b1'") && error.message.contains("'b2'"));
     assert!(!error.message.contains("'r'"));
+}
+
+/// The specification names this limit of the method.
+#[test]
+fn a_free_oscillation_keeps_its_rhythm() {
+    let scene = short(
+        json!([
+            ["l", "inductor", {"inductance": 0.1, "resistance": 0}],
+            ["c", "capacitor", {"capacitance": 1e-5, "initialVoltage": 10}]
+        ]),
+        &["l.a c.a", "l.b c.b"],
+    );
+    let mut engine = load(&scene);
+    let turns = 1.0 / (0.1f64 * 1e-5).sqrt();
+    let cycle = std::f64::consts::TAU / turns;
+    for (cycles, allowed) in [(10, 5e-4), (120, 5e-3)] {
+        // A quarter further, where a delay shows most.
+        let time = (f64::from(cycles) + 0.25) * cycle;
+        let passed = engine.time().0 as f64 / 1e9;
+        run(&mut engine, time - passed);
+        let expected = 10.0 * lab_num::cos(turns * engine.time().0 as f64 / 1e9);
+        let error = (value(&engine, "c.voltage") - expected).abs() / 10.0;
+        assert!(error < allowed, "{error} after {cycles} cycles");
+    }
 }

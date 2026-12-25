@@ -58,21 +58,15 @@ Meters can be ideal or realistic, with internal resistance.
 |---|---|
 | Equations | Modified nodal analysis (Kirchhoff's laws written as a matrix) |
 | Solver | Sparse LU. The matrix pattern is analysed once and reused until the wiring changes |
-| Curved parts (diodes, transistors) | Newton's method with voltage limiting. If it fails, raise the supply gradually, then try a small helper conductance. If that fails too, report an error |
-| Time | Trapezoidal method. After any sudden change, take two backward-Euler steps to stop false ringing |
-| Step size | Chosen by an error estimate, starting at 100 µs for 50/60 Hz circuits |
-| Switching moments | Found to within 1 µs of simulated time, or 0.1% of the signal's period if that is shorter |
+| Curved parts (diodes, transistors) | Newton's method with voltage limiting. If it fails, raise the supplies gradually, then try a larger leakage that shrinks again. If that fails too, report an error |
+| Time | ESDIRK3(2), an implicit method of third order that damps very fast changes. [Decision 0002](../decisions/0002-circuit-time-method.md) explains why |
+| Step size | From an error estimate: at most 2 millionths of the recent peak per step. At least 60 steps per period of the fastest sine, and never longer than 10 ms. It does not depend on how much time the app asks for |
+| Sudden changes | Capacitors keep their voltage and coils their current; the rest is solved again at the same moment. Charge that moves at once, as between two joined capacitors, is moved at once |
+| Switching moments | Found by solving the step again up to the moment of the event, to the nanosecond |
 | Digital parts | Event-driven, with a realistic voltage and delay at the analogue connection |
-| Floating points | Every node has a 10⁻¹² S path to ground, so the matrix can be solved |
+| Floating points | Every node has a 10⁻¹² S path to 0 V, so the matrix can be solved |
+| Checks | After every step: Kirchhoff's current law at every node, and the energy of all coils and capacitors |
 | Impossible circuits | Two different ideal supplies in parallel give a named error, not a huge number |
-
-**Why trapezoidal:** in our prototype of a smoothed half-wave rectifier, compared with ngspice, the worst error as a share of the 10 V peak was:
-
-| Step | Backward Euler | BDF2 | Trapezoidal |
-|---|---|---|---|
-| 100 µs | 0.176% | 0.099% | **0.038%** |
-| 20 µs | 0.090% | 0.033% | **0.017%** |
-| 5 µs | 0.027% | 0.005% | **0.001%** |
 
 ## Models that need care
 

@@ -2,6 +2,7 @@
 //! consistent values or a named error (spec 11, "Random labs").
 
 use super::*;
+use crate::network::LEAK;
 use crate::state::State;
 
 /// Every change of the code runs this many; every night runs all of them:
@@ -140,6 +141,10 @@ fn wrong(engine: &CircuitEngine, state: &State, definitions: &BTreeMap<String, J
     for (node, sum) in sums.iter().enumerate().skip(1) {
         // Leakage and the pins of separate pieces also carry currents.
         let hidden = (view.x[node] * (state.leak + state.pins[node])).abs();
+        let extra = (view.x[node] * (state.leak - LEAK)).abs();
+        if extra > 1e-9f64.max(1e-6 * largest) {
+            wrong += &format!(" {extra:e} A leak at node {node}.");
+        }
         if sum.abs() > 1e-9f64.max(1e-6 * largest) + 1.01 * hidden {
             wrong += &format!(" {sum:e} A are missing at node {node} ({hidden:e}).");
         }
@@ -166,6 +171,8 @@ struct Tally {
     errors: BTreeMap<String, Vec<u64>>,
     unbalanced: Vec<u64>,
     broken: u32,
+    /// Runs that were repeated from a saved state.
+    compared: u32,
     wrong: Vec<String>,
 }
 
@@ -221,20 +228,24 @@ fn try_circuit(seed: u64, definitions: &BTreeMap<String, Json>, tally: &mut Tall
     tally.broken += u32::from(engine.base.digital.broken.iter().any(|b| *b > 0));
 }
 
-#[test]
-fn random_circuits_solve_or_give_a_named_error() {
-    let count = std::env::var("RANDOM_CIRCUITS").map_or(USUAL, |text| text.parse().unwrap());
-    let first: u64 = std::env::var("FIRST").map_or(0, |text| text.parse().unwrap());
-    let threads = std::thread::available_parallelism().map_or(1, usize::from) as u64;
-    let definitions = definitions();
-    let tallies: Vec<Tally> = std::thread::scope(|scope| {
-        let workers: Vec<_> = (0..threads)
+/// Number of the first circuit, and how many there are.
+fn numbers() -> (u64, u64) {
+    let read = |name: &str, usual| std::env::var(name).map_or(usual, |text| text.parse().unwrap());
+    (read("FIRST", 0), read("RANDOM_CIRCUITS", USUAL))
+}
+
+/// Shares the circuits between all processors. One tally per processor.
+fn side_by_side(work: impl Fn(u64, &mut Tally) + Sync) -> Vec<Tally> {
+    let (first, count) = numbers();
+    let threads = std::thread::available_parallelism().map_or(1, usize::from);
+    std::thread::scope(|scope| {
+        let workers: Vec<_> = (0..threads as u64)
             .map(|worker| {
-                let definitions = &definitions;
+                let work = &work;
                 scope.spawn(move || {
                     let mut tally = Tally::default();
-                    for seed in (first + worker..first + count).step_by(threads as usize) {
-                        try_circuit(seed, definitions, &mut tally);
+                    for seed in (first + worker..first + count).step_by(threads) {
+                        work(seed, &mut tally);
                     }
                     tally
                 })
@@ -244,7 +255,14 @@ fn random_circuits_solve_or_give_a_named_error() {
             .into_iter()
             .map(|worker| worker.join().unwrap())
             .collect()
-    });
+    })
+}
+
+#[test]
+fn random_circuits_solve_or_give_a_named_error() {
+    let (_, count) = numbers();
+    let definitions = definitions();
+    let tallies = side_by_side(|seed, tally| try_circuit(seed, &definitions, tally));
     let solved: u32 = tallies.iter().map(|tally| tally.solved).sum();
     let broken: u32 = tallies.iter().map(|tally| tally.broken).sum();
     println!("{solved} of {count} solved, {broken} of them with broken parts");
@@ -274,6 +292,134 @@ fn random_circuits_solve_or_give_a_named_error() {
 }
 
 /// What went wrong with a circuit, as a short text.
+/// Moves on by at most `steps` steps. Returns the time that was reached, or
+/// `None` if the circuit cannot go on.
+fn step(engine: &mut CircuitEngine, steps: usize) -> Option<u64> {
+    let from = engine.time;
+    for _ in 0..steps {
+        engine.base = engine.simulation.next(&engine.base).ok()?;
+        if engine.base.time >= from + NANOS {
+            break;
+        }
+    }
+    engine.ahead = None;
+    engine.shown = engine.base.clone();
+    engine.time = engine.base.time;
+    Some(engine.time)
+}
+
+/// All values that can be read, bit for bit.
+fn all_bits(engine: &CircuitEngine) -> Vec<u64> {
+    let count = *engine.firsts.last().unwrap();
+    let ids = (0..count).map(lab_engine::QuantityId);
+    ids.map(|id| engine.read(id).map_or(1, f64::to_bits))
+        .collect()
+}
+
+/// Changes a property, removes a part or joins two points.
+fn change(random: &mut Random, scene: &mut SceneInput, definitions: &BTreeMap<String, Json>) {
+    let index = random.below(scene.parts.len());
+    match random.below(4) {
+        0 if scene.parts.len() > 1 => {
+            let gone = scene.parts.remove(index).id + ".";
+            let stays =
+                |(from, to): &(String, String)| !from.starts_with(&gone) && !to.starts_with(&gone);
+            scene.connections.retain(stays);
+        }
+        1 => {
+            let mut point = || {
+                let part = &scene.parts[random.below(scene.parts.len())];
+                let ports = definitions[&part.kind]["ports"].as_object().unwrap();
+                let names: Vec<_> = ports.keys().collect();
+                format!("{}.{}", part.id, names[random.below(names.len())])
+            };
+            let wire = (point(), point());
+            scene.connections.push(wire);
+        }
+        _ => {
+            let part = &mut scene.parts[index];
+            let props = definitions[&part.kind]["props"].as_object().unwrap();
+            for (name, prop) in props {
+                let value = part.props.get_mut(name).unwrap();
+                match value {
+                    Value::Flag(flag) => *flag = !*flag,
+                    Value::Number(old) if random.one_in(2) => *old = number(random, prop),
+                    _ => {}
+                }
+            }
+        }
+    }
+}
+
+/// Changes a random circuit while it runs, and saves and restores it.
+fn try_edits(seed: u64, definitions: &BTreeMap<String, Json>, tally: &mut Tally) {
+    let random = &mut Random(seed);
+    let mut scene = circuit(random, definitions);
+    let Ok(mut engine) = CircuitEngine::load(&scene) else {
+        return;
+    };
+    let mut report = |text: String| {
+        if !text.is_empty() {
+            tally.wrong.push(format!("circuit {seed}:{text}"));
+        }
+    };
+    let mut compared = 0;
+    for round in 0..4 {
+        let before = engine.snapshot();
+        let from = engine.time;
+        let Some(time) = step(&mut engine, 12) else {
+            return;
+        };
+        // The same time in other pieces, from the saved state. After an edit a
+        // circuit may run although it could not start like this.
+        if let Ok(mut other) = CircuitEngine::load(&scene) {
+            other.restore(&before).unwrap();
+            for part in 1..=3 {
+                let until = from + (time - from) * part / 3;
+                other.advance(Nanos(until - other.time)).unwrap();
+            }
+            if all_bits(&other) != all_bits(&engine) {
+                report(format!(" round {round}: differs after a snapshot."));
+                return;
+            }
+            compared += 1;
+        }
+        report(wrong(&engine, &engine.shown, definitions));
+        // An edit is accepted, or it changes nothing.
+        let mut next = scene.clone();
+        change(random, &mut next, definitions);
+        let before = (engine.snapshot(), all_bits(&engine));
+        if engine.apply(&next).is_ok() {
+            scene = next;
+            if engine.time != time {
+                report(format!(" round {round}: an edit changed the time."));
+            }
+            report(wrong(&engine, &engine.shown, definitions));
+            tally.solved += 1;
+        } else if (engine.snapshot(), all_bits(&engine)) != before {
+            report(format!(" round {round}: a failed edit changed something."));
+        }
+    }
+    tally.compared += compared;
+}
+
+#[test]
+fn random_circuits_can_be_edited_and_saved() {
+    let definitions = definitions();
+    let tallies = side_by_side(|seed, tally| try_edits(seed, &definitions, tally));
+    let edits: u32 = tallies.iter().map(|tally| tally.solved).sum();
+    let (_, count) = numbers();
+    let compared: u32 = tallies.iter().map(|tally| tally.compared).sum();
+    println!("{edits} edits in {count} circuits, {compared} saved states");
+    let wrong: Vec<&String> = tallies.iter().flat_map(|tally| &tally.wrong).collect();
+    println!("{} are wrong", wrong.len());
+    for text in wrong.iter().take(20) {
+        println!("{}", text.chars().take(300).collect::<String>());
+    }
+    assert!(wrong.is_empty());
+    assert!(u64::from(edits) > count && u64::from(compared) > count);
+}
+
 fn outcome(scene: &SceneInput) -> String {
     let mut engine = match CircuitEngine::load(scene) {
         Ok(engine) => engine,
