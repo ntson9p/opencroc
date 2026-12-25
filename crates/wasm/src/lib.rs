@@ -9,7 +9,8 @@
 //!    The called function takes ownership and frees it.
 //! 2. The function returns `OK` or `FAILED`.
 //! 3. Text and bytes are left at `lab_reply_ptr`, measured values at
-//!    `lab_values_ptr`. Both stay valid until the next call.
+//!    `lab_values_ptr`, and recorded ones at `lab_rows_ptr`. All stay valid until
+//!    the next call.
 //!
 //! Everything that can be tested without WebAssembly is in `host`.
 
@@ -20,7 +21,7 @@ use lab_engine::EngineError;
 use std::cell::RefCell;
 
 /// Raised when the functions below change in a way that breaks callers.
-const ABI_VERSION: u32 = 3;
+const ABI_VERSION: u32 = 4;
 const OK: u32 = 0;
 const FAILED: u32 = 1;
 
@@ -85,6 +86,16 @@ pub extern "C" fn lab_values_len() -> usize {
     HOST.with_borrow(|host| host.values.len())
 }
 
+#[no_mangle]
+pub extern "C" fn lab_rows_ptr() -> *const f64 {
+    HOST.with_borrow(|host| host.rows.as_ptr())
+}
+
+#[no_mangle]
+pub extern "C" fn lab_rows_len() -> usize {
+    HOST.with_borrow(|host| host.rows.len())
+}
+
 /// After a crash, the reason. Empty if there was none.
 #[no_mangle]
 pub extern "C" fn lab_crash_ptr() -> *const u8 {
@@ -121,8 +132,13 @@ pub unsafe extern "C" fn lab_apply(session: u32, ptr: *mut u8, len: usize) -> u3
     call(|host| host.apply(session, &request))
 }
 
-/// Request: a JSON list of quantity names. They fill the values, in this order,
-/// after this call and after every `lab_advance` and `lab_restore`.
+/// Request: `{"quantities": […], "averages": […], "recorded": […], "interval": n}`.
+///
+/// After this call and after every `lab_advance` and `lab_restore`, the values are
+/// those of the quantities at this moment and then the averages over the call. The
+/// rows hold the simulated time in nanoseconds and the recorded quantities at the
+/// end of every step of the engine, but not more often than every `interval`
+/// nanoseconds. These moments do not depend on how the caller divides time.
 ///
 /// # Safety
 /// See `take`.

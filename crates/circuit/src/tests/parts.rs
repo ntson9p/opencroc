@@ -11,7 +11,9 @@ fn alone(kind: &str, props: &serde_json::Map<String, Json>) -> Result<CircuitEng
 #[test]
 fn all_79_parts_exist_with_the_same_points_and_quantities() {
     let definitions = definitions();
-    assert_eq!(definitions.len(), 79);
+    // And the corner of a wire, which is not in the library.
+    assert!(definitions.contains_key("circuit.junction"));
+    assert_eq!(definitions.len(), 79 + 1);
     for (kind, definition) in &definitions {
         // Object keys keep no order here, so only the names are compared. The
         // order matters for `voltage`; reference circuits check that.

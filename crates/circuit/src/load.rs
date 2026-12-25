@@ -12,10 +12,7 @@ use std::rc::Rc;
 pub fn build(scene: &SceneInput) -> Result<Network, EngineError> {
     let settings = Settings::read(scene)?;
     let mut names = Vec::new();
-    // Position of a part's first point in the list of all points.
-    let mut firsts: BTreeMap<&str, (usize, usize)> = BTreeMap::new();
-    let mut count = 0;
-    for (index, part) in scene.parts.iter().enumerate() {
+    for part in &scene.parts {
         let points = parts::points(&part.kind).ok_or_else(|| {
             EngineError::new(
                 ErrorCode::UnknownPart,
@@ -23,12 +20,27 @@ pub fn build(scene: &SceneInput) -> Result<Network, EngineError> {
             )
             .at(&part.id)
         })?;
-        if firsts.insert(&part.id, (index, count)).is_some() {
-            let message = format!("Two parts have the name '{}'.", part.id);
-            return Err(EngineError::new(ErrorCode::BadInput, message).at(&part.id));
-        }
-        count += points.len();
         names.push(points);
+    }
+    // Position of a part's first point in the list of all points. Corners of wires
+    // come last, so that they change nothing, not even how numbers are rounded.
+    let mut firsts: BTreeMap<&str, (usize, usize)> = BTreeMap::new();
+    let mut count = 0;
+    let mut real = 0;
+    for corners in [false, true] {
+        for (index, part) in scene.parts.iter().enumerate() {
+            if (part.kind == parts::CORNER) != corners {
+                continue;
+            }
+            if firsts.insert(&part.id, (index, count)).is_some() {
+                let message = format!("Two parts have the name '{}'.", part.id);
+                return Err(EngineError::new(ErrorCode::BadInput, message).at(&part.id));
+            }
+            count += names[index].len();
+        }
+        if !corners {
+            real = count;
+        }
     }
     let find = |name: &str| -> Result<usize, EngineError> {
         name.rsplit_once('.')
@@ -44,15 +56,17 @@ pub fn build(scene: &SceneInput) -> Result<Network, EngineError> {
             })
     };
     let mut groups = Groups::new(count);
-    let mut joined = vec![false; count];
     for (from, to) in &scene.connections {
-        let (from, to) = (find(from)?, find(to)?);
-        if from != to {
-            groups.join(from, to);
-            joined[from] = true;
-            joined[to] = true;
-        }
+        groups.join(find(from)?, find(to)?);
     }
+    // A wire that ends at a corner leads nowhere.
+    let mut sizes = vec![0; count];
+    for point in 0..real {
+        sizes[groups.find(point)] += 1;
+    }
+    let joined: Vec<bool> = (0..count)
+        .map(|point| sizes[groups.find(point)] > 1)
+        .collect();
     // Nodes are numbered in the order in which their points appear.
     let mut numbers = vec![0; count];
     let mut nodes = 0;

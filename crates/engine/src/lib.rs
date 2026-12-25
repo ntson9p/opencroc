@@ -68,14 +68,20 @@ pub trait Engine {
 
     /// The same, but may stop earlier after about this many steps of calculation.
     /// `time` tells how far it came: always a little, if `by` is not zero. So one
-    /// call never takes long, however fast something changes. Engines that need no
-    /// steps never stop earlier.
+    /// call never takes long, however fast something changes. With 0, it stops at
+    /// the end of the next step. Engines that need no steps never stop earlier.
     fn advance_within(&mut self, by: Nanos, steps: u32) -> Result<(), EngineError> {
         let _ = steps;
         self.advance(by)
     }
 
     fn time(&self) -> Nanos;
+
+    /// Whether the present moment is the end of a step. The steps do not depend on
+    /// how the caller divides time, so these moments are the same on every device.
+    fn is_step(&self) -> bool {
+        false
+    }
 
     /// Finds a quantity such as `lamp1.current`.
     fn find(&self, quantity: &str) -> Result<QuantityId, EngineError>;

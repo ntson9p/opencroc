@@ -50,6 +50,9 @@ const COUNTER: &[&str] = &[
 ];
 const POWER_METER: &[&str] = &["in", "out", "plus", "minus"];
 
+/// The corner of a wire, or a place where wires meet.
+pub const CORNER: &str = "circuit.junction";
+
 /// Names of the connection points. `None` if there is no such part.
 pub fn points(kind: &str) -> Option<&'static [&'static str]> {
     Some(match kind.strip_prefix("circuit.")? {
@@ -65,7 +68,7 @@ pub fn points(kind: &str) -> Option<&'static [&'static str]> {
         | "motor"
         | "buzzer" => PLUS_MINUS,
         "rail" => &["out"],
-        "ground" => &["point"],
+        "ground" | "junction" => &["point"],
         "switch" | "pushToMake" | "pushToBreak" | "fuse" | "circuitBreaker" | "resistor"
         | "variableResistor" | "ldr" | "ntcThermistor" | "ptcThermistor" | "capacitor"
         | "inductor" | "lamp" | "heater" | "bell" | "loudspeaker" | "electromagnet"
@@ -154,6 +157,7 @@ pub fn describe(b: &mut Builder) -> Result<(), EngineError> {
             b.checked("current", "A", move |v| v.amps(point));
             Ok(())
         }
+        "junction" => Ok(()),
         "currentSource" => {
             let [plus, minus] = b.points();
             let kind = Kind::CurrentSource {

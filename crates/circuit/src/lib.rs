@@ -347,6 +347,10 @@ impl Engine for CircuitEngine {
         Nanos(self.time)
     }
 
+    fn is_step(&self) -> bool {
+        self.base.time == self.time
+    }
+
     fn find(&self, quantity: &str) -> Result<QuantityId, EngineError> {
         let found = quantity.rsplit_once('.').and_then(|(part, name)| {
             let parts = &self.simulation.net.parts;

@@ -3,6 +3,7 @@
 
 use super::*;
 use crate::network::LEAK;
+use crate::parts::CORNER;
 use crate::state::State;
 
 /// Every change of the code runs this many; every night runs all of them:
@@ -58,7 +59,9 @@ fn number(random: &mut Random, prop: &Json) -> f64 {
 }
 
 fn circuit(random: &mut Random, definitions: &BTreeMap<String, Json>) -> SceneInput {
-    let kinds: Vec<&String> = definitions.keys().collect();
+    // Corners of wires have a test of their own.
+    let kinds = definitions.keys().filter(|kind| *kind != CORNER);
+    let kinds: Vec<&String> = kinds.collect();
     let count = 2 + random.below(14);
     let mut parts = Vec::new();
     let mut points = Vec::new();
@@ -656,6 +659,82 @@ fn random_circuits_agree_with_a_much_finer_calculation() {
     assert!(errors.len() >= 20);
     assert!(over(5e-3) * 100 <= errors.len());
     assert!(promises > 10_000 && broken * 1000 <= promises);
+}
+
+/// Leads every wire around one or two corners. The corners stand between the other
+/// parts in the list, as after an insertion.
+fn with_corners(scene: &SceneInput) -> SceneInput {
+    let mut json = serde_json::to_value(scene).unwrap();
+    let mut corners = Vec::new();
+    let mut wires = Vec::new();
+    for (index, (from, to)) in scene.connections.iter().enumerate() {
+        let mut last = from.clone();
+        for corner in 0..1 + index % 2 {
+            let id = format!("corner{index}x{corner}");
+            corners.push(json!({"id": id, "type": CORNER, "props": {}}));
+            wires.push(json!([last, format!("{id}.point")]));
+            last = format!("{id}.point");
+        }
+        wires.push(json!([last, to]));
+    }
+    // A wire that leads nowhere, and a corner without wires.
+    if let Some((from, _)) = scene.connections.first() {
+        corners.push(json!({"id": "end", "type": CORNER, "props": {}}));
+        wires.push(json!([from, "end.point"]));
+    }
+    corners.push(json!({"id": "alone", "type": CORNER, "props": {}}));
+    let parts = json["parts"].as_array_mut().unwrap();
+    for (index, corner) in corners.into_iter().enumerate() {
+        parts.insert((index * 2).min(parts.len()), corner);
+    }
+    json["connections"] = wires.into();
+    serde_json::from_value(json).unwrap()
+}
+
+/// All readings of the parts that are not corners, at several moments, as bits,
+/// and the notices.
+fn readings(scene: &SceneInput) -> Vec<Result<(Vec<u64>, String), ErrorCode>> {
+    let mut engine = match CircuitEngine::load(scene) {
+        Ok(engine) => engine,
+        Err(error) => return vec![Err(error.code)],
+    };
+    let parts: Vec<bool> = (scene.parts.iter())
+        .map(|part| part.kind != CORNER)
+        .collect();
+    let mut all = Vec::new();
+    for _ in 0..5 {
+        if let Err(error) = engine.advance_within(Nanos(2_000_000), 40) {
+            all.push(Err(error.code));
+            break;
+        }
+        let mut bits = vec![engine.time().0];
+        for (index, _) in parts.iter().enumerate().filter(|(_, wanted)| **wanted) {
+            let part = &engine.simulation.net.parts[index];
+            let count = part.quantities.len() + 2 * part.points.len();
+            let first = engine.firsts[index];
+            bits.extend((first..first + count).map(
+                |k| match engine.read(lab_engine::QuantityId(k)) {
+                    Ok(value) => value.to_bits(),
+                    Err(_) => u64::MAX,
+                },
+            ));
+        }
+        all.push(Ok((bits, format!("{:?}", engine.notices()))));
+    }
+    all
+}
+
+#[test]
+fn corners_of_wires_change_no_reading() {
+    let definitions = definitions();
+    let mut compared = 0;
+    for seed in 0..60 {
+        let scene = circuit(&mut Random(seed), &definitions);
+        let straight = readings(&scene);
+        assert_eq!(straight, readings(&with_corners(&scene)), "circuit {seed}");
+        compared += straight.iter().filter(|moment| moment.is_ok()).count();
+    }
+    assert!(compared > 100, "{compared}");
 }
 
 fn outcome(scene: &SceneInput) -> String {
