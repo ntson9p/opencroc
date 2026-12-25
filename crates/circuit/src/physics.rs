@@ -1,7 +1,10 @@
 //! Current and conductance of parts that do not follow Ohm's law. The formulas
 //! are those of the specification, `docs/spec/04a-circuit-models.md`.
+//!
+//! These functions run millions of times per second. Without a call for each of
+//! them, the whole engine is about a twentieth faster in WebAssembly.
 
-use lab_num::{exp, exp_m1, ln, tanh};
+use lab_num::{exp_m1, exp_quick, ln, tanh};
 
 const BOLTZMANN: f64 = 1.380_649e-23;
 const ELEMENTARY_CHARGE: f64 = 1.602_176_634e-19;
@@ -15,6 +18,9 @@ pub const ZENER_CURRENT: f64 = 5e-3;
 const STRAIGHT: f64 = 1000.0;
 /// Keeps the exponential function away from overflow.
 const LARGEST_EXPONENT: f64 = 600.0;
+/// Below this exponent, the current is the saturation current, apart from
+/// rounding.
+const BLOCKED: f64 = -40.0;
 
 /// Saturation current of a junction that carries `current` at `voltage`.
 pub fn saturation(current: f64, voltage: f64, thermal: f64) -> f64 {
@@ -22,23 +28,30 @@ pub fn saturation(current: f64, voltage: f64, thermal: f64) -> f64 {
 }
 
 /// Current and slope of a junction.
+#[inline(always)]
 pub fn junction(v: f64, saturation: f64, thermal: f64) -> (f64, f64) {
-    let current = saturation * exp_m1((v / thermal).min(LARGEST_EXPONENT));
-    if current > STRAIGHT {
-        let slope = (STRAIGHT + saturation) / thermal;
+    let per_volt = 1.0 / thermal;
+    let exponent = v * per_volt;
+    if exponent < BLOCKED {
+        return (-saturation, 0.0);
+    }
+    let forward = saturation * exp_quick(exponent.min(LARGEST_EXPONENT));
+    if forward > STRAIGHT {
+        let slope = STRAIGHT * per_volt;
         return (STRAIGHT + slope * (v - bend(saturation, thermal)), slope);
     }
-    (current, (current + saturation) / thermal)
+    (forward - saturation, forward * per_volt)
 }
 
 /// Voltage above which the curve is straight.
 fn bend(saturation: f64, thermal: f64) -> f64 {
-    thermal * ln(1.0 + STRAIGHT / saturation)
+    thermal * ln(STRAIGHT / saturation)
 }
 
 /// Extra current of a Zener diode, which flows backwards.
+#[inline(always)]
 pub fn breakdown(v: f64, zener: f64) -> (f64, f64) {
-    let size = ZENER_CURRENT * exp(((-v - zener) / THERMAL).min(LARGEST_EXPONENT));
+    let size = ZENER_CURRENT * exp_quick(((-v - zener) / THERMAL).min(LARGEST_EXPONENT));
     if size > STRAIGHT {
         let bend = THERMAL * ln(STRAIGHT / ZENER_CURRENT);
         let slope = STRAIGHT / THERMAL;
@@ -49,6 +62,7 @@ pub fn breakdown(v: f64, zener: f64) -> (f64, f64) {
 
 /// Moves a junction voltage only as far as the exponential function allows, as
 /// all SPICE programs do. Without this, one large step could overflow.
+#[inline(always)]
 pub fn limit_junction(new: f64, old: f64, saturation: f64, thermal: f64) -> f64 {
     if (new - old).abs() <= 2.0 * thermal {
         return new;
@@ -92,6 +106,7 @@ pub struct Bipolar {
 
 pub const REVERSE_GAIN: f64 = 1.0;
 
+#[inline(always)]
 pub fn bipolar(emitter_voltage: f64, collector_voltage: f64, gain: f64) -> Bipolar {
     let (forward, forward_slope) = junction(emitter_voltage, TRANSISTOR_SATURATION, THERMAL);
     let (reverse, reverse_slope) = junction(collector_voltage, TRANSISTOR_SATURATION, THERMAL);
@@ -106,6 +121,7 @@ pub fn bipolar(emitter_voltage: f64, collector_voltage: f64, gain: f64) -> Bipol
 
 /// Drain current of an N-channel MOSFET, and its slopes with respect to the
 /// potentials of drain, gate and source.
+#[inline(always)]
 pub fn mosfet(drain: f64, gate: f64, source: f64, factor: f64, threshold: f64) -> (f64, [f64; 3]) {
     let swapped = drain < source;
     let (high, low) = if swapped {
@@ -135,23 +151,24 @@ const LAMP_EXPONENT: f64 = 1.2;
 
 /// Relative difference of two temperatures for which `POWER_SERIES` is exact.
 const NEARBY: f64 = 1e-3;
-/// Coefficients of (1 + x) to the power of 1.2, from x to x⁴.
-const POWER_SERIES: [f64; 4] = [1.2, 0.12, -0.032, 0.0144];
+/// Coefficients of (1 + x) to the power of −1.2, from x to x⁴.
+const POWER_SERIES: [f64; 4] = [-1.2, 1.32, -1.408, 1.4784];
 
-/// A temperature of a filament and the resistance that belongs to it.
+/// A temperature of a filament and the conductance that belongs to it.
 #[derive(Clone, Copy, Debug)]
 pub struct Warmth {
     pub temperature: f64,
-    pub resistance: f64,
+    pub conductance: f64,
 }
 
 /// A filament that heats up and cools down.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Filament {
-    pub hot_resistance: f64,
+    pub hot_conductance: f64,
     /// Radiated power divided by the fourth power of the temperature.
     pub radiation: f64,
-    pub heat_capacity: f64,
+    /// One divided by the heat capacity.
+    pub per_heat: f64,
 }
 
 impl Filament {
@@ -159,65 +176,63 @@ impl Filament {
 
     pub fn new(voltage: f64, power: f64, heating_time: f64) -> Self {
         Self {
-            hot_resistance: voltage * voltage / power,
+            hot_conductance: power / (voltage * voltage),
             radiation: power / (fourth(FILAMENT) - fourth(ROOM)),
-            heat_capacity: power * heating_time / FILAMENT,
+            per_heat: FILAMENT / (power * heating_time),
         }
     }
 
-    pub fn resistance(&self, temperature: f64) -> f64 {
-        // Three times faster than `pow`, and exact enough for these numbers.
-        self.hot_resistance * exp(LAMP_EXPONENT * ln(temperature / FILAMENT))
+    pub fn conductance(&self, temperature: f64) -> f64 {
+        // Much faster than `pow`, and exact enough for these numbers.
+        self.hot_conductance * exp_quick(-LAMP_EXPONENT * ln(temperature / FILAMENT))
     }
 
-    /// The same, if the resistance at a temperature nearby is known. Most of the
-    /// time it is, and then no logarithm is needed.
-    fn resistance_near(&self, temperature: f64, known: Option<Warmth>) -> f64 {
-        if let Some(known) = known {
-            let part = (temperature - known.temperature) / known.temperature;
-            if part.abs() <= NEARBY {
-                // (1 + part) to the power of 1.2, exact apart from rounding.
-                let [a, b, c, d] = POWER_SERIES;
-                return known.resistance * (1.0 + part * (a + part * (b + part * (c + part * d))));
-            }
+    /// The same, if the conductance at another temperature is known. Most of the
+    /// time that one is near, and then no logarithm is needed. `part` is the
+    /// relative difference.
+    #[inline(always)]
+    fn conductance_near(&self, temperature: f64, part: f64, known: f64) -> f64 {
+        if part.abs() <= NEARBY {
+            // (1 + part) to the power of −1.2, exact apart from rounding.
+            let [a, b, c, d] = POWER_SERIES;
+            known * (1.0 + part * (a + part * (b + part * (c + part * d))))
+        } else {
+            self.conductance(temperature)
         }
-        self.resistance(temperature)
     }
 
     /// Change of temperature per second.
     pub fn heating(&self, v: f64, temperature: f64) -> f64 {
         let radiated = self.radiation * (fourth(temperature) - fourth(ROOM));
-        (v * v / self.resistance(temperature) - radiated) / self.heat_capacity
+        (v * v * self.conductance(temperature) - radiated) * self.per_heat
     }
 
     /// Solves `T = base + dt × heating(v, T)`. The left side minus the right
     /// side always rises with T, so there is one answer. `known` is the result of
     /// an earlier calculation, if there is one.
-    pub fn settle(
-        &self,
-        v: f64,
-        base: f64,
-        dt: f64,
-        guess: f64,
-        mut known: Option<Warmth>,
-    ) -> Warmth {
-        let share = dt / self.heat_capacity;
+    #[inline(always)]
+    pub fn settle(&self, v: f64, base: f64, dt: f64, guess: f64, known: Option<Warmth>) -> Warmth {
+        let share = dt * self.per_heat;
         let mut t = guess.max(1.0);
-        let mut resistance = self.resistance_near(t, known);
+        let mut conductance = match known {
+            Some(known) if known.temperature.to_bits() == t.to_bits() => known.conductance,
+            Some(known) => {
+                let part = (t - known.temperature) / known.temperature;
+                self.conductance_near(t, part, known.conductance)
+            }
+            None => self.conductance(t),
+        };
         for _ in 0..60 {
-            let electric = v * v / resistance;
+            let per_t = 1.0 / t;
+            let electric = v * v * conductance;
             let cube = self.radiation * t * t * t;
-            let slope = electric * LAMP_EXPONENT / t + 4.0 * cube;
+            let slope = electric * LAMP_EXPONENT * per_t + 4.0 * cube;
             let gained = electric - cube * t + self.radiation * fourth(ROOM);
             let error = t - base - share * gained;
             let next = (t - error / (1.0 + share * slope)).clamp(t / 3.0, t * 3.0);
-            let change = (next - t) / t;
-            known = Some(Warmth {
-                temperature: t,
-                resistance,
-            });
+            let change = (next - t) * per_t;
             t = next;
-            resistance = self.resistance_near(t, known);
+            conductance = self.conductance_near(t, change, conductance);
             // The next correction would be about the square of this one, times
             // how much heating depends on the temperature.
             if change * change * (share * slope).min(1.0) <= 1e-13 && change.abs() <= 1e-5 {
@@ -226,24 +241,24 @@ impl Filament {
         }
         Warmth {
             temperature: t,
-            resistance,
+            conductance,
         }
     }
 
     /// Current and slope of the current at a voltage, with the result of `settle`
     /// that belongs to it.
+    #[inline(always)]
     pub fn current(&self, v: f64, warmth: Warmth, dt: f64) -> (f64, f64) {
         let Warmth {
             temperature,
-            resistance,
+            conductance,
         } = warmth;
-        let current = v / resistance;
-        let slope = LAMP_EXPONENT * v * current / temperature
-            + 4.0 * self.radiation * temperature * temperature * temperature;
-        let heating_by_v = 2.0 * current / self.heat_capacity;
-        let t_by_v = dt * heating_by_v / (1.0 + dt * slope / self.heat_capacity);
-        let slope = 1.0 / resistance - LAMP_EXPONENT * current / temperature * t_by_v;
-        (current, slope)
+        let share = dt * self.per_heat;
+        let current = v * conductance;
+        let by_t = LAMP_EXPONENT * current / temperature;
+        let slope = v * by_t + 4.0 * self.radiation * temperature * temperature * temperature;
+        let t_by_v = 2.0 * share * current / (1.0 + share * slope);
+        (current, conductance - by_t * t_by_v)
     }
 }
 
@@ -312,7 +327,7 @@ mod tests {
             let at = |v: f64| {
                 let warmth = lamp.settle(v, base, dt, base, None);
                 let t = warmth.temperature;
-                assert!((warmth.resistance / lamp.resistance(t) - 1.0).abs() < 1e-14);
+                assert!((warmth.conductance / lamp.conductance(t) - 1.0).abs() < 1e-14);
                 assert!((t - base - dt * lamp.heating(v, t)).abs() < 1e-6 * t);
                 lamp.current(v, warmth, dt)
             };
@@ -324,17 +339,13 @@ mod tests {
     }
 
     #[test]
-    fn a_known_resistance_nearby_gives_the_same_as_the_formula() {
+    fn a_known_conductance_nearby_gives_the_same_as_the_formula() {
         let lamp = Filament::new(6.0, 1.2, 0.2);
         for start in [280.0, 300.0, 1234.5, 2700.0, 4000.0] {
             for part in [-1e-3, -2e-5, 0.0, 3e-7, 0.9e-3, 0.5] {
-                let known = Warmth {
-                    temperature: start,
-                    resistance: lamp.resistance(start),
-                };
                 let t = start * (1.0 + part);
-                let found = lamp.resistance_near(t, Some(known));
-                assert!((found / lamp.resistance(t) - 1.0).abs() < 1e-14);
+                let found = lamp.conductance_near(t, part, lamp.conductance(start));
+                assert!((found / lamp.conductance(t) - 1.0).abs() < 1e-14);
             }
         }
     }
@@ -342,7 +353,7 @@ mod tests {
     #[test]
     fn a_lamp_reaches_its_rated_power() {
         let lamp = Filament::new(6.0, 1.2, 0.2);
-        assert!((lamp.resistance(2700.0) - 30.0).abs() < 1e-12);
+        assert!((lamp.conductance(2700.0) * 30.0 - 1.0).abs() < 1e-14);
         assert!(lamp.heating(6.0, 2700.0).abs() < 1e-9);
         assert!(lamp.heating(0.0, 300.0).abs() < 1e-12);
     }

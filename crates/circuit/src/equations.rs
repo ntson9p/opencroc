@@ -20,6 +20,15 @@ const REGULATOR_SUPPLY: f64 = 5e-3;
 /// Receives coefficients. Every call writes the same places in the same order.
 pub trait Coefficients {
     fn add(&mut self, row: usize, column: usize, value: f64);
+
+    /// A conductance between two nodes.
+    #[inline]
+    fn conductance(&mut self, a: usize, b: usize, value: f64) {
+        self.add(a, a, value);
+        self.add(a, b, -value);
+        self.add(b, a, -value);
+        self.add(b, b, value);
+    }
 }
 
 /// For checks that only need the errors.
@@ -54,22 +63,38 @@ impl Coefficients for Values<'_> {
             self.values[*slot as usize] += value;
         }
     }
+
+    #[inline]
+    fn conductance(&mut self, _: usize, _: usize, value: f64) {
+        if let Some((slots, rest)) = self.slots.as_slice().split_first_chunk() {
+            let [aa, ab, ba, bb] = slots.map(|slot| slot as usize);
+            self.values[aa] += value;
+            self.values[ab] -= value;
+            self.values[ba] -= value;
+            self.values[bb] += value;
+            self.slots = rest.iter();
+        }
+    }
 }
 
 /// Adds up the sizes of all terms of each equation. Rounding errors are a tiny
 /// part of these sums. Usually nobody needs them.
 pub trait Sizes {
+    /// Whether somebody needs them.
+    const WANTED: bool;
     fn add(&mut self, row: usize, value: f64);
 }
 
 pub struct NoSizes;
 
 impl Sizes for NoSizes {
+    const WANTED: bool = false;
     #[inline]
     fn add(&mut self, _: usize, _: f64) {}
 }
 
 impl Sizes for &mut [f64] {
+    const WANTED: bool = true;
     #[inline]
     fn add(&mut self, row: usize, value: f64) {
         self[row] += value.abs();
@@ -92,8 +117,15 @@ impl<C: Coefficients, S: Sizes> Rows<'_, C, S> {
     }
 
     #[inline]
+    fn size(&mut self, row: usize, column: usize, value: f64) {
+        if S::WANTED {
+            self.sizes.add(row, value * self.x[column]);
+        }
+    }
+
+    #[inline]
     fn add(&mut self, row: usize, column: usize, value: f64) {
-        self.sizes.add(row, value * self.x[column]);
+        self.size(row, column, value);
         self.matrix.add(row, column, value);
     }
 
@@ -122,13 +154,13 @@ impl<C: Coefficients, S: Sizes> Rows<'_, C, S> {
     }
 
     /// `amps` flows from `a` to `b` and changes by `slope` per volt.
-    #[inline]
+    #[inline(always)]
     fn slope(&mut self, a: usize, b: usize, amps: f64, slope: f64) {
         self.current(a, b, amps);
-        self.add(a, a, slope);
-        self.add(a, b, -slope);
-        self.add(b, a, -slope);
-        self.add(b, b, slope);
+        for (row, column) in [(a, a), (a, b), (b, a), (b, b)] {
+            self.size(row, column, slope);
+        }
+        self.matrix.conductance(a, b, slope);
     }
 }
 
@@ -164,6 +196,7 @@ pub struct Stage<'a> {
     pub hold: (f64, &'a [f64]),
 }
 
+#[inline(always)]
 fn source_volts(net: &Network, digital: &Digital, level: Level, nanos: f64) -> f64 {
     match level {
         Level::Constant(volts) => volts,
@@ -190,6 +223,7 @@ pub struct Guess<'a> {
 
 impl Guess<'_> {
     /// `past` calculates the same voltage from an earlier solution.
+    #[inline(always)]
     fn junction(
         &mut self,
         slot: usize,
@@ -210,6 +244,7 @@ impl Guess<'_> {
     }
 
     /// Does not follow very large jumps at once.
+    #[inline(always)]
     fn nearer(&mut self, slot: usize, v: f64) -> f64 {
         let mut at = v;
         if !self.first {
@@ -224,6 +259,7 @@ impl Guess<'_> {
 
     /// Region of a value that is cut off at both ends: −1, 0 or 1. It moves one
     /// region at a time, otherwise strong feedback would jump from end to end.
+    #[inline(always)]
     fn region(&mut self, slot: usize, value: f64, low: f64, high: f64) -> f64 {
         let wanted = if value > high {
             1.0
@@ -253,6 +289,7 @@ struct Regulation {
 
 /// `region` gets a value and its limits, and returns where it lies: −1 below,
 /// 0 between, 1 above. First for the input voltage, then for the output current.
+#[inline(always)]
 fn regulator(
     [input, gnd, output]: [f64; 3],
     [volts, dropout, limit]: [f64; 3],
@@ -622,7 +659,7 @@ pub fn write<C: Coefficients, S: Sizes>(
                     let dt = if stage.frozen { 0.0 } else { stage.dt };
                     let found = filament.settle(v, base, dt, start, known);
                     guess.memory[*slot] = found.temperature;
-                    guess.memory[slot + 1] = found.resistance;
+                    guess.memory[slot + 1] = found.conductance;
                     (amps, slope) = filament.current(v, found, dt);
                 }
                 rows.slope(a, b, amps, slope);
@@ -956,7 +993,7 @@ pub fn flows(
             Kind::FixedCurrent { amps } => through(*amps),
             Kind::Lamp {
                 state, filament, ..
-            } => through(v / filament.resistance(z[*state])),
+            } => through(v * filament.conductance(z[*state])),
         };
         for ((node, flow), amps) in element.at.iter().zip(&element.flow).zip(amps) {
             left[*node] += amps;
@@ -971,10 +1008,11 @@ fn through(amps: f64) -> [f64; 4] {
 }
 
 /// Where a lamp was examined last.
+#[inline(always)]
 fn warmth(memory: &[f64], slot: usize) -> Warmth {
     Warmth {
         temperature: memory[slot],
-        resistance: memory[slot + 1],
+        conductance: memory[slot + 1],
     }
 }
 

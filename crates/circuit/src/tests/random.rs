@@ -177,6 +177,8 @@ struct Tally {
     /// Readings with a tolerance, and how many of them are worse than that.
     promises: u32,
     broken_promises: u32,
+    /// Circuits in which one of these is not practically zero.
+    noticeable: u32,
     /// Largest error of each circuit, and its number.
     errors_found: Vec<(f64, u64)>,
 }
@@ -530,6 +532,8 @@ struct Promises {
     count: u32,
     /// How many are off by more than that.
     broken: u32,
+    /// How many of these are not practically zero.
+    noticeable: u32,
     /// How many times more the worst one is off, and its number.
     worst: Option<(f64, usize)>,
 }
@@ -544,6 +548,7 @@ fn promises(usual: &Course, fine: &Course) -> Promises {
             found.count += 1;
             if error > *tolerance {
                 found.broken += 1;
+                found.noticeable += u32::from(error > 1e-8);
                 let part = error / tolerance;
                 if found.worst.is_none_or(|(most, _)| part > most) {
                     found.worst = Some((part, k));
@@ -598,6 +603,7 @@ fn random_circuits_agree_with_a_much_finer_calculation() {
             Promises {
                 count,
                 broken,
+                noticeable,
                 worst,
             },
         )) = compare(&scene)
@@ -610,7 +616,10 @@ fn random_circuits_agree_with_a_much_finer_calculation() {
                 let part = firsts.partition_point(|first| *first <= k) - 1;
                 let kind = &scene.parts[part].kind;
                 let number = k - firsts[part];
-                let text = format!("{broken}, {most:.1e} times at most: {kind} reading {number}");
+                let text = format!(
+                    "{broken}, {noticeable} of them over 1e-8, {most:.1e} times at most: {kind} reading {number}"
+                );
+                tally.noticeable += u32::from(noticeable > 0);
                 tally.wrong.push(format!("circuit {seed}: {text}"));
             }
         }
@@ -620,8 +629,10 @@ fn random_circuits_agree_with_a_much_finer_calculation() {
     let mut texts: Vec<&String> = tallies.iter().flat_map(|tally| &tally.wrong).collect();
     texts.sort();
     println!(
-        "{broken} of {promises} readings are off by more than the engine admits, in {} circuits",
-        texts.len()
+        "{broken} of {promises} readings are off by more than the engine admits, in {} circuits, \
+         and by more than 1e-8 in {} of them",
+        texts.len(),
+        tallies.iter().map(|tally| tally.noticeable).sum::<u32>()
     );
     for text in texts.iter().take(shown()) {
         println!("  {text}");

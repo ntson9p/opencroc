@@ -197,7 +197,7 @@ fn mistakes() -> Vec<(&'static str, Rc<Spoil>)> {
         // Lamps and motors.
         (
             "resistance of a hot lamp",
-            scale!(1.01, Kind::Lamp { filament, .. } => &mut filament.hot_resistance),
+            scale!(0.99, Kind::Lamp { filament, .. } => &mut filament.hot_conductance),
         ),
         (
             "radiation of a lamp",
@@ -205,7 +205,7 @@ fn mistakes() -> Vec<(&'static str, Rc<Spoil>)> {
         ),
         (
             "heat capacity of a lamp",
-            scale!(1.1, Kind::Lamp { filament, .. } => &mut filament.heat_capacity),
+            scale!(0.9, Kind::Lamp { filament, .. } => &mut filament.per_heat),
         ),
         (
             "resistance of a motor",

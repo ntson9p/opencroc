@@ -216,7 +216,7 @@ A part with a rating heats up while it is overloaded, and breaks when it gets to
 - τ dθ/dt = load − θ, starting at 0, with τ = 1 s unless stated
 - at θ ≥ 1 the part breaks: it no longer conducts at any of its points, and `broken` becomes 1 until the lab starts again. Its `voltage` is still the difference of the potentials at its points
 
-A steady load *x* > 1 therefore breaks a part after τ ln(x/(x − 1)). This time is an illustration (grade B). With `protectParts`, θ stays 0 and a notice says which part is overloaded.
+A steady load *x* > 1 therefore breaks a part after τ ln(x/(x − 1)). This time is an illustration (grade B). Everything after it depends on it, such as the energy that a battery has delivered, so all readings of the same circuit are then "trend only". With `protectParts`, θ stays 0 and a notice says which part is overloaded.
 
 | Parts | Ratings |
 |---|---|

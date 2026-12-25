@@ -133,7 +133,7 @@ The last line needs a **sparse** solver. Our dense prototype took 10.6 µs per s
 
 It is measured with a circuit as built in class: a power supply on 50 Hz mains with a bridge rectifier and a regulator, which feeds LEDs, lamps, a motor and transistor switches (45 nodes, 75 parts). A second circuit with many more diodes and transistors (50 nodes, 97 parts) has no budget, but must not get slower. [Decision 0002](../decisions/0002-circuit-time-method.md) lists the results.
 
-Automated tests run budgets with slowed-down browser settings. They notice when our own code gets slower, but they cannot replace a real device. Drawing is slowed down four times. Calculation is measured and multiplied by 2.25, because PassMark rates one core of the [reference laptop](https://www.cpubenchmark.net/cpu.php?id=3683) at 1,122 and one of a [common server processor](https://www.cpubenchmark.net/cpu.php?cpu=AMD+EPYC+7763) at 2,520. A release also needs one manual run on a real low-end device.
+Automated tests run budgets with slowed-down browser settings. They notice when our own code gets slower, but they cannot replace a real device. Drawing is slowed down four times. Calculation is measured and converted with PassMark's ratings of one core: 1,122 for the [reference laptop](https://www.cpubenchmark.net/cpu.php?id=3683), and [2,369 to 3,538](https://runs-on.com/benchmarks/github-actions-cpu-performance/) for the test computers. This is an estimate: ratings describe our calculation only to about 10%. A release also needs one manual run on a real low-end device.
 
 ## Storage and offline use
 

@@ -27,7 +27,7 @@ const TOLERANCE: f64 = 2e-6;
 /// A part whose load and heating stay below this does not break soon.
 const WARM: f64 = 0.9;
 /// Error in volts that a solution between the ends of a step may have.
-const ROUGH: f64 = 1e-7;
+const ROUGH: f64 = 1e-6;
 /// The same for a solution whose currents did not balance.
 const FINE: f64 = 1e-12;
 /// Duration in seconds that stands for "at once".
@@ -351,8 +351,9 @@ impl Simulation {
             known[at] = rate;
         });
         let points = from.x.iter().zip(&self.points[1].0).zip(&next.x);
+        let weights = TREND.map(|weight| weight / h);
         for (trend, ((start, middle), end)) in next.trend.iter_mut().zip(points) {
-            *trend = (TREND[0] * start + TREND[1] * middle + TREND[2] * end) / h;
+            *trend = weights[0] * start + weights[1] * middle + weights[2] * end;
         }
         next.smooth = u32::from(!self.jumped);
         if error <= 1.0 && !self.jumped {
@@ -598,16 +599,23 @@ impl Simulation {
         }
         let mut worst = 0.0f64;
         for k in states {
-            let Some(floor) = self.net.states[*k].floor() else {
+            let kind = self.net.states[*k];
+            let Some(floor) = kind.floor() else {
                 continue;
             };
             let mut error = 0.0;
             for (weight, slopes) in ERROR.iter().zip(&self.slopes) {
                 error += weight * slopes[*k];
             }
-            let size = next.peaks[*k]
-                .max(0.01 * self.largest[self.peers[*k]])
-                .max(floor);
+            let size = if kind == StateKind::Overheating {
+                // Only the moment at which it reaches 1 matters, however hot the part
+                // would be at the end of the step.
+                floor
+            } else {
+                next.peaks[*k]
+                    .max(0.01 * self.largest[self.peers[*k]])
+                    .max(floor)
+            };
             let error = (h * error).abs() / size;
             self.judged[*k] = (error, size);
             worst = worst.max(error);
@@ -740,11 +748,15 @@ impl Simulation {
     /// Finds the first moment at which a detector fires. If a moment before that
     /// cannot be calculated, returns how far it is away.
     fn locate(&mut self, from: &State, far: State, nanos: u64) -> Result<State, u64> {
-        let exact = 1 + nanos / 4096;
         let mut low = (0, self.margins(from));
         let mut high = (nanos, self.margins(&far), far);
         let mut same_side = 0i32;
-        while high.0 - low.0 > exact {
+        loop {
+            // A part of the time until the event, however long the step was.
+            let exact = 1 + high.0 / 4096;
+            if high.0 - low.0 <= exact {
+                break;
+            }
             let mut part = 1.0f64;
             for (low, high) in low.1.iter().zip(&high.1) {
                 if *high > 0.0 {

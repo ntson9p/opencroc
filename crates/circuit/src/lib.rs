@@ -36,6 +36,8 @@ use state::State;
 const SNAPSHOT_VERSION: u8 = 1;
 /// A small value may be off by this part of the largest in the same circuit.
 const ROUNDING: f64 = 1e-3;
+/// Amperes. Currents only have to balance to this.
+const BALANCE: f64 = 1e-9;
 /// Times beyond this could not be written as exact numbers.
 const LONGEST: u64 = 1 << 53;
 
@@ -199,10 +201,23 @@ impl CircuitEngine {
             })
     }
 
-    /// Whether this moment is not only a trend, because its energy does not
-    /// balance or a battery is nearly empty.
-    fn is_sure(&self) -> bool {
-        self.shown.balance.holds() && !self.runs_down()
+    /// Whether this reading is not only a trend. It is one if the energy does not
+    /// balance, a battery is nearly empty, or a part of the same circuit broke,
+    /// because the moment of breaking is an illustration.
+    fn is_sure(&self, id: QuantityId) -> bool {
+        self.shown.balance.holds() && !self.runs_down() && !self.has_broken_part(id)
+    }
+
+    fn has_broken_part(&self, id: QuantityId) -> bool {
+        let broken = &self.shown.digital.broken;
+        broken.iter().any(|rating| *rating > 0) && self.neighbours(id).any(|part| broken[part] > 0)
+    }
+
+    /// All parts of the circuit to which this reading belongs.
+    fn neighbours(&self, id: QuantityId) -> impl Iterator<Item = usize> {
+        let circuits = self.simulation.net.circuits();
+        let part = self.firsts.partition_point(|first| *first <= id.0) - 1;
+        (0..circuits.len()).filter(move |other| circuits[*other] == circuits[part])
     }
 
     /// What `explain` promises about a reading, if anything.
@@ -213,7 +228,7 @@ impl CircuitEngine {
             Item::Quantity(quantity) => quantity.grade == Grade::Checked,
             _ => true,
         };
-        if is_checked && self.is_sure() {
+        if is_checked && self.is_sure(id) {
             self.tolerance(id, item.unit())
         } else {
             None
@@ -227,21 +242,19 @@ impl CircuitEngine {
         }
         let value = self.item(id).map_or(0.0, |item| self.value(&item)).abs();
         // The same small part of everything that acts in this circuit.
-        let net = &self.simulation.net;
-        let circuits = net.circuits();
-        let part = self.firsts.partition_point(|first| *first <= id.0) - 1;
-        let same = (0..net.parts.len()).filter(|other| circuits[*other] == circuits[part]);
-        let readings = same.flat_map(|part| self.firsts[part]..self.firsts[part + 1]);
+        let parts = self.neighbours(id);
+        let readings = parts.flat_map(|part| self.firsts[part]..self.firsts[part + 1]);
         let largest = readings
             .filter(|at| {
                 let item = self.item(QuantityId(*at));
                 item.is_some_and(|item| item.unit() == unit)
             })
             .fold(value, |most, at| most.max(self.shown.reached[at]));
+        let least = if unit == "A" { BALANCE } else { 0.0 };
         Some(if self.is_steady() {
-            1e-3 * (value + ROUNDING * largest)
+            least + 1e-3 * (value + ROUNDING * largest)
         } else {
-            5e-3 * (value.max(self.shown.reached[id.0]) + ROUNDING * largest)
+            least + 5e-3 * (value.max(self.shown.reached[id.0]) + ROUNDING * largest)
         })
     }
 }
@@ -438,7 +451,7 @@ impl Engine for CircuitEngine {
             _ => (Grade::Checked, build::KIRCHHOFF),
         };
         let unit = item.unit();
-        let grade = if self.is_sure() {
+        let grade = if self.is_sure(id) {
             grade
         } else {
             Grade::TrendOnly

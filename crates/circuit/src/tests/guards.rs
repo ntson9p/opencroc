@@ -308,3 +308,33 @@ fn a_circuit_that_is_much_too_fast_stops_at_its_last_moment() {
     assert!(engine.advance(Nanos(1)).is_err());
     assert_eq!(engine.time(), last);
 }
+
+/// This circuit is only solved if all supplies rise gradually.
+#[test]
+fn supplies_rise_gradually_if_a_direct_attempt_fails() {
+    let scene = short(
+        json!([
+            ["l", "inductor", {"initialCurrent": -1000}],
+            ["u", "voltageRegulator"]
+        ]),
+        &["l.b u.gnd u.output"],
+    );
+    // One end of the coil is not connected.
+    assert!(value(&load(&scene), "l.current").abs() < 1e-9);
+}
+
+/// The first solution of this circuit looks exact, but its currents do not
+/// balance.
+#[test]
+fn a_solution_without_balance_is_improved() {
+    let coil = load(&short(
+        json!([["l", "inductor", {"inductance": 1e-9}], ["s", "solarCell"]]),
+        &["l.a s.plus", "l.b s.minus"],
+    ));
+    let alone = load(&short(json!([["s", "solarCell"]]), &[]));
+    // At the start, there is almost no current through the coil.
+    let (loaded, open) = (value(&coil, "s.voltage"), value(&alone, "s.voltage"));
+    assert!((loaded / open - 1.0).abs() < 1e-3, "{loaded} {open}");
+    let (through, from) = (value(&coil, "l.current"), value(&coil, "s.current"));
+    assert!((through - from).abs() < 1e-9, "{through} {from}");
+}

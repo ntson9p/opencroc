@@ -421,7 +421,7 @@ impl StateKind {
             Self::Amps => Some(1e-6),
             Self::Flux => Some(1e-9),
             Self::Kelvin | Self::Coulombs => Some(1.0),
-            // An error of 0.0001 in the time until a part breaks.
+            // Allows an error of 0.0001 in the time until a part breaks.
             Self::Overheating => Some(50.0),
             Self::Sum => None,
         }

@@ -5,9 +5,11 @@
 //! lab shows the same numbers everywhere.
 
 mod functions;
+mod quick;
 mod rng;
 pub mod selftest;
 pub mod sparse;
 
 pub use functions::*;
+pub use quick::exp_quick;
 pub use rng::Rng;

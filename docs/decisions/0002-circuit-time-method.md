@@ -56,6 +56,8 @@ Three solutions per step are expensive, so the engine avoids work that does not 
 - It uses two orders of elimination: one for steps, one for sudden changes. A capacitor is like a resistor in a step, but like an ideal supply at a single moment.
 - The heat of a part that is far from breaking is calculated once per step instead of three times.
 - It stores the steps of the elimination as one flat list and replays it.
+- It has its own exponential function. This needs fewer operations than the one of the maths library and agrees with it to 10⁻¹⁵. Diodes and transistors need it all the time.
+- The formulas of the parts are built into the main loop instead of being called. In WebAssembly this saves about a twentieth.
 - It calculates the current of a resistor once, from the difference of the potentials, and adds it to one node and takes it from the other. This costs less, and the rounding errors cancel exactly.
 
 ## Circuits that switch over
@@ -69,10 +71,15 @@ An implicit method with long steps has a dangerous side: it also rests in states
 ## Result
 
 - All 232 reference circuits are within 40% of their tolerance, nearly all within a tenth.
-- 9,036 of 10,000 random circuits could be compared with a calculation that allows a hundredth of the error per step. In 18 of them (0.2%) a value is off by more than 0.5% of its peak, in 43 by more than 0.1%, in 108 by more than 0.01%.
+- Of 60,000 random circuits, 78 (0.13%) are valid but end with the named error that no solution was found or that they are too fast. The others are solved, or are not valid circuits.
+- 5,371 of them could be compared with a calculation that allows a hundredth of the error per step. In 10 (0.2%) a value is off by more than 0.5% of its peak, in 21 by more than 0.1%, in 55 by more than 0.01%.
 - The large differences have few causes: an input that creeps towards exactly the value at which something switches, or more than 500 A through a semiconductor next to a point that only leakage holds.
+- The same comparison checks the ±x of all readings that are graded "checked". 1,032 of 7.3 million (0.014%) are further off than that. In 37 of the 49 circuits concerned, these values are practically zero (off by less than 10⁻⁸ in their unit). In 7 of the other 12, the worst value is the energy of a supply.
+
+Tried without gain: a better starting guess from the change of the slopes, holding the length of steps, limiting falling diode voltages, a larger tolerance, and `wasm-opt`.
 
 ## Limits
 
+- A MOSFET with a very large transconductance on a high voltage, such as 20 A/V² on 1,000 V, may not be solved if hardly any current flows. Its resistance is then so small that the last digit of the potential is worth more than the 10⁻⁹ A to which the currents must balance. The engine gives a named error.
 - Circuits that switch very often, such as fast oscillators, spend most of their time on short steps after each change.
 - The rhythm of a free oscillation is still very slightly off, and this adds up.

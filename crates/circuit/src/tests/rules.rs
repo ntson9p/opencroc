@@ -139,7 +139,7 @@ fn beside(volts: f64, supply: f64) -> CircuitEngine {
             ["c", "capacitor", {"capacitance": 1e-5, "initialVoltage": volts}],
             ["s", "dcSupply", {"voltage": supply}],
             ["r", "resistor", {"resistance": 1e6}],
-            ["k", "capacitor", {"capacitance": 1e-9}]
+            ["k", "capacitor", {"capacitance": 1e-9, "maxVoltage": 1e4}]
         ]),
         &["l.a c.a", "l.b c.b", "s.plus r.a", "r.b k.a", "k.b s.minus"],
     ))
@@ -175,6 +175,55 @@ fn promised_errors_follow_the_circuit_itself() {
     ));
     close(promise(&engine, "r.voltage").unwrap(), 9e-3, 2e-3);
     close(promise(&engine, "r.current").unwrap(), 1e-4, 2e-3);
+}
+
+/// The moment of an event is exact, however long the step is in which it lies.
+#[test]
+fn a_fuse_blows_after_the_time_of_the_formula() {
+    for ohms in [0.01, 0.1, 1.0, 4.0] {
+        let mut engine = load(&short(
+            json!([["b", "battery"], ["f", "fuse", {"resistance": ohms}]]),
+            &["b.plus f.a", "b.minus f.b"],
+        ));
+        let current: f64 = 6.0 / (0.01 + ohms);
+        let load = current * current;
+        let expected = 0.1 * lab_num::ln(load / (load - 1.0));
+        let state = loop {
+            let next = engine.simulation.next(&engine.base).unwrap();
+            if next.digital.broken[1] > 0 {
+                break next;
+            }
+            engine.base = next;
+        };
+        let found = state.time as f64 * 1e-9;
+        assert!((found / expected - 1.0).abs() < 2e-3, "{found} {expected}");
+    }
+}
+
+/// The moment of breaking is an illustration, and so is everything that follows
+/// from it.
+#[test]
+fn readings_are_only_a_trend_after_a_part_broke() {
+    let mut engine = load(&short(
+        json!([
+            ["b", "battery"],
+            ["f", "fuse", {"meltingTime": 1}],
+            ["r", "resistor", {"resistance": 2}],
+            ["other", "battery"]
+        ]),
+        &["b.plus f.a", "f.b r.a", "r.b b.minus"],
+    ));
+    let grade = |engine: &CircuitEngine, name: &str| engine.explain(name).unwrap().grade;
+    for name in ["b.energy", "b.voltage", "other.voltage"] {
+        assert_eq!(grade(&engine, name), Grade::Checked);
+    }
+    run(&mut engine, 1.0);
+    assert!(value(&engine, "f.broken") > 0.5);
+    for name in ["b.energy", "b.voltage"] {
+        let after = engine.explain(name).unwrap();
+        assert_eq!((after.grade, after.tolerance), (Grade::TrendOnly, None));
+    }
+    assert_eq!(grade(&engine, "other.voltage"), Grade::Checked);
 }
 
 #[test]

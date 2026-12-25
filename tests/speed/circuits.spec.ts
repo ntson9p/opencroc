@@ -3,12 +3,23 @@ import { expect, test } from "@playwright/test";
 import { workerFile } from "../browser/helpers.ts";
 import { hardCircuit, ordinaryCircuit } from "./circuits.ts";
 
-/**
- * How much slower a cheap laptop is than the test computers in data centres.
- * PassMark rates one core of the Celeron N4020 at 1,122 and one of the
- * EPYC 7763 at 2,520. See docs/decisions/0002.
- */
-const SLOWDOWN = Number(process.env.CIRCUIT_SLOWDOWN ?? 2.25);
+/** PassMark's rating of one core of the reference laptop, a Celeron N4020 (spec 02). */
+const REFERENCE = 1122;
+/** The same for test computers in data centres. */
+const RATINGS: [RegExp, number][] = [
+  [/EPYC 7763/, 2369],
+  [/EPYC 9V74/, 2881],
+  [/EPYC 9V45/, 3538],
+  [/Xeon.* 8370C/, 2404],
+  [/Xeon.* 8573C/, 2478],
+  [/Xeon.* 697\dP/, 3398],
+];
+/** Assumed for processors that are not in the list. */
+const USUAL = 2478;
+
+const processor = cpus()[0]?.model ?? "";
+const known = RATINGS.find(([name]) => name.test(processor));
+const slowdown = Number(process.env.CIRCUIT_SLOWDOWN ?? (known?.[1] ?? USUAL) / REFERENCE);
 /** Other programs share the processor, so the best of several periods counts. */
 const PERIODS = 20;
 const SECONDS = 0.1;
@@ -60,14 +71,15 @@ for (const { name, make, quantity, most } of cases) {
     // The start is left out: opening the scene, and until the machine is warm.
     const shares = times
       .slice(3)
-      .map((milliseconds) => (milliseconds / 1000 / SECONDS) * SLOWDOWN)
+      .map((milliseconds) => (milliseconds / 1000 / SECONDS) * slowdown)
       .sort((a, b) => a - b);
     const best = shares[0] ?? Number.POSITIVE_INFINITY;
     const middle = shares[Math.floor(shares.length / 2)] ?? Number.POSITIVE_INFINITY;
     const percent = (share: number) => `${(share * 100).toFixed(0)}%`;
     process.stdout.write(
-      `${name}, ${nodes} nodes, ${scene.parts.length} parts, ${SLOWDOWN}× slower than ` +
-        `${cpus()[0]?.model}: best ${percent(best)}, usually ${percent(middle)} of a core\n`,
+      `${name}, ${nodes} nodes, ${scene.parts.length} parts, ${slowdown.toFixed(2)}× slower ` +
+        `than ${processor}${known ? "" : " (not in the list)"}: ` +
+        `best ${percent(best)}, usually ${percent(middle)} of a core\n`,
     );
     expect(best).toBeLessThanOrEqual(most);
   });

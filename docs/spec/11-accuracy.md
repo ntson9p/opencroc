@@ -12,6 +12,8 @@ No simulator is perfectly accurate. Our promise is: **every number is checked, o
 
 A result takes the lowest grade of everything it depends on.
 
+The ±x is itself tested with random circuits. About 0.014% of all checked readings are further off than it says, mostly values that are practically zero ([details](../decisions/0002-circuit-time-method.md#result)).
+
 ## What "no expert review" means (D9)
 
 - The app and every chemistry lab state: "Checked by automatic tests. Not reviewed by a teacher or scientist."
@@ -29,7 +31,7 @@ Automatic tests catch wrong numbers. They are weaker at catching a misleading ex
 | Trusted program | Circuit against ngspice; pH against PHREEQC | Every change |
 | Conservation | Energy, charge, atoms, momentum | Every change, and while users run labs |
 | Relationships | Doubling voltage doubles current in a resistor | Every change |
-| Random labs | 10,000 generated circuits must solve or give a named error. Every tenth is also compared with a calculation that allows a hundredth of the error per step | Every night; a smaller number on every change |
+| Random labs | 10,000 generated circuits must solve or give a named error. Every tenth is also compared with a calculation that allows a hundredth of the error per step | Every night with new circuits; a smaller number on every change |
 | Repeatability | Same lab gives identical numbers in Chrome, Firefox, Safari and Node.js. They are recorded in `tests/recorded/`, so that a change of the last digit is noticed too | Every change |
 | Data | Balanced equations, sources present, constants agree with each other | Every data change |
 | Speed | Budgets in [02](02-architecture.md#performance-budgets) | Every change |
