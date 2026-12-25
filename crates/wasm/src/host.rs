@@ -114,7 +114,7 @@ impl Host {
         measure(session, &mut self.values)
     }
 
-    pub fn advance(&mut self, number: u32, nanos: f64) -> Result<(), EngineError> {
+    pub fn advance(&mut self, number: u32, nanos: f64, steps: u32) -> Result<(), EngineError> {
         let session = session(&mut self.sessions, number)?;
         if !(0.0..=MAX_NANOS).contains(&nanos) || nanos.fract() > 0.0 {
             return Err(EngineError::new(
@@ -122,8 +122,14 @@ impl Host {
                 "Time must be a whole number of nanoseconds, zero or more.",
             ));
         }
-        session.engine.advance(Nanos(nanos as u64))?;
+        session.engine.advance_within(Nanos(nanos as u64), steps)?;
         measure(session, &mut self.values)
+    }
+
+    /// Nanoseconds since the start, or -1 if there is no such session.
+    pub fn time(&self, number: u32) -> f64 {
+        let session = self.sessions.get(&number);
+        session.map_or(-1.0, |session| session.engine.time().0 as f64)
     }
 
     pub fn snapshot(&mut self, number: u32) -> Result<(), EngineError> {
@@ -178,11 +184,11 @@ mod tests {
         assert_eq!(reply(&host)["session"], 1);
         host.select(1, br#"["a.displacement"]"#).unwrap();
         assert_eq!(host.values, [0.02]);
-        host.advance(1, 5e8).unwrap();
+        host.advance(1, 5e8, 1).unwrap();
         assert!((host.values[0] + 0.02).abs() < 1e-12);
         host.snapshot(1).unwrap();
         let snapshot = host.reply.clone();
-        host.advance(1, 1.0).unwrap();
+        host.advance(1, 1.0, 1).unwrap();
         host.restore(1, &snapshot).unwrap();
         assert!((host.values[0] + 0.02).abs() < 1e-12);
         host.explain(1, br#""a.displacement""#).unwrap();
@@ -190,7 +196,10 @@ mod tests {
         host.apply(1, SCENE).unwrap();
         assert!(host.values.is_empty());
         host.close(1).unwrap();
-        assert_eq!(host.advance(1, 1.0).unwrap_err().code, ErrorCode::BadInput);
+        assert_eq!(
+            host.advance(1, 1.0, 1).unwrap_err().code,
+            ErrorCode::BadInput
+        );
     }
 
     #[test]
@@ -218,7 +227,7 @@ mod tests {
         assert_eq!(unknown.code, ErrorCode::UnknownSubject);
         host.open(SCENE).unwrap();
         for nanos in [-1.0, 0.5, f64::NAN, f64::INFINITY, 1e300] {
-            let error = host.advance(1, nanos).unwrap_err();
+            let error = host.advance(1, nanos, 1).unwrap_err();
             assert_eq!(error.code, ErrorCode::BadInput, "{nanos}");
         }
         let missing = host.select(1, br#"["a.mass"]"#).unwrap_err();

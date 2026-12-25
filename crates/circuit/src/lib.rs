@@ -34,6 +34,8 @@ use solver::Failure;
 use state::State;
 
 const SNAPSHOT_VERSION: u8 = 1;
+/// A small value may be off by this part of the largest in the same circuit.
+const ROUNDING: f64 = 1e-3;
 /// Times beyond this could not be written as exact numbers.
 const LONGEST: u64 = 1 << 53;
 
@@ -61,15 +63,14 @@ enum Item<'a> {
     Current(network::Point),
 }
 
-fn number_quantities(net: &Network) -> Vec<usize> {
-    let mut next = 0;
-    let mut firsts = Vec::new();
-    for part in &net.parts {
-        firsts.push(next);
-        next += part.quantities.len() + 2 * part.points.len();
+impl Item<'_> {
+    fn unit(&self) -> &'static str {
+        match self {
+            Self::Quantity(quantity) => quantity.unit,
+            Self::Potential(_) => "V",
+            Self::Current(_) => "A",
+        }
     }
-    firsts.push(next);
-    firsts
 }
 
 fn explain_trouble(net: &Network, trouble: Trouble) -> EngineError {
@@ -152,16 +153,25 @@ impl CircuitEngine {
         explain_trouble(&self.simulation.net, trouble)
     }
 
-    /// Finds the state at `time`, which must not lie before `base`.
-    fn catch_up(&mut self, time: u64) -> Result<(), Trouble> {
+    /// Finds the state at `time`, which must not lie before `base`, or an earlier
+    /// one if that needs more steps.
+    fn catch_up(&mut self, time: u64, most: u32) -> Result<(), Trouble> {
+        let mut steps = 0;
         loop {
             if self.base.time >= time {
                 self.shown = self.base.clone();
                 return Ok(());
             }
+            if steps >= most && self.base.time > self.time {
+                self.shown = self.base.clone();
+                return Ok(());
+            }
             let ahead = match self.ahead.take() {
                 Some(ahead) => ahead,
-                None => self.simulation.next(&self.base)?,
+                None => {
+                    steps += 1;
+                    self.simulation.next(&self.base)?
+                }
             };
             if ahead.time <= time {
                 self.base = ahead;
@@ -189,30 +199,58 @@ impl CircuitEngine {
             })
     }
 
-    /// Largest expected error.
-    fn tolerance(&self, item: &Item, unit: &str) -> Option<f64> {
-        let value = self.value(item).abs();
-        if self.is_steady() {
-            return Some(1e-3 * value);
-        }
-        let net = &self.simulation.net;
-        // Errors of changing values are parts of their peaks. The supplies and
-        // the largest current at present show how large those are.
-        let scale = match unit {
-            "V" => {
-                let supplies = net.parts.iter().filter_map(|part| part.strength);
-                supplies.map(|(volts, _)| volts).fold(value, f64::max)
-            }
-            "A" => self
-                .shown
-                .flows
-                .iter()
-                .fold(value, |most, amps| most.max(amps.abs())),
-            "" => return None,
-            _ => value,
-        };
-        Some(5e-3 * scale)
+    /// Whether this moment is not only a trend, because its energy does not
+    /// balance or a battery is nearly empty.
+    fn is_sure(&self) -> bool {
+        self.shown.balance.holds() && !self.runs_down()
     }
+
+    /// What `explain` promises about a reading, if anything.
+    #[cfg(test)]
+    fn expected_error(&self, id: QuantityId) -> Option<f64> {
+        let item = self.item(id)?;
+        let is_checked = match &item {
+            Item::Quantity(quantity) => quantity.grade == Grade::Checked,
+            _ => true,
+        };
+        if is_checked && self.is_sure() {
+            self.tolerance(id, item.unit())
+        } else {
+            None
+        }
+    }
+
+    /// Largest expected error of the reading with this number.
+    fn tolerance(&self, id: QuantityId, unit: &str) -> Option<f64> {
+        if unit.is_empty() {
+            return None;
+        }
+        let value = self.item(id).map_or(0.0, |item| self.value(&item)).abs();
+        // The same small part of everything that acts in this circuit.
+        let net = &self.simulation.net;
+        let circuits = net.circuits();
+        let part = self.firsts.partition_point(|first| *first <= id.0) - 1;
+        let same = (0..net.parts.len()).filter(|other| circuits[*other] == circuits[part]);
+        let readings = same.flat_map(|part| self.firsts[part]..self.firsts[part + 1]);
+        let largest = readings
+            .filter(|at| {
+                let item = self.item(QuantityId(*at));
+                item.is_some_and(|item| item.unit() == unit)
+            })
+            .fold(value, |most, at| most.max(self.shown.reached[at]));
+        Some(if self.is_steady() {
+            1e-3 * (value + ROUNDING * largest)
+        } else {
+            5e-3 * (value.max(self.shown.reached[id.0]) + ROUNDING * largest)
+        })
+    }
+}
+
+/// Changes if any byte changes (FNV-1a). Notices damage, not bad intentions.
+fn check_sum(bytes: &[u8]) -> u64 {
+    bytes.iter().fold(0xcbf2_9ce4_8422_2325, |sum, byte| {
+        (sum ^ u64::from(*byte)).wrapping_mul(0x0100_0000_01b3)
+    })
 }
 
 impl Load for CircuitEngine {
@@ -222,7 +260,7 @@ impl Load for CircuitEngine {
         let state = start.map_err(|trouble| explain_trouble(&simulation.net, trouble))?;
         Ok(Self {
             scene: scene.clone(),
-            firsts: number_quantities(&simulation.net),
+            firsts: load::first_readings(&simulation.net),
             simulation,
             shown: state.clone(),
             base: state,
@@ -262,7 +300,7 @@ impl Engine for CircuitEngine {
             .map_err(|trouble| explain_trouble(&simulation.net, trouble))?;
         let edited = Self {
             scene: scene.clone(),
-            firsts: number_quantities(&simulation.net),
+            firsts: load::first_readings(&simulation.net),
             simulation,
             shown: state.clone(),
             base: state,
@@ -276,10 +314,14 @@ impl Engine for CircuitEngine {
     }
 
     fn advance(&mut self, by: Nanos) -> Result<(), EngineError> {
+        self.advance_within(by, u32::MAX)
+    }
+
+    fn advance_within(&mut self, by: Nanos, steps: u32) -> Result<(), EngineError> {
         let time = self.time.checked_add(by.0).filter(|time| *time <= LONGEST);
         let time =
             time.ok_or_else(|| EngineError::new(ErrorCode::BadInput, "That is too much time."))?;
-        let result = self.catch_up(time);
+        let result = self.catch_up(time, steps);
         if result.is_err() {
             // Shows the last moment that could be calculated.
             self.shown = self.base.clone();
@@ -338,6 +380,7 @@ impl Engine for CircuitEngine {
         let mut bytes = vec![SNAPSHOT_VERSION];
         bytes.extend(self.time.to_le_bytes());
         bytes.extend(self.base.save());
+        bytes.extend(check_sum(&bytes).to_le_bytes());
         bytes
     }
 
@@ -348,7 +391,11 @@ impl Engine for CircuitEngine {
                 "This saved state does not belong to this lab.",
             )
         };
-        let (version, body) = snapshot.split_first().ok_or_else(bad)?;
+        let (whole, sum) = snapshot.split_last_chunk().ok_or_else(bad)?;
+        if check_sum(whole) != u64::from_le_bytes(*sum) {
+            return Err(bad());
+        }
+        let (version, body) = whole.split_first().ok_or_else(bad)?;
         let (time, body) = body.split_first_chunk().ok_or_else(bad)?;
         let time = u64::from_le_bytes(*time);
         let mut base = self.base.load(body).ok_or_else(bad)?;
@@ -386,17 +433,20 @@ impl Engine for CircuitEngine {
         let item = self.item(id).ok_or_else(|| {
             EngineError::new(ErrorCode::UnknownQuantity, "That part no longer exists.")
         })?;
-        let (unit, grade, method) = match &item {
-            Item::Quantity(quantity) => (quantity.unit, quantity.grade, quantity.method),
-            Item::Potential(_) => ("V", Grade::Checked, build::KIRCHHOFF),
-            Item::Current(_) => ("A", Grade::Checked, build::KIRCHHOFF),
+        let (grade, method) = match &item {
+            Item::Quantity(quantity) => (quantity.grade, quantity.method),
+            _ => (Grade::Checked, build::KIRCHHOFF),
         };
-        let sure = self.shown.balance.holds() && !self.runs_down();
-        let grade = if sure { grade } else { Grade::TrendOnly };
+        let unit = item.unit();
+        let grade = if self.is_sure() {
+            grade
+        } else {
+            Grade::TrendOnly
+        };
         Ok(Explanation {
             grade,
             tolerance: match grade {
-                Grade::Checked => self.tolerance(&item, unit),
+                Grade::Checked => self.tolerance(id, unit),
                 Grade::TrendOnly => None,
             },
             unit,

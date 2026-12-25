@@ -414,8 +414,6 @@ pub enum StateKind {
 }
 
 impl StateKind {
-    pub const COUNT: usize = 8;
-
     /// Sizes below this do not need to be exact. `None` if errors do not matter.
     pub fn floor(self) -> Option<f64> {
         match self {
@@ -557,6 +555,13 @@ pub struct Part {
     pub overheating: Option<usize>,
     /// First and last + 1 of everything this part owns.
     pub owns: Owns,
+}
+
+impl Part {
+    /// How many readings it has, see `Network::readings`.
+    pub fn readings(&self) -> usize {
+        self.quantities.len() + 2 * self.points.len()
+    }
 }
 
 /// What a change of a mode means for the circuit.
@@ -826,6 +831,49 @@ impl Network {
             }
         }
         groups
+    }
+
+    /// A number for each part. Parts with different numbers cannot influence each
+    /// other, whatever is switched: they share nothing but 0 V.
+    pub fn circuits(&self) -> Vec<usize> {
+        let mut groups = Groups::new(self.is_node.len());
+        let first = |part: &Part| part.points.first().map_or(ZERO, |(_, point)| point.node);
+        for part in &self.parts {
+            for (_, point) in &part.points {
+                groups.join(first(part), point.node);
+            }
+        }
+        let parts = self.parts.iter();
+        parts.map(|part| groups.find(first(part))).collect()
+    }
+
+    /// Numbers the states so that those of the same kind in the same circuit get
+    /// the same number. Returns also how many numbers there are.
+    pub fn peers(&self) -> (Vec<usize>, usize) {
+        let mut numbers: BTreeMap<(usize, usize), usize> = BTreeMap::new();
+        // The states are in the order of the parts.
+        let mut peers = Vec::new();
+        for (part, circuit) in self.parts.iter().zip(self.circuits()) {
+            for kind in &self.states[part.owns.from.states..part.owns.to.states] {
+                let next = numbers.len();
+                peers.push(*numbers.entry((circuit, *kind as usize)).or_insert(next));
+            }
+        }
+        (peers, numbers.len())
+    }
+
+    /// Everything that can be read, in a fixed order: the quantities of each part,
+    /// then the potential and current at each of its points.
+    pub fn readings(&self, view: &View, mut each: impl FnMut(f64)) {
+        for part in &self.parts {
+            for quantity in &part.quantities {
+                each((quantity.read)(view));
+            }
+            for (_, point) in &part.points {
+                each(view.volts(*point));
+                each(view.amps(*point));
+            }
+        }
     }
 
     /// Holds one node of each separate piece of circuit at 0 V: the minus point of

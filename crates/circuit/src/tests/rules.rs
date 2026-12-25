@@ -1,6 +1,7 @@
 //! Single rules of spec 04a that are easy to break without noticing.
 
 use super::*;
+use lab_engine::NoticeCode;
 
 #[test]
 fn voltmeters_are_only_large_resistors() {
@@ -127,4 +128,142 @@ fn inputs_that_are_high_at_the_start_have_not_just_risen() {
     engine.apply(&added).unwrap();
     run(&mut engine, 0.01);
     assert!(value(&engine, "c.count") < 0.5);
+}
+
+/// A swinging circuit without resistance next to another circuit that is much
+/// larger. Its voltage is `volts` × cos(1000 t).
+fn beside(volts: f64, supply: f64) -> CircuitEngine {
+    load(&short(
+        json!([
+            ["l", "inductor", {"inductance": 0.1, "resistance": 0}],
+            ["c", "capacitor", {"capacitance": 1e-5, "initialVoltage": volts}],
+            ["s", "dcSupply", {"voltage": supply}],
+            ["r", "resistor", {"resistance": 1e6}],
+            ["k", "capacitor", {"capacitance": 1e-9}]
+        ]),
+        &["l.a c.a", "l.b c.b", "s.plus r.a", "r.b k.a", "k.b s.minus"],
+    ))
+}
+
+#[test]
+fn separate_circuits_do_not_affect_each_other() {
+    let mut small = beside(0.01, 1000.0);
+    run(&mut small, 1.0);
+    let expected = 0.01 * lab_num::cos(1000.0);
+    assert!((value(&small, "c.voltage") - expected).abs() < 1e-5);
+}
+
+#[test]
+fn promised_errors_follow_the_circuit_itself() {
+    let promise = |engine: &CircuitEngine, name: &str| engine.explain(name).unwrap().tolerance;
+    for supply in [1.0, 1000.0] {
+        let mut engine = beside(10.0, supply);
+        // Close to a quarter period the voltage is nearly 0. That does not make
+        // it more exact.
+        for time in [0.1, 0.001, 0.000_531] {
+            run(&mut engine, time);
+            close(promise(&engine, "c.voltage").unwrap(), 0.05, 0.02);
+            close(promise(&engine, "l.current").unwrap(), 5e-4, 0.02);
+        }
+        assert!(promise(&engine, "s.voltage").unwrap() <= 5.1e-3 * supply);
+        assert_eq!(engine.explain("k.broken").unwrap().tolerance, None);
+    }
+    // Direct current: a thousandth of the value itself.
+    let engine = load(&short(
+        json!([["b", "battery", {"voltage": 9}], ["r", "resistor", {"resistance": 90}]]),
+        &["b.plus r.a", "r.b b.minus"],
+    ));
+    close(promise(&engine, "r.voltage").unwrap(), 9e-3, 2e-3);
+    close(promise(&engine, "r.current").unwrap(), 1e-4, 2e-3);
+}
+
+#[test]
+fn a_fast_fuse_carries_its_rated_current() {
+    for (part, blows) in [(0.8, false), (0.98, false), (1.05, true)] {
+        let mut scene = short(
+            json!([
+                ["s", "dcSupply", {"voltage": 10}],
+                ["k", "switch"],
+                ["f", "fuse", {"ratedCurrent": 1, "meltingTime": 0.001}],
+                ["r", "resistor", {"resistance": 10.0 / part, "maxPower": 1000}]
+            ]),
+            &["s.plus k.a", "k.b f.a", "f.b r.a", "r.b s.minus"],
+        );
+        let mut engine = load(&scene);
+        run(&mut engine, 0.5);
+        edit(&mut scene, "k", "closed", Value::Flag(true));
+        engine.apply(&scene).unwrap();
+        run(&mut engine, 5.0);
+        assert_eq!(value(&engine, "f.broken") > 0.5, blows, "{part} A");
+    }
+}
+
+#[test]
+fn an_ideal_supply_destroys_a_diode() {
+    let across = |part: Json, plus: &str, minus: &str| {
+        short(
+            json!([
+                ["s", "dcSupply", {"voltage": 9, "internalResistance": 0}],
+                part,
+                ["l", "lamp"]
+            ]),
+            &[
+                &format!("s.plus d.{plus} l.a"),
+                &format!("s.minus d.{minus} l.b"),
+            ],
+        )
+    };
+    for (part, plus, minus) in [
+        (json!(["d", "diode"]), "anode", "cathode"),
+        (json!(["d", "led"]), "anode", "cathode"),
+        (
+            json!(["d", "zenerDiode", {"zenerVoltage": 3}]),
+            "cathode",
+            "anode",
+        ),
+        (json!(["d", "npn"]), "base", "emitter"),
+        (json!(["d", "darlington"]), "base", "emitter"),
+    ] {
+        let scene = across(part.clone(), plus, minus);
+        let mut engine = load(&scene);
+        run(&mut engine, 1.0);
+        assert!(value(&engine, "d.broken") > 0.5, "{part}");
+        // Everything else goes on.
+        close(value(&engine, "l.voltage"), 9.0, 1e-9);
+        // Without breaking, a short circuit is left.
+        let mut scene = scene;
+        let protect = ("protectParts".into(), Value::Flag(true));
+        scene.settings.extend([protect]);
+        let mut engine = load(&scene);
+        run(&mut engine, 0.1);
+        let codes: Vec<_> = engine.notices().iter().map(|n| n.code).collect();
+        assert!(
+            codes.contains(&NoticeCode::CircuitShortCircuit),
+            "{part}: {codes:?}"
+        );
+        assert!(
+            codes.contains(&NoticeCode::CircuitOverloaded),
+            "{part}: {codes:?}"
+        );
+    }
+}
+
+#[test]
+fn many_op_amps_can_switch_together() {
+    let count = 300;
+    let mut parts = vec![
+        json!(["s", "acSupply", {"frequency": 1000}]),
+        json!(["g", "ground"]),
+    ];
+    let (mut signal, mut zero) = (String::from("s.plus"), String::from("s.minus g.point"));
+    for k in 0..count {
+        parts.push(json!([format!("o{k}"), "opAmpIdeal"]));
+        signal += &format!(" o{k}.inPlus");
+        zero += &format!(" o{k}.inMinus");
+    }
+    let mut engine = load(&short(parts.into(), &[&signal, &zero]));
+    run(&mut engine, 0.000_25);
+    assert!(value(&engine, "o299.outputVoltage") > 1.0);
+    run(&mut engine, 0.000_5);
+    assert!(value(&engine, "o0.outputVoltage") < -1.0);
 }

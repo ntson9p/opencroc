@@ -66,6 +66,15 @@ pub trait Engine {
     /// Moves simulated time forward. See the promises above.
     fn advance(&mut self, by: Nanos) -> Result<(), EngineError>;
 
+    /// The same, but may stop earlier after about this many steps of calculation.
+    /// `time` tells how far it came: always a little, if `by` is not zero. So one
+    /// call never takes long, however fast something changes. Engines that need no
+    /// steps never stop earlier.
+    fn advance_within(&mut self, by: Nanos, steps: u32) -> Result<(), EngineError> {
+        let _ = steps;
+        self.advance(by)
+    }
+
     fn time(&self) -> Nanos;
 
     /// Finds a quantity such as `lamp1.current`.
@@ -74,7 +83,9 @@ pub trait Engine {
     /// Returns a value in SI units. Never returns "not a number".
     fn read(&self, quantity: QuantityId) -> Result<f64, EngineError>;
 
-    /// The exact state, as bytes that `restore` understands.
+    /// The exact state, as bytes that `restore` understands. If another edit
+    /// follows at the same moment, the restored engine no longer knows what was
+    /// before the first one.
     fn snapshot(&self) -> Vec<u8>;
 
     /// Returns to a snapshot taken from the same scene.

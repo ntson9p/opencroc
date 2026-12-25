@@ -112,6 +112,18 @@ pub fn build(scene: &SceneInput) -> Result<Network, EngineError> {
     Ok(net)
 }
 
+/// Number of the first reading of each part, and how many there are.
+pub fn first_readings(net: &Network) -> Vec<usize> {
+    let mut next = 0;
+    let mut firsts = Vec::new();
+    for part in &net.parts {
+        firsts.push(next);
+        next += part.readings();
+    }
+    firsts.push(next);
+    firsts
+}
+
 /// Copies the share of one part from an old list to a new one.
 fn copy<T: Clone>(old: &[T], from: Range<usize>, new: &mut [T], to: Range<usize>) {
     new[to].clone_from_slice(&old[from]);
@@ -123,6 +135,7 @@ fn copy<T: Clone>(old: &[T], from: Range<usize>, new: &mut [T], to: Range<usize>
 pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State) -> Vec<usize> {
     let now = state.time;
     fresh.time = now;
+    fresh.looked = now;
     fresh.next_step = fresh.next_step.min(state.next_step);
     fresh.balance = state.balance;
     let digital = Rc::make_mut(&mut fresh.digital);
@@ -147,6 +160,7 @@ pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State
     let mut same_averages = rhythms(old) == rhythms(new);
     let mut same_meters = 0;
     let mut added = Vec::new();
+    let (firsts, new_firsts) = (first_readings(old), first_readings(new));
     for (index, part) in new.parts.iter().enumerate() {
         let known_part = old_parts.get(part.id.as_str()).copied();
         let same_part = known_part.filter(|index| old.parts[*index].kind == part.kind);
@@ -175,6 +189,13 @@ pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State
         copy(&state.z, from.clone(), &mut fresh.z, to.clone());
         copy(&state.peaks, from.clone(), &mut fresh.peaks, to.clone());
         copy(&capacitances, from.clone(), &mut earlier, to.clone());
+        let count = part.readings();
+        copy(
+            &state.reached,
+            firsts[old_index]..firsts[old_index] + count,
+            &mut fresh.reached,
+            new_firsts[index]..new_firsts[index] + count,
+        );
         for (was, is) in from.zip(to) {
             let (first, now) = (old.initial_states[was], new.initial_states[is]);
             // A new battery is full.

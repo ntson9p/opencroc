@@ -148,7 +148,7 @@ The exponent follows from the measured resistivity of tungsten: 5.00 µΩ cm at 
 
 ## Semiconductors
 
-A junction with saturation current I_S and ideality n carries I_S (exp(v/(nV_T)) − 1).
+A junction with saturation current I_S and ideality n carries I_S (exp(v/(nV_T)) − 1). Above 1,000 A, the curve of a junction or of a Zener breakdown goes on as a straight line, its tangent. No real part survives such a current; the line only keeps the calculation within reasonable numbers until the part breaks.
 
 | Part | Model |
 |---|---|
@@ -250,5 +250,6 @@ The tolerances are in [04](04-circuits.md#accuracy-targets). Limits of the metho
 - If the energy that reaches the coils and capacitors differs by more than 0.1% from what they store, all results are graded "trend only". Sudden losses do not count here: a coil that is cut off, charged capacitors that are joined, a part that breaks, an edit.
 - A free oscillation without resistance keeps its size to 0.001% over 1,000 cycles, but its rhythm is very slightly off. This adds up to 0.08% of the peak after 1,000 cycles and to 0.5% after about 6,000. Circuits driven by a supply do not drift.
 - A node that only leakage ties to the rest has an exact potential in usual circuits. If more than about 500 A flow through a semiconductor next to it, its potential is uncertain.
+- Something that begins and ends within one step can go unnoticed. At 50 Hz a step takes at most 0.33 ms, so a comparator may miss a sine that exceeds its threshold by less than 0.15% of the peak. This is less than the tolerance of the voltage itself.
 - If an input creeps towards exactly the value at which something switches, the moment of switching depends on the last digits of the calculation. The result is the same on every device, but not a prediction.
 - "Checked" means that the engine solves these equations correctly. It does not mean that a real lamp or motor follows them exactly.

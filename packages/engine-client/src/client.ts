@@ -38,12 +38,17 @@ export class WorkerLink implements EngineLink {
       // was loading. The next request starts a new one.
       worker.terminate();
       if (this.#worker === worker) this.#worker = undefined;
-      for (const { reject } of this.#waiting.values()) {
-        reject(new EngineFailure({ code: "engine.crashed", message }));
-      }
-      this.#waiting.clear();
+      this.#giveUp(message);
     };
     return worker;
+  }
+
+  /** Nobody waits for ever for an answer that cannot come. */
+  #giveUp(message: string): void {
+    for (const { reject } of this.#waiting.values()) {
+      reject(new EngineFailure({ code: "engine.crashed", message }));
+    }
+    this.#waiting.clear();
   }
 
   request<Name extends RequestName>(name: Name, input: Requests[Name]["input"]) {
@@ -57,5 +62,7 @@ export class WorkerLink implements EngineLink {
 
   close(): void {
     this.#worker?.terminate();
+    this.#worker = undefined;
+    this.#giveUp("The engine was closed.");
   }
 }

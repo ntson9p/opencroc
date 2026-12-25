@@ -10,8 +10,7 @@ on:
         description: How many random circuits
         default: "10000"
       first:
-        description: Number of the first one
-        default: "0"
+        description: Number of the first one. Without it, every night takes new ones.
 
 permissions:
   contents: read
@@ -22,7 +21,10 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
-      - run: cargo test --profile checked -p lab-circuit random -- --nocapture
+      - run: |
+          export FIRST="${FIRST:-$((GITHUB_RUN_NUMBER * 10000))}"
+          echo "Circuits from number $FIRST"
+          cargo test --profile checked -p lab-circuit random -- --nocapture
         env:
           RANDOM_CIRCUITS: ${{ inputs.circuits || '10000' }}
-          FIRST: ${{ inputs.first || '0' }}
+          FIRST: ${{ inputs.first }}

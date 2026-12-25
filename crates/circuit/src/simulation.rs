@@ -8,11 +8,11 @@
 use crate::equations::{rates, temperatures, Stage};
 use crate::method::{CORRECTION, ERROR, GAMMA, GUESSES, STAGES, TIMES, TREND, WEIGHTS};
 use crate::network::{
-    amplifier, Action, Digital, Effect, Element, Kind, Network, Observer, StateKind, View,
+    amplifier, Action, Digital, Effect, Element, Kind, Network, Observer, Part, StateKind, View,
     LARGEST_LEAK, LEAK, NEVER,
 };
 use crate::solver::{Failure, Orders, Solver, FEW_ROUNDS, REST, ROUNDS};
-use crate::state::{Averaging, Balance, State};
+use crate::state::{fades, Averaging, Balance, State};
 use crate::tipping::{is_far, moment};
 use lab_num::cbrt;
 use std::collections::BTreeSet;
@@ -55,11 +55,14 @@ const TRAPPED: f64 = 0.01;
 const FADES: f64 = 1e-3;
 /// How often an unstable balance is left at one single moment.
 const MOST_BALANCES: usize = 200;
-/// How often something may change at one single moment.
-const MOST_CHANGES: usize = 500;
+/// How often something may change at one single moment, and how often in addition
+/// for everything that can change.
+const MOST_CHANGES: (usize, usize) = (500, 4);
 /// Stands for the error of a step in which the circuit jumped. The next try is a
 /// quarter as long.
 const SOON: f64 = 46.0;
+/// Steps after which the engine looks how large everything is.
+const LOOKS: u64 = 8;
 /// How many steps in a row may miss the tolerance although they are the
 /// shortest possible.
 const MOST_COARSE: u32 = 1000;
@@ -99,6 +102,10 @@ pub struct Simulation {
     own: Vec<usize>,
     /// States of capacitors, coils and motors.
     stores: Vec<usize>,
+    /// States of the same kind in the same circuit have the same number here.
+    peers: Vec<usize>,
+    /// Largest size for each of these numbers.
+    largest: Vec<f64>,
     /// Estimated error and size of each state in the last step.
     judged: Vec<(f64, f64)>,
     /// States that only observe, and heat of parts that may break soon.
@@ -124,6 +131,7 @@ impl Simulation {
         let digital = net.start();
         let fastest = net.fastest_sine();
         let states = net.states.len();
+        let (peers, kinds) = net.peers();
         let seen: Vec<usize> = net.observers.iter().map(|seen| seen.state).collect();
         let heatings = net.heatings.iter().map(|heating| heating.state);
         let mut is_own = vec![true; states];
@@ -162,6 +170,8 @@ impl Simulation {
             watched,
             own: (0..states).filter(|state| is_own[*state]).collect(),
             stores: net.stores(),
+            peers,
+            largest: vec![0.0; kinds],
             judged: vec![(0.0, 1.0); states],
             seen,
             inductances: net.inductances(),
@@ -186,6 +196,7 @@ impl Simulation {
         }
         State {
             time: 0,
+            looked: 0,
             next_step: self.longest,
             coarse: 0,
             trend: vec![0.0; x.len()],
@@ -199,6 +210,7 @@ impl Simulation {
             ties: Rc::new(net.ties(&digital)),
             digital: Rc::new(digital),
             orders: [None, None],
+            reached: vec![0.0; net.parts.iter().map(Part::readings).sum()],
             averaging: Rc::new(Averaging {
                 origin: 0,
                 period: net.period(),
@@ -345,6 +357,10 @@ impl Simulation {
         next.smooth = u32::from(!self.jumped);
         if error <= 1.0 && !self.jumped {
             self.correct(&mut next, h);
+        }
+        // Often enough to see the peak of a wave.
+        if next.time - next.looked >= LOOKS * nanos {
+            next.look(&self.net);
         }
         Ok((Some(next), error))
     }
@@ -512,7 +528,7 @@ impl Simulation {
         };
         let mut warm = Vec::new();
         // Most parts cool down equally fast, and divisions are slow.
-        let (mut usual, mut shrink) = (0.0f64, 1.0);
+        let (mut usual, mut part, mut shrink) = (0.0f64, 0.0, 1.0);
         for heating in &net.heatings {
             let (k, decay) = (heating.state, heating.decay);
             let old = from.z[k];
@@ -526,11 +542,13 @@ impl Simulation {
                 warm.push((heating, load));
                 continue;
             }
-            // A part that stays cool only needs a rough value.
+            // A part that stays cool only needs a rough value. However long the step
+            // is, this one lies between the old value and the loads.
             if decay.to_bits() != usual.to_bits() {
-                (usual, shrink) = (decay, 1.0 / (1.0 + h / 2.0 * decay));
+                (usual, part) = (decay, (h / 2.0 * decay).min(1.0));
+                shrink = 1.0 / (1.0 + part);
             }
-            let z = (old + h / 2.0 * (from.rates[k] + decay * load)) * shrink;
+            let z = ((1.0 - part) * old + part * (start + load)) * shrink;
             (next.z[k], next.rates[k]) = (z, decay * (load - z));
         }
         if warm.is_empty() {
@@ -571,25 +589,25 @@ impl Simulation {
     /// for states that only observe or for all others.
     fn judge(&mut self, next: &mut State, h: f64, observers: bool) -> f64 {
         let states = if observers { &self.seen } else { &self.own };
-        let mut largest = [0.0f64; StateKind::COUNT];
+        self.largest.fill(0.0);
         for k in states {
             let peak = &mut next.peaks[*k];
-            // Forgets old sizes within some seconds.
-            *peak = (*peak * (1.0 - (h / 2.0).min(1.0))).max(next.z[*k].abs());
-            let largest = &mut largest[self.net.states[*k] as usize];
+            *peak = (*peak * fades(h)).max(next.z[*k].abs());
+            let largest = &mut self.largest[self.peers[*k]];
             *largest = largest.max(*peak);
         }
         let mut worst = 0.0f64;
         for k in states {
-            let kind = self.net.states[*k];
-            let Some(floor) = kind.floor() else {
+            let Some(floor) = self.net.states[*k].floor() else {
                 continue;
             };
             let mut error = 0.0;
             for (weight, slopes) in ERROR.iter().zip(&self.slopes) {
                 error += weight * slopes[*k];
             }
-            let size = next.peaks[*k].max(0.01 * largest[kind as usize]).max(floor);
+            let size = next.peaks[*k]
+                .max(0.01 * self.largest[self.peers[*k]])
+                .max(floor);
             let error = (h * error).abs() / size;
             self.judged[*k] = (error, size);
             worst = worst.max(error);
@@ -701,7 +719,7 @@ impl Simulation {
             } else if nanos > 1 {
                 nanos = nanos.div_ceil(8);
             } else {
-                return straight(&state, to, time);
+                return state.straight_to(to, time);
             }
         }
         state
@@ -850,7 +868,7 @@ impl Simulation {
     ) -> Result<(), Trouble> {
         let mut rescues = 3;
         let mut balances = 0;
-        for _ in 0..MOST_CHANGES {
+        for _ in 0..MOST_CHANGES.0 + MOST_CHANGES.1 * self.net.detectors.len() {
             if with_logic {
                 effect = effect.max(self.take_due(state));
             }
@@ -1094,7 +1112,11 @@ impl Simulation {
                 (state.x, state.orders) = before;
             }
         }
-        self.finish(state)?;
+        if self.finish(state).is_err() {
+            self.solve_finely(state)?;
+            self.finish(state)?;
+        }
+        state.look(&self.net);
         Ok(())
     }
 
@@ -1126,6 +1148,21 @@ impl Simulation {
             }
         };
         self.net.observers.iter().map(seen).collect()
+    }
+
+    /// The solver only estimates how exact it is. If the currents do not balance,
+    /// it has to go on.
+    fn solve_finely(&mut self, state: &mut State) -> Result<(), Failure> {
+        let (mut x, mut orders) = (state.x.clone(), state.orders.clone());
+        let stage = Stage {
+            rest: FINE,
+            ..moment(state, MOMENT, 0.0)
+        };
+        let digital = &state.digital;
+        self.solver
+            .solve(&self.net, digital, &stage, &mut x, &mut orders)?;
+        (state.x, state.orders) = (x, orders);
+        Ok(())
     }
 
     /// Solves one moment, with the stored charges and currents as they are.
@@ -1388,24 +1425,6 @@ impl Simulation {
         }
         self.settle(state, Effect::Volts, false)
     }
-}
-
-/// A moment on the straight line between two others.
-fn straight(from: &State, to: &State, time: u64) -> State {
-    let part = (time - from.time) as f64 / (to.time - from.time) as f64;
-    let mut state = from.clone();
-    state.time = time;
-    for (list, end) in [
-        (&mut state.x, &to.x),
-        (&mut state.z, &to.z),
-        (&mut state.flows, &to.flows),
-        (&mut state.rates, &to.rates),
-    ] {
-        for (value, end) in list.iter_mut().zip(end) {
-            *value += part * (end - *value);
-        }
-    }
-    state
 }
 
 /// Weighted sum of the slopes of a state in the stages before this one.

@@ -7,29 +7,33 @@ type Handlers = {
   ) => Requests[Name]["output"] | Promise<Requests[Name]["output"]>;
 };
 
+/** Steps in the first slice. A hard circuit needs a quarter of a millisecond for one. */
+const FIRST_STEPS = 8;
+
 /**
  * Advances in slices until `total` is reached or `budget` milliseconds have
  * passed. Engines promise that the slicing does not change any result.
  */
 export function advanceWithin(
-  session: Pick<EngineSession, "advance">,
+  session: Pick<EngineSession, "advance" | "time">,
   total: number,
   budget: number,
   clock: () => number,
 ): { nanos: number; values: Float64Array<ArrayBuffer> } {
+  const from = session.time;
   const start = clock();
-  let nanos = 0;
-  let slice = 1_000_000;
+  let before = start;
+  let steps = FIRST_STEPS;
   for (;;) {
-    const now = Math.min(slice, total - nanos);
-    const values = session.advance(now);
-    nanos += now;
-    const left = budget - (clock() - start);
+    const values = session.advance(from + total - session.time, steps);
+    const nanos = session.time - from;
+    const now = clock();
+    const left = budget - (now - start);
     if (nanos >= total || left <= 0) return { nanos, values };
     // Aim for slices of about a quarter of the remaining budget.
-    const perMilli = nanos / Math.max(budget - left, 0.01);
-    const wanted = (perMilli * left) / 4;
-    slice = Math.round(Math.min(Math.max(wanted, 1000), slice * 8));
+    const wanted = (steps * left) / 4 / Math.max(now - before, 0.01);
+    steps = Math.ceil(Math.min(wanted, steps * 8));
+    before = now;
   }
 }
 
@@ -37,7 +41,6 @@ export function advanceWithin(
 export function createServer(load: () => Promise<EngineModule>, clock: () => number) {
   let module: Promise<EngineModule> | undefined;
   let session: EngineSession | undefined;
-  let time = 0;
   const engines = () => {
     module ??= load();
     return module;
@@ -55,17 +58,16 @@ export function createServer(load: () => Promise<EngineModule>, clock: () => num
       const next = (await module).open(scene);
       const values = next.select(quantities);
       session = next;
-      time = 0;
-      return { time, values };
+      return { time: next.time, values };
     },
     apply({ scene, quantities }) {
       current().apply(scene);
-      return { time, values: current().select(quantities) };
+      const values = current().select(quantities);
+      return { time: current().time, values };
     },
     advance({ nanos, budget }) {
       const result = advanceWithin(current(), nanos, budget, clock);
-      time += result.nanos;
-      return { ...result, time };
+      return { ...result, time: current().time };
     },
     explain({ quantity }) {
       return current().explain(quantity);

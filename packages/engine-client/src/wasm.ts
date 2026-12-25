@@ -1,7 +1,10 @@
 import type { EngineScene } from "@lab/model";
 import { type EngineErrorData, EngineFailure } from "./errors.ts";
 
-const ABI_VERSION = 2;
+const ABI_VERSION = 3;
+
+/** So many that an engine never gets there. */
+const MOST_STEPS = 2 ** 32 - 1;
 
 /** The functions that `crates/wasm` offers. */
 interface Exports {
@@ -18,7 +21,8 @@ interface Exports {
   lab_close(session: number): number;
   lab_apply(session: number, ptr: number, length: number): number;
   lab_select(session: number, ptr: number, length: number): number;
-  lab_advance(session: number, nanos: number): number;
+  lab_advance(session: number, nanos: number, steps: number): number;
+  lab_time(session: number): number;
   lab_snapshot(session: number): number;
   lab_restore(session: number, ptr: number, length: number): number;
   lab_explain(session: number, ptr: number, length: number): number;
@@ -80,9 +84,14 @@ export class EngineModule {
   }
 
   /** @internal */
-  advance(session: number, nanos: number): Float64Array<ArrayBuffer> {
-    this.#call(() => this.#exports.lab_advance(session, nanos));
+  advance(session: number, nanos: number, steps: number): Float64Array<ArrayBuffer> {
+    this.#call(() => this.#exports.lab_advance(session, nanos, steps));
     return this.values();
+  }
+
+  /** @internal */
+  time(session: number): number {
+    return this.#exports.lab_time(session);
   }
 
   /** @internal */
@@ -183,9 +192,17 @@ export class EngineSession {
     return this.#module.values();
   }
 
-  /** Moves simulated time forward by a whole number of nanoseconds. */
-  advance(nanos: number): Float64Array<ArrayBuffer> {
-    return this.#module.advance(this.#number, nanos);
+  /**
+   * Moves simulated time forward by a whole number of nanoseconds. Stops earlier
+   * after about `steps` steps of calculation; `time` tells how far it came.
+   */
+  advance(nanos: number, steps = MOST_STEPS): Float64Array<ArrayBuffer> {
+    return this.#module.advance(this.#number, nanos, Math.min(steps, MOST_STEPS));
+  }
+
+  /** Simulated nanoseconds since the start. */
+  get time(): number {
+    return this.#module.time(this.#number);
   }
 
   snapshot(): Uint8Array {

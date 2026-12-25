@@ -62,15 +62,15 @@ Apache folders must never import from AGPL folders. An automated check enforces 
 
 ## Engine interface
 
-Every engine offers the same six operations:
+Every engine offers the same operations:
 
 | Operation | Purpose |
 |---|---|
 | `load(scene)` | Build the internal model; return errors and warnings |
 | `apply(scene)` | Continue with an edited scene. Parts that stay keep their state |
-| `advance(nanoseconds)` | Move simulated time forward by a whole number of nanoseconds |
+| `advance(nanoseconds)` | Move simulated time forward by a whole number of nanoseconds. It can be told to stop earlier after a number of steps, so that a busy circuit never blocks the worker for long |
 | `read(quantities)` | Return values for display and graphs |
-| `snapshot()` / `restore()` | Save and reload the exact state |
+| `snapshot()` / `restore()` | Save and reload the exact state. A damaged one is refused |
 | `explain(quantity)` | Return grade, tolerance, method and sources |
 
 Rules:

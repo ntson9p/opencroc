@@ -20,7 +20,7 @@ use lab_engine::EngineError;
 use std::cell::RefCell;
 
 /// Raised when the functions below change in a way that breaks callers.
-const ABI_VERSION: u32 = 2;
+const ABI_VERSION: u32 = 3;
 const OK: u32 = 0;
 const FAILED: u32 = 1;
 
@@ -132,10 +132,17 @@ pub unsafe extern "C" fn lab_select(session: u32, ptr: *mut u8, len: usize) -> u
     call(|host| host.select(session, &request))
 }
 
-/// `nanos` must be a whole number from 0 to 2^53 - 1.
+/// `nanos` must be a whole number from 0 to 2^53 - 1. Stops earlier after about
+/// `steps` steps of calculation; `lab_time` tells how far it came.
 #[no_mangle]
-pub extern "C" fn lab_advance(session: u32, nanos: f64) -> u32 {
-    call(|host| host.advance(session, nanos))
+pub extern "C" fn lab_advance(session: u32, nanos: f64, steps: u32) -> u32 {
+    call(|host| host.advance(session, nanos, steps))
+}
+
+/// Simulated nanoseconds since the start.
+#[no_mangle]
+pub extern "C" fn lab_time(session: u32) -> f64 {
+    HOST.with_borrow(|host| host.time(session))
 }
 
 /// Reply: the snapshot as bytes.

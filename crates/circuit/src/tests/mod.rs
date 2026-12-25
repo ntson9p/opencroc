@@ -2,6 +2,7 @@
 
 mod balance;
 mod edits;
+mod guards;
 pub mod mistakes;
 mod notices;
 mod parts;

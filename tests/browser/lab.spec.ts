@@ -50,8 +50,14 @@ test("time runs, pauses and returns exactly to the start", async ({ page }) => {
   await expect(displacement).toHaveText("0.0100 m");
   await page.getByRole("button", { name: "Run" }).click();
   await expect(page.getByText(/^Time: 0\.[4-9] s/)).toBeVisible();
-  await page.getByRole("button", { name: "Pause" }).click();
+  // While it runs, because after each whole period it is there again.
   await expect(displacement).not.toHaveText("0.0100 m");
+  await page.getByRole("button", { name: "Pause" }).click();
+  // A last result may still be under way.
+  await page.waitForTimeout(100);
+  const paused = await displacement.textContent();
+  await page.waitForTimeout(100);
+  expect(await displacement.textContent()).toBe(paused);
   await page.getByRole("button", { name: "Reset" }).click();
   await expect(page.getByText("Time: 0.0 s")).toBeVisible();
   await expect(displacement).toHaveText("0.0100 m");

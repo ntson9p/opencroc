@@ -13,10 +13,10 @@ const NANOS: u64 = 100_000_000;
 const STEPS: usize = 150;
 
 /// SplitMix64. Good enough to pick parts, and the same everywhere.
-struct Random(u64);
+pub struct Random(pub u64);
 
 impl Random {
-    fn next(&mut self) -> u64 {
+    pub fn next(&mut self) -> u64 {
         self.0 = self.0.wrapping_add(0x9e37_79b9_7f4a_7c15);
         let mut z = self.0;
         z = (z ^ z >> 30).wrapping_mul(0xbf58_476d_1ce4_e5b9);
@@ -24,7 +24,7 @@ impl Random {
         z ^ z >> 31
     }
 
-    fn below(&mut self, count: usize) -> usize {
+    pub fn below(&mut self, count: usize) -> usize {
         (self.next() % count as u64) as usize
     }
 
@@ -174,11 +174,22 @@ struct Tally {
     /// Runs that were repeated from a saved state.
     compared: u32,
     wrong: Vec<String>,
+    /// Readings with a tolerance, and how many of them are worse than that.
+    promises: u32,
+    broken_promises: u32,
     /// Largest error of each circuit, and its number.
     errors_found: Vec<(f64, u64)>,
 }
 
 impl Tally {
+    /// Circuits that the engine gave up without naming a part.
+    fn unsolved(&self) -> usize {
+        let errors = self.errors.iter();
+        let vague = errors
+            .filter(|(name, _)| name.ends_with("CircuitUnsolved") || name.ends_with("TooFast"));
+        vague.map(|(_, circuits)| circuits.len()).sum()
+    }
+
     fn error(&mut self, seed: u64, when: &str, error: &EngineError) {
         let name = format!("{when} {:?}", error.code);
         self.errors.entry(name).or_default().push(seed);
@@ -236,6 +247,11 @@ fn numbers() -> (u64, u64) {
     (read("FIRST", 0), read("RANDOM_CIRCUITS", USUAL))
 }
 
+/// How many numbers of circuits are listed.
+fn shown() -> usize {
+    std::env::var("SHOWN").map_or(12, |text| text.parse().unwrap())
+}
+
 /// Shares the circuits between all processors. One tally per processor.
 fn side_by_side(work: impl Fn(u64, &mut Tally) + Sync) -> Vec<Tally> {
     let (first, count) = numbers();
@@ -281,8 +297,7 @@ fn random_circuits_solve_or_give_a_named_error() {
     }
     for (name, mut circuits) in lists {
         circuits.sort_unstable();
-        let shown = std::env::var("SHOWN").map_or(12, |text| text.parse().unwrap());
-        let first: Vec<_> = circuits.iter().take(shown).collect();
+        let first: Vec<_> = circuits.iter().take(shown()).collect();
         println!("{} {name}: {first:?} …", circuits.len());
     }
     let wrong: Vec<&String> = tallies.iter().flat_map(|tally| &tally.wrong).collect();
@@ -291,6 +306,13 @@ fn random_circuits_solve_or_give_a_named_error() {
         println!("{}", text.chars().take(300).collect::<String>());
     }
     assert!(wrong.is_empty());
+    // Most of the others contain values that contradict each other.
+    assert!(u64::from(solved) * 100 >= count * 93);
+    let unsolved: usize = tallies.iter().map(Tally::unsolved).sum();
+    assert!(
+        unsolved as u64 <= 2 + count / 200,
+        "{unsolved} without a clear reason"
+    );
 }
 
 /// Moves on by at most `steps` steps. Returns the time that was reached, or
@@ -435,8 +457,15 @@ const MOST_STEPS: u32 = 10_000;
 struct Course {
     /// Three for each moment: a little before, exactly then, a little after.
     points: Vec<Vec<f64>>,
+    /// Everything that can be read at some of these moments.
+    readings: Vec<Vec<f64>>,
+    /// The error that the engine expects at most in each of these.
+    tolerances: Vec<Vec<Option<f64>>>,
     peaks: Vec<f64>,
 }
+
+/// Readings are compared at every tenth moment.
+const READ_EACH: u64 = 10;
 
 fn course(scene: &SceneInput, finer: f64) -> Option<Course> {
     let mut engine = CircuitEngine::load(scene).ok()?;
@@ -445,6 +474,7 @@ fn course(scene: &SceneInput, finer: f64) -> Option<Course> {
     let mut peaks: Vec<f64> = state.x.iter().map(|x| x.abs()).collect();
     let mut next = engine.simulation.next(&state).ok()?;
     let mut points = Vec::new();
+    let (mut readings, mut tolerances) = (Vec::new(), Vec::new());
     let mut steps = 0;
     for moment in 1..=MOMENTS {
         for time in [moment * GAP - SHIFT, moment * GAP, moment * GAP + SHIFT] {
@@ -459,18 +489,74 @@ fn course(scene: &SceneInput, finer: f64) -> Option<Course> {
                     return None;
                 }
             }
-            points.push(if state.time == time {
-                state.x.clone()
+            let shown = if state.time == time {
+                state.clone()
             } else {
-                engine.simulation.between(&state, &next, time).x
-            });
+                engine.simulation.between(&state, &next, time)
+            };
+            points.push(shown.x.clone());
+            if moment % READ_EACH == 0 {
+                engine.shown = shown;
+                let all = (0..*engine.firsts.last().unwrap()).map(lab_engine::QuantityId);
+                readings.push(all.clone().map(|id| engine.read(id).unwrap()).collect());
+                tolerances.push(if time == moment * GAP {
+                    all.map(|id| engine.expected_error(id)).collect()
+                } else {
+                    Vec::new()
+                });
+            }
         }
     }
-    Some(Course { points, peaks })
+    Some(Course {
+        points,
+        readings,
+        tolerances,
+        peaks,
+    })
 }
 
-/// The largest error of any potential or current, as a part of its peak.
-fn largest_error(scene: &SceneInput) -> Option<f64> {
+/// The distance to the values around one moment, which may come a little earlier
+/// or later.
+fn distance(value: f64, around: &[Vec<f64>], k: usize) -> f64 {
+    let values = || around.iter().map(|x| x[k]);
+    let low = values().fold(f64::INFINITY, f64::min);
+    let high = values().fold(f64::NEG_INFINITY, f64::max);
+    (low - value).max(value - high).max(0.0)
+}
+
+/// Readings for which the engine gives a tolerance.
+#[derive(Default)]
+struct Promises {
+    count: u32,
+    /// How many are off by more than that.
+    broken: u32,
+    /// How many times more the worst one is off, and its number.
+    worst: Option<(f64, usize)>,
+}
+
+fn promises(usual: &Course, fine: &Course) -> Promises {
+    let mut found = Promises::default();
+    let moments = usual.readings.chunks(3).zip(usual.tolerances.chunks(3));
+    for ((usual, tolerances), fine) in moments.zip(fine.readings.chunks(3)) {
+        for (k, tolerance) in tolerances[1].iter().enumerate() {
+            let Some(tolerance) = tolerance else { continue };
+            let error = distance(usual[1][k], fine, k);
+            found.count += 1;
+            if error > *tolerance {
+                found.broken += 1;
+                let part = error / tolerance;
+                if found.worst.is_none_or(|(most, _)| part > most) {
+                    found.worst = Some((part, k));
+                }
+            }
+        }
+    }
+    found
+}
+
+/// The largest error of any potential or current, as a part of its peak, and
+/// what the engine itself says about its errors.
+fn compare(scene: &SceneInput) -> Option<(f64, Promises)> {
     let [usual, fine] = [course(scene, 1.0)?, course(scene, FINER)?];
     let is_node = CircuitEngine::load(scene).ok()?.simulation.net.is_node;
     // A thousandth of the largest potential or current is small enough.
@@ -488,16 +574,10 @@ fn largest_error(scene: &SceneInput) -> Option<f64> {
     let mut worst = 0.0f64;
     for (usual, fine) in usual.points.chunks(3).zip(fine.points.chunks(3)) {
         for k in 1..is_node.len() {
-            let values = || fine.iter().map(|x| x[k]);
-            let (low, high) = (
-                values().fold(f64::INFINITY, f64::min),
-                values().fold(f64::NEG_INFINITY, f64::max),
-            );
-            let error = (low - usual[1][k]).max(usual[1][k] - high).max(0.0);
-            worst = worst.max(error / sizes[k]);
+            worst = worst.max(distance(usual[1][k], fine, k) / sizes[k]);
         }
     }
-    Some(worst)
+    Some((worst, promises(&usual, &fine)))
 }
 
 /// Compares a tenth of the circuits, because this takes long.
@@ -510,10 +590,42 @@ fn random_circuits_agree_with_a_much_finer_calculation() {
     let definitions = definitions();
     let tallies = side_by_side(|seed, tally| {
         let scene = circuit(&mut Random(seed), &definitions);
-        if let (true, Some(error)) = (seed % 10 == 0, largest_error(&scene)) {
+        if seed % 10 != 0 {
+            return;
+        }
+        if let Some((
+            error,
+            Promises {
+                count,
+                broken,
+                worst,
+            },
+        )) = compare(&scene)
+        {
             tally.errors_found.push((error, seed));
+            tally.promises += count;
+            tally.broken_promises += broken;
+            if let Some((most, k)) = worst {
+                let firsts = CircuitEngine::load(&scene).unwrap().firsts;
+                let part = firsts.partition_point(|first| *first <= k) - 1;
+                let kind = &scene.parts[part].kind;
+                let number = k - firsts[part];
+                let text = format!("{broken}, {most:.1e} times at most: {kind} reading {number}");
+                tally.wrong.push(format!("circuit {seed}: {text}"));
+            }
         }
     });
+    let promises: u32 = tallies.iter().map(|tally| tally.promises).sum();
+    let broken: u32 = tallies.iter().map(|tally| tally.broken_promises).sum();
+    let mut texts: Vec<&String> = tallies.iter().flat_map(|tally| &tally.wrong).collect();
+    texts.sort();
+    println!(
+        "{broken} of {promises} readings are off by more than the engine admits, in {} circuits",
+        texts.len()
+    );
+    for text in texts.iter().take(shown()) {
+        println!("  {text}");
+    }
     let mut errors: Vec<(f64, u64)> = tallies
         .into_iter()
         .flat_map(|tally| tally.errors_found)
@@ -532,6 +644,7 @@ fn random_circuits_agree_with_a_much_finer_calculation() {
     }
     assert!(errors.len() >= 20);
     assert!(over(5e-3) * 100 <= errors.len());
+    assert!(promises > 10_000 && broken * 1000 <= promises);
 }
 
 fn outcome(scene: &SceneInput) -> String {

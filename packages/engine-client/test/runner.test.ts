@@ -186,44 +186,58 @@ test("a device that runs out of time reports only what it has done", async () =>
       return now;
     },
   );
-  await server("open", { scene, quantities: names });
+  // A clock of 1 MHz changes twice per microsecond.
+  const clock = { id: "k", type: "circuit.clock", props: { frequency: 1e6 } };
+  const fast = { ...scene, subject: "circuit", parts: [clock] } as unknown as EngineScene;
+  await server("open", { scene: fast, quantities: ["k.out"] });
   const first = await server("advance", { nanos: 100e6, budget: 12 });
-  expect(first.nanos).toBeLessThan(100e6);
+  expect(first.nanos).toBeGreaterThan(0);
+  expect(first.nanos).toBeLessThan(1e6);
   expect(first.time).toBe(first.nanos);
-  expect(first.values[0]).toBeCloseTo(0.05 * Math.cos((2 * Math.PI * first.time) / 1e9), 9);
   const second = await server("advance", { nanos: 100e6, budget: 12 });
   expect(second.time).toBe(first.nanos + second.nanos);
+  expect(second.values).toHaveLength(1);
 });
 
 describe("working in slices", () => {
-  /** An engine that needs `cost` milliseconds per simulated millisecond. */
-  function engine(cost: number) {
+  /**
+   * An engine that needs `cost` milliseconds per step. A step is 10 µs long, and
+   * much shorter after `quiet` nanoseconds.
+   */
+  function engine(cost: number, quiet = Number.POSITIVE_INFINITY) {
     let now = 0;
-    let slices = 0;
     const session = {
-      advance(nanos: number) {
-        expect(Number.isInteger(nanos)).toBe(true);
-        now += (nanos / 1e6) * cost;
-        slices += 1;
-        return new Float64Array([slices]);
+      time: 0,
+      advance(nanos: number, steps = 0) {
+        expect(Number.isInteger(nanos) && Number.isInteger(steps)).toBe(true);
+        const until = session.time + nanos;
+        for (let step = 0; step < steps && session.time < until; step++) {
+          session.time = Math.min(until, session.time + (session.time < quiet ? 10_000 : 10));
+          now += cost;
+        }
+        return new Float64Array([session.time]);
       },
     };
     return { session, clock: () => now };
   }
 
   test("a fast engine finishes everything", () => {
-    const { session, clock } = engine(0.01);
+    const { session, clock } = engine(0.001);
     expect(advanceWithin(session, 100e6, 12, clock).nanos).toBe(100e6);
     expect(clock()).toBeLessThan(12);
   });
 
   test("a slow engine stops close to its budget", () => {
-    for (const cost of [0.5, 1, 3, 10]) {
-      const { session, clock } = engine(cost);
-      const { nanos } = advanceWithin(session, 100e6, 12, clock);
-      expect(nanos).toBeLessThan(100e6);
-      expect(clock()).toBeGreaterThanOrEqual(10);
-      expect(clock()).toBeLessThan(16);
+    for (const cost of [0.01, 0.1, 0.25, 1]) {
+      // Even if something fast begins in the middle.
+      for (const quiet of [undefined, 1e6]) {
+        const { session, clock } = engine(cost, quiet);
+        const { nanos, values } = advanceWithin(session, 1000e6, 12, clock);
+        expect(nanos).toBeLessThan(1000e6);
+        expect([...values]).toEqual([nanos]);
+        expect(clock()).toBeGreaterThanOrEqual(12);
+        expect(clock()).toBeLessThan(16);
+      }
     }
   });
 

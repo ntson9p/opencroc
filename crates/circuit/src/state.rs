@@ -1,9 +1,12 @@
 //! Everything that changes while a circuit runs, and how it is saved.
 
-use crate::network::{Digital, Means, Network, Ties, View, LARGEST_LEAK, LEAK};
+use crate::network::{Digital, Means, Network, Ties, View, Wave, LARGEST_LEAK, LEAK};
 use crate::solver::Orders;
 use lab_num::sparse::Order;
 use std::rc::Rc;
+
+/// The memory of every chip fits in 8 bits.
+const LARGEST_MEMORY: u32 = 0xff;
 
 /// The circuit at one moment. Cheap to copy, because rarely changing data is
 /// shared.
@@ -25,6 +28,10 @@ pub struct State {
     pub z: Vec<f64>,
     /// Largest recent size of each `z`, to judge errors.
     pub peaks: Vec<f64>,
+    /// Largest recent size of everything that can be read, and when that was
+    /// looked at.
+    pub reached: Vec<f64>,
+    pub looked: u64,
     /// Rate of change of each `z`. Follows from the values above.
     pub rates: Vec<f64>,
     /// Follows from the values above.
@@ -93,14 +100,53 @@ impl State {
         }
     }
 
+    /// A moment on the straight line to a later one.
+    pub fn straight_to(&self, to: &State, time: u64) -> State {
+        let part = (time - self.time) as f64 / (to.time - self.time) as f64;
+        let mut state = self.clone();
+        state.time = time;
+        for (list, end) in [
+            (&mut state.x, &to.x),
+            (&mut state.z, &to.z),
+            (&mut state.flows, &to.flows),
+            (&mut state.rates, &to.rates),
+        ] {
+            for (value, end) in list.iter_mut().zip(end) {
+                *value += part * (end - *value);
+            }
+        }
+        state
+    }
+
+    /// Notices how large each reading is.
+    pub fn look(&mut self, net: &Network) {
+        let left = fades((self.time - self.looked) as f64 / 1e9);
+        self.looked = self.time;
+        let mut reached = std::mem::take(&mut self.reached);
+        let mut each = reached.iter_mut();
+        net.readings(&self.view(), |value| {
+            if let Some(most) = each.next() {
+                *most = (*most * left).max(value.abs());
+            }
+        });
+        self.reached = reached;
+    }
+
     /// Writes or reads everything that does not follow from something else.
     fn visit(&mut self, words: &mut impl Words) -> Option<()> {
         words.whole(&mut self.time)?;
         words.whole(&mut self.next_step)?;
+        words.whole(&mut self.looked)?;
         words.small(&mut self.coarse)?;
         words.small(&mut self.smooth)?;
         words.whole(&mut self.signs)?;
-        for list in [&mut self.x, &mut self.trend, &mut self.z, &mut self.peaks] {
+        for list in [
+            &mut self.x,
+            &mut self.trend,
+            &mut self.z,
+            &mut self.peaks,
+            &mut self.reached,
+        ] {
             words.numbers(list)?;
         }
         let digital = Rc::make_mut(&mut self.digital);
@@ -151,20 +197,57 @@ impl State {
         reader.0.is_empty().then_some(state)
     }
 
-    /// True if all flags have values that the network knows.
+    /// True if all flags have values that the network knows, and nothing that is
+    /// planned lies in the past or is out of reach.
     pub fn fits(&self, net: &Network) -> bool {
         let digital = &self.digital;
         let binary = |list: &[u32]| list.iter().all(|flag| *flag <= 1);
         let ratings = |part: usize| net.parts[part].ratings.len() as u32;
+        let waves = net.waves.iter().zip(&digital.phases).zip(&digital.breaks);
+        let is_next = |((wave, phase), index): ((&Wave, &f64), &u64)| {
+            let ahead = wave.break_time(*phase, *index).checked_sub(self.time);
+            let period = 1e9 / wave.frequency;
+            !wave.has_breaks() || ahead.is_some_and(|ns| ns > 0 && ns as f64 <= 1.01 * period + 2.0)
+        };
+        let is_whole = |order: &Rc<Order>| {
+            let size = self.x.len() - 1;
+            is_order(&order.rows, size) && is_order(&order.columns, size)
+        };
         digital.modes.iter().all(|mode| *mode <= 2)
+            && digital.planned.iter().all(|time| *time > self.time)
+            && digital
+                .memory
+                .iter()
+                .all(|memory| *memory <= LARGEST_MEMORY)
+            && waves.into_iter().all(is_next)
+            && self.orders.iter().flatten().all(is_whole)
             && binary(&digital.sense)
             && digital.modes.first() == Some(&1)
             && digital.sense.first() == Some(&1)
             && (0..net.parts.len()).all(|part| digital.broken[part] <= ratings(part))
-            && self.averaging.period > 0.0
+            && self.averaging.period.to_bits() == net.period().to_bits()
+            && self.averaging.origin <= self.time
+            && self.averaging.finished <= self.time
+            && self.averaging.starts() <= self.time
+            && (net.averages.is_empty() || self.averaging.ends() > self.time)
+            && self.smooth <= 1
+            && self.coarse <= u32::MAX / 2
             && self.next_step > 0
+            && self.looked <= self.time
             && (LEAK..=LARGEST_LEAK).contains(&self.leak)
     }
+}
+
+/// Whether a list contains every number below `size` once.
+fn is_order(list: &[usize], size: usize) -> bool {
+    let mut missing = vec![true; size];
+    let is_new = |item: &usize| missing.get_mut(*item).is_some_and(std::mem::take);
+    list.len() == size && list.iter().all(is_new)
+}
+
+/// What is left of old sizes after some seconds. They are soon forgotten.
+pub fn fades(seconds: f64) -> f64 {
+    1.0 - (seconds / 2.0).min(1.0)
 }
 
 trait Words {
@@ -181,7 +264,8 @@ trait Words {
         let mut bits = value.to_bits();
         self.whole(&mut bits)?;
         *value = f64::from_bits(bits);
-        value.is_finite().then_some(())
+        // Nothing real is that large. The fourth power must still be a number.
+        (value.abs() < 1e60).then_some(())
     }
 
     fn numbers(&mut self, list: &mut [f64]) -> Option<()> {

@@ -10,6 +10,9 @@ pub const THERMAL: f64 = BOLTZMANN * 300.15 / ELEMENTARY_CHARGE;
 pub const TRANSISTOR_SATURATION: f64 = 1e-14;
 /// Current of a Zener diode at its Zener voltage.
 pub const ZENER_CURRENT: f64 = 5e-3;
+/// Above this current, the curve of a junction goes on as a straight line. No
+/// part survives so much, but until it breaks its current must be a number.
+const STRAIGHT: f64 = 1000.0;
 /// Keeps the exponential function away from overflow.
 const LARGEST_EXPONENT: f64 = 600.0;
 
@@ -21,12 +24,26 @@ pub fn saturation(current: f64, voltage: f64, thermal: f64) -> f64 {
 /// Current and slope of a junction.
 pub fn junction(v: f64, saturation: f64, thermal: f64) -> (f64, f64) {
     let current = saturation * exp_m1((v / thermal).min(LARGEST_EXPONENT));
+    if current > STRAIGHT {
+        let slope = (STRAIGHT + saturation) / thermal;
+        return (STRAIGHT + slope * (v - bend(saturation, thermal)), slope);
+    }
     (current, (current + saturation) / thermal)
+}
+
+/// Voltage above which the curve is straight.
+fn bend(saturation: f64, thermal: f64) -> f64 {
+    thermal * ln(1.0 + STRAIGHT / saturation)
 }
 
 /// Extra current of a Zener diode, which flows backwards.
 pub fn breakdown(v: f64, zener: f64) -> (f64, f64) {
     let size = ZENER_CURRENT * exp(((-v - zener) / THERMAL).min(LARGEST_EXPONENT));
+    if size > STRAIGHT {
+        let bend = THERMAL * ln(STRAIGHT / ZENER_CURRENT);
+        let slope = STRAIGHT / THERMAL;
+        return (-STRAIGHT - slope * (-v - zener - bend), slope);
+    }
     (-size, size / THERMAL)
 }
 
@@ -43,13 +60,21 @@ pub fn limit_junction(new: f64, old: f64, saturation: f64, thermal: f64) -> f64 
     }
     let critical = thermal * ln(thermal / (std::f64::consts::SQRT_2 * saturation));
     if new <= critical {
-        new
+        return new;
+    }
+    let bend = bend(saturation, thermal);
+    let part = 1.0 + (new - old) / thermal;
+    if old > bend {
+        // Nothing is curved up there.
+        new.max(bend)
     } else if old > 0.0 {
-        let part = 1.0 + (new - old) / thermal;
-        if part > 0.0 {
-            old + thermal * ln(part)
-        } else {
+        let next = old + thermal * ln(part);
+        if part <= 0.0 {
             critical
+        } else if next > bend {
+            new
+        } else {
+            next
         }
     } else {
         thermal * ln(new / thermal)

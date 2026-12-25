@@ -49,6 +49,17 @@ pub fn check<E: Load>(scene: &SceneInput, quantities: &[&str], total: Nanos) {
         assert_eq!(bits(&engine, quantities), end, "pieces of {piece} ns");
     }
 
+    // Nor does it matter how often the engine takes a rest.
+    let mut engine = load();
+    while engine.time() < Nanos(total) {
+        let Nanos(before) = engine.time();
+        let result = engine.advance_within(Nanos(total - before), 7);
+        result.expect("time moves forward");
+        assert!(engine.time() > Nanos(before), "it always comes further");
+    }
+    assert_eq!(engine.time(), Nanos(total));
+    assert_eq!(bits(&engine, quantities), end, "a few steps at a time");
+
     // A snapshot continues exactly where it was taken.
     let mut engine = load();
     run(&mut engine, &[total / 3]);
