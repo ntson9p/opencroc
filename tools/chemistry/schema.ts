@@ -186,6 +186,9 @@ export const substanceSchema = z.strictObject({
 export const ionSchema = z.strictObject({ ...common, formula: z.string() });
 
 /** Indicators and other things that a test needs. Many are mixtures without a formula. */
+const wordsSchema = z.strictObject({ en: z.string().min(3), vi: z.string().min(3) });
+const evidence = z.array(z.strictObject(placeFields)).min(1);
+
 export const indicatorSchema = z.strictObject({
   ...common,
   formula: z.string().optional(),
@@ -202,6 +205,10 @@ export const indicatorSchema = z.strictObject({
         from: z.array(z.strictObject({ ...placeFields, low: z.number(), high: z.number() })).min(1),
       }),
     )
+    .default([]),
+  /** Colours with something else than acids and bases, such as starch with iodine. */
+  with: z
+    .array(z.strictObject({ species: z.string(), words: wordsSchema, from: evidence }))
     .default([]),
   ...hazardFields,
 });
@@ -236,6 +243,91 @@ export const equilibriumSchema = z.strictObject({
   values: z.array(valueSchema).min(1),
   reviewedBy: z.array(z.string()),
 });
+
+/** What a reaction needs beyond bringing the chemicals together at room temperature. */
+export const NEEDS = [
+  "heat",
+  "strong heat",
+  "flame",
+  "light",
+  "catalyst",
+  "concentrated",
+  "hot and concentrated",
+  "steam",
+  "air",
+] as const;
+
+/** Signs of a reaction that people can see, hear, feel or smell. */
+export const SIGNS = [
+  "bubbles",
+  "precipitate",
+  "colour",
+  "dissolves",
+  "coating",
+  "flame",
+  "glow",
+  "smoke",
+  "warmer",
+  "colder",
+  "smell",
+  "sound",
+  "melts",
+  "residue",
+] as const;
+
+/** From mixing until most is done, with powder or solutions of about 0.1 to 1 mol/L. */
+export const SPEEDS = ["at once", "seconds", "minutes", "hours", "days"] as const;
+
+/** Something that happens. Ions that only watch are left out, so one record serves many pairs. */
+export const reactionSchema = z.strictObject({
+  id: idSchema,
+  equation: z.string(),
+  /** Sources that say that it happens, and what forms. */
+  from: evidence,
+  needs: z
+    .array(
+      z.strictObject({
+        what: z.enum(NEEDS),
+        /** Catalyst, or temperature as printed in the source. */
+        detail: z.string().optional(),
+        from: evidence,
+      }),
+    )
+    .default([]),
+  sees: z
+    .array(z.strictObject({ what: z.enum(SIGNS), words: wordsSchema, from: evidence }))
+    .default([]),
+  /** Always "trend only", unless a rate law is added later. */
+  speed: z.strictObject({ word: z.enum(SPEEDS), from: evidence }).optional(),
+  /** Section numbers, such as "0620: 9.4". No text is copied. */
+  syllabus: z.array(z.string().regex(/^(0620|9701): \d+(\.\d+)*$/)).default([]),
+  missing: z.array(z.strictObject({ what: z.string(), why: z.string().min(10) })).default([]),
+  reviewedBy: z.array(z.string()),
+});
+
+/** Sources that say that nothing visible happens at room temperature. */
+export const quietSchema = z.strictObject({
+  id: idSchema,
+  /** Each of these, such as "Cu(s)", … */
+  between: z.array(z.string()).min(1),
+  /** … with each of these. */
+  and: z.array(z.string()).min(1),
+  why: wordsSchema,
+  from: evidence,
+  reviewedBy: z.array(z.string()),
+});
+
+/** Whether a salt dissolves, where neither a solubility nor a constant is known. */
+export const saltsSchema = z.array(
+  z.strictObject({
+    /** "*" stands for all that have no entry of their own. */
+    cation: z.string(),
+    anion: z.string(),
+    /** `none`: the two do not form a salt that exists in water. */
+    kind: z.enum(["soluble", "insoluble", "none"]),
+    from: evidence,
+  }),
+);
 
 export const sourceSchema = z.strictObject({
   title: z.string(),
@@ -310,5 +402,8 @@ export type Ion = z.infer<typeof ionSchema>;
 export type Equilibrium = z.infer<typeof equilibriumSchema>;
 export type Indicator = z.infer<typeof indicatorSchema>;
 export type Mixture = z.infer<typeof mixtureSchema>;
+export type Reaction = z.infer<typeof reactionSchema>;
+export type Quiet = z.infer<typeof quietSchema>;
+export type Salts = z.infer<typeof saltsSchema>;
 export type Sources = z.infer<typeof sourcesSchema>;
 export type Shelf = z.infer<typeof shelfSchema>;

@@ -1,5 +1,14 @@
+import { Coverage, type Knowledge } from "./coverage.ts";
 import { imbalance, parseEquation, parseFormula } from "./formula.ts";
-import { coloursAgree, confirmed, gradeOf, mayLead, solubilityCurve, WEAK } from "./grade.ts";
+import {
+  coloursAgree,
+  confirmed,
+  gradeOf,
+  independent,
+  mayLead,
+  solubilityCurve,
+  WEAK,
+} from "./grade.ts";
 import { numbersIn } from "./numbers.ts";
 import {
   type ChemistryValue,
@@ -8,8 +17,11 @@ import {
   indicatorSchema,
   ionSchema,
   mixtureSchema,
+  quietSchema,
+  reactionSchema,
   type Shelf,
   type Substance,
+  saltsSchema,
   shelfSchema,
   sourcesSchema,
   substanceSchema,
@@ -20,6 +32,7 @@ export interface RawChemistry {
   readonly sources: unknown;
   readonly elements: unknown;
   readonly shelf: unknown;
+  readonly salts: unknown;
   readonly folders: Readonly<Record<Folder, ReadonlyMap<string, unknown>>>;
 }
 
@@ -29,6 +42,8 @@ const SCHEMAS = {
   indicators: indicatorSchema,
   mixtures: mixtureSchema,
   equilibria: equilibriumSchema,
+  reactions: reactionSchema,
+  quiet: quietSchema,
 } as const;
 export type Folder = keyof typeof SCHEMAS;
 export const FOLDERS = Object.keys(SCHEMAS) as Folder[];
@@ -43,6 +58,8 @@ export interface Report {
   readonly missing: readonly string[];
   /** Values with grade B, with the reason. */
   readonly unconfirmed: readonly string[];
+  /** Everything about pairs of chemicals, if all records are readable. */
+  readonly coverage: Coverage | undefined;
 }
 
 /** What a complete record of a substance has (spec 08). One of each group is enough. */
@@ -158,7 +175,8 @@ export function checkChemistry(raw: RawChemistry): Report {
   };
 
   const formulas = new Map<string, string>();
-  for (const substance of parsed("substances")) {
+  const substances = parsed("substances");
+  for (const substance of substances) {
     const where = `substances/${substance.id}`;
     const { formula, solubility, hazards, looks, values } = substance;
     if (parseFormula(formula).charge !== 0) problems.push(`${where}: has a charge.`);
@@ -209,7 +227,8 @@ export function checkChemistry(raw: RawChemistry): Report {
       missing.push(`${where} ${what}: ${why}`);
     }
   }
-  for (const ion of parsed("ions")) {
+  const ions = parsed("ions");
+  for (const ion of ions) {
     const where = `ions/${ion.id}`;
     if (parseFormula(ion.formula).charge === 0) problems.push(`${where}: has no charge.`);
     checkValues(ion.values, where, massOf(ion.formula, where));
@@ -219,7 +238,8 @@ export function checkChemistry(raw: RawChemistry): Report {
     }
     for (const { what, why } of ion.missing) missing.push(`${where} ${what}: ${why}`);
   }
-  for (const indicator of parsed("indicators")) {
+  const indicators = parsed("indicators");
+  for (const indicator of indicators) {
     const where = `indicators/${indicator.id}`;
     checkValues(indicator.values, where);
     let last = Number.NEGATIVE_INFINITY;
@@ -273,7 +293,8 @@ export function checkChemistry(raw: RawChemistry): Report {
       count(agree, `${where} ${substance}`, oneSource(from));
     }
   }
-  for (const equilibrium of parsed("equilibria")) {
+  const equilibria = parsed("equilibria");
+  for (const equilibrium of equilibria) {
     const where = `equilibria/${equilibrium.id}`;
     const wrong = imbalance(parseEquation(equilibrium.equation));
     if (wrong) problems.push(`${where}: not balanced (${wrong}).`);
@@ -281,6 +302,69 @@ export function checkChemistry(raw: RawChemistry): Report {
       problems.push(`${where}: has no logK.`);
     }
     checkValues(equilibrium.values, where);
+  }
+
+  const readable = (species: string, where: string) => {
+    const [, formula = "", state] = /^(\S+)\((s|l|g|aq)\)$/.exec(species) ?? [];
+    if (!state) problems.push(`${where}: "${species}" needs a state.`);
+    // Indicators and air have no formula. "*" stands for all in this state.
+    if (formula === "*" || records.has(formula)) return;
+    try {
+      parseFormula(formula);
+    } catch {
+      problems.push(`${where}: "${species}" is not a formula or record.`);
+    }
+  };
+  const reactions = parsed("reactions");
+  for (const reaction of reactions) {
+    const where = `reactions/${reaction.id}`;
+    const equation = parseEquation(reaction.equation);
+    const wrong = imbalance(equation);
+    if (wrong) problems.push(`${where}: not balanced (${wrong}).`);
+    const names = (terms: typeof equation.left) =>
+      terms.map((one) => `${one.formula}(${one.state})`);
+    const same = names(equation.left).filter((name) => names(equation.right).includes(name));
+    if (same.length > 0) problems.push(`${where}: "${same}" stands on both sides.`);
+    checkFrom(reaction.from, where, true);
+    count(independent(reaction.from).length > 0, where, oneSource(reaction.from));
+    for (const { what, from } of reaction.needs) checkFrom(from, `${where} needs ${what}`, true);
+    for (const { what, from } of reaction.sees) checkFrom(from, `${where} sees ${what}`, true);
+    if (reaction.speed) checkFrom(reaction.speed.from, `${where} speed`, true);
+    for (const { what, why } of reaction.missing) missing.push(`${where} ${what}: ${why}`);
+  }
+  const quiet = parsed("quiet");
+  for (const one of quiet) {
+    const where = `quiet/${one.id}`;
+    for (const species of [...one.between, ...one.and]) readable(species, where);
+    checkFrom(one.from, where, true);
+    count(independent(one.from).length > 0, where, oneSource(one.from));
+    // Both cannot be true. What only happens with heat does not count.
+    for (const { id, equation, needs } of reactions) {
+      if (needs.some(({ what }) => what !== "air")) continue;
+      const left = parseEquation(equation)
+        .left.map((term) => `${term.formula}(${term.state})`)
+        .filter((name) => name !== "H2O(l)" || one.and.includes(name));
+      const [x, y] = left;
+      if (left.length !== 2 || !x || !y) continue;
+      const says =
+        (one.between.includes(x) && one.and.includes(y)) ||
+        (one.between.includes(y) && one.and.includes(x));
+      if (says) problems.push(`${where}: contradicts reactions/${id}.`);
+    }
+  }
+  const salts = saltsSchema.parse(raw.salts);
+  const seenSalts = new Set<string>();
+  for (const { cation, anion, from } of salts) {
+    const where = `salts.json ${cation} ${anion}`;
+    if (seenSalts.has(where)) problems.push(`${where}: given twice.`);
+    seenSalts.add(where);
+    for (const ion of [cation, anion]) {
+      if (ion !== "*" && !ions.some(({ formula }) => formula === ion)) {
+        problems.push(`${where}: no ion "${ion}".`);
+      }
+    }
+    checkFrom(from, where, true);
+    count(independent(from).length > 0, where, oneSource(from));
   }
 
   const items = new Set<string>();
@@ -293,8 +377,22 @@ export function checkChemistry(raw: RawChemistry): Report {
       for (const needed of [record, ...also]) if (!records.has(needed)) waiting.push(needed);
     }
   }
+  const byId = <One extends { readonly id: string }>(list: readonly One[]) =>
+    new Map(list.map((one) => [one.id, one]));
+  const knowledge: Knowledge = {
+    shelf,
+    elements: new Map(Object.entries(elements).map(([symbol, { mass }]) => [symbol, mass])),
+    substances: byId(substances),
+    ions,
+    indicators: byId(indicators),
+    equilibria,
+    reactions,
+    quiet,
+    salts,
+  };
   return {
     problems,
+    coverage: problems.length === 0 ? new Coverage(knowledge) : undefined,
     graded: { a, all },
     waiting: [...new Set(waiting)],
     missing,

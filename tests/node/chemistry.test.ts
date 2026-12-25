@@ -201,12 +201,15 @@ describe("records", () => {
       },
       elements: { source: "a", elements: { Na: element(11), Cl: element(17) } },
       shelf: {},
+      salts: [],
       folders: {
         substances: new Map(others.map((other) => [`${(other as { id: string }).id}.json`, other])),
         ions: new Map(),
         indicators: new Map(),
         mixtures: new Map(),
         equilibria: new Map(),
+        reactions: new Map(),
+        quiet: new Map(),
         [folder]: new Map([[`${(record as { id: string }).id}.json`, record]]),
       },
     };
