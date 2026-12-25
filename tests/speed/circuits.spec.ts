@@ -1,17 +1,24 @@
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { expect, test } from "@playwright/test";
 import { workerFile } from "../browser/helpers.ts";
 import { hardCircuit, ordinaryCircuit } from "./circuits.ts";
-import { known, processor, calculationSlowdown as slowdown } from "./processor.ts";
 
 /**
- * Other programs share the processor, so the best of many periods counts. In a data
- * centre they can disturb for seconds. So there are more rounds, some time apart, until
- * one shows that the circuit needs no more than allowed.
+ * Computers in data centres are up to a quarter slower for minutes, because others share
+ * them. So an unchanging copy of the engine takes turns with the present one: what slows
+ * the computer down slows both. See yardstick/README.md.
  */
-const PERIODS = 20;
+const YARDSTICK = new URL("./yardstick/", import.meta.url);
+/** What the yardstick needs of one core of the reference laptop, as an estimate. */
+const YARDSTICK_SHARE = 0.48;
+/** Measures without the yardstick: how many times slower the reference laptop is. */
+const { LAPTOP_SLOWDOWN } = process.env;
+
+const TURNS = 100;
+/** At first the browser still makes the code faster. */
+const WARM_UP = 5;
 const SECONDS = 0.1;
-const ROUNDS = 5;
-const PAUSE = 2000;
 
 const cases = [
   { name: "an ordinary circuit", make: ordinaryCircuit, quantity: "voltmeter.voltage", most: 0.5 },
@@ -19,64 +26,82 @@ const cases = [
   { name: "a hard circuit", make: hardCircuit, quantity: "q3.voltage", most: 1 },
 ];
 
+/** The offline copy of the app would answer before the test can. */
+test.use({ serviceWorkers: "block" });
+
 for (const { name, make, quantity, most } of cases) {
   test(`${name} needs at most ${most * 100}% of a slow processor`, async ({ page }) => {
+    await page.route("**/yardstick/worker.js", (route) =>
+      route.fulfill({
+        contentType: "text/javascript",
+        body: readFileSync(new URL("worker.js", YARDSTICK)),
+      }),
+    );
+    await page.route("**/yardstick/engine.wasm", (route) =>
+      route.fulfill({
+        contentType: "application/wasm",
+        body: gunzipSync(readFileSync(new URL("engine.wasm.gz", YARDSTICK))),
+      }),
+    );
     await page.goto("/");
     await expect(page.getByRole("button", { name: "Run" })).toBeEnabled();
     const { scene, nodes } = make();
-    const advance = { nanos: SECONDS * 1e9, budget: 1e9 };
-    const requests = [
-      { name: "open", input: { scene, selection: { quantities: [quantity] } } },
-      ...Array.from({ length: PERIODS + 2 }, () => ({ name: "advance", input: advance })),
-    ];
-    const file = await workerFile(page);
-    let best = Number.POSITIVE_INFINITY;
-    let middle = best;
-    let round = 0;
-    while (best > most && round < ROUNDS) {
-      if (round > 0) await page.waitForTimeout(PAUSE);
-      round += 1;
-      const { times, values, errors } = await page.evaluate(
-        async ([file, list]) => {
+    const present = {
+      file: await workerFile(page),
+      requests: [
+        { name: "open", input: { scene, selection: { quantities: [quantity] } } },
+        { name: "advance", input: { nanos: SECONDS * 1e9, budget: 1e9 } },
+      ],
+    };
+    const yardstick = {
+      file: new URL("/yardstick/worker.js", page.url()).href,
+      requests: JSON.parse(readFileSync(new URL("requests.json", YARDSTICK), "utf8")),
+    };
+    const [mine = [], other = []] = await page.evaluate(
+      async ({ engines, turns }) => {
+        const running = engines.map(({ file, requests: [open, advance] }) => {
           const worker = new Worker(file, { type: "module" });
-          const times: number[] = [];
-          const values: number[] = [];
-          const errors: unknown[] = [];
-          for (const [id, request] of list.entries()) {
-            const reply = new Promise<MessageEvent>((resolve, reject) => {
-              worker.onmessage = resolve;
-              worker.onerror = reject;
+          const ask = (request: object | undefined) =>
+            new Promise<{ time: number; value: number }>((resolve, reject) => {
+              const start = performance.now();
+              worker.onerror = () => reject(new Error(`${file} does not work.`));
+              worker.onmessage = ({ data }) => {
+                if (data.error) reject(new Error(data.error.message));
+                resolve({ time: performance.now() - start, value: data.output?.values?.[0] });
+              };
+              worker.postMessage({ id: 0, ...request });
             });
-            const start = performance.now();
-            worker.postMessage({ id, ...request });
-            const { data } = await reply;
-            times.push(performance.now() - start);
-            values.push(data.output?.values?.[0]);
-            if (data.error) errors.push(data.error);
-          }
-          worker.terminate();
-          return { times, values, errors };
-        },
-        [file, requests] as const,
-      );
-      expect(errors).toEqual([]);
-      // The circuit works: its voltage is there, and it moves with the mains.
-      expect(Math.abs(values.at(-1) ?? 0)).toBeGreaterThan(1);
-
-      // The start is left out: opening the scene, and until the machine is warm.
-      const shares = times
-        .slice(3)
-        .map((milliseconds) => (milliseconds / 1000 / SECONDS) * slowdown)
-        .sort((a, b) => a - b);
-      best = Math.min(best, shares[0] ?? best);
-      middle = Math.min(middle, shares[Math.floor(shares.length / 2)] ?? middle);
-    }
-    const percent = (share: number) => `${(share * 100).toFixed(0)}%`;
-    process.stdout.write(
-      `${name}, ${nodes} nodes, ${scene.parts.length} parts, ${slowdown.toFixed(2)}× slower ` +
-        `than ${processor}${known ? "" : " (not in the list)"}: ` +
-        `best ${percent(best)}, usually ${percent(middle)} of a core, rounds: ${round}\n`,
+          return { open: () => ask(open), advance: () => ask(advance), results: [] as object[] };
+        });
+        for (const { open } of running) await open();
+        for (let turn = 0; turn < turns; turn += 1) {
+          for (const { advance, results } of running) results.push(await advance());
+          // Neither is always the first.
+          running.reverse();
+        }
+        if (turns % 2 === 1) running.reverse();
+        return running.map(({ results }) => results as { time: number; value: number }[]);
+      },
+      { engines: [present, yardstick], turns: WARM_UP + TURNS },
     );
-    expect(best).toBeLessThanOrEqual(most);
+    // Both work: their voltages are there.
+    for (const results of [mine, other]) {
+      expect(Math.abs(results.at(-1)?.value ?? 0)).toBeGreaterThan(1);
+    }
+    const shares = mine
+      .map(({ time }, turn) =>
+        LAPTOP_SLOWDOWN
+          ? (time / 1000 / SECONDS) * Number(LAPTOP_SLOWDOWN)
+          : (time / (other[turn]?.time ?? 0)) * YARDSTICK_SHARE,
+      )
+      .slice(WARM_UP)
+      .sort((a, b) => a - b);
+    const share = shares[TURNS / 2] ?? Number.NaN;
+    const typical = other.map(({ time }) => time).sort((a, b) => a - b)[TURNS / 2] ?? 0;
+    process.stdout.write(
+      `${name}, ${nodes} nodes, ${scene.parts.length} parts: ${(share * 100).toFixed(1)}% of a ` +
+        `core of the laptop. Here the yardstick needs ${(typical / SECONDS / 10).toFixed(1)}%.\n`,
+    );
+    expect(share).toBeLessThanOrEqual(most);
   });
 }

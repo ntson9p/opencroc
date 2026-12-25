@@ -1,7 +1,14 @@
 {
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
-    "includes": ["**", "!**/*.md", "!packages/render/art", "!LICENSES", "!package-lock.json"]
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!packages/render/art",
+      "!tests/speed/yardstick",
+      "!LICENSES",
+      "!package-lock.json"
+    ]
   },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
   "javascript": { "formatter": { "quoteStyle": "double" } },
