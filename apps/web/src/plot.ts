@@ -64,7 +64,7 @@ const RIGHT = 26;
 const BOTTOM = 38;
 const GAP = 14;
 /** Strips lower than this cannot be read, so the graph grows and the page scrolls. */
-export const STRIP_HEIGHT = 64;
+export const STRIP_HEIGHT = 56;
 /**
  * A line that grows does not need every picture of the bench. On slow
  * computers, where pictures take longer than `slow`, it waits twice as long.

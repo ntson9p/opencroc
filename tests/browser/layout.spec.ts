@@ -109,7 +109,8 @@ for (const [width, height] of [
     await openLesson(page, "ohms-law");
     const slider = partsOn(page, /^Slider/);
     const bench = await placeOf(page, ".bench");
-    // Only the lower half of the slider moves the knob. It stands at 90 mm.
+    // Only the lower half of the slider moves the knob. It stands at 90 mm, and the knob
+    // can move 60 mm.
     for (const [from, volts] of [
       [-30, "2.5"],
       [-20, "5"],
@@ -120,13 +121,14 @@ for (const [width, height] of [
       expect(
         await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.tagName, [x, y] as const),
       ).toBe("CANVAS");
-      const [right] = await onScreen(page, [-35 + 7 * Number(volts), 94]);
+      const [right] = await onScreen(page, [-30 + 6 * Number(volts), 94]);
       await page.mouse.move(x, y);
       await page.mouse.down();
       await page.mouse.move(right, y, { steps: 3 });
       await page.mouse.up();
       await expect(page.locator(".bench-bar")).toHaveCount(0);
-      // Small screens have less than one pixel for each step of the slider.
+      // Small screens have less than one pixel for each step of the slider, and some browsers
+      // only know whole pixels.
       const shown = async () =>
         Number(/= ([\d.]+)\sV/.exec((await slider.textContent()) ?? "")?.[1]);
       await expect.poll(shown).toBeCloseTo(Number(volts), 0);

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { workerFile } from "../browser/helpers.ts";
 import { hardCircuit, ordinaryCircuit } from "./circuits.ts";
-import { known, processor, slowdown } from "./processor.ts";
+import { known, processor, calculationSlowdown as slowdown } from "./processor.ts";
 
 /**
  * Other programs share the processor, so the best of many periods counts. In a data

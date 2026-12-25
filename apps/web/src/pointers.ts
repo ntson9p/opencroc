@@ -384,7 +384,7 @@ export class Pointers {
   #up(event: PointerEvent): void {
     const last = this.#pointers.get(event.pointerId);
     if (!last) return;
-    // Browsers may leave out the last movement. What counts is where the pointer was lifted.
+    // What counts is where the pointer was lifted, even if no movement to there was reported.
     const [x, y] = this.#pointOf(event);
     if (x !== last[0] || y !== last[1]) this.#move(event);
     this.#pointers.delete(event.pointerId);

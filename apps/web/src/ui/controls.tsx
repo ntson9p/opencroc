@@ -105,8 +105,13 @@ export function Menu({
   const close = useCallback(() => setOpen(false), []);
   useEffect(() => {
     if (!open) return;
-    const outside = (event: Event) => {
-      if (!(event.target instanceof Node && box.current?.contains(event.target))) close();
+    const outside = ({ target, type }: Event) => {
+      if (target instanceof Node && box.current) {
+        if (box.current.contains(target)) return;
+        // Safari gives the focus to the window around a button that is pressed.
+        if (type === "focusin" && target.contains(box.current)) return;
+      }
+      close();
     };
     document.addEventListener("pointerdown", outside, { capture: true });
     document.addEventListener("focusin", outside);

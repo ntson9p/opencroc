@@ -4,7 +4,11 @@ import { defineConfig, devices } from "@playwright/test";
 process.env.LC_ALL ||= "C.UTF-8";
 
 const all = {
-  chromium: devices["Desktop Chrome"],
+  chromium: {
+    ...devices["Desktop Chrome"],
+    // Most people with a mouse see scroll bars, and those take room.
+    launchOptions: { ignoreDefaultArgs: ["--hide-scrollbars"] },
+  },
   firefox: devices["Desktop Firefox"],
   webkit: devices["Desktop Safari"],
   phone: devices["Pixel 7"],

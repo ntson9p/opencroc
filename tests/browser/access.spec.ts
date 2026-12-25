@@ -239,6 +239,21 @@ test("WB-70: a window gives the focus back, but never takes it away later", asyn
   await expect(title).toBeFocused();
 });
 
+test("a menu in a window stays open while one of its buttons is pressed", async ({ page }) => {
+  await page.goto("/");
+  await choose(page, "Guided activity");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Write an activity" }).click();
+  await dialog.getByRole("button", { name: "Add a check" }).click();
+  // In Safari, a button that is pressed gives the focus to the window around it.
+  await dialog.evaluate((element: HTMLElement) => element.focus());
+  await expect(dialog).toBeFocused();
+  await expect(dialog.locator(".menu-list")).toBeVisible();
+  // Anything else that gets the focus closes the menu.
+  await dialog.getByLabel("What to do").focus();
+  await expect(dialog.locator(".menu-list")).toHaveCount(0);
+});
+
 test("WB-74: main buttons can be read in forced colours", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "Safari has no such mode");
   for (const colorScheme of ["light", "dark"] as const) {
