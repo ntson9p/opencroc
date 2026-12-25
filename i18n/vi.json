@@ -55,7 +55,6 @@
   "app.machineTranslated": "{name} (bản dịch máy)",
   "app.menu": "Trình đơn",
   "app.tools": "Công cụ",
-  "bench.alternating": "Dòng điện xoay chiều",
   "bench.branch": "Nối dây từ đây",
   "bench.corner": "Góc của dây dẫn",
   "bench.cornerAt": "Góc của dây dẫn tại {x}, {y} mm",

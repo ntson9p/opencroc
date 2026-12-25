@@ -1,8 +1,9 @@
+import { EngineFailure } from "@lab/engine-client";
 import { hasErrors, type Point } from "@lab/model";
 import { toCanvas } from "@lab/render";
 import { type RefObject, useEffect, useRef, useSyncExternalStore } from "react";
 import { type Bench, partButtonId } from "../bench.ts";
-import { useNumbers, useTools, useWords, useWorkbench } from "../hooks.ts";
+import { useNumbers, useRun, useTools, useWords, useWorkbench } from "../hooks.ts";
 import { useTranslator } from "../i18n.ts";
 import { placeCallouts } from "../logic/callouts.ts";
 import { noticeText } from "./notices.ts";
@@ -49,6 +50,8 @@ function Callouts({ bench }: { bench: Bench }) {
   const { workbench } = useTools();
   const words = useWords();
   const { notices } = useNumbers();
+  const error = useRun((run) => run.error);
+  const stopped = error instanceof EngineFailure ? error.part : undefined;
   const list = useRef<HTMLDivElement>(null);
   const shown = notices.slice(0, MOST);
   const more = notices.length - shown.length;
@@ -72,6 +75,12 @@ function Callouts({ bench }: { bench: Bench }) {
   });
   return (
     <div className="callouts" role="status" ref={list}>
+      {stopped !== undefined && (
+        // Above the bench, the same is announced to screen readers.
+        <p className="callout" data-part={stopped} aria-hidden="true">
+          {translator.error(error, words.nameOf)}
+        </p>
+      )}
       {shown.map((notice) => (
         <p key={notice.part} className="callout" data-part={notice.part}>
           {noticeText(translator, words, workbench.parts, notice)}

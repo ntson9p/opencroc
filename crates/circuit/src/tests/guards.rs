@@ -156,6 +156,26 @@ fn nothing_is_promised_if_energy_is_missing() {
     assert_eq!(promise(&engine), None);
 }
 
+/// A battery holds thousands of coulombs, and a capacitor only a few millicoulombs.
+#[test]
+fn the_charge_in_a_battery_does_not_blur_other_charges() {
+    let circuit = |limited: bool| {
+        let mut engine = load(&short(
+            json!([
+                ["b", "battery", {"voltage": 6, "charge": 10_000, "limitedCharge": limited}],
+                ["r", "resistor", {"resistance": 1000}],
+                ["c", "capacitor", {"capacitance": 1e-3}]
+            ]),
+            &["b.plus r.a", "r.b c.a", "c.b b.minus"],
+        ));
+        run(&mut engine, 1.0);
+        engine.explain("c.charge").unwrap().tolerance.unwrap()
+    };
+    for limited in [false, true] {
+        assert!(circuit(limited) < 0.01 * 6e-3, "{}", circuit(limited));
+    }
+}
+
 #[test]
 fn values_that_are_no_numbers_are_never_shown() {
     let mut engine = load(&busy());

@@ -1,7 +1,7 @@
 import type { EngineScene } from "@lab/model";
 import { type EngineErrorData, EngineFailure } from "./errors.ts";
 
-const ABI_VERSION = 4;
+const ABI_VERSION = 5;
 
 /** So many that an engine never gets there. */
 const MOST_STEPS = 2 ** 32 - 1;
@@ -23,7 +23,7 @@ interface Exports {
   lab_close(session: number): number;
   lab_apply(session: number, ptr: number, length: number): number;
   lab_select(session: number, ptr: number, length: number): number;
-  lab_advance(session: number, nanos: number, steps: number): number;
+  lab_advance(session: number, nanos: number, steps: number, window: number): number;
   lab_time(session: number): number;
   lab_snapshot(session: number): number;
   lab_restore(session: number, ptr: number, length: number): number;
@@ -54,8 +54,15 @@ export interface EngineNotice {
 export interface Selection {
   /** Values at the end of each call. */
   readonly quantities: readonly string[];
-  /** Mean values over each call. */
+  /** Mean values over each call. Meters show the same quantities. */
   readonly averages?: readonly string[];
+  /**
+   * Sums of some `averages`, as their places in the list and factors. They count as
+   * further averages.
+   */
+  readonly combined?: readonly (readonly (readonly [index: number, factor: number])[])[];
+  /** What the averages and sums are called. Only the caller needs to know. */
+  readonly names?: readonly string[];
   /** Values at the end of each step of the engine, for graphs. */
   readonly recorded?: readonly string[];
   /** Least time between two recorded moments, in nanoseconds. */
@@ -98,8 +105,13 @@ export class EngineModule {
   }
 
   /** @internal */
-  advance(session: number, nanos: number, steps: number): Float64Array<ArrayBuffer> {
-    this.#call(() => this.#exports.lab_advance(session, nanos, steps));
+  advance(
+    session: number,
+    nanos: number,
+    steps: number,
+    window: number,
+  ): Float64Array<ArrayBuffer> {
+    this.#call(() => this.#exports.lab_advance(session, nanos, steps, window));
     return this.values();
   }
 
@@ -207,7 +219,7 @@ export class EngineSession {
   }
 
   /** Chooses what `advance` and `restore` return: first the quantities, then the averages. */
-  select(selection: Selection): Float64Array<ArrayBuffer> {
+  select({ names: _names, ...selection }: Selection): Float64Array<ArrayBuffer> {
     this.#module.request("select", this.#number, selection);
     return this.#module.values();
   }
@@ -223,9 +235,13 @@ export class EngineSession {
   /**
    * Moves simulated time forward by a whole number of nanoseconds. Stops earlier
    * after about `steps` steps of calculation; `time` tells how far it came.
+   *
+   * With a `window` in nanoseconds, further values follow the averages, for meters:
+   * the present values, 1 if meters cover whole periods, and as soon as they are
+   * known, mean and effective values over that time.
    */
-  advance(nanos: number, steps = MOST_STEPS): Float64Array<ArrayBuffer> {
-    return this.#module.advance(this.#number, nanos, Math.min(steps, MOST_STEPS));
+  advance(nanos: number, steps = MOST_STEPS, window = 0): Float64Array<ArrayBuffer> {
+    return this.#module.advance(this.#number, nanos, Math.min(steps, MOST_STEPS), window);
   }
 
   /** Simulated nanoseconds since the start. */

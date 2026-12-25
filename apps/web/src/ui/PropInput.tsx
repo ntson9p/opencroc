@@ -12,7 +12,7 @@ import { useRef } from "react";
 import { chooseImage } from "../files.ts";
 import { useTools, useWords, useWorkbench } from "../hooks.ts";
 import { type Translator, useTranslator } from "../i18n.ts";
-import { setting } from "../logic/setting.ts";
+import { limitsOf, setting } from "../logic/setting.ts";
 import type { SceneWords } from "../words.ts";
 import { Button, Check, Choice, Field, useDraft } from "./controls.tsx";
 
@@ -134,10 +134,12 @@ export function PropInput({
     return workbench.run(setting(scene, workbench.parts, part, name, value, present));
   };
   switch (prop.kind) {
-    case "number":
+    case "number": {
+      const field = limitsOf(scene, workbench.parts, part, name) ?? prop;
       return (
-        <NumberInput label={label} prop={prop} value={stored} disabled={disabled} onChange={set} />
+        <NumberInput label={label} prop={field} value={stored} disabled={disabled} onChange={set} />
       );
+    }
     case "flag":
       return <Check label={label} checked={stored === true} disabled={disabled} onChange={set} />;
     case "choice":

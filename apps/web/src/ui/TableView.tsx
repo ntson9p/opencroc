@@ -1,4 +1,12 @@
-import { type Column, cellsOf, type Display, LIMITS, parseQuantity, shownUnit } from "@lab/model";
+import {
+  type Column,
+  cellsOf,
+  type Display,
+  LIMITS,
+  parseQuantity,
+  shownUnit,
+  unitAfter,
+} from "@lab/model";
 import { memo, useMemo, useState } from "react";
 import { download, fileNameFor } from "../files.ts";
 import { useTools, useWords, useWorkbench } from "../hooks.ts";
@@ -25,12 +33,14 @@ export function TableView({ display }: { display: Display }) {
   const words = useWords();
   const [edited, setEdited] = useState<string>();
   const { columns = [], rows = [] } = display;
-  const cells = useMemo(() => cellsOf(display), [display]);
   const editable = workbench.access === "full";
   const set = (next: Display) =>
     workbench.run([{ command: "setDisplay", scene: scene.id, display: next }]);
   const nameOf = (column: Column) => words.quantity(`${display.id}.${column.id}`);
-  const units = columns.map(({ id }) => words.unit(`${display.id}.${id}`));
+  const stored = columns.map(({ id }) => words.unit(`${display.id}.${id}`));
+  const storedUnits = stored.join("\n");
+  const cells = useMemo(() => cellsOf(display, storedUnits.split("\n")), [display, storedUnits]);
+  const units = stored.map(unitAfter);
   const record = () =>
     set(
       withRow(display, (name) =>
@@ -39,7 +49,7 @@ export function TableView({ display }: { display: Display }) {
     );
   const csv = () => {
     const header = columns.map((column, at) =>
-      words.heading(nameOf(column), units[at] ?? "", true),
+      words.heading(nameOf(column), shownUnit(units[at] ?? ""), true),
     );
     const name = displayName(translator, scene.displays, display);
     download(
@@ -183,7 +193,7 @@ const Row = memo(function Row({
     <tr>
       <th scope="row">{index + 1}</th>
       {display.columns?.map((column, at) => {
-        const unit = words.unit(`${display.id}.${column.id}`);
+        const unit = unitAfter(words.unit(`${display.id}.${column.id}`));
         const value = cells[at];
         const typed = column.formula === undefined && column.from === undefined;
         return (

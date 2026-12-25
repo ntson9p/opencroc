@@ -1,6 +1,13 @@
 import type { EngineScene } from "@lab/model";
 import { describe, expect, test } from "vitest";
-import { createServer, type EngineLink, EngineModule, Recording, Runner } from "../src/index.ts";
+import {
+  createServer,
+  type EngineLink,
+  EngineModule,
+  explanationAt,
+  Recording,
+  Runner,
+} from "../src/index.ts";
 import { loadEngines } from "../src/node.ts";
 import { advanceWithin } from "../src/server.ts";
 
@@ -191,11 +198,11 @@ test("a device that runs out of time reports only what it has done", async () =>
   const clock = { id: "k", type: "circuit.clock", props: { frequency: 1e6 } };
   const fast = { ...scene, subject: "circuit", parts: [clock] } as unknown as EngineScene;
   await server("open", { scene: fast, selection: { quantities: ["k.out"] } });
-  const first = await server("advance", { nanos: 100e6, budget: 12 });
+  const first = await server("advance", { nanos: 100e6, budget: 12, window: 0 });
   expect(first.nanos).toBeGreaterThan(0);
   expect(first.nanos).toBeLessThan(1e6);
   expect(first.time).toBe(first.nanos);
-  const second = await server("advance", { nanos: 100e6, budget: 12 });
+  const second = await server("advance", { nanos: 100e6, budget: 12, window: 0 });
   expect(second.time).toBe(first.nanos + second.nanos);
   expect(second.values).toHaveLength(1);
 });
@@ -262,7 +269,13 @@ describe("measuring", () => {
     const link = directLink();
     await link.request("open", { scene: dc, selection: { quantities: [] } });
     const answers = await link.request("explain", { quantities: ["r.current", "x.current"] });
-    expect(answers).toEqual([expect.objectContaining({ unit: "A", grade: "checked" }), null]);
+    expect(answers.kinds).toHaveLength(1);
+    expect(explanationAt(answers, 0)).toMatchObject({
+      unit: "A",
+      grade: "checked",
+      tolerance: expect.any(Number),
+    });
+    expect(explanationAt(answers, 1)).toBeUndefined();
   });
 });
 
@@ -275,31 +288,53 @@ describe("a recording", () => {
   test("keeps time in seconds and one column per quantity", () => {
     const recording = new Recording();
     recording.choose(["a", "b"]);
-    recording.add(rows(0, 3));
+    recording.add(rows(0, 3), ["a", "b"]);
     expect(recording.times).toEqual([0, 1, 2]);
     expect(recording.values("b")).toEqual([-0, -1, -2]);
     // "a" is no longer wanted, "c" begins now.
     recording.choose(["b", "c"]);
-    recording.add(rows(3, 1));
+    // An answer from before the change still counts.
+    recording.add(rows(3, 1), ["b", "a"]);
     expect(recording.values("a")).toEqual([]);
     expect(recording.values("b")).toEqual([-0, -1, -2, 3]);
-    expect(recording.values("c")).toEqual([Number.NaN, Number.NaN, Number.NaN, -3]);
+    expect(recording.values("c")).toEqual([Number.NaN, Number.NaN, Number.NaN, Number.NaN]);
+    // Time never goes back within one recording.
+    recording.add(rows(1, 1), ["b", "c"]);
+    expect(recording.times).toEqual([1]);
     recording.clear();
     expect(recording.times).toEqual([]);
     expect(recording.values("c")).toEqual([]);
   });
 
-  test("never grows without end, and the newest half stays complete", () => {
+  test("keeps the shape of a long course, and the newest part completely", () => {
     const recording = new Recording();
-    recording.choose(["a", "b"]);
-    for (let from = 0; from < 250_000; from += 1000) recording.add(rows(from, 1000));
+    const names = ["charge", "spike"];
+    recording.choose(names);
+    // A capacitor is charged during the first hundredth of the time.
+    const end = 1_000_000;
+    const charge = (time: number) => 9 * (1 - Math.exp(-time / 2000));
+    for (let from = 0; from < end; from += 1000) {
+      const part = Array.from({ length: 1000 }, (_, i) => {
+        const time = from + i;
+        return [time * 1e9, charge(time), time === 123_456 ? 1 : 0];
+      });
+      recording.add(new Float64Array(part.flat()), names);
+    }
     const { times } = recording;
     expect(times.length).toBeLessThanOrEqual(100_000);
-    expect(times.length).toBeGreaterThan(70_000);
     expect(times[0]).toBe(0);
-    expect(times.at(-1)).toBe(249_999);
-    expect(times.slice(-25_000)).toEqual(Array.from({ length: 25_000 }, (_, i) => 225_000 + i));
-    expect(recording.values("a")).toEqual(times);
+    expect(times.slice(-20_000)).toEqual(
+      Array.from({ length: 20_000 }, (_, i) => end - 20_000 + i),
+    );
+    // A straight line between the points that are left is never far from the curve.
+    const values = recording.values("charge");
+    for (let i = 1; i < times.length; i += 1) {
+      const [from = 0, to = 0] = [times[i - 1], times[i]];
+      expect(to).toBeGreaterThan(from);
+      const middle = ((values[i - 1] ?? 0) + (values[i] ?? 0)) / 2;
+      expect(Math.abs(middle - charge((from + to) / 2))).toBeLessThan(0.02);
+    }
+    expect(Math.max(...recording.values("spike"))).toBe(1);
   });
 });
 
@@ -330,7 +365,7 @@ describe("working in slices", () => {
 
   test("a fast engine finishes everything", () => {
     const { session, clock } = engine(0.001);
-    expect(advanceWithin(session, 100e6, 12, clock, 1).nanos).toBe(100e6);
+    expect(advanceWithin(session, 100e6, 12, clock, 1, 1, 0).nanos).toBe(100e6);
     expect(clock()).toBeLessThan(12);
   });
 
@@ -339,7 +374,7 @@ describe("working in slices", () => {
       // Even if something fast begins in the middle.
       for (const quiet of [undefined, 1e6]) {
         const { session, clock } = engine(cost, quiet);
-        const answer = advanceWithin(session, 1000e6, 12, clock, 1);
+        const answer = advanceWithin(session, 1000e6, 12, clock, 1, 1, 0);
         const { nanos, values, averages, rows } = answer;
         expect(nanos).toBeLessThan(1000e6);
         expect([...values]).toEqual([nanos]);
@@ -356,7 +391,7 @@ describe("working in slices", () => {
   });
 
   test("a clock that does not move is no problem", () => {
-    expect(advanceWithin(engine(0).session, 100e6, 12, () => 0, 1).nanos).toBe(100e6);
+    expect(advanceWithin(engine(0).session, 100e6, 12, () => 0, 1, 1, 0).nanos).toBe(100e6);
   });
 });
 

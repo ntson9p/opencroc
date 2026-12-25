@@ -181,8 +181,9 @@ function Numbers({ plot, display }: { plot: Plot; display: Display }) {
   // Differences are small sometimes, so beginners see three digits here too.
   const level = lab.level === "starter" ? "standard" : lab.level;
   const number = (value: number, unit: string) => translator.quantity(value, unit, level);
-  const per = (unit: string) => (xUnit ? `${unit || "1"}/${xUnit}` : unit);
-  const times = (unit: string) => [unit, xUnit].filter(Boolean).join("·");
+  const across = shownUnit(xUnit);
+  const per = (unit: string) => (across ? `${shownUnit(unit) || "1"}/${across}` : unit);
+  const times = (unit: string) => [shownUnit(unit), across].filter(Boolean).join("·");
   const [first] = lines;
   return (
     <>
@@ -284,7 +285,7 @@ function GraphSettings({ display, onDone }: { display: Display; onDone: () => vo
       display,
     );
     const columns = [data.x, ...data.lines];
-    const header = columns.map(({ name, unit }) => words.heading(name, unit));
+    const header = columns.map(({ name, unit }) => words.heading(name, shownUnit(unit)));
     const rows = data.moments.map((_, row) => columns.map(({ values }) => values[row]));
     const name = displayName(translator, scene.displays, display);
     download(

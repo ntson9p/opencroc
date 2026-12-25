@@ -1,4 +1,4 @@
-import { type Display, type Level, parseFormula, scaled, toShown } from "@lab/model";
+import { type Display, type Level, parseFormula, scaled } from "@lab/model";
 import type { Translator } from "./i18n.ts";
 import {
   areaBetween,
@@ -206,11 +206,15 @@ export class Plot {
     const { moments } = data;
     if (moments.length === 0) return;
     const at = this.#cursor === undefined ? moments.length - 1 : nearest(moments, this.#cursor);
-    let next = at + Math.sign(steps);
+    const step = Math.sign(steps);
+    let next = at + step;
+    // Two values for the same moment count as one point.
+    while (moments[next] !== undefined && moments[next] === moments[at]) next += step;
+    const least = next;
     if (!data.dots && data.x.name === "time") {
       const { from, to } = this.#range(data);
       next = nearest(moments, (moments[at] ?? 0) + (steps * (to - from)) / 100);
-      if (next === at) next = at + Math.sign(steps);
+      if (next === at) next = least;
     } else if (!data.dots) next = at + Math.round((steps * moments.length) / 100 || steps);
     this.#cursor = moments[Math.min(Math.max(next, 0), moments.length - 1)];
     this.#reveal(data);
@@ -245,10 +249,13 @@ export class Plot {
         name,
         unit,
         value: value(values, at),
-        gradient: at === undefined ? undefined : gradientAt(x.values, values, at, to - from),
-        // Zero kelvin is far away, so an area down to it would mean nothing.
+        gradient:
+          at === undefined
+            ? undefined
+            : gradientAt(x.values, values, at, to - from, data.dots ? [] : moments),
+        // Zero degrees are nothing special, so an area down to them would mean nothing.
         area:
-          a === undefined || b === undefined || unit === "K"
+          a === undefined || b === undefined || unit === "°C"
             ? undefined
             : areaBetween(x.values, values, a, b),
       })),
@@ -474,16 +481,10 @@ export class Plot {
   #axis(low: number, high: number, unit: string, most: number): { value: number; text: string }[] {
     const { translator } = this.#showing;
     const largest = Math.max(Math.abs(low), Math.abs(high));
-    const isKelvin = unit === "K";
-    const factor = isKelvin || largest === 0 ? 1 : scaled(largest, unit).value / largest;
-    const shown = (value: number) => (isKelvin ? toShown(value, unit) : value * factor);
-    const marks = ticks(shown(low), shown(high), Math.max(most, 1.5));
+    const factor = largest === 0 ? 1 : scaled(largest, unit).value / largest;
+    const marks = ticks(low * factor, high * factor, Math.max(most, 1.5));
     const decimals = decimalsFor(marks);
-    const zero = isKelvin ? -toShown(0, unit) : 0;
-    return marks.map((mark) => ({
-      value: isKelvin ? mark + zero : mark / factor,
-      text: translator.fixed(mark, decimals),
-    }));
+    return marks.map((mark) => ({ value: mark / factor, text: translator.fixed(mark, decimals) }));
   }
 
   #line([x0, y0]: [number, number], [x1, y1]: [number, number], colour: string, width = 1): void {

@@ -65,18 +65,28 @@ In both cases, a property can still be changed if a slider or button in the scen
 
 | Typed | In a field in | Meaning |
 |---|---|---|
-| `4k7` | Ω | 4,700 Ω. A prefix can stand for the decimal sign |
+| `4k7`, `4k7 Ω` | Ω | 4,700 Ω. A prefix can stand for the decimal sign |
 | `10 µF`, `10u` | F | 0.00001 F |
 | `0.1 M` | Ω | 100,000 Ω |
+| `5 M` | m | 5,000,000 m. Prefixes come before units in the wrong case |
+| `100k` | without a unit, such as a gain | 100,000 |
+| `0.5 MV/s` | V/s | 500,000 V/s |
 | `0.1 M` | mol/L (chemistry, R4) | 0.1 mol/L |
 | `20 mA` | A | 0.02 A |
-| `25 °C`, `25` | K | 298.15 K |
+| `25 °C`, `25`, `298.15 K` | K, a temperature | 298.15 K |
+| `3950`, `3950 K` | K, a constant such as B of a thermistor | 3,950 K |
 
-Prefixes: p, n, u or µ, m, k or K, M, G. `m` and `M` are different. Another unit than that of the field is refused. Fields without a unit also understand `%`.
+Prefixes: p, n, u or µ, m, k or K, M, G. `m` and `M` are different. They may stand before every unit except °C, °, mm and kelvin. The ends of sliders and bars are typed in the unit of what they control or show. Another unit than that of the field is refused. Fields without a unit also understand `%`.
 
 **Showing.** Values are shown with a prefix, so that one to three digits stand before the decimal sign. Temperatures are shown in °C. Voltages below 1 nV and currents below 1 nA are shown as 0: they are only the calculation's own rounding.
 
-A reading is the average over the last tenth of a second. If the direction changes all the time, the effective (root mean square) value is shown instead, marked with `~`. That needs at least one period of 50 Hz mains, so in slow motion readings follow the changes.
+**Readings** are calculated by the engine's host, from all steps of the engine, so what they show does not depend on the screen.
+
+- A reading is the average over the last tenth of a real second. Where a supply or a clock has a period that fits into this time, the average covers a whole number of periods, so it stands still.
+- If a voltage or a current changes its direction all the time, the effective (root mean square) value over the same time is shown instead, marked with `~`. This also holds for wires. "All the time" means that both directions reach at least 1% of the largest value, and that either whole periods are known or the direction has changed at least three times.
+- In slow motion, a period no longer fits into a tenth of a second, and readings follow the changes.
+- While the lab is paused, readings show the value of this moment, unless whole periods are known. Then the average or effective value stays.
+- On a slow device, a tenth of a real second is only a few steps. Readings then cover less, so that they still change several times per second.
 
 | Level | Digits | Accuracy |
 |---|---|---|
@@ -101,7 +111,7 @@ What the user typed is never rounded. At every level, a reading with the grade "
 
 Dots stand 10 mm apart on the wires. **Each dot stands for the same charge**, so as many dots arrive at a branch as leave it, and twice the current moves them twice as fast. The charge is written on the bench, for example "1 dot = 5 mC".
 
-The charge per dot is 1, 2 or 5 × 10ⁿ coulomb. It is chosen so that the largest average current since the start moves the dots at 25 to 62.5 mm per real second. It grows when a larger current flows. It is chosen anew after a reset, when the speed changes, when another scene is shown, and after an edit if the dots would otherwise seem to stand still. Currents below 1 nA are not shown.
+The charge per dot is 1, 2 or 5 × 10ⁿ coulomb. It is chosen so that the largest current since the start, averaged over each picture, moves the dots at 25 to 62.5 mm per real second. It grows when a larger current flows. Once, half a second after the start, it is chosen anew from the last quarter of a second, because the inrush current of a cold lamp would otherwise make the dots slow for ever. It is also chosen anew after a reset, when the speed changes, when another scene is shown, and after an edit if the dots would otherwise seem to stand still. Currents below 1 nA are not shown.
 
 With alternating current the dots move to and fro, which is hard to see at 50 Hz unless the lab runs slowly.
 
@@ -131,17 +141,20 @@ Pictures of resistors show the colour rings of their value if it has at most two
 
 | Topic | Rule |
 |---|---|
-| Recording | While the lab runs, quantities in graphs are recorded at every step of the calculation, but not more often than 200 times per screen frame at 60 frames per second |
-| Limit | 100,000 moments. After that, every second moment of the older half is dropped |
+| Recording | While the lab runs, quantities in graphs are recorded at every step of the calculation, but not more often than 200 times per screen frame at 60 frames per second (500 times if there is a loudspeaker, for its pitch) |
+| Jumps | When a switch, a clock or an edit changes a value at once, the values just before and just after are both recorded, for the same moment. The line is vertical there. The cursor shows the later one |
+| Limit | 100,000 moments. When it is reached, the newest 25,000 stay as they are. The time before is divided into equal spans, and of each span every line keeps its first, lowest, highest and last point. About half of the points are left, and the picture looks the same |
 | Axes | Any quantity or time across; up to 8 quantities up. Each unit gets its own strip with its own scale. The strips lie above each other and share the axis across |
 | Zoom and pan | Wheel or pinch; drag; the buttons; the keys + and −, 0 for everything, and Shift with the arrows to move |
 | Cursor | Shows the values of all lines at one moment. It moves with the pointer, the arrow keys, or Page Up and Page Down for larger steps. The keys A and B set the marks |
-| Gradient | Of the straight line through the recorded points just before and after the cursor, 1% of the visible width apart |
-| Area | Between one chosen line and zero, from mark A to mark B. Trapezium rule. Below zero counts as negative |
+| Gradient | Of the straight line through the recorded points just before and after the cursor, 1% of the visible width apart. Next to a jump, only the side of the cursor counts |
+| Area | Between one chosen line and zero, from mark A to mark B. Trapezium rule. Above zero counts as positive and below zero as negative, whether x grows or falls with time. None for temperatures, because 0 °C is nothing special |
 | Best fit | Least squares for y = mx + c or y = mx, over the visible points of one line. Shows m and c with units, and R², which compares the line with a level one through the mean |
-| Theory curve | A formula in x, in SI units |
+| Theory curve | A formula in x, in SI units without prefixes, but temperatures in °C as on the axes |
 
-**Formulas** may contain numbers, `x` (or `t` if time is across), `+ − * / ^`, brackets, `pi`, `e` and the functions `sqrt sin cos tan asin acos atan exp ln log abs`. Angles are in radians, `log` is base 10. `2x` means `2*x`, and `-x^2` means `-(x^2)`. `×`, `·`, `÷`, `²`, `³`, `√` and `π` are understood.
+**Temperatures** are in °C in graphs, tables, formulas, gradients, fits and CSV files, because these are the numbers that people see. Files store kelvin.
+
+**Formulas** may contain numbers, `x` (or `t` if time is across), `+ − * / ^`, brackets, `pi`, `e` and the functions `sqrt sin cos tan asin acos atan exp ln log abs`. Angles are in radians, `log` is base 10. `2x` means `2*x`, and `-x^2` means `-(x^2)`. A function without brackets takes everything up to the next sign: `sin 2x` means `sin(2*x)`. Only a root takes just one number or name: `√2x` means `√(2)*x`. `×`, `·`, `÷`, `²`, `³`, `√` and `π` are understood.
 
 **Tables** have columns of three kinds: a measured quantity or time, typed numbers, or a formula with other columns, such as `c2/c1`. "Record a row" stores the present readings. Tables hold up to 1,000 rows and 12 columns. Their columns can be shown in a graph. CSV files use the decimal sign of the chosen language, with `;` between the values if that sign is a comma.
 
@@ -152,7 +165,9 @@ Pictures of resistors show the colour rings of their value if it has at most two
 - *Systematic*: every reading is too large by this share, from −20% to 20%.
 - *Random*: the standard deviation of a reading as a share of its size, up to 20%.
 
-reading = value × (1 + systematic + random × z), where z is a random number with mean 0 and standard deviation 1. It depends only on the seed of the lab, the quantity and the simulated time, so the same lab gives the same readings everywhere. z is the sum of 12 evenly distributed numbers minus 6, which is close to a normal distribution. While errors are on, the bench says so. They change what displays, graphs and tables show, never the calculation or the checks of an activity.
+reading = value × (1 + systematic + random × z), where z is a random number with mean 0 and standard deviation 1, and temperatures are taken in °C. It depends only on the seed of the lab, the quantity and the simulated time, so the same lab gives the same readings everywhere. z is the sum of 12 evenly distributed numbers minus 6, which is close to a normal distribution. While errors are on, the bench says so. They change what displays, graphs and tables show, never the calculation or the checks of an activity.
+
+The accuracy of a reading is asked for again every second while the lab runs, because it depends on what happens, and after every pause, step and edit.
 
 ## Presenting
 

@@ -3,16 +3,20 @@ import {
   cellsOf,
   type Display,
   hasErrors,
+  KELVINS,
   type Registry,
   readingOf,
   type Scene,
   splitEnd,
+  toShown,
+  unitAfter,
 } from "@lab/model";
 
 /** The values of one quantity at all moments. */
 export interface Series {
   /** Such as "lamp1.current", "table1.c2" or "time". */
   readonly name: string;
+  /** Temperatures are in °C, so that gradients and formulas fit to what people see. */
   readonly unit: string;
   readonly values: readonly number[];
 }
@@ -36,21 +40,27 @@ export function unitOf(scene: Scene, parts: Registry, name: string): string {
   const column = scene.displays
     .find((display) => display.id === id)
     ?.columns?.find((one) => one.id === key);
-  if (column) return column.from ? unitOf(scene, parts, column.from) : (column.unit ?? "");
+  // Somebody who writes "K" above a column means kelvin.
+  const typed = column?.unit === "K" ? KELVINS : (column?.unit ?? "");
+  if (column) return column.from ? unitOf(scene, parts, column.from) : typed;
   const part = scene.parts.find((one) => one.id === id);
   return (part && parts.find(part.type)?.quantities[key]?.unit) ?? "";
 }
+
+/** The units in which the columns of a table are stored. */
+export const unitsIn = (scene: Scene, parts: Registry, { id, columns = [] }: Display): string[] =>
+  columns.map((column) => unitOf(scene, parts, `${id}.${column.id}`));
 
 /** Collects the points of graphs, from the recording or from a table. */
 export class SeriesSource {
   readonly #recording: Recording;
   readonly #parts: Registry;
-  /** Readings with the errors of instruments. Working them out is slow, so they are kept. */
+  /** Readings in °C and with the errors of instruments. Working them out is slow, so they are kept. */
   readonly #read = new WeakMap<
     readonly number[],
     { scene: Scene; seed: number; values: number[] }
   >();
-  #cells = new WeakMap<Display, (number | undefined)[][]>();
+  #cells = new WeakMap<Display, { units: string; cells: (number | undefined)[][] }>();
 
   constructor(recording: Recording, parts: Registry) {
     this.#recording = recording;
@@ -64,8 +74,8 @@ export class SeriesSource {
     );
     const series = (name: string): Series => ({
       name,
-      unit: unitOf(scene, this.#parts, name),
-      values: table ? this.#column(table, name) : this.#recorded(scene, seed, name),
+      unit: unitAfter(unitOf(scene, this.#parts, name)),
+      values: table ? this.#column(scene, table, name) : this.#recorded(scene, seed, name),
     });
     const lines = y.map(series);
     if (!table) return { moments: this.#recording.times, x: series(x), lines, dots: false };
@@ -76,23 +86,25 @@ export class SeriesSource {
     return { moments: rows, x: across.values.length > 0 ? across : counted, lines, dots: true };
   }
 
-  #column(table: Display, name: string): readonly number[] {
+  #column(scene: Scene, table: Display, name: string): readonly number[] {
     const [id, key] = splitEnd(name);
     const place = table.columns?.findIndex((column) => column.id === key) ?? -1;
     if (id !== table.id || place < 0) return NOTHING;
-    let cells = this.#cells.get(table);
-    if (!cells) {
-      cells = cellsOf(table);
-      this.#cells.set(table, cells);
+    const units = unitsIn(scene, this.#parts, table);
+    let known = this.#cells.get(table);
+    if (known?.units !== units.join()) {
+      known = { units: units.join(), cells: cellsOf(table, units) };
+      this.#cells.set(table, known);
     }
-    return cells.map((row) => row[place] ?? Number.NaN);
+    return known.cells.map((row) => row[place] ?? Number.NaN);
   }
 
   #recorded(scene: Scene, seed: number, name: string): readonly number[] {
     const { times } = this.#recording;
     if (name === "time") return times;
     const exact = this.#recording.values(name);
-    if (!hasErrors(scene)) return exact;
+    const unit = unitOf(scene, this.#parts, name);
+    if (!hasErrors(scene) && unitAfter(unit) === unit) return exact;
     let read = this.#read.get(exact);
     if (read?.scene.settings !== scene.settings || read.seed !== seed) {
       read = { scene, seed, values: [] };
@@ -101,7 +113,8 @@ export class SeriesSource {
     const { values } = read;
     for (let i = values.length; i < exact.length; i += 1) {
       const nanos = Math.round((times[i] ?? 0) * 1e9);
-      values.push(readingOf(exact[i] ?? Number.NaN, scene, seed, name, nanos));
+      const read = readingOf(exact[i] ?? Number.NaN, scene, seed, name, nanos, unit);
+      values.push(toShown(read, unit));
     }
     return values;
   }

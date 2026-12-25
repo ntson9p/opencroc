@@ -27,6 +27,8 @@ The app calculates the way of a wire from its two ends and the parts between. It
 
 A graph that only gets one value per screen frame shows nonsense for 50 Hz mains. The engine takes at least 60 steps per period, so its steps are the right places to record. `crates/wasm` collects them, because fetching them one by one from JavaScript would cost more time than calculating them. It also averages the values that are drawn, such as the currents that move the dots. Otherwise, 50 Hz seen 60 times per second would look like 10 Hz.
 
+The review of M2 found three mistakes of the first version. A square wave was drawn as a triangle, because only one value was kept where it jumps. Averages over a tenth of a second changed all the time, because this is rarely a whole number of periods. And a 50 Hz current in a wire was shown as almost 0. The engine now tells its host when something has jumped, and which period its supplies have. The host records both sides of a jump, and calculates the averages and effective values that instruments show, over whole periods. Currents in wires that several parts share are sums, which the host forms before it averages, because the effective value of a sum is not the sum of effective values.
+
 The recorded moments do not depend on the speed of the device, because the steps do not either.
 
 ## The bench is one canvas

@@ -84,6 +84,24 @@ describe("WB-32 cursor, gradient and area", () => {
     expect(gradientAt([], [], 0, 1)).toBeUndefined();
   });
 
+  test("where something jumps, the later value counts, and gradients stay on one side", () => {
+    // Zero for a second, then 5 + 2t.
+    const times = [0, 0.5, 1, 1, 1.5, 2];
+    const values = [0, 0, 0, 7, 8, 9];
+    expect(nearest(times, 1)).toBe(3);
+    expect(nearest(times, 0.9)).toBe(3);
+    const gradient = (at: number) => gradientAt(times, values, at, 100, times);
+    expect([0, 1, 2, 3, 4, 5].map(gradient)).toEqual([0, 0, 0, 2, 2, 2]);
+    expect(areaBetween(times, values, 0, 5)).toBe(8);
+  });
+
+  test("the area above zero is positive, whichever way x goes", () => {
+    // A capacitor of 2 F is discharged from 3 V to 0: 9 J.
+    expect(areaBetween([3, 2, 1, 0], [6, 4, 2, 0], 0, 3)).toBe(9);
+    expect(areaBetween([0, 1, 2, 3], [0, 2, 4, 6], 0, 3)).toBe(9);
+    expect(areaBetween([3, 0], [-1, -1], 0, 1)).toBe(-3);
+  });
+
   test("the area is that of trapeziums, and negative below zero", () => {
     const xs = [0, 1, 3, 4];
     const ys = [0, 2, 2, -2];

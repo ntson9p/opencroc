@@ -91,11 +91,8 @@ export class Translator {
     const base = scaled(Math.abs(value) < nothing(unit) ? 0 : value, unit);
     const rounded = roundFor(base.value, level);
     // 999.7 mA is shown as 1 A, not as 1000 mA.
-    const next = Math.abs(rounded) >= 1000 ? scaled(value * (1 + 1e-3), unit) : base;
-    return withUnit(
-      this.#digits(next.unit === base.unit ? base.value : next.value, level),
-      next.unit,
-    );
+    const next = Math.abs(rounded) >= 1000 ? scaled(value * (1 + 1e-3), unit).unit : base.unit;
+    return withUnit(this.#digits(next === base.unit ? base.value : base.value / 1000, level), next);
   }
 
   #digits(value: number, level: Level): string {
@@ -133,11 +130,13 @@ export class Translator {
     return key === undefined ? text : this.text(key as TextKey);
   }
 
-  error(error: unknown): string {
+  /** `nameOf` gives a part the name that people know. */
+  error(error: unknown, nameOf: (part: string) => string = (part) => part): string {
     if (error instanceof LabError || error instanceof EngineFailure) {
       const key = `error.${error.code}`;
-      const params =
+      const { part, ...others }: Params =
         error instanceof LabError ? error.params : error.part ? { part: error.part } : {};
+      const params = part === undefined ? others : { ...others, part: nameOf(part) };
       if (Object.hasOwn(en, key)) return this.text(key as TextKey, params);
     }
     return this.text("error.unexpected");

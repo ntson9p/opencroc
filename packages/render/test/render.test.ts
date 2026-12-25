@@ -40,6 +40,7 @@ import {
   toCanvas,
   type Words,
   wireAt,
+  wiringOf,
   zoom,
 } from "../src/index.ts";
 import { paintAbove, paintBelow, splitOf } from "../src/painter.ts";
@@ -107,10 +108,12 @@ function draw(
   values: Record<string, number> = {},
   look: Partial<Look> = {},
   more: Partial<Options> = {},
+  effective: readonly string[] = [],
 ) {
   const drawing = prepare(scene, standardParts, options(more));
   const numbers = Float64Array.from(drawing.quantities, (name) => values[name] ?? 0);
-  const moment: Moment = { values: numbers, readings: numbers, span: 0.1, time: 1.5 };
+  const alternating = drawing.quantities.map((name) => effective.includes(name));
+  const moment: Moment = { values: numbers, readings: numbers, alternating, time: 1.5 };
   const pen = new SvgPen();
   const all: Look = {
     theme,
@@ -548,12 +551,12 @@ describe("CIR-02 moving dots", () => {
   );
   /** 0.1 A through r1 and 0.3 A through r2. */
   const values: Record<string, number> = {
-    "b.plusCurrent": -0.4,
-    "b.minusCurrent": 0.4,
-    "r1.aCurrent": 0.1,
-    "r1.bCurrent": -0.1,
-    "r2.aCurrent": 0.3,
-    "r2.bCurrent": -0.3,
+    "b.plus:current": -0.4,
+    "b.minus:current": 0.4,
+    "r1.a:current": 0.1,
+    "r1.b:current": -0.1,
+    "r2.a:current": 0.3,
+    "r2.b:current": -0.3,
   };
 
   test("carry the same charge in every wire", () => {
@@ -576,9 +579,83 @@ describe("CIR-02 moving dots", () => {
     expect(motion.charge).toBe(1);
     motion.step(drawing, numbers, 0.001, 0.01);
     expect(motion.charge).toBe(1);
+    // The user has changed the speed, perhaps during a pause. The dots stay visible.
+    motion.rescale(1);
+    expect(motion.charge).toBe(0.1);
+    motion.rescale(0.01);
+    expect(motion.charge).toBe(1e-3);
     motion.rescale();
     motion.step(drawing, numbers, 0.01, 0.01);
     expect(motion.charge).toBe(0.1);
+  });
+
+  test("are not slowed down for ever by an inrush current", () => {
+    const drawing = prepare(loop, standardParts, options());
+    const at = (share: number) =>
+      Float64Array.from(drawing.quantities, (name) => (values[name] ?? 0) * share);
+    const motion = new Motion();
+    // The first moment of a cold lamp says nothing yet.
+    motion.step(drawing, at(1000), 0, 0);
+    expect(motion.charge).toBe(0);
+    for (let frame = 0; frame < 60; frame += 1) {
+      motion.step(drawing, at(frame < 4 ? 10 : 1), 0.016, 0.016);
+      expect(motion.charge).toBe(frame < 31 ? 1 : 0.1);
+    }
+  });
+
+  test("need no more than what flows into parts, and sums of it", async () => {
+    // A chain of corners. At each one, some parts are joined, whose other ends are free.
+    const chain = fc.array(fc.nat(3), { minLength: 2, maxLength: 6 });
+    await fc.assert(
+      fc.property(
+        chain,
+        fc.array(fc.integer({ min: -9, max: 9 }), { minLength: 18, maxLength: 18 }),
+        (counts, random) => {
+          const commands: Record<string, unknown>[] = [];
+          const flows = new Map<string, number>();
+          for (const [k, count] of counts.entries()) {
+            commands.push(add(`c${k}`, "circuit.junction", [100 * k, 0]));
+            if (k > 0) commands.push(join(`c${k - 1}.point`, `c${k}.point`));
+            for (let i = 0; i < count; i += 1) {
+              commands.push(add(`r${k}x${i}`, "resistor", [100 * k, 50 + 30 * i]));
+              commands.push(join(`c${k}.point`, `r${k}x${i}.a`));
+              flows.set(`r${k}x${i}.a:current`, random.pop() ?? 0);
+            }
+          }
+          const [first] = flows.keys();
+          if (first === undefined) return;
+          const total = [...flows.values()].reduce((sum, one) => sum + one, 0);
+          flows.set(first, (flows.get(first) ?? 0) - total);
+
+          const scene = sceneOf(...commands);
+          const { wires, quantities, sums } = wiringOf(scene);
+          for (const name of quantities) {
+            if (name.endsWith(":current")) expect(flows.has(name)).toBe(true);
+          }
+          const read = (name: string): number =>
+            sums.get(name)?.reduce((sum, one) => sum + read(one.quantity) * one.factor, 0) ??
+            flows.get(name) ??
+            Number.NaN;
+          for (const { from, to, flow } of wires) {
+            // Everything beyond this wire flows through it.
+            const beyond = Number(/^c(\d+)/.exec(to)?.[1] ?? 0);
+            const expected = to.startsWith("c")
+              ? [...flows].reduce(
+                  (sum, [name, one]) =>
+                    sum + (Number(/^r(\d+)/.exec(name)?.[1]) >= beyond ? one : 0),
+                  0,
+                )
+              : (flows.get(`${to}:current`) ?? 0);
+            expect(flow ? read(flow.quantity) * flow.factor : 0, `${from} ${to}`).toBeCloseTo(
+              expected,
+              9,
+            );
+            // The wire of a part has its current, and effective values need no sums there.
+            if (!to.startsWith("c") && flows.size > 2) expect(flow?.quantity).toBe(`${to}:current`);
+          }
+        },
+      ),
+    );
   });
 
   test("move again after a short circuit was removed, but keep their charge otherwise", () => {
@@ -647,7 +724,7 @@ describe("CIR-02 moving dots", () => {
 
   test("CIR-03 wires show their voltage as a colour and as a number", () => {
     const motion = new Motion();
-    const potentials = { "b.plusPotential": 6, "b.minusPotential": 0 };
+    const potentials = { "b.plus:potential": 6, "b.minus:potential": 0 };
     const drawing = prepare(loop, standardParts, options());
     const numbers = Float64Array.from(
       drawing.quantities,
@@ -730,12 +807,12 @@ describe("parts at work", () => {
 
   test("meters show their reading, and effective values of alternating current", () => {
     const scene = sceneOf(add("a", "ammeter", [0, 0]));
-    const text = (values: Record<string, number>, style: "picture" | "iec" = "iec") =>
-      draw(scene, values, {}, { style }).svg;
-    expect(text({ "a.current": 0.2, "a.rmsCurrent": 0.2 })).toContain(">0.2 A<");
-    expect(text({ "a.current": 0.001, "a.rmsCurrent": 0.7 })).toContain(">~ 0.7 A<");
+    const text = (style: "picture" | "iec", effective: string[] = []) =>
+      draw(scene, { "a.current": 0.2 }, {}, { style }, effective).svg;
+    expect(text("iec")).toContain(">0.2 A<");
+    expect(text("iec", ["a.current"])).toContain(">~ 0.2 A<");
     // The picture has a display, so the value is not written twice.
-    expect(text({ "a.current": 0.2 }, "picture").match(/>0\.2 A</g)).toHaveLength(1);
+    expect(text("picture").match(/>0\.2 A</g)).toHaveLength(1);
   });
 
   test("resistors have the rings of the colour code", () => {

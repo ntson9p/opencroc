@@ -55,7 +55,6 @@
   "app.machineTranslated": "{name} (machine translation)",
   "app.menu": "Menu",
   "app.tools": "Tools",
-  "bench.alternating": "Alternating current",
   "bench.branch": "Start a wire here",
   "bench.corner": "Corner of a wire",
   "bench.cornerAt": "Corner of a wire at {x}, {y} mm",

@@ -1,4 +1,4 @@
-import type { Point } from "@lab/model";
+import { fromShown, type Point } from "@lab/model";
 import { type Note, SLIDER_MARGIN } from "./notes.ts";
 import { type Look, type Moment, readingText } from "./painter.ts";
 import type { Frame, Pen } from "./pen.ts";
@@ -119,7 +119,8 @@ export function drawNote(
       };
       const value = reading ? (moment.readings[reading.index] ?? 0) : 0;
       // The bar begins at zero if zero is on the scale.
-      const [from, to] = [height(Math.min(Math.max(0, min), max)), height(value)];
+      const zero = fromShown(0, reading?.unit ?? "");
+      const [from, to] = [height(Math.min(Math.max(zero, min), max)), height(value)];
       pen.path(frame, `M-6 ${top}h12V${bottom}h-12Z`, {
         fill: theme.white,
         stroke: theme.soft,

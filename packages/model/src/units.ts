@@ -19,15 +19,27 @@ const SPELLINGS: Readonly<Record<string, readonly string[]>> = {
   V: ["volt", "volts"],
   A: ["amp", "amps"],
   "°": ["deg"],
-  "rad/s": ["rad/s"],
 };
+
+/** Units that already have a prefix, or with which nobody uses one. */
+const WITHOUT_PREFIX = new Set(["K", "°C", "ΔK", "°", "mm"]);
 
 const ZERO_CELSIUS = 273.15;
 
-/** The unit that people see. Files and engines always use kelvin. */
-export const shownUnit = (unit: string): string => (unit === "K" ? "°C" : unit);
+/**
+ * The unit of a constant or a difference in kelvin, which is not a temperature.
+ * It is shown as "K", and never converted.
+ */
+export const KELVINS = "ΔK";
 
-/** From the stored value to the one in `shownUnit`. */
+/** The unit that people see. Files and engines always use kelvin for temperatures. */
+export const shownUnit = (unit: string): string =>
+  unit === "K" ? "°C" : unit === KELVINS ? "K" : unit;
+
+/** The unit of a value that `toShown` has converted. */
+export const unitAfter = (unit: string): string => (unit === "K" ? "°C" : unit);
+
+/** From the stored value to the one that people see, without a prefix. */
 export const toShown = (value: number, unit: string): number =>
   unit === "K" ? tidy(value - ZERO_CELSIUS) : value;
 
@@ -58,7 +70,8 @@ const NUMBER = String.raw`[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?`;
 
 /**
  * Reads what a person types into a field with this unit: "4k7", "10 µF",
- * "0.1 M", "25 °C", "0,5". Returns the value in the stored unit, or `undefined`
+ * "0.1 M", "25 °C", "0,5". A prefix may stand before every unit, and before none.
+ * Returns the value in the stored unit, or `undefined`
  * for anything unclear, such as another unit.
  */
 export function parseQuantity(text: string, unit: string): number | undefined {
@@ -73,34 +86,45 @@ export function parseQuantity(text: string, unit: string): number | undefined {
   if (plain === "" || plain.includes(",")) return undefined;
 
   // "4k7": the prefix stands for the decimal sign. "4R7" and "4V7" too.
-  const inside = /^([+-]?\d+)([a-zA-ZµΩ])(\d+)$/.exec(plain);
-  if (inside && WITH_PREFIX.has(unit)) {
-    const [, whole, letter = "", rest] = inside;
-    const isUnit = letter === unit || (unit === "Ω" && /^r$/i.test(letter));
-    const factor = isUnit ? 1 : /^e$/i.test(letter) ? undefined : FACTORS.get(letter);
-    if (factor !== undefined) return finish(Number(`${whole}.${rest}`), factor, unit);
+  const inside = /^([+-]?\d+)([a-zA-ZµΩ])(\d+)([^\d].*)?$/.exec(plain);
+  if (inside && !/^e$/i.test(inside[2] ?? "")) {
+    const [, whole, letter = "", rest, after = ""] = inside;
+    const factor = factorOf(letter, unit);
+    // "4k7 Ω" is fine, but "4k7k" and "4V7 V" are not.
+    const isWhole = after === "" || (factor !== 1 && isUnit(after, unit));
+    return factor === undefined || !isWhole
+      ? undefined
+      : finish(Number(`${whole}.${rest}`), factor, unit);
   }
 
   const match = new RegExp(`^(${NUMBER})(.*)$`, "i").exec(plain);
   if (!match) return undefined;
   const [, digits, rest = ""] = match;
+  if (unit === "K" && rest === "K") return finish(Number(digits), 1, KELVINS);
   const factor = factorOf(rest, unit);
   return factor === undefined ? undefined : finish(Number(digits), factor, unit);
 }
 
+const nameOf = (unit: string) => shownUnit(unit).replace(/\s+/g, "");
+
+/** Whether these letters are the unit of the field. Capital letters do not matter. */
+const isUnit = (letters: string, unit: string): boolean =>
+  letters !== "" &&
+  [nameOf(unit), ...(SPELLINGS[unit] ?? [])].some(
+    (one) => one.toLowerCase() === letters.toLowerCase(),
+  );
+
 /** What the letters after a number mean in this field. */
 function factorOf(letters: string, unit: string): number | undefined {
-  if (letters === "") return 1;
+  if (letters === "" || letters === nameOf(unit)) return 1;
   if (unit === "" && letters === "%") return 0.01;
-  const shown = shownUnit(unit).replace(/\s+/g, "");
-  const names = [shown, ...(SPELLINGS[unit] ?? [])];
-  // Letters in the wrong case are accepted for whole units, but not for prefixes.
-  const isUnit = (name: string) => names.some((one) => one.toLowerCase() === name.toLowerCase());
-  if (letters === shown || isUnit(letters)) return 1;
-  if (!WITH_PREFIX.has(unit)) return undefined;
-  const factor = FACTORS.get(letters[0] ?? "");
-  const name = letters.slice(1);
-  return factor !== undefined && (name === "" || isUnit(name)) ? factor : undefined;
+  const factor = WITHOUT_PREFIX.has(unit) ? undefined : FACTORS.get(letters[0] ?? "");
+  // First the prefixes: "5 M" in a field in metres is not 5 m.
+  if (factor !== undefined) {
+    const name = letters.slice(1);
+    if (name === "" || isUnit(name, unit)) return factor;
+  }
+  return isUnit(letters, unit) ? 1 : undefined;
 }
 
 function finish(number: number, factor: number, unit: string): number | undefined {

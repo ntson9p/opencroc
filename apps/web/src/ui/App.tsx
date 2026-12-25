@@ -5,7 +5,7 @@ import { PART_LIST } from "../bench.ts";
 import { printScene, toPng, toSvg } from "../export.ts";
 import { chooseFile, download, fileNameFor, saveFile } from "../files.ts";
 import { leaveField } from "../focus.ts";
-import { useRun, useTools, useWorkbench } from "../hooks.ts";
+import { useRun, useTools, useWords, useWorkbench } from "../hooks.ts";
 import { type Language, useTranslator } from "../i18n.ts";
 import { emptyLab } from "../labs.ts";
 import { usePreferences } from "../preferences.ts";
@@ -353,6 +353,7 @@ function usePageKeys() {
 function Problem() {
   const translator = useTranslator();
   const { workbench } = useTools();
+  const words = useWords();
   const refused = useWorkbench().problem;
   const stopped = useRun((run) => run.error);
   const problem = refused ?? stopped;
@@ -360,7 +361,7 @@ function Problem() {
     <div className="problem" role="alert">
       {problem !== undefined && (
         <>
-          <p>{translator.error(problem)}</p>
+          <p>{translator.error(problem, words.nameOf)}</p>
           {refused !== undefined && (
             <button type="button" className="button" onClick={() => workbench.dismissProblem()}>
               {translator.text("dialog.dismiss")}

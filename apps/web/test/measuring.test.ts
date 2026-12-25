@@ -1,0 +1,311 @@
+import { createServer, type EngineLink } from "@lab/engine-client";
+import { loadEngines } from "@lab/engine-client/node";
+import { type Command, type Lab, type Part, type Scene, standardParts } from "@lab/model";
+import { afterEach, describe, expect, test, vi } from "vitest";
+import { pitchOf } from "../src/logic/pitch.ts";
+import { SeriesSource } from "../src/logic/series.ts";
+import { limitsOf, setting } from "../src/logic/setting.ts";
+import { Workbench } from "../src/workbench.ts";
+import { add, join, labOf } from "./helpers.ts";
+
+let clock = 1000;
+afterEach(() => void vi.restoreAllMocks());
+
+/** A workbench whose time only goes on when the test wants it. */
+async function start(lab: Lab) {
+  vi.spyOn(performance, "now").mockImplementation(() => clock);
+  const engines = await loadEngines();
+  const server = createServer(
+    async () => engines,
+    () => 0,
+  );
+  const requests: string[] = [];
+  const link: EngineLink = {
+    request: (name, input) => {
+      requests.push(name);
+      return server(name, input);
+    },
+  };
+  const workbench = new Workbench(lab, standardParts, link);
+  const settle = async () => {
+    for (let i = 0; i < 20; i += 1) await Promise.resolve();
+  };
+  await settle();
+  const { runner } = workbench;
+  const run = async (seconds: number) => {
+    runner.play();
+    await runner.frame(clock);
+    for (let frame = 0; frame < Math.round(seconds * 50); frame += 1) {
+      clock += 20;
+      await runner.frame(clock);
+    }
+  };
+  const read = (name: string) => {
+    const { value, alternating } = workbench.measure(name) ?? {};
+    return [value, alternating];
+  };
+  return { workbench, runner, requests, settle, run, read };
+}
+const about = (value: number) => expect.closeTo(value, Math.abs(value) < 0.1 ? 5 : 3);
+
+describe("WB-33 readings", () => {
+  const supply = (type: string, props = {}) => [
+    add("s", type, [0, 0], { internalResistance: 0, ...props }),
+    add("r1", "resistor", [100, 0], { resistance: 10, maxPower: 1000 }),
+    add("r2", "resistor", [200, 0], { resistance: 20, maxPower: 1000 }),
+  ];
+  // The two resistors hang on a wire between two corners, which carries both currents.
+  const loop = [
+    add("c1", "circuit.junction", [100, 100]),
+    add("c2", "circuit.junction", [200, 100]),
+    add("r3", "resistor", [0, 200], { resistance: 1e6, maxPower: 1000 }),
+    join("s.plus", "c1.point"),
+    join("r3.a", "c1.point"),
+    join("c1.point", "c2.point"),
+    join("c2.point", "r1.a"),
+    join("c2.point", "r2.a"),
+    join("r1.b", "s.minus"),
+    join("r2.b", "s.minus"),
+    join("r3.b", "s.minus"),
+  ];
+  const wire = "c1.point~c2.point";
+  const wires = (workbench: Workbench) =>
+    workbench.readings.names.filter((name) => name.includes("~"));
+
+  test("alternating current has effective values, in wires too, and a pause changes nothing", async () => {
+    const { workbench, runner, run, read } = await start(
+      labOf(...supply("acSupply", { rmsVoltage: 30, frequency: 50 }), ...loop),
+    );
+    expect(wires(workbench)).toEqual([wire]);
+    await run(0.5);
+    const all = () => [
+      read("r1.current"),
+      read("r1.voltage"),
+      // Power is never negative. Its mean is what counts.
+      read("r1.power"),
+      [workbench.readings.exact("s.plus:potential")],
+      [workbench.readings.exact(wire)],
+    ];
+    const expected = [
+      [about(3), true],
+      [about(30), true],
+      [about(90), false],
+      [expect.any(Number)],
+      [about(4.5)],
+    ];
+    expect(all()).toEqual(expected);
+    const before = all();
+    runner.pause();
+    expect(all()).toEqual(before);
+  });
+
+  test("pulses have a mean, and in slow motion readings follow them", async () => {
+    const pulses = { waveform: "pulse", amplitude: 10, offset: 0, duty: 0.25, frequency: 50 };
+    const { runner, run, read, workbench } = await start(
+      labOf(...supply("signalGenerator", pulses), ...loop),
+    );
+    await run(0.5);
+    expect(read("r1.voltage")).toEqual([about(2.5), false]);
+    workbench.setSpeed(0.001);
+    await workbench.runner.frame(clock);
+    const seen = new Set<number>();
+    for (let i = 0; i < 40; i += 1) {
+      await run(0.5);
+      seen.add(Math.round(read("r1.voltage")[0] as number));
+    }
+    expect([...seen].sort((a, b) => a - b)).toEqual([0, 10]);
+    runner.pause();
+  });
+
+  test("a direct current shows the values of this moment while paused", async () => {
+    const { run, read, runner, workbench } = await start(
+      labOf(
+        add("s", "battery", [0, 0], { voltage: 10, internalResistance: 0 }),
+        add("r", "resistor", [100, 0], { resistance: 1000 }),
+        add("c", "capacitor", [200, 0], { capacitance: 1e-3, maxVoltage: 100 }),
+        join("s.plus", "r.a"),
+        join("r.b", "c.a"),
+        join("c.b", "s.minus"),
+      ),
+    );
+    expect(read("r.current")).toEqual([about(0.01), false]);
+    await run(1);
+    const time = runner.state.time / 1e9;
+    // The mean over the last tenth of a second is that of 0.05 s ago.
+    const mean = (Math.exp(-(time - 0.1)) - Math.exp(-time)) / 0.1;
+    expect(read("r.voltage")[0]).toBeCloseTo(10 * mean, 2);
+    runner.pause();
+    expect(read("r.voltage")[0]).toBeCloseTo(10 * Math.exp(-time), 4);
+    await runner.step();
+    expect(read("r.voltage")[0]).toBeCloseTo(10 * Math.exp(-time - 0.02), 4);
+    workbench.reset();
+    await vi.waitFor(() => expect(read("r.voltage")[0]).toBeCloseTo(10, 4));
+  });
+
+  test("an edit while running keeps old readings until there are new ones", async () => {
+    const { run, read, workbench, settle } = await start(
+      labOf(...supply("acSupply", { rmsVoltage: 30 }), ...loop),
+    );
+    await run(0.3);
+    const set: Command = {
+      command: "setProp",
+      scene: "scene1",
+      part: "r1",
+      name: "resistance",
+      value: 5,
+    };
+    workbench.run([set, { ...add("n", "resistor", [0, 300]) }]);
+    await settle();
+    expect(read("r1.current")).toEqual([about(3), true]);
+    expect(read("n.current")).toEqual([0, false]);
+    await run(0.3);
+    expect(read("r1.current")).toEqual([about(6), true]);
+  });
+
+  test("the current into a transistor has the right sign at every connection", async () => {
+    const { workbench, run } = await start(
+      labOf(
+        add("s", "battery", [0, 0], { voltage: 5 }),
+        add("q", "pnp", [100, 0]),
+        add("rb", "resistor", [200, 0], { resistance: 1e4 }),
+        add("rc", "resistor", [300, 0], { resistance: 100 }),
+        join("s.plus", "q.emitter"),
+        join("q.base", "rb.a"),
+        join("rb.b", "s.minus"),
+        join("q.collector", "rc.a"),
+        join("rc.b", "s.minus"),
+      ),
+    );
+    await run(0.3);
+    const at = (name: string) => workbench.readings.exact(name) ?? Number.NaN;
+    // Current flows into the emitter and out of the base, through the resistor to minus.
+    expect(at("q.base:current")).toBeLessThan(-1e-4);
+    expect(at("q.base:current")).toBeCloseTo(-at("rb.current"), 6);
+    expect(at("q.emitter:current")).toBeGreaterThan(1e-4);
+  });
+
+  test("accuracy is asked for again while the lab is running, and after a pause", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
+    try {
+      const { run, requests, runner } = await start(labOf(...supply("battery"), ...loop));
+      const count = () => requests.filter((name) => name === "explain").length;
+      vi.advanceTimersByTime(200);
+      expect(count()).toBe(1);
+      for (let second = 0; second < 3; second += 1) {
+        await run(1.2);
+        vi.advanceTimersByTime(200);
+      }
+      expect(count()).toBeGreaterThanOrEqual(3);
+      expect(count()).toBeLessThanOrEqual(4);
+      const before = count();
+      runner.pause();
+      vi.advanceTimersByTime(200);
+      expect(count()).toBe(before + 1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+test("WB-75 a loudspeaker plays the limits of what can be heard", async () => {
+  for (const frequency of [20, 5000]) {
+    const { workbench, run } = await start(
+      labOf(
+        add("s", "signalGenerator", [0, 0], { frequency, amplitude: 5 }),
+        add("l", "loudspeaker", [100, 0]),
+        join("s.plus", "l.a"),
+        join("l.b", "s.minus"),
+      ),
+    );
+    await run(0.6);
+    const { times, values } = workbench.recording;
+    const heard = pitchOf(times, values.call(workbench.recording, "l.current"));
+    expect((heard ?? 0) / frequency).toBeCloseTo(1, 2);
+  }
+});
+
+describe("temperatures are in °C everywhere", () => {
+  const graph = (y: string[], x = "time", more = {}) =>
+    ({
+      command: "addDisplay",
+      scene: "scene1",
+      display: { id: "g", type: "graph", x, y, ...more },
+    }) as Command;
+  const lab = (...more: Command[]) =>
+    labOf(
+      add("s", "battery", [0, 0], { voltage: 6, internalResistance: 0 }),
+      add("l", "lamp", [100, 0]),
+      join("s.plus", "l.a"),
+      join("l.b", "s.minus"),
+      ...more,
+    );
+
+  test("in graphs, so that gradients, fits and formulas fit to the picture", async () => {
+    const { workbench, run } = await start(lab(graph(["l.temperature"])));
+    const { scene } = workbench.getState();
+    const [display] = scene.displays;
+    if (!display) throw new Error("no graph");
+    const source = new SeriesSource(workbench.recording, standardParts);
+    expect(source.read(scene, 1, display).lines[0]).toMatchObject({
+      unit: "°C",
+      values: [expect.closeTo(26.85, 9)],
+    });
+    await run(0.5);
+    const [line] = source.read(scene, 1, display).lines;
+    const kelvin = workbench.recording.values("l.temperature");
+    expect(line?.values).toHaveLength(kelvin.length);
+    expect((kelvin.at(-1) ?? 0) - (line?.values.at(-1) ?? 0)).toBeCloseTo(273.15, 9);
+  });
+
+  test("in limits of bars and sliders", () => {
+    const { scenes } = lab(
+      add("n", "ntcThermistor", [200, 0]),
+      add("b", "common.bar", [300, 0], { quantity: "l.temperature" }),
+      add("c", "common.slider", [400, 0], { target: "n.temperature" }),
+      add("d", "common.slider", [500, 0], { target: "l.ratedVoltage" }),
+    );
+    const scene = scenes[0] as Scene;
+    const part = (id: string) => scene.parts.find((one) => one.id === id) as Part;
+    const limits = (id: string) => limitsOf(scene, standardParts, part(id), "max");
+    expect(limits("b")).toMatchObject({ unit: "K", name: { en: "Highest value" } });
+    expect(limits("c")).toMatchObject({ unit: "K", min: 200, max: 600 });
+    expect(limits("d")).toMatchObject({ unit: "V" });
+    expect(limitsOf(scene, standardParts, part("n"), "max")).toBeUndefined();
+    const values = (id: string, name: string, about: string, present?: number) =>
+      setting(scene, standardParts, part(id), name, about, present).map((command) =>
+        command.command === "setProp" ? command.value : undefined,
+      );
+    expect(values("b", "quantity", "l.temperature", 298.15)).toEqual([
+      "l.temperature",
+      273.15,
+      373.15,
+    ]);
+    expect(values("b", "quantity", "l.temperature", 2273.15)[2]).toBeCloseTo(5273.15, 6);
+    expect(values("c", "target", "n.temperature")).toEqual(["n.temperature", 273.15, 373.15]);
+  });
+});
+
+test("WB-51 errors of instruments do not decide whether a step is done", async () => {
+  const lab = labOf(
+    add("s", "battery", [0, 0], { voltage: 6, internalResistance: 0 }),
+    add("r", "resistor", [100, 0], { resistance: 6 }),
+    join("s.plus", "r.a"),
+    join("r.b", "s.minus"),
+    { command: "setScene", scene: "scene1", settings: { systematicError: 0.2 } },
+    {
+      command: "setLab",
+      activity: {
+        steps: [
+          {
+            text: { en: "Look" },
+            checks: [{ type: "value", quantity: "r.current", min: 0.99, max: 1.01 }],
+          },
+        ],
+      },
+    } as Command,
+  );
+  const { workbench, run } = await start(lab);
+  await run(0.3);
+  expect(workbench.measure("r.current")?.value).toBeCloseTo(1.2, 3);
+  expect(workbench.getProgress().done).toEqual([true]);
+});

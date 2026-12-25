@@ -17,7 +17,7 @@ describe("WB-75: a loudspeaker plays the frequency of its current", () => {
   test("from 20 Hz to 5 kHz, within half a percent", async () => {
     await fc.assert(
       fc.property(
-        fc.double({ min: 20.5, max: 4900, noNaN: true }),
+        fc.oneof(fc.double({ min: 20, max: 5000, noNaN: true }), fc.constantFrom(20, 5000)),
         fc.double({ min: 0, max: 6, noNaN: true }),
         fc.double({ min: -1, max: 1, noNaN: true }),
         (frequency, phase, offset) => {

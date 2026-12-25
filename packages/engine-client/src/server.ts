@@ -1,4 +1,5 @@
 import { EngineFailure } from "./errors.ts";
+import { pack } from "./packed.ts";
 import type { RequestName, Requests, Values } from "./protocol.ts";
 import type { EngineModule, EngineSession, Selection } from "./wasm.ts";
 
@@ -29,7 +30,8 @@ function joined(pieces: readonly Numbers[]): Numbers {
 /**
  * Advances in slices until `total` is reached or `budget` milliseconds have
  * passed. Engines promise that the slicing does not change any result. The first
- * `count` values are those at the end, the others averages.
+ * `count` values are those at the end. Then follow `averaged` averages, and what
+ * meters show.
  */
 export function advanceWithin(
   session: Pick<EngineSession, "advance" | "time" | "rows">,
@@ -37,7 +39,9 @@ export function advanceWithin(
   budget: number,
   clock: () => number,
   count: number,
-): { nanos: number; values: Numbers; averages: Numbers; rows: Numbers } {
+  averaged: number,
+  window: number,
+): { nanos: number; values: Numbers; averages: Numbers; meters: Numbers; rows: Numbers } {
   const from = session.time;
   const start = clock();
   let before = start;
@@ -46,24 +50,24 @@ export function advanceWithin(
   let sums: Numbers | undefined;
   for (;;) {
     const last = session.time;
-    const values = session.advance(from + total - last, steps);
+    const values = session.advance(from + total - last, steps, window);
     rows.push(session.rows());
     const nanos = session.time - from;
     const share = session.time - last;
-    const means = values.subarray(count);
+    const end = count + averaged;
+    const means = values.subarray(count, end);
     const now = clock();
     const left = budget - (now - start);
     const done = nanos >= total || left <= 0;
     // Nearly always, one slice is enough, and nothing needs to be added up.
-    if (done && !sums) {
-      return { nanos, values: values.slice(0, count), averages: means.slice(), rows: joined(rows) };
-    }
+    const answer = (averages: Numbers) => {
+      const meters = values.slice(end);
+      return { nanos, values: values.slice(0, count), averages, meters, rows: joined(rows) };
+    };
+    if (done && !sums) return answer(means.slice());
     sums ??= new Float64Array(means.length);
     for (const [i, mean] of means.entries()) sums[i] = (sums[i] ?? 0) + mean * share;
-    if (done) {
-      const averages = sums.map((sum) => sum / nanos);
-      return { nanos, values: values.slice(0, count), averages, rows: joined(rows) };
-    }
+    if (done) return answer(sums.map((sum) => sum / nanos));
     // Aim for slices of about a quarter of the remaining budget.
     const wanted = (steps * left) / 4 / Math.max(now - before, 0.01);
     steps = Math.ceil(Math.min(wanted, steps * 8));
@@ -85,11 +89,14 @@ export function createServer(load: () => Promise<EngineModule>, clock: () => num
   };
   /** How many of the measured values are not averages. */
   let count = 0;
+  /** How many averages follow them. */
+  let averaged = 0;
   let lastNotices = Number.NEGATIVE_INFINITY;
 
   const select = (session: EngineSession, selection: Selection): Values => {
     const values = session.select(selection);
     count = selection.quantities.length;
+    averaged = values.length - count;
     lastNotices = clock();
     return {
       time: session.time,
@@ -117,24 +124,26 @@ export function createServer(load: () => Promise<EngineModule>, clock: () => num
     select({ selection }) {
       return select(current(), selection);
     },
-    advance({ nanos, budget }) {
-      const result = advanceWithin(current(), nanos, budget, clock, count);
+    advance({ nanos, budget, window }) {
+      const result = advanceWithin(current(), nanos, budget, clock, count, averaged, window);
       const answer = { ...result, time: current().time };
       if (clock() - lastNotices < NOTICE_PAUSE) return answer;
       lastNotices = clock();
       return { ...answer, notices: current().notices() };
     },
     explain({ quantities }) {
-      return quantities.map((quantity) => {
+      const session = current();
+      const explain = (quantity: string) => {
         try {
-          return current().explain(quantity);
+          return session.explain(quantity);
         } catch (error) {
           // The part may have been removed a moment ago.
           if (error instanceof EngineFailure && error.code === "engine.unknownQuantity")
             return null;
           throw error;
         }
-      });
+      };
+      return pack(quantities.map(explain));
     },
     async selftest() {
       return (await engines()).selftest();

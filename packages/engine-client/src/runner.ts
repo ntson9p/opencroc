@@ -10,8 +10,11 @@ const NOTHING = {
   values: NO_VALUES,
   averaged: [],
   averages: NO_VALUES,
+  meters: undefined,
   notices: [],
 } as const;
+/** People read numbers that stay the same for this long, in nanoseconds. */
+const READING = 1e8;
 /** Longest real time that one frame may catch up, in milliseconds. */
 const MAX_FRAME = 100;
 /** Work allowed per frame. Leaves time for messages and drawing. */
@@ -33,10 +36,17 @@ export interface RunnerState {
   /** Mean values of `averaged` since the last answer, for everything that eyes cannot follow. */
   readonly averaged: readonly string[];
   readonly averages: Float64Array;
+  /** What instruments show of `averaged`, for `metersOf`. Missing until time passes. */
+  readonly meters: Float64Array<ArrayBuffer> | undefined;
   readonly notices: readonly EngineNotice[];
   /** Why nothing can run now. */
   readonly error: EngineFailure | LabError | undefined;
 }
+
+const chosen = (selection: Selection) => ({
+  quantities: selection.quantities,
+  averaged: selection.names ?? selection.averages ?? [],
+});
 
 /**
  * Connects the screen to the engines: every frame it asks for as much
@@ -48,7 +58,7 @@ export interface RunnerState {
 export class Runner {
   readonly #link: EngineLink;
   readonly #changed: () => void;
-  readonly #recorded: (rows: Float64Array) => void;
+  readonly #recorded: (rows: Float64Array, names: readonly string[]) => void;
   #state: RunnerState = {
     running: false,
     time: 0,
@@ -59,13 +69,17 @@ export class Runner {
   };
   /** Replies to older scenes are ignored. */
   #scene = 0;
+  /** Goes up when time goes back to zero. */
+  #run = 0;
+  /** The quantities of the rows in the next answer. */
+  #recording: readonly string[] = [];
   #busy = false;
   #lastFrame: number | undefined;
 
   constructor(
     link: EngineLink,
     changed: () => void = () => {},
-    recorded: (rows: Float64Array) => void = () => {},
+    recorded: (rows: Float64Array, names: readonly string[]) => void = () => {},
   ) {
     this.#link = link;
     this.#changed = changed;
@@ -81,6 +95,7 @@ export class Runner {
    * new ones arrive, so nothing flickers. For another scene, call `clear` first.
    */
   async reset(scene: EngineScene, selection: Selection): Promise<void> {
+    this.#run += 1;
     this.#update({ running: false, achieved: 1 });
     await this.#replace("open", scene, selection);
   }
@@ -88,6 +103,7 @@ export class Runner {
   /** Forgets everything about the old scene. */
   clear(): void {
     this.#scene += 1;
+    this.#run += 1;
     this.#update({ running: false, time: 0, achieved: 1, error: undefined, ...NOTHING });
   }
 
@@ -102,9 +118,10 @@ export class Runner {
   async select(selection: Selection): Promise<void> {
     if (this.#state.error) return;
     this.#scene += 1;
+    this.#recording = selection.recorded ?? [];
     await this.#ask(
       () => this.#link.request("select", { selection }),
-      () => ({ quantities: selection.quantities, averaged: selection.averages ?? [] }),
+      () => chosen(selection),
     );
   }
 
@@ -117,7 +134,8 @@ export class Runner {
     while (left > 0 && scene === this.#scene && !this.#state.error) {
       const before = left;
       await this.#ask(
-        () => this.#link.request("advance", { nanos: left, budget: MAX_FRAME }),
+        () =>
+          this.#link.request("advance", { nanos: left, budget: MAX_FRAME, window: this.#window }),
         ({ nanos }) => {
           left -= nanos;
           return {};
@@ -156,7 +174,7 @@ export class Runner {
     if (passed <= 0) return;
     const nanos = Math.round(Math.min(passed, MAX_FRAME) * 1e6 * speed);
     await this.#ask(
-      () => this.#link.request("advance", { nanos, budget: BUDGET }),
+      () => this.#link.request("advance", { nanos, budget: BUDGET, window: this.#window }),
       // Smoothed over roughly half a second. A pause of a second or more means the
       // page was hidden, which says nothing about speed.
       (reply) =>
@@ -170,15 +188,22 @@ export class Runner {
     return achieved + (measured / speed - achieved) * share;
   }
 
+  /**
+   * Simulated nanoseconds that readings cover: a tenth of a real second. If the
+   * device is too slow, less, or numbers would stand still for too long.
+   */
+  get #window(): number {
+    const { speed, achieved } = this.#state;
+    const slower = 2 ** Math.round(Math.log2(Math.min(Math.max(achieved, 1e-3), 1)));
+    return Math.max(Math.round(READING * speed * slower), 1);
+  }
+
   async #replace(name: "open" | "apply", scene: EngineScene, selection: Selection) {
     this.#scene += 1;
+    this.#recording = selection.recorded ?? [];
     await this.#ask(
       () => this.#link.request(name, { scene, selection }),
-      () => ({
-        quantities: selection.quantities,
-        averaged: selection.averages ?? [],
-        error: undefined,
-      }),
+      () => ({ ...chosen(selection), error: undefined }),
     );
   }
 
@@ -187,14 +212,15 @@ export class Runner {
     send: () => Promise<Reply>,
     also: (reply: Reply) => Partial<RunnerState>,
   ): Promise<void> {
-    const scene = this.#scene;
+    const [scene, run, recording] = [this.#scene, this.#run, this.#recording];
     this.#busy = true;
     try {
       const reply = await send();
+      // What was recorded before an edit still belongs to the graph.
+      if (run === this.#run) this.#recorded(reply.rows, recording);
       if (scene !== this.#scene) return;
-      const { time, values, averages, rows, notices = this.#state.notices } = reply;
-      this.#recorded(rows);
-      this.#update({ time, values, averages, notices, ...also(reply) });
+      const { time, values, averages, meters, notices = this.#state.notices } = reply;
+      this.#update({ time, values, averages, meters, notices, ...also(reply) });
     } catch (error) {
       if (scene === this.#scene) {
         // Without an answer there is nothing to show. Old values would mislead.

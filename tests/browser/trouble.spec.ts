@@ -148,7 +148,10 @@ test("a scene that cannot run shows no values from the scene before", async ({ p
   await showArea(page, "Properties");
   await expect(displacement(page)).toHaveText(/^50\smm/);
   await open(page, labWith({ amplitude: 9 }));
-  await expect(page.getByRole("alert").getByText(/“a” is outside the range/)).toBeVisible();
+  // With the name that people see, above the bench and at the part itself.
+  const message = /A value of “Placeholder.*” is outside the range/;
+  await expect(page.getByRole("alert").getByText(message)).toBeVisible();
+  await expect(page.locator(".callout[data-part=a]")).toHaveText(message);
   await partsOn(page).focus();
   await expect(displacement(page)).toHaveText(/^–/);
   // The wrong value itself is shown and marked, and can be corrected.
@@ -188,7 +191,8 @@ test("a slow device is told its real speed", async ({ page }) => {
       time, nanos, notices: [], rows: new Float64Array(),
       values: new Float64Array(quantities.length), averages: new Float64Array(count),
     };
-    postMessage({ id, output: name === "explain" ? [] : output });
+    const unknown = { kinds: [], places: new Int32Array(), tolerances: new Float64Array() };
+    postMessage({ id, output: name === "explain" ? unknown : output });
   }`;
   await page.route(/\/worker-[^/]+\.js$/, (route) =>
     route.fulfill({ body, contentType: "text/javascript" }),

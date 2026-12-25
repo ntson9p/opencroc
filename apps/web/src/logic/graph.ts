@@ -64,41 +64,50 @@ export function roomy([low, high]: readonly [number, number]): [number, number] 
   return [low === 0 ? 0 : low - air, high === 0 ? 0 : high + air];
 }
 
-/** The place of the moment that is nearest to `value`. */
+/**
+ * The place of the moment that is nearest to `value`. When something jumps, there are
+ * two values for the same moment. The later one counts.
+ */
 export function nearest(sorted: readonly number[], value: number): number {
   const after = lowerBound(sorted, value);
   const [a, b] = [sorted[after - 1], sorted[after]];
-  if (a === undefined) return 0;
-  if (b === undefined) return sorted.length - 1;
-  return value - a <= b - value ? after - 1 : after;
+  if (b === undefined) return Math.max(sorted.length - 1, 0);
+  let at = a !== undefined && value - a <= b - value ? after - 1 : after;
+  while (sorted[at + 1] === sorted[at]) at += 1;
+  return at;
 }
 
 /**
  * How steep the line is: through the recorded points just before and after
- * place `at`, which are at least 1% of the visible `width` apart.
+ * place `at`, which are at least 1% of the visible `width` apart. Where something
+ * jumps, only one side counts. `moments` tells where that is.
  */
 export function gradientAt(
   xs: readonly number[],
   ys: readonly number[],
   at: number,
   width: number,
+  moments: readonly number[] = [],
 ): number | undefined {
   const middle = xs[at];
   if (middle === undefined) return undefined;
   const least = width / 200;
   const far = (i: number) => Math.abs((xs[i] ?? middle) - middle) >= least * (1 - 1e-9);
   const usable = (i: number) => i >= 0 && i < xs.length && Number.isFinite(ys[i]);
-  let [a, b] = [at - 1, at + 1];
-  while (usable(a - 1) && !far(a)) a -= 1;
-  while (usable(b + 1) && !far(b)) b += 1;
+  const joined = (i: number) => usable(i) && usable(i + 1) && moments[i] !== moments[i + 1];
   // At the first and the last point there is only one side.
-  if (!usable(a)) a = at;
-  if (!usable(b)) b = at;
+  let [a, b] = [at, at];
+  while ((a === at || !far(a)) && (joined(a - 1) || (moments.length === 0 && usable(a - 1))))
+    a -= 1;
+  while ((b === at || !far(b)) && (joined(b) || (moments.length === 0 && usable(b + 1)))) b += 1;
   const [dx, dy] = [(xs[b] ?? 0) - (xs[a] ?? 0), (ys[b] ?? Number.NaN) - (ys[a] ?? Number.NaN)];
   return dx === 0 || !Number.isFinite(dy / dx) ? undefined : dy / dx;
 }
 
-/** Area between the line and zero from one place to another, by the trapezium rule. */
+/**
+ * Area between the line and zero from one place to another, by the trapezium rule. It
+ * is positive above zero, also if x became smaller with time.
+ */
 export function areaBetween(
   xs: readonly number[],
   ys: readonly number[],
@@ -115,7 +124,7 @@ export function areaBetween(
     if (!Number.isFinite(piece)) return undefined;
     sum += piece;
   }
-  return sum;
+  return (xs[to] ?? 0) < (xs[from] ?? 0) ? 0 - sum : sum;
 }
 
 /** The best straight line through these points, by least squares. */

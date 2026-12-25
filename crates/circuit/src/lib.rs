@@ -49,6 +49,9 @@ pub struct CircuitEngine {
     /// Result of the next step, if it has been calculated. Steps do not depend
     /// on how much time the caller asks for, so they may end in the future.
     ahead: Option<State>,
+    /// How the circuit was just before a sudden change at the time of `base` or of
+    /// `ahead`.
+    arrivals: [Option<State>; 2],
     /// The circuit at `time`.
     shown: State,
     time: u64,
@@ -143,7 +146,11 @@ impl CircuitEngine {
     }
 
     fn value(&self, item: &Item) -> f64 {
-        let view = self.shown.view();
+        Self::value_in(&self.shown, item)
+    }
+
+    fn value_in(state: &State, item: &Item) -> f64 {
+        let view = state.view();
         match item {
             Item::Quantity(quantity) => (quantity.read)(&view),
             Item::Potential(point) => view.volts(*point),
@@ -172,11 +179,14 @@ impl CircuitEngine {
                 Some(ahead) => ahead,
                 None => {
                     steps += 1;
-                    self.simulation.next(&self.base)?
+                    let next = self.simulation.next(&self.base)?;
+                    self.arrivals[1] = self.simulation.arrival.take();
+                    next
                 }
             };
             if ahead.time <= time {
                 self.base = ahead;
+                self.arrivals[0] = self.arrivals[1].take();
             } else {
                 self.shown = self.simulation.between(&self.base, &ahead, time);
                 self.ahead = Some(ahead);
@@ -246,8 +256,11 @@ impl CircuitEngine {
         let readings = parts.flat_map(|part| self.firsts[part]..self.firsts[part + 1]);
         let largest = readings
             .filter(|at| {
-                let item = self.item(QuantityId(*at));
-                item.is_some_and(|item| item.unit() == unit)
+                // What a battery still holds does not act on anything else.
+                self.item(QuantityId(*at)).is_some_and(|item| match item {
+                    Item::Quantity(quantity) if quantity.name == "chargeLeft" => false,
+                    _ => item.unit() == unit,
+                })
             })
             .fold(value, |most, at| most.max(self.shown.reached[at]));
         let least = if unit == "A" { BALANCE } else { 0.0 };
@@ -278,6 +291,7 @@ impl Load for CircuitEngine {
             shown: state.clone(),
             base: state,
             ahead: None,
+            arrivals: [None, None],
             time: 0,
             before: None,
         })
@@ -318,6 +332,7 @@ impl Engine for CircuitEngine {
             shown: state.clone(),
             base: state,
             ahead: None,
+            arrivals: [None, None],
             time: self.time,
             before: None,
         };
@@ -360,6 +375,15 @@ impl Engine for CircuitEngine {
             if let Some(at) = part.quantities.iter().position(|q| q.name == name) {
                 return Some(first + at);
             }
+            // "base:current" always means the connection point, even if the part has
+            // a reading called "baseCurrent".
+            if let Some((point, what)) = name.split_once(':') {
+                let k = part.points.iter().position(|(other, _)| *other == point)?;
+                let offset = ["potential", "current"]
+                    .iter()
+                    .position(|one| *one == what)?;
+                return Some(first + part.quantities.len() + 2 * k + offset);
+            }
             let point = |ending: &str| {
                 let name = name.strip_suffix(ending)?;
                 part.points.iter().position(|(other, _)| *other == name)
@@ -377,20 +401,23 @@ impl Engine for CircuitEngine {
         })
     }
 
-    fn read(&self, quantity: QuantityId) -> Result<f64, EngineError> {
-        let item = self.item(quantity).ok_or_else(|| {
-            EngineError::new(ErrorCode::UnknownQuantity, "That part no longer exists.")
-        })?;
-        let value = self.value(&item);
-        if value.is_finite() {
-            // Turns −0 into 0.
-            Ok(value + 0.0)
-        } else {
-            Err(EngineError::new(
-                ErrorCode::NotModelled,
-                "The engine could not work out this value.",
-            ))
+    fn has_jumped(&self) -> bool {
+        self.arrivals[0].is_some() && self.is_step()
+    }
+
+    fn read_before(&self, quantity: QuantityId) -> Result<f64, EngineError> {
+        match &self.arrivals[0] {
+            Some(arrival) if self.is_step() => self.read_in(arrival, quantity),
+            _ => self.read(quantity),
         }
+    }
+
+    fn period(&self) -> Option<f64> {
+        self.simulation.net.rhythm()
+    }
+
+    fn read(&self, quantity: QuantityId) -> Result<f64, EngineError> {
+        self.read_in(&self.shown, quantity)
     }
 
     fn snapshot(&self) -> Vec<u8> {
@@ -425,11 +452,13 @@ impl Engine for CircuitEngine {
         }
         self.simulation.complete(&mut base).map_err(|_| bad())?;
         // A real snapshot lies less than one step behind.
+        let mut arrival = None;
         let ahead = if base.time < time {
             let next = self.simulation.next(&base).map_err(|_| bad())?;
             if next.time <= time {
                 return Err(bad());
             }
+            arrival = self.simulation.arrival.take();
             Some(next)
         } else {
             None
@@ -440,6 +469,7 @@ impl Engine for CircuitEngine {
         };
         self.base = base;
         self.ahead = ahead;
+        self.arrivals = [None, arrival];
         self.time = time;
         self.before = None;
         Ok(())
@@ -481,6 +511,22 @@ impl Engine for CircuitEngine {
 }
 
 impl CircuitEngine {
+    fn read_in(&self, state: &State, quantity: QuantityId) -> Result<f64, EngineError> {
+        let item = self.item(quantity).ok_or_else(|| {
+            EngineError::new(ErrorCode::UnknownQuantity, "That part no longer exists.")
+        })?;
+        let value = Self::value_in(state, &item);
+        if value.is_finite() {
+            // Turns −0 into 0.
+            Ok(value + 0.0)
+        } else {
+            Err(EngineError::new(
+                ErrorCode::NotModelled,
+                "The engine could not work out this value.",
+            ))
+        }
+    }
+
     /// A battery is so empty that its voltage falls. That is only a trend.
     fn runs_down(&self) -> bool {
         let net = &self.simulation.net;

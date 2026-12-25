@@ -1,7 +1,7 @@
 export { type Art, COLOUR_NAMES, type ColourName, OWN_COLOURS, parseArt } from "./art.ts";
 export { bandsOf } from "./bands.ts";
 export { CanvasPen } from "./canvas-pen.ts";
-export { shares } from "./flow.ts";
+export { type Flow, shares, type Wiring, wiringOf } from "./flow.ts";
 export { currentIn, DOT_GAP, Motion, roundUp } from "./motion.ts";
 export { SLIDER_MARGIN, sliderScale, wrap } from "./notes.ts";
 export {
@@ -10,7 +10,6 @@ export {
   type Moment,
   mix,
   paint,
-  readingAt,
   readingText,
   type Theme,
   type Trace,

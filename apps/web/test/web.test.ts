@@ -1,11 +1,21 @@
-import { createServer, type EngineLink } from "@lab/engine-client";
+import { createServer, EngineFailure, type EngineLink } from "@lab/engine-client";
 import { loadEngines } from "@lab/engine-client/node";
-import { type Command, checkLab, LabError, standardParts } from "@lab/model";
+import {
+  applyCommands,
+  type Command,
+  checkLab,
+  LabError,
+  type Scene,
+  standardParts,
+} from "@lab/model";
 import { describe, expect, test } from "vitest";
 import { fileNameFor } from "../src/files.ts";
 import { parseNumber, Translator } from "../src/i18n.ts";
 import { emptyLab } from "../src/labs.ts";
+import { SceneWords } from "../src/words.ts";
 import { Workbench } from "../src/workbench.ts";
+
+const [emptyScene] = emptyLab({ en: "Test" }).scenes as [Scene];
 
 describe("numbers", () => {
   test("are read with a comma or a point, and nothing is guessed", () => {
@@ -26,6 +36,51 @@ describe("numbers", () => {
       expect(translator.fixed(-1e-9, 2)).toBe(translator.fixed(0, 2));
     }
   });
+});
+
+describe("measured values", () => {
+  const read = (value: number, unit = "A") =>
+    (["starter", "standard", "advanced"] as const).map((level) =>
+      new Translator("en").quantity(value, unit, level).replace("\u00a0", " "),
+    );
+  test("take the next prefix without changing", () => {
+    expect(read(0.9997)).toEqual(["1 A", "1.00 A", "999.7 mA"]);
+    expect(read(0.99997)).toEqual(["1 A", "1.00 A", "1.000 A"]);
+    expect(read(-0.99996)).toEqual(["-1 A", "-1.00 A", "-1.000 A"]);
+    expect(read(999.96)).toEqual(["1 kA", "1.00 kA", "1.000 kA"]);
+    // There is no larger prefix, so the number grows.
+    expect(read(999.96e9, "Ω")[2]).toBe("1000 GΩ");
+  });
+});
+
+test("the stopwatch shows the hundredth that has begun", () => {
+  const words = new SceneWords(new Translator("en"), standardParts, "standard", emptyScene);
+  const expected = {
+    "00:00.00": 0,
+    "00:00.29": 0.29,
+    "00:00.57": 0.5799,
+    "00:01.13": 1.13,
+    "01:00.00": 60,
+    "00:59.99": 59.999,
+    "61:01.07": 3661.07,
+  };
+  for (const [text, seconds] of Object.entries(expected)) expect(words.time(seconds)).toBe(text);
+});
+
+test("messages use the names that people see", () => {
+  const { lab } = applyCommands(
+    emptyLab({ en: "Test" }),
+    [{ command: "addPart", scene: "scene1", type: "circuit.battery", at: [0, 0] }],
+    standardParts,
+  );
+  const words = new SceneWords(
+    new Translator("vi"),
+    standardParts,
+    "standard",
+    lab.scenes[0] ?? emptyScene,
+  );
+  const error = new EngineFailure({ code: "circuit.conflict", message: "", part: "battery1" });
+  expect(new Translator("vi").error(error, words.nameOf)).toContain("“Bộ pin 1”");
 });
 
 test("file names keep every language but nothing dangerous", () => {

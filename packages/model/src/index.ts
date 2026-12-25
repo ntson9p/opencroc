@@ -48,5 +48,13 @@ export {
 export { findParts, simplified } from "./search.ts";
 export { type Setting, settingOf, settingsOf } from "./settings.ts";
 export { cellsOf } from "./table.ts";
-export { fromShown, parseQuantity, scaled, shownUnit, toShown } from "./units.ts";
+export {
+  fromShown,
+  KELVINS,
+  parseQuantity,
+  scaled,
+  shownUnit,
+  toShown,
+  unitAfter,
+} from "./units.ts";
 export { zip } from "./zip.ts";

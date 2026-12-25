@@ -61,7 +61,7 @@ export function drawThumbnail(
   paint(
     pen,
     drawing,
-    { values: none, readings: none, span: 0, time: 0 },
+    { values: none, readings: none, alternating: none, time: 0 },
     {
       theme,
       words: NO_WORDS,

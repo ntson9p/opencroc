@@ -3,6 +3,9 @@ import type { Scene } from "@lab/model";
 /** Graphs get at most this many moments per second on the screen. */
 export const MOMENTS = 200 * 60;
 
+/** To tell the pitch of a loudspeaker at 5 kHz, six of them per period are needed. */
+export const MOMENTS_FOR_SOUND = 30_000;
+
 /** Divisions of the screen in each direction. */
 const DIVISIONS = 4;
 /** Points of one line. More would not be visible. */

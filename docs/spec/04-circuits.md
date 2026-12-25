@@ -95,7 +95,7 @@ The equations, defaults and sign rules of every part are in [04a](04a-circuit-mo
 | Energy supplied equals energy used and stored | 0.1% | Built-in check |
 | Logic | Exact | Full truth tables and state tables |
 
-For each reading, the engine states how large its error can be: the tolerance above, taken from the reading itself or, if it changes, from its largest value in about the last two seconds. In addition the same share of a thousandth of the largest reading of this kind in the same circuit, because small differences of large values are less exact, and 10⁻⁹ A for currents. Circuits that are not connected do not affect each other.
+For each reading, the engine states how large its error can be: the tolerance above, taken from the reading itself or, if it changes, from its largest value in about the last two seconds. In addition the same share of a thousandth of the largest reading of this kind in the same circuit, because small differences of large values are less exact, and 10⁻⁹ A for currents. The charge that is left in a battery does not count as a reading here, because it acts on nothing else. Circuits that are not connected do not affect each other.
 
 ## R1 reference circuits
 

@@ -120,6 +120,9 @@ pub struct Simulation {
     /// Whether a solution in the last step was far from what the ones before
     /// suggest.
     jumped: bool,
+    /// If something changed suddenly at the end of the last `next`: how the circuit
+    /// was just before.
+    pub arrival: Option<State>,
     guess: Vec<f64>,
     /// Currents in each stage after the first.
     flows: [Vec<f64>; STAGES - 1],
@@ -179,6 +182,7 @@ impl Simulation {
             amplifiers: net.amplifiers(),
             can_tip: net.elements.iter().any(amplifies),
             jumped: false,
+            arrival: None,
             guess: Vec::new(),
             flows: std::array::from_fn(|_| vec![0.0; net.flows]),
             found: Vec::new(),
@@ -637,6 +641,7 @@ impl Simulation {
 
     /// Moves to the next moment that the time method or an event chooses.
     pub fn next(&mut self, from: &State) -> Result<State, Trouble> {
+        self.arrival = None;
         let until = self.next_change(from);
         let wish = from.next_step.min(self.longest);
         let mut nanos = wish.min(until - from.time).max(1);
@@ -677,8 +682,10 @@ impl Simulation {
                                 continue;
                             }
                         }
+                        self.arrival = Some(next.clone());
                         self.settle(&mut next, Effect::None, true)?;
                     } else if next.time == until {
+                        self.arrival = Some(next.clone());
                         self.settle(&mut next, Effect::None, true)?;
                     }
                     return Ok(next);
@@ -702,6 +709,10 @@ impl Simulation {
                     if next.coarse > MOST_COARSE {
                         return Err(Trouble::TooFast);
                     }
+                    self.arrival = Some(State {
+                        time: next.time,
+                        ..from.clone()
+                    });
                     self.settle_after(&mut next, &from.x, Effect::Volts, true, Vec::new())?;
                     return Ok(next);
                 }

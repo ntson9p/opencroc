@@ -108,7 +108,7 @@ async function framesPerSecond(
 ): Promise<number> {
   /** Simulated seconds, as shown to the user. */
   const clock = async () =>
-    Number(/[\d.]+/.exec((await page.getByText(/^Time: /).textContent()) ?? "")?.[0]);
+    Number(/[\d.]+/.exec((await page.locator(".clock").textContent()) ?? "")?.[0]);
   let best = 0;
   for (let i = 0; i < PERIODS; i += 1) {
     const bench = page.locator(".bench > canvas");

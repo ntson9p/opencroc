@@ -24,19 +24,16 @@ export type Theme = Readonly<Record<ColourName, string>>;
 export interface Moment {
   /** Averages over the last frame, for everything that moves or shines. */
   readonly values: Float64Array;
-  /** Averages over a longer time, for numbers that people read. */
+  /**
+   * Numbers that people read: averages over a longer time, or effective values if the
+   * direction changes all the time.
+   */
   readonly readings: Float64Array;
-  /** Simulated seconds over which the readings are averages. */
-  readonly span: number;
+  /** Which of the readings are effective values. */
+  readonly alternating: ArrayLike<boolean | number>;
   /** Simulated seconds. */
   readonly time: number;
 }
-
-/**
- * In less than one period at 50 Hz, an average says nothing about alternating
- * current. Then people want to see how the value rises and falls.
- */
-const LEAST_SPAN = 0.0199;
 
 export interface Look {
   readonly theme: Theme;
@@ -313,25 +310,14 @@ function turned(degrees: number, [x, y]: readonly [number, number]): Frame {
   return [cos, sin, -sin, cos, x - cos * x + sin * y, y - sin * x - cos * y];
 }
 
-/**
- * Meters show the average. If the direction changes all the time, that is about
- * 0, and the effective value is shown instead, marked with "~".
- */
-export function readingText(reading: Reading, moment: Moment, words: Words): string {
-  const { unit, part, name } = reading;
-  const { value, alternating } = readingAt(reading, moment);
-  return `${alternating ? "~ " : ""}${words.reading(value, unit, part, name)}`;
-}
-
-export function readingAt(
-  { index, rms }: Pick<Reading, "index" | "rms">,
-  { readings, span }: Pick<Moment, "readings" | "span">,
-): { readonly value: number; readonly alternating: boolean } {
-  const value = readings[index] ?? 0;
-  const effective = rms < 0 || span < LEAST_SPAN ? 0 : (readings[rms] ?? 0);
-  return Math.abs(value) < effective / 2
-    ? { value: effective, alternating: true }
-    : { value, alternating: false };
+/** A reading as text. Effective values are marked with "~". */
+export function readingText(
+  { index, unit, part, name }: Reading,
+  { readings, alternating }: Moment,
+  words: Words,
+): string {
+  const mark = alternating[index] ? "~ " : "";
+  return `${mark}${words.reading(readings[index] ?? 0, unit, part, name)}`;
 }
 
 /** The screen of an oscilloscope. */
@@ -470,14 +456,14 @@ function drawArrows(pen: Pen, { wires }: Drawing, values: Float64Array, look: Lo
 }
 
 /** Every piece of wiring tells its voltage, so nobody has to know the colours. */
-function drawVoltages(pen: Pen, { nets }: Drawing, { readings }: Moment, look: Look): void {
+function drawVoltages(pen: Pen, { nets }: Drawing, moment: Moment, look: Look): void {
   const { theme, words } = look;
   const size = LABEL_SIZE * 0.9;
   // From far away nobody can read them, and empty boxes would only hide the wires.
   if (size < 5 * look.pixel) return;
   const labels = nets.flatMap(({ index, middle }) => {
     if (index < 0 || !middle) return [];
-    const text = words.reading(readings[index] ?? 0, "V", "", "potential");
+    const text = readingText({ index, unit: "V", part: "", name: "potential" }, moment, words);
     return [{ text, middle, half: words.width(text, size, false) / 2 + 1 }];
   });
   // The boxes first and together, which is faster.

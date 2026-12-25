@@ -1,4 +1,5 @@
 import type { Scene } from "./schema.ts";
+import { fromShown, toShown } from "./units.ts";
 
 /** 32 well-mixed bits from a text and two numbers. Equal on every device. */
 function hash(text: string, ...numbers: number[]): number {
@@ -44,6 +45,7 @@ export const hasErrors = (scene: Scene): boolean =>
 /**
  * What an instrument with errors would show. It depends only on the lab, the
  * quantity and the simulated time in nanoseconds, so everybody reads the same.
+ * Temperatures are wrong by a share of what the instrument shows, in °C.
  */
 export function readingOf(
   value: number,
@@ -51,9 +53,10 @@ export function readingOf(
   seed: number,
   quantity: string,
   time: number,
+  unit = "",
 ): number {
   const [systematic, random] = [share(scene, "systematicError"), share(scene, "randomError")];
   if (systematic === 0 && random === 0) return value;
   const z = random === 0 ? 0 : normal(hash(`${scene.id} ${quantity}`, seed, time));
-  return value * (1 + systematic + random * z);
+  return fromShown(toShown(value, unit) * (1 + systematic + random * z), unit);
 }

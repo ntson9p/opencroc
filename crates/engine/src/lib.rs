@@ -83,6 +83,22 @@ pub trait Engine {
         false
     }
 
+    /// Whether something changed suddenly at this moment, such as a square wave.
+    /// `read_before` then gives the values that everything had until now.
+    fn has_jumped(&self) -> bool {
+        false
+    }
+
+    /// The value just before a sudden change at this moment.
+    fn read_before(&self, quantity: QuantityId) -> Result<f64, EngineError> {
+        self.read(quantity)
+    }
+
+    /// Nanoseconds after which the slowest supply or clock repeats, if there is one.
+    fn period(&self) -> Option<f64> {
+        None
+    }
+
     /// Finds a quantity such as `lamp1.current`.
     fn find(&self, quantity: &str) -> Result<QuantityId, EngineError>;
 

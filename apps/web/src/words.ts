@@ -142,8 +142,10 @@ export class SceneWords implements Words {
   }
 
   time(seconds: number): string {
-    const whole = Math.floor(seconds / 60);
-    const rest = this.#translator.fixed(Math.floor((seconds - whole * 60) * 100) / 100, 2);
+    // 0.29 s is stored as a little less, but it must not be shown as 0.28 s.
+    const hundredths = Math.floor(seconds * 100 + 1e-4);
+    const whole = Math.floor(hundredths / 6000);
+    const rest = this.#translator.fixed((hundredths % 6000) / 100, 2);
     return `${String(whole).padStart(2, "0")}:${rest.padStart(5, "0")}`;
   }
 
@@ -187,6 +189,12 @@ export class SceneWords implements Words {
     );
     return this.#translator.text("describe.ports", { name, list: this.list(each) });
   }
+
+  /** The name of a part that is known only by its internal name. */
+  readonly nameOf = (id: string): string => {
+    const part = this.part(id);
+    return part ? this.name(part) : id;
+  };
 
   part(id: string): Part | undefined {
     return this.#scene.parts.find((one) => one.id === id);

@@ -1,3 +1,5 @@
+import { JUNCTION, netsOf, type Scene, splitEnd } from "@lab/model";
+
 /** A wire between two ends, by their numbers. */
 export type Edge = readonly [from: number, to: number];
 
@@ -47,4 +49,98 @@ export function shares(ends: number, edges: readonly Edge[]): Float64Array[] {
       return Math.abs(share) < 1e-12 ? 0 : share;
     }),
   );
+}
+
+/** The current in a wire, from `from` to `to`: a quantity times a factor. */
+export interface Flow {
+  readonly quantity: string;
+  readonly factor: number;
+}
+
+export interface Wiring {
+  readonly wires: readonly {
+    readonly from: string;
+    readonly to: string;
+    readonly net: number;
+    readonly flow: Flow | undefined;
+  }[];
+  /** Per net: the quantity that tells its voltage against 0 V, if a part is joined to it. */
+  readonly potentials: readonly (string | undefined)[];
+  /** What the engine must be asked for. */
+  readonly quantities: readonly string[];
+  /** Currents that are sums of others, with their terms. */
+  readonly sums: ReadonlyMap<string, readonly Flow[]>;
+}
+
+const known = new WeakMap<Scene, Wiring>();
+
+/** What to ask the engine for, to know the current and the voltage of every wire. */
+export function wiringOf(scene: Scene): Wiring {
+  const before = known.get(scene);
+  if (before) return before;
+  const corners = new Set(scene.parts.filter(({ type }) => type === JUNCTION).map(({ id }) => id));
+  const nets = netsOf(scene);
+  const byNet = new Map<number, { ends: string[]; edges: Edge[]; wires: number[] }>();
+  for (const [index, [from, to]] of scene.connections.entries()) {
+    const net = nets.get(from) ?? -1;
+    const group = byNet.get(net) ?? { ends: [], edges: [], wires: [] };
+    byNet.set(net, group);
+    const number = (end: string) => {
+      const place = group.ends.indexOf(end);
+      return place >= 0 ? place : group.ends.push(end) - 1;
+    };
+    group.edges.push([number(from), number(to)]);
+    group.wires.push(index);
+  }
+
+  const flows = new Map<number, Flow>();
+  const sums = new Map<string, readonly Flow[]>();
+  const quantities = new Set<string>();
+  const potentials: (string | undefined)[] = [];
+  for (const [net, { ends, edges, wires }] of byNet) {
+    const terminals = ends.filter((end) => !corners.has(splitEnd(end)[0]));
+    for (const end of terminals) quantities.add(`${end}:current`).add(`${end}:potential`);
+    potentials[net] = terminals[0] && `${terminals[0]}:potential`;
+    for (const [row, share] of shares(ends.length, edges).entries()) {
+      const wire = wires[row] ?? -1;
+      // The engine tells what flows into the part, which is out of the wires.
+      const factors = terminals.map((end) => -(share[ends.indexOf(end)] ?? 0));
+      const terms = shortest(factors).flatMap((factor, index) =>
+        factor === 0 ? [] : [{ quantity: `${terminals[index]}:current`, factor }],
+      );
+      const [first, second] = terms;
+      if (!first) continue;
+      const [from, to] = scene.connections[wire] ?? [];
+      const name = `${from}~${to}`;
+      if (second) sums.set(name, terms);
+      flows.set(wire, second ? { quantity: name, factor: 1 } : first);
+    }
+  }
+  const wiring: Wiring = {
+    wires: scene.connections.map(([from, to], index) => ({
+      from,
+      to,
+      net: nets.get(from) ?? -1,
+      flow: flows.get(index),
+    })),
+    potentials,
+    quantities: [...quantities],
+    sums,
+  };
+  known.set(scene, wiring);
+  return wiring;
+}
+
+/**
+ * All currents that enter a net add up to 0, so any number may be taken from all of
+ * their factors. This one leaves the fewest: for a wire at a part, only its own.
+ */
+function shortest(factors: readonly number[]): number[] {
+  const near = (one: number, other: number) => Math.abs(one - other) < 1e-9;
+  let [best, most] = [0, factors.filter((factor) => near(factor, 0)).length];
+  for (const factor of factors) {
+    const same = factors.filter((other) => near(other, factor)).length;
+    if (same > most) [best, most] = [factor, same];
+  }
+  return factors.map((factor) => (near(factor, best) ? 0 : factor - best));
 }

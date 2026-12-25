@@ -1,5 +1,6 @@
 //! Keeps the open sessions and turns requests into engine calls.
 
+use crate::meter::{Meter, Sums};
 use lab_circuit::CircuitEngine;
 use lab_engine::{Engine, EngineError, ErrorCode, Load, Nanos, QuantityId, SceneInput};
 use lab_num::selftest;
@@ -9,8 +10,12 @@ use std::collections::BTreeMap;
 
 const MAX_NANOS: f64 = 9_007_199_254_740_991.0;
 
-/// Averages are taken over at least this many equal parts of each call.
-const AVERAGE_PARTS: u64 = 64;
+/// Averages use the values at every second step, and at both sides of every jump.
+const STEPS: u32 = 2;
+/// Most jumps in a row that are recorded although they come faster than `interval`.
+const MOST_JUMPS: f64 = 16.0;
+/// A jump by this part of a value is only rounding.
+const ROUNDING: f64 = 1e-9;
 
 /// What the caller wants to know. All names are quantities such as "lamp1.current".
 #[derive(Default, Deserialize)]
@@ -18,10 +23,13 @@ const AVERAGE_PARTS: u64 = 64;
 struct Selection {
     /// Values at the end of each call.
     quantities: Vec<String>,
-    /// Mean values over each call.
+    /// Mean values over each call. Meters show the same quantities.
     averages: Vec<String>,
+    /// Sums of some `averages`, each with a factor. They count as further averages.
+    /// Such a sum is the current in a wire that joins several others.
+    combined: Vec<Vec<(usize, f64)>>,
     /// Values at the end of the engine's steps, but not more often than every
-    /// `interval` nanoseconds.
+    /// `interval` nanoseconds. A jump has two rows, unless jumps are too frequent.
     recorded: Vec<String>,
     interval: u64,
 }
@@ -30,31 +38,62 @@ struct Session {
     engine: Box<dyn Engine>,
     quantities: Vec<QuantityId>,
     averages: Vec<QuantityId>,
+    combined: Vec<Vec<(usize, f64)>>,
     recorded: Vec<QuantityId>,
+    /// Names of the recorded quantities.
+    names: Vec<String>,
     interval: u64,
     last_recorded: Option<u64>,
+    /// How many jumps may be recorded now, and when that was counted.
+    jumps: (f64, u64),
+    /// Values just before the last edit.
+    left: Option<Left>,
+    meter: Option<Meter>,
 }
 
-/// The mean of quantities over time, from the values at some moments.
+struct Left {
+    time: u64,
+    names: Vec<String>,
+    values: Vec<f64>,
+}
+
+/// The mean of quantities over one call.
 struct Mean {
     time: u64,
     values: Vec<f64>,
-    sums: Vec<f64>,
+    sums: Sums,
+}
+
+fn differ(one: &[f64], other: &[f64]) -> bool {
+    let far = |(a, b): (&f64, &f64)| (a - b).abs() > ROUNDING * a.abs().max(b.abs());
+    one.iter().zip(other).any(far)
 }
 
 impl Session {
     fn read(&self, ids: &[QuantityId], values: &mut Vec<f64>) -> Result<(), EngineError> {
         for id in ids {
-            let value = self.engine.read(*id)?;
-            if !value.is_finite() {
-                return Err(EngineError::new(
-                    ErrorCode::NotModelled,
-                    "The engine could not work out a value.",
-                ));
-            }
-            values.push(value);
+            values.push(self.engine.read(*id)?);
         }
         Ok(())
+    }
+
+    fn read_before(&self, ids: &[QuantityId]) -> Result<Vec<f64>, EngineError> {
+        ids.iter().map(|id| self.engine.read_before(*id)).collect()
+    }
+
+    fn combine(&self, mut values: Vec<f64>) -> Vec<f64> {
+        for terms in &self.combined {
+            let parts = terms.iter().map(|(index, factor)| values[*index] * factor);
+            values.push(parts.sum());
+        }
+        values
+    }
+
+    /// Everything that is averaged, at this moment.
+    fn read_averaged(&self) -> Result<Vec<f64>, EngineError> {
+        let mut values = Vec::with_capacity(self.averages.len() + self.combined.len());
+        self.read(&self.averages, &mut values)?;
+        Ok(self.combine(values))
     }
 
     /// Adds a row if this moment is worth one.
@@ -63,37 +102,94 @@ impl Session {
             return Ok(());
         }
         let time = self.engine.time().0;
+        if self.last_recorded == Some(time) {
+            return Ok(());
+        }
         let due = match self.last_recorded {
             None => true,
             Some(last) => self.engine.is_step() && time - last >= self.interval,
         };
-        if due {
+        let before = if self.last_recorded.is_some() && self.engine.has_jumped() {
+            self.read_before(&self.recorded)?
+        } else {
+            Vec::new()
+        };
+        if !due && before.is_empty() {
+            return Ok(());
+        }
+        let mut now = Vec::with_capacity(self.recorded.len());
+        self.read(&self.recorded, &mut now)?;
+        let jumps = !before.is_empty() && differ(&before, &now) && self.may_jump(time);
+        if jumps {
+            rows.push(time as f64);
+            rows.extend(before);
+        }
+        if due || jumps {
             self.last_recorded = Some(time);
             rows.push(time as f64);
-            self.read(&self.recorded, rows)?;
+            rows.extend(now);
         }
         Ok(())
     }
 
+    /// An edit is a jump, too: puts the values just before it above the first row.
+    fn show_edit(&mut self, rows: &mut Vec<f64>) {
+        let time = self.engine.time().0;
+        let Some(left) = self.left.as_ref().filter(|left| left.time == time) else {
+            return;
+        };
+        let values = self.names.iter().map(|name| {
+            let mut names = left.names.iter();
+            let place = names.position(|other| other == name);
+            place.map_or(f64::NAN, |place| left.values[place])
+        });
+        let before: Vec<f64> = values.collect();
+        if rows.get(1..).is_some_and(|now| differ(&before, now)) {
+            rows.splice(..0, std::iter::once(time as f64).chain(before));
+        }
+    }
+
+    /// On average one jump per interval, so that a fast square wave does not fill
+    /// the memory. All steps are the same on every device, and so is this.
+    fn may_jump(&mut self, time: u64) -> bool {
+        let (left, since) = self.jumps;
+        let more = (time - since) as f64 / self.interval.max(1) as f64;
+        let left = (left + more).min(MOST_JUMPS);
+        self.jumps = (left, time);
+        if left < 1.0 {
+            return false;
+        }
+        self.jumps.0 = left - 1.0;
+        true
+    }
+
     fn mean(&self) -> Result<Mean, EngineError> {
-        let mut values = Vec::with_capacity(self.averages.len());
-        self.read(&self.averages, &mut values)?;
+        let values = self.read_averaged()?;
         Ok(Mean {
             time: self.engine.time().0,
-            sums: vec![0.0; values.len()],
+            sums: Sums::new(values.len()),
             values,
         })
     }
 
-    /// Counts the time since the last look with the mean of both values.
-    fn add_to(&self, mean: &mut Mean) -> Result<(), EngineError> {
+    /// Counts the time since the last look.
+    fn add_to(&mut self, mean: &mut Mean) -> Result<(), EngineError> {
         let time = self.engine.time().0;
-        let passed = (time - mean.time) as f64;
-        let before = std::mem::take(&mut mean.values);
-        self.read(&self.averages, &mut mean.values)?;
-        for ((sum, old), new) in mean.sums.iter_mut().zip(before).zip(&mean.values) {
-            *sum += passed * (old + new) / 2.0;
+        let passed = time - mean.time;
+        let now = self.read_averaged()?;
+        let before = if self.engine.has_jumped() {
+            Some(self.combine(self.read_before(&self.averages)?))
+        } else {
+            None
+        };
+        let until = before.as_ref().unwrap_or(&now);
+        if passed > 0 {
+            mean.sums.add(passed, &mean.values, until);
+            if let Some(meter) = &mut self.meter {
+                meter.add(time, passed, &mean.values, until);
+            }
         }
+        mean.values = now;
         mean.time = time;
         Ok(())
     }
@@ -102,32 +198,54 @@ impl Session {
     fn advance(&mut self, by: u64, steps: u32, rows: &mut Vec<f64>) -> Result<Mean, EngineError> {
         let start = self.engine.time().0;
         let mut mean = self.mean()?;
+        let mut unseen = 0;
         for step in 1.. {
-            let rest = by - (self.engine.time().0 - start);
+            let now = self.engine.time().0;
+            let mut rest = by - (now - start);
+            if let Some(meter) = &self.meter {
+                rest = rest.min(meter.ends().saturating_sub(now).max(1));
+            }
             // The first call also refuses times that are too long.
             self.engine.advance_within(Nanos(rest), 0)?;
             self.record(rows)?;
+            unseen += 1;
             let time = self.engine.time().0;
             let done = time - start >= by || step >= steps;
-            if done || time - mean.time >= by / AVERAGE_PARTS {
+            let is_full = self
+                .meter
+                .as_ref()
+                .is_some_and(|meter| time >= meter.ends());
+            if done || is_full || unseen >= STEPS || self.engine.has_jumped() {
                 self.add_to(&mut mean)?;
+                unseen = 0;
             }
             if done {
                 break;
             }
         }
-        let passed = (self.engine.time().0 - start) as f64;
-        if passed > 0.0 {
-            mean.values = mean.sums.iter().map(|sum| sum / passed).collect();
+        if mean.sums.nanos > 0 {
+            mean.values = mean.sums.means().collect();
         }
         Ok(mean)
+    }
+
+    /// Meters begin again if they shall look at another length of time.
+    fn look_over(&mut self, window: u64) {
+        if self.meter.as_ref().map_or(0, |meter| meter.window) != window {
+            let (period, now) = (self.engine.period(), self.engine.time().0);
+            let count = self.averages.len() + self.combined.len();
+            self.meter = (window > 0).then(|| Meter::new(window, period, now, count));
+        }
     }
 }
 
 #[derive(Default)]
 pub struct Host {
     pub reply: Vec<u8>,
-    /// First the quantities, then the averages.
+    /// First the quantities, then the averages. For meters, there follow:
+    /// 1. everything that is averaged, at this moment;
+    /// 2. 1 if they cover whole periods, otherwise 0;
+    /// 3. as soon as they are known, mean values and then effective values.
     pub values: Vec<f64>,
     /// Rows of the simulated time in nanoseconds and the recorded values.
     pub rows: Vec<f64>,
@@ -184,9 +302,14 @@ impl Host {
                 engine,
                 quantities: Vec::new(),
                 averages: Vec::new(),
+                combined: Vec::new(),
                 recorded: Vec::new(),
+                names: Vec::new(),
                 interval: 0,
                 last_recorded: None,
+                jumps: (MOST_JUMPS, 0),
+                left: None,
+                meter: None,
             },
         );
         self.answer(&BTreeMap::from([("session", self.last)]));
@@ -201,9 +324,27 @@ impl Host {
 
     pub fn apply(&mut self, number: u32, request: &[u8]) -> Result<(), EngineError> {
         let session = session(&mut self.sessions, number)?;
+        let before = if session.last_recorded.is_some() {
+            let mut values = Vec::new();
+            session.read(&session.recorded, &mut values)?;
+            values
+        } else {
+            Vec::new()
+        };
         session.engine.apply(&parse(request)?)?;
+        // Several edits can happen at one moment. The first one counts.
+        let time = session.engine.time().0;
+        if session.left.as_ref().is_none_or(|left| left.time != time) {
+            session.left = (!before.is_empty()).then(|| Left {
+                time,
+                names: std::mem::take(&mut session.names),
+                values: before,
+            });
+        }
+        session.meter = None;
         session.quantities.clear();
         session.averages.clear();
+        session.combined.clear();
         session.recorded.clear();
         self.values.clear();
         self.rows.clear();
@@ -225,11 +366,23 @@ impl Host {
             session.last_recorded = None;
         }
         session.quantities = quantities;
+        let count = averages.len();
+        let mut places = wanted.combined.iter().flatten();
+        if places.any(|(index, factor)| *index >= count || !factor.is_finite()) {
+            return Err(EngineError::new(
+                ErrorCode::BadInput,
+                "A sum refers to a quantity that is not in the list.",
+            ));
+        }
         session.averages = averages;
+        session.combined = wanted.combined;
         session.recorded = recorded;
         session.interval = wanted.interval;
+        session.names = wanted.recorded;
+        session.meter = None;
         self.rows.clear();
         session.record(&mut self.rows)?;
+        session.show_edit(&mut self.rows);
         Self::measure(session, None, &mut self.values)
     }
 
@@ -243,20 +396,35 @@ impl Host {
         session.read(&session.quantities, values)?;
         match mean {
             Some(mean) => values.extend(mean.values),
-            None => session.read(&session.averages, values)?,
+            None => values.extend(session.read_averaged()?),
+        }
+        if let Some(meter) = &session.meter {
+            values.extend(session.read_averaged()?);
+            values.push(f64::from(u8::from(meter.has_rhythm())));
+            meter.read(values);
         }
         Ok(())
     }
 
-    pub fn advance(&mut self, number: u32, nanos: f64, steps: u32) -> Result<(), EngineError> {
+    /// Meters show what happened in the last `window` nanoseconds. 0 stands for no
+    /// meters.
+    pub fn advance(
+        &mut self,
+        number: u32,
+        nanos: f64,
+        steps: u32,
+        window: f64,
+    ) -> Result<(), EngineError> {
         let session = session(&mut self.sessions, number)?;
-        if !(0.0..=MAX_NANOS).contains(&nanos) || nanos.fract() > 0.0 {
+        let is_time = |time: f64| (0.0..=MAX_NANOS).contains(&time) && time.fract() == 0.0;
+        if !is_time(nanos) || !is_time(window) {
             return Err(EngineError::new(
                 ErrorCode::BadInput,
                 "Time must be a whole number of nanoseconds, zero or more.",
             ));
         }
         self.rows.clear();
+        session.look_over(window as u64);
         let mean = if session.averages.is_empty() && session.recorded.is_empty() {
             session.engine.advance_within(Nanos(nanos as u64), steps)?;
             None
@@ -281,6 +449,7 @@ impl Host {
         let session = session(&mut self.sessions, number)?;
         session.engine.restore(request)?;
         session.last_recorded = None;
+        session.meter = None;
         self.rows.clear();
         session.record(&mut self.rows)?;
         Self::measure(session, None, &mut self.values)
@@ -328,11 +497,11 @@ mod tests {
         host.select(1, br#"{"quantities":["a.displacement"]}"#)
             .unwrap();
         assert_eq!(host.values, [0.02]);
-        host.advance(1, 5e8, 1).unwrap();
+        host.advance(1, 5e8, 1, 0.0).unwrap();
         assert!((host.values[0] + 0.02).abs() < 1e-12);
         host.snapshot(1).unwrap();
         let snapshot = host.reply.clone();
-        host.advance(1, 1.0, 1).unwrap();
+        host.advance(1, 1.0, 1, 0.0).unwrap();
         host.restore(1, &snapshot).unwrap();
         assert!((host.values[0] + 0.02).abs() < 1e-12);
         host.explain(1, br#""a.displacement""#).unwrap();
@@ -341,7 +510,7 @@ mod tests {
         assert!(host.values.is_empty());
         host.close(1).unwrap();
         assert_eq!(
-            host.advance(1, 1.0, 1).unwrap_err().code,
+            host.advance(1, 1.0, 1, 0.0).unwrap_err().code,
             ErrorCode::BadInput
         );
     }
@@ -381,7 +550,7 @@ mod tests {
             let mut rows = host.rows.clone();
             let mut means = Vec::new();
             for _ in 0..count {
-                host.advance(1, frame, 1000).unwrap();
+                host.advance(1, frame, 1000, 0.0).unwrap();
                 rows.extend(&host.rows);
                 means.push(host.values[1..].to_vec());
             }
@@ -408,6 +577,134 @@ mod tests {
         assert_eq!(pieces, rows[..pieces.len()]);
     }
 
+    /// A generator of 5 V on 100 Ω. Returns the recording, all averages of 1/60 s and
+    /// what meters show after half a second.
+    fn pulses(signal: &str) -> (Vec<f64>, Vec<Vec<f64>>, Vec<f64>) {
+        let scene = format!(
+            r#"{{"subject":"circuit","parts":[
+            {{"id":"g","type":"circuit.signalGenerator","props":{{"waveform":"sine","amplitude":5,
+                "offset":0,"phase":0,"duty":0.5,"internalResistance":0,{signal}}}}},
+            {{"id":"r","type":"circuit.resistor","props":{{"resistance":100,"maxPower":100}}}}],
+            "connections":[["g.plus","r.a"],["r.b","g.minus"]]}}"#
+        );
+        let mut host = Host::default();
+        host.open(scene.as_bytes())
+            .unwrap_or_else(|e| panic!("{e:?}"));
+        let wanted = br#"{"averages":["r.voltage","r.power"],"recorded":["r.voltage"],
+            "interval":100000}"#;
+        host.select(1, wanted).unwrap();
+        let (mut rows, mut means) = (host.rows.clone(), Vec::new());
+        let mut shown = Vec::new();
+        for _ in 0..30 {
+            host.advance(1, 16_666_667.0, 100_000, 1e8).unwrap();
+            rows.extend(&host.rows);
+            means.push(host.values[..2].to_vec());
+            shown = host.values[5..].to_vec();
+        }
+        (rows, means, shown)
+    }
+
+    fn area(rows: &[f64]) -> f64 {
+        let rows: Vec<&[f64]> = rows.chunks(2).collect();
+        let pairs = rows.windows(2);
+        pairs
+            .map(|two| (two[1][0] - two[0][0]) * 1e-9 * (two[0][1] + two[1][1]) / 2.0)
+            .sum()
+    }
+
+    #[test]
+    fn jumps_are_seen_from_both_sides() {
+        for (frequency, duty) in [(100.0, 0.1), (1000.0, 0.01), (1000.0, 0.1), (1000.0, 0.9)] {
+            let signal = format!(r#""waveform":"pulse","frequency":{frequency},"duty":{duty}"#);
+            let (rows, means, shown) = pulses(&signal);
+            let mean = means.iter().map(|two| two[0]).sum::<f64>() / 30.0;
+            let expected = 5.0 * duty;
+            assert!((mean / expected - 1.0).abs() < 0.02, "{signal}: {mean}");
+            assert!(
+                (area(&rows) / 0.5 / expected - 1.0).abs() < 0.02,
+                "{signal}"
+            );
+            assert_eq!(shown.len(), 4);
+            assert!(
+                (shown[0] / expected - 1.0).abs() < 1e-6,
+                "{signal} {shown:?}"
+            );
+            assert!((shown[1] / (0.25 * duty) - 1.0).abs() < 1e-6, "{shown:?}");
+            // The direction never changes, so there is no effective value.
+            assert!(shown[2].is_nan() && shown[3].is_nan());
+        }
+        // Straight up and down, not a triangle.
+        let (rows, _, shown) = pulses(r#""waveform":"square","frequency":100"#);
+        assert!(rows.chunks(2).all(|row| (row[1].abs() - 5.0).abs() < 1e-9));
+        assert!(shown[0].abs() < 1e-9 && (shown[2] - 5.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn meters_show_whole_periods() {
+        for (frequency, offset) in [(50.0, 0.0), (60.0, 0.0), (130.0, 2.0), (9.0, 0.0)] {
+            let signal = format!(r#""frequency":{frequency},"offset":{offset}"#);
+            let (_, _, shown) = pulses(&signal);
+            assert!((shown[0] - offset).abs() < 2e-3, "{signal} {shown:?}");
+            let effective = f64::sqrt(12.5 + offset * offset);
+            assert!(
+                (shown[2] / effective - 1.0).abs() < 1e-3,
+                "{signal} {shown:?}"
+            );
+            assert!((shown[1] / (effective * effective / 100.0) - 1.0).abs() < 2e-3);
+        }
+        // Slow enough to follow with the eyes.
+        let (_, means, shown) = pulses(r#""frequency":1"#);
+        assert!(means.iter().any(|two| two[0] > 4.9));
+        assert!(shown[2].is_nan());
+        // At other speeds, the tenth of a second is longer or shorter.
+        let (_, _, shown) = pulses(r#""frequency":50,"offset":7"#);
+        assert!(shown[2].is_nan() && (shown[0] - 7.0).abs() < 2e-3);
+    }
+
+    #[test]
+    fn sums_are_averaged_like_quantities() {
+        let mut host = Host::default();
+        host.open(SCENE).unwrap();
+        let wanted = br#"{"averages":["a.displacement"],"combined":[[[0,-2],[0,0.5]]]}"#;
+        host.select(1, wanted).unwrap();
+        assert_eq!(host.values, [0.02, -0.03]);
+        host.advance(1, 1e8, 9, 1e9).unwrap();
+        // The averages, the present values, no rhythm, and nothing on the meters yet.
+        assert_eq!(host.values.len(), 5);
+        assert!((host.values[1] + 1.5 * host.values[0]).abs() < 1e-15);
+        assert!(host.values[4].abs() < 1e-15);
+        let bad = host.select(1, br#"{"averages":[],"combined":[[[0,1]]]}"#);
+        assert_eq!(bad.unwrap_err().code, ErrorCode::BadInput);
+    }
+
+    #[test]
+    fn an_edit_is_a_jump() {
+        let scene = |closed: bool| {
+            format!(
+                r#"{{"subject":"circuit","parts":[
+                {{"id":"b","type":"circuit.cell","props":{{"voltage":1.5,"internalResistance":0.01,
+                    "limitedCharge":false,"charge":7200}}}},
+                {{"id":"s","type":"circuit.switch","props":{{"closed":{closed}}}}},
+                {{"id":"r","type":"circuit.resistor","props":{{"resistance":100,"maxPower":100}}}}],
+                "connections":[["b.plus","s.a"],["s.b","r.a"],["r.b","b.minus"]]}}"#
+            )
+        };
+        let mut host = Host::default();
+        host.open(scene(true).as_bytes()).unwrap();
+        let wanted = br#"{"recorded":["r.voltage"],"interval":100000}"#;
+        host.select(1, wanted).unwrap();
+        host.advance(1, 5e6, 1000, 0.0).unwrap();
+        host.apply(1, scene(false).as_bytes()).unwrap();
+        let more = br#"{"recorded":["r.voltage","r.current"],"interval":100000}"#;
+        host.select(1, more).unwrap();
+        let rows = &host.rows;
+        assert_eq!(rows.len(), 6);
+        assert!((rows[0] - 5e6).abs() < 0.5 && rows[1] > 1.4 && rows[2].is_nan());
+        assert!((rows[3] - 5e6).abs() < 0.5 && rows[4].abs() < 1e-3 && rows[5].abs() < 1e-3);
+        host.select(1, more).unwrap();
+        assert!(host.rows.is_empty());
+    }
+
     #[test]
     fn a_recording_goes_on_after_an_edit() {
         let mut host = Host::default();
@@ -418,7 +715,7 @@ mod tests {
         host.select(1, wanted).unwrap();
         assert!(host.rows.is_empty());
         // The placeholder has no steps to record.
-        host.advance(1, 1e6, 9).unwrap();
+        host.advance(1, 1e6, 9, 0.0).unwrap();
         assert!(host.rows.is_empty());
         host.apply(1, SCENE).unwrap();
         host.select(1, wanted).unwrap();
@@ -434,7 +731,7 @@ mod tests {
         assert_eq!(unknown.code, ErrorCode::UnknownSubject);
         host.open(SCENE).unwrap();
         for nanos in [-1.0, 0.5, f64::NAN, f64::INFINITY, 1e300] {
-            let error = host.advance(1, nanos, 1).unwrap_err();
+            let error = host.advance(1, nanos, 1, 0.0).unwrap_err();
             assert_eq!(error.code, ErrorCode::BadInput, "{nanos}");
         }
         let missing = host.select(1, br#"{"averages":["a.mass"]}"#).unwrap_err();

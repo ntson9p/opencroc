@@ -1,6 +1,7 @@
 import type { EngineScene } from "@lab/model";
 import type { EngineErrorData } from "./errors.ts";
-import type { EngineNotice, Explanation, Selection } from "./wasm.ts";
+import type { Explanations } from "./packed.ts";
+import type { EngineNotice, Selection } from "./wasm.ts";
 
 /** What the worker can be asked to do, and what it answers. */
 export interface Requests {
@@ -9,10 +10,15 @@ export interface Requests {
   apply: { input: { scene: EngineScene; selection: Selection }; output: Values };
   /** Measures something else from now on. */
   select: { input: { selection: Selection }; output: Values };
-  /** Stops early after about `budget` milliseconds of work. */
-  advance: { input: { nanos: number; budget: number }; output: Values & { nanos: number } };
-  /** `null` for quantities that do not exist now. */
-  explain: { input: { quantities: readonly string[] }; output: (Explanation | null)[] };
+  /**
+   * Stops early after about `budget` milliseconds of work. Meters look back over
+   * `window` nanoseconds.
+   */
+  advance: {
+    input: { nanos: number; budget: number; window: number };
+    output: Values & { nanos: number };
+  };
+  explain: { input: { quantities: readonly string[] }; output: Explanations };
   selftest: { input: Record<string, never>; output: Record<string, string> };
 }
 
@@ -22,6 +28,8 @@ export interface Values {
   readonly values: Float64Array<ArrayBuffer>;
   /** Mean values since the last answer. */
   readonly averages: Float64Array<ArrayBuffer>;
+  /** For `metersOf`. */
+  readonly meters?: Float64Array<ArrayBuffer>;
   /** Rows of time in nanoseconds and the recorded values. */
   readonly rows: Float64Array<ArrayBuffer>;
   /** Missing if nobody has looked. That happens about ten times per second. */

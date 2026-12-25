@@ -15,13 +15,14 @@
 //! Everything that can be tested without WebAssembly is in `host`.
 
 mod host;
+mod meter;
 
 use host::Host;
 use lab_engine::EngineError;
 use std::cell::RefCell;
 
 /// Raised when the functions below change in a way that breaks callers.
-const ABI_VERSION: u32 = 4;
+const ABI_VERSION: u32 = 5;
 const OK: u32 = 0;
 const FAILED: u32 = 1;
 
@@ -132,13 +133,15 @@ pub unsafe extern "C" fn lab_apply(session: u32, ptr: *mut u8, len: usize) -> u3
     call(|host| host.apply(session, &request))
 }
 
-/// Request: `{"quantities": […], "averages": […], "recorded": […], "interval": n}`.
+/// Request: `{"quantities": […], "averages": […], "combined": [[[index, factor], …], …],
+/// "recorded": […], "interval": n}`. Everything may be missing.
 ///
 /// After this call and after every `lab_advance` and `lab_restore`, the values are
 /// those of the quantities at this moment and then the averages over the call. The
 /// rows hold the simulated time in nanoseconds and the recorded quantities at the
 /// end of every step of the engine, but not more often than every `interval`
-/// nanoseconds. These moments do not depend on how the caller divides time.
+/// nanoseconds. When a value jumps, there are two rows for the same moment, before
+/// and after. These moments do not depend on how the caller divides time.
 ///
 /// # Safety
 /// See `take`.
@@ -150,9 +153,16 @@ pub unsafe extern "C" fn lab_select(session: u32, ptr: *mut u8, len: usize) -> u
 
 /// `nanos` must be a whole number from 0 to 2^53 - 1. Stops earlier after about
 /// `steps` steps of calculation; `lab_time` tells how far it came.
+///
+/// If `window` is not 0, more values follow for meters: the present values of
+/// everything in `averages`, then 1 if the circuit has a rhythm that meters can
+/// follow, otherwise 0. As soon as they are known, there follow mean values over the
+/// last `window` nanoseconds, or over a whole number of periods near to that, and
+/// effective values, which are "not a number" unless the direction changes all the
+/// time.
 #[no_mangle]
-pub extern "C" fn lab_advance(session: u32, nanos: f64, steps: u32) -> u32 {
-    call(|host| host.advance(session, nanos, steps))
+pub extern "C" fn lab_advance(session: u32, nanos: f64, steps: u32, window: f64) -> u32 {
+    call(|host| host.advance(session, nanos, steps, window))
 }
 
 /// Simulated nanoseconds since the start.

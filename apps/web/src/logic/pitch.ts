@@ -42,7 +42,9 @@ export function pitchOf(times: readonly number[], values: readonly number[]): nu
   // The rises behind it have already ended long ago if the current stopped.
   const frequency = (rises.length - 1) / (latest - earliest);
   const quiet = (times.at(-1) ?? 0) - latest > 2 / frequency;
-  return quiet || frequency < LOWEST || frequency > HIGHEST ? undefined : frequency;
+  // Measured frequencies are not exact, and the limits themselves can be heard.
+  const audible = frequency > LOWEST * 0.99 && frequency < HIGHEST * 1.01;
+  return quiet || !audible ? undefined : frequency;
 }
 
 /** Whether people would hear this part. */

@@ -6,13 +6,19 @@ export const DOT_GAP = 10;
 const FASTEST = 62.5;
 /** If the largest current moves the dots slower than this, their charge is chosen anew after an edit. */
 const SLOWEST = 1;
+/**
+ * So long after the start, in seconds, the largest current is taken anew from the
+ * second half of this time. Otherwise the inrush current of a cold lamp would make
+ * the dots slow for ever.
+ */
+const SETTLED = 0.5;
 /** Smaller currents are within the error of the calculation, in amperes. */
 const NO_CURRENT = 1e-9;
 /** Things that turn never turn faster than this on the screen, in radians per second. */
 const FASTEST_TURN = 3 * Math.PI;
 
 export const currentIn = ({ flow }: DrawnWire, values: Float64Array): number =>
-  flow.reduce((sum, { index, factor }) => sum + (values[index] ?? 0) * factor, 0);
+  flow ? (values[flow.index] ?? 0) * flow.factor : 0;
 
 /** The smallest of 1, 2, 5 × 10ⁿ that is not below `value`. */
 export function roundUp(value: number): number {
@@ -23,6 +29,10 @@ export function roundUp(value: number): number {
   return Number(`${step}e${power}`);
 }
 
+/** The charge per dot for which this current moves the dots as fast as they may be. */
+const chargeFor = (current: number, speed: number): number =>
+  roundUp((current * speed * DOT_GAP) / FASTEST);
+
 /** Everything that moves on the screen and is not a measured value. */
 export class Motion {
   /** The charge for which one dot stands, in coulombs. 0 until a current flows. */
@@ -32,6 +42,9 @@ export class Motion {
   /** The largest current since the charge was chosen. */
   largest = 0;
   #edited = false;
+  /** Seconds for the user since the charge was chosen, and the largest current lately. */
+  #since = 0;
+  #lately = 0;
   readonly #phases = new Map<string, number>();
   readonly #angles = new Map<string, number>();
 
@@ -53,11 +66,17 @@ export class Motion {
     this.#angles.clear();
   }
 
-  /** The charge per dot is chosen anew, because the scene or the speed has changed. */
-  rescale(): void {
-    this.charge = 0;
+  /**
+   * The charge per dot is chosen anew, because something has changed. If it is only
+   * the speed, in simulated seconds per second, the largest current is still known.
+   */
+  rescale(speed?: number): void {
+    this.charge = speed === undefined ? 0 : chargeFor(this.largest, speed);
+    if (speed !== undefined) return;
     this.largest = 0;
     this.#edited = false;
+    this.#since = 0;
+    this.#lately = 0;
   }
 
   /**
@@ -78,18 +97,21 @@ export class Motion {
     }
     const currents = drawing.wires.map((wire) => currentIn(wire, values));
     const most = currents.reduce((so, one) => Math.max(so, Math.abs(one)), 0);
-    if (!(simulated > 0) || !(real > 0)) {
-      this.largest = Math.max(this.largest, most);
-      return;
-    }
+    if (!(simulated > 0) || !(real > 0)) return;
     if (this.#edited && most > NO_CURRENT) {
       this.#edited = false;
       if ((most * (simulated / real) * DOT_GAP) / this.charge < SLOWEST) this.rescale();
     }
     this.largest = Math.max(this.largest, most > NO_CURRENT ? most : 0);
-
-    const least = roundUp((this.largest * (simulated / real) * DOT_GAP) / FASTEST);
-    this.charge = Math.max(this.charge, least);
+    if (this.#since < SETTLED) {
+      this.#since += real;
+      if (this.#since > SETTLED / 2) this.#lately = Math.max(this.#lately, most);
+      if (this.#since >= SETTLED && this.#lately > NO_CURRENT) {
+        this.largest = this.#lately;
+        this.charge = 0;
+      }
+    }
+    this.charge = Math.max(this.charge, chargeFor(this.largest, simulated / real));
     if (this.charge > 0) {
       for (const [index, wire] of drawing.wires.entries()) {
         const moved = this.phase(wire) + ((currents[index] ?? 0) * simulated) / this.charge;

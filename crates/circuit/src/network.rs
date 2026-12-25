@@ -733,6 +733,15 @@ impl Network {
         }
     }
 
+    /// Nanoseconds after which the slowest supply or clock repeats.
+    pub fn rhythm(&self) -> Option<f64> {
+        let slowest = self.waves.iter().map(|wave| wave.frequency);
+        let slowest = slowest
+            .filter(|frequency| *frequency > 0.0)
+            .reduce(f64::min)?;
+        Some(1e9 / slowest)
+    }
+
     /// Frequency of the fastest sine, or 0.
     pub fn fastest_sine(&self) -> f64 {
         let sines = self.waves.iter().filter(|wave| wave.shape == Shape::Sine);

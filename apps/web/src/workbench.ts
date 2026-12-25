@@ -3,6 +3,8 @@ import {
   type EngineLink,
   type EngineNotice,
   type Explanation,
+  type Explanations,
+  explanationAt,
   Recording,
   Runner,
   type RunnerState,
@@ -19,7 +21,6 @@ import {
   type Lab,
   LabError,
   type LabFile,
-  netsOf,
   type Part,
   type Registry,
   type Scene,
@@ -30,8 +31,8 @@ import { artFor } from "@lab/render";
 import { type Clip, copy, type Plan, paste } from "./logic/building.ts";
 import { NoticeBoard } from "./logic/notices.ts";
 import { mayOperate, operationOf } from "./logic/operating.ts";
-import { type Measurement, measurable, Readings } from "./logic/readings.ts";
-import { MOMENTS } from "./logic/scope.ts";
+import { type Measurement, Readings } from "./logic/readings.ts";
+import { MOMENTS, MOMENTS_FOR_SOUND } from "./logic/scope.ts";
 import { removeParts, removeWire, type Wire, type WireEnd } from "./logic/wiring.ts";
 
 /** What a click on the bench does. */
@@ -101,6 +102,8 @@ export interface Progress {
 
 const SELECT: Tool = { kind: "select" };
 const NOTHING: ReadonlySet<string> = new Set();
+/** While running, the accuracy is asked for this often, in milliseconds. */
+const EXPLAIN = 1000;
 /** Pasted parts appear beside the originals, in millimetres. */
 const PASTE = 10;
 
@@ -130,12 +133,19 @@ export class Workbench {
   #state: WorkbenchState;
   #shown: Shown = { time: 0, notices: [], version: 0 };
   #progress: Progress = { step: 0, done: [] };
-  #explanations = new Map<string, Explanation>();
+  #explanations:
+    | {
+        readonly quantities: readonly string[];
+        readonly places: ReadonlyMap<string, number>;
+        readonly answers: Explanations;
+      }
+    | undefined;
   #explaining: ReturnType<typeof setTimeout> | undefined;
+  /** When accuracy was last asked for. It changes with time, for example when a part gets hot. */
+  #explained = 0;
   /** What the engine is working on, to notice when it has to change. */
   #engineScene = "";
   #recorded = "";
-  #measured: { readonly scene: Scene; readonly names: string[] } | undefined;
   #clip: Clip | undefined;
   #pastes = 0;
 
@@ -146,7 +156,7 @@ export class Workbench {
     this.runner = new Runner(
       link,
       () => this.#answered(),
-      (rows) => this.recording.add(rows),
+      (rows, names) => this.recording.add(rows, names),
     );
     this.#history = new History(lab);
     this.#saved = lab;
@@ -433,25 +443,16 @@ export class Workbench {
   /** The present value of something like "lamp1.current", as an instrument shows it. */
   measure(quantity: string): Measurement | undefined {
     const { scene, lab } = this.#state;
-    const [id, name] = splitEnd(quantity);
-    const part = scene.parts.find((one) => one.id === id);
-    if (!part) return undefined;
-    return this.readings.measure(scene, lab.seed, part, this.parts.find(part.type), name);
-  }
-
-  /** Whether the direction changes all the time in a part that a piece of wiring leads to. */
-  alternates(net: number): boolean {
-    const { scene } = this.#state;
-    const ends = [...netsOf(scene)].filter(([, one]) => one === net).map(([end]) => end);
-    return ends.some((end) => {
-      const [id] = splitEnd(end);
-      return ["current", "voltage"].some((name) => this.measure(`${id}.${name}`)?.alternating);
-    });
+    // Values of a part that has gone stay until the next answer of the engine.
+    const [id] = splitEnd(quantity);
+    if (!scene.parts.some((one) => one.id === id)) return undefined;
+    return this.readings.measure(scene, lab.seed, quantity);
   }
 
   /** How accurate a value is. `undefined` until the engine has answered. */
   explain(quantity: string): Explanation | undefined {
-    return this.#explanations.get(quantity);
+    const known = this.#explanations;
+    return known && explanationAt(known.answers, known.places.get(quantity) ?? -1);
   }
 
   #answered(): void {
@@ -467,7 +468,7 @@ export class Workbench {
       running,
     });
     // Broken parts make their neighbours less certain.
-    if (changed) this.#explainSoon();
+    if (changed || !running || now - this.#explained > EXPLAIN) this.#explainSoon();
     this.#shown = {
       time: readings.time,
       notices: this.#notices.shown,
@@ -481,7 +482,7 @@ export class Workbench {
     this.runner.clear();
     this.recording.clear();
     this.#notices.clear();
-    this.#explanations = new Map();
+    this.#explanations = undefined;
   }
 
   /** Asks for the accuracy of everything, after a short while without changes. */
@@ -489,17 +490,25 @@ export class Workbench {
     if (this.#explaining !== undefined) return;
     this.#explaining = setTimeout(() => {
       this.#explaining = undefined;
+      this.#explained = performance.now();
       const scene = this.#engineScene;
-      const { averaged, error } = this.runner.state;
-      if (error || averaged.length === 0) return;
-      this.#link.request("explain", { quantities: averaged }).then(
+      const { averages: quantities } = this.readings.plan(this.#state.scene, this.parts);
+      if (this.runner.state.error || quantities.length === 0) return;
+      this.#link.request("explain", { quantities }).then(
         (answers) => {
           if (scene !== this.#engineScene) return this.#explainSoon();
-          const pairs = answers.flatMap((answer, index) => {
-            const name = averaged[index];
-            return answer && name !== undefined ? [[name, answer] as const] : [];
-          });
-          this.#explanations = new Map(pairs);
+          const old = this.#explanations;
+          this.#explanations = {
+            answers,
+            places:
+              old?.quantities === quantities
+                ? old.places
+                : new Map(quantities.map((name, index) => [name, index])),
+            quantities,
+          };
+          // While the lab is running, numbers are shown anew very soon.
+          const same = old && String(old.answers.places) === String(answers.places);
+          if (same && this.runner.state.running) return;
           this.#shown = { ...this.#shown, version: this.#shown.version + 1 };
           this.numbers.notify();
           this.runs.notify();
@@ -542,7 +551,8 @@ export class Workbench {
     const { step, done } = this.#progress;
     const checks = lab.activity?.steps[step]?.checks ?? [];
     if (checks.length === 0 || done[step]) return;
-    const measure = (quantity: string) => this.measure(quantity)?.value;
+    // Errors of instruments must not decide whether somebody has succeeded.
+    const measure = (quantity: string) => this.readings.exact(quantity);
     if (!checks.every((check) => checkHolds(check, scene, this.parts, measure))) return;
     const next = [...done];
     for (let index = 0; index <= step; index += 1) next[index] ??= false;
@@ -609,7 +619,7 @@ export class Workbench {
   #graphed(): string[] {
     const { scene } = this.#state;
     const names = new Set<string>();
-    const known = new Set(this.#names());
+    const known = new Set(this.readings.plan(scene, this.parts).averages);
     for (const { type, x, y = [] } of scene.displays) {
       if (type !== "graph") continue;
       for (const name of [x, ...y]) if (name !== undefined && known.has(name)) names.add(name);
@@ -626,24 +636,21 @@ export class Workbench {
     return [...names];
   }
 
-  #names(): string[] {
-    const { scene } = this.#state;
-    const old = this.#measured;
-    if (old?.scene === scene) return old.names;
-    const next = measurable(scene, this.parts);
-    // The same list object tells the readings that nothing has changed.
-    const same =
-      old && old.names.length === next.length && next.every((name, i) => name === old.names[i]);
-    this.#measured = { scene, names: same ? old.names : next };
-    return this.#measured.names;
-  }
-
   #selection(): Selection {
     const recorded = this.#graphed();
     this.#recorded = JSON.stringify(recorded);
     this.recording.choose(recorded);
-    const interval = Math.round((1e9 * this.runner.state.speed) / MOMENTS);
-    return { quantities: [], averages: this.#names(), recorded, interval };
+    const { speed } = this.runner.state;
+    const { scene } = this.#state;
+    // Faster than normal, loudspeakers are silent.
+    const speaks =
+      speed <= 1 &&
+      scene.parts.some(({ type }) =>
+        Object.hasOwn(this.parts.find(type)?.quantities ?? {}, "soundLevel"),
+      );
+    const interval = Math.round((1e9 * speed) / (speaks ? MOMENTS_FOR_SOUND : MOMENTS));
+    const { names, averages, combined } = this.readings.plan(scene, this.parts);
+    return { quantities: [], names, averages, combined, recorded, interval };
   }
 
   async #startScene(): Promise<void> {

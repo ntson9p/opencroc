@@ -9,6 +9,7 @@ import {
   settingOf,
   settingsOf,
   splitEnd,
+  unitAfter,
   type Value,
 } from "@lab/model";
 import { useId, useState } from "react";
@@ -119,7 +120,9 @@ function ReadingRow({
   const about = workbench.explain(quantity);
   const shown = measured ? words.reading(measured.value, unit, part.id, name) : "–";
   const tolerance =
-    about?.tolerance == null ? undefined : translator.quantity(about.tolerance, unit, "standard");
+    about?.tolerance == null
+      ? undefined
+      : translator.quantity(about.tolerance, unitAfter(unit), "standard");
   return (
     <div className="reading">
       <dt>{translator.local(label)}</dt>

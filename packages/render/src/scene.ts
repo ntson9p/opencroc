@@ -1,6 +1,5 @@
 import {
   JUNCTION,
-  netsOf,
   type Part,
   type PartDefinition,
   type Point,
@@ -9,12 +8,11 @@ import {
   type Scene,
   settingOf,
   sizeOf,
-  splitEnd,
   type Value,
 } from "@lab/model";
 import type { Art, Effect, Layer } from "./art.ts";
 import { bandsOf } from "./bands.ts";
-import { type Edge, shares } from "./flow.ts";
+import { wiringOf } from "./flow.ts";
 import { type Note, noteOf } from "./notes.ts";
 import { type End, Router, type Segment, segmentsOf } from "./route.ts";
 import { artFor, type Style } from "./standard-art.ts";
@@ -90,8 +88,6 @@ export interface Reading {
   readonly name: string;
   readonly unit: string;
   readonly index: number;
-  /** The effective value, which counts if the direction changes all the time. */
-  readonly rms: number;
 }
 
 export interface DrawnPart {
@@ -120,8 +116,8 @@ export interface DrawnWire {
   readonly to: string;
   readonly points: readonly Point[];
   readonly net: number;
-  /** The current from `from` to `to` is the sum of these quantities times their factors. */
-  readonly flow: readonly { readonly index: number; readonly factor: number }[];
+  /** The current from `from` to `to` is this quantity times the factor. */
+  readonly flow: { readonly index: number; readonly factor: number } | undefined;
 }
 
 /** A scene prepared for drawing, so that a frame needs no searching. */
@@ -203,14 +199,7 @@ class Needs {
   reading(definition: PartDefinition, part: string, name: string): Reading | undefined {
     const quantity = definition.quantities[name];
     if (!quantity) return undefined;
-    const rms = `rms${name.charAt(0).toUpperCase()}${name.slice(1)}`;
-    return {
-      part,
-      name,
-      unit: quantity.unit,
-      index: this.place(`${part}.${name}`),
-      rms: Object.hasOwn(definition.quantities, rms) ? this.place(`${part}.${rms}`) : -1,
-    };
+    return { part, name, unit: quantity.unit, index: this.place(`${part}.${name}`) };
   }
 }
 
@@ -390,42 +379,8 @@ export function prepare(scene: Scene, parts: Registry, options: Options): Drawin
     });
   }
 
-  const nets = netsOf(scene);
-  const byNet = new Map<number, { ends: string[]; edges: Edge[]; wires: number[] }>();
-  const wires: { from: string; to: string; net: number }[] = [];
-  for (const [from, to] of scene.connections) {
-    const net = nets.get(from) ?? -1;
-    if (!ends.has(from) || !ends.has(to)) continue;
-    let group = byNet.get(net);
-    if (!group) {
-      group = { ends: [], edges: [], wires: [] };
-      byNet.set(net, group);
-    }
-    const number = (end: string) => {
-      const known = group.ends.indexOf(end);
-      return known >= 0 ? known : group.ends.push(end) - 1;
-    };
-    group.edges.push([number(from), number(to)]);
-    group.wires.push(wires.length);
-    wires.push({ from, to, net });
-  }
-
-  const flows: DrawnWire["flow"][] = [];
-  const potentials = new Map<number, number>();
-  const isCorner = (end: string) =>
-    scene.parts.find(({ id }) => id === splitEnd(end)[0])?.type === JUNCTION;
-  for (const [net, { ends: names, edges, wires: numbers }] of byNet) {
-    const terminals = names.map((end) => (isCorner(end) ? -1 : needs.place(`${end}Current`)));
-    const first = names[terminals.findIndex((index) => index >= 0)];
-    potentials.set(net, first === undefined ? -1 : needs.place(`${first}Potential`));
-    // The engine tells what flows into the part, which is out of the wires.
-    for (const [row, share] of shares(names.length, edges).entries()) {
-      flows[numbers[row] ?? -1] = terminals.flatMap((index, end) => {
-        const factor = -(share[end] ?? 0);
-        return index >= 0 && factor !== 0 ? [{ index, factor }] : [];
-      });
-    }
-  }
+  const wiring = wiringOf(scene);
+  const wires = wiring.wires.filter(({ from, to }) => ends.has(from) && ends.has(to));
   const requests = wires.map(({ from, to, net }) => {
     const none: End = { at: [0, 0], out: undefined };
     return { from: ends.get(from) ?? none, to: ends.get(to) ?? none, net };
@@ -433,13 +388,16 @@ export function prepare(scene: Scene, parts: Registry, options: Options): Drawin
   const routes = (options.router ?? router).all(requests, obstacles);
   return {
     parts: drawnParts,
-    wires: wires.map((wire, index) => ({
-      ...wire,
+    wires: wires.map(({ from, to, net, flow }, index) => ({
+      from,
+      to,
+      net,
       points: routes[index] ?? [],
-      flow: flows[index] ?? [],
+      flow: flow && { index: needs.place(flow.quantity), factor: flow.factor },
     })),
-    nets: [...potentials].map(([net, index]) => {
+    nets: wiring.potentials.map((quantity, net) => {
       const lines = routes.filter((_, wire) => wires[wire]?.net === net);
+      const index = quantity === undefined ? -1 : needs.place(quantity);
       return { net, index, lines, middle: middleOfLongest(lines) };
     }),
     joints,

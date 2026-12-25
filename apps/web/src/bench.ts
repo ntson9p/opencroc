@@ -1,10 +1,8 @@
 import {
   applyCommands,
   type Command,
-  hasErrors,
   type Lab,
   type Point,
-  readingOf,
   type Scene,
   settingOf,
 } from "@lab/model";
@@ -12,7 +10,6 @@ import {
   type Box,
   boundsOf,
   boxOf,
-  currentIn,
   type Drawing,
   fit,
   type Look,
@@ -107,12 +104,17 @@ export class Bench {
   #views = new Map<string, View>();
   /** Where each drawn quantity is found in the answers of the engine. */
   #places: { from: readonly string[]; to: readonly string[]; places: number[] } | undefined;
-  #read: { source: Float64Array; drawing: Drawing; values: Float64Array } | undefined;
+  #shownReadings:
+    | (Pick<Moment, "readings" | "alternating"> & {
+        readonly source: Float64Array;
+        readonly drawing: Drawing;
+        readonly errors: string;
+      })
+    | undefined;
   /** To notice what has changed since the last answer. */
   #answer: Float64Array | undefined;
   #time = 0;
   #speed = 1;
-  #errors = "";
   #engineScene: Scene | undefined;
 
   constructor(
@@ -250,20 +252,21 @@ export class Bench {
 
   /** Current and voltage of a wire, as lines of text. */
   readWire(wire: Wire): string[] {
-    const { drawing, workbench, words } = this;
+    const { drawing, words } = this;
     const { translator } = this.#showing;
     const drawn = drawing.wires.find(({ from, to }) => isSameWire(wire, [from, to]));
     if (!drawn) return [];
-    const readings = this.#readings(drawing);
-    const flow = Math.abs(currentIn(drawn, readings));
+    const moment = this.#read(drawing);
+    const line = (key: "wire.current" | "wire.voltage", index: number, unit: string) => {
+      const value = moment.readings[index] ?? 0;
+      const shown = key === "wire.current" ? Math.abs(value * (drawn.flow?.factor ?? 0)) : value;
+      const mark = moment.alternating[index] ? "~ " : "";
+      return `${translator.text(key)}: ${mark}${words.reading(shown, unit, "", "")}`;
+    };
     const potential = drawing.nets.find(({ net }) => net === drawn.net)?.index ?? -1;
-    // With alternating current, the average of a wire would be about 0 and mean nothing.
-    if (workbench.alternates(drawn.net)) return [translator.text("bench.alternating")];
-    const line = (key: "wire.current" | "wire.voltage", value: number, unit: string) =>
-      `${translator.text(key)}: ${words.reading(value, unit, "", "")}`;
     return [
-      line("wire.current", flow, "A"),
-      ...(potential < 0 ? [] : [line("wire.voltage", readings[potential] ?? 0, "V")]),
+      line("wire.current", drawn.flow?.index ?? -1, "A"),
+      ...(potential < 0 ? [] : [line("wire.voltage", potential, "V")]),
     ];
   }
 
@@ -360,7 +363,7 @@ export class Bench {
   #forget(): void {
     this.#base = undefined;
     this.#words = undefined;
-    this.#read = undefined;
+    this.#shownReadings = undefined;
     this.#makePreview();
   }
 
@@ -384,7 +387,7 @@ export class Bench {
       this.#level = lab.level;
       this.#forget();
     } else if (this.#base?.scene !== scene) {
-      this.#read = undefined;
+      this.#shownReadings = undefined;
       this.#makePreview();
     }
     const shown = `${opened} ${scene.id}`;
@@ -415,7 +418,7 @@ export class Bench {
     const { scene } = this.workbench.getState();
     const time = state.time / 1e9;
     if (time < this.#time || state.error) this.motion.reset();
-    if (state.speed !== this.#speed) this.motion.rescale();
+    if (state.speed !== this.#speed) this.motion.rescale(state.speed);
     if (scene !== this.#engineScene) {
       if (scene.id === this.#engineScene?.id) this.motion.edited();
       this.#engineScene = scene;
@@ -437,7 +440,7 @@ export class Bench {
   }
 
   /** The engine answers a moment after an edit. Until then, values are matched by name. */
-  #inOrder(drawing: Drawing, from: readonly string[], values: Float64Array): Float64Array {
+  #inOrder(drawing: Drawing, from: readonly string[], values: ArrayLike<number>): Float64Array {
     const to = drawing.quantities;
     if (this.#places?.from !== from || this.#places.to !== to) {
       const known = new Map(from.map((name, index) => [name, index]));
@@ -450,24 +453,24 @@ export class Bench {
   }
 
   /** What instruments show, with the errors that the author of the lab asked for. */
-  #readings(drawing: Drawing): Float64Array {
+  #read(drawing: Drawing): Pick<Moment, "readings" | "alternating"> {
     const { readings } = this.workbench;
     const { scene, lab } = this.workbench.getState();
     const errors = `${scene.settings.systematicError} ${scene.settings.randomError} ${lab.seed}`;
-    const old = this.#read;
-    if (old?.source === readings.values && old.drawing === drawing && errors === this.#errors) {
-      return old.values;
+    const old = this.#shownReadings;
+    if (old?.source === readings.values && old.drawing === drawing && errors === old.errors) {
+      return old;
     }
-    const values = this.#inOrder(drawing, readings.names, readings.values);
-    if (hasErrors(scene)) {
-      const time = Math.round(readings.time * 1e9);
-      for (const [index, name] of drawing.quantities.entries()) {
-        values[index] = readingOf(values[index] ?? 0, scene, lab.seed, name, time);
-      }
-    }
-    this.#read = { source: readings.values, drawing, values };
-    this.#errors = errors;
-    return values;
+    const values = this.#inOrder(drawing, readings.names, readings.all(scene, lab.seed));
+    const alternating = this.#inOrder(drawing, readings.names, readings.alternating);
+    this.#shownReadings = {
+      source: readings.values,
+      drawing,
+      errors,
+      readings: values,
+      alternating,
+    };
+    return this.#shownReadings;
   }
 
   // ---- Drawing ----
@@ -521,13 +524,9 @@ export class Bench {
 
   /** What is drawn at this moment, for the screen or for a file. */
   moment(drawing: Drawing): Moment {
-    const { readings } = this.workbench;
-    return {
-      values: this.#values(drawing),
-      readings: this.#readings(drawing),
-      span: readings.span,
-      time: readings.time,
-    };
+    const { readings, alternating } = this.#read(drawing);
+    const { time } = this.workbench.readings;
+    return { values: this.#values(drawing), readings, alternating, time };
   }
 
   /** Everything except what helps while building. */

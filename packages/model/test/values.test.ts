@@ -3,11 +3,13 @@ import { describe, expect, test } from "vitest";
 import {
   cellsOf,
   hasErrors,
+  KELVINS,
   parseFormula,
   parseQuantity,
   readingOf,
   type Scene,
   scaled,
+  unitAfter,
 } from "../src/index.ts";
 import { emptyLab } from "./helpers.ts";
 
@@ -41,6 +43,24 @@ describe("WB-08 typing values", () => {
     ["100", "J/K", 100],
     ["90 °", "°", 90],
     [".5", "V", 0.5],
+    // Whole units behind a prefix in the middle.
+    ["4k7 Ω", "Ω", 4700],
+    ["4k7ohm", "Ω", 4700],
+    ["2M2 Hz", "Hz", 2.2e6],
+    // Prefixes stand before every unit, and before none.
+    ["5 k", "", 5000],
+    ["100k", "", 1e5],
+    ["0.5 MV/s", "V/s", 5e5],
+    ["2 kJ/K", "J/K", 2000],
+    ["3 m/s", "m/s", 3],
+    ["30 mm/s", "m/s", 0.03],
+    ["5 m", "m", 5],
+    ["5 M", "m", 5e6],
+    ["30 mm", "m", 0.03],
+    ["5 mm", "mm", 5],
+    ["3950", KELVINS, 3950],
+    ["3950 K", KELVINS, 3950],
+    ["300 K", "K", 300],
   ])("%s in a field in %s", (text, unit, value) => {
     expect(parseQuantity(text, unit)).toBe(value);
   });
@@ -54,7 +74,11 @@ describe("WB-08 typing values", () => {
     ["1,000,000", "V"],
     ["4k7k", "Ω"],
     ["5 %", "V"],
-    ["5 k", ""],
+    ["4k7 V", "Ω"],
+    ["4R7 Ω", "Ω"],
+    ["5 m", "mm"],
+    ["5 k", "K"],
+    ["5 m°", "°"],
     ["1e999", "V"],
     ["5 kK", "K"],
     ["--5", "V"],
@@ -82,13 +106,15 @@ describe("showing values", () => {
     [3e12, "Ω", 3000, "GΩ"],
     [0.99999999, "V", 0.99999999, "V"],
     [298.15, "K", 25, "°C"],
+    [3950, KELVINS, 3950, "K"],
+    [25, unitAfter("K"), 25, "°C"],
     [0.0001, "kg m²", 0.0001, "kg m²"],
   ])("%d %s", (value, unit, number, shown) => {
     expect(scaled(value, unit)).toEqual({ value: number, unit: shown });
   });
 
   test("what is shown can be typed again without a change", async () => {
-    const units = fc.constantFrom("V", "Ω", "F", "K", "J/K", "");
+    const units = fc.constantFrom("V", "Ω", "F", "K", "J/K", "", KELVINS, "m", "V/s");
     const values = fc.double({ min: 1e-11, max: 1e11, noNaN: true });
     await fc.assert(
       fc.property(units, values, (unit, raw) => {
@@ -124,6 +150,15 @@ describe("WB-33 formulas", () => {
     ["0,5x", 1.5],
     ["ln(e)", 1],
     ["log 100", 2],
+    ["sin 2x", Math.sin(6)],
+    ["sin 2 pi x", Math.sin(6 * Math.PI)],
+    ["2 sin x cos x", 2 * Math.sin(3) * Math.cos(3)],
+    ["sin(2)x", Math.sin(2) * 3],
+    ["sin(x)^2", Math.sin(3) ** 2],
+    ["sin x^2", Math.sin(9)],
+    ["sin x + 1", Math.sin(3) + 1],
+    ["ln 2x / 2", Math.log(6) / 2],
+    ["√2x", Math.SQRT2 * 3],
     ["sin(pi/2)", 1],
     ["cos(0) + abs(-2)", 3],
     ["1.5e3", 1500],
@@ -183,6 +218,14 @@ describe("WB-34 tables", () => {
     ]);
   });
 
+  test("temperatures are in °C, as people see them", () => {
+    const columns = [
+      { id: "c1", from: "l.temperature" },
+      { id: "c2", formula: "2 c1" },
+    ];
+    expect(cellsOf({ ...table, columns, rows: [[300.15, null]] }, ["K", "°C"])).toEqual([[27, 54]]);
+  });
+
   test("a column cannot use itself or a later one", () => {
     const columns = [
       { id: "c1", formula: "c1 + 1" },
@@ -208,6 +251,11 @@ describe("WB-36 measurement errors", () => {
     const biased = scene({ systematicError: 0.1 });
     expect(hasErrors(biased)).toBe(true);
     for (const time of [0, 1e9]) expect(readingOf(2, biased, 1, "a.current", time)).toBe(2.2);
+  });
+
+  test("a thermometer is wrong by a share of what it shows", () => {
+    const biased = scene({ systematicError: 0.1 });
+    expect(readingOf(293.15, biased, 1, "l.temperature", 0, "K")).toBeCloseTo(273.15 + 22, 10);
   });
 
   test("random errors have the stated standard deviation and no bias", () => {

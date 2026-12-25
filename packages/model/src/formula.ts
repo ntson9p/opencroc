@@ -86,6 +86,16 @@ export function parseFormula(text: string, names: readonly string[]): Formula | 
     const exponent = signed();
     return (v) => base(v) ** exponent(v);
   };
+  /** What follows a function without brackets: everything that is multiplied without a sign. */
+  const argument = (): Formula => {
+    let left = power();
+    for (;;) {
+      const [before, next = ""] = [left, tokens[at]];
+      if (!/^[A-Za-z(]/.test(next) || Object.hasOwn(FUNCTIONS, next.toLowerCase())) return left;
+      const right = power();
+      left = (v) => before(v) * right(v);
+    }
+  };
   const atom = (): Formula => {
     depth += 1;
     if (depth > MAX_DEPTH) throw wrong();
@@ -104,7 +114,8 @@ export function parseFormula(text: string, names: readonly string[]): Formula | 
       const run = Object.hasOwn(FUNCTIONS, word) ? FUNCTIONS[word] : undefined;
       if (name !== undefined) result = (v) => v[name] ?? Number.NaN;
       else if (run) {
-        const inner = atom();
+        // "sin 2x" is the sine of 2x, but "√2x" is x times the root of 2.
+        const inner = word === "sqrt" || tokens[at] === "(" ? atom() : argument();
         result = (v) => run(inner(v));
       } else if (Object.hasOwn(CONSTANTS, word)) {
         const value = CONSTANTS[word] ?? Number.NaN;
