@@ -1,0 +1,22 @@
+name: Debug (temporary)
+on:
+  push:
+    branches: ["claude/eager-hopper-ir1p9x"]
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install webkit
+      - run: npx playwright test zz-debug.spec.ts --workers 1
+        env:
+          BROWSERS: webkit
