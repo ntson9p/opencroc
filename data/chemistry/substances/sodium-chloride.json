@@ -1,0 +1,159 @@
+{
+  "id": "sodium-chloride",
+  "names": {
+    "iupac": "sodium chloride",
+    "en": "Sodium chloride",
+    "vi": "Natri clorua",
+    "alsoEn": ["common salt", "table salt"],
+    "alsoVi": ["muối ăn"]
+  },
+  "formula": "NaCl",
+  "cas": "7647-14-5",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, halite, volume",
+          "text": "27.02",
+          "value": 27.02,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5234, Density",
+          "text": "2.17 at 25 °C/4 °C",
+          "value": 2.17,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 54, fixed points",
+          "text": "800.4",
+          "value": 800.4,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5234, Melting Point",
+          "text": "800.7 °C",
+          "value": 800.7,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, halite",
+          "text": "-411.3",
+          "value": -411.3,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 5234, Density",
+          "text": "Enthalpy of formation: -410.9 kJ/mol",
+          "value": -410.9,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "NaCl",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 235, NaCl",
+          "text": "M ± 0.2%, 20: 6.13",
+          "note": "read from the scan. The table gives ± 0.2% up to 55 °C, ± 0.5% above",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [5, 6.1],
+            [10, 6.11],
+            [20, 6.13],
+            [25, 6.145],
+            [30, 6.165],
+            [40, 6.215],
+            [50, 6.26],
+            [60, 6.33],
+            [70, 6.41],
+            [80, 6.5],
+            [90, 6.6],
+            [100, 6.7]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 640, sodium chloride",
+          "text": "20: 36.0",
+          "note": "read from the scan. First column, Mulder and de Coppet",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 35.7],
+            [10, 35.8],
+            [20, 36],
+            [25, 36.12],
+            [30, 36.3],
+            [40, 36.6],
+            [50, 37],
+            [60, 37.3],
+            [70, 37.8],
+            [80, 38.4],
+            [90, 39],
+            [100, 39.8]
+          ]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 5234, Color/Form",
+          "text": "Colorless cubic crystals",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5234, Color/Form",
+          "text": "Colorless and transparent or translucent when in large crystals",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "boiling",
+      "why": "Not looked up yet."
+    }
+  ],
+  "reviewedBy": []
+}

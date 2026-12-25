@@ -1,0 +1,165 @@
+{
+  "source": "ciaaw",
+  "elements": {
+    "H": {
+      "number": 1,
+      "mass": 1.008,
+      "uncertainty": 0.0002
+    },
+    "He": {
+      "number": 2,
+      "mass": 4.0026,
+      "uncertainty": 0.0001
+    },
+    "Li": {
+      "number": 3,
+      "mass": 6.94,
+      "uncertainty": 0.06
+    },
+    "C": {
+      "number": 6,
+      "mass": 12.011,
+      "uncertainty": 0.002
+    },
+    "N": {
+      "number": 7,
+      "mass": 14.007,
+      "uncertainty": 0.001
+    },
+    "O": {
+      "number": 8,
+      "mass": 15.999,
+      "uncertainty": 0.001
+    },
+    "F": {
+      "number": 9,
+      "mass": 18.998,
+      "uncertainty": 0.001
+    },
+    "Ne": {
+      "number": 10,
+      "mass": 20.18,
+      "uncertainty": 0.001
+    },
+    "Na": {
+      "number": 11,
+      "mass": 22.99,
+      "uncertainty": 0.001
+    },
+    "Mg": {
+      "number": 12,
+      "mass": 24.305,
+      "uncertainty": 0.002
+    },
+    "Al": {
+      "number": 13,
+      "mass": 26.982,
+      "uncertainty": 0.001
+    },
+    "Si": {
+      "number": 14,
+      "mass": 28.085,
+      "uncertainty": 0.001
+    },
+    "P": {
+      "number": 15,
+      "mass": 30.974,
+      "uncertainty": 0.001
+    },
+    "S": {
+      "number": 16,
+      "mass": 32.06,
+      "uncertainty": 0.02
+    },
+    "Cl": {
+      "number": 17,
+      "mass": 35.45,
+      "uncertainty": 0.01
+    },
+    "Ar": {
+      "number": 18,
+      "mass": 39.95,
+      "uncertainty": 0.16
+    },
+    "K": {
+      "number": 19,
+      "mass": 39.098,
+      "uncertainty": 0.001
+    },
+    "Ca": {
+      "number": 20,
+      "mass": 40.078,
+      "uncertainty": 0.004
+    },
+    "Cr": {
+      "number": 24,
+      "mass": 51.996,
+      "uncertainty": 0.001
+    },
+    "Mn": {
+      "number": 25,
+      "mass": 54.938,
+      "uncertainty": 0.001
+    },
+    "Fe": {
+      "number": 26,
+      "mass": 55.845,
+      "uncertainty": 0.002
+    },
+    "Co": {
+      "number": 27,
+      "mass": 58.933,
+      "uncertainty": 0.001
+    },
+    "Ni": {
+      "number": 28,
+      "mass": 58.693,
+      "uncertainty": 0.001
+    },
+    "Cu": {
+      "number": 29,
+      "mass": 63.546,
+      "uncertainty": 0.003
+    },
+    "Zn": {
+      "number": 30,
+      "mass": 65.38,
+      "uncertainty": 0.02
+    },
+    "Br": {
+      "number": 35,
+      "mass": 79.904,
+      "uncertainty": 0.003
+    },
+    "Ag": {
+      "number": 47,
+      "mass": 107.87,
+      "uncertainty": 0.01
+    },
+    "Sn": {
+      "number": 50,
+      "mass": 118.71,
+      "uncertainty": 0.01
+    },
+    "I": {
+      "number": 53,
+      "mass": 126.9,
+      "uncertainty": 0.01
+    },
+    "Ba": {
+      "number": 56,
+      "mass": 137.33,
+      "uncertainty": 0.01
+    },
+    "Au": {
+      "number": 79,
+      "mass": 196.97,
+      "uncertainty": 0.01
+    },
+    "Pb": {
+      "number": 82,
+      "mass": 207.2,
+      "uncertainty": 1.1
+    }
+  }
+}

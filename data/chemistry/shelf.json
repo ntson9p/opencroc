@@ -1,0 +1,688 @@
+{
+  "acids": {
+    "names": {
+      "en": "Acids",
+      "vi": "Axit"
+    },
+    "atLeast": 6,
+    "items": [
+      {
+        "id": "hydrochloric-acid",
+        "record": "hydrogen-chloride",
+        "forms": ["solution"]
+      },
+      {
+        "id": "sulfuric-acid",
+        "record": "sulfuric-acid",
+        "forms": ["solution", "liquid"]
+      },
+      {
+        "id": "nitric-acid",
+        "record": "nitric-acid",
+        "forms": ["solution"]
+      },
+      {
+        "id": "phosphoric-acid",
+        "record": "phosphoric-acid",
+        "forms": ["solution"]
+      },
+      {
+        "id": "ethanoic-acid",
+        "record": "ethanoic-acid",
+        "forms": ["solution", "liquid"]
+      },
+      {
+        "id": "citric-acid",
+        "record": "citric-acid",
+        "also": ["citric-acid-monohydrate"],
+        "forms": ["solution", "crystals"]
+      }
+    ]
+  },
+  "alkalis": {
+    "names": {
+      "en": "Alkalis and hydroxides",
+      "vi": "Kiềm và hiđroxit"
+    },
+    "atLeast": 6,
+    "items": [
+      {
+        "id": "sodium-hydroxide",
+        "record": "sodium-hydroxide",
+        "forms": ["solution", "granules"]
+      },
+      {
+        "id": "potassium-hydroxide",
+        "record": "potassium-hydroxide",
+        "forms": ["solution", "granules"]
+      },
+      {
+        "id": "calcium-hydroxide",
+        "record": "calcium-hydroxide",
+        "forms": ["solution", "powder"]
+      },
+      {
+        "id": "barium-hydroxide",
+        "record": "barium-hydroxide-octahydrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "magnesium-hydroxide",
+        "record": "magnesium-hydroxide",
+        "forms": ["powder"]
+      },
+      {
+        "id": "ammonia-solution",
+        "record": "ammonia",
+        "forms": ["solution"]
+      }
+    ]
+  },
+  "oxides": {
+    "names": {
+      "en": "Oxides",
+      "vi": "Oxit"
+    },
+    "atLeast": 9,
+    "items": [
+      {
+        "id": "magnesium-oxide",
+        "record": "magnesium-oxide",
+        "forms": ["powder"]
+      },
+      {
+        "id": "calcium-oxide",
+        "record": "calcium-oxide",
+        "forms": ["powder", "lumps"]
+      },
+      {
+        "id": "copper-oxide",
+        "record": "copper-oxide",
+        "forms": ["powder"]
+      },
+      {
+        "id": "zinc-oxide",
+        "record": "zinc-oxide",
+        "forms": ["powder"]
+      },
+      {
+        "id": "iron-iii-oxide",
+        "record": "iron-iii-oxide",
+        "forms": ["powder"]
+      },
+      {
+        "id": "lead-oxide",
+        "record": "lead-oxide",
+        "forms": ["powder"]
+      },
+      {
+        "id": "aluminium-oxide",
+        "record": "aluminium-oxide",
+        "forms": ["powder"]
+      },
+      {
+        "id": "manganese-dioxide",
+        "record": "manganese-dioxide",
+        "forms": ["powder", "granules"]
+      },
+      {
+        "id": "silicon-dioxide",
+        "record": "silicon-dioxide",
+        "forms": ["powder", "granules"]
+      }
+    ]
+  },
+  "carbonates": {
+    "names": {
+      "en": "Carbonates",
+      "vi": "Cacbonat"
+    },
+    "atLeast": 7,
+    "items": [
+      {
+        "id": "calcium-carbonate",
+        "record": "calcium-carbonate",
+        "forms": ["lumps", "granules", "powder"]
+      },
+      {
+        "id": "magnesium-carbonate",
+        "record": "magnesium-carbonate",
+        "forms": ["powder"]
+      },
+      {
+        "id": "copper-carbonate",
+        "record": "copper-carbonate-basic",
+        "forms": ["powder"]
+      },
+      {
+        "id": "zinc-carbonate",
+        "record": "zinc-carbonate",
+        "forms": ["powder"]
+      },
+      {
+        "id": "sodium-carbonate",
+        "record": "sodium-carbonate",
+        "also": ["sodium-carbonate-decahydrate"],
+        "forms": ["solution", "powder", "crystals"]
+      },
+      {
+        "id": "potassium-carbonate",
+        "record": "potassium-carbonate",
+        "forms": ["solution", "powder"]
+      },
+      {
+        "id": "sodium-hydrogencarbonate",
+        "record": "sodium-hydrogencarbonate",
+        "forms": ["solution", "powder"]
+      }
+    ]
+  },
+  "metals": {
+    "names": {
+      "en": "Metals",
+      "vi": "Kim loại"
+    },
+    "atLeast": 14,
+    "items": [
+      {
+        "id": "potassium",
+        "record": "potassium",
+        "forms": ["lumps"]
+      },
+      {
+        "id": "sodium",
+        "record": "sodium",
+        "forms": ["lumps"]
+      },
+      {
+        "id": "lithium",
+        "record": "lithium",
+        "forms": ["lumps"]
+      },
+      {
+        "id": "calcium",
+        "record": "calcium",
+        "forms": ["granules"]
+      },
+      {
+        "id": "magnesium",
+        "record": "magnesium",
+        "forms": ["ribbon", "powder"]
+      },
+      {
+        "id": "aluminium",
+        "record": "aluminium",
+        "forms": ["foil", "powder", "granules"]
+      },
+      {
+        "id": "zinc",
+        "record": "zinc",
+        "forms": ["granules", "powder", "foil"]
+      },
+      {
+        "id": "iron",
+        "record": "iron",
+        "forms": ["powder", "granules", "wire"]
+      },
+      {
+        "id": "nickel",
+        "record": "nickel",
+        "forms": ["foil", "powder"]
+      },
+      {
+        "id": "tin",
+        "record": "tin",
+        "forms": ["granules", "foil"]
+      },
+      {
+        "id": "lead",
+        "record": "lead",
+        "forms": ["foil", "granules"]
+      },
+      {
+        "id": "copper",
+        "record": "copper",
+        "forms": ["granules", "wire", "foil", "powder"]
+      },
+      {
+        "id": "silver",
+        "record": "silver",
+        "forms": ["wire", "foil"]
+      },
+      {
+        "id": "gold",
+        "record": "gold",
+        "forms": ["foil"]
+      }
+    ]
+  },
+  "non-metals": {
+    "names": {
+      "en": "Non-metals",
+      "vi": "Phi kim"
+    },
+    "atLeast": 5,
+    "items": [
+      {
+        "id": "carbon",
+        "record": "graphite",
+        "forms": ["powder", "lumps"]
+      },
+      {
+        "id": "sulfur",
+        "record": "sulfur",
+        "forms": ["powder", "lumps"]
+      },
+      {
+        "id": "iodine",
+        "record": "iodine",
+        "forms": ["crystals", "solution"]
+      },
+      {
+        "id": "bromine-water",
+        "record": "bromine",
+        "forms": ["solution"]
+      },
+      {
+        "id": "chlorine-water",
+        "record": "chlorine",
+        "forms": ["solution"]
+      }
+    ]
+  },
+  "chlorides": {
+    "names": {
+      "en": "Chlorides",
+      "vi": "Clorua"
+    },
+    "atLeast": 13,
+    "items": [
+      {
+        "id": "sodium-chloride",
+        "record": "sodium-chloride",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "potassium-chloride",
+        "record": "potassium-chloride",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "lithium-chloride",
+        "record": "lithium-chloride",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "ammonium-chloride",
+        "record": "ammonium-chloride",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "calcium-chloride",
+        "record": "calcium-chloride",
+        "also": ["calcium-chloride-hexahydrate"],
+        "forms": ["solution", "granules"]
+      },
+      {
+        "id": "barium-chloride",
+        "record": "barium-chloride-dihydrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "magnesium-chloride",
+        "record": "magnesium-chloride-hexahydrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "copper-chloride",
+        "record": "copper-chloride-dihydrate",
+        "also": ["copper-chloride"],
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "zinc-chloride",
+        "record": "zinc-chloride",
+        "forms": ["solution", "powder"]
+      },
+      {
+        "id": "iron-ii-chloride",
+        "record": "iron-ii-chloride-tetrahydrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "iron-iii-chloride",
+        "record": "iron-iii-chloride-hexahydrate",
+        "also": ["iron-iii-chloride"],
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "cobalt-chloride",
+        "record": "cobalt-chloride-hexahydrate",
+        "also": ["cobalt-chloride"],
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "aluminium-chloride",
+        "record": "aluminium-chloride-hexahydrate",
+        "also": ["aluminium-chloride"],
+        "forms": ["solution", "crystals"]
+      }
+    ]
+  },
+  "bromides-iodides": {
+    "names": {
+      "en": "Bromides and iodides",
+      "vi": "Bromua và iotua"
+    },
+    "atLeast": 4,
+    "items": [
+      {
+        "id": "sodium-bromide",
+        "record": "sodium-bromide",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "potassium-bromide",
+        "record": "potassium-bromide",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "potassium-iodide",
+        "record": "potassium-iodide",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "lead-bromide",
+        "record": "lead-bromide",
+        "forms": ["powder"]
+      }
+    ]
+  },
+  "sulfates": {
+    "names": {
+      "en": "Sulfates",
+      "vi": "Sunfat"
+    },
+    "atLeast": 10,
+    "items": [
+      {
+        "id": "sodium-sulfate",
+        "record": "sodium-sulfate",
+        "also": ["sodium-sulfate-decahydrate"],
+        "forms": ["solution", "powder"]
+      },
+      {
+        "id": "potassium-sulfate",
+        "record": "potassium-sulfate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "ammonium-sulfate",
+        "record": "ammonium-sulfate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "magnesium-sulfate",
+        "record": "magnesium-sulfate-heptahydrate",
+        "also": ["magnesium-sulfate"],
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "copper-sulfate",
+        "record": "copper-sulfate-pentahydrate",
+        "also": ["copper-sulfate"],
+        "forms": ["solution", "crystals", "powder"]
+      },
+      {
+        "id": "zinc-sulfate",
+        "record": "zinc-sulfate-heptahydrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "iron-ii-sulfate",
+        "record": "iron-ii-sulfate-heptahydrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "nickel-sulfate",
+        "record": "nickel-sulfate-hexahydrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "manganese-sulfate",
+        "record": "manganese-sulfate-monohydrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "aluminium-sulfate",
+        "record": "aluminium-sulfate-octadecahydrate",
+        "forms": ["solution", "crystals"]
+      }
+    ]
+  },
+  "nitrates": {
+    "names": {
+      "en": "Nitrates",
+      "vi": "Nitrat"
+    },
+    "atLeast": 11,
+    "items": [
+      {
+        "id": "sodium-nitrate",
+        "record": "sodium-nitrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "potassium-nitrate",
+        "record": "potassium-nitrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "ammonium-nitrate",
+        "record": "ammonium-nitrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "silver-nitrate",
+        "record": "silver-nitrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "lead-nitrate",
+        "record": "lead-nitrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "copper-nitrate",
+        "record": "copper-nitrate-trihydrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "zinc-nitrate",
+        "record": "zinc-nitrate-hexahydrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "magnesium-nitrate",
+        "record": "magnesium-nitrate-hexahydrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "calcium-nitrate",
+        "record": "calcium-nitrate-tetrahydrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "barium-nitrate",
+        "record": "barium-nitrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "iron-iii-nitrate",
+        "record": "iron-iii-nitrate-nonahydrate",
+        "forms": ["solution", "crystals"]
+      }
+    ]
+  },
+  "redox": {
+    "names": {
+      "en": "Redox and rate chemicals",
+      "vi": "Chất oxi hoá, khử và đo tốc độ"
+    },
+    "atLeast": 7,
+    "items": [
+      {
+        "id": "potassium-manganate-vii",
+        "record": "potassium-manganate-vii",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "potassium-dichromate",
+        "record": "potassium-dichromate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "sodium-thiosulfate",
+        "record": "sodium-thiosulfate-pentahydrate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "hydrogen-peroxide",
+        "record": "hydrogen-peroxide",
+        "forms": ["solution"]
+      },
+      {
+        "id": "sodium-sulfite",
+        "record": "sodium-sulfite",
+        "forms": ["solution", "powder"]
+      },
+      {
+        "id": "potassium-iodate",
+        "record": "potassium-iodate",
+        "forms": ["solution", "crystals"]
+      },
+      {
+        "id": "ammonium-iron-ii-sulfate",
+        "record": "ammonium-iron-ii-sulfate-hexahydrate",
+        "forms": ["solution", "crystals"]
+      }
+    ]
+  },
+  "gases": {
+    "names": {
+      "en": "Gases",
+      "vi": "Chất khí"
+    },
+    "atLeast": 10,
+    "items": [
+      {
+        "id": "hydrogen",
+        "record": "hydrogen",
+        "forms": ["gas"]
+      },
+      {
+        "id": "oxygen",
+        "record": "oxygen",
+        "forms": ["gas"]
+      },
+      {
+        "id": "nitrogen",
+        "record": "nitrogen",
+        "forms": ["gas"]
+      },
+      {
+        "id": "carbon-dioxide",
+        "record": "carbon-dioxide",
+        "forms": ["gas"]
+      },
+      {
+        "id": "chlorine",
+        "record": "chlorine",
+        "forms": ["gas"]
+      },
+      {
+        "id": "sulfur-dioxide",
+        "record": "sulfur-dioxide",
+        "forms": ["gas"]
+      },
+      {
+        "id": "ammonia",
+        "record": "ammonia",
+        "forms": ["gas"]
+      },
+      {
+        "id": "hydrogen-chloride",
+        "record": "hydrogen-chloride",
+        "forms": ["gas"]
+      },
+      {
+        "id": "nitrogen-dioxide",
+        "record": "nitrogen-dioxide",
+        "forms": ["gas"]
+      },
+      {
+        "id": "air",
+        "record": "air",
+        "forms": ["gas"]
+      }
+    ]
+  },
+  "indicators": {
+    "names": {
+      "en": "Indicators and tests",
+      "vi": "Chất chỉ thị và thuốc thử"
+    },
+    "atLeast": 7,
+    "items": [
+      {
+        "id": "litmus",
+        "record": "litmus",
+        "forms": ["solution"]
+      },
+      {
+        "id": "phenolphthalein",
+        "record": "phenolphthalein",
+        "forms": ["solution"]
+      },
+      {
+        "id": "methyl-orange",
+        "record": "methyl-orange",
+        "forms": ["solution"]
+      },
+      {
+        "id": "bromothymol-blue",
+        "record": "bromothymol-blue",
+        "forms": ["solution"]
+      },
+      {
+        "id": "thymolphthalein",
+        "record": "thymolphthalein",
+        "forms": ["solution"]
+      },
+      {
+        "id": "universal-indicator",
+        "record": "universal-indicator",
+        "forms": ["solution"]
+      },
+      {
+        "id": "starch",
+        "record": "starch",
+        "forms": ["solution"]
+      }
+    ]
+  },
+  "water": {
+    "names": {
+      "en": "Water",
+      "vi": "Nước"
+    },
+    "atLeast": 1,
+    "items": [
+      {
+        "id": "water",
+        "record": "water",
+        "forms": ["liquid"]
+      }
+    ]
+  }
+}

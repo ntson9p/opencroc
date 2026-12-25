@@ -1,0 +1,262 @@
+{
+  "sources": {
+    "ciaaw": {
+      "title": "Abridged standard atomic weights",
+      "authors": "Commission on Isotopic Abundances and Atomic Weights, IUPAC",
+      "year": 2024,
+      "page": "https://ciaaw.org/abridged-atomic-weights.htm",
+      "file": "https://ciaaw.org/abridged-atomic-weights.htm",
+      "format": "html",
+      "terms": "© CIAAW/IUPAC 2007-2024. Free for education, with a reference to the source. We use single values, which are facts.",
+      "termsUrl": "https://ciaaw.org/impressum.htm"
+    },
+    "codata-key": {
+      "title": "CODATA Key Values for Thermodynamics",
+      "authors": "J. D. Cox, D. D. Wagman, V. A. Medvedev",
+      "year": 1989,
+      "page": "https://www.codata.info/resources/databases/key1.html",
+      "file": "https://www.codata.info/resources/databases/key1.html",
+      "format": "html",
+      "terms": "Published so that everybody uses the same values. We use single values with citation (spec 11)."
+    },
+    "usgs-2131": {
+      "title": "Thermodynamic Properties of Minerals and Related Substances at 298.15 K and 1 Bar and at Higher Temperatures, Bulletin 2131",
+      "authors": "R. A. Robie, B. S. Hemingway, U.S. Geological Survey",
+      "year": 1995,
+      "page": "https://pubs.usgs.gov/publication/b2131",
+      "file": "https://pubs.usgs.gov/bul/2131/report.pdf",
+      "format": "pdf",
+      "terms": "Public domain in the USA: work of the US government.",
+      "termsUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "sha256": "ca89fc07fd110a0441f3bc01d5fe67d749a944da2e7f2537520dbaf367f49dd8"
+    },
+    "ict-1": {
+      "title": "International Critical Tables of Numerical Data, Physics, Chemistry and Technology, volume 1",
+      "authors": "E. W. Washburn (editor), National Research Council",
+      "year": 1926,
+      "page": "https://archive.org/details/international-critical-tables_1926_1",
+      "file": "https://archive.org/download/international-critical-tables_1926_1/international-critical-tables_1926_1_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA, where it was printed: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "7ffd603f19803968a6eb17809bf3a97af4e2ad259261ca265080e3abd8afa6a0"
+    },
+    "ict-2": {
+      "title": "International Critical Tables of Numerical Data, Physics, Chemistry and Technology, volume 2",
+      "authors": "E. W. Washburn (editor), National Research Council",
+      "year": 1927,
+      "page": "https://archive.org/details/international-critical-tables_1927_2",
+      "file": "https://archive.org/download/international-critical-tables_1927_2/international-critical-tables_1927_2_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA, where it was printed: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf"
+    },
+    "ict-3": {
+      "title": "International Critical Tables of Numerical Data, Physics, Chemistry and Technology, volume 3",
+      "authors": "E. W. Washburn (editor), National Research Council",
+      "year": 1928,
+      "page": "https://archive.org/details/international-critical-tables_1928_3",
+      "file": "https://archive.org/download/international-critical-tables_1928_3/international-critical-tables_1928_3_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA, where it was printed: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "f9a2591147abc6f84555aad7cda0c3d858dc6e8873dd905c368232bba4ccb26a"
+    },
+    "ict-4": {
+      "title": "International Critical Tables of Numerical Data, Physics, Chemistry and Technology, volume 4",
+      "authors": "E. W. Washburn (editor), National Research Council",
+      "year": 1928,
+      "page": "https://archive.org/details/international-critical-tables_1928_4",
+      "file": "https://archive.org/download/international-critical-tables_1928_4/international-critical-tables_1928_4_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA, where it was printed: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "a5bbdb1638a2e5de39f4b18ea12e58e4320cd5490730281a2400470e755507e2"
+    },
+    "ict-5": {
+      "title": "International Critical Tables of Numerical Data, Physics, Chemistry and Technology, volume 5",
+      "authors": "E. W. Washburn (editor), National Research Council",
+      "year": 1929,
+      "page": "https://archive.org/details/international-critical-tables_1929_5",
+      "file": "https://archive.org/download/international-critical-tables_1929_5/international-critical-tables_1929_5_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA, where it was printed: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "19dde32adb6f4f06272d7738586494423f23f7e298ae7c01e63f80a4517975dd"
+    },
+    "ict-6": {
+      "title": "International Critical Tables of Numerical Data, Physics, Chemistry and Technology, volume 6",
+      "authors": "E. W. Washburn (editor), National Research Council",
+      "year": 1929,
+      "page": "https://archive.org/details/international-critical-tables_1929_6",
+      "file": "https://archive.org/download/international-critical-tables_1929_6/international-critical-tables_1929_6_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA, where it was printed: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf"
+    },
+    "ict-7": {
+      "title": "International Critical Tables of Numerical Data, Physics, Chemistry and Technology, volume 7",
+      "authors": "E. W. Washburn (editor), National Research Council",
+      "year": 1930,
+      "page": "https://archive.org/details/international-critical-tables_1930_7",
+      "file": "https://archive.org/download/international-critical-tables_1930_7/international-critical-tables_1930_7_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA, where it was printed: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "7f59ebc5321f8574b30eda9b285c554c61583febf341424b3f0ba9c243954770"
+    },
+    "seidell-1919": {
+      "title": "Solubilities of Inorganic and Organic Compounds, second edition",
+      "authors": "A. Seidell",
+      "year": 1919,
+      "page": "https://archive.org/details/2ndsolubilitieso00seiduoft",
+      "file": "https://archive.org/download/2ndsolubilitieso00seiduoft/2ndsolubilitieso00seiduoft_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA, where it was printed: more than 95 years old. We copy single values, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "b38dcf25e30c2640e7f6db6197a0b54c382341eb2a3fe5a31e3f64664e278a59"
+    },
+    "phreeqc-dat": {
+      "title": "PHREEQC data file phreeqc.dat",
+      "authors": "D. L. Parkhurst, C. A. J. Appelo, U.S. Geological Survey",
+      "year": 2013,
+      "page": "https://www.usgs.gov/software/phreeqc-version-3",
+      "file": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/master/database/phreeqc.dat",
+      "format": "text",
+      "terms": "May be used, copied and changed. Changes must be stated, and the USGS notice must be passed on.",
+      "termsUrl": "https://water.usgs.gov/water-resources/software/PHREEQC/Phreeqc_UserRightsNotice.txt"
+    },
+    "phreeqc-wateq4f": {
+      "title": "PHREEQC data file wateq4f.dat",
+      "authors": "J. W. Ball, D. K. Nordstrom, U.S. Geological Survey",
+      "year": 1991,
+      "page": "https://www.usgs.gov/software/phreeqc-version-3",
+      "file": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/master/database/wateq4f.dat",
+      "format": "text",
+      "terms": "May be used, copied and changed. Changes must be stated, and the USGS notice must be passed on.",
+      "termsUrl": "https://water.usgs.gov/water-resources/software/PHREEQC/Phreeqc_UserRightsNotice.txt"
+    },
+    "phreeqc-minteq4": {
+      "title": "PHREEQC data file minteq.v4.dat",
+      "authors": "U.S. Environmental Protection Agency",
+      "year": 2006,
+      "page": "https://www.usgs.gov/software/phreeqc-version-3",
+      "file": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/master/database/minteq.v4.dat",
+      "format": "text",
+      "terms": "May be used, copied and changed. Changes must be stated, and the USGS notice must be passed on.",
+      "termsUrl": "https://water.usgs.gov/water-resources/software/PHREEQC/Phreeqc_UserRightsNotice.txt"
+    },
+    "phreeqc-llnl": {
+      "title": "PHREEQC data file llnl.dat",
+      "authors": "Lawrence Livermore National Laboratory",
+      "year": 2000,
+      "page": "https://www.usgs.gov/software/phreeqc-version-3",
+      "file": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/master/database/llnl.dat",
+      "format": "text",
+      "terms": "May be used, copied and changed. Changes must be stated, and the USGS notice must be passed on.",
+      "termsUrl": "https://water.usgs.gov/water-resources/software/PHREEQC/Phreeqc_UserRightsNotice.txt"
+    },
+    "phreeqc-pitzer": {
+      "title": "PHREEQC data file pitzer.dat",
+      "authors": "D. L. Parkhurst, C. A. J. Appelo, U.S. Geological Survey",
+      "year": 2013,
+      "page": "https://www.usgs.gov/software/phreeqc-version-3",
+      "file": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/master/database/pitzer.dat",
+      "format": "text",
+      "terms": "May be used, copied and changed. Changes must be stated, and the USGS notice must be passed on.",
+      "termsUrl": "https://water.usgs.gov/water-resources/software/PHREEQC/Phreeqc_UserRightsNotice.txt"
+    },
+    "icsc": {
+      "title": "International Chemical Safety Cards",
+      "authors": "ILO and WHO",
+      "year": 2026,
+      "page": "https://www.ilo.org/icsc",
+      "terms": "Single values with citation. PubChem lists the cards as CC BY 4.0. The ILO confirms that licence only for works since May 2023, so we copy no texts.",
+      "termsUrl": "https://www.ilo.org/rights-and-permissions"
+    },
+    "hsdb": {
+      "title": "Hazardous Substances Data Bank, in PubChem",
+      "authors": "US National Library of Medicine",
+      "year": 2026,
+      "page": "https://pubchem.ncbi.nlm.nih.gov/source/11933",
+      "terms": "Public domain in the USA: work of the US government. It quotes other books, so every value also names its origin.",
+      "termsUrl": "https://www.ncbi.nlm.nih.gov/home/about/policies/"
+    },
+    "chris": {
+      "title": "Chemical Hazards Response Information System, in PubChem and CAMEO Chemicals",
+      "authors": "US Coast Guard",
+      "year": 1999,
+      "page": "https://cameochemicals.noaa.gov",
+      "terms": "Public domain in the USA: work of the US government. Values marked as from other organisations are not used.",
+      "termsUrl": "https://cameochemicals.noaa.gov/help/reference/terms_and_conditions.htm"
+    },
+    "niosh": {
+      "title": "NIOSH Pocket Guide to Chemical Hazards, in PubChem",
+      "authors": "US National Institute for Occupational Safety and Health",
+      "year": 2007,
+      "page": "https://www.cdc.gov/niosh/npg/",
+      "terms": "Public domain in the USA: work of the US government."
+    },
+    "clp": {
+      "title": "Regulation (EC) No 1272/2008 on classification, labelling and packaging, Annex VI, consolidated text of 1 December 2023",
+      "authors": "European Union",
+      "year": 2023,
+      "page": "https://eur-lex.europa.eu/eli/reg/2008/1272/2023-12-01",
+      "file": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02008R1272-20231201",
+      "format": "pdf",
+      "terms": "© European Union, 1998-2026. Legal texts may be used again for any purpose if the source is named.",
+      "termsUrl": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html",
+      "sha256": "bb698cc9a158dc808e5ddaace83d58aaad6e212d93eb8b36d25e5f10d735a9df"
+    },
+    "wikidata": {
+      "title": "Wikidata",
+      "authors": "Wikidata contributors",
+      "year": 2026,
+      "page": "https://www.wikidata.org",
+      "terms": "CC0: no conditions. Values often come from other books, so every value also names its origin.",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    }
+  },
+  "origins": {
+    "crc-handbook": {
+      "title": "CRC Handbook of Chemistry and Physics, any edition",
+      "confirmOnly": true
+    },
+    "merck-index": {
+      "title": "The Merck Index, any edition",
+      "confirmOnly": true
+    },
+    "ullmann": {
+      "title": "Ullmann's Encyclopedia of Industrial Chemistry",
+      "confirmOnly": true
+    },
+    "kirk-othmer": {
+      "title": "Kirk-Othmer Encyclopedia of Chemical Technology",
+      "confirmOnly": true
+    },
+    "hawley": {
+      "title": "Hawley's Condensed Chemical Dictionary",
+      "confirmOnly": true
+    },
+    "sax": {
+      "title": "Sax's Dangerous Properties of Industrial Materials",
+      "confirmOnly": true
+    },
+    "ashford": {
+      "title": "Ashford's Dictionary of Industrial Chemicals",
+      "confirmOnly": true
+    },
+    "other-handbook": {
+      "title": "Another commercial handbook, named in the note",
+      "confirmOnly": true
+    },
+    "ntp": {
+      "title": "National Toxicology Program, chemical repository database (US government)",
+      "confirmOnly": false
+    },
+    "pesticide-manual": {
+      "title": "The Pesticide Manual, The Agrochemicals Handbook and similar",
+      "confirmOnly": true
+    }
+  }
+}

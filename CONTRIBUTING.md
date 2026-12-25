@@ -29,6 +29,13 @@ npm run dev
 
 Browser tests need the browsers once: `npx playwright install`. They test the last build, so build first.
 
+For the chemistry data:
+
+| Command | What it does |
+|---|---|
+| `npm run check:chemistry` | Complete, balanced, sources agree. With `-- --all`, lists what is missing or not confirmed |
+| `node tools/verify-chemistry.ts <folder>` | Downloads the sources and finds every quoted value in them again |
+
 For the circuit engine:
 
 | Command | What it does |
@@ -55,6 +62,7 @@ Recording again is needed after every change that affects the last digits. Do it
 | `packages/render` | Artwork and drawing |
 | `apps/web` | The app |
 | `data/parts` | One file per part: names, properties, limits |
+| `data/chemistry` | Substances, ions and constants, with a source for every value. [How to add one](data/chemistry/README.md) |
 | `i18n` | Every text of the app |
 | `tests/reference` | Trusted values |
 | `tests/recorded` | Exact results of our own engines, to notice any difference between devices |
@@ -70,6 +78,7 @@ Checked automatically:
 4. Every text exists in English and Vietnamese.
 5. The codename appears only in `brand.json` and in documents.
 6. Files in `tests/files` never change. New versions add new files.
+7. Every value in `data/chemistry` has a source and a quotation from it.
 
 Checked by review:
 

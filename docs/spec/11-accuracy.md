@@ -61,7 +61,9 @@ Each release publishes a page, created by the build, listing every test, its tol
 | PubChem | Rights depend on who supplied the entry; check each one |
 | CODATA constants, IUPAC atomic masses | Allowed for individual values, with citation |
 | Scientific papers | Individual measured values, with citation |
+| Works in the public domain: US government publications, and books printed before 1931 such as the *International Critical Tables* | Allowed |
+| EU law on labelling | Hazard symbols and statements |
 | NIST Standard Reference Data | [Copyrighted](https://www.nist.gov/open/license). Use only to compare; never bulk copy |
 | Commercial handbooks, textbooks, other virtual labs | Not a data source |
 
-The terms of each source must be confirmed and recorded in `data/SOURCES.md` before its first use.
+The terms of each source must be confirmed and recorded in [`data/SOURCES.md`](../../data/SOURCES.md) before its first use.
