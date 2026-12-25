@@ -1,0 +1,215 @@
+{
+  "about": "An N-channel and two P-channel MOSFETs break, from too much current or from too much power.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "numeric",
+    "how": "Root of (12 V - V)/R = I with the square law. The first two carry too much current in their resistive region, the third takes too much power in saturation: q1 after 1.2624 s, q2 after 1.1539 s, q3 after 1.2494 s. The gate voltage of a P-channel MOSFET counts as positive in normal use. Repeated with the level 1 MOSFET of ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 12,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "s2",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 5,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "s3",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 8.2,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.nmos",
+        "props": {
+          "threshold": 2.4,
+          "transconductance": 0.35,
+          "maxCurrent": 0.37
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 22,
+          "maxPower": 20
+        }
+      },
+      {
+        "id": "q2",
+        "type": "circuit.pmos",
+        "props": {
+          "threshold": 1.7,
+          "transconductance": 0.16,
+          "maxCurrent": 0.24
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 33,
+          "maxPower": 20
+        }
+      },
+      {
+        "id": "q3",
+        "type": "circuit.pmos",
+        "props": {
+          "threshold": 3.1,
+          "transconductance": 0.12,
+          "maxPower": 0.19
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor"
+      }
+    ],
+    "connections": [
+      ["s1.minus", "s2.minus"],
+      ["s1.minus", "s3.minus"],
+      ["s1.minus", "q1.source"],
+      ["s1.minus", "r2.b"],
+      ["s1.minus", "r3.b"],
+      ["s1.plus", "r1.a"],
+      ["s1.plus", "q2.source"],
+      ["s1.plus", "q3.source"],
+      ["s2.plus", "q1.gate"],
+      ["s2.plus", "q2.gate"],
+      ["s3.plus", "q3.gate"],
+      ["r1.b", "q1.drain"],
+      ["q2.drain", "r2.a"],
+      ["q3.drain", "r3.a"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "q1.broken",
+      "kind": "logic",
+      "times": [100000000, 1237200000, 1287700000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [100000000, 1237200000],
+      "values": [0.5160122759, 0.5160122759]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [1287700000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.3
+    },
+    {
+      "quantity": "q1.voltage",
+      "kind": "steady",
+      "times": [100000000, 1237200000],
+      "values": [0.6477299307, 0.6477299307]
+    },
+    {
+      "quantity": "q1.gateVoltage",
+      "kind": "steady",
+      "times": [100000000, 1237200000],
+      "values": [5, 5]
+    },
+    {
+      "quantity": "q1.power",
+      "kind": "steady",
+      "times": [100000000, 1237200000],
+      "values": [0.3342365957, 0.3342365957]
+    },
+    {
+      "quantity": "q2.broken",
+      "kind": "logic",
+      "times": [100000000, 1130800000, 1176900000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [100000000, 1130800000],
+      "values": [0.3505776807, 0.3505776807]
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [1176900000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.3
+    },
+    {
+      "quantity": "q2.voltage",
+      "kind": "steady",
+      "times": [100000000, 1130800000],
+      "values": [0.4309365385, 0.4309365385]
+    },
+    {
+      "quantity": "q2.gateVoltage",
+      "kind": "steady",
+      "times": [100000000, 1130800000],
+      "values": [7, 7]
+    },
+    {
+      "quantity": "q2.power",
+      "kind": "steady",
+      "times": [100000000, 1130800000],
+      "values": [0.1510767322, 0.1510767322]
+    },
+    {
+      "quantity": "q3.broken",
+      "kind": "logic",
+      "times": [100000000, 1224400000, 1274300000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "q3.current",
+      "kind": "steady",
+      "times": [100000000, 1224400000],
+      "values": [0.0294, 0.0294]
+    },
+    {
+      "quantity": "q3.current",
+      "kind": "steady",
+      "times": [1274300000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.3
+    },
+    {
+      "quantity": "q3.voltage",
+      "kind": "steady",
+      "times": [100000000, 1224400000],
+      "values": [9.06, 9.06]
+    },
+    {
+      "quantity": "q3.gateVoltage",
+      "kind": "steady",
+      "times": [100000000, 1224400000],
+      "values": [3.8, 3.8]
+    },
+    {
+      "quantity": "q3.power",
+      "kind": "steady",
+      "times": [100000000, 1224400000],
+      "values": [0.266364, 0.266364]
+    }
+  ]
+}

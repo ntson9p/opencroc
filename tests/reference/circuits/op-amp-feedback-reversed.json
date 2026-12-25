@@ -1,0 +1,173 @@
+{
+  "about": "A follower gets its feedback on the wrong input. Its output runs to the rail on the side where it was.",
+  "topic": "op-amp with positive feedback",
+  "origin": {
+    "kind": "exact",
+    "how": "With the feedback on the minus input, the output follows 2.3 V or -2.3 V. On the plus input, the output would only be at rest at 0.6 V or -0.6 V, and that is not stable. It was at 2.3 V, which is above both 0 and 0.6 V, so it goes to 11 V; the other one goes to -13 V. The feedback returns, and so do the values."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "va1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 2.3
+        }
+      },
+      {
+        "id": "vb1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 0.6
+        }
+      },
+      {
+        "id": "ra1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "rb1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.opAmpIdeal",
+        "props": {
+          "positiveRail": 11,
+          "negativeRail": -13
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switchSpdt"
+      },
+      {
+        "id": "va2",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": -2.3
+        }
+      },
+      {
+        "id": "vb2",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": -0.6
+        }
+      },
+      {
+        "id": "ra2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "rb2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "u2",
+        "type": "circuit.opAmpIdeal",
+        "props": {
+          "positiveRail": 11,
+          "negativeRail": -13
+        }
+      },
+      {
+        "id": "sw2",
+        "type": "circuit.switchSpdt"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      }
+    ],
+    "connections": [
+      ["va1.out", "ra1.a"],
+      ["ra1.b", "u1.inPlus"],
+      ["ra1.b", "sw1.b"],
+      ["vb1.out", "rb1.a"],
+      ["rb1.b", "u1.inMinus"],
+      ["rb1.b", "sw1.a"],
+      ["u1.out", "sw1.common"],
+      ["va2.out", "ra2.a"],
+      ["ra2.b", "u2.inPlus"],
+      ["ra2.b", "sw2.b"],
+      ["vb2.out", "rb2.a"],
+      ["rb2.b", "u2.inMinus"],
+      ["rb2.b", "sw2.a"],
+      ["u2.out", "sw2.common"],
+      ["u1.out", "r1.a"],
+      ["u2.out", "r2.a"],
+      ["r1.b", "r2.b"],
+      ["r1.b", "gnd1.point"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "sw1",
+      "prop": "position",
+      "value": "b"
+    },
+    {
+      "at": 10000000,
+      "part": "sw2",
+      "prop": "position",
+      "value": "b"
+    },
+    {
+      "at": 20000000,
+      "part": "sw1",
+      "prop": "position",
+      "value": "a"
+    },
+    {
+      "at": 20000000,
+      "part": "sw2",
+      "prop": "position",
+      "value": "a"
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [2.29999787, 11, 2.29999787]
+    },
+    {
+      "quantity": "u2.outputVoltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [-2.29999787, -13, -2.29999787]
+    }
+  ]
+}

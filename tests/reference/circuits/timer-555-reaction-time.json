@@ -1,0 +1,76 @@
+{
+  "about": "A fast oscillator with a 555 timer. The reaction time of 100 ns makes each half period about a tenth longer.",
+  "topic": "555 astable",
+  "origin": {
+    "kind": "exact",
+    "how": "The capacitor goes towards 5 V or 0 V through 2.2 kilohm with a time constant of 2.2 us. The output changes 100 ns after the voltage passes 3.333 V or 1.667 V, so it swings from 1.5926 V to 3.4074 V. Each half takes 1.6733 us instead of 2.2 us x ln 2 = 1.5249 us. Repeated with ngspice and a switch with hysteresis whose thresholds lie beyond by as much."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 5,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.timer555"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 2190
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 1e-9
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "u1.vcc"],
+      ["u1.out", "r1.a"],
+      ["r1.b", "c1.a"],
+      ["r1.b", "u1.trigger"],
+      ["r1.b", "u1.threshold"],
+      ["c1.b", "u1.gnd"],
+      ["c1.b", "b1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "c1.voltage",
+      "kind": "changing",
+      "times": [
+        0, 500, 1500, 2400, 3000, 3700, 4600, 5200, 6200, 6800, 7700, 8500, 9500, 10300, 10800,
+        11600, 12500, 13200, 14200, 15000, 15800, 16800, 17500
+      ],
+      "values": [
+        0, 0.8312354096, 2.353933292, 3.242340021, 2.862894191, 2.082671094, 2.04015378,
+        2.746667928, 3.060081534, 2.329641255, 1.689165234, 2.698493315, 3.125503869, 2.172675037,
+        1.730977741, 2.425572891, 3.2899269, 2.661610188, 1.68942092, 2.487379006, 3.253366771,
+        2.371971782, 1.725539519
+      ],
+      "peak": 3.40739494
+    },
+    {
+      "quantity": "u1.out",
+      "kind": "logic",
+      "times": [
+        0, 500, 1500, 2400, 3000, 3700, 4600, 5200, 6200, 6800, 7700, 8500, 9500, 10300, 10800,
+        11600, 12500, 13200, 14200, 15000, 15800, 16800, 17500
+      ],
+      "values": [0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0]
+    }
+  ]
+}

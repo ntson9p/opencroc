@@ -1,0 +1,222 @@
+{
+  "about": "A light sensor, two thermistors and a variable resistor get too much power and break one after another.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "Resistances from the formulas of the sensors. Load = (12 V)^2 / R / maxPower, and a part breaks after 1 s x ln(x / (x - 1)): ldr1 after 0.7857 s, th1 after 1.6191 s, th2 after 1.0776 s, vr1 after 1.1879 s."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 12,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "ldr1",
+        "type": "circuit.ldr",
+        "props": {
+          "illuminance": 55,
+          "resistanceAt10Lux": 3300,
+          "gamma": 0.62,
+          "darkResistance": 47000,
+          "maxPower": 0.07
+        }
+      },
+      {
+        "id": "th1",
+        "type": "circuit.ntcThermistor",
+        "props": {
+          "temperature": 340,
+          "resistanceAt25C": 4700,
+          "beta": 3400,
+          "maxPower": 0.1
+        }
+      },
+      {
+        "id": "th2",
+        "type": "circuit.ptcThermistor",
+        "props": {
+          "temperature": 330,
+          "resistanceAt25C": 680,
+          "maxPower": 0.11
+        }
+      },
+      {
+        "id": "vr1",
+        "type": "circuit.variableResistor",
+        "props": {
+          "maxResistance": 220,
+          "position": 0.35,
+          "maxPower": 1.3
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "ldr1.a"],
+      ["ldr1.b", "s1.minus"],
+      ["s1.plus", "th1.a"],
+      ["th1.b", "s1.minus"],
+      ["s1.plus", "th2.a"],
+      ["th2.b", "s1.minus"],
+      ["s1.plus", "vr1.a"],
+      ["vr1.b", "s1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "ldr1.broken",
+      "kind": "logic",
+      "times": [100000000, 770000000, 801400000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "ldr1.resistance",
+      "kind": "steady",
+      "times": [100000000, 770000000],
+      "values": [1119.488069, 1119.488069]
+    },
+    {
+      "quantity": "ldr1.voltage",
+      "kind": "steady",
+      "times": [100000000, 770000000],
+      "values": [12, 12]
+    },
+    {
+      "quantity": "ldr1.power",
+      "kind": "steady",
+      "times": [100000000, 770000000],
+      "values": [0.128630223, 0.128630223]
+    },
+    {
+      "quantity": "ldr1.current",
+      "kind": "steady",
+      "times": [100000000, 770000000],
+      "values": [0.01071918525, 0.01071918525]
+    },
+    {
+      "quantity": "ldr1.current",
+      "kind": "steady",
+      "times": [801400000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.01071918525
+    },
+    {
+      "quantity": "th1.broken",
+      "kind": "logic",
+      "times": [100000000, 1586700000, 1651500000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "th1.resistance",
+      "kind": "steady",
+      "times": [100000000, 1586700000],
+      "values": [1154.776283, 1154.776283]
+    },
+    {
+      "quantity": "th1.voltage",
+      "kind": "steady",
+      "times": [100000000, 1586700000],
+      "values": [12, 12]
+    },
+    {
+      "quantity": "th1.power",
+      "kind": "steady",
+      "times": [100000000, 1586700000],
+      "values": [0.1246994783, 0.1246994783]
+    },
+    {
+      "quantity": "th1.current",
+      "kind": "steady",
+      "times": [100000000, 1586700000],
+      "values": [0.01039162319, 0.01039162319]
+    },
+    {
+      "quantity": "th1.current",
+      "kind": "steady",
+      "times": [1651500000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.01039162319
+    },
+    {
+      "quantity": "th2.broken",
+      "kind": "logic",
+      "times": [100000000, 1056000000, 1099200000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "th2.resistance",
+      "kind": "steady",
+      "times": [100000000, 1056000000],
+      "values": [863.4620808, 863.4620808]
+    },
+    {
+      "quantity": "th2.voltage",
+      "kind": "steady",
+      "times": [100000000, 1056000000],
+      "values": [12, 12]
+    },
+    {
+      "quantity": "th2.power",
+      "kind": "steady",
+      "times": [100000000, 1056000000],
+      "values": [0.1667704966, 0.1667704966]
+    },
+    {
+      "quantity": "th2.current",
+      "kind": "steady",
+      "times": [100000000, 1056000000],
+      "values": [0.01389754138, 0.01389754138]
+    },
+    {
+      "quantity": "th2.current",
+      "kind": "steady",
+      "times": [1099200000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.01389754138
+    },
+    {
+      "quantity": "vr1.broken",
+      "kind": "logic",
+      "times": [100000000, 1164100000, 1211700000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "vr1.resistance",
+      "kind": "steady",
+      "times": [100000000, 1164100000],
+      "values": [77, 77]
+    },
+    {
+      "quantity": "vr1.voltage",
+      "kind": "steady",
+      "times": [100000000, 1164100000],
+      "values": [12, 12]
+    },
+    {
+      "quantity": "vr1.power",
+      "kind": "steady",
+      "times": [100000000, 1164100000],
+      "values": [1.87012987, 1.87012987]
+    },
+    {
+      "quantity": "vr1.current",
+      "kind": "steady",
+      "times": [100000000, 1164100000],
+      "values": [0.1558441558, 0.1558441558]
+    },
+    {
+      "quantity": "vr1.current",
+      "kind": "steady",
+      "times": [1211700000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.1558441558
+    }
+  ]
+}

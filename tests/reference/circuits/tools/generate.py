@@ -11,7 +11,7 @@ from pathlib import Path
 
 from common import CIRCUITS, Circuit, Spice
 
-MODULES = ["steady", "outputs", "changing", "diodes", "transistors", "analogue", "logic"]
+MODULES = ["steady", "outputs", "changing", "diodes", "transistors", "analogue", "logic", "gaps_breaking", "gaps_outputs", "gaps_supplies", "gaps_chips", "gaps_logic"]
 FOLDER = Path(__file__).resolve().parent.parent
 
 

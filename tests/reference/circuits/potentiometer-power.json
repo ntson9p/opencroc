@@ -1,0 +1,109 @@
+{
+  "about": "The power of a potentiometer is that of both halves together, with and without a load on the slider.",
+  "topic": "potential divider",
+  "origin": {
+    "kind": "exact",
+    "how": "Power = I^2 x (upper half) + V^2 / (lower half). The voltage is that from a to b and the current that into a. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 24
+        }
+      },
+      {
+        "id": "p1",
+        "type": "circuit.potentiometer",
+        "props": {
+          "resistance": 4700,
+          "position": 0.3
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1500
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "p1.a"],
+      ["p1.wiper", "sw1.a"],
+      ["sw1.b", "r1.a"],
+      ["r1.b", "p1.b"],
+      ["r1.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 20000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.65
+    },
+    {
+      "at": 30000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.1
+    },
+    {
+      "at": 40000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.9
+    },
+    {
+      "at": 50000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "p1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [23.99994894, 23.99990165, 23.99993749, 23.99984785, 23.99994769, 23.99994894]
+    },
+    {
+      "quantity": "p1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [
+        0.005106372126, 0.009834929436, 0.006250669066, 0.01521548563, 0.005231176504,
+        0.005106372114
+      ]
+    },
+    {
+      "quantity": "p1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [0.12255267, 0.1675903053, 0.1339819286, 0.1759199344, 0.1232115306, 0.12255267]
+    },
+    {
+      "quantity": "p1.wiperPotential",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [16.79996424, 10.13265115, 4.904143497, 16.8485696, 1.872071077, 2.399994893]
+    }
+  ]
+}

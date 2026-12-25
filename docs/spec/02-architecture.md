@@ -131,7 +131,9 @@ Reference laptop: 2-core Intel Celeron N4020 class, 4 GB memory, 1366 × 768 scr
 
 The last line needs a **sparse** solver. Our dense prototype took 10.6 µs per step at 30 nodes and 98 µs at 100 nodes on a fast machine. At 10,000 steps per second, 100 nodes would already use a whole core there, and a cheap laptop is several times slower.
 
-Automated tests run budgets with slowed-down browser settings. They notice when our own code gets slower, but they cannot replace a real device. A release also needs one manual run on a real low-end device.
+It is measured with a circuit as built in class: a power supply on 50 Hz mains with a bridge rectifier and a regulator, which feeds LEDs, lamps, a motor and transistor switches (45 nodes, 75 parts). A second circuit with many more diodes and transistors (50 nodes, 97 parts) has no budget, but must not get slower. [Decision 0002](../decisions/0002-circuit-time-method.md) lists the results.
+
+Automated tests run budgets with slowed-down browser settings. They notice when our own code gets slower, but they cannot replace a real device. Drawing is slowed down four times. Calculation is measured and multiplied by 2.25, because PassMark rates one core of the [reference laptop](https://www.cpubenchmark.net/cpu.php?id=3683) at 1,122 and one of a [common server processor](https://www.cpubenchmark.net/cpu.php?cpu=AMD+EPYC+7763) at 2,520. A release also needs one manual run on a real low-end device.
 
 ## Storage and offline use
 

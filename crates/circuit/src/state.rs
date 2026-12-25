@@ -1,6 +1,7 @@
 //! Everything that changes while a circuit runs, and how it is saved.
 
 use crate::network::{Digital, Means, Network, View, LARGEST_LEAK, LEAK};
+use crate::solver::Orders;
 use lab_num::sparse::Order;
 use std::rc::Rc;
 
@@ -15,6 +16,10 @@ pub struct State {
     /// Steps in a row that were too coarse although they were the shortest.
     pub coarse: u32,
     pub x: Vec<f64>,
+    /// Rate of change of each `x`, for a good guess in the next step.
+    pub trend: Vec<f64>,
+    /// 1 if `trend` is known, 0 after a sudden change.
+    pub smooth: u32,
     pub z: Vec<f64>,
     /// Largest recent size of each `z`, to judge errors.
     pub peaks: Vec<f64>,
@@ -25,8 +30,8 @@ pub struct State {
     pub digital: Rc<Digital>,
     /// Follows from `digital`.
     pub pins: Rc<Vec<f64>>,
-    /// Order of elimination. Kept, because it affects the last digits.
-    pub order: Option<Rc<Order>>,
+    /// Kept, because they affect the last digits.
+    pub orders: Orders,
     pub averaging: Rc<Averaging>,
     pub balance: Balance,
     /// Leakage of every node, in siemens. Usually `LEAK`; see `solve_hard`.
@@ -91,7 +96,8 @@ impl State {
         words.whole(&mut self.time)?;
         words.whole(&mut self.next_step)?;
         words.small(&mut self.coarse)?;
-        for list in [&mut self.x, &mut self.z, &mut self.peaks] {
+        words.small(&mut self.smooth)?;
+        for list in [&mut self.x, &mut self.trend, &mut self.z, &mut self.peaks] {
             words.numbers(list)?;
         }
         let digital = Rc::make_mut(&mut self.digital);
@@ -118,10 +124,12 @@ impl State {
         words.number(&mut self.balance.moved)?;
         words.number(&mut self.balance.stored)?;
         words.number(&mut self.leak)?;
-        let mut order = Order::clone(self.order.as_deref().unwrap_or(&Order::default()));
-        words.places(&mut order.rows)?;
-        words.places(&mut order.columns)?;
-        self.order = (!order.rows.is_empty()).then(|| Rc::new(order));
+        for known in &mut self.orders {
+            let mut order = Order::clone(known.as_deref().unwrap_or(&Order::default()));
+            words.places(&mut order.rows)?;
+            words.places(&mut order.columns)?;
+            *known = (!order.rows.is_empty()).then(|| Rc::new(order));
+        }
         Some(())
     }
 

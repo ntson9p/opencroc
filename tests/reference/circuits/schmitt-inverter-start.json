@@ -1,0 +1,109 @@
+{
+  "about": "A Schmitt inverter whose input starts between its thresholds counts it as low. Later the input must pass a threshold.",
+  "topic": "Schmitt inverter",
+  "origin": {
+    "kind": "logic",
+    "how": "Thresholds of 3 V and 2 V, and of 3.75 V and 1.5 V, with a supply of 5 V. The input of 2.6 V lies between them each time."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "v1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 2.6
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "sm1",
+        "type": "circuit.schmittInverter"
+      },
+      {
+        "id": "sm2",
+        "type": "circuit.schmittInverter",
+        "props": {
+          "upperThreshold": 0.75,
+          "lowerThreshold": 0.3
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      }
+    ],
+    "connections": [
+      ["v1.out", "sm1.in1"],
+      ["v1.out", "sm2.in1"],
+      ["v1.out", "r1.a"],
+      ["r1.b", "gnd1.point"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 3.3
+    },
+    {
+      "at": 2000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 2.6
+    },
+    {
+      "at": 3000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 4
+    },
+    {
+      "at": 4000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 2.6
+    },
+    {
+      "at": 5000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 1.8
+    },
+    {
+      "at": 6000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 1.2
+    },
+    {
+      "at": 7000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 2.6
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "sm1.out",
+      "kind": "logic",
+      "times": [0, 500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000],
+      "values": [1, 1, 0, 0, 0, 0, 1, 1, 1]
+    },
+    {
+      "quantity": "sm2.out",
+      "kind": "logic",
+      "times": [0, 500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000],
+      "values": [1, 1, 1, 1, 0, 0, 0, 1, 1]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "about": "Two Darlington pairs with a lower gain break, one from too much power and one from too much current.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "numeric",
+    "how": "Three node equations for each pair, with two Ebers-Moll transistors of gain sqrt(1 + gain) - 1, solved with Newton's method. They break after 1.2570 s and 1.3921 s. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 9,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.darlington",
+        "props": {
+          "gain": 3600,
+          "maxPower": 0.4
+        }
+      },
+      {
+        "id": "rb1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 330000
+        }
+      },
+      {
+        "id": "rc1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 27
+        }
+      },
+      {
+        "id": "q2",
+        "type": "circuit.darlington",
+        "props": {
+          "gain": 1500,
+          "maxCurrent": 0.085
+        }
+      },
+      {
+        "id": "rb2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 100000
+        }
+      },
+      {
+        "id": "rc2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 39
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "rb1.a"],
+      ["s1.plus", "rc1.a"],
+      ["rb1.b", "q1.base"],
+      ["rc1.b", "q1.collector"],
+      ["q1.emitter", "s1.minus"],
+      ["s1.plus", "rb2.a"],
+      ["s1.plus", "rc2.a"],
+      ["rb2.b", "q2.base"],
+      ["rc2.b", "q2.collector"],
+      ["q2.emitter", "s1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "q1.broken",
+      "kind": "logic",
+      "times": [100000000, 1231900000, 1282200000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [100000000, 1231900000],
+      "values": [0.08256228846, 0.08256228846]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [1282200000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "q1.baseCurrent",
+      "kind": "steady",
+      "times": [100000000, 1231900000],
+      "values": [2.293396901e-5, 2.293396901e-5]
+    },
+    {
+      "quantity": "q1.baseCurrent",
+      "kind": "steady",
+      "times": [1282200000, 2500000000],
+      "values": [0, 0],
+      "scale": 5e-5
+    },
+    {
+      "quantity": "q1.voltage",
+      "kind": "steady",
+      "times": [100000000, 1231900000],
+      "values": [6.770818212, 6.770818212]
+    },
+    {
+      "quantity": "q1.power",
+      "kind": "steady",
+      "times": [100000000, 1231900000],
+      "values": [0.5590470829, 0.5590470829]
+    },
+    {
+      "quantity": "q2.broken",
+      "kind": "logic",
+      "times": [100000000, 1364200000, 1419900000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [100000000, 1364200000],
+      "values": [0.1131160267, 0.1131160267]
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [1419900000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "q2.baseCurrent",
+      "kind": "steady",
+      "times": [100000000, 1364200000],
+      "values": [7.541068449e-5, 7.541068449e-5]
+    },
+    {
+      "quantity": "q2.baseCurrent",
+      "kind": "steady",
+      "times": [1419900000, 2500000000],
+      "values": [0, 0],
+      "scale": 5e-5
+    },
+    {
+      "quantity": "q2.voltage",
+      "kind": "steady",
+      "times": [100000000, 1364200000],
+      "values": [4.588474957, 4.588474957]
+    },
+    {
+      "quantity": "q2.power",
+      "kind": "steady",
+      "times": [100000000, 1364200000],
+      "values": [0.519140075, 0.519140075]
+    }
+  ]
+}

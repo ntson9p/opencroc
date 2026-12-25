@@ -24,10 +24,22 @@ npm run dev
 | `npm test` | Tests in Node.js |
 | `npm run test:rust` | Tests of the engines |
 | `npm run test:browser` | Tests in Chromium, Firefox, WebKit and a phone layout. `BROWSERS=chromium` runs one |
-| `npm run test:speed` | 200 moving parts on a slowed-down browser. Close other programs first |
+| `npm run test:speed` | Drawing 200 moving parts, and calculating circuits, on a slow computer. Close other programs first |
 | `npm run fix` | Corrects formatting |
 
 Browser tests need the browsers once: `npx playwright install`. They test the last build, so build first.
+
+For the circuit engine:
+
+| Command | What it does |
+|---|---|
+| `cargo test --profile checked -p lab-circuit` | All its tests, about ten times faster than `npm run test:rust` |
+| `RANDOM_CIRCUITS=10000 cargo test --profile checked -p lab-circuit random -- --nocapture` | 10,000 random circuits, as every night |
+| `cargo test --profile checked -p lab-circuit margins -- --ignored --nocapture` | How close each reference circuit comes to its tolerance |
+| `CIRCUITS=73 cargo test --profile checked -p lab-circuit smallest -- --ignored --nocapture` | Removes everything from random circuit 73 that does not matter for its result |
+| `cargo test --profile checked -p lab-circuit record -- --ignored` | Records the exact results again |
+
+Recording again is needed after every change that affects the last digits. Do it only when all other tests pass, and say in the change why the digits differ.
 
 ## Where things are
 
@@ -35,6 +47,7 @@ Browser tests need the browsers once: `npx playwright install`. They test the la
 |---|---|
 | `crates/num` | Maths that gives the same bits on every device |
 | `crates/engine` | What every engine must offer, and tests that all engines share |
+| `crates/circuit` | The circuit engine |
 | `crates/placeholder` | A small engine that only exists to test the rest |
 | `crates/wasm` | The border between Rust and JavaScript |
 | `packages/model` | Lab files, commands, undo, links |
@@ -44,6 +57,7 @@ Browser tests need the browsers once: `npx playwright install`. They test the la
 | `data/parts` | One file per part: names, properties, limits |
 | `i18n` | Every text of the app |
 | `tests/reference` | Trusted values |
+| `tests/recorded` | Exact results of our own engines, to notice any difference between devices |
 | `tests/files` | Old lab files that must stay readable |
 
 ## Rules

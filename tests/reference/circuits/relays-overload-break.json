@@ -1,0 +1,213 @@
+{
+  "about": "The coils of two relays get too much current. A broken relay does not conduct at any of its points.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "The coil currents of 9 V / 130 ohm and 9 V / 55 ohm are above 45 mA and 110 mA, so the relays break after 1.0560 s and 1.1203 s. Afterwards neither the working nor the resting contact carries a current. The coil currents are repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 9,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "s2",
+        "type": "circuit.dcSupply",
+        "props": {
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "re1",
+        "type": "circuit.relaySpdt",
+        "props": {
+          "ratedVoltage": 10.5,
+          "coilResistance": 130,
+          "coilInductance": 0.8,
+          "delay": 0.031,
+          "maxCurrent": 0.045
+        }
+      },
+      {
+        "id": "re2",
+        "type": "circuit.relayDpdt",
+        "props": {
+          "ratedVoltage": 8.5,
+          "coilResistance": 55,
+          "coilInductance": 0.27,
+          "delay": 0.012,
+          "maxCurrent": 0.11
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 47
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 82
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 120
+        }
+      },
+      {
+        "id": "r4",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 180
+        }
+      }
+    ],
+    "connections": [
+      ["r1.b", "s2.minus"],
+      ["r2.b", "s2.minus"],
+      ["r3.b", "s2.minus"],
+      ["r4.b", "s2.minus"],
+      ["s1.plus", "re1.coilA"],
+      ["s1.plus", "re2.coilA"],
+      ["re1.coilB", "re2.coilB"],
+      ["re1.coilB", "s1.minus"],
+      ["s2.plus", "re1.common"],
+      ["s2.plus", "re2.common1"],
+      ["s2.plus", "re2.common2"],
+      ["re1.a", "r1.a"],
+      ["re1.b", "r2.a"],
+      ["re2.a1", "r3.a"],
+      ["re2.b2", "r4.a"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "re1.broken",
+      "kind": "logic",
+      "times": [100000000, 1034900000, 1077100000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "re1.coilCurrent",
+      "kind": "steady",
+      "times": [100000000, 1034900000],
+      "values": [0.06923076316, 0.06923076923]
+    },
+    {
+      "quantity": "re1.coilCurrent",
+      "kind": "steady",
+      "times": [1077100000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "re1.coilVoltage",
+      "kind": "steady",
+      "times": [100000000, 1034900000],
+      "values": [9, 9]
+    },
+    {
+      "quantity": "re1.attracted",
+      "kind": "logic",
+      "times": [100000000, 1034900000, 1077100000, 2500000000],
+      "values": [1, 1, 0, 0]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [100000000, 1034900000],
+      "values": [0.1276568584, 0.1276568584]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [1077100000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [1000000],
+      "values": [0.07316983939]
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [100000000, 1034900000, 1077100000, 2500000000],
+      "values": [0, 0, 0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "re2.broken",
+      "kind": "logic",
+      "times": [100000000, 1097900000, 1142700000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "re2.coilCurrent",
+      "kind": "steady",
+      "times": [100000000, 1097900000],
+      "values": [0.1636363634, 0.1636363636]
+    },
+    {
+      "quantity": "re2.coilCurrent",
+      "kind": "steady",
+      "times": [1142700000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "re2.coilVoltage",
+      "kind": "steady",
+      "times": [100000000, 1097900000],
+      "values": [9, 9]
+    },
+    {
+      "quantity": "re2.attracted",
+      "kind": "logic",
+      "times": [100000000, 1097900000, 1142700000, 2500000000],
+      "values": [1, 1, 0, 0]
+    },
+    {
+      "quantity": "r3.current",
+      "kind": "steady",
+      "times": [100000000, 1097900000],
+      "values": [0.04999958334, 0.04999958334]
+    },
+    {
+      "quantity": "r3.current",
+      "kind": "steady",
+      "times": [1142700000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "r4.current",
+      "kind": "steady",
+      "times": [1000000],
+      "values": [0.03333314815]
+    },
+    {
+      "quantity": "r4.current",
+      "kind": "steady",
+      "times": [100000000, 1097900000, 1142700000, 2500000000],
+      "values": [0, 0, 0, 0],
+      "scale": 0.1
+    }
+  ]
+}

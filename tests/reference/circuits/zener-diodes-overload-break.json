@@ -1,0 +1,124 @@
+{
+  "about": "Two Zener diodes get too much power, one in reverse and one forwards.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "numeric",
+    "how": "Roots of (12 V - V)/R = I with the Zener formula. The power is above 0.21 W and 70 mW, so the diodes break after 1.2083 s and 1.2770 s. Repeated with ngspice with the same formula."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 12,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 120
+        }
+      },
+      {
+        "id": "d1",
+        "type": "circuit.zenerDiode",
+        "props": {
+          "forwardVoltage": 0.81,
+          "zenerVoltage": 6.2,
+          "maxPower": 0.21
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "d2",
+        "type": "circuit.zenerDiode",
+        "props": {
+          "forwardVoltage": 0.81,
+          "zenerVoltage": 6.2,
+          "maxPower": 0.07
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "r1.a"],
+      ["s1.plus", "r2.a"],
+      ["r1.b", "d1.cathode"],
+      ["r2.b", "d2.anode"],
+      ["d1.anode", "d2.cathode"],
+      ["d1.anode", "s1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "d1.broken",
+      "kind": "logic",
+      "times": [100000000, 1184200000, 1232500000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "d1.voltage",
+      "kind": "steady",
+      "times": [100000000, 1184200000],
+      "values": [-6.2584175, -6.2584175]
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [100000000, 1184200000],
+      "values": [-0.04784652084, -0.04784652084]
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [1232500000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "d1.power",
+      "kind": "steady",
+      "times": [100000000, 1184200000],
+      "values": [0.2994435033, 0.2994435033]
+    },
+    {
+      "quantity": "d2.broken",
+      "kind": "logic",
+      "times": [100000000, 1251500000, 1302600000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "d2.voltage",
+      "kind": "steady",
+      "times": [100000000, 1251500000],
+      "values": [0.8723198758, 0.8723198758]
+    },
+    {
+      "quantity": "d2.current",
+      "kind": "steady",
+      "times": [100000000, 1251500000],
+      "values": [0.1112768012, 0.1112768012]
+    },
+    {
+      "quantity": "d2.current",
+      "kind": "steady",
+      "times": [1302600000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "d2.power",
+      "kind": "steady",
+      "times": [100000000, 1251500000],
+      "values": [0.09706896544, 0.09706896544]
+    }
+  ]
+}

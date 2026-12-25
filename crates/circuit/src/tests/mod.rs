@@ -1,6 +1,8 @@
 //! Tests from the outside: scenes in, quantities out.
 
+mod balance;
 mod edits;
+pub mod mistakes;
 mod parts;
 mod promises;
 mod random;
@@ -9,7 +11,7 @@ mod reference;
 use crate::CircuitEngine;
 use lab_engine::{Engine, EngineError, ErrorCode, Load, Nanos, SceneInput, Value};
 use serde_json::{json, Value as Json};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 fn root() -> PathBuf {
@@ -150,7 +152,7 @@ fn wrong_wires_and_loops_are_named() {
 
 /// The specification names this limit of the method.
 #[test]
-fn a_free_oscillation_keeps_its_rhythm() {
+fn a_free_oscillation_keeps_its_size_and_rhythm() {
     let scene = short(
         json!([
             ["l", "inductor", {"inductance": 0.1, "resistance": 0}],
@@ -161,11 +163,10 @@ fn a_free_oscillation_keeps_its_rhythm() {
     let mut engine = load(&scene);
     let turns = 1.0 / (0.1f64 * 1e-5).sqrt();
     let cycle = std::f64::consts::TAU / turns;
-    for (cycles, allowed) in [(10, 5e-4), (120, 5e-3)] {
-        // A quarter further, where a delay shows most.
-        let time = (f64::from(cycles) + 0.25) * cycle;
+    // Whole cycles show most of a loss, a quarter further most of a delay.
+    for (cycles, allowed) in [(10.0, 1e-5), (10.25, 1e-5), (1000.0, 1e-4), (1000.25, 1e-3)] {
         let passed = engine.time().0 as f64 / 1e9;
-        run(&mut engine, time - passed);
+        run(&mut engine, cycles * cycle - passed);
         let expected = 10.0 * lab_num::cos(turns * engine.time().0 as f64 / 1e9);
         let error = (value(&engine, "c.voltage") - expected).abs() / 10.0;
         assert!(error < allowed, "{error} after {cycles} cycles");

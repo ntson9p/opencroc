@@ -1,0 +1,127 @@
+{
+  "about": "One load is taken off at the very moment at which another is added, so a circuit breaker does not notice.",
+  "topic": "changes while running",
+  "origin": {
+    "kind": "exact",
+    "how": "One load takes 0.7306 A or 0.8808 A, both together 1.6 A, and the breaker trips at 1.1 A. It only trips at the last change, which really adds a load."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "cb1",
+        "type": "circuit.circuitBreaker",
+        "props": {
+          "tripCurrent": 1.1
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch",
+        "props": {
+          "closed": true
+        }
+      },
+      {
+        "id": "sw2",
+        "type": "circuit.switch"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 8.2
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 6.8,
+          "maxPower": 10
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "cb1.a"],
+      ["cb1.b", "sw1.a"],
+      ["cb1.b", "sw2.a"],
+      ["sw1.b", "r1.a"],
+      ["sw2.b", "r2.a"],
+      ["r1.b", "r2.b"],
+      ["r1.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "sw2",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 10000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    },
+    {
+      "at": 20000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 20000000,
+      "part": "sw2",
+      "prop": "closed",
+      "value": false
+    },
+    {
+      "at": 30000000,
+      "part": "sw2",
+      "prop": "closed",
+      "value": true
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "cb1.tripped",
+      "kind": "logic",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [0, 0, 0, 1]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [5000000, 25000000],
+      "values": [0.7306380906, 0.7306380906]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [15000000, 35000000],
+      "values": [0, 0],
+      "scale": 1
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [0.8807985907]
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [5000000, 25000000, 35000000],
+      "values": [0, 0, 0],
+      "scale": 1
+    }
+  ]
+}

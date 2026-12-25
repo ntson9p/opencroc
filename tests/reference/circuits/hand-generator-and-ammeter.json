@@ -1,0 +1,85 @@
+{
+  "about": "A stronger hand generator, measured with an ammeter that has a resistance of its own.",
+  "topic": "hand generator",
+  "origin": {
+    "kind": "exact",
+    "how": "I = 4.4 V s x speed / (2.7 + 0.35 + 9.1) ohm. Torque = 4.4 V s x I / 2 pi."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "hg1",
+        "type": "circuit.handGenerator",
+        "props": {
+          "speed": 1.7,
+          "voltsPerTurn": 4.4,
+          "internalResistance": 2.7
+        }
+      },
+      {
+        "id": "am1",
+        "type": "circuit.ammeter",
+        "props": {
+          "internalResistance": 0.35
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 9.1
+        }
+      }
+    ],
+    "connections": [["hg1.plus", "am1.a"], ["am1.b", "r1.a"], ["r1.b", "hg1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "hg1",
+      "prop": "speed",
+      "value": 0.6
+    },
+    {
+      "at": 20000000,
+      "part": "hg1",
+      "prop": "speed",
+      "value": -2.6
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "am1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.6156378601, 0.2172839506, -0.941563786]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [5.602304527, 1.977283951, -8.568230453]
+    },
+    {
+      "quantity": "hg1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [5.817777778, 2.053333333, -8.897777778]
+    },
+    {
+      "quantity": "hg1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [3.581644262, 0.4461563786, 8.377825332]
+    },
+    {
+      "quantity": "hg1.torque",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.4311199578, 0.1521599851, -0.6593599354]
+    }
+  ]
+}

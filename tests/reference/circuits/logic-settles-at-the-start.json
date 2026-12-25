@@ -1,0 +1,185 @@
+{
+  "about": "At time 0, logic has already settled: long chains, latches and adders show their final values at once.",
+  "topic": "logic delays",
+  "origin": {
+    "kind": "logic",
+    "how": "Truth tables, applied once from the inputs to the outputs. Memory starts at 0, unless set or reset is high. The sum is 9 + 10 + 1."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "i1",
+        "type": "circuit.logicInput",
+        "props": {
+          "high": true
+        }
+      },
+      {
+        "id": "i2",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "not1",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not2",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not3",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not4",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not5",
+        "type": "circuit.not"
+      },
+      {
+        "id": "sr1",
+        "type": "circuit.srLatch"
+      },
+      {
+        "id": "ff1",
+        "type": "circuit.dFlipFlop"
+      },
+      {
+        "id": "ff2",
+        "type": "circuit.jkFlipFlop"
+      },
+      {
+        "id": "ff3",
+        "type": "circuit.tFlipFlop"
+      },
+      {
+        "id": "ad1",
+        "type": "circuit.adder"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 950
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["i1.out", "not1.in1"],
+      ["not1.out", "not2.in1"],
+      ["not2.out", "not3.in1"],
+      ["not3.out", "not4.in1"],
+      ["not4.out", "not5.in1"],
+      ["not4.out", "sr1.set"],
+      ["not4.out", "ff1.set"],
+      ["not4.out", "ff2.set"],
+      ["not4.out", "ff2.reset"],
+      ["not5.out", "sr1.reset"],
+      ["i1.out", "ad1.a0"],
+      ["i1.out", "ad1.a3"],
+      ["i1.out", "ad1.b1"],
+      ["i1.out", "ad1.b3"],
+      ["i1.out", "ad1.carryIn"],
+      ["i1.out", "ff3.toggle"],
+      ["i2.out", "ad1.a1"],
+      ["i2.out", "ad1.b0"],
+      ["not4.out", "r1.a"],
+      ["r1.b", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "not3.out",
+      "kind": "logic",
+      "times": [0, 5, 1000],
+      "values": [0, 0, 0]
+    },
+    {
+      "quantity": "not4.out",
+      "kind": "logic",
+      "times": [0, 5, 1000],
+      "values": [1, 1, 1]
+    },
+    {
+      "quantity": "not5.out",
+      "kind": "logic",
+      "times": [0, 5, 1000],
+      "values": [0, 0, 0]
+    },
+    {
+      "quantity": "sr1.q",
+      "kind": "logic",
+      "times": [0, 5, 1000],
+      "values": [1, 1, 1]
+    },
+    {
+      "quantity": "sr1.notQ",
+      "kind": "logic",
+      "times": [0, 5, 1000],
+      "values": [0, 0, 0]
+    },
+    {
+      "quantity": "ff1.q",
+      "kind": "logic",
+      "times": [0, 5, 1000],
+      "values": [1, 1, 1]
+    },
+    {
+      "quantity": "ff1.notQ",
+      "kind": "logic",
+      "times": [0, 5, 1000],
+      "values": [0, 0, 0]
+    },
+    {
+      "quantity": "ff2.q",
+      "kind": "logic",
+      "times": [0, 5, 1000],
+      "values": [0, 0, 0]
+    },
+    {
+      "quantity": "ff2.notQ",
+      "kind": "logic",
+      "times": [0, 5, 1000],
+      "values": [1, 1, 1]
+    },
+    {
+      "quantity": "ff3.q",
+      "kind": "logic",
+      "times": [0, 5, 1000],
+      "values": [0, 0, 0]
+    },
+    {
+      "quantity": "ff3.notQ",
+      "kind": "logic",
+      "times": [0, 5, 1000],
+      "values": [1, 1, 1]
+    },
+    {
+      "quantity": "ad1.sum",
+      "kind": "logic",
+      "times": [0, 5, 1000],
+      "values": [20, 20, 20]
+    },
+    {
+      "quantity": "ad1.carryOut",
+      "kind": "logic",
+      "times": [0, 5, 1000],
+      "values": [1, 1, 1]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [0, 5, 1000],
+      "values": [4.75, 4.75, 4.75]
+    }
+  ]
+}

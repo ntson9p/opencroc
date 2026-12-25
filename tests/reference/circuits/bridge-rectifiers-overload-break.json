@@ -1,0 +1,142 @@
+{
+  "about": "One bridge rectifier breaks from too much current, another one from too much reverse voltage.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "Two diodes in series with the load carry the current, by Lambert's W function. Each of the other two blocks 14 V less one forward voltage. The ratings hold for each diode, so the bridges break after 1.5246 s and 1.1542 s. Repeated with ngspice and eight diodes."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 14,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "br1",
+        "type": "circuit.bridgeRectifier",
+        "props": {
+          "forwardVoltage": 0.85,
+          "maxCurrent": 0.43
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 22,
+          "maxPower": 20
+        }
+      },
+      {
+        "id": "br2",
+        "type": "circuit.bridgeRectifier",
+        "props": {
+          "forwardVoltage": 0.85,
+          "maxReverseVoltage": 9
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "br1.ac1"],
+      ["s1.plus", "br2.ac2"],
+      ["s1.minus", "br1.ac2"],
+      ["s1.minus", "br2.ac1"],
+      ["br1.plus", "r1.a"],
+      ["r1.b", "br1.minus"],
+      ["br2.plus", "r2.a"],
+      ["r2.b", "br2.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "br1.broken",
+      "kind": "logic",
+      "times": [100000000, 1494100000, 1555100000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "br1.voltage",
+      "kind": "steady",
+      "times": [100000000, 1494100000],
+      "values": [12.09273233, 12.09273233]
+    },
+    {
+      "quantity": "br1.current",
+      "kind": "steady",
+      "times": [100000000, 1494100000],
+      "values": [0.5496696513, 0.5496696513]
+    },
+    {
+      "quantity": "br1.current",
+      "kind": "steady",
+      "times": [1555100000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.5496696513
+    },
+    {
+      "quantity": "br1.power",
+      "kind": "steady",
+      "times": [100000000, 1494100000],
+      "values": [1.048367156, 1.048367156]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [1555100000, 2500000000],
+      "values": [0, 0],
+      "scale": 10
+    },
+    {
+      "quantity": "br2.broken",
+      "kind": "logic",
+      "times": [100000000, 1131100000, 1177300000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "br2.voltage",
+      "kind": "steady",
+      "times": [100000000, 1131100000],
+      "values": [12.28933606, 12.28933606]
+    },
+    {
+      "quantity": "br2.current",
+      "kind": "steady",
+      "times": [100000000, 1131100000],
+      "values": [0.01228933606, 0.01228933606]
+    },
+    {
+      "quantity": "br2.current",
+      "kind": "steady",
+      "times": [1177300000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.01228933606
+    },
+    {
+      "quantity": "br2.power",
+      "kind": "steady",
+      "times": [100000000, 1131100000],
+      "values": [0.02102292408, 0.02102292408]
+    },
+    {
+      "quantity": "r2.voltage",
+      "kind": "steady",
+      "times": [1177300000, 2500000000],
+      "values": [0, 0],
+      "scale": 10
+    }
+  ]
+}

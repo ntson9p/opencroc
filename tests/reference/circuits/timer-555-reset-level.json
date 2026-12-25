@@ -1,0 +1,104 @@
+{
+  "about": "A resistor pulls the reset point of a 555 timer down against the 100 kilohm inside. Below 0.7 V the output is low.",
+  "topic": "555 inputs",
+  "origin": {
+    "kind": "exact",
+    "how": "Reset point = 9 V x R / (R + 100 kilohm): 0.818, 0.667, 0.743 and 0.682 V, compared with 0.7 V. The trigger is always low, so nothing else clears the output. The timer takes 9 V / 15 kilohm for its three resistors, the current of the reset point, and that of its output."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.timer555"
+      },
+      {
+        "id": "vr1",
+        "type": "circuit.variableResistor",
+        "props": {
+          "maxResistance": 20000
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 440
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "u1.vcc"],
+      ["u1.reset", "vr1.a"],
+      ["u1.out", "r1.a"],
+      ["vr1.b", "r1.b"],
+      ["vr1.b", "u1.trigger"],
+      ["vr1.b", "u1.threshold"],
+      ["vr1.b", "u1.gnd"],
+      ["vr1.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.4
+    },
+    {
+      "at": 20000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.45
+    },
+    {
+      "at": 30000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.41
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "vr1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [0.8181818182, 0.6666666667, 0.7431192661, 0.6820702403]
+    },
+    {
+      "quantity": "u1.out",
+      "kind": "logic",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [1, 0, 1, 0]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [5000000, 25000000],
+      "values": [8.8, 8.8]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [15000000, 35000000],
+      "values": [0, 0],
+      "scale": 9
+    },
+    {
+      "quantity": "u1.vccCurrent",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [0.02068181818, 0.0006833333333, 0.02068256881, 0.0006831792976]
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "about": "A rail, a supply, a cell, a current source and a solar cell deliver power side by side. Halfway the loads or the light change.",
+  "topic": "supplies",
+  "origin": {
+    "kind": "numeric",
+    "how": "Energy = power x time in each of the two parts, with power = voltage at the terminals x current. The current source reaches 4.4 V in the second part. The voltage of the solar cell is the root of I_L - I_0 (exp(V/V_T) - 1) = V / 0.3 ohm. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "v1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 8.5,
+          "internalResistance": 1.4
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 33
+        }
+      },
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 7.3,
+          "internalResistance": 0.9
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 15
+        }
+      },
+      {
+        "id": "b1",
+        "type": "circuit.cell",
+        "props": {
+          "voltage": 1.35,
+          "internalResistance": 0.7
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 5.1
+        }
+      },
+      {
+        "id": "i1",
+        "type": "circuit.currentSource",
+        "props": {
+          "current": 0.037,
+          "maxVoltage": 4.4
+        }
+      },
+      {
+        "id": "r4",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 80
+        }
+      },
+      {
+        "id": "pv1",
+        "type": "circuit.solarCell",
+        "props": {
+          "shortCircuitCurrent": 1.9,
+          "openCircuitVoltage": 0.72
+        }
+      },
+      {
+        "id": "r5",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 0.3
+        }
+      }
+    ],
+    "connections": [
+      ["v1.out", "r1.a"],
+      ["r1.b", "gnd1.point"],
+      ["s1.plus", "r2.a"],
+      ["r2.b", "s1.minus"],
+      ["b1.plus", "r3.a"],
+      ["r3.b", "b1.minus"],
+      ["i1.plus", "r4.a"],
+      ["r4.b", "i1.minus"],
+      ["pv1.plus", "r5.a"],
+      ["r5.b", "pv1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 400000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 12
+    },
+    {
+      "at": 400000000,
+      "part": "r2",
+      "prop": "resistance",
+      "value": 41
+    },
+    {
+      "at": 400000000,
+      "part": "r3",
+      "prop": "resistance",
+      "value": 2.2
+    },
+    {
+      "at": 400000000,
+      "part": "r4",
+      "prop": "resistance",
+      "value": 200
+    },
+    {
+      "at": 400000000,
+      "part": "pv1",
+      "prop": "irradiance",
+      "value": 620
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "v1.voltage",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [8.154069767, 7.611940299]
+    },
+    {
+      "quantity": "v1.current",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [0.2470930233, 0.6343283582]
+    },
+    {
+      "quantity": "v1.power",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [2.014813751, 4.828469592]
+    },
+    {
+      "quantity": "v1.energy",
+      "kind": "changing",
+      "times": [0, 100000000, 250000000, 390000000, 410000000, 550000000, 700000000, 800000000],
+      "values": [
+        0, 0.2014813751, 0.5037034377, 0.7857773628, 0.8542101962, 1.530195939, 2.254466378,
+        2.737313337
+      ],
+      "peak": 2.737313337
+    },
+    {
+      "quantity": "s1.voltage",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [6.886792453, 7.143198091]
+    },
+    {
+      "quantity": "s1.current",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [0.4591194969, 0.1742243437]
+    },
+    {
+      "quantity": "s1.power",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [3.161860686, 1.244518999]
+    },
+    {
+      "quantity": "s1.energy",
+      "kind": "changing",
+      "times": [0, 100000000, 250000000, 390000000, 410000000, 550000000, 700000000, 800000000],
+      "values": [
+        0, 0.3161860686, 0.7904651715, 1.233125667, 1.277189464, 1.451422124, 1.638099974,
+        1.762551874
+      ],
+      "peak": 1.762551874
+    },
+    {
+      "quantity": "b1.voltage",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [1.187068966, 1.024137931]
+    },
+    {
+      "quantity": "b1.current",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [0.2327586207, 0.4655172414]
+    },
+    {
+      "quantity": "b1.power",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [0.2763005351, 0.4767538644]
+    },
+    {
+      "quantity": "b1.energy",
+      "kind": "changing",
+      "times": [0, 100000000, 250000000, 390000000, 410000000, 550000000, 700000000, 800000000],
+      "values": [
+        0, 0.02763005351, 0.06907513377, 0.1077572087, 0.1152877527, 0.1820332937, 0.2535463734,
+        0.3012217598
+      ],
+      "peak": 0.3012217598
+    },
+    {
+      "quantity": "i1.voltage",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [2.96, 4.400149993]
+    },
+    {
+      "quantity": "i1.current",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [0.037, 0.02200074996]
+    },
+    {
+      "quantity": "i1.power",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [0.10952, 0.09680659978]
+    },
+    {
+      "quantity": "i1.energy",
+      "kind": "changing",
+      "times": [0, 100000000, 250000000, 390000000, 410000000, 550000000, 700000000, 800000000],
+      "values": [
+        0, 0.010952, 0.02738, 0.0427128, 0.044776066, 0.05832898997, 0.07284997993, 0.08253063991
+      ],
+      "peak": 0.08253063991
+    },
+    {
+      "quantity": "pv1.voltage",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [0.5683781425, 0.3533996016]
+    },
+    {
+      "quantity": "pv1.current",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [1.894593808, 1.177998672]
+    },
+    {
+      "quantity": "pv1.power",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [1.07684571, 0.4163042613]
+    },
+    {
+      "quantity": "pv1.energy",
+      "kind": "changing",
+      "times": [0, 100000000, 250000000, 390000000, 410000000, 550000000, 700000000, 800000000],
+      "values": [
+        0, 0.107684571, 0.2692114274, 0.4199698268, 0.4349013265, 0.4931839231, 0.5556295623,
+        0.5972599884
+      ],
+      "peak": 0.5972599884
+    },
+    {
+      "quantity": "b1.chargeLeft",
+      "kind": "steady",
+      "times": [100000000, 600000000],
+      "values": [7200, 7200]
+    }
+  ]
+}

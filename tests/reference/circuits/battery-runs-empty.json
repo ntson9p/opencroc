@@ -1,0 +1,115 @@
+{
+  "about": "Another supply helps to empty a battery completely. It stays empty, even when a stronger supply pushes current back.",
+  "topic": "battery",
+  "origin": {
+    "kind": "exact",
+    "how": "E = 3.3 V x min(1, 20 q / 0.06 C) with 2 V in series and 82 ohm. 5% is left after 0.8819 s and nothing after 0.9545 s. From then on E is 0 for ever: I = 2 V / 82 ohm, then (2 V - 8 V) / 82 ohm. The part until the battery is empty is repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 3.3,
+          "limitedCharge": true,
+          "charge": 0.06
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 81.97
+        }
+      },
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 2
+        }
+      },
+      {
+        "id": "s2",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 0
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["r1.b", "s2.plus"],
+      ["s2.minus", "s1.minus"],
+      ["s1.plus", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1300000000,
+      "part": "s2",
+      "prop": "voltage",
+      "value": 8
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "b1.chargeLeft",
+      "kind": "changing",
+      "times": [
+        0, 200000000, 500000000, 800000000, 870000000, 895000000, 910000000, 925000000, 940000000,
+        970000000, 1100000000, 1290000000, 1310000000, 1500000000
+      ],
+      "values": [
+        0.06, 0.04707317073, 0.02768292683, 0.008292682927, 0.003768292683, 0.002222800292,
+        0.00148626224, 0.0008839708359, 0.0003914573335, 0, 0, 0, 0, 0
+      ],
+      "peak": 0.06
+    },
+    {
+      "quantity": "b1.current",
+      "kind": "changing",
+      "times": [
+        0, 200000000, 500000000, 800000000, 870000000, 895000000, 910000000, 925000000, 940000000,
+        970000000, 1100000000, 1290000000, 1310000000, 1500000000
+      ],
+      "values": [
+        0.06463414634, 0.06463414634, 0.06463414634, 0.06463414634, 0.06463414634, 0.0542082966,
+        0.0443279081, 0.03624838926, 0.02964150082, 0.0243902439, 0.0243902439, 0.0243902439,
+        -0.07317073171, -0.07317073171
+      ],
+      "peak": 0.07317073171
+    },
+    {
+      "quantity": "b1.voltage",
+      "kind": "changing",
+      "times": [
+        0, 200000000, 500000000, 800000000, 870000000, 895000000, 910000000, 925000000, 940000000,
+        970000000, 1100000000, 1290000000, 1310000000, 1500000000
+      ],
+      "values": [
+        3.299353659, 3.299353659, 3.299353659, 3.299353659, 3.299353659, 2.444538238, 1.634445185,
+        0.9720054356, 0.4303066519, -0.000243902439, -0.000243902439, -0.000243902439,
+        0.0007317073171, 0.0007317073171
+      ],
+      "peak": 3.299353659
+    },
+    {
+      "quantity": "b1.chargeLeft",
+      "kind": "steady",
+      "times": [1100000000, 1290000000, 1310000000, 1500000000],
+      "values": [0, 0, 0, 0],
+      "scale": 0.06
+    },
+    {
+      "quantity": "b1.current",
+      "kind": "steady",
+      "times": [1100000000, 1290000000, 1310000000, 1500000000],
+      "values": [0.0243902439, 0.0243902439, -0.07317073171, -0.07317073171]
+    }
+  ]
+}

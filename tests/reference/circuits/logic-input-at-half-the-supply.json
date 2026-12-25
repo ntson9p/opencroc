@@ -1,0 +1,88 @@
+{
+  "about": "An input at exactly half the supply keeps its last value, and counts as low at the start.",
+  "topic": "logic levels",
+  "origin": {
+    "kind": "logic",
+    "how": "The rail has no internal resistance, so 2.5 V is exactly half of 5 V."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "v1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 2.5,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "not1",
+        "type": "circuit.not"
+      },
+      {
+        "id": "li1",
+        "type": "circuit.logicIndicator"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      }
+    ],
+    "connections": [
+      ["v1.out", "not1.in1"],
+      ["v1.out", "li1.in1"],
+      ["v1.out", "r1.a"],
+      ["r1.b", "gnd1.point"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 4
+    },
+    {
+      "at": 2000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 2.5
+    },
+    {
+      "at": 3000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 1
+    },
+    {
+      "at": 4000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 2.5
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "li1.lit",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000],
+      "values": [0, 1, 1, 0, 0]
+    },
+    {
+      "quantity": "not1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000],
+      "values": [1, 0, 0, 1, 1]
+    }
+  ]
+}

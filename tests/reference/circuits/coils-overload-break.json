@@ -1,0 +1,176 @@
+{
+  "about": "A bell, a loudspeaker, an electromagnet and a solenoid break from too much current.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "Each current is 9 V / R x (1 - exp(-t R/L)). With load = current / maxCurrent, 1 s dh/dt = load - h reaches 1: bl1 after 1.0847 s, ls1 after 0.7207 s, em1 after 1.4409 s, so1 after 0.8664 s. Repeated with ngspice, with the heat as the voltage of a capacitor."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 9,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "bl1",
+        "type": "circuit.bell",
+        "props": {
+          "resistance": 14,
+          "inductance": 0.35,
+          "ratedVoltage": 7.5,
+          "maxCurrent": 0.42
+        }
+      },
+      {
+        "id": "ls1",
+        "type": "circuit.loudspeaker",
+        "props": {
+          "resistance": 4.2,
+          "inductance": 0.0022,
+          "maxCurrent": 1.1
+        }
+      },
+      {
+        "id": "em1",
+        "type": "circuit.electromagnet",
+        "props": {
+          "resistance": 7.3,
+          "inductance": 0.9,
+          "turns": 820,
+          "length": 0.135,
+          "maxCurrent": 0.9
+        }
+      },
+      {
+        "id": "so1",
+        "type": "circuit.solenoid",
+        "props": {
+          "resistance": 27,
+          "inductance": 0.6,
+          "ratedVoltage": 8,
+          "delay": 0.023,
+          "maxCurrent": 0.19
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "bl1.a"],
+      ["bl1.b", "s1.minus"],
+      ["s1.plus", "ls1.a"],
+      ["ls1.b", "s1.minus"],
+      ["s1.plus", "em1.a"],
+      ["em1.b", "s1.minus"],
+      ["s1.plus", "so1.a"],
+      ["so1.b", "s1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "bl1.broken",
+      "kind": "logic",
+      "times": [100000000, 1063000000, 1106400000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "bl1.current",
+      "kind": "changing",
+      "times": [100000000, 1063000000, 1106400000, 2500000000],
+      "values": [0.6310828036, 0.6428571429, 0, 0],
+      "peak": 0.6428571429
+    },
+    {
+      "quantity": "bl1.power",
+      "kind": "changing",
+      "times": [100000000, 1063000000, 1106400000, 2500000000],
+      "values": [5.679745232, 5.785714286, 0, 0],
+      "peak": 5.785714286
+    },
+    {
+      "quantity": "bl1.loudness",
+      "kind": "changing",
+      "times": [100000000, 1063000000, 1106400000, 2500000000],
+      "values": [1.178021233, 1.2, 0, 0],
+      "peak": 1.2
+    },
+    {
+      "quantity": "ls1.broken",
+      "kind": "logic",
+      "times": [100000000, 706300000, 735100000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "ls1.current",
+      "kind": "changing",
+      "times": [100000000, 706300000, 735100000, 2500000000],
+      "values": [2.142857143, 2.142857143, 0, 0],
+      "peak": 2.142857143
+    },
+    {
+      "quantity": "ls1.power",
+      "kind": "changing",
+      "times": [100000000, 706300000, 735100000, 2500000000],
+      "values": [19.28571429, 19.28571429, 0, 0],
+      "peak": 19.28571429
+    },
+    {
+      "quantity": "em1.broken",
+      "kind": "logic",
+      "times": [100000000, 1412100000, 1469700000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "em1.current",
+      "kind": "changing",
+      "times": [100000000, 1412100000, 1469700000, 2500000000],
+      "values": [0.6850306184, 1.232863631, 0, 0],
+      "peak": 1.232876712
+    },
+    {
+      "quantity": "em1.power",
+      "kind": "changing",
+      "times": [100000000, 1412100000, 1469700000, 2500000000],
+      "values": [6.165275565, 11.09577268, 0, 0],
+      "peak": 11.09589041
+    },
+    {
+      "quantity": "em1.field",
+      "kind": "changing",
+      "times": [100000000, 1412100000, 1469700000, 2500000000],
+      "values": [0.005228774724, 0.009410332942, 0, 0],
+      "peak": 0.009410432788
+    },
+    {
+      "quantity": "so1.broken",
+      "kind": "logic",
+      "times": [100000000, 849100000, 883800000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "so1.current",
+      "kind": "changing",
+      "times": [100000000, 849100000, 883800000, 2500000000],
+      "values": [0.3296303345, 0.3333333333, 0, 0],
+      "peak": 0.3333333333
+    },
+    {
+      "quantity": "so1.power",
+      "kind": "changing",
+      "times": [100000000, 849100000, 883800000, 2500000000],
+      "values": [2.96667301, 3, 0, 0],
+      "peak": 3
+    },
+    {
+      "quantity": "so1.pulled",
+      "kind": "logic",
+      "times": [100000000, 849100000, 933800000, 2500000000],
+      "values": [1, 1, 0, 0]
+    }
+  ]
+}

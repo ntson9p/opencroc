@@ -1,0 +1,76 @@
+{
+  "about": "A slow fuse takes a while to melt when it carries more than its rated current.",
+  "topic": "fuse",
+  "origin": {
+    "kind": "exact",
+    "how": "Load = (I / 0.4 A)^2 = 2.5410 with I = 6 / 9.41, so it melts after 0.35 s x ln(x / (x - 1)) = 0.1750 s."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "fu1",
+        "type": "circuit.fuse",
+        "props": {
+          "ratedCurrent": 0.4,
+          "resistance": 0.3,
+          "meltingTime": 0.35
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 9.1
+        }
+      }
+    ],
+    "connections": [["b1.plus", "fu1.a"], ["fu1.b", "r1.a"], ["r1.b", "b1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "fu1.broken",
+      "kind": "logic",
+      "times": [20000000, 171500000, 178500000, 1000000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "fu1.current",
+      "kind": "steady",
+      "times": [20000000, 171500000],
+      "values": [0.6376195537, 0.6376195537]
+    },
+    {
+      "quantity": "fu1.current",
+      "kind": "steady",
+      "times": [178500000, 1000000000],
+      "values": [0, 0],
+      "scale": 0.6
+    },
+    {
+      "quantity": "fu1.voltage",
+      "kind": "steady",
+      "times": [20000000, 171500000],
+      "values": [0.1912858661, 0.1912858661]
+    },
+    {
+      "quantity": "fu1.power",
+      "kind": "steady",
+      "times": [20000000, 171500000],
+      "values": [0.1219676086, 0.1219676086]
+    },
+    {
+      "quantity": "fu1.power",
+      "kind": "steady",
+      "times": [178500000, 1000000000],
+      "values": [0, 0],
+      "scale": 0.1
+    }
+  ]
+}

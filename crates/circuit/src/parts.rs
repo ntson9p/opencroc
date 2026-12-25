@@ -987,10 +987,16 @@ fn exact(b: &mut Builder, name: &str, read: impl Fn(&View) -> f64 + 'static) {
 type Thresholds = (f64, f64);
 const HALF: Thresholds = (0.5, 0.5);
 
+/// Supply of the unit that will be added next.
 fn chip_supply(b: &mut Builder, vcc: Point, gnd: Point) -> ChipSupply {
+    let unit = b.net.units.len();
+    supply_for(b, vcc, gnd, Action::Power { unit })
+}
+
+fn supply_for(b: &mut Builder, vcc: Point, gnd: Point, action: Action) -> ChipSupply {
     let own = b.net.detectors.len();
     let wired = b.settings.wired;
-    let powered = b.detect(Action::Flip, move |v| {
+    let powered = b.detect(action, move |v| {
         if !wired {
             return -1.0;
         }
@@ -1065,7 +1071,7 @@ fn logic_output(b: &mut Builder, point: Point, supply: ChipSupply, mode: usize) 
 /// Input that sets the level, and clock, which sets it by time.
 fn logic_source(b: &mut Builder) -> Result<(), EngineError> {
     let [out, vcc, gnd] = b.points();
-    let supply = chip_supply(b, vcc, gnd);
+    let supply = supply_for(b, vcc, gnd, Action::Flip);
     let mode = if b.input.kind == "circuit.clock" {
         let mode = b.mode(true, Effect::Volts);
         let frequency = b.number("frequency", 1e-3, 1e6)?;
@@ -1085,7 +1091,7 @@ fn logic_source(b: &mut Builder) -> Result<(), EngineError> {
         b.following(high, Effect::Volts)
     };
     logic_output(b, out, supply, mode);
-    exact(b, "out", move |v| f64::from(v.on(mode)));
+    exact(b, "out", move |v| f64::from(v.on(mode) && supply.works(v)));
     Ok(())
 }
 

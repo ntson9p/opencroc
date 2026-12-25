@@ -305,6 +305,9 @@ pub struct Charge {
     pub capacity: f64,
     /// Flag that goes on when nothing is left.
     pub empty: usize,
+    /// Detector whose flag is on while a full battery is charged. The charge
+    /// that it cannot store is lost.
+    pub full: usize,
     pub limited: bool,
     pub memory: usize,
 }
@@ -316,6 +319,25 @@ pub mod amplifier {
     pub const LOW: u32 = 2;
     /// Gain of the ideal op-amp.
     pub const GAIN: f64 = 1e6;
+}
+
+impl Kind {
+    /// True if its equations are not straight lines, so that a solution needs
+    /// several rounds.
+    pub fn is_curved(&self) -> bool {
+        match self {
+            Self::Source { charge, .. } => charge.is_some_and(|charge| charge.limited),
+            Self::Junction { .. }
+            | Self::Bipolar { .. }
+            | Self::Mosfet { .. }
+            | Self::CurrentSource { .. }
+            | Self::Lamp { .. }
+            | Self::Motor { .. }
+            | Self::Amplifier { .. }
+            | Self::Regulator { .. } => true,
+            _ => false,
+        }
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -358,11 +380,31 @@ impl StateKind {
     }
 }
 
-/// `dz/dt = rate − decay × z`, calculated after each solution.
+/// `dz/dt = rate − decay × z`, calculated after each solution. The rate may only
+/// use currents of its own part.
 pub struct Observer {
+    pub part: usize,
     pub state: usize,
     pub rate: Reading,
     pub decay: f64,
+}
+
+/// How a part heats up when it is overloaded: `dz/dt = decay × (load − z)`. It
+/// breaks when `z` is above 1.
+pub struct Heating {
+    pub part: usize,
+    pub state: usize,
+    /// Time in which it heats up and cools down, and one divided by it.
+    pub seconds: f64,
+    pub decay: f64,
+    /// Never breaks.
+    pub protected: bool,
+}
+
+impl Heating {
+    pub fn is_idle(&self, digital: &Digital) -> bool {
+        self.protected || digital.broken[self.part] > 0
+    }
 }
 
 /// What to do when a detector fires.
@@ -374,6 +416,10 @@ pub enum Action {
     },
     /// Flips the detector's own flag, which elements read directly.
     Flip,
+    /// The same, for the supply of a chip. Without it the chip forgets.
+    Power {
+        unit: usize,
+    },
     Break {
         part: usize,
     },
@@ -408,6 +454,8 @@ pub struct Unit {
     pub inputs: Vec<usize>,
     /// Modes, lowest bit first.
     pub outputs: Vec<usize>,
+    /// Flag that says whether the supply is enough, if it is wired by hand.
+    pub powered: Option<usize>,
     pub delay: u64,
     pub result: Outputs,
     pub remember: Option<Memory>,
@@ -515,8 +563,7 @@ pub struct Network {
     pub memories: usize,
     pub waves: Vec<Wave>,
     pub observers: Vec<Observer>,
-    /// Part, state, seconds, and whether the part is protected.
-    pub overheats: Vec<(usize, usize, f64, bool)>,
+    pub heatings: Vec<Heating>,
     /// States that are averaged over each period.
     pub averages: Vec<usize>,
     pub detectors: Vec<Detector>,
@@ -548,7 +595,7 @@ impl Network {
             memories: 0,
             waves: Vec::new(),
             observers: Vec::new(),
-            overheats: Vec::new(),
+            heatings: Vec::new(),
             averages: Vec::new(),
             // The first detector and mode belong to `ALWAYS`.
             detectors: vec![Detector {
@@ -604,22 +651,6 @@ impl Network {
             }
         }
         list
-    }
-
-    pub fn is_curved(&self) -> bool {
-        self.elements.iter().any(|element| {
-            matches!(
-                element.kind,
-                Kind::Junction { .. }
-                    | Kind::Bipolar { .. }
-                    | Kind::Mosfet { .. }
-                    | Kind::CurrentSource { .. }
-                    | Kind::Lamp { .. }
-                    | Kind::Motor { .. }
-                    | Kind::Amplifier { .. }
-                    | Kind::Regulator { .. }
-            ) || matches!(element.kind, Kind::Source { charge: Some(charge), .. } if charge.limited)
-        })
     }
 
     /// Length of the averaging period in nanoseconds: one period of the slowest
@@ -813,15 +844,59 @@ fn loop_through(links: &[(usize, usize, usize)], a: usize, b: usize, closing: us
 }
 
 impl Network {
-    fn whole_elements<'a>(&'a self, digital: &'a Digital) -> impl Iterator<Item = &'a Element> {
-        let elements = self.elements.iter();
+    /// The largest load of a part, where 1 is the limit.
+    pub fn load(&self, part: usize, view: &View) -> f64 {
+        let ratings = self.parts[part].ratings.iter();
+        ratings.fold(0.0, |most, rating| most.max((rating.load)(view)))
+    }
+
+    /// Lamps, whose temperature is part of every solution.
+    pub fn lamps(&self) -> Vec<usize> {
+        let is_lamp = |index: &usize| matches!(self.elements[*index].kind, Kind::Lamp { .. });
+        (0..self.elements.len()).filter(is_lamp).collect()
+    }
+
+    /// States of all elements that store energy, apart from lamps.
+    pub fn stores(&self) -> Vec<usize> {
+        let states = |element: &Element| match element.kind {
+            Kind::Capacitor { state, .. } | Kind::Coil { state, .. } => vec![state],
+            Kind::Windings { states, .. } | Kind::Motor { states, .. } => states.to_vec(),
+            _ => Vec::new(),
+        };
+        self.elements.iter().flat_map(states).collect()
+    }
+
+    /// Other elements with something that needs time to change.
+    pub fn movers(&self) -> Vec<usize> {
+        let moves = |index: &usize| {
+            matches!(
+                self.elements[*index].kind,
+                Kind::Source {
+                    charge: Some(_),
+                    ..
+                } | Kind::Capacitor { .. }
+                    | Kind::Coil { .. }
+                    | Kind::Windings { .. }
+                    | Kind::Motor { .. }
+                    | Kind::Amplifier { .. }
+            )
+        };
+        (0..self.elements.len()).filter(moves).collect()
+    }
+
+    fn whole_elements<'a>(
+        &'a self,
+        movers: &'a [usize],
+        digital: &'a Digital,
+    ) -> impl Iterator<Item = &'a Element> {
+        let elements = movers.iter().map(|index| &self.elements[*index]);
         elements.filter(|element| digital.broken[element.part] == 0)
     }
 
     /// Energy stored in coils, capacitors and moving parts.
-    pub fn stored(&self, digital: &Digital, x: &[f64]) -> f64 {
+    pub fn stored(&self, movers: &[usize], digital: &Digital, x: &[f64]) -> f64 {
         let mut sum = 0.0;
-        for element in self.whole_elements(digital) {
+        for element in self.whole_elements(movers, digital) {
             let [a, b, ..] = element.at;
             sum += match &element.kind {
                 Kind::Capacitor { capacitance, .. } => {
@@ -857,9 +932,9 @@ impl Network {
     }
 
     /// Power that flows into these stores.
-    pub fn storing(&self, digital: &Digital, x: &[f64]) -> f64 {
+    pub fn storing(&self, movers: &[usize], digital: &Digital, x: &[f64]) -> f64 {
         let mut sum = 0.0;
-        for element in self.whole_elements(digital) {
+        for element in self.whole_elements(movers, digital) {
             let [a, b, c, d] = element.at;
             let v = x[a] - x[b];
             sum += match &element.kind {

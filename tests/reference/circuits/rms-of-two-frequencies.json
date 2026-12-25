@@ -1,0 +1,100 @@
+{
+  "about": "Two a.c. supplies of 50 Hz and 40 Hz in series. The meters use the longer period, and each period gives another value.",
+  "topic": "r.m.s. values",
+  "origin": {
+    "kind": "exact",
+    "how": "The mean of the squared sum of both voltages over 0 to 25 ms, 25 to 50 ms and so on, by numerical integration. The pattern repeats after 100 ms. The phase of the supplies does not move the periods. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "ac1",
+        "type": "circuit.acSupply",
+        "props": {
+          "rmsVoltage": 6,
+          "phase": 35
+        }
+      },
+      {
+        "id": "ac2",
+        "type": "circuit.acSupply",
+        "props": {
+          "rmsVoltage": 4,
+          "frequency": 40,
+          "phase": -80
+        }
+      },
+      {
+        "id": "wm1",
+        "type": "circuit.wattmeter"
+      },
+      {
+        "id": "am1",
+        "type": "circuit.ammeter"
+      },
+      {
+        "id": "vm1",
+        "type": "circuit.voltmeter"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 27
+        }
+      }
+    ],
+    "connections": [
+      ["ac1.plus", "am1.a"],
+      ["am1.b", "wm1.in"],
+      ["wm1.out", "r1.a"],
+      ["wm1.out", "vm1.a"],
+      ["wm1.out", "wm1.plus"],
+      ["r1.b", "vm1.b"],
+      ["r1.b", "wm1.minus"],
+      ["r1.b", "ac2.minus"],
+      ["ac2.plus", "ac1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "am1.rmsCurrent",
+      "kind": "steady",
+      "times": [
+        26000000, 37000000, 49000000, 51000000, 62000000, 74000000, 76000000, 90000000, 99000000,
+        101000000, 120000000, 130000000
+      ],
+      "values": [
+        0.1221594803, 0.1221594803, 0.1221594803, 0.2123056968, 0.2123056968, 0.2123056968,
+        0.3732340207, 0.3732340207, 0.3732340207, 0.2925024369, 0.2925024369, 0.1221594803
+      ]
+    },
+    {
+      "quantity": "vm1.rmsVoltage",
+      "kind": "steady",
+      "times": [
+        26000000, 37000000, 49000000, 51000000, 62000000, 74000000, 76000000, 90000000, 99000000,
+        101000000, 120000000, 130000000
+      ],
+      "values": [
+        3.298305969, 3.298305969, 3.298305969, 5.732253813, 5.732253813, 5.732253813, 10.07731856,
+        10.07731856, 10.07731856, 7.897565797, 7.897565797, 3.298305969
+      ]
+    },
+    {
+      "quantity": "wm1.averagePower",
+      "kind": "steady",
+      "times": [
+        26000000, 37000000, 49000000, 51000000, 62000000, 74000000, 76000000, 90000000, 99000000,
+        101000000, 120000000, 130000000
+      ],
+      "values": [
+        0.4029193432, 0.4029193432, 0.4029193432, 1.21699014, 1.21699014, 1.21699014, 3.761198123,
+        3.761198123, 3.761198123, 2.310057241, 2.310057241, 0.4029193432
+      ]
+    }
+  ]
+}

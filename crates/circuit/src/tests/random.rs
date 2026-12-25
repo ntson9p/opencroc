@@ -174,6 +174,8 @@ struct Tally {
     /// Runs that were repeated from a saved state.
     compared: u32,
     wrong: Vec<String>,
+    /// Largest error of each circuit, and its number.
+    errors_found: Vec<(f64, u64)>,
 }
 
 impl Tally {
@@ -291,7 +293,6 @@ fn random_circuits_solve_or_give_a_named_error() {
     assert!(wrong.is_empty());
 }
 
-/// What went wrong with a circuit, as a short text.
 /// Moves on by at most `steps` steps. Returns the time that was reached, or
 /// `None` if the circuit cannot go on.
 fn step(engine: &mut CircuitEngine, steps: usize) -> Option<u64> {
@@ -418,6 +419,119 @@ fn random_circuits_can_be_edited_and_saved() {
     }
     assert!(wrong.is_empty());
     assert!(u64::from(edits) > count && u64::from(compared) > count);
+}
+
+/// How many times finer the calculation is that serves as the truth.
+const FINER: f64 = 100.0;
+/// Moments that are compared.
+const MOMENTS: u64 = 200;
+const GAP: u64 = 100_000;
+/// Jumps may come this much earlier or later, in nanoseconds.
+const SHIFT: u64 = 200;
+/// Circuits that need more, such as fast oscillators, are left out.
+const MOST_STEPS: u32 = 10_000;
+
+/// Potentials and branch currents of a circuit, and the largest of each.
+struct Course {
+    /// Three for each moment: a little before, exactly then, a little after.
+    points: Vec<Vec<f64>>,
+    peaks: Vec<f64>,
+}
+
+fn course(scene: &SceneInput, finer: f64) -> Option<Course> {
+    let mut engine = CircuitEngine::load(scene).ok()?;
+    engine.simulation.tolerance /= finer;
+    let mut state = engine.base.clone();
+    let mut peaks: Vec<f64> = state.x.iter().map(|x| x.abs()).collect();
+    let mut next = engine.simulation.next(&state).ok()?;
+    let mut points = Vec::new();
+    let mut steps = 0;
+    for moment in 1..=MOMENTS {
+        for time in [moment * GAP - SHIFT, moment * GAP, moment * GAP + SHIFT] {
+            while next.time <= time {
+                state = next;
+                for (peak, x) in peaks.iter_mut().zip(&state.x) {
+                    *peak = peak.max(x.abs());
+                }
+                next = engine.simulation.next(&state).ok()?;
+                steps += 1;
+                if steps > MOST_STEPS {
+                    return None;
+                }
+            }
+            points.push(if state.time == time {
+                state.x.clone()
+            } else {
+                engine.simulation.between(&state, &next, time).x
+            });
+        }
+    }
+    Some(Course { points, peaks })
+}
+
+/// The largest error of any potential or current, as a part of its peak.
+fn largest_error(scene: &SceneInput) -> Option<f64> {
+    let [usual, fine] = [course(scene, 1.0)?, course(scene, FINER)?];
+    let is_node = CircuitEngine::load(scene).ok()?.simulation.net.is_node;
+    // A thousandth of the largest potential or current is small enough.
+    let mut least = [1e-4f64, 1e-9];
+    for (peak, is_node) in fine.peaks.iter().zip(&is_node).skip(1) {
+        let least = &mut least[usize::from(!is_node)];
+        *least = least.max(1e-3 * peak);
+    }
+    let sizes: Vec<f64> = fine
+        .peaks
+        .iter()
+        .zip(&is_node)
+        .map(|(peak, is_node)| peak.max(least[usize::from(!is_node)]))
+        .collect();
+    let mut worst = 0.0f64;
+    for (usual, fine) in usual.points.chunks(3).zip(fine.points.chunks(3)) {
+        for k in 1..is_node.len() {
+            let values = || fine.iter().map(|x| x[k]);
+            let (low, high) = (
+                values().fold(f64::INFINITY, f64::min),
+                values().fold(f64::NEG_INFINITY, f64::max),
+            );
+            let error = (low - usual[1][k]).max(usual[1][k] - high).max(0.0);
+            worst = worst.max(error / sizes[k]);
+        }
+    }
+    Some(worst)
+}
+
+/// Compares a tenth of the circuits, because this takes long.
+///
+/// Some random circuits have no exact answer: an unstable balance can tip over at
+/// any moment, and a node that only leakage holds next to a short circuit of
+/// hundreds of amperes has no certain potential.
+#[test]
+fn random_circuits_agree_with_a_much_finer_calculation() {
+    let definitions = definitions();
+    let tallies = side_by_side(|seed, tally| {
+        let scene = circuit(&mut Random(seed), &definitions);
+        if let (true, Some(error)) = (seed % 10 == 0, largest_error(&scene)) {
+            tally.errors_found.push((error, seed));
+        }
+    });
+    let mut errors: Vec<(f64, u64)> = tallies
+        .into_iter()
+        .flat_map(|tally| tally.errors_found)
+        .collect();
+    errors.sort_by(|a, b| b.0.total_cmp(&a.0));
+    let over = |limit: f64| errors.iter().filter(|(error, _)| *error > limit).count();
+    println!(
+        "{} circuits; {} with an error over 0.5% of the peak, {} over 0.1%, {} over 0.01%",
+        errors.len(),
+        over(5e-3),
+        over(1e-3),
+        over(1e-4)
+    );
+    for (error, seed) in errors.iter().take(8) {
+        println!("  circuit {seed}: {error:.1e}");
+    }
+    assert!(errors.len() >= 20);
+    assert!(over(5e-3) * 100 <= errors.len());
 }
 
 fn outcome(scene: &SceneInput) -> String {

@@ -1,0 +1,95 @@
+{
+  "about": "A motor with much friction carries too much current. It breaks, and then runs down slowly.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "Three linear equations for current, speed and heat, solved with the matrix exponential. The large current at the start counts too, so the motor breaks after 0.9624 s. Then the friction slows it down with J/b = 0.4286 s. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "m1",
+        "type": "circuit.motor",
+        "props": {
+          "resistance": 3.3,
+          "inductance": 0.002,
+          "motorConstant": 0.02,
+          "inertia": 9e-5,
+          "friction": 0.00021,
+          "maxCurrent": 0.8
+        }
+      }
+    ],
+    "connections": [["s1.plus", "m1.plus"], ["m1.minus", "s1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "m1.broken",
+      "kind": "logic",
+      "times": [100000000, 943200000, 981700000, 2000000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "m1.current",
+      "kind": "changing",
+      "times": [
+        0, 5000000, 20000000, 60000000, 150000000, 300000000, 500000000, 943200000, 981700000,
+        1100000000, 1300000000, 1600000000, 2000000000
+      ],
+      "values": [
+        0, 1.808488648, 1.773698922, 1.688642331, 1.537456098, 1.374175261, 1.258772849,
+        1.173506387, 0, 0, 0, 0, 0
+      ],
+      "peak": 1.809143205
+    },
+    {
+      "quantity": "m1.speed",
+      "kind": "changing",
+      "times": [
+        0, 5000000, 20000000, 60000000, 150000000, 300000000, 500000000, 943200000, 981700000,
+        1100000000, 1300000000, 1600000000, 2000000000
+      ],
+      "values": [
+        0, 1.762079767, 7.568367592, 21.57137747, 46.46142186, 73.34262118, 92.34151473,
+        106.3790761, 101.9256348, 77.3399116, 48.49901442, 24.08389781, 9.470769337
+      ],
+      "peak": 106.6123141
+    },
+    {
+      "quantity": "m1.power",
+      "kind": "changing",
+      "times": [
+        0, 5000000, 20000000, 60000000, 150000000, 300000000, 500000000, 943200000, 981700000,
+        1100000000, 1300000000, 1600000000, 2000000000
+      ],
+      "values": [
+        0, 10.85093189, 10.64219353, 10.13185399, 9.224736588, 8.245051567, 7.552637096,
+        7.041038322, 0, 0, 0, 0, 0
+      ],
+      "peak": 10.85485923
+    },
+    {
+      "quantity": "m1.torque",
+      "kind": "changing",
+      "times": [
+        0, 5000000, 20000000, 60000000, 150000000, 300000000, 500000000, 943200000, 981700000,
+        1100000000, 1300000000, 1600000000, 2000000000
+      ],
+      "values": [
+        0, 0.03616977296, 0.03547397844, 0.03377284663, 0.03074912196, 0.02748350522, 0.02517545699,
+        0.02347012774, 0, 0, 0, 0, 0
+      ],
+      "peak": 0.03618286411
+    }
+  ]
+}

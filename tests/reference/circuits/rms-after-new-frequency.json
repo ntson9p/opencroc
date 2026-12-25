@@ -1,0 +1,106 @@
+{
+  "about": "A supply gets another frequency. From that moment on, the meters count new periods, also in a separate circuit.",
+  "topic": "r.m.s. values",
+  "origin": {
+    "kind": "exact",
+    "how": "The mean square of 12 V x exp(-t / 56 ms) over the last complete period: 0 to 20 ms before the change, then 33 to 58 ms and 58 to 83 ms. The value of the sine wave stays 5 V / 33.011 ohm. The sine goes on from the phase that it has reached. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "ac1",
+        "type": "circuit.acSupply",
+        "props": {
+          "rmsVoltage": 5
+        }
+      },
+      {
+        "id": "am1",
+        "type": "circuit.ammeter"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 33
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "initialVoltage": 12
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 560
+        }
+      },
+      {
+        "id": "vm1",
+        "type": "circuit.voltmeter"
+      }
+    ],
+    "connections": [
+      ["ac1.plus", "am1.a"],
+      ["am1.b", "r1.a"],
+      ["r1.b", "ac1.minus"],
+      ["c1.a", "r2.a"],
+      ["c1.a", "vm1.a"],
+      ["c1.b", "r2.b"],
+      ["c1.b", "vm1.b"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 33000000,
+      "part": "ac1",
+      "prop": "frequency",
+      "value": 40
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "vm1.rmsVoltage",
+      "kind": "steady",
+      "times": [
+        21000000, 27000000, 32000000, 59000000, 70000000, 82000000, 84000000, 100000000, 107000000
+      ],
+      "values": [
+        10.14437782, 10.14437782, 10.14437782, 5.413554484, 5.413554484, 5.413554484, 3.464184761,
+        3.464184761, 3.464184761
+      ]
+    },
+    {
+      "quantity": "am1.rmsCurrent",
+      "kind": "steady",
+      "times": [
+        21000000, 27000000, 32000000, 59000000, 70000000, 82000000, 84000000, 100000000, 107000000
+      ],
+      "values": [
+        0.1514646633, 0.1514646633, 0.1514646633, 0.1514646633, 0.1514646633, 0.1514646633,
+        0.1514646633, 0.1514646633, 0.1514646633
+      ]
+    },
+    {
+      "quantity": "am1.current",
+      "kind": "changing",
+      "times": [
+        1000000, 5000000, 9000000, 14000000, 20000000, 26000000, 32000000, 34000000, 40000000,
+        46000000, 52000000, 60000000, 71000000, 83000000, 95000000, 107000000
+      ],
+      "values": [
+        0.066192485, 0.2142033811, 0.066192485, -0.2037195214, 0, 0.2037195214, -0.1259055884,
+        -0.1991612669, -0.09120336383, 0.1877078537, 0.1147759111, -0.2125143234, 0.1877078537,
+        -0.1732941755, 0.1561475447, -0.1365383738
+      ],
+      "peak": 0.2142033811
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "about": "A chip starts to work at 1.5 V and goes on down to 1 V. Its output is at 0 V while it does not work.",
+  "topic": "logic levels",
+  "origin": {
+    "kind": "exact",
+    "how": "The input is not connected, so it is low and the output is high whenever the chip works. 950/1000.01 of the supply reach the load. At 1.2 V it depends on what was before: the chip works after 1.6 V, but not at the start or after 0.9 V."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {
+      "wiredLogicSupply": true
+    },
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 1.2
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "not1",
+        "type": "circuit.not"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 950
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "not1.vcc"],
+      ["s1.minus", "not1.gnd"],
+      ["s1.minus", "r1.b"],
+      ["s1.minus", "gnd1.point"],
+      ["not1.out", "r1.a"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 1.6
+    },
+    {
+      "at": 2000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 1.2
+    },
+    {
+      "at": 3000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 1.05
+    },
+    {
+      "at": 4000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0.9
+    },
+    {
+      "at": 5000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 1.2
+    },
+    {
+      "at": 6000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 1.4
+    },
+    {
+      "at": 7000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 1.7
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "not1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000],
+      "values": [0, 1, 1, 1, 0, 0, 0, 1]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [1500000, 2500000, 3500000, 7500000],
+      "values": [1.5199848, 1.1399886, 0.9974900251, 1.61498385]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [500000, 4500000, 5500000, 6500000],
+      "values": [0, 0, 0, 0],
+      "scale": 1
+    }
+  ]
+}

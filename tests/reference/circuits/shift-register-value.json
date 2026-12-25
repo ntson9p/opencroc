@@ -1,0 +1,261 @@
+{
+  "about": "The number in a shift register while a pattern of bits moves through it. The first output is the lowest bit.",
+  "topic": "shift register",
+  "origin": {
+    "kind": "logic",
+    "how": "Each rising edge doubles the number, adds the new bit and drops what goes beyond 255."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "i1",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "i2",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "i3",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "sr1",
+        "type": "circuit.shiftRegister"
+      }
+    ],
+    "connections": [["i1.out", "sr1.data"], ["i2.out", "sr1.clock"], ["i3.out", "sr1.reset"]]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 2000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 3000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 4000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 5000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 5000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 6000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 7000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 7000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 8000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 9000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 9000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 10000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 11000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 12000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 13000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 14000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 15000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 15000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 16000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 17000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 18000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 19000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 19000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 20000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 21000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 21000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 22000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 23000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 24000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 24000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 25000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "sr1.value",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000, 14500000, 15500000, 16500000, 17500000, 18500000,
+        19500000, 20500000, 21500000, 22500000, 23500000, 24500000, 25500000
+      ],
+      "values": [
+        0, 0, 1, 1, 3, 3, 6, 6, 13, 13, 26, 26, 52, 52, 104, 104, 209, 209, 163, 163, 70, 70, 141,
+        0, 0, 1
+      ]
+    },
+    {
+      "quantity": "sr1.q0",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000, 14500000, 15500000, 16500000, 17500000, 18500000,
+        19500000, 20500000, 21500000, 22500000, 23500000, 24500000, 25500000
+      ],
+      "values": [0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1]
+    },
+    {
+      "quantity": "sr1.q7",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000, 14500000, 15500000, 16500000, 17500000, 18500000,
+        19500000, 20500000, 21500000, 22500000, 23500000, 24500000, 25500000
+      ],
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0]
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
 import { loadEngines } from "../../packages/engine-client/src/node.ts";
-import { expect, test } from "./helpers.ts";
+import { hashBits, replays } from "../replay.ts";
+import { expect, test, workerFile } from "./helpers.ts";
 
 interface Reply {
   readonly output?: unknown;
@@ -9,29 +10,33 @@ interface Reply {
 }
 
 /** Talks to the very worker file that the app uses. */
-async function ask(page: Page, ...requests: { name: string; input: object }[]): Promise<Reply[]> {
-  return page.evaluate(async (list) => {
-    const files = performance.getEntriesByType("resource").map(({ name }) => name);
-    const file = files.find((name) => /\/worker-[^/]+\.js$/.test(name));
-    if (!file) throw new Error("The worker was not found.");
-    const worker = new Worker(file, { type: "module" });
-    const replies: Reply[] = [];
-    for (const [id, request] of list.entries()) {
-      const reply = new Promise<MessageEvent>((resolve, reject) => {
-        worker.onmessage = resolve;
-        worker.onerror = reject;
-      });
-      worker.postMessage({ id, ...request });
-      const { data } = await reply;
-      if (data.output?.values) {
-        // Bits, not decimals, so that nothing is rounded on the way.
-        data.output.values = [...new BigUint64Array(data.output.values.buffer)].map(String);
+async function ask(
+  page: Page,
+  ...requests: { readonly name: string; readonly input: object }[]
+): Promise<Reply[]> {
+  const file = await workerFile(page);
+  return page.evaluate(
+    async ([file, list]) => {
+      const worker = new Worker(file, { type: "module" });
+      const replies: Reply[] = [];
+      for (const [id, request] of list.entries()) {
+        const reply = new Promise<MessageEvent>((resolve, reject) => {
+          worker.onmessage = resolve;
+          worker.onerror = reject;
+        });
+        worker.postMessage({ id, ...request });
+        const { data } = await reply;
+        if (data.output?.values) {
+          // Bits, not decimals, so that nothing is rounded on the way.
+          data.output.values = [...new BigUint64Array(data.output.values.buffer)].map(String);
+        }
+        replies.push(data);
       }
-      replies.push(data);
-    }
-    worker.terminate();
-    return replies;
-  }, requests);
+      worker.terminate();
+      return replies;
+    },
+    [file, requests] as const,
+  );
 }
 
 test("this browser gives exactly the recorded results", async ({ page }) => {
@@ -41,6 +46,27 @@ test("this browser gives exactly the recorded results", async ({ page }) => {
   const { hashes } = JSON.parse(readFileSync(path, "utf8"));
   const [reply] = await ask(page, { name: "selftest", input: {} });
   expect(reply?.output).toEqual(hashes);
+});
+
+test("all reference circuits give exactly the recorded results", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Run" })).toBeEnabled();
+  const all = replays();
+  const replies = await ask(page, ...all.flatMap(({ requests }) => requests));
+  let first = 0;
+  const hashes = all.map(({ circuit, requests, compared }) => {
+    const own = replies.slice(first, first + requests.length);
+    first += requests.length;
+    const values = compared.flatMap((index) => {
+      const { output, error } = own[index] ?? {};
+      expect(error, circuit).toBeUndefined();
+      return (output as { values: string[] }).values;
+    });
+    return [circuit, hashBits(values.map(BigInt))];
+  });
+  expect(Object.fromEntries(hashes)).toEqual(
+    Object.fromEntries(all.map(({ circuit, recorded }) => [circuit, recorded])),
+  );
 });
 
 test("a running scene gives the same bits here and in Node.js", async ({ page }) => {

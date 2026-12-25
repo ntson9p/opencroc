@@ -1,0 +1,85 @@
+{
+  "about": "Both halves of a potentiometer together take too much power, although neither would alone.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "The halves take 0.7576 W and 0.2839 W, together 1.3526 times the rating of 0.77 W, so it breaks after 1 s x ln(x / (x - 1)) = 1.3444 s. Then none of its three points conducts."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 20,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "p1",
+        "type": "circuit.potentiometer",
+        "props": {
+          "resistance": 470,
+          "position": 0.3,
+          "maxPower": 0.77
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 220
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "p1.a"],
+      ["p1.wiper", "r1.a"],
+      ["r1.b", "p1.b"],
+      ["r1.b", "s1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "p1.broken",
+      "kind": "logic",
+      "times": [100000000, 1317500000, 1371300000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "p1.power",
+      "kind": "steady",
+      "times": [100000000, 1317500000],
+      "values": [1.041526162, 1.041526162]
+    },
+    {
+      "quantity": "p1.current",
+      "kind": "steady",
+      "times": [100000000, 1317500000],
+      "values": [0.07330311305, 0.07330311305]
+    },
+    {
+      "quantity": "p1.current",
+      "kind": "steady",
+      "times": [1371300000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.07
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [100000000, 1317500000],
+      "values": [0.04392845937, 0.04392845937]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [1371300000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.05
+    }
+  ]
+}

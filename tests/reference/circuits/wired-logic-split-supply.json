@@ -1,0 +1,107 @@
+{
+  "about": "Chips between +6 V and -4 V: a low output is at -4 V, not at 0 V.",
+  "topic": "logic levels",
+  "origin": {
+    "kind": "exact",
+    "how": "An output is joined to the plus or the minus point of its chip by 50 ohm, so 2200/2250 or 1500/1550 of 6 V or -4 V lie across the loads."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {
+      "wiredLogicSupply": true
+    },
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "b2",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 4
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "i1",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "not1",
+        "type": "circuit.not"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 2200
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1500
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "i1.vcc"],
+      ["b1.plus", "not1.vcc"],
+      ["b1.minus", "b2.plus"],
+      ["b1.minus", "gnd1.point"],
+      ["b1.minus", "r1.b"],
+      ["b1.minus", "r2.b"],
+      ["b2.minus", "i1.gnd"],
+      ["b2.minus", "not1.gnd"],
+      ["i1.out", "not1.in1"],
+      ["i1.out", "r1.a"],
+      ["not1.out", "r2.a"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "i1.out",
+      "kind": "logic",
+      "times": [500000, 1500000],
+      "values": [0, 1]
+    },
+    {
+      "quantity": "not1.out",
+      "kind": "logic",
+      "times": [500000, 1500000],
+      "values": [1, 0]
+    },
+    {
+      "quantity": "i1.outPotential",
+      "kind": "steady",
+      "times": [500000, 1500000],
+      "values": [-3.911093728, 5.866640593]
+    },
+    {
+      "quantity": "not1.outPotential",
+      "kind": "steady",
+      "times": [500000, 1500000],
+      "values": [5.806414152, -3.870942768]
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [500000, 1500000],
+      "values": [0.003870942768, -0.002580628512]
+    }
+  ]
+}

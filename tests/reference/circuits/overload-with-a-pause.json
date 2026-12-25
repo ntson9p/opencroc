@@ -1,0 +1,79 @@
+{
+  "about": "A resistor cools during a pause, but not completely, so the second overload breaks it sooner than the first would have.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "1 s dh/dt = load - h with a load of 2.1125, then 0, then 2.1125 again. After the pause the heat is 0.4201, so the resistor breaks 0.4195 s later."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 13,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "maxPower": 0.8
+        }
+      }
+    ],
+    "connections": [["s1.plus", "r1.a"], ["r1.b", "s1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 450000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0
+    },
+    {
+      "at": 1050000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 13
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "r1.broken",
+      "kind": "logic",
+      "times": [200000000, 440000000, 700000000, 1041000000, 1461000000, 1478000000, 2000000000],
+      "values": [0, 0, 0, 0, 0, 1, 1]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [200000000, 440000000, 1461000000],
+      "values": [0.13, 0.13, 0.13]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [700000000, 1041000000, 1478000000, 2000000000],
+      "values": [0, 0, 0, 0],
+      "scale": 0.13
+    },
+    {
+      "quantity": "s1.voltage",
+      "kind": "steady",
+      "times": [200000000, 440000000, 1461000000, 1478000000, 2000000000],
+      "values": [13, 13, 13, 13, 13]
+    },
+    {
+      "quantity": "s1.voltage",
+      "kind": "steady",
+      "times": [700000000, 1041000000],
+      "values": [0, 0],
+      "scale": 13
+    }
+  ]
+}

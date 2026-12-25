@@ -1,0 +1,247 @@
+{
+  "about": "Diodes and LEDs break from too much current or too much reverse voltage.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "Forwards, the current follows from Lambert's W function; in reverse the whole 10 V lie across the part. With load = value / rating they break after 1 s x ln(x / (x - 1)): d1 after 1.1028 s, d2 after 1.4215 s, d3 after 1.6691 s, d4 after 1.0217 s, d5 after 1.6607 s. The forward branches are repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 10,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 20
+        }
+      },
+      {
+        "id": "d1",
+        "type": "circuit.diode",
+        "props": {
+          "forwardVoltage": 0.62,
+          "maxCurrent": 0.31
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 30
+        }
+      },
+      {
+        "id": "d2",
+        "type": "circuit.schottkyDiode",
+        "props": {
+          "forwardVoltage": 0.42,
+          "maxCurrent": 0.24
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 470
+        }
+      },
+      {
+        "id": "d3",
+        "type": "circuit.led",
+        "props": {
+          "forwardVoltage": 1.9,
+          "maxCurrent": 0.014
+        }
+      },
+      {
+        "id": "r4",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "d4",
+        "type": "circuit.diode",
+        "props": {
+          "maxReverseVoltage": 6.4
+        }
+      },
+      {
+        "id": "r5",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 2200
+        }
+      },
+      {
+        "id": "d5",
+        "type": "circuit.led",
+        "props": {
+          "colour": "green",
+          "maxReverseVoltage": 8.1
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "r1.a"],
+      ["r1.b", "d1.anode"],
+      ["d1.cathode", "s1.minus"],
+      ["s1.plus", "r2.a"],
+      ["r2.b", "d2.anode"],
+      ["d2.cathode", "s1.minus"],
+      ["s1.plus", "r3.a"],
+      ["r3.b", "d3.anode"],
+      ["d3.cathode", "s1.minus"],
+      ["s1.plus", "r4.a"],
+      ["r4.b", "d4.cathode"],
+      ["d4.anode", "s1.minus"],
+      ["s1.plus", "r5.a"],
+      ["r5.b", "d5.cathode"],
+      ["d5.anode", "s1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "d1.broken",
+      "kind": "logic",
+      "times": [100000000, 1080700000, 1124800000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [100000000, 1080700000],
+      "values": [0.4640373227, 0.4640373227]
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [1124800000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.4640373227
+    },
+    {
+      "quantity": "d1.voltage",
+      "kind": "steady",
+      "times": [100000000, 1080700000],
+      "values": [0.7192535461, 0.7192535461]
+    },
+    {
+      "quantity": "d1.power",
+      "kind": "steady",
+      "times": [100000000, 1080700000],
+      "values": [0.3337604899, 0.3337604899]
+    },
+    {
+      "quantity": "d2.broken",
+      "kind": "logic",
+      "times": [100000000, 1393000000, 1449900000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "d2.current",
+      "kind": "steady",
+      "times": [100000000, 1393000000],
+      "values": [0.3163551765, 0.3163551765]
+    },
+    {
+      "quantity": "d2.current",
+      "kind": "steady",
+      "times": [1449900000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.3163551765
+    },
+    {
+      "quantity": "d2.voltage",
+      "kind": "steady",
+      "times": [100000000, 1393000000],
+      "values": [0.5093447057, 0.5093447057]
+    },
+    {
+      "quantity": "d2.power",
+      "kind": "steady",
+      "times": [100000000, 1393000000],
+      "values": [0.1611338342, 0.1611338342]
+    },
+    {
+      "quantity": "d3.broken",
+      "kind": "logic",
+      "times": [100000000, 1635700000, 1702500000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "d3.current",
+      "kind": "steady",
+      "times": [100000000, 1635700000],
+      "values": [0.01725032111, 0.01725032111]
+    },
+    {
+      "quantity": "d3.current",
+      "kind": "steady",
+      "times": [1702500000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.01725032111
+    },
+    {
+      "quantity": "d3.voltage",
+      "kind": "steady",
+      "times": [100000000, 1635700000],
+      "values": [1.892349077, 1.892349077]
+    },
+    {
+      "quantity": "d3.power",
+      "kind": "steady",
+      "times": [100000000, 1635700000],
+      "values": [0.03264362923, 0.03264362923]
+    },
+    {
+      "quantity": "d4.broken",
+      "kind": "logic",
+      "times": [100000000, 1001200000, 1042100000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "d4.voltage",
+      "kind": "steady",
+      "times": [100000000, 1001200000],
+      "values": [-10, -10]
+    },
+    {
+      "quantity": "d4.current",
+      "kind": "steady",
+      "times": [100000000, 1001200000, 1042100000, 2500000000],
+      "values": [0, 0, 0, 0],
+      "scale": 0.01
+    },
+    {
+      "quantity": "d5.broken",
+      "kind": "logic",
+      "times": [100000000, 1627500000, 1693900000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "d5.voltage",
+      "kind": "steady",
+      "times": [100000000, 1627500000],
+      "values": [-10, -10]
+    },
+    {
+      "quantity": "d5.current",
+      "kind": "steady",
+      "times": [100000000, 1627500000, 1693900000, 2500000000],
+      "values": [0, 0, 0, 0],
+      "scale": 0.01
+    }
+  ]
+}

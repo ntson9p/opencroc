@@ -1,0 +1,28 @@
+name: Nightly
+
+# Too slow for every change: many random circuits.
+on:
+  schedule:
+    - cron: "23 18 * * *"
+  workflow_dispatch:
+    inputs:
+      circuits:
+        description: How many random circuits
+        default: "10000"
+      first:
+        description: Number of the first one
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  random-circuits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - run: cargo test --profile checked -p lab-circuit random -- --nocapture
+        env:
+          RANDOM_CIRCUITS: ${{ inputs.circuits || '10000' }}
+          FIRST: ${{ inputs.first || '0' }}

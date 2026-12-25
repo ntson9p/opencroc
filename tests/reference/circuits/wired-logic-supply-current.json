@@ -1,0 +1,160 @@
+{
+  "about": "The current that chips take from a supply wired by hand: 1 megohm in each chip, and the current of their outputs.",
+  "topic": "logic levels",
+  "origin": {
+    "kind": "exact",
+    "how": "Each chip takes 12 V / 1 Mohm. The AND gate sends 12 V / 1000 ohm from its plus point to its load, and the inverter lets 12 V / 2000 ohm from the other resistor flow to its minus point. When the input is low, no output carries a current."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {
+      "wiredLogicSupply": true
+    },
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 12,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "i1",
+        "type": "circuit.logicInput",
+        "props": {
+          "high": true
+        }
+      },
+      {
+        "id": "and1",
+        "type": "circuit.and"
+      },
+      {
+        "id": "not1",
+        "type": "circuit.not"
+      },
+      {
+        "id": "li1",
+        "type": "circuit.logicIndicator"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 950
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1950
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "i1.vcc"],
+      ["s1.plus", "and1.vcc"],
+      ["s1.plus", "not1.vcc"],
+      ["s1.plus", "li1.vcc"],
+      ["s1.plus", "r2.a"],
+      ["s1.minus", "i1.gnd"],
+      ["s1.minus", "and1.gnd"],
+      ["s1.minus", "not1.gnd"],
+      ["s1.minus", "li1.gnd"],
+      ["s1.minus", "r1.b"],
+      ["i1.out", "and1.in1"],
+      ["i1.out", "and1.in2"],
+      ["i1.out", "not1.in1"],
+      ["i1.out", "li1.in1"],
+      ["and1.out", "r1.a"],
+      ["r2.b", "not1.out"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "s1.current",
+      "kind": "steady",
+      "times": [500000, 1500000],
+      "values": [0.018048, 4.8e-5]
+    },
+    {
+      "quantity": "i1.vccCurrent",
+      "kind": "steady",
+      "times": [500000, 1500000],
+      "values": [1.2e-5, 1.2e-5]
+    },
+    {
+      "quantity": "li1.vccCurrent",
+      "kind": "steady",
+      "times": [500000, 1500000],
+      "values": [1.2e-5, 1.2e-5]
+    },
+    {
+      "quantity": "and1.vccCurrent",
+      "kind": "steady",
+      "times": [500000, 1500000],
+      "values": [0.012012, 1.2e-5]
+    },
+    {
+      "quantity": "and1.gndCurrent",
+      "kind": "steady",
+      "times": [500000, 1500000],
+      "values": [-1.2e-5, -1.2e-5]
+    },
+    {
+      "quantity": "not1.vccCurrent",
+      "kind": "steady",
+      "times": [500000, 1500000],
+      "values": [1.2e-5, 1.2e-5]
+    },
+    {
+      "quantity": "not1.gndCurrent",
+      "kind": "steady",
+      "times": [500000, 1500000],
+      "values": [-0.006012, -1.2e-5]
+    },
+    {
+      "quantity": "and1.outCurrent",
+      "kind": "steady",
+      "times": [500000],
+      "values": [-0.012]
+    },
+    {
+      "quantity": "and1.outCurrent",
+      "kind": "steady",
+      "times": [1500000],
+      "values": [0],
+      "scale": 0.01
+    },
+    {
+      "quantity": "not1.outCurrent",
+      "kind": "steady",
+      "times": [500000],
+      "values": [0.006]
+    },
+    {
+      "quantity": "not1.outCurrent",
+      "kind": "steady",
+      "times": [1500000],
+      "values": [0],
+      "scale": 0.01
+    },
+    {
+      "quantity": "li1.lit",
+      "kind": "logic",
+      "times": [500000, 1500000],
+      "values": [1, 0]
+    }
+  ]
+}

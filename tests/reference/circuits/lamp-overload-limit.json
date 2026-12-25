@@ -1,0 +1,73 @@
+{
+  "about": "A 12 V lamp that stands only 1.25 times its rated power burns out on 17 V.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "numeric",
+    "how": "The heat equation of the lamp together with 1 s dh/dt = power / (1.25 x 5 W) - h, solved with the Radau method. It burns out after 1.2795 s. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 17,
+          "internalResistance": 0.05
+        }
+      },
+      {
+        "id": "l1",
+        "type": "circuit.lamp",
+        "props": {
+          "ratedVoltage": 12,
+          "ratedPower": 5,
+          "heatingTime": 0.12,
+          "maxOverload": 1.25
+        }
+      }
+    ],
+    "connections": [["s1.plus", "l1.a"], ["l1.b", "s1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "l1.broken",
+      "kind": "logic",
+      "times": [100000000, 1253900000, 1305100000, 2000000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "l1.current",
+      "kind": "steady",
+      "times": [500000000, 1253900000],
+      "values": [0.5022283378, 0.5022283378]
+    },
+    {
+      "quantity": "l1.current",
+      "kind": "steady",
+      "times": [1305100000, 2000000000],
+      "values": [0, 0],
+      "scale": 0.5
+    },
+    {
+      "quantity": "l1.temperature",
+      "kind": "steady",
+      "times": [500000000, 1253900000],
+      "values": [3085.257783, 3085.257783]
+    },
+    {
+      "quantity": "l1.power",
+      "kind": "steady",
+      "times": [500000000, 1253900000],
+      "values": [8.525270078, 8.525270078]
+    },
+    {
+      "quantity": "l1.brightness",
+      "kind": "steady",
+      "times": [500000000, 1253900000],
+      "values": [1.705054016, 1.705054016]
+    }
+  ]
+}

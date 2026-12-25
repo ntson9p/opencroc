@@ -1,0 +1,156 @@
+{
+  "about": "With positive feedback, two outputs are possible at the start. The op-amp then starts at its negative rail, if it can.",
+  "topic": "op-amp with positive feedback",
+  "origin": {
+    "kind": "exact",
+    "how": "The input is multiplied by 33/43 and the output by 10/43. At 1.5 V both rails would hold themselves, so the first op-amp starts at -7 V. At 3.4 V only 9 V is possible for the second one. Afterwards the output stays until the input passes 2.12 V or -2.73 V."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "v1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 1.5
+        }
+      },
+      {
+        "id": "v2",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 3.4
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "u1",
+        "type": "circuit.opAmpIdeal",
+        "props": {
+          "positiveRail": 9,
+          "negativeRail": -7
+        }
+      },
+      {
+        "id": "ra1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "rb1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 33000
+        }
+      },
+      {
+        "id": "u2",
+        "type": "circuit.opAmpIdeal",
+        "props": {
+          "positiveRail": 9,
+          "negativeRail": -7
+        }
+      },
+      {
+        "id": "ra2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "rb2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 33000
+        }
+      }
+    ],
+    "connections": [
+      ["v1.out", "ra1.a"],
+      ["ra1.b", "rb1.a"],
+      ["ra1.b", "u1.inPlus"],
+      ["rb1.b", "u1.out"],
+      ["u1.inMinus", "gnd1.point"],
+      ["v2.out", "ra2.a"],
+      ["ra2.b", "rb2.a"],
+      ["ra2.b", "u2.inPlus"],
+      ["rb2.b", "u2.out"],
+      ["u2.inMinus", "gnd1.point"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 1.9
+    },
+    {
+      "at": 20000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 2.3
+    },
+    {
+      "at": 30000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 0
+    },
+    {
+      "at": 40000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": -2.5
+    },
+    {
+      "at": 50000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": -3
+    },
+    {
+      "at": 60000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 0
+    },
+    {
+      "at": 70000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 2
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [0, 5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000, 75000000],
+      "values": [-7, -7, -7, 9, 9, 9, -7, -7, -7]
+    },
+    {
+      "quantity": "u1.inputDifference",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000, 75000000],
+      "values": [
+        -0.476744186, -0.1697674419, 3.858139535, 2.093023256, 0.1744186047, -3.930232558,
+        -1.627906977, -0.09302325581
+      ]
+    },
+    {
+      "quantity": "u2.outputVoltage",
+      "kind": "steady",
+      "times": [0, 5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000, 75000000],
+      "values": [9, 9, 9, 9, 9, 9, 9, 9, 9]
+    }
+  ]
+}

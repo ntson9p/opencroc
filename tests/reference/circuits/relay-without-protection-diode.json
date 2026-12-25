@@ -1,0 +1,152 @@
+{
+  "about": "A switch cuts off the coil of a relay. Its current is gone at once, and the contacts move back after exactly the delay.",
+  "topic": "relay",
+  "origin": {
+    "kind": "exact",
+    "how": "The coil passes 75% of its rated current 6.819 ms after the switch closes. When the switch opens, the coil has no other path, so its current is 0 at once and the armature lets go. The contacts follow each change 13 ms later. When the switch closes again, the current starts from 0."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 22
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch"
+      },
+      {
+        "id": "re1",
+        "type": "circuit.relayDpdt",
+        "props": {
+          "ratedVoltage": 24,
+          "coilResistance": 350,
+          "coilInductance": 1.4,
+          "delay": 0.013
+        }
+      },
+      {
+        "id": "b2",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 4.5
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 68
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 91
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "sw1.a"],
+      ["sw1.b", "re1.coilA"],
+      ["re1.coilB", "b1.minus"],
+      ["b2.plus", "re1.common1"],
+      ["b2.plus", "re1.common2"],
+      ["re1.a1", "r1.a"],
+      ["re1.b2", "r2.a"],
+      ["r1.b", "r2.b"],
+      ["r1.b", "b2.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 60000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    },
+    {
+      "at": 100000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "re1.attracted",
+      "kind": "logic",
+      "times": [
+        5000000, 16300000, 17300000, 29500000, 30200000, 59000000, 60500000, 72700000, 73300000,
+        99000000, 106300000, 107300000, 119500000, 120200000, 150000000
+      ],
+      "values": [0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [30200000, 59000000, 60500000, 72700000, 120200000, 150000000],
+      "values": [0.0661657673, 0.0661657673, 0.0661657673, 0.0661657673, 0.0661657673, 0.0661657673]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [
+        5000000, 16300000, 17300000, 29500000, 73300000, 99000000, 106300000, 107300000, 119500000
+      ],
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "scale": 0.06
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [
+        5000000, 16300000, 17300000, 29500000, 73300000, 99000000, 106300000, 107300000, 119500000
+      ],
+      "values": [
+        0.04944457263, 0.04944457263, 0.04944457263, 0.04944457263, 0.04944457263, 0.04944457263,
+        0.04944457263, 0.04944457263, 0.04944457263
+      ]
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [30200000, 59000000, 60500000, 72700000, 120200000, 150000000],
+      "values": [0, 0, 0, 0, 0, 0],
+      "scale": 0.05
+    },
+    {
+      "quantity": "re1.coilCurrent",
+      "kind": "changing",
+      "times": [
+        5000000, 10500000, 12000000, 15000000, 20000000, 30000000, 59000000, 60100000, 61000000,
+        80000000, 99000000, 101000000, 103000000, 108000000, 120000000, 150000000
+      ],
+      "values": [
+        0, 0.007385894775, 0.02473218033, 0.04484756789, 0.05769610645, 0.06243171917,
+        0.06285486676, 0, 0, 0, 0, 0.01390389843, 0.0331651885, 0.0543491802, 0.06243171917,
+        0.06285493326
+      ],
+      "peak": 0.06285516741
+    },
+    {
+      "quantity": "re1.coilVoltage",
+      "kind": "steady",
+      "times": [20000000, 50000000, 120000000],
+      "values": [21.99936534, 21.99930862, 21.99931325]
+    }
+  ]
+}

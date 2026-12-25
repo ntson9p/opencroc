@@ -1,8 +1,9 @@
 //! Tools with which `parts` describes each part.
 
 use crate::network::{
-    Action, Detector, Effect, Element, Kind, Level, Memory, Network, Observer, Outputs, Part,
-    Point, Quantity, Rating, Reading, Reference, StateKind, Unit, View, Wave, ALWAYS, HIDDEN, ZERO,
+    Action, Detector, Effect, Element, Heating, Kind, Level, Memory, Network, Observer, Outputs,
+    Part, Point, Quantity, Rating, Reading, Reference, StateKind, Unit, View, Wave, ALWAYS, HIDDEN,
+    ZERO,
 };
 use lab_engine::{EngineError, ErrorCode, Grade, PartInput, SceneInput, Value};
 
@@ -247,19 +248,7 @@ impl Builder<'_> {
     ) -> usize {
         let state = self.state(StateKind::Coulombs, capacity);
         let empty = self.mode(false, Effect::Volts);
-        let kind = Kind::Source {
-            current: self.unknown(false),
-            resistance,
-            level: Level::Constant(volts),
-            charge: Some(crate::network::Charge {
-                state,
-                capacity,
-                empty,
-                limited,
-                memory: self.memory(1),
-            }),
-        };
-        self.element(kind, [plus, minus]);
+        let current = self.unknown(false);
         self.detect(Action::Switch { mode: empty }, move |v| {
             if v.on(empty) || !limited {
                 -1.0
@@ -267,6 +256,30 @@ impl Builder<'_> {
                 1e-9 * capacity - v.z[state]
             }
         });
+        let full = self.net.detectors.len();
+        self.detect(Action::Flip, move |v| {
+            if v.senses(full) {
+                v.x[current] - NO_CURRENT
+            } else if limited && v.x[current] < -NO_CURRENT {
+                v.z[state] - capacity
+            } else {
+                -1.0
+            }
+        });
+        let kind = Kind::Source {
+            current,
+            resistance,
+            level: Level::Constant(volts),
+            charge: Some(crate::network::Charge {
+                state,
+                capacity,
+                empty,
+                full,
+                limited,
+                memory: self.memory(1),
+            }),
+        };
+        self.element(kind, [plus, minus]);
         state
     }
 
@@ -577,7 +590,9 @@ impl Builder<'_> {
     }
 
     pub fn observe(&mut self, state: usize, decay: f64, rate: impl Fn(&View) -> f64 + 'static) {
+        let part = self.index;
         self.net.observers.push(Observer {
+            part,
             state,
             rate: Box::new(rate),
             decay,
@@ -639,7 +654,13 @@ impl Builder<'_> {
         let part = self.index;
         let state = self.state(StateKind::Overheating, 0.0);
         self.part().overheating = Some(state);
-        self.net.overheats.push((part, state, seconds, protected));
+        self.net.heatings.push(Heating {
+            part,
+            state,
+            seconds,
+            decay: 1.0 / seconds,
+            protected,
+        });
         self.quantity(
             "broken",
             "",
@@ -694,16 +715,21 @@ impl Builder<'_> {
         remember: Option<Memory>,
         result: Outputs,
     ) -> usize {
+        let unit = self.net.units.len();
+        let supply = |detector: &Detector| detector.action == Action::Power { unit };
+        let powered = self.net.detectors.iter().rposition(supply);
+        let powered = powered.filter(|_| self.settings.wired);
         self.net.units.push(Unit {
             inputs,
             outputs,
+            powered,
             delay: ((delay * 1e9 + 0.5) as u64).max(1),
             result,
             remember,
             settles,
             at_start: None,
         });
-        self.net.units.len() - 1
+        unit
     }
 
     pub fn starts_with(&mut self, unit: usize, input: impl Fn(&View) -> f64 + 'static) {
@@ -713,5 +739,7 @@ impl Builder<'_> {
 }
 
 pub const KIRCHHOFF: &str = "Kirchhoff's laws with the equations of each part";
+/// Current of a battery that counts as none.
+const NO_CURRENT: f64 = 1e-9;
 /// Slightly above 1, so that a part exactly at its limit lasts for ever.
 const BREAKS: f64 = 1.0 + 1e-6;

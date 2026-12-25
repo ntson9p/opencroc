@@ -1,0 +1,309 @@
+{
+  "about": "Two NPN and two PNP transistors break, from too much current or from too much power.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "numeric",
+    "how": "Two node equations for each transistor with the Ebers-Moll model, solved with Newton's method. The load is the larger one of current / maxCurrent and power / maxPower: q1 after 1.4276 s, q2 after 0.9221 s, q3 after 1.2634 s, q4 after 1.3240 s. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 12,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.npn",
+        "props": {
+          "gain": 220,
+          "maxCurrent": 0.04
+        }
+      },
+      {
+        "id": "rb1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 47000
+        }
+      },
+      {
+        "id": "rc1",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "q2",
+        "type": "circuit.npn",
+        "props": {
+          "gain": 160,
+          "maxCurrent": 0.05,
+          "maxPower": 0.31
+        }
+      },
+      {
+        "id": "rb2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 33000
+        }
+      },
+      {
+        "id": "rc2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 47
+        }
+      },
+      {
+        "id": "q3",
+        "type": "circuit.pnp",
+        "props": {
+          "gain": 90,
+          "maxCurrent": 0.033
+        }
+      },
+      {
+        "id": "rb3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 22000
+        }
+      },
+      {
+        "id": "rc3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 82
+        }
+      },
+      {
+        "id": "q4",
+        "type": "circuit.pnp",
+        "props": {
+          "gain": 130,
+          "maxPower": 0.12
+        }
+      },
+      {
+        "id": "rb4",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 56000
+        }
+      },
+      {
+        "id": "rc4",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 220
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "rb1.a"],
+      ["s1.plus", "rc1.a"],
+      ["rb1.b", "q1.base"],
+      ["rc1.b", "q1.collector"],
+      ["q1.emitter", "s1.minus"],
+      ["s1.plus", "rb2.a"],
+      ["s1.plus", "rc2.a"],
+      ["rb2.b", "q2.base"],
+      ["rc2.b", "q2.collector"],
+      ["q2.emitter", "s1.minus"],
+      ["s1.minus", "rb3.a"],
+      ["s1.minus", "rc3.a"],
+      ["rb3.b", "q3.base"],
+      ["rc3.b", "q3.collector"],
+      ["q3.emitter", "s1.plus"],
+      ["s1.minus", "rb4.a"],
+      ["s1.minus", "rc4.a"],
+      ["rb4.b", "q4.base"],
+      ["rc4.b", "q4.collector"],
+      ["q4.emitter", "s1.plus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "q1.broken",
+      "kind": "logic",
+      "times": [100000000, 1399000000, 1456100000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [100000000, 1399000000],
+      "values": [0.05262388196, 0.05262388196]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [1456100000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.05262388196
+    },
+    {
+      "quantity": "q1.baseCurrent",
+      "kind": "steady",
+      "times": [100000000, 1399000000],
+      "values": [0.0002391994635, 0.0002391994635]
+    },
+    {
+      "quantity": "q1.baseCurrent",
+      "kind": "steady",
+      "times": [1456100000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.0002391994635
+    },
+    {
+      "quantity": "q1.voltage",
+      "kind": "steady",
+      "times": [100000000, 1399000000],
+      "values": [6.737611804, 6.737611804]
+    },
+    {
+      "quantity": "q1.power",
+      "kind": "steady",
+      "times": [100000000, 1399000000],
+      "values": [0.3547405118, 0.3547405118]
+    },
+    {
+      "quantity": "q2.broken",
+      "kind": "logic",
+      "times": [100000000, 903600000, 940500000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [100000000, 903600000],
+      "values": [0.05450408136, 0.05450408136]
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [940500000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.05450408136
+    },
+    {
+      "quantity": "q2.baseCurrent",
+      "kind": "steady",
+      "times": [100000000, 903600000],
+      "values": [0.0003406505085, 0.0003406505085]
+    },
+    {
+      "quantity": "q2.baseCurrent",
+      "kind": "steady",
+      "times": [940500000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.0003406505085
+    },
+    {
+      "quantity": "q2.voltage",
+      "kind": "steady",
+      "times": [100000000, 903600000],
+      "values": [9.438308176, 9.438308176]
+    },
+    {
+      "quantity": "q2.power",
+      "kind": "steady",
+      "times": [100000000, 903600000],
+      "values": [0.5146847115, 0.5146847115]
+    },
+    {
+      "quantity": "q3.broken",
+      "kind": "logic",
+      "times": [100000000, 1238100000, 1288600000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "q3.current",
+      "kind": "steady",
+      "times": [100000000, 1238100000],
+      "values": [0.04600575459, 0.04600575459]
+    },
+    {
+      "quantity": "q3.current",
+      "kind": "steady",
+      "times": [1288600000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.04600575459
+    },
+    {
+      "quantity": "q3.baseCurrent",
+      "kind": "steady",
+      "times": [100000000, 1238100000],
+      "values": [0.000511175051, 0.000511175051]
+    },
+    {
+      "quantity": "q3.baseCurrent",
+      "kind": "steady",
+      "times": [1288600000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.000511175051
+    },
+    {
+      "quantity": "q3.voltage",
+      "kind": "steady",
+      "times": [100000000, 1238100000],
+      "values": [8.227528124, 8.227528124]
+    },
+    {
+      "quantity": "q3.power",
+      "kind": "steady",
+      "times": [100000000, 1238100000],
+      "values": [0.3788991418, 0.3788991418]
+    },
+    {
+      "quantity": "q4.broken",
+      "kind": "logic",
+      "times": [100000000, 1297500000, 1350500000, 2500000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "q4.current",
+      "kind": "steady",
+      "times": [100000000, 1297500000],
+      "values": [0.02614038185, 0.02614038185]
+    },
+    {
+      "quantity": "q4.current",
+      "kind": "steady",
+      "times": [1350500000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.02614038185
+    },
+    {
+      "quantity": "q4.baseCurrent",
+      "kind": "steady",
+      "times": [100000000, 1297500000],
+      "values": [0.0002010798604, 0.0002010798604]
+    },
+    {
+      "quantity": "q4.baseCurrent",
+      "kind": "steady",
+      "times": [1350500000, 2500000000],
+      "values": [0, 0],
+      "scale": 0.0002010798604
+    },
+    {
+      "quantity": "q4.voltage",
+      "kind": "steady",
+      "times": [100000000, 1297500000],
+      "values": [6.249115994, 6.249115994]
+    },
+    {
+      "quantity": "q4.power",
+      "kind": "steady",
+      "times": [100000000, 1297500000],
+      "values": [0.1635029824, 0.1635029824]
+    }
+  ]
+}

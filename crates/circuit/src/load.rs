@@ -107,6 +107,8 @@ pub fn build(scene: &SceneInput) -> Result<Network, EngineError> {
             to: net.counts(),
         };
     }
+    #[cfg(test)]
+    crate::tests::mistakes::spoil(&mut net);
     Ok(net)
 }
 
@@ -124,6 +126,17 @@ pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State
     fresh.balance = state.balance;
     let digital = Rc::make_mut(&mut fresh.digital);
     let mut known = vec![false; new.is_node.len()];
+    // Capacitance of each old state, and of the state before each new one.
+    let mut capacitances = vec![0.0; old.states.len()];
+    for element in &old.elements {
+        if let Kind::Capacitor {
+            state, capacitance, ..
+        } = element.kind
+        {
+            capacitances[state] = capacitance;
+        }
+    }
+    let mut earlier = vec![0.0; new.states.len()];
     let old_parts: BTreeMap<&str, usize> = old
         .parts
         .iter()
@@ -160,6 +173,7 @@ pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State
         let (from, to) = (a.states..z.states, c.states..d.states);
         copy(&state.z, from.clone(), &mut fresh.z, to.clone());
         copy(&state.peaks, from.clone(), &mut fresh.peaks, to.clone());
+        copy(&capacitances, from.clone(), &mut earlier, to.clone());
         for (was, is) in from.zip(to) {
             let (first, now) = (old.initial_states[was], new.initial_states[is]);
             // A new battery is full.
@@ -203,6 +217,14 @@ pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State
                 charge: Some(charge),
                 ..
             } if fresh.z[charge.state] > 0.0 => digital.modes[charge.empty] = 0,
+            Kind::Capacitor {
+                state, capacitance, ..
+            } if earlier[*state] > 0.0 => {
+                // The charge stays, so the voltage jumps.
+                let ratio = earlier[*state] / capacitance;
+                fresh.z[*state] *= ratio;
+                fresh.peaks[*state] *= ratio;
+            }
             Kind::Windings {
                 currents: [i, j],
                 states: [flux, leakage],
@@ -220,8 +242,8 @@ pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State
         }
     }
     if new.protect {
-        for (_, state, ..) in &new.overheats {
-            fresh.z[*state] = 0.0;
+        for heating in &new.heatings {
+            fresh.z[heating.state] = 0.0;
         }
     }
     // New parts begin with a new wave now, not at the start of the lab.

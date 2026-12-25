@@ -1,0 +1,152 @@
+{
+  "about": "A heater breaks from too much current and cools down. A buzzer breaks too.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "Loads of 9 V / 3.9 ohm / 1.7 A and 9 V / 180 ohm / 38 mA break the parts after 1 s x ln(x / (x - 1)) = 1.3343 s and 1.4271 s. The temperature grows and falls with 0.11 J/K / 0.023 W/K = 4.783 s."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 9,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "h1",
+        "type": "circuit.heater",
+        "props": {
+          "resistance": 3.9,
+          "heatCapacity": 0.11,
+          "heatLoss": 0.023,
+          "maxCurrent": 1.7
+        }
+      },
+      {
+        "id": "bz1",
+        "type": "circuit.buzzer",
+        "props": {
+          "ratedVoltage": 4.5,
+          "ratedCurrent": 0.025,
+          "minVoltage": 2.2,
+          "maxCurrent": 0.038
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "h1.a"],
+      ["s1.plus", "bz1.plus"],
+      ["h1.b", "bz1.minus"],
+      ["h1.b", "s1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "h1.broken",
+      "kind": "logic",
+      "times": [100000000, 1307600000, 1361000000, 4000000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "h1.current",
+      "kind": "steady",
+      "times": [100000000, 1307600000],
+      "values": [2.307692308, 2.307692308]
+    },
+    {
+      "quantity": "h1.current",
+      "kind": "steady",
+      "times": [1361000000, 4000000000],
+      "values": [0, 0],
+      "scale": 2.307692308
+    },
+    {
+      "quantity": "h1.power",
+      "kind": "steady",
+      "times": [100000000, 1307600000],
+      "values": [20.76923077, 20.76923077]
+    },
+    {
+      "quantity": "h1.voltage",
+      "kind": "steady",
+      "times": [100000000, 1307600000],
+      "values": [9, 9]
+    },
+    {
+      "quantity": "bz1.broken",
+      "kind": "logic",
+      "times": [100000000, 1398600000, 1455700000, 4000000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "bz1.current",
+      "kind": "steady",
+      "times": [100000000, 1398600000],
+      "values": [0.05, 0.05]
+    },
+    {
+      "quantity": "bz1.current",
+      "kind": "steady",
+      "times": [1455700000, 4000000000],
+      "values": [0, 0],
+      "scale": 0.05
+    },
+    {
+      "quantity": "bz1.power",
+      "kind": "steady",
+      "times": [100000000, 1398600000],
+      "values": [0.45, 0.45]
+    },
+    {
+      "quantity": "bz1.voltage",
+      "kind": "steady",
+      "times": [100000000, 1398600000],
+      "values": [9, 9]
+    },
+    {
+      "quantity": "bz1.loudness",
+      "kind": "steady",
+      "times": [100000000, 1000000000],
+      "values": [2, 2]
+    },
+    {
+      "quantity": "bz1.loudness",
+      "kind": "steady",
+      "times": [2000000000, 4000000000],
+      "values": [0, 0],
+      "scale": 1
+    },
+    {
+      "quantity": "h1.temperature",
+      "kind": "changing",
+      "times": [
+        0, 200000000, 500000000, 900000000, 1300000000, 1400000000, 1700000000, 2200000000,
+        3000000000, 4000000000
+      ],
+      "values": [
+        293.15, 330.1335558, 382.7883258, 448.0486716, 508.0728963, 509.9971719, 496.8127737,
+        476.595955, 448.3395657, 419.0586274
+      ],
+      "peak": 512.9950241
+    },
+    {
+      "quantity": "h1.energy",
+      "kind": "changing",
+      "times": [
+        0, 200000000, 500000000, 900000000, 1300000000, 1400000000, 1700000000, 2200000000,
+        3000000000, 4000000000
+      ],
+      "values": [
+        0, 4.153846154, 10.38461538, 18.69230769, 27, 27.71310369, 27.71310369, 27.71310369,
+        27.71310369, 27.71310369
+      ],
+      "peak": 27.71310369
+    }
+  ]
+}

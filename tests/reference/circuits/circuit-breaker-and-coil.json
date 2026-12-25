@@ -1,0 +1,89 @@
+{
+  "about": "The current of a coil grows until a circuit breaker trips. Nothing else can carry the current, so it stops at once.",
+  "topic": "short circuit",
+  "origin": {
+    "kind": "exact",
+    "how": "I = 12 V / 1.911 ohm x (1 - exp(-t R/L)) reaches 2.4 A after 0.08820 s. The breaker opens and the current is 0 at once. After it has been switched off and on, everything repeats from 0."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 12
+        }
+      },
+      {
+        "id": "cb1",
+        "type": "circuit.circuitBreaker",
+        "props": {
+          "tripCurrent": 2.4
+        }
+      },
+      {
+        "id": "l1",
+        "type": "circuit.inductor",
+        "props": {
+          "inductance": 0.35,
+          "resistance": 1.9
+        }
+      }
+    ],
+    "connections": [["b1.plus", "cb1.a"], ["cb1.b", "l1.a"], ["l1.b", "b1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 120000000,
+      "part": "cb1",
+      "prop": "closed",
+      "value": false
+    },
+    {
+      "at": 150000000,
+      "part": "cb1",
+      "prop": "closed",
+      "value": true
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "l1.current",
+      "kind": "changing",
+      "times": [
+        0, 10000000, 30000000, 60000000, 86400000, 90000000, 110000000, 130000000, 160000000,
+        190000000, 220000000, 236400000, 240000000, 260000000
+      ],
+      "values": [
+        0, 0.3336651947, 0.9487485886, 1.754152449, 2.361612469, 0, 0, 0, 0.3336651947, 1.232000905,
+        1.994608679, 2.361612469, 0, 0
+      ],
+      "peak": 2.4
+    },
+    {
+      "quantity": "l1.energy",
+      "kind": "changing",
+      "times": [
+        0, 10000000, 30000000, 60000000, 86400000, 90000000, 110000000, 130000000, 160000000,
+        190000000, 220000000, 236400000, 240000000, 260000000
+      ],
+      "values": [
+        0, 0.01948318088, 0.1575216798, 0.5384838923, 0.9760123547, 0, 0, 0, 0.01948318088,
+        0.2656195904, 0.696231162, 0.9760123547, 0, 0
+      ],
+      "peak": 1.008
+    },
+    {
+      "quantity": "cb1.tripped",
+      "kind": "logic",
+      "times": [
+        0, 10000000, 30000000, 60000000, 86400000, 90000000, 110000000, 160000000, 190000000,
+        220000000, 236400000, 240000000, 260000000
+      ],
+      "values": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1]
+    }
+  ]
+}

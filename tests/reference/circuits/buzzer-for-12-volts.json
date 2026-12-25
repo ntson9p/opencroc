@@ -1,0 +1,85 @@
+{
+  "about": "A 12 V buzzer with another lowest voltage, at four supply voltages.",
+  "topic": "buzzer",
+  "origin": {
+    "kind": "exact",
+    "how": "A resistor of 12 V / 0.045 A = 266.7 ohm. Loudness = voltage / 12 V, and 0 below 4.2 V."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 3.9
+        }
+      },
+      {
+        "id": "bz1",
+        "type": "circuit.buzzer",
+        "props": {
+          "ratedVoltage": 12,
+          "ratedCurrent": 0.045,
+          "minVoltage": 4.2
+        }
+      }
+    ],
+    "connections": [["s1.plus", "bz1.plus"], ["bz1.minus", "s1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 4.4
+    },
+    {
+      "at": 20000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 10
+    },
+    {
+      "at": 30000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 15
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "bz1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [0.01462445158, 0.01649938127, 0.0374985938, 0.0562478907]
+    },
+    {
+      "quantity": "bz1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [3.899853755, 4.399835006, 9.999625014, 14.99943752]
+    },
+    {
+      "quantity": "bz1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [0.05703322243, 0.07259455531, 0.3749718766, 0.8436867223]
+    },
+    {
+      "quantity": "bz1.loudness",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000],
+      "values": [0.3666529172, 0.8333020845, 1.249953127]
+    },
+    {
+      "quantity": "bz1.loudness",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [0],
+      "scale": 1
+    }
+  ]
+}

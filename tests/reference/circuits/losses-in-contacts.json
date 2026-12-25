@@ -1,0 +1,256 @@
+{
+  "about": "Closed contacts take a little power, open ones none. A breaker connected backwards trips at its own current.",
+  "topic": "switches",
+  "origin": {
+    "kind": "exact",
+    "how": "I = 12 V / (R + 1 mohm), and the closed contact takes I^2 x 1 mohm. The breaker carries -2.55 A at first; -3.33 A would be more than 3.1 A, so it opens at once."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 12,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch",
+        "props": {
+          "closed": true
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 2.7,
+          "maxPower": 100
+        }
+      },
+      {
+        "id": "pm1",
+        "type": "circuit.pushToMake",
+        "props": {
+          "pressed": true
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 3.9,
+          "maxPower": 100
+        }
+      },
+      {
+        "id": "pb1",
+        "type": "circuit.pushToBreak"
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 5.6,
+          "maxPower": 100
+        }
+      },
+      {
+        "id": "cb1",
+        "type": "circuit.circuitBreaker",
+        "props": {
+          "tripCurrent": 3.1
+        }
+      },
+      {
+        "id": "r4",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 4.7,
+          "maxPower": 100
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "sw1.a"],
+      ["sw1.b", "r1.a"],
+      ["r1.b", "s1.minus"],
+      ["s1.plus", "pm1.a"],
+      ["pm1.b", "r2.a"],
+      ["r2.b", "s1.minus"],
+      ["s1.plus", "pb1.a"],
+      ["pb1.b", "r3.a"],
+      ["r3.b", "s1.minus"],
+      ["s1.plus", "cb1.b"],
+      ["cb1.a", "r4.a"],
+      ["r4.b", "s1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    },
+    {
+      "at": 10000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 10000000,
+      "part": "pb1",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 10000000,
+      "part": "r4",
+      "prop": "resistance",
+      "value": 3.6
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "sw1.power",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [0.01973846263]
+    },
+    {
+      "quantity": "sw1.power",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [0],
+      "scale": 0.01
+    },
+    {
+      "quantity": "sw1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.004442798963, 12]
+    },
+    {
+      "quantity": "sw1.current",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [4.442798963]
+    },
+    {
+      "quantity": "sw1.current",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [0],
+      "scale": 3
+    },
+    {
+      "quantity": "pm1.power",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [0.009462602383]
+    },
+    {
+      "quantity": "pm1.power",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [0],
+      "scale": 0.01
+    },
+    {
+      "quantity": "pm1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.003076134325, 12]
+    },
+    {
+      "quantity": "pm1.current",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [3.076134325]
+    },
+    {
+      "quantity": "pm1.current",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [0],
+      "scale": 3
+    },
+    {
+      "quantity": "pb1.power",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [0.004590197232]
+    },
+    {
+      "quantity": "pb1.power",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [0],
+      "scale": 0.01
+    },
+    {
+      "quantity": "pb1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.002142474558, 12]
+    },
+    {
+      "quantity": "pb1.current",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [2.142474558]
+    },
+    {
+      "quantity": "pb1.current",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [0],
+      "scale": 3
+    },
+    {
+      "quantity": "cb1.power",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [0.006516013715]
+    },
+    {
+      "quantity": "cb1.power",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [0],
+      "scale": 0.01
+    },
+    {
+      "quantity": "cb1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [-0.002552648373, -12]
+    },
+    {
+      "quantity": "cb1.current",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [-2.552648373]
+    },
+    {
+      "quantity": "cb1.current",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [0],
+      "scale": 3
+    },
+    {
+      "quantity": "cb1.tripped",
+      "kind": "logic",
+      "times": [5000000, 15000000],
+      "values": [0, 1]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "about": "A switch cuts off a coil that has no other path. When it closes again, the current starts from zero.",
+  "topic": "changes while running",
+  "origin": {
+    "kind": "exact",
+    "how": "I = 7.5 V / 26.411 ohm + (0.1 A - 7.5 V / 26.411 ohm) exp(-t R/L) until the switch opens. Then the current is 0 at once and its energy is lost. When the switch closes, the current grows from 0."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 7.5
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch",
+        "props": {
+          "closed": true
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 22
+        }
+      },
+      {
+        "id": "l1",
+        "type": "circuit.inductor",
+        "props": {
+          "inductance": 0.18,
+          "resistance": 4.4,
+          "initialCurrent": 0.1
+        }
+      }
+    ],
+    "connections": [["b1.plus", "sw1.a"], ["sw1.b", "r1.a"], ["r1.b", "l1.a"], ["l1.b", "b1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 12000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    },
+    {
+      "at": 20000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "l1.current",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 3000000, 6000000, 9000000, 11900000, 12100000, 14000000, 17000000, 19900000,
+        20100000, 21000000, 23000000, 26000000, 30000000, 36000000
+      ],
+      "values": [
+        0.1, 0.1251069198, 0.1655092608, 0.2076918765, 0.2348540372, 0.2518767542, 0, 0, 0, 0,
+        0.00413624734, 0.03875401806, 0.101117425, 0.1662287913, 0.2185020694, 0.2568264906
+      ],
+      "peak": 0.2568264906
+    },
+    {
+      "quantity": "l1.energy",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 3000000, 6000000, 9000000, 11900000, 12100000, 14000000, 17000000, 19900000,
+        20100000, 21000000, 23000000, 26000000, 30000000, 36000000
+      ],
+      "values": [
+        0.0009, 0.001408656724, 0.002465398388, 0.003882232402, 0.00496407769, 0.005709770937, 0, 0,
+        0, 0, 1.539768785e-6, 0.0001351686524, 0.0009202260269, 0.002486880994, 0.004296883888,
+        0.005936386163
+      ],
+      "peak": 0.005936386163
+    },
+    {
+      "quantity": "b1.current",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 3000000, 6000000, 9000000, 11900000, 12100000, 14000000, 17000000, 19900000,
+        20100000, 21000000, 23000000, 26000000, 30000000, 36000000
+      ],
+      "values": [
+        0.1, 0.1251069198, 0.1655092608, 0.2076918765, 0.2348540372, 0.2518767542, 0, 0, 0, 0,
+        0.00413624734, 0.03875401806, 0.101117425, 0.1662287913, 0.2185020694, 0.2568264906
+      ],
+      "peak": 0.2568264906
+    },
+    {
+      "quantity": "sw1.voltage",
+      "kind": "steady",
+      "times": [14000000, 17000000, 19900000],
+      "values": [7.5, 7.5, 7.5]
+    }
+  ]
+}

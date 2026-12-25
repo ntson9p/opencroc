@@ -1,0 +1,66 @@
+{
+  "about": "On a.c., the load of a resistor rises and falls. Its average decides when it breaks.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "The load is 1.4053 x (1 - cos(2 pi x 50 Hz x t)). The solution of 1 s dh/dt = load - h reaches 1 after 1.2335 s. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "ac1",
+        "type": "circuit.acSupply",
+        "props": {
+          "rmsVoltage": 11,
+          "frequency": 25,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 82,
+          "maxPower": 1.05
+        }
+      }
+    ],
+    "connections": [["ac1.plus", "r1.a"], ["r1.b", "ac1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "r1.broken",
+      "kind": "logic",
+      "times": [100000000, 1208800000, 1258200000, 1600000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "changing",
+      "times": [
+        0, 4000000, 13000000, 27000000, 505000000, 930000000, 1150000000, 1350000000, 1500000000,
+        1600000000
+      ],
+      "values": [
+        0, 0.1115096662, 0.1690342514, -0.1690342514, -0.1341463415, 0.1897115754, -0.1897115754, 0,
+        0, 0
+      ],
+      "peak": 0.1897115754
+    },
+    {
+      "quantity": "r1.power",
+      "kind": "changing",
+      "times": [
+        0, 4000000, 13000000, 27000000, 505000000, 930000000, 1150000000, 1350000000, 1500000000,
+        1600000000
+      ],
+      "values": [
+        0, 1.019621264, 2.342951409, 2.342951409, 1.475609756, 2.951219512, 2.951219512, 0, 0, 0
+      ],
+      "peak": 2.951219512
+    }
+  ]
+}

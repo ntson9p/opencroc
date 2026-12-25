@@ -304,3 +304,193 @@ fn a_lamp_glows_while_its_filament_is_hot() {
     run(&mut engine, 5.0);
     assert!(value(&engine, "l.brightness") < 0.1);
 }
+
+#[test]
+fn a_full_battery_does_not_take_more_charge() {
+    let mut scene = short(
+        json!([
+            ["b", "cell", {"voltage": 1.5, "limitedCharge": true, "charge": 10}],
+            ["s", "dcSupply", {"voltage": 3}],
+            ["r", "resistor", {"resistance": 1, "maxPower": 100}]
+        ]),
+        &["s.plus r.a", "r.b b.plus", "b.minus s.minus"],
+    );
+    let mut engine = load(&scene);
+    run(&mut engine, 10.0);
+    close(value(&engine, "b.chargeLeft"), 10.0, 1e-6);
+    // It is used again at once: I = 1.5 V / (1 Ω + 2 × 0.01 Ω) for 1 s.
+    edit(&mut scene, "s", "voltage", Value::Number(0.0));
+    engine.apply(&scene).unwrap();
+    run(&mut engine, 1.0);
+    close(value(&engine, "b.chargeLeft"), 10.0 - 1.5 / 1.02, 1e-6);
+    // Partly empty, it takes the charge until it is full.
+    edit(&mut scene, "s", "voltage", Value::Number(3.0));
+    engine.apply(&scene).unwrap();
+    run(&mut engine, 0.5);
+    close(
+        value(&engine, "b.chargeLeft"),
+        10.0 - 0.5 * 1.5 / 1.02,
+        1e-6,
+    );
+    run(&mut engine, 1.0);
+    close(value(&engine, "b.chargeLeft"), 10.0, 1e-6);
+}
+
+#[test]
+fn a_transformer_that_loses_one_path_keeps_its_flux() {
+    let mut scene = short(
+        json!([
+            ["b", "battery"],
+            ["s", "switch", {"closed": true}],
+            ["t", "transformer", {"coupling": 0.9}],
+            ["r", "resistor", {"resistance": 10}]
+        ]),
+        &[
+            "b.plus s.a",
+            "s.b t.primaryA",
+            "t.primaryB b.minus",
+            "t.secondaryA r.a",
+            "r.b t.secondaryB",
+        ],
+    );
+    let mut engine = load(&scene);
+    run(&mut engine, 30.0);
+    let before = value(&engine, "t.primaryACurrent");
+    assert!(value(&engine, "t.secondaryACurrent").abs() < 1e-6);
+    edit(&mut scene, "s", "closed", Value::Flag(false));
+    engine.apply(&scene).unwrap();
+    assert!(value(&engine, "t.primaryACurrent").abs() < 0.01 * before);
+    // M i₁ = L₂ i₂ with M = k n L₁ and L₂ = n² L₁.
+    let after = value(&engine, "t.secondaryACurrent");
+    close(after, 0.9 * before / 0.5, 5e-3);
+}
+
+/// Every reading of every part.
+fn readings(engine: &CircuitEngine) -> Vec<u64> {
+    let count = *engine.firsts.last().unwrap();
+    let ids = (0..count).map(lab_engine::QuantityId);
+    ids.map(|id| engine.read(id).map_or(1, f64::to_bits))
+        .collect()
+}
+
+fn two_loads() -> SceneInput {
+    short(
+        json!([
+            ["b", "battery"],
+            ["c", "circuitBreaker", {"tripCurrent": 1.1}],
+            ["one", "switch", {"closed": true}],
+            ["two", "switch"],
+            ["r", "resistor", {"resistance": 8}],
+            ["q", "resistor", {"resistance": 7, "maxPower": 10}],
+            ["p", "resistor", {"resistance": 100}],
+            ["k", "capacitor", {"capacitance": 1e-3}]
+        ]),
+        &[
+            "b.plus c.a p.a",
+            "p.b k.a",
+            "c.b one.a two.a",
+            "one.b r.a",
+            "two.b q.a",
+            "r.b q.b k.b b.minus",
+        ],
+    )
+}
+
+#[test]
+fn edits_at_the_same_moment_act_together() {
+    let mut scene = two_loads();
+    let mut start = load(&scene);
+    run(&mut start, 0.1);
+    let mut both = scene.clone();
+    edit(&mut both, "one", "closed", Value::Flag(false));
+    edit(&mut both, "two", "closed", Value::Flag(true));
+    let mut expected = load(&scene);
+    run(&mut expected, 0.1);
+    expected.apply(&both).unwrap();
+    // First both loads at once, which would trip the breaker.
+    edit(&mut scene, "two", "closed", Value::Flag(true));
+    start.apply(&scene).unwrap();
+    assert!(is_on(&start, "c.tripped"));
+    start.apply(&both).unwrap();
+    assert!(!is_on(&start, "c.tripped"));
+    assert_eq!(readings(&start), readings(&expected));
+    // As soon as time has passed, the order counts.
+    run(&mut start, 1e-6);
+    edit(&mut both, "one", "closed", Value::Flag(true));
+    start.apply(&both).unwrap();
+    run(&mut start, 1e-6);
+    edit(&mut both, "one", "closed", Value::Flag(false));
+    start.apply(&both).unwrap();
+    assert!(is_on(&start, "c.tripped"));
+}
+
+#[test]
+fn an_edit_that_is_taken_back_at_the_same_moment_leaves_no_trace() {
+    let scene = two_loads();
+    let mut engine = load(&scene);
+    run(&mut engine, 0.1);
+    let before = (readings(&engine), engine.snapshot());
+    // A short circuit that would discharge the capacitor.
+    let mut wrong = scene.clone();
+    wrong.connections.push(("k.a".into(), "k.b".into()));
+    engine.apply(&wrong).unwrap();
+    assert!(value(&engine, "k.voltage").abs() < 1e-3);
+    engine.apply(&scene).unwrap();
+    assert!((readings(&engine), engine.snapshot()) == before);
+}
+
+#[test]
+fn an_edit_at_time_0_is_a_new_start() {
+    let mut scene = two_loads();
+    let mut engine = load(&scene);
+    edit(&mut scene, "k", "initialVoltage", Value::Number(3.0));
+    engine.apply(&scene).unwrap();
+    assert_eq!(readings(&engine), readings(&load(&scene)));
+    close(value(&engine, "k.charge"), 3e-3, 1e-9);
+    // Later, starting values wait for the next start.
+    run(&mut engine, 0.1);
+    let charge = value(&engine, "k.charge");
+    edit(&mut scene, "k", "initialVoltage", Value::Number(0.0));
+    engine.apply(&scene).unwrap();
+    close(value(&engine, "k.charge"), charge, 1e-6);
+}
+
+#[test]
+fn a_chip_that_loses_its_supply_forgets() {
+    let mut scene = short(
+        json!([
+            ["s", "dcSupply", {"voltage": 5}],
+            ["g", "ground"],
+            ["clock", "logicInput"],
+            ["f", "tFlipFlop"],
+            ["n", "binaryCounter"]
+        ]),
+        &[
+            "s.plus clock.vcc f.vcc n.vcc f.toggle",
+            "s.minus g.point clock.gnd f.gnd n.gnd",
+            "clock.out f.clock n.clock",
+        ],
+    );
+    scene
+        .settings
+        .insert("wiredLogicSupply".into(), Value::Flag(true));
+    let mut engine = load(&scene);
+    run(&mut engine, 1e-3);
+    let mut change = |part: &str, prop: &str, to: Value, engine: &mut CircuitEngine| {
+        edit(&mut scene, part, prop, to);
+        engine.apply(&scene).unwrap();
+        run(engine, 1e-3);
+    };
+    change("clock", "high", Value::Flag(true), &mut engine);
+    assert!(is_on(&engine, "f.q") && !is_on(&engine, "f.notQ"));
+    close(value(&engine, "n.count"), 1.0, 1e-9);
+    change("s", "voltage", Value::Number(0.5), &mut engine);
+    for name in ["f.q", "f.notQ", "n.q0", "n.count", "clock.out"] {
+        assert!(!is_on(&engine, name), "{name}");
+    }
+    // The clock is high when the supply comes back. That is not an edge.
+    change("s", "voltage", Value::Number(5.0), &mut engine);
+    assert!(is_on(&engine, "clock.out"));
+    assert!(!is_on(&engine, "f.q") && is_on(&engine, "f.notQ"));
+    close(value(&engine, "n.count") + 1.0, 1.0, 1e-9);
+}

@@ -1,0 +1,129 @@
+{
+  "about": "At the start a comparator only looks at the sign of its input, later at its hysteresis and its delay.",
+  "topic": "comparator",
+  "origin": {
+    "kind": "exact",
+    "how": "Differences of 0.1 V and -0.1 V lie inside the hysteresis of 0.25 V to each side, so only the rule for the start decides. The output changes when the difference passes 0.25 V or -0.25 V, 12 ms later. 350 of 400 ohm get 6 V or -2 V."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "v1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 0.1
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.comparator",
+        "props": {
+          "positiveRail": 6,
+          "negativeRail": -2,
+          "hysteresis": 0.5,
+          "delay": 0.012
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 350
+        }
+      },
+      {
+        "id": "v2",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": -0.1
+        }
+      },
+      {
+        "id": "u2",
+        "type": "circuit.comparator",
+        "props": {
+          "positiveRail": 6,
+          "negativeRail": -2,
+          "hysteresis": 0.5,
+          "delay": 0.012
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 350
+        }
+      }
+    ],
+    "connections": [
+      ["v1.out", "u1.inPlus"],
+      ["u1.inMinus", "r1.b"],
+      ["u1.inMinus", "gnd1.point"],
+      ["u1.out", "r1.a"],
+      ["v2.out", "u2.inPlus"],
+      ["u2.inMinus", "r2.b"],
+      ["u2.inMinus", "gnd1.point"],
+      ["u2.out", "r2.a"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 20000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": -0.2
+    },
+    {
+      "at": 20000000,
+      "part": "v2",
+      "prop": "voltage",
+      "value": 0.2
+    },
+    {
+      "at": 40000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": -0.3
+    },
+    {
+      "at": 40000000,
+      "part": "v2",
+      "prop": "voltage",
+      "value": 0.3
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "u1.out",
+      "kind": "logic",
+      "times": [0, 1000000, 19000000, 39000000, 51500000, 52500000, 70000000],
+      "values": [1, 1, 1, 1, 1, 0, 0]
+    },
+    {
+      "quantity": "u2.out",
+      "kind": "logic",
+      "times": [0, 1000000, 19000000, 39000000, 51500000, 52500000, 70000000],
+      "values": [0, 0, 0, 0, 0, 1, 1]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [0, 1000000, 19000000, 39000000, 51500000, 52500000, 70000000],
+      "values": [5.25, 5.25, 5.25, 5.25, 5.25, -1.75, -1.75]
+    },
+    {
+      "quantity": "r2.voltage",
+      "kind": "steady",
+      "times": [0, 1000000, 19000000, 39000000, 51500000, 52500000, 70000000],
+      "values": [-1.75, -1.75, -1.75, -1.75, -1.75, 5.25, 5.25]
+    }
+  ]
+}

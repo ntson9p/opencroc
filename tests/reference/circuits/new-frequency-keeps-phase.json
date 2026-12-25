@@ -1,0 +1,144 @@
+{
+  "about": "Three supplies get another frequency in the middle of a period. Their voltages go on from where they are.",
+  "topic": "changes while running",
+  "origin": {
+    "kind": "exact",
+    "how": "The number of periods that have passed is the sum of frequency x time over the pieces. The formulas of the waveforms use its fraction, so no voltage jumps at a change."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "ac1",
+        "type": "circuit.acSupply",
+        "props": {
+          "rmsVoltage": 6,
+          "phase": 25
+        }
+      },
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "waveform": "triangle",
+          "amplitude": 7,
+          "frequency": 60
+        }
+      },
+      {
+        "id": "g2",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "waveform": "pulse",
+          "amplitude": 9,
+          "frequency": 80,
+          "duty": 0.3
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      }
+    ],
+    "connections": [
+      ["ac1.plus", "r1.a"],
+      ["r1.b", "ac1.minus"],
+      ["g1.plus", "r2.a"],
+      ["r2.b", "g1.minus"],
+      ["g2.plus", "r3.a"],
+      ["r3.b", "g2.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 7000000,
+      "part": "ac1",
+      "prop": "frequency",
+      "value": 125
+    },
+    {
+      "at": 7000000,
+      "part": "g1",
+      "prop": "frequency",
+      "value": 25
+    },
+    {
+      "at": 7000000,
+      "part": "g2",
+      "prop": "frequency",
+      "value": 30
+    },
+    {
+      "at": 31000000,
+      "part": "ac1",
+      "prop": "frequency",
+      "value": 40
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "ac1.voltage",
+      "kind": "changing",
+      "times": [
+        500000, 2000000, 3200000, 5000000, 6500000, 7100000, 8000000, 10000000, 12300000, 15000000,
+        18000000, 21000000, 24000000, 27500000, 30900000, 31100000, 34000000, 38000000, 43000000,
+        48000000, 54000000
+      ],
+      "values": [
+        4.74486168, 7.421320097, 8.414524698, 7.690199683, 5.224008609, 3.51875366, -2.338837133,
+        -8.156494399, 4.17831068, 4.113704904, -8.156494399, 7.421320097, -2.338837133,
+        -0.9605515158, 4.683293788, 3.925907269, -2.081481378, -8.060699548, -5.011405157,
+        4.963480829, 7.18011531
+      ],
+      "peak": 8.485196522
+    },
+    {
+      "quantity": "g1.voltage",
+      "kind": "changing",
+      "times": [
+        500000, 2000000, 3200000, 5000000, 6500000, 7100000, 8000000, 10000000, 12300000, 15000000,
+        18000000, 21000000, 24000000, 27500000, 30900000, 31100000, 34000000, 38000000, 43000000,
+        48000000, 54000000
+      ],
+      "values": [
+        0.8399916001, 3.3599664, 5.375946241, 5.599944001, 3.0799692, 2.1699783, 1.5399846,
+        0.1399986, -1.4699853, -3.3599664, -5.459945401, -6.439935601, -4.3399566, -1.8899811,
+        0.4899951, 0.6299937001, 2.6599734, 5.459945401, 5.039949601, 1.5399846, -2.6599734
+      ],
+      "peak": 6.999930001
+    },
+    {
+      "quantity": "g2.voltage",
+      "kind": "changing",
+      "times": [
+        500000, 2000000, 3200000, 5000000, 6500000, 7100000, 8000000, 10000000, 12300000, 15000000,
+        18000000, 21000000, 24000000, 27500000, 30900000, 31100000, 34000000, 38000000, 43000000,
+        48000000, 54000000
+      ],
+      "values": [
+        8.999910001, 8.999910001, 8.999910001, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8.999910001, 8.999910001,
+        8.999910001, 8.999910001, 0, 0, 0, 0, 0
+      ],
+      "peak": 8.999910001
+    }
+  ]
+}

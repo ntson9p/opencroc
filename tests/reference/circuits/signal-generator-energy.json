@@ -1,0 +1,115 @@
+{
+  "about": "The power and energy of a triangle and of pulses, both with an offset, into resistors.",
+  "topic": "signal generator",
+  "origin": {
+    "kind": "exact",
+    "how": "Power = (offset + amplitude x shape)^2 x R / (R + 50 ohm)^2. Its integral is a cubic curve on each straight piece of the triangle, and a straight line for the pulses of 5 V and -3 V. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "waveform": "triangle",
+          "amplitude": 6,
+          "frequency": 40,
+          "offset": 1.7,
+          "internalResistance": 50
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 150
+        }
+      },
+      {
+        "id": "g2",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "waveform": "pulse",
+          "amplitude": 8,
+          "frequency": 40,
+          "offset": -3,
+          "duty": 0.35,
+          "internalResistance": 50
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 220
+        }
+      }
+    ],
+    "connections": [
+      ["g1.plus", "r1.a"],
+      ["r1.b", "g1.minus"],
+      ["g2.plus", "r2.a"],
+      ["r2.b", "g2.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "g1.power",
+      "kind": "changing",
+      "times": [
+        0, 2500000, 5000000, 7500000, 11250000, 15000000, 18000000, 21250000, 24250000, 27500000,
+        32500000, 38750000, 43750000, 47500000
+      ],
+      "values": [
+        0.0108375, 0.0630375, 0.1584375, 0.1584375, 0.0315375, 0.0018375, 0.0480615, 0.0135375,
+        0.0036015, 0.0630375, 0.1584375, 0.0009375, 0.0693375, 0.0018375
+      ],
+      "peak": 0.2223375
+    },
+    {
+      "quantity": "g1.energy",
+      "kind": "changing",
+      "times": [
+        0, 2500000, 5000000, 7500000, 11250000, 15000000, 18000000, 21250000, 24250000, 27500000,
+        32500000, 38750000, 43750000, 47500000
+      ],
+      "values": [
+        0, 8.334375e-5, 0.0003511875, 0.00082490625, 0.001150734375, 0.0011829375, 0.001242234,
+        0.001380609375, 0.001390765875, 0.00147928125, 0.00222084375, 0.002578265625,
+        0.002681953125, 0.00278503125
+      ],
+      "peak": 0.00278503125
+    },
+    {
+      "quantity": "g2.power",
+      "kind": "changing",
+      "times": [
+        2500000, 5000000, 7500000, 11250000, 15000000, 18000000, 21250000, 24250000, 27500000,
+        32500000, 38750000, 43750000, 47500000
+      ],
+      "values": [
+        0.07544581619, 0.07544581619, 0.07544581619, 0.02716049383, 0.02716049383, 0.02716049383,
+        0.02716049383, 0.02716049383, 0.07544581619, 0.07544581619, 0.02716049383, 0.02716049383,
+        0.02716049383
+      ],
+      "peak": 0.07544581619
+    },
+    {
+      "quantity": "g2.energy",
+      "kind": "changing",
+      "times": [
+        0, 2500000, 5000000, 7500000, 11250000, 15000000, 18000000, 21250000, 24250000, 27500000,
+        32500000, 38750000, 43750000, 47500000
+      ],
+      "values": [
+        0, 0.0001886145405, 0.0003772290809, 0.0005658436214, 0.0007280521262, 0.0008299039781,
+        0.0009113854595, 0.0009996570645, 0.001081138546, 0.001290123457, 0.001667352538,
+        0.001897462277, 0.002033264746, 0.002135116598
+      ],
+      "peak": 0.002135116598
+    }
+  ]
+}

@@ -57,9 +57,9 @@ Meters can be ideal or realistic, with internal resistance.
 | Topic | Rule |
 |---|---|
 | Equations | Modified nodal analysis (Kirchhoff's laws written as a matrix) |
-| Solver | Sparse LU. The matrix pattern is analysed once and reused until the wiring changes |
+| Solver | Sparse LU. The matrix pattern is analysed once and reused until the wiring changes. Its factors are reused as long as the circuit hardly changes; if the currents then do not balance, the moment is solved again |
 | Curved parts (diodes, transistors) | Newton's method with voltage limiting. If it fails, raise the supplies gradually, then try a larger leakage that shrinks again. If that fails too, report an error |
-| Time | ESDIRK3(2), an implicit method of third order that damps very fast changes. [Decision 0002](../decisions/0002-circuit-time-method.md) explains why |
+| Time | ESDIRK3(2), an implicit method of third order that damps very fast changes, with a correction to fourth order. [Decision 0002](../decisions/0002-circuit-time-method.md) explains why |
 | Step size | From an error estimate: at most 2 millionths of the recent peak per step. At least 60 steps per period of the fastest sine, and never longer than 10 ms. It does not depend on how much time the app asks for |
 | Sudden changes | Capacitors keep their voltage and coils their current; the rest is solved again at the same moment. Charge that moves at once, as between two joined capacitors, is moved at once |
 | Switching moments | Found by solving the step again up to the moment of the event, to the nanosecond |
@@ -94,4 +94,4 @@ The equations, defaults and sign rules of every part are in [04a](04a-circuit-mo
 
 ## R1 reference circuits
 
-At least 60 circuits, including: series and parallel lamps, potential divider, internal resistance, lamp and diode I–V curves, capacitor charging, RL and RLC response, resonance, half- and full-wave rectifiers with smoothing, Zener regulator, transistor switch, common-emitter amplifier, op-amp inverting and non-inverting amplifiers, comparator with LDR, 555 astable and monostable, counters and adders.
+At least 60 circuits; M1 has [203](../../tests/reference/circuits/README.md). They include: series and parallel lamps, potential divider, internal resistance, lamp and diode I–V curves, capacitor charging, RL and RLC response, resonance, half- and full-wave rectifiers with smoothing, Zener regulator, transistor switch, common-emitter amplifier, op-amp inverting and non-inverting amplifiers, comparator with LDR, 555 astable and monostable, counters and adders.

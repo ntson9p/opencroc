@@ -1,0 +1,640 @@
+{
+  "about": "The sum of an adder as a number, also above 15.",
+  "topic": "adders",
+  "origin": {
+    "kind": "logic",
+    "how": "a + b + carry by arithmetic, from 0 to 31."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "a0",
+        "type": "circuit.logicInput",
+        "props": {
+          "high": true
+        }
+      },
+      {
+        "id": "a1",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "a2",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "a3",
+        "type": "circuit.logicInput",
+        "props": {
+          "high": true
+        }
+      },
+      {
+        "id": "b0",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "b1",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "b2",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "b3",
+        "type": "circuit.logicInput",
+        "props": {
+          "high": true
+        }
+      },
+      {
+        "id": "c0",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "ad1",
+        "type": "circuit.adder"
+      }
+    ],
+    "connections": [
+      ["a0.out", "ad1.a0"],
+      ["a1.out", "ad1.a1"],
+      ["a2.out", "ad1.a2"],
+      ["a3.out", "ad1.a3"],
+      ["b0.out", "ad1.b0"],
+      ["b1.out", "ad1.b1"],
+      ["b2.out", "ad1.b2"],
+      ["b3.out", "ad1.b3"],
+      ["c0.out", "ad1.carryIn"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "a1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 1000000,
+      "part": "a2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 1000000,
+      "part": "b0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 1000000,
+      "part": "b1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 1000000,
+      "part": "b2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 1000000,
+      "part": "c0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 2000000,
+      "part": "c0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 3000000,
+      "part": "b0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 3000000,
+      "part": "b1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 3000000,
+      "part": "b2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 3000000,
+      "part": "b3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 3000000,
+      "part": "c0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 4000000,
+      "part": "c0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 5000000,
+      "part": "a1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 5000000,
+      "part": "a2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 5000000,
+      "part": "a3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 5000000,
+      "part": "b0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 5000000,
+      "part": "b1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 5000000,
+      "part": "b2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 5000000,
+      "part": "b3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 6000000,
+      "part": "a1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 6000000,
+      "part": "a2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 6000000,
+      "part": "b0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 6000000,
+      "part": "b1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 6000000,
+      "part": "b2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 6000000,
+      "part": "c0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 7000000,
+      "part": "a0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 7000000,
+      "part": "a1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 7000000,
+      "part": "a3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 7000000,
+      "part": "b0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 7000000,
+      "part": "b2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 8000000,
+      "part": "a1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 8000000,
+      "part": "a2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 8000000,
+      "part": "b0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 8000000,
+      "part": "b1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 8000000,
+      "part": "b3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 8000000,
+      "part": "c0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 9000000,
+      "part": "a0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 9000000,
+      "part": "a1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 9000000,
+      "part": "a2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 9000000,
+      "part": "a3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 9000000,
+      "part": "b0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 9000000,
+      "part": "b2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 9000000,
+      "part": "b3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 9000000,
+      "part": "c0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 10000000,
+      "part": "a0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 10000000,
+      "part": "a1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 10000000,
+      "part": "a3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 10000000,
+      "part": "b2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 10000000,
+      "part": "b3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 10000000,
+      "part": "c0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 11000000,
+      "part": "a0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 11000000,
+      "part": "a2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 11000000,
+      "part": "a3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 11000000,
+      "part": "b0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 11000000,
+      "part": "b1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 11000000,
+      "part": "c0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 12000000,
+      "part": "a0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 12000000,
+      "part": "a1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 12000000,
+      "part": "a3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 12000000,
+      "part": "b2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 12000000,
+      "part": "b3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 12000000,
+      "part": "c0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 13000000,
+      "part": "a0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 13000000,
+      "part": "a1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 13000000,
+      "part": "b0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 13000000,
+      "part": "b2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 14000000,
+      "part": "a0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 14000000,
+      "part": "a2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 14000000,
+      "part": "a3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 14000000,
+      "part": "b2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 14000000,
+      "part": "c0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 15000000,
+      "part": "a1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 15000000,
+      "part": "a2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 15000000,
+      "part": "b0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 15000000,
+      "part": "b3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 16000000,
+      "part": "a0",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 16000000,
+      "part": "a2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 16000000,
+      "part": "a3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 16000000,
+      "part": "b1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 16000000,
+      "part": "b2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 16000000,
+      "part": "b3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 17000000,
+      "part": "a0",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 17000000,
+      "part": "a2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 17000000,
+      "part": "a3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 17000000,
+      "part": "b1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 17000000,
+      "part": "b2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 17000000,
+      "part": "b3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 17000000,
+      "part": "c0",
+      "prop": "high",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "ad1.sum",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000, 14500000, 15500000, 16500000, 17500000
+      ],
+      "values": [17, 31, 30, 16, 15, 16, 16, 26, 16, 17, 21, 8, 16, 24, 16, 1, 28, 0]
+    },
+    {
+      "quantity": "ad1.carryOut",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000, 14500000, 15500000, 16500000, 17500000
+      ],
+      "values": [1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0]
+    },
+    {
+      "quantity": "ad1.s0",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000, 14500000, 15500000, 16500000, 17500000
+      ],
+      "values": [1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0]
+    }
+  ]
+}

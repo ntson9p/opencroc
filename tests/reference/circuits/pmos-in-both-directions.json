@@ -1,0 +1,120 @@
+{
+  "about": "A P-channel MOSFET with other values: saturated, resistive, off, and with the current flowing backwards.",
+  "topic": "MOSFET",
+  "origin": {
+    "kind": "numeric",
+    "how": "Root of (E - V)/18 ohm = I with the square law and a body diode of 1e-14 A, all signs reversed. The gate voltage counts from source to gate, so it is positive when it switches the MOSFET on. Backwards, the current flows through the body diode, or through the channel as well. Repeated with the level 1 MOSFET of ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 4.1
+        }
+      },
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "waveform": "square",
+          "amplitude": 0,
+          "offset": 6,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 18
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.pmos",
+        "props": {
+          "threshold": 2.7,
+          "transconductance": 0.11
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "q1.source"],
+      ["s1.plus", "g1.plus"],
+      ["s1.minus", "q1.gate"],
+      ["q1.drain", "r1.a"],
+      ["r1.b", "g1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 6.5
+    },
+    {
+      "at": 20000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0.9
+    },
+    {
+      "at": 30000000,
+      "part": "g1",
+      "prop": "offset",
+      "value": -5
+    },
+    {
+      "at": 40000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 5
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "q1.gateVoltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [4.1, 6.5, 0.9, 0.9, 5]
+    },
+    {
+      "quantity": "q1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [4.0596, 0.7733577395, 6, -0.7961693788, -0.7344585263]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 35000000, 45000000],
+      "values": [0.1078, 0.2903690145, -0.2335461456, -0.2369745263]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [25000000],
+      "values": [0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "q1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 35000000, 45000000],
+      "values": [0.43762488, 0.2245591246, 0.1859422897, 0.1740479614]
+    },
+    {
+      "quantity": "q1.power",
+      "kind": "steady",
+      "times": [25000000],
+      "values": [0],
+      "scale": 0.1
+    }
+  ]
+}

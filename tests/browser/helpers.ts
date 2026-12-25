@@ -55,3 +55,15 @@ export async function openFile(page: Page, name: string, buffer: Buffer): Promis
   await page.getByRole("button", { name: "Open", exact: true }).click();
   await (await chooser).setFiles({ name, mimeType: "application/octet-stream", buffer });
 }
+
+/** Address of the worker file that the app uses. */
+export async function workerFile(page: Page): Promise<string> {
+  // Firefox lists a file only some time after the worker has started.
+  const found = await page.waitForFunction(() =>
+    performance
+      .getEntriesByType("resource")
+      .map(({ name }) => name)
+      .find((name) => /\/worker-[^/]+\.js$/.test(name)),
+  );
+  return (await found.jsonValue()) ?? "";
+}

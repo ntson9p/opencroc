@@ -1,0 +1,102 @@
+{
+  "about": "A 3.3 V regulator with a small drop and a low highest current.",
+  "topic": "voltage regulator",
+  "origin": {
+    "kind": "exact",
+    "how": "I = 100 S x (V_t - V) with V_t = min(3.3 V, V_in - 0.4 V), between 0 and 0.35 A. The input current is larger by 5 mA x min(1, V_in / 1 V). Four states: normal, too little input, too much load, and hardly any input. Repeated with ngspice and formula sources."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.voltageRegulator",
+        "props": {
+          "outputVoltage": 3.3,
+          "dropout": 0.4,
+          "maxCurrent": 0.35
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 33
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "u1.input"],
+      ["u1.output", "r1.a"],
+      ["u1.gnd", "r1.b"],
+      ["u1.gnd", "s1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 3.5
+    },
+    {
+      "at": 20000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 9
+    },
+    {
+      "at": 20000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 7.5
+    },
+    {
+      "at": 30000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0.7
+    },
+    {
+      "at": 30000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 100
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "u1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [3.299000303, 3.09807238, 2.625, 0.2999050222]
+    },
+    {
+      "quantity": "u1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [0.09996970615, 0.09388098122, 0.35, 0.002999050222]
+    },
+    {
+      "quantity": "s1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [0.1049697061, 0.09888098122, 0.355, 0.006498725286]
+    },
+    {
+      "quantity": "u1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [0.1949382535, 0.05513558483, 2.27498975, 0.003649255142]
+    }
+  ]
+}

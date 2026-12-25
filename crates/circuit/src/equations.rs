@@ -4,7 +4,7 @@
 //! For quantities that need time to change, every step of the time method has
 //! the same form: `z = base + dt × dz/dt`.
 
-use crate::network::{amplifier, Digital, Kind, Level, Network, Target, ZERO};
+use crate::network::{amplifier, Digital, Element, Kind, Level, Network, Target, ZERO};
 use crate::physics::{
     bipolar, breakdown, junction, limit_junction, mosfet, motor_load, THERMAL,
     TRANSISTOR_SATURATION, ZENER_CURRENT,
@@ -22,6 +22,14 @@ pub trait Coefficients {
     fn add(&mut self, row: usize, column: usize, value: f64);
 }
 
+/// For checks that only need the errors.
+pub struct NoMatrix;
+
+impl Coefficients for NoMatrix {
+    #[inline]
+    fn add(&mut self, _: usize, _: usize, _: f64) {}
+}
+
 /// Notes where coefficients can appear.
 #[derive(Default)]
 pub struct Places(pub Vec<(usize, usize)>);
@@ -34,39 +42,58 @@ impl Coefficients for Places {
 
 /// Fills numbers into a prepared pattern. Slot 0 collects what belongs to 0 V.
 pub struct Values<'a> {
-    pub slots: &'a [u32],
+    /// Slots of the coefficients that follow.
+    pub slots: std::slice::Iter<'a, u32>,
     pub values: &'a mut [f64],
-    pub next: usize,
 }
 
 impl Coefficients for Values<'_> {
     #[inline]
     fn add(&mut self, _: usize, _: usize, value: f64) {
-        self.values[self.slots[self.next] as usize] += value;
-        self.next += 1;
+        if let Some(slot) = self.slots.next() {
+            self.values[*slot as usize] += value;
+        }
+    }
+}
+
+/// Adds up the sizes of all terms of each equation. Rounding errors are a tiny
+/// part of these sums. Usually nobody needs them.
+pub trait Sizes {
+    fn add(&mut self, row: usize, value: f64);
+}
+
+pub struct NoSizes;
+
+impl Sizes for NoSizes {
+    #[inline]
+    fn add(&mut self, _: usize, _: f64) {}
+}
+
+impl Sizes for &mut [f64] {
+    #[inline]
+    fn add(&mut self, row: usize, value: f64) {
+        self[row] += value.abs();
     }
 }
 
 /// Left side minus right side of every equation, and the coefficients.
-pub struct Rows<'a, C> {
+pub struct Rows<'a, C, S> {
     pub errors: &'a mut [f64],
-    /// Sum of the sizes of all terms of each equation. Rounding errors are a
-    /// tiny part of it.
-    pub sizes: &'a mut [f64],
+    pub sizes: S,
     pub x: &'a [f64],
     pub matrix: C,
 }
 
-impl<C: Coefficients> Rows<'_, C> {
+impl<C: Coefficients, S: Sizes> Rows<'_, C, S> {
     #[inline]
     fn term(&mut self, row: usize, value: f64) {
         self.errors[row] += value;
-        self.sizes[row] += value.abs();
+        self.sizes.add(row, value);
     }
 
     #[inline]
     fn add(&mut self, row: usize, column: usize, value: f64) {
-        self.sizes[row] += (value * self.x[column]).abs();
+        self.sizes.add(row, value * self.x[column]);
         self.matrix.add(row, column, value);
     }
 
@@ -113,6 +140,15 @@ pub struct Stage<'a> {
     pub nanos: f64,
     /// Solves a single moment: lamps keep their temperature.
     pub frozen: bool,
+    /// Follows a similar moment of the same step, so that the factors of its
+    /// matrix are still useful.
+    pub follows: bool,
+    /// Rates of change of all states a little earlier, or 0.
+    pub slopes: &'a [f64],
+    /// The solution at the start of the step.
+    pub start: Option<&'a [f64]>,
+    /// The solution is final when its error should be smaller than this.
+    pub rest: f64,
     /// Below 1, all supplies are weaker. A way to reach difficult solutions.
     pub strength: f64,
     /// Conductance from every node to 0 V.
@@ -138,18 +174,29 @@ pub struct Guess<'a> {
     pub memory: &'a mut [f64],
     /// Starts afresh from the given solution.
     pub first: bool,
+    /// The last known solution, if the given one is only a guess.
+    pub start: Option<&'a [f64]>,
     /// A part was examined somewhere else than at the given solution, so the
     /// solution is not final.
     pub moved: bool,
 }
 
 impl Guess<'_> {
-    fn junction(&mut self, slot: usize, v: f64, saturation: f64, thermal: f64) -> f64 {
-        let at = if self.first {
-            v
+    /// `past` calculates the same voltage from an earlier solution.
+    fn junction(
+        &mut self,
+        slot: usize,
+        v: f64,
+        past: impl Fn(&[f64]) -> f64,
+        saturation: f64,
+        thermal: f64,
+    ) -> f64 {
+        let old = if self.first {
+            self.start.map_or(v, past)
         } else {
-            limit_junction(v, self.memory[slot], saturation, thermal)
+            self.memory[slot]
         };
+        let at = limit_junction(v, old, saturation, thermal);
         self.moved |= (at - v).abs() > 1e-9;
         self.memory[slot] = at;
         at
@@ -241,21 +288,71 @@ fn plain_region(_: usize, value: f64, low: f64, high: f64) -> f64 {
     }
 }
 
-/// Writes all equations for the guess `x`.
-pub fn write<C: Coefficients>(
+/// A transistor as an amplifier: its current and how much more flows for each
+/// volt at its input. `at` has the points where this current enters and leaves,
+/// and those between which the input lies. `None` for all other elements.
+pub fn amplifies(element: &Element, x: &[f64]) -> Option<Amplifies> {
+    let [a, b, c, _] = element.at;
+    let (sign, amps, slope) = match element.kind {
+        Kind::Bipolar { sign, gain, .. } => {
+            let at = bipolar(sign * (x[b] - x[c]), sign * (x[b] - x[a]), gain);
+            // The rest of the slopes is that of ordinary conductances.
+            let back = at.collector_slopes[1] + at.base_slopes[1];
+            (sign, at.collector, at.collector_slopes[0] + back)
+        }
+        Kind::Mosfet {
+            sign,
+            factor,
+            threshold,
+            ..
+        } => {
+            let [v, u] = [x[a] - x[c], x[b] - x[c]].map(|volts| sign * volts);
+            let (amps, slopes) = mosfet(v, u, 0.0, factor, threshold);
+            (sign, amps, slopes[1])
+        }
+        _ => return None,
+    };
+    Some(Amplifies {
+        amps: sign * amps,
+        slope,
+        path: [a, c],
+        input: [b, c],
+    })
+}
+
+pub struct Amplifies {
+    pub amps: f64,
+    pub slope: f64,
+    pub path: [usize; 2],
+    pub input: [usize; 2],
+}
+
+/// Writes the leakage of all nodes.
+pub fn write_leakage<C: Coefficients, S: Sizes>(
     net: &Network,
-    digital: &Digital,
     stage: &Stage,
     x: &[f64],
-    guess: &mut Guess,
-    rows: &mut Rows<C>,
+    rows: &mut Rows<C, S>,
 ) {
     for node in 1..x.len() {
         if net.is_node[node] {
             rows.linear(node, node, stage.leak + stage.pins[node], x);
         }
     }
-    for element in &net.elements {
+}
+
+/// Writes the equations of some elements for the guess `x`.
+pub fn write<C: Coefficients, S: Sizes>(
+    net: &Network,
+    elements: &[usize],
+    digital: &Digital,
+    stage: &Stage,
+    x: &[f64],
+    guess: &mut Guess,
+    rows: &mut Rows<C, S>,
+) {
+    for index in elements {
+        let element = &net.elements[*index];
         let alive = digital.broken[element.part] == 0;
         let [a, b, c, d] = element.at;
         match &element.kind {
@@ -391,13 +488,15 @@ pub fn write<C: Coefficients>(
                         Some(zener) if v < -zener / 2.0 => {
                             guess.memory[*slot] = 0.0;
                             let beyond = -v - zener;
-                            -zener - guess.junction(slot + 1, beyond, ZENER_CURRENT, THERMAL)
+                            let past = |x: &[f64]| x[b] - x[a] - zener;
+                            -zener - guess.junction(slot + 1, beyond, past, ZENER_CURRENT, THERMAL)
                         }
                         _ => {
                             if zener.is_some() {
                                 guess.memory[slot + 1] = 0.0;
                             }
-                            guess.junction(*slot, v, *saturation, *thermal)
+                            let past = |x: &[f64]| x[a] - x[b];
+                            guess.junction(*slot, v, past, *saturation, *thermal)
                         }
                     };
                     (amps, slope) = junction(at, *saturation, *thermal);
@@ -415,12 +514,17 @@ pub fn write<C: Coefficients>(
                 gain,
                 memory: slot,
             } => {
-                let (by_emitter, by_collector) = (sign * (x[b] - x[c]), sign * (x[b] - x[a]));
+                let to_emitter = |x: &[f64]| sign * (x[b] - x[c]);
+                let to_collector = |x: &[f64]| sign * (x[b] - x[a]);
+                let (by_emitter, by_collector) = (to_emitter(x), to_collector(x));
                 let (mut ic, mut ib) = (0.0, 0.0);
                 let (mut cs, mut bs) = ([0.0; 2], [0.0; 2]);
                 if alive {
-                    let e = guess.junction(*slot, by_emitter, TRANSISTOR_SATURATION, THERMAL);
-                    let k = guess.junction(slot + 1, by_collector, TRANSISTOR_SATURATION, THERMAL);
+                    let mut junction = |slot, v, past: &dyn Fn(&[f64]) -> f64| {
+                        guess.junction(slot, v, past, TRANSISTOR_SATURATION, THERMAL)
+                    };
+                    let e = junction(*slot, by_emitter, &to_emitter);
+                    let k = junction(slot + 1, by_collector, &to_collector);
                     let at = bipolar(e, k, *gain);
                     (cs, bs) = (at.collector_slopes, at.base_slopes);
                     let (de, dk) = (by_emitter - e, by_collector - k);
@@ -492,14 +596,14 @@ pub fn write<C: Coefficients>(
                 if alive {
                     let base = stage.base[*state];
                     let start = if guess.first {
-                        base
+                        base + stage.dt * stage.slopes[*state]
                     } else {
                         guess.memory[*slot]
                     };
                     let dt = if stage.frozen { 0.0 } else { stage.dt };
-                    let t = filament.settle(v, base, dt, start);
+                    let (t, resistance) = filament.settle(v, base, dt, start);
                     guess.memory[*slot] = t;
-                    (amps, slope) = filament.current(v, t, dt);
+                    (amps, slope) = filament.current(v, t, resistance, dt);
                 }
                 rows.slope(a, b, amps, slope);
             }
@@ -637,12 +741,14 @@ pub fn write<C: Coefficients>(
 /// `z` is only read for temperatures.
 pub fn rates(
     net: &Network,
+    elements: &[usize],
     digital: &Digital,
     x: &[f64],
     z: &mut [f64],
     mut found: impl FnMut(&mut [f64], usize, f64),
 ) {
-    for element in &net.elements {
+    for index in elements {
+        let element = &net.elements[*index];
         let alive = digital.broken[element.part] == 0;
         let [a, b, c, d] = element.at;
         let v = x[a] - x[b];
@@ -653,7 +759,9 @@ pub fn rates(
                 charge: Some(charge),
                 ..
             } => {
-                let runs = charge.limited && digital.modes[charge.empty] == 0;
+                let runs = charge.limited
+                    && digital.modes[charge.empty] == 0
+                    && digital.sense[charge.full] == 0;
                 found(z, charge.state, if runs { -x[*current] } else { 0.0 });
             }
             Kind::Capacitor {
@@ -733,10 +841,10 @@ pub fn rates(
 /// Kirchhoff's current law says that nothing may be left.
 pub fn flows(
     net: &Network,
+    elements: impl Iterator<Item = usize>,
     digital: &Digital,
     (leak, pins): (f64, &[f64]),
-    x: &[f64],
-    z: &[f64],
+    (x, z): (&[f64], &[f64]),
     flows: &mut [f64],
     left: &mut [f64],
 ) {
@@ -744,7 +852,8 @@ pub fn flows(
     for (((node, left), x), pin) in net.is_node.iter().zip(left.iter_mut()).zip(x).zip(pins) {
         *left = if *node { (leak + pin) * x } else { 0.0 };
     }
-    for element in &net.elements {
+    for index in elements {
+        let element = &net.elements[index];
         let [a, b, c, _] = element.at;
         let v = x[a] - x[b];
         let alive = digital.broken[element.part] == 0;
@@ -836,13 +945,15 @@ fn through(amps: f64) -> [f64; 4] {
 /// Temperatures of all lamps after a solution.
 pub fn temperatures(
     net: &Network,
+    elements: &[usize],
     digital: &Digital,
     stage: &Stage,
-    x: &[f64],
-    memory: &[f64],
+    (x, memory): (&[f64], &[f64]),
     z: &mut [f64],
+    slopes: &mut [f64],
 ) {
-    for element in &net.elements {
+    for index in elements {
+        let element = &net.elements[*index];
         if let Kind::Lamp {
             state,
             filament,
@@ -857,7 +968,9 @@ pub fn temperatures(
             };
             let base = stage.base[*state];
             let guess = if alive { memory[*slot] } else { base };
-            z[*state] = filament.settle(v, base, stage.dt, guess);
+            let (t, _) = filament.settle(v, base, stage.dt, guess);
+            z[*state] = t;
+            slopes[*state] = (t - base) / stage.dt;
         }
     }
 }

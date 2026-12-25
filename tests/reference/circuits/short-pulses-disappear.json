@@ -1,0 +1,93 @@
+{
+  "about": "An inverter passes on gaps of 40 ns, but gaps of 6 ns are shorter than its delay and disappear.",
+  "topic": "logic delays",
+  "origin": {
+    "kind": "logic",
+    "how": "The output of the second inverter is high from 30 ns before the end of each microsecond until 10 ns after it, and a counter counts these pulses. The output of the first one never changes."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "waveform": "pulse",
+          "frequency": 1000000.0,
+          "duty": 0.994
+        }
+      },
+      {
+        "id": "not1",
+        "type": "circuit.not"
+      },
+      {
+        "id": "cn1",
+        "type": "circuit.binaryCounter"
+      },
+      {
+        "id": "g2",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "waveform": "pulse",
+          "frequency": 1000000.0,
+          "duty": 0.96
+        }
+      },
+      {
+        "id": "not2",
+        "type": "circuit.not"
+      },
+      {
+        "id": "cn2",
+        "type": "circuit.binaryCounter"
+      }
+    ],
+    "connections": [
+      ["g1.plus", "not1.in1"],
+      ["g1.minus", "gnd1.point"],
+      ["not1.out", "cn1.clock"],
+      ["g2.plus", "not2.in1"],
+      ["g2.minus", "gnd1.point"],
+      ["not2.out", "cn2.clock"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "not1.out",
+      "kind": "logic",
+      "times": [
+        0, 500, 985, 1007, 1025, 1500, 1985, 2007, 2025, 2500, 2985, 3007, 3025, 3500, 3985, 4007,
+        4025, 4500, 4985, 5007, 5025, 5500
+      ],
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "quantity": "not2.out",
+      "kind": "logic",
+      "times": [
+        0, 500, 985, 1007, 1025, 1500, 1985, 2007, 2025, 2500, 2985, 3007, 3025, 3500, 3985, 4007,
+        4025, 4500, 4985, 5007, 5025, 5500
+      ],
+      "values": [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0]
+    },
+    {
+      "quantity": "cn1.count",
+      "kind": "logic",
+      "times": [500, 1500, 2500, 3500, 4500, 5500],
+      "values": [0, 0, 0, 0, 0, 0]
+    },
+    {
+      "quantity": "cn2.count",
+      "kind": "logic",
+      "times": [500, 1500, 2500, 3500, 4500, 5500],
+      "values": [0, 1, 2, 3, 4, 5]
+    }
+  ]
+}

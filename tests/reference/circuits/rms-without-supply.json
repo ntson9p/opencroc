@@ -1,0 +1,105 @@
+{
+  "about": "Meters on a discharging capacitor. Without a periodic supply, they show one tenth of a second after another. A clock does not count.",
+  "topic": "r.m.s. values",
+  "origin": {
+    "kind": "exact",
+    "how": "The mean of 81 V^2 x exp(-2t/RC) over the last complete tenth of a second, or over the time so far during the first one. The value changes only at 0.1 s, 0.2 s and so on. The clock with a period of 0.25 s makes no difference."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 0.00033,
+          "initialVoltage": 9
+        }
+      },
+      {
+        "id": "am1",
+        "type": "circuit.ammeter"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 390
+        }
+      },
+      {
+        "id": "vm1",
+        "type": "circuit.voltmeter"
+      },
+      {
+        "id": "wm1",
+        "type": "circuit.wattmeter"
+      },
+      {
+        "id": "ck1",
+        "type": "circuit.clock",
+        "props": {
+          "frequency": 4
+        }
+      },
+      {
+        "id": "li1",
+        "type": "circuit.logicIndicator"
+      }
+    ],
+    "connections": [
+      ["c1.a", "am1.a"],
+      ["am1.b", "wm1.in"],
+      ["wm1.out", "r1.a"],
+      ["wm1.out", "vm1.a"],
+      ["wm1.out", "wm1.plus"],
+      ["r1.b", "vm1.b"],
+      ["r1.b", "wm1.minus"],
+      ["r1.b", "c1.b"],
+      ["ck1.out", "li1.in1"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "am1.rmsCurrent",
+      "kind": "changing",
+      "times": [
+        10000000, 40000000, 90000000, 105000000, 150000000, 195000000, 205000000, 250000000,
+        295000000, 330000000, 450000000
+      ],
+      "values": [
+        0.02220863443, 0.01991458789, 0.01693337338, 0.01643913231, 0.01643913231, 0.01643913231,
+        0.007558462651, 0.007558462651, 0.007558462651, 0.003475266004, 0.001597874377
+      ],
+      "peak": 0.02307680473
+    },
+    {
+      "quantity": "vm1.rmsVoltage",
+      "kind": "changing",
+      "times": [
+        10000000, 40000000, 90000000, 105000000, 150000000, 195000000, 205000000, 250000000,
+        295000000, 330000000, 450000000
+      ],
+      "values": [
+        8.661367427, 7.766689278, 6.604015617, 6.4112616, 6.4112616, 6.4112616, 2.947800434,
+        2.947800434, 2.947800434, 1.355353742, 0.623171007
+      ],
+      "peak": 8.999953846
+    },
+    {
+      "quantity": "wm1.averagePower",
+      "kind": "changing",
+      "times": [
+        10000000, 40000000, 90000000, 105000000, 150000000, 195000000, 205000000, 250000000,
+        295000000, 330000000, 450000000
+      ],
+      "values": [
+        0.1923571429, 0.1546704163, 0.1118282622, 0.1053955777, 0.1053955777, 0.1053955777,
+        0.02228083948, 0.02228083948, 0.02228083948, 0.004710214782, 0.0009957489846
+      ],
+      "peak": 0.2076901775
+    }
+  ]
+}

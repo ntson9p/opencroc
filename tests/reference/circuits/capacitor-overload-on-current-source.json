@@ -1,0 +1,97 @@
+{
+  "about": "A steady current fills a capacitor until its voltage has been too high for a while. Then the source reaches its highest voltage.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "V = I t / C = 10.4545 V/s x t. The load V / 7.5 V grows steadily, so the heat is 1.3939 x (t - 1 + exp(-t)) with t in seconds. It reaches 1 after 1.4926 s. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "i1",
+        "type": "circuit.currentSource",
+        "props": {
+          "current": 0.023,
+          "maxVoltage": 17
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 0.0022,
+          "maxVoltage": 7.5
+        }
+      }
+    ],
+    "connections": [["i1.plus", "c1.a"], ["c1.b", "i1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "c1.broken",
+      "kind": "logic",
+      "times": [100000000, 1462800000, 1522500000, 2200000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "c1.voltage",
+      "kind": "changing",
+      "times": [0, 100000000, 300000000, 600000000, 900000000, 1200000000, 1462800000],
+      "values": [0, 1.045454545, 3.136363636, 6.272727273, 9.409090909, 12.54545455, 15.29290909],
+      "peak": 15.60450656
+    },
+    {
+      "quantity": "c1.power",
+      "kind": "changing",
+      "times": [0, 100000000, 300000000, 600000000, 900000000, 1200000000, 1462800000],
+      "values": [
+        0, 0.02404545455, 0.07213636364, 0.1442727273, 0.2164090909, 0.2885454545, 0.3517369091
+      ],
+      "peak": 0.3589036508
+    },
+    {
+      "quantity": "c1.energy",
+      "kind": "changing",
+      "times": [0, 100000000, 300000000, 600000000, 900000000, 1200000000, 1462800000],
+      "values": [
+        0, 0.001202272727, 0.01082045455, 0.04328181818, 0.09738409091, 0.1731272727, 0.2572603753
+      ],
+      "peak": 0.2678506873
+    },
+    {
+      "quantity": "i1.energy",
+      "kind": "changing",
+      "times": [
+        0, 100000000, 300000000, 600000000, 900000000, 1200000000, 1462800000, 1522500000,
+        1800000000, 2200000000
+      ],
+      "values": [
+        0, 0.001202272727, 0.01082045455, 0.04328181818, 0.09738409091, 0.1731272727, 0.2572603753,
+        0.2678506873, 0.2678506873, 0.2678506873
+      ],
+      "peak": 0.2678506873
+    },
+    {
+      "quantity": "i1.current",
+      "kind": "steady",
+      "times": [100000000, 1462800000],
+      "values": [0.023, 0.023]
+    },
+    {
+      "quantity": "i1.current",
+      "kind": "steady",
+      "times": [1522500000, 2200000000],
+      "values": [0, 0],
+      "scale": 0.023
+    },
+    {
+      "quantity": "i1.voltage",
+      "kind": "steady",
+      "times": [1522500000, 2200000000],
+      "values": [17.00023, 17.00023]
+    }
+  ]
+}

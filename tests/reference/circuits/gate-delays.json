@@ -1,0 +1,126 @@
+{
+  "about": "A clock edge needs 10 ns for each gate of a chain. A gate that compares the ends of the chain makes a short pulse at each edge.",
+  "topic": "logic delays",
+  "origin": {
+    "kind": "logic",
+    "how": "Five and ten inverters pass an edge on after 50 ns and 100 ns. The XOR gate sees different inputs for the 40 ns that four inverters need, and its pulse comes 10 ns later. The counter counts every edge of the clock, rising or falling."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "ck1",
+        "type": "circuit.clock",
+        "props": {
+          "frequency": 1000000.0
+        }
+      },
+      {
+        "id": "not1",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not2",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not3",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not4",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not5",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not6",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not7",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not8",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not9",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not10",
+        "type": "circuit.not"
+      },
+      {
+        "id": "xor1",
+        "type": "circuit.xor"
+      },
+      {
+        "id": "cn1",
+        "type": "circuit.binaryCounter"
+      }
+    ],
+    "connections": [
+      ["ck1.out", "not1.in1"],
+      ["not1.out", "not2.in1"],
+      ["not2.out", "not3.in1"],
+      ["not3.out", "not4.in1"],
+      ["not4.out", "not5.in1"],
+      ["not5.out", "not6.in1"],
+      ["not6.out", "not7.in1"],
+      ["not7.out", "not8.in1"],
+      ["not8.out", "not9.in1"],
+      ["not9.out", "not10.in1"],
+      ["ck1.out", "xor1.in1"],
+      ["not4.out", "xor1.in2"],
+      ["xor1.out", "cn1.clock"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "not5.out",
+      "kind": "logic",
+      "times": [
+        0, 300, 545, 565, 595, 615, 800, 1045, 1065, 1095, 1115, 1300, 1545, 1565, 1595, 1615, 1800,
+        2045, 2065, 2095, 2115, 2300, 2545, 2565, 2595, 2615, 2800, 3045, 3065, 3095, 3115, 3300
+      ],
+      "values": [
+        0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
+        0
+      ]
+    },
+    {
+      "quantity": "not10.out",
+      "kind": "logic",
+      "times": [
+        0, 300, 545, 565, 595, 615, 800, 1045, 1065, 1095, 1115, 1300, 1545, 1565, 1595, 1615, 1800,
+        2045, 2065, 2095, 2115, 2300, 2545, 2565, 2595, 2615, 2800, 3045, 3065, 3095, 3115, 3300
+      ],
+      "values": [
+        1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1,
+        1
+      ]
+    },
+    {
+      "quantity": "xor1.out",
+      "kind": "logic",
+      "times": [
+        0, 300, 505, 535, 570, 800, 1005, 1035, 1070, 1300, 1505, 1535, 1570, 1800, 2005, 2035,
+        2070, 2300, 2505, 2535, 2570, 2800, 3005, 3035, 3070, 3300
+      ],
+      "values": [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0]
+    },
+    {
+      "quantity": "cn1.count",
+      "kind": "logic",
+      "times": [300, 800, 1300, 1800, 2300, 2800, 3300],
+      "values": [0, 1, 2, 3, 4, 5, 6]
+    }
+  ]
+}

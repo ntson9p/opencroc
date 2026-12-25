@@ -1,0 +1,212 @@
+{
+  "about": "Four kinds of diode with other forward voltages, twice forwards and once in reverse.",
+  "topic": "current-voltage curve",
+  "origin": {
+    "kind": "numeric",
+    "how": "Lambert's W function for a resistor and a diode in series, and the root of the Zener formula. The saturation currents follow from the forward voltages, at 20 mA for the LED and at 10 mA for the others. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "waveform": "square",
+          "amplitude": 0,
+          "offset": 2.1,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "d1",
+        "type": "circuit.diode",
+        "props": {
+          "forwardVoltage": 0.55
+        }
+      },
+      {
+        "id": "d2",
+        "type": "circuit.schottkyDiode",
+        "props": {
+          "forwardVoltage": 0.24
+        }
+      },
+      {
+        "id": "d3",
+        "type": "circuit.zenerDiode",
+        "props": {
+          "forwardVoltage": 0.66,
+          "zenerVoltage": 3.9
+        }
+      },
+      {
+        "id": "d4",
+        "type": "circuit.led",
+        "props": {
+          "colour": "orange",
+          "forwardVoltage": 1.7
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 120
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 270
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 330
+        }
+      },
+      {
+        "id": "r4",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 91
+        }
+      }
+    ],
+    "connections": [
+      ["g1.plus", "r1.a"],
+      ["r1.b", "d1.anode"],
+      ["d1.cathode", "g1.minus"],
+      ["g1.plus", "r2.a"],
+      ["r2.b", "d2.anode"],
+      ["d2.cathode", "g1.minus"],
+      ["g1.plus", "r3.a"],
+      ["r3.b", "d3.anode"],
+      ["d3.cathode", "g1.minus"],
+      ["g1.plus", "r4.a"],
+      ["r4.b", "d4.anode"],
+      ["d4.cathode", "g1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "g1",
+      "prop": "offset",
+      "value": 3.5
+    },
+    {
+      "at": 20000000,
+      "part": "g1",
+      "prop": "offset",
+      "value": -4.6
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.01286240981, 0.02439114934]
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [25000000],
+      "values": [0],
+      "scale": 0.01
+    },
+    {
+      "quantity": "d1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.007158070264, 0.01397764276]
+    },
+    {
+      "quantity": "d1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.5565108225, 0.5730620793]
+    },
+    {
+      "quantity": "d2.current",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.006924097368, 0.01205616262]
+    },
+    {
+      "quantity": "d2.power",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.001595960896, 0.00295178375]
+    },
+    {
+      "quantity": "d2.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.2304937108, 0.2448360928]
+    },
+    {
+      "quantity": "d4.current",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.005165180949, 0.01978632572]
+    },
+    {
+      "quantity": "d4.current",
+      "kind": "steady",
+      "times": [25000000],
+      "values": [0],
+      "scale": 0.01
+    },
+    {
+      "quantity": "d4.power",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.008419082417, 0.03362575964]
+    },
+    {
+      "quantity": "d4.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [1.629968534, 1.69944436]
+    },
+    {
+      "quantity": "d4.brightness",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.2582590474, 0.9893162859]
+    },
+    {
+      "quantity": "d4.brightness",
+      "kind": "steady",
+      "times": [25000000],
+      "values": [0],
+      "scale": 1
+    },
+    {
+      "quantity": "d3.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.6389265247, 0.6561522178, -3.878600961]
+    },
+    {
+      "quantity": "d3.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.00442749538, 0.008617720552, -0.002186057695]
+    },
+    {
+      "quantity": "d3.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.002828844236, 0.005654536452, 0.008478845476]
+    }
+  ]
+}

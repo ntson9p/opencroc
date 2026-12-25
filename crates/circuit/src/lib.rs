@@ -48,6 +48,9 @@ pub struct CircuitEngine {
     time: u64,
     /// Number of the first quantity of each part.
     firsts: Vec<usize>,
+    /// The engine before the last edits, because edits at the same moment act
+    /// together. A snapshot does not contain it.
+    before: Option<Box<Self>>,
 }
 
 enum Item<'a> {
@@ -223,6 +226,7 @@ impl Load for CircuitEngine {
             base: state,
             ahead: None,
             time: 0,
+            before: None,
         })
     }
 }
@@ -232,18 +236,29 @@ impl Engine for CircuitEngine {
         if *scene == self.scene {
             return Ok(());
         }
+        if self.time == 0 {
+            *self = Self::load(scene)?;
+            return Ok(());
+        }
+        let now = self.time;
+        self.before.take_if(|before| before.time < now);
+        if let Some(before) = self.before.take_if(|before| before.scene == *scene) {
+            *self = *before;
+            return Ok(());
+        }
         let mut simulation = Simulation::new(load::build(scene)?);
         let mut state = simulation.blank();
+        let from = self.before.as_deref().unwrap_or(self);
         load::carry_over(
-            &self.simulation.net,
-            &self.shown,
+            &from.simulation.net,
+            &from.shown,
             &simulation.net,
             &mut state,
         );
         simulation
             .resume(&mut state)
             .map_err(|trouble| explain_trouble(&simulation.net, trouble))?;
-        *self = Self {
+        let edited = Self {
             scene: scene.clone(),
             firsts: number_quantities(&simulation.net),
             simulation,
@@ -251,7 +266,10 @@ impl Engine for CircuitEngine {
             base: state,
             ahead: None,
             time: self.time,
+            before: None,
         };
+        let mut last = std::mem::replace(self, edited);
+        self.before = last.before.take().or_else(|| Some(Box::new(last)));
         Ok(())
     }
 
@@ -357,6 +375,7 @@ impl Engine for CircuitEngine {
         self.base = base;
         self.ahead = ahead;
         self.time = time;
+        self.before = None;
         Ok(())
     }
 

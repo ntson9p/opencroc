@@ -1,0 +1,114 @@
+{
+  "about": "A small heater behind a resistor warms up, then cools down after the voltage is taken away.",
+  "topic": "heater",
+  "origin": {
+    "kind": "exact",
+    "how": "I = 5 / 4.51. Temperature = 293.15 K + (P / 0.034 W/K)(1 - exp(-t / T)) with T = 0.11 J/K / 0.034 W/K, then the same exponential downwards."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 0.6
+        }
+      },
+      {
+        "id": "h1",
+        "type": "circuit.heater",
+        "props": {
+          "resistance": 3.9,
+          "heatCapacity": 0.11,
+          "heatLoss": 0.034
+        }
+      }
+    ],
+    "connections": [["s1.plus", "r1.a"], ["r1.b", "h1.a"], ["h1.b", "s1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 3000000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "h1.temperature",
+      "kind": "changing",
+      "times": [
+        0, 200000000, 600000000, 1200000000, 2000000000, 2900000000, 3100000000, 3600000000,
+        4500000000, 6000000000, 8000000000
+      ],
+      "values": [
+        293.15, 301.6015107, 317.0149949, 336.8402808, 358.1548393, 376.6059035, 375.7634918,
+        363.9336153, 346.7444615, 326.8605003, 311.3173777
+      ],
+      "peak": 378.3568728
+    },
+    {
+      "quantity": "h1.energy",
+      "kind": "changing",
+      "times": [
+        0, 200000000, 600000000, 1200000000, 2000000000, 2900000000, 3100000000, 3600000000,
+        4500000000, 6000000000, 8000000000
+      ],
+      "values": [
+        0, 0.9586973515, 2.876092055, 5.752184109, 9.586973515, 13.9011116, 14.38046027,
+        14.38046027, 14.38046027, 14.38046027, 14.38046027
+      ],
+      "peak": 14.38046027
+    },
+    {
+      "quantity": "h1.current",
+      "kind": "steady",
+      "times": [0, 1500000000],
+      "values": [1.10864745, 1.10864745]
+    },
+    {
+      "quantity": "h1.current",
+      "kind": "steady",
+      "times": [4000000000, 8000000000],
+      "values": [0, 0],
+      "scale": 1
+    },
+    {
+      "quantity": "h1.voltage",
+      "kind": "steady",
+      "times": [0, 1500000000],
+      "values": [4.323725055, 4.323725055]
+    },
+    {
+      "quantity": "h1.voltage",
+      "kind": "steady",
+      "times": [4000000000, 8000000000],
+      "values": [0, 0],
+      "scale": 4
+    },
+    {
+      "quantity": "h1.power",
+      "kind": "steady",
+      "times": [0, 1500000000],
+      "values": [4.793486758, 4.793486758]
+    },
+    {
+      "quantity": "h1.power",
+      "kind": "steady",
+      "times": [4000000000, 8000000000],
+      "values": [0, 0],
+      "scale": 4
+    }
+  ]
+}

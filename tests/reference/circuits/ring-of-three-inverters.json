@@ -1,0 +1,54 @@
+{
+  "about": "Three inverters in a ring can never settle. All outputs start low and then change together every 10 ns.",
+  "topic": "logic delays",
+  "origin": {
+    "kind": "logic",
+    "how": "All outputs start low. Every inverter then sees a low input, so all outputs rise after 10 ns, all fall after another 10 ns, and so on. The samples lie halfway between two changes, over almost ten periods of 20 ns."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "not1",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not2",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not3",
+        "type": "circuit.not"
+      }
+    ],
+    "connections": [["not1.out", "not2.in1"], ["not2.out", "not3.in1"], ["not3.out", "not1.in1"]]
+  },
+  "checks": [
+    {
+      "quantity": "not1.out",
+      "kind": "logic",
+      "times": [
+        5, 15, 25, 35, 45, 55, 65, 75, 85, 95, 105, 115, 125, 135, 145, 155, 165, 175, 185, 195
+      ],
+      "values": [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+    },
+    {
+      "quantity": "not2.out",
+      "kind": "logic",
+      "times": [
+        5, 15, 25, 35, 45, 55, 65, 75, 85, 95, 105, 115, 125, 135, 145, 155, 165, 175, 185, 195
+      ],
+      "values": [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+    },
+    {
+      "quantity": "not3.out",
+      "kind": "logic",
+      "times": [
+        5, 15, 25, 35, 45, 55, 65, 75, 85, 95, 105, 115, 125, 135, 145, 155, 165, 175, 185, 195
+      ],
+      "values": [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+    }
+  ]
+}
