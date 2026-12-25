@@ -190,6 +190,13 @@
     }
   ],
   "hazards": [],
+  "warnings": [
+    {
+      "source": "icsc",
+      "place": "PubChem CID 24437, Chemical Dangers",
+      "text": "Reacts with strong acids. This produces toxic sulfur oxides"
+    }
+  ],
   "missing": [],
   "reviewedBy": []
 }

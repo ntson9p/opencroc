@@ -42,7 +42,7 @@
           "place": "table 19(3), printed page 86, HPO4-2, aq",
           "text": "-308.83 | -260.34 | -8.0",
           "origin": "nbs",
-          "note": "Value read from the scan.",
+          "note": "Value read from the scan. Belongs to the enthalpy -308.83 kcal/mol of the same table. Do not combine it with the CODATA enthalpy, which is 6.9 kJ/mol lower",
           "value": -260.34,
           "unit": "kcal/mol"
         }

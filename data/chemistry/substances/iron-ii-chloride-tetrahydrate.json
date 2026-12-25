@@ -157,6 +157,20 @@
     }
   ],
   "hazards": [],
+  "warnings": [
+    {
+      "source": "icsc",
+      "place": "PubChem CID 24458, Effects of Short Term Exposure",
+      "text": "corrosive to the eyes",
+      "note": "About the salt without crystal water"
+    },
+    {
+      "source": "icsc",
+      "place": "PubChem CID 24458, Effects of Short Term Exposure",
+      "text": "irritating to the respiratory tract",
+      "note": "About the salt without crystal water"
+    }
+  ],
   "missing": [],
   "reviewedBy": []
 }

@@ -161,6 +161,14 @@
     }
   ],
   "hazards": [],
+  "warnings": [
+    {
+      "source": "chris",
+      "place": "PubChem CID 24014, Health Hazards",
+      "text": "contact with solid causes severe eye surface injury and skin irritation",
+      "note": "The entry names both the salt without water and this one"
+    }
+  ],
   "missing": [],
   "reviewedBy": []
 }

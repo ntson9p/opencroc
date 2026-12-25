@@ -352,8 +352,8 @@ describe("records", () => {
     expect(graded(range("a", 3), range("b", 3))).toBe(1);
     expect(graded(range("a", 3), range("b", 3, "a"))).toBe(0);
     expect(graded(range("a", 3), range("b", 3), range("c", 4))).toBe(0);
-    // A repeated source does not weaken a value either.
-    expect(graded(range("a", 3), range("b", 3), range("c", 4, "a"))).toBe(1);
+    // A repetition cannot confirm a value, but it can contradict it.
+    expect(graded(range("a", 3), range("b", 3), range("c", 4, "a"))).toBe(0);
 
     const share = (source: string, text: string, value: number, origin?: string) => ({
       ...at,

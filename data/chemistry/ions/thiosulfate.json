@@ -44,7 +44,7 @@
           "place": "table 14-4, printed page 38, S2O3-2, aq",
           "text": "-154. | -127.2 | 93.24 | 29.",
           "origin": "nbs",
-          "note": "Value read from the scan.",
+          "note": "Value read from the scan. Belongs to the enthalpy -154 kcal/mol of the same table, not to -155.9",
           "value": -127.2,
           "unit": "kcal/mol"
         }

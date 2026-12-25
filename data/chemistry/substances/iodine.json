@@ -168,9 +168,18 @@
       "from": [
         {
           "source": "seidell-1919",
+          "place": "page 325, iodine, Hartley",
+          "text": "25: 0.3395",
+          "note": "read from the scan. Gms. I per 1000 Gms. H2O",
+          "unit": "g/kg water",
+          "counts": "dry",
+          "points": [[18, 0.2765], [25, 0.3395], [35, 0.4661], [45, 0.6474], [55, 0.9222]]
+        },
+        {
+          "source": "seidell-1919",
           "place": "page 326, iodine, Herz and Paul",
           "text": "25: 0.340",
-          "note": "read from the scan. Page 325 has Hartley's curve in grams per 1000 g of water, a unit that this format lacks: 0.2765 at 18 °C, 0.3395 at 25, 0.4661 at 35, 0.6474 at 45, 0.9222 at 55. It agrees",
+          "note": "read from the scan",
           "unit": "g/L solution",
           "counts": "dry",
           "points": [[25, 0.34]]

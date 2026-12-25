@@ -209,6 +209,20 @@
     }
   ],
   "hazards": [],
+  "warnings": [
+    {
+      "source": "icsc",
+      "place": "PubChem CID 24380, Effects of Short Term Exposure",
+      "text": "irritating to the eyes, skin and respiratory tract",
+      "note": "About the salt without crystal water"
+    },
+    {
+      "source": "icsc",
+      "place": "PubChem CID 24380, Effects of Short Term Exposure",
+      "text": "Corrosive on ingestion",
+      "note": "If swallowed. About the salt without crystal water"
+    }
+  ],
   "missing": [],
   "reviewedBy": []
 }

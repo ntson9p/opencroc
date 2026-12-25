@@ -138,6 +138,14 @@
     }
   ],
   "hazards": [],
+  "warnings": [
+    {
+      "source": "icsc",
+      "place": "PubChem CID 5360315, Effects of Short Term Exposure",
+      "text": "mildly irritating to the eyes and respiratory tract",
+      "note": "About the salt without crystal water"
+    }
+  ],
   "missing": [],
   "reviewedBy": []
 }

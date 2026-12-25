@@ -124,7 +124,8 @@
           "place": "PubChem CID 10340, Other Experimental Properties",
           "text": "-4082 (decahydrate)",
           "value": -4082,
-          "unit": "kJ/mol"
+          "unit": "kJ/mol",
+          "note": "The source gives it for 0 °C, not 25 °C"
         }
       ]
     }

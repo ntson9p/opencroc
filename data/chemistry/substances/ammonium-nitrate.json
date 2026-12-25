@@ -296,10 +296,23 @@
       ]
     }
   ],
-  "missing": [
+  "hazards": [],
+  "warnings": [
     {
-      "what": "hazards",
-      "why": "Annex VI of the EU regulation lists neither the CAS number nor its group. The safety card ICSC 0216 calls it a strong oxidant (UN class 5.1) and has a label in words only: makes fires stronger, irritates skin and eyes, may harm the blood. An empty list would wrongly suggest that it is harmless."
+      "source": "icsc",
+      "place": "PubChem CID 22985, Chemical Dangers",
+      "text": "strong oxidant",
+      "note": "UN class 5.1 on the same card"
+    },
+    {
+      "source": "icsc",
+      "place": "PubChem CID 22985, Effects of Short Term Exposure",
+      "text": "irritating to the eyes, skin and respiratory tract"
+    },
+    {
+      "source": "icsc",
+      "place": "PubChem CID 22985, Effects of Short Term Exposure",
+      "text": "may cause effects on the blood"
     }
   ],
   "reviewedBy": []

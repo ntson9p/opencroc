@@ -127,7 +127,7 @@
           "source": "seidell-1919",
           "place": "page 245, chlorine, Winkler",
           "text": "20: 0.716",
-          "note": "read from the scan. total pressure 760 mm, with the water vapour. Below 9.6 °C the crystals Cl2·8H2O form, so the curve starts at 10 °C. hsdb quotes 6,300 mg/L at 25 °C (a journal), which agrees; this format has no mg/L",
+          "note": "read from the scan. total pressure 760 mm, with the water vapour. Below 9.6 °C the crystals Cl2·8H2O form, so the curve starts at 10 °C",
           "unit": "g/100 g water",
           "counts": "dry",
           "points": [
@@ -162,6 +162,16 @@
           "unit": "g/100 cm3 water",
           "counts": "dry",
           "points": [[30, 0.57]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-work",
+          "place": "PubChem CID 24526, Solubility",
+          "text": "In water, 6,300 mg/L at 25 °C",
+          "note": "Amoore and Hautala, J. Appl. Toxicol. 1983",
+          "unit": "mg/L solution",
+          "counts": "dry",
+          "points": [[25, 6300]]
         }
       ]
     }

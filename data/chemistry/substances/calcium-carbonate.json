@@ -119,7 +119,7 @@
           "source": "seidell-1919",
           "place": "page 193, calcium carbonate",
           "text": "20: 0.065",
-          "note": "read from the scan. Wells 1915, calcite in water in contact with air. Its carbon dioxide helps to dissolve it as hydrogencarbonate. In pure water less dissolves: 14 mg/L at 25 °C (ICSC in PubChem CID 10112)",
+          "note": "read from the scan. Wells 1915, calcite in water in contact with air. Its carbon dioxide helps to dissolve it as hydrogencarbonate. In pure water less dissolves, see the other sources",
           "unit": "g/L solution",
           "counts": "dry",
           "points": [
@@ -141,6 +141,15 @@
           "unit": "g/100 g water",
           "counts": "dry",
           "points": [[20, 0.00066]]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10112, Solubility",
+          "text": "Solubility in water, mg/l at 25 °C: 14",
+          "note": "In pure water",
+          "unit": "mg/L solution",
+          "counts": "dry",
+          "points": [[25, 14]]
         }
       ]
     }

@@ -185,6 +185,14 @@
     }
   ],
   "hazards": [],
+  "warnings": [
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 23665710, Uses",
+      "text": "Oxidizing agent in volumetric chemical analysis"
+    }
+  ],
   "missing": [
     {
       "what": "boiling",

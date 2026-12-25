@@ -38,14 +38,6 @@
       "celsius": 25,
       "from": [
         {
-          "source": "usgs-2131",
-          "place": "table 1, CO3-2 (aqueous ion), printed page 15",
-          "text": "-50.0 | -675.2 | -527.0",
-          "origin": "codata-key",
-          "value": -527.0,
-          "unit": "kJ/mol"
-        },
-        {
           "source": "nbs-270-3",
           "place": "table 23(2), printed page 107, CO3-2, aq",
           "text": "-161.84 | -126.17 | -13.6",
@@ -53,6 +45,15 @@
           "note": "Value read from the scan.",
           "value": -126.17,
           "unit": "kcal/mol"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "table 1, CO3-2 (aqueous ion), printed page 15",
+          "text": "-50.0 | -675.2 | -527.0",
+          "origin": "codata-key",
+          "value": -527.0,
+          "unit": "kJ/mol",
+          "note": "Does not fit the enthalpy and entropy of its own line, which give -527.9 like the other source"
         }
       ]
     },

@@ -202,7 +202,7 @@
       ]
     },
     {
-      "applies": "solution of at least 5%",
+      "applies": "solution of at least 25%",
       "pictograms": ["GHS05", "GHS09"],
       "statements": ["H314", "H335", "H400"],
       "from": [
@@ -210,20 +210,20 @@
           "source": "clp",
           "place": "Annex VI table 3, index 007-001-01-2",
           "text": "1336-21-6 Skin Corr. 1B H314 GHS05 H314 STOT SE 3; H335",
-          "note": "The table prints no separate symbol for H335"
+          "note": "H400 from 25%, the general limit of Annex I, table 4.1.1 (the entry prints no M-factor). The table prints no separate symbol for H335"
         }
       ]
     },
     {
-      "applies": "solution below 5%",
-      "pictograms": ["GHS05", "GHS09"],
-      "statements": ["H314", "H400"],
+      "applies": "solution from 5% to below 25%",
+      "pictograms": ["GHS05"],
+      "statements": ["H314", "H335"],
       "from": [
         {
           "source": "clp",
           "place": "Annex VI table 3, index 007-001-01-2",
           "text": "1336-21-6 Skin Corr. 1B H314 GHS05 H314 STOT SE 3; H335",
-          "note": "The table gives a limit only for H335"
+          "note": "H335 from 5% by this entry, H314 from 5% by Annex I, table 3.2.3. Below 5% the regulation gives no fixed limit: the pH decides (Annex I, 3.2.3.3.4.2), so a weaker solution is not proven harmless"
         }
       ]
     }

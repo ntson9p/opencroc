@@ -103,7 +103,7 @@
           "source": "ict-4",
           "place": "page 222, Cu(NO3)2",
           "text": "M ± 3%, 20: 6.56",
-          "note": "read from the scan",
+          "note": "read from the scan. The point at 25 °C is the change to 3 H2O. The row of this solid prints 7.95 there",
           "unit": "mol/kg water",
           "counts": "dry",
           "points": [[0, 4.37], [10, 5.18], [20, 6.56], [25, 8]]
@@ -167,10 +167,19 @@
       ]
     }
   ],
-  "missing": [
+  "hazards": [],
+  "warnings": [
     {
-      "what": "hazards",
-      "why": "Annex VI of the EU regulation lists neither the CAS number nor this group of nitrates. No safety card (ICSC) exists either. An empty list would wrongly suggest that it is harmless."
+      "source": "chris",
+      "place": "PubChem CID 18616, Health Hazards",
+      "text": "contact with solid causes severe eye surface injury and skin irritation"
+    },
+    {
+      "source": "hsdb",
+      "origin": "sax",
+      "place": "PubChem CID 25251, Hazardous Reactivities and Incompatibilities",
+      "text": "They are powerful oxidizing agents",
+      "note": "About nitrates in general"
     }
   ],
   "reviewedBy": []

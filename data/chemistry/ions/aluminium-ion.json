@@ -43,7 +43,8 @@
           "text": "-332 | -538.4 | -489.4",
           "origin": "codata-key",
           "value": -489.4,
-          "unit": "kJ/mol"
+          "unit": "kJ/mol",
+          "note": "Belongs to the entropy -332 of the same book, not to -325"
         },
         {
           "source": "nbs-270-3",

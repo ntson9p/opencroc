@@ -42,7 +42,7 @@
           "place": "table 19-3, printed page 74, H2PO4-, aq",
           "text": "-311.3 | -271.3 | 198.86 | 21.3",
           "origin": "nbs",
-          "note": "Value read from the scan.",
+          "note": "Value read from the scan. Older than the other values for phosphates. Do not combine them to calculate an equilibrium: see the equilibria for measured ones",
           "value": -271.3,
           "unit": "kcal/mol"
         },

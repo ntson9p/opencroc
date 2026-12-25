@@ -66,6 +66,21 @@
   ],
   "solubility": [],
   "looks": [],
+  "hazards": [],
+  "warnings": [
+    {
+      "source": "chris",
+      "place": "PubChem CID 25251, Health Hazards",
+      "text": "Dust irritates eyes and can irritate skin on prolonged contact."
+    },
+    {
+      "source": "hsdb",
+      "origin": "sax",
+      "place": "PubChem CID 25251, Hazardous Reactivities and Incompatibilities",
+      "text": "They are powerful oxidizing agents",
+      "note": "About nitrates in general"
+    }
+  ],
   "missing": [
     {
       "what": "solubility",
@@ -74,10 +89,6 @@
     {
       "what": "look",
       "why": "Colour: only a description without a source in PubChem CID 25251 (CAMEO: violet). The Merck and CRC entries quoted there name no colour, and there is no safety card."
-    },
-    {
-      "what": "hazards",
-      "why": "Annex VI of the EU regulation lists neither the CAS number nor this group of nitrates. No safety card (ICSC) exists either. An empty list would wrongly suggest that it is harmless."
     }
   ],
   "reviewedBy": []

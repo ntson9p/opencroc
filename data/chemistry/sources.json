@@ -575,6 +575,10 @@
     "sorensen-1909": {
       "title": "S. P. L. Sørensen, measurements of indicators with the hydrogen electrode, 1909–1912",
       "confirmOnly": false
+    },
+    "other-work": {
+      "title": "A paper, report or database, named in the note",
+      "confirmOnly": false
     }
   }
 }

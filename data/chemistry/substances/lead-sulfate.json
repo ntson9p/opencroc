@@ -137,7 +137,7 @@
           "source": "seidell-1919",
           "place": "page 363, lead sulfate",
           "text": "25: 0.045",
-          "note": "read from the scan. Mitchell 1926 (PubChem CID 24008) has a little less, 32 mg/L at 15 °C",
+          "note": "read from the scan",
           "unit": "g/L solution",
           "counts": "dry",
           "points": [
@@ -172,6 +172,16 @@
           "unit": "g/100 g water",
           "counts": "dry",
           "points": [[20, 0.0042]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-work",
+          "place": "PubChem CID 24008, Solubility",
+          "text": "In water, 32 mg/L at 15 °C",
+          "note": "Mitchell, J. Chem. Soc. 1926",
+          "unit": "mg/L solution",
+          "counts": "dry",
+          "points": [[15, 32]]
         }
       ]
     }

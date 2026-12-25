@@ -210,19 +210,10 @@
           "source": "seidell-1919",
           "place": "page 370, lithium chloride",
           "text": "20: 78.5",
-          "note": "read from the scan. The table does not name the solid",
+          "note": "read from the scan. The table does not name the solid. Its last point, 127.5 at 100 °C, stands under LiCl: the ICT have the change to LiCl at 98 °C",
           "unit": "g/100 g water",
           "counts": "dry",
-          "points": [
-            [20, 78.5],
-            [25, 81.5],
-            [30, 84.5],
-            [40, 90.5],
-            [50, 97],
-            [60, 103],
-            [80, 115],
-            [100, 127.5]
-          ]
+          "points": [[20, 78.5], [25, 81.5], [30, 84.5], [40, 90.5], [50, 97], [60, 103], [80, 115]]
         },
         {
           "source": "hsdb",
@@ -231,7 +222,8 @@
           "text": "In water (g/100g): 83.2 at 20 °C, 89.8 at 40 °C, 98.4 at 60 °C, 111.9 at 80 °C, 128.3 at 100 °C",
           "unit": "g/100 g water",
           "counts": "dry",
-          "points": [[20, 83.2], [40, 89.8], [60, 98.4], [80, 111.9], [100, 128.3]]
+          "points": [[20, 83.2], [40, 89.8], [60, 98.4], [80, 111.9]],
+          "note": "The value for 100 °C stands under LiCl"
         },
         {
           "source": "hsdb",

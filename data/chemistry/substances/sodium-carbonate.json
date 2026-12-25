@@ -159,7 +159,8 @@
           "place": "PubChem CID 10340, Other Experimental Properties",
           "text": "-1131 (soda ash)",
           "value": -1131,
-          "unit": "kJ/mol"
+          "unit": "kJ/mol",
+          "note": "The source gives it for 0 °C, not 25 °C"
         }
       ]
     }

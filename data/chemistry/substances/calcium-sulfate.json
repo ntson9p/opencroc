@@ -79,7 +79,7 @@
           "origin": "nbs",
           "place": "page 779, table 87-2, CaSO4",
           "text": "1400",
-          "note": "read from the scan",
+          "note": "read from the scan. The table contradicts itself: 1573 K in the same line would be 1300 °C",
           "value": 1400,
           "unit": "°C"
         },

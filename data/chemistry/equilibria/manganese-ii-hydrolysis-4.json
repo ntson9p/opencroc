@@ -22,8 +22,8 @@
         },
         {
           "source": "phreeqc-sit",
-          "place": "SOLUTION_SPECIES, line 4865: Mn+2 - 4 H+ + 4 H2O = Mn(OH)4-2",
-          "text": "log_k -48.3 #NAGRA, TR 91-18; F.J. PEARSON, U. BERNER, W. HUMMEL; Nagra thermochemical data base, supplemental data 05/91PEA/BER 11891 EN; Nagra TR 91-18 (mai 1",
+          "place": "SOLUTION_SPECIES, line 4864",
+          "text": "Mn+2 - 4 H+ + 4 H2O = Mn(OH)4-2 log_k -48.3 #NAGRA",
           "origin": "phreeqc-llnl",
           "note": "Same number as llnl.dat, so it counts as the same source.",
           "value": -48.3,

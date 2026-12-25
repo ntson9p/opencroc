@@ -243,6 +243,13 @@
     }
   ],
   "hazards": [],
+  "warnings": [
+    {
+      "source": "icsc",
+      "place": "PubChem CID 516892, Effects of Short Term Exposure",
+      "text": "mildly irritating to the eyes"
+    }
+  ],
   "missing": [],
   "reviewedBy": []
 }

@@ -19,7 +19,7 @@
           "source": "ict-1",
           "place": "page 122, CuCl2",
           "text": "3.054",
-          "note": "read from the scan. The two sources differ by 11%. The Merck Index is newer, but may only confirm",
+          "note": "read from the scan. The two sources differ by 11%. The Merck Index is newer, but may only confirm. With 3.39 each water in CuCl2·2H2O takes 14.0 cm3/mol, as in other hydrates, with 3.054 only 11.9: so 3.39 is more likely",
           "value": 3.054,
           "unit": "g/cm3"
         },
@@ -144,7 +144,7 @@
         {
           "source": "ostwald-1914",
           "place": "page 661",
-          "text": "yellow-brown powder",
+          "text": "in a current of chlorine, as a yellow-brown powder",
           "colour": "brown"
         },
         {
@@ -157,6 +157,13 @@
     }
   ],
   "hazards": [],
+  "warnings": [
+    {
+      "source": "chris",
+      "place": "PubChem CID 24014, Health Hazards",
+      "text": "contact with solid causes severe eye surface injury and skin irritation"
+    }
+  ],
   "missing": [
     {
       "what": "boiling",

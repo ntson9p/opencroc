@@ -296,10 +296,24 @@
       ]
     }
   ],
-  "missing": [
+  "hazards": [],
+  "warnings": [
     {
-      "what": "hazards",
-      "why": "Annex VI of the EU regulation lists neither the CAS number nor this group of nitrates. The safety card ICSC 0184 calls it a strong oxidant (UN class 5.1) but gives no hazard statements. An empty list would wrongly suggest that it is harmless."
+      "source": "icsc",
+      "place": "PubChem CID 24434, Chemical Dangers",
+      "text": "strong oxidant",
+      "note": "UN class 5.1 on the same card"
+    },
+    {
+      "source": "icsc",
+      "place": "PubChem CID 24434, Effects of Short Term Exposure",
+      "text": "irritating to the eyes, skin and respiratory tract"
+    },
+    {
+      "source": "icsc",
+      "place": "PubChem CID 24434, Effects of Short Term Exposure",
+      "text": "could cause effects on the blood",
+      "note": "If swallowed"
     }
   ],
   "reviewedBy": []

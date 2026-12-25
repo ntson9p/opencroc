@@ -19,7 +19,8 @@
           "place": "table 1, Ba+2 (aqueous ion), printed page 5",
           "text": "8.40 | -532.5 | -555.4",
           "value": -532.5,
-          "unit": "kJ/mol"
+          "unit": "kJ/mol",
+          "note": "With it barium sulfate would take 31.8 kJ/mol to dissolve, with -537.6 only 26.7. The equilibrium files have 26.6, which fits the older value"
         },
         {
           "source": "nbs-270-6",

@@ -177,6 +177,13 @@
     ]
   },
   "hazards": [],
+  "warnings": [
+    {
+      "source": "icsc",
+      "place": "PubChem CID 23968, Inhalation Risk",
+      "text": "can cause suffocation"
+    }
+  ],
   "missing": [],
   "reviewedBy": []
 }

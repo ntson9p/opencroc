@@ -264,6 +264,13 @@
     }
   ],
   "hazards": [],
+  "warnings": [
+    {
+      "source": "icsc",
+      "place": "PubChem CID 4873, Effects of Short Term Exposure",
+      "text": "irritating to the eyes and respiratory tract"
+    }
+  ],
   "missing": [],
   "reviewedBy": []
 }

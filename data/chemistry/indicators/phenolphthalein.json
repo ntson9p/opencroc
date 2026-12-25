@@ -106,7 +106,7 @@
   ],
   "hazards": [
     {
-      "applies": "solid, and solution of at least 1%",
+      "applies": "solid, and solution of at least 3%",
       "pictograms": ["GHS08"],
       "statements": ["H350", "H341", "H361f"],
       "from": [
@@ -114,7 +114,20 @@
           "source": "clp",
           "place": "Annex VI table 3, index 604-076-00-1",
           "text": "77-09-8 Carc. 1B Muta. 2 H350 GHS08 H350",
-          "note": "The table gives the limit of 1 % for H350"
+          "note": "H361f from 3%, the general limit of Annex I, table 3.7.2"
+        }
+      ]
+    },
+    {
+      "applies": "solution from 1% to below 3%",
+      "pictograms": ["GHS08"],
+      "statements": ["H350", "H341"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI table 3, index 604-076-00-1",
+          "text": "77-09-8 Carc. 1B Muta. 2 H350 GHS08 H350",
+          "note": "The table gives the limit of 1% for H350. H341 also begins at 1%, by the general limit of Annex I, table 3.5.2"
         }
       ]
     }

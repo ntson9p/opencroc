@@ -189,6 +189,13 @@
     ]
   },
   "hazards": [],
+  "warnings": [
+    {
+      "source": "icsc",
+      "place": "PubChem CID 947, Inhalation Risk",
+      "text": "risk of suffocation when in confined areas"
+    }
+  ],
   "missing": [],
   "reviewedBy": []
 }

@@ -74,9 +74,12 @@ const solubilitySchema = z.strictObject({
         ...placeFields,
         unit: z.enum([
           "g/100 g water",
+          "g/kg water",
           "g/100 g solution",
           "g/100 cm3 water",
+          "g/100 cm3 solution",
           "g/L solution",
+          "mg/L solution",
           "mol/kg water",
           "mole fraction",
         ]),
@@ -125,7 +128,7 @@ const smellSchema = z.strictObject({
   from: z.array(z.strictObject(placeFields)).min(1),
 });
 
-/** From the law on labelling. `undefined` means that nobody has looked yet. */
+/** Symbols and statements that the law on labelling prescribes. */
 const hazardSchema = z.strictObject({
   /** Such as "solid" or "solution of at least 25%". */
   applies: z.string(),
@@ -133,6 +136,18 @@ const hazardSchema = z.strictObject({
   statements: z.array(z.string().regex(/^H\d{3}[A-Za-z]*$/)),
   from: z.array(z.strictObject(placeFields)).min(1),
 });
+
+const hazardFields = {
+  /**
+   * An empty list means only that the EU list (Annex VI of `clp`) does not name the chemical.
+   * It never means "harmless": that list lacks many oxidants, irritants and caustic oxides.
+   * Never show such a chemical as safe. `undefined` means that nobody has looked, or that the
+   * law is not clear; then `missing` says why.
+   */
+  hazards: z.array(hazardSchema).optional(),
+  /** Dangers in the words of other sources. Important if `hazards` is empty or missing. */
+  warnings: z.array(z.strictObject(placeFields)).default([]),
+};
 
 const nameList = z.array(z.string().min(1)).default([]);
 const namesSchema = z.strictObject({
@@ -165,7 +180,7 @@ export const substanceSchema = z.strictObject({
   roomState: z.enum(["solid", "liquid", "gas", "aqueous"]),
   solubility: z.array(solubilitySchema).default([]),
   smell: smellSchema.optional(),
-  hazards: z.array(hazardSchema).optional(),
+  ...hazardFields,
 });
 
 export const ionSchema = z.strictObject({ ...common, formula: z.string() });
@@ -188,7 +203,7 @@ export const indicatorSchema = z.strictObject({
       }),
     )
     .default([]),
-  hazards: z.array(hazardSchema).optional(),
+  ...hazardFields,
 });
 
 export const mixtureSchema = z.strictObject({

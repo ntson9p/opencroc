@@ -209,6 +209,15 @@
       ]
     }
   ],
+  "warnings": [
+    {
+      "source": "hsdb",
+      "origin": "other-work",
+      "place": "PubChem CID 6093286, Non-Human Toxicity Excerpts",
+      "text": "This substance is corrosive.",
+      "note": "Quotes the IUCLID data set of the EU"
+    }
+  ],
   "missing": [
     {
       "what": "hazards",

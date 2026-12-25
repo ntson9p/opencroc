@@ -172,6 +172,16 @@
           "unit": "g/100 g water",
           "counts": "dry",
           "points": [[20, 0.16]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-work",
+          "place": "PubChem CID 6093208, Solubility",
+          "text": "In water, 1730 mg/L at 20 °C",
+          "note": "PubMed 2205893",
+          "unit": "mg/L solution",
+          "counts": "dry",
+          "points": [[20, 1730]]
         }
       ]
     }
@@ -209,6 +219,18 @@
     }
   ],
   "hazards": [],
+  "warnings": [
+    {
+      "source": "icsc",
+      "place": "PubChem CID 6093208, Effects of Short Term Exposure",
+      "text": "corrosive to the eyes and skin"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 6093208, Health Hazards",
+      "text": "Dust irritates eyes, nose and throat."
+    }
+  ],
   "missing": [],
   "reviewedBy": []
 }

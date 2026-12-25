@@ -1,5 +1,6 @@
 import { imbalance, parseEquation, parseFormula } from "./formula.ts";
-import { coloursAgree, gradeOf, mayLead, solubilityCurve } from "./grade.ts";
+import { coloursAgree, confirmed, gradeOf, mayLead, solubilityCurve, WEAK } from "./grade.ts";
+import { numbersIn } from "./numbers.ts";
 import {
   type ChemistryValue,
   elementsSchema,
@@ -115,13 +116,24 @@ export function checkChemistry(raw: RawChemistry): Report {
       seen.add(place);
       checkFrom(value.from, place);
       // The value must be in the quoted text, so that a person or program can find it.
-      for (const { text, value: number } of value.from) {
-        if (!digitsOf(text).includes(digitsOf(String(Math.abs(number))))) {
+      for (const { text, value: number, note } of value.from) {
+        const read = numbersIn(text).filter((printed) => printed.value === Math.abs(number));
+        if (read.length === 0) {
           problems.push(`${place}: the text "${text}" does not contain ${number}.`);
+        } else if (number !== 0 && !note && read.every(({ negative }) => negative !== number < 0)) {
+          problems.push(`${place}: ${number} has another sign than "${text}". Say why in a note.`);
         }
       }
       count(gradeOf(value, mass).grade === "A", place, oneSource(value.from));
     }
+  };
+
+  const checkHazards = (
+    { hazards, warnings }: Pick<Substance, "hazards" | "warnings">,
+    where: string,
+  ) => {
+    for (const { from } of hazards ?? []) checkFrom(from, `${where} hazards`);
+    checkFrom(warnings, `${where} warnings`, true);
   };
 
   const records = new Map<string, Folder>();
@@ -161,9 +173,13 @@ export function checkChemistry(raw: RawChemistry): Report {
       const dry = massOf(curve.solid.split("·")[0] ?? "", place);
       if (crystals === undefined || dry === undefined) continue;
       checkFrom(curve.from, place);
-      for (const { unit, points } of curve.from) {
-        const strong = unit === "g/L solution" && points.some(([, value]) => value > 20);
-        if (strong) problems.push(`${place}: "g/L solution" needs the density of the solution.`);
+      for (const { unit, points, text } of curve.from) {
+        const strong = points.some(([, value]) => value > (WEAK[unit] ?? Number.POSITIVE_INFINITY));
+        if (strong) problems.push(`${place}: "${unit}" needs the density of the solution.`);
+        const printed = new Set(numbersIn(text).map(({ value }) => value));
+        if (!points.some(([, value]) => printed.has(value))) {
+          problems.push(`${place}: the text "${text}" contains none of the values.`);
+        }
         const rising = points.every(([t], i) => i === 0 || t > (points[i - 1]?.[0] ?? t));
         if (!rising) problems.push(`${place}: sort the points by temperature.`);
       }
@@ -176,7 +192,7 @@ export function checkChemistry(raw: RawChemistry): Report {
       count(coloursAgree(from), `${where} look ${state}`, oneSource(from));
     }
     if (substance.smell) checkFrom(substance.smell.from, `${where} smell`, true);
-    for (const { from } of hazards ?? []) checkFrom(from, `${where} hazards`);
+    checkHazards(substance, where);
 
     const has = new Set<string>(values.map(({ property }) => property));
     if (solubility.length > 0) has.add("solubility");
@@ -210,20 +226,29 @@ export function checkChemistry(raw: RawChemistry): Report {
     for (const { from, below, above } of indicator.changes) {
       const place = `${where} ${below} to ${above}`;
       checkFrom(from, place);
-      const [first, ...others] = from;
+      const [first] = from;
       if (!first) continue;
+      for (const { text, low, high } of from) {
+        const printed = new Set(numbersIn(text).map(({ value }) => value));
+        for (const number of [low, high]) {
+          if (printed.has(number)) continue;
+          problems.push(`${place}: the text "${text}" does not contain ${number}.`);
+        }
+      }
       if (first.low >= first.high || first.low < last) problems.push(`${place}: wrong order.`);
       last = first.low;
-      const close = others.filter(
-        ({ low, high }) => Math.abs(low - first.low) <= 0.3 && Math.abs(high - first.high) <= 0.3,
+      const close = confirmed(
+        from,
+        (one, other) =>
+          Math.abs(one.low - other.low) <= 0.3 && Math.abs(one.high - other.high) <= 0.3,
       );
-      count(close.length > 0 && close.length === others.length, place, oneSource(from));
+      count(close, place, oneSource(from));
     }
     for (const { state, from } of indicator.looks) {
       checkFrom(from, `${where} look ${state}`, true);
       count(coloursAgree(from), `${where} look ${state}`, oneSource(from));
     }
-    for (const { from } of indicator.hazards ?? []) checkFrom(from, `${where} hazards`);
+    checkHazards(indicator, where);
     for (const { what, why } of indicator.missing) missing.push(`${where} ${what}: ${why}`);
   }
   for (const mixture of parsed("mixtures")) {
@@ -235,9 +260,16 @@ export function checkChemistry(raw: RawChemistry): Report {
         problems.push(`${where}: no substance "${substance}".`);
       }
       checkFrom(from, `${where} ${substance}`);
-      const first = from[0]?.share ?? 0;
-      const agree =
-        from.length > 1 && from.every(({ share }) => Math.abs(share / first - 1) < 0.03);
+      for (const { text, share } of from) {
+        // Printed as a share, in % or in parts per million.
+        const printed = numbersIn(text).some(({ value }) =>
+          [1, 1e2, 1e6].some((parts) => Math.abs(value / parts / share - 1) < 1e-9),
+        );
+        if (!printed) {
+          problems.push(`${where} ${substance}: the text "${text}" does not contain ${share}.`);
+        }
+      }
+      const agree = confirmed(from, (one, other) => Math.abs(other.share / one.share - 1) < 0.03);
       count(agree, `${where} ${substance}`, oneSource(from));
     }
   }
@@ -269,10 +301,3 @@ export function checkChemistry(raw: RawChemistry): Report {
     unconfirmed,
   };
 }
-
-/** "−1 234,5" and "1234.5" have the same digits. Zeros at the end do not matter. */
-const digitsOf = (text: string) =>
-  text
-    .replace(/(\d)[\s,](?=\d)/g, "$1")
-    .replace(/(\.\d*?)0+(?!\d)/g, "$1")
-    .replace(/\.(?!\d)/g, "");

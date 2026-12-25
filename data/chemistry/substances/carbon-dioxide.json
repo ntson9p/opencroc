@@ -77,7 +77,7 @@
           "source": "seidell-1919",
           "place": "page 227, carbon dioxide",
           "text": "20: 0.169",
-          "note": "read from the scan. total pressure 760 mm, with the water vapour. hsdb also has 2.9X10+3 mg/L at 25 °C (Yalkowsky), twice as much; icsc 2 g/l without a temperature; niosh the rounded 0.2 %",
+          "note": "read from the scan. total pressure 760 mm, with the water vapour. icsc has 2 g/l without a temperature, niosh the rounded 0.2 %",
           "unit": "g/100 g water",
           "counts": "dry",
           "points": [
@@ -102,6 +102,16 @@
           "unit": "mole fraction",
           "counts": "dry",
           "points": [[25, 0.000704]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-handbook",
+          "place": "PubChem CID 280, Solubility",
+          "text": "In water, 2.9X10+3 mg/L at 25 °C",
+          "note": "Yalkowsky, Handbook of Aqueous Solubility Data, 2010. Twice as much as the others",
+          "unit": "mg/L solution",
+          "counts": "dry",
+          "points": [[25, 2900]]
         }
       ]
     }
@@ -157,6 +167,13 @@
     ]
   },
   "hazards": [],
+  "warnings": [
+    {
+      "source": "icsc",
+      "place": "PubChem CID 280, Inhalation Risk",
+      "text": "serious risk of suffocation when in confined areas"
+    }
+  ],
   "missing": [],
   "reviewedBy": []
 }

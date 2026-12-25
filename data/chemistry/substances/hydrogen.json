@@ -128,7 +128,7 @@
           "source": "seidell-1919",
           "place": "page 316, hydrogen",
           "text": "20: 0.000162",
-          "note": "read from the scan. total pressure 760 mm, with the water vapour. hsdb quotes 1.62 mg/L at 21 °C (Venable and Fuwa 1922), which agrees; this format has no mg/L",
+          "note": "read from the scan. total pressure 760 mm, with the water vapour",
           "unit": "g/100 g water",
           "counts": "dry",
           "points": [
@@ -145,6 +145,16 @@
             [80, 7.9e-5],
             [100, 0]
           ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-work",
+          "place": "PubChem CID 783, Solubility",
+          "text": "In water, 1.62 mg/L at 21 °C",
+          "note": "Venable and Fuwa, Ind. Eng. Chem. 1922. icsc has the same number",
+          "unit": "mg/L solution",
+          "counts": "dry",
+          "points": [[21, 1.62]]
         }
       ]
     }
