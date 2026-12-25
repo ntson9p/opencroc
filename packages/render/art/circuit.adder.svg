@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -100 60 200">
+  <g data-if="wiredLogicSupply">
+    <path d="M0 -100V-95.0M0 100V95.0" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <text x="4" y="-97" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+    <text x="4" y="97" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+  </g>
+  <path d="M-30 -90H-21M-30 -70H-21M-30 -50H-21M-30 -30H-21M-30 -10H-21M-30 10H-21M-30 30H-21M-30 50H-21M-30 90H-21M30 -90H21M30 -70H21M30 -50H21M30 -30H21M30 90H21" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-21" y="-95" width="42" height="190" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <text x="-15.8" y="-90" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">A0</text>
+  <text x="-15.8" y="-70" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">A1</text>
+  <text x="-15.8" y="-50" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">A2</text>
+  <text x="-15.8" y="-30" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">A3</text>
+  <text x="-15.8" y="-10" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">B0</text>
+  <text x="-15.8" y="10" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">B1</text>
+  <text x="-15.8" y="30" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">B2</text>
+  <text x="-15.8" y="50" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">B3</text>
+  <text x="-15.8" y="90" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Cᵢ</text>
+  <text x="15.8" y="-90" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">S0</text>
+  <text x="15.8" y="-70" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">S1</text>
+  <text x="15.8" y="-50" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">S2</text>
+  <text x="15.8" y="-30" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">S3</text>
+  <text x="15.8" y="90" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Cₒ</text>
+  <text x="0" y="-14" font-size="9" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Σ</text>
+  <text x="-4" y="2" font-size="9" fill="var(--accent, #0b6b61)" data-value="sum" font-family="sans-serif" text-anchor="middle" dy="0.35em">0</text>
+</svg>

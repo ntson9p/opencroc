@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -40 60 80">
+  <g data-if="inputs=two">
+    <g data-if="wiredLogicSupply">
+      <path d="M0 -40V-17M0 40V17" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+      <text x="4" y="-37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+      <text x="4" y="37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+    </g>
+    <rect x="-18" y="-17" width="36" height="34" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  </g>
+  <g data-if="inputs=three">
+    <g data-if="wiredLogicSupply">
+      <path d="M0 -40V-36M0 40V17" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+      <text x="4" y="-37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+      <text x="4" y="37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+    </g>
+    <path d="M-30 -30H-18" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <rect x="-18" y="-36" width="36" height="53" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  </g>
+  <g data-if="inputs=four">
+    <g data-if="wiredLogicSupply">
+      <path d="M0 -40V-36M0 40V36" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+      <text x="4" y="-37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+      <text x="4" y="37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+    </g>
+    <path d="M-30 -30H-18M-30 30H-18" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <rect x="-18" y="-36" width="36" height="72" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  </g>
+  <path d="M-30 -10H-18M-30 10H-18" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M23 0H30" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <circle cx="20.5" cy="0" r="2.5" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <text x="0" y="0" font-size="11" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">≥1</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -20 60 40">
+  <path d="M-30 0H-19M19 0H30M0 20V13" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-19" y="-13" width="38" height="26" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <text x="-13" y="0" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">IN</text>
+  <text x="11.5" y="0" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">OUT</text>
+  <text x="0" y="8.5" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">GND</text>
+</svg>

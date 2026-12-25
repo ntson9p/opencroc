@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 40 20">
+  <path d="M-20 0H-12M12 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-12" y="-4" width="24" height="8" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <g data-glow="temperature" data-zero="313" data-scale="0.0015">
+    <rect x="-12" y="-4" width="24" height="8" fill="var(--hot, #ff6a2b)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  </g>
+  <path d="M-6 -4V4M0 -4V4M6 -4V4" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+</svg>

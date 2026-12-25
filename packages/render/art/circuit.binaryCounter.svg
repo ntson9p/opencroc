@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -50 60 100">
+  <g data-if="wiredLogicSupply">
+    <path d="M0 -50V-45.0M0 50V45.0" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <text x="4" y="-47" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+    <text x="4" y="47" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+  </g>
+  <path d="M-30 -30H-21M-30 30H-21M30 -40H21M30 -20H21M30 0H21M30 20H21M30 40H21" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-21" y="-45" width="42" height="90" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-21 -33.5L-15 -30L-21 -26.5" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1"/>
+  <text x="-17.1" y="30" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">R</text>
+  <text x="15.8" y="-40" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Q0</text>
+  <text x="15.8" y="-20" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Q1</text>
+  <text x="15.8" y="0" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Q2</text>
+  <text x="15.8" y="20" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Q3</text>
+  <text x="17.1" y="40" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">C</text>
+  <text x="0" y="-14" font-size="5.4" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">CTR16</text>
+  <text x="-4" y="0" font-size="9" fill="var(--accent, #0b6b61)" data-value="count" font-family="sans-serif" text-anchor="middle" dy="0.35em">0</text>
+</svg>

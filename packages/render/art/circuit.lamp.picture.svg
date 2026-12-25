@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+  <g data-glow="brightness" data-scale="0.8">
+    <circle cx="0" cy="-4" r="15.8" fill="var(--glow, #ffd84a)" opacity="0.35"/>
+    <circle cx="0" cy="-4" r="13" fill="var(--glow, #ffd84a)" opacity="0.5"/>
+  </g>
+  <path d="M-20 0H-15V15H-6M20 0H15V15H6" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <circle cx="0" cy="-5" r="10.5" fill="var(--glass, #d9ebf2)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <g data-glow="brightness">
+    <circle cx="0" cy="-5" r="10.5" fill="var(--glow, #ffd84a)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  </g>
+  <path d="M-3 6V0L-4 -5M3 6V0L4 -5" fill="none" stroke="var(--soft, #57656a)" stroke-width="0.8"/>
+  <g data-if="!broken">
+    <path d="M-4 -5L-2 -8L0 -5L2 -8L4 -5" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1"/>
+  </g>
+  <g data-if="broken">
+    <path d="M-4 -5L-2.6 -7.4M4 -5L2.6 -7.4" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1"/>
+  </g>
+  <rect x="-5.5" y="4.5" width="11" height="8" rx="1" fill="var(--metal, #b4bfc4)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <path d="M-5.5 7H5.5M-5.5 9.7H5.5" fill="none" stroke="var(--soft, #57656a)" stroke-width="0.7"/>
+  <rect x="-7" y="12" width="14" height="6" rx="1.2" fill="var(--dark, #46545a)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+</svg>

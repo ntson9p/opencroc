@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+  <path d="M-20 0H-14M14 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-14" y="-14" width="28" height="28" rx="8" fill="var(--metal, #b4bfc4)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <circle cx="0" cy="0" r="10.5" fill="var(--dark, #46545a)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <g data-spin="speed">
+    <path d="M0 0C-3.6 -5 -2.8 -10.5 0 -13C2.8 -10.5 3.6 -5 0 0Z" fill="var(--red, #d13a30)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+    <path d="M0 0C6.13 -0.618 10.493 2.825 11.258 6.5C7.693 7.675 2.53 5.618 0 0Z" fill="var(--red, #d13a30)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+    <path d="M0 0C-2.53 5.618 -7.693 7.675 -11.258 6.5C-10.493 2.825 -6.13 -0.618 0 0Z" fill="var(--red, #d13a30)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  </g>
+  <circle cx="0" cy="0" r="2.4" fill="var(--white, #f4f4ec)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <text x="-16.5" y="-5" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+</svg>

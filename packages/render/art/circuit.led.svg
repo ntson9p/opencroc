@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 40 20">
+  <g data-glow="brightness">
+    <circle cx="0" cy="0" r="10" fill="var(--own, #d13a30)" opacity="0.3"/>
+    <circle cx="0" cy="0" r="8.5" fill="var(--own, #d13a30)" opacity="0.6"/>
+  </g>
+  <path d="M-20 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-6 -6V6L6 0Z" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-6 0H6" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M6 -6V6" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M2 -6L4.444 -8.444" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="0.9"/>
+  <path d="M6 -10L5.167 -7.611L3.611 -9.167Z" fill="var(--ink, #1f2a2e)"/>
+  <path d="M6.5 -5.5L8.944 -7.944" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="0.9"/>
+  <path d="M10.5 -9.5L9.667 -7.111L8.111 -8.667Z" fill="var(--ink, #1f2a2e)"/>
+</svg>

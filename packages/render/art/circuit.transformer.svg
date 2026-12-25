@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -20 60 40">
+  <path d="M-30 -10H-7a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 0 5H-30" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M30 -10H7a2.5 2.5 0 0 0 0 5a2.5 2.5 0 0 0 0 5a2.5 2.5 0 0 0 0 5a2.5 2.5 0 0 0 0 5H30" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-1.6 -12V12M1.6 -12V12" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.4"/>
+  <circle cx="-11" cy="-14" r="1.1" fill="var(--ink, #1f2a2e)"/>
+  <circle cx="11" cy="-14" r="1.1" fill="var(--ink, #1f2a2e)"/>
+</svg>

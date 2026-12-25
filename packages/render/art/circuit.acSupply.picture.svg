@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+  <path d="M-20 0H-16M16 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-16" y="-15" width="32" height="30" rx="2.5" fill="var(--metal, #b4bfc4)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <rect x="-10.5" y="-11.5" width="21" height="10" rx="1" fill="var(--dark, #46545a)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <path d="M-7 -6.5C-4.5 -12 -2.5 -12 0 -6.5S4.5 -1 7 -6.5" fill="none" stroke="var(--glow, #ffd84a)" stroke-width="1.2"/>
+  <circle cx="0" cy="6.5" r="5" fill="var(--white, #f4f4ec)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <path d="M0 6.5V2.5" fill="none" stroke="var(--red, #d13a30)" stroke-width="1.4"/>
+  <circle cx="-16" cy="0" r="1.8" fill="var(--metal, #b4bfc4)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <circle cx="16" cy="0" r="1.8" fill="var(--metal, #b4bfc4)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+</svg>

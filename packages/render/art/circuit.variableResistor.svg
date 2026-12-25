@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 40 20">
+  <path d="M-20 0H-10M10 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-10" y="-4" width="20" height="8" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-9 9L6.879 -6.879" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1"/>
+  <path d="M9 -9L7.864 -5.742L5.742 -7.864Z" fill="var(--ink, #1f2a2e)"/>
+</svg>

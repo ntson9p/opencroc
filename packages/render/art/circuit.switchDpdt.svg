@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -40 40 80">
+  <path d="M-20 -20H-9M9 -30H20M9 -10H20M-20 20H-9M9 10H20M9 30H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <g data-if="position=a">
+    <path d="M-9 -20L9 -29M-9 20L9 11" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <path d="M0 -23V-18M0 -15V-10M0 -7V-2M0 1V6M0 9V14" fill="none" stroke="var(--soft, #57656a)" stroke-width="0.8"/>
+  </g>
+  <g data-if="position=b">
+    <path d="M-9 -20L9 -11M-9 20L9 29" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <path d="M0 -14V-9M0 -6V-1M0 2V7M0 10V15M0 18V23" fill="none" stroke="var(--soft, #57656a)" stroke-width="0.8"/>
+  </g>
+  <circle cx="-9" cy="-20" r="1.3" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <circle cx="9" cy="-30" r="1.3" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <circle cx="9" cy="-10" r="1.3" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <circle cx="-9" cy="20" r="1.3" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <circle cx="9" cy="10" r="1.3" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <circle cx="9" cy="30" r="1.3" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+  <path d="M-20 0H-7M10 -20V-9M10 20V9" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-7 -9H4A11 11 0 0 1 14 0A11 11 0 0 1 4 9H-7Z" fill="var(--dark, #46545a)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <text x="2" y="0" font-size="5" fill="var(--white, #f4f4ec)" font-family="sans-serif" text-anchor="middle" dy="0.35em">×2</text>
+  <text x="-15" y="-4" font-size="4.5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">B</text>
+  <text x="14.5" y="-15" font-size="4.5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">C</text>
+  <text x="14.5" y="15" font-size="4.5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">E</text>
+</svg>

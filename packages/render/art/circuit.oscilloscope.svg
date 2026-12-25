@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 60 60">
+  <path d="M-30 -10H-26M-30 10H-26M0 30V26" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-26" y="-26" width="52" height="52" rx="3" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-20" y="-22" width="42" height="36" rx="1.5" data-screen="channel1 channel2" fill="var(--dark, #46545a)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <text x="-22.8" y="-14.5" font-size="4" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">1</text>
+  <text x="-22.8" y="14.5" font-size="4" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">2</text>
+  <text x="6" y="20.5" font-size="4.4" fill="var(--soft, #57656a)" font-family="sans-serif" text-anchor="middle" dy="0.35em">GND</text>
+</svg>

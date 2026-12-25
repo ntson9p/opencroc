@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 40 20">
+  <path d="M-20 0H-10M10 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-10" y="-4" width="20" height="8" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-11 9H-7L8 -8.5" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1"/>
+  <text x="12" y="-7" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−t°</text>
+</svg>

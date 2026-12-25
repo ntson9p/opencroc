@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+  <path d="M-20 0H-15M15 0H20M0 -20V-15M0 15V20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-15 0L0 -15L15 0L0 15Z" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M0 -9V9" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-4.5 4H4.5L0 -3.5Z" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-4.5 -3.5H4.5" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <text x="-10" y="0" font-size="6" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">~</text>
+  <text x="10" y="0" font-size="6" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">~</text>
+  <text x="5" y="-16.5" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+  <text x="5" y="16.5" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+</svg>

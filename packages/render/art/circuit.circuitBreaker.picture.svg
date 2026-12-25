@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 40 20">
+  <path d="M-20 0H-14M14 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-14" y="-9" width="28" height="18" rx="2" fill="var(--white, #f4f4ec)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <rect x="-6" y="-6.5" width="12" height="13" rx="1" fill="var(--dark, #46545a)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <g data-if="closed">
+    <g data-if="!tripped">
+      <rect x="-4" y="-6" width="8" height="6" rx="1" fill="var(--green, #2f9e4f)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+      <text x="0" y="3.7" font-size="5" fill="var(--white, #f4f4ec)" font-family="sans-serif" text-anchor="middle" dy="0.35em">I</text>
+    </g>
+    <g data-if="tripped">
+      <rect x="-4" y="0" width="8" height="6" rx="1" fill="var(--red, #d13a30)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+      <text x="0" y="-3" font-size="5" fill="var(--white, #f4f4ec)" font-family="sans-serif" text-anchor="middle" dy="0.35em">0</text>
+    </g>
+  </g>
+  <g data-if="!closed">
+    <rect x="-4" y="0" width="8" height="6" rx="1" fill="var(--red, #d13a30)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+    <text x="0" y="-3" font-size="5" fill="var(--white, #f4f4ec)" font-family="sans-serif" text-anchor="middle" dy="0.35em">0</text>
+  </g>
+</svg>

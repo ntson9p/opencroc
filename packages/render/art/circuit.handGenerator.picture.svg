@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+  <path d="M-20 0H-15M15 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-15" y="-4" width="30" height="20" rx="2" fill="var(--green, #2f9e4f)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <rect x="-15" y="10" width="30" height="6" rx="2" fill="var(--dark, #46545a)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <circle cx="0" cy="1" r="8" fill="var(--metal, #b4bfc4)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <g data-spin="speed" data-scale="6.283" data-pivot="0 1">
+    <path d="M0 1V-14" fill="none" stroke="var(--dark, #46545a)" stroke-width="2.6"/>
+    <circle cx="0" cy="-14.5" r="2.8" fill="var(--red, #d13a30)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  </g>
+  <circle cx="0" cy="1" r="2" fill="var(--white, #f4f4ec)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <circle cx="-15" cy="0" r="1.8" fill="var(--metal, #b4bfc4)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <circle cx="15" cy="0" r="1.8" fill="var(--metal, #b4bfc4)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <text x="-17.8" y="-5" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+</svg>

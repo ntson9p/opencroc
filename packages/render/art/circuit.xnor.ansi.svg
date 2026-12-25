@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -40 60 80">
+  <g data-if="inputs=two">
+    <g data-if="wiredLogicSupply">
+      <path d="M0 -40V-16M0 40V16" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+      <text x="4" y="-37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+      <text x="4" y="37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+    </g>
+  </g>
+  <g data-if="inputs=three">
+    <g data-if="wiredLogicSupply">
+      <path d="M0 -40V-16M0 40V16" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+      <text x="4" y="-37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+      <text x="4" y="37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+    </g>
+    <path d="M-30 -30H-23.5" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <path d="M-23.5 -16V-34" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  </g>
+  <g data-if="inputs=four">
+    <g data-if="wiredLogicSupply">
+      <path d="M0 -40V-16M0 40V16" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+      <text x="4" y="-37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+      <text x="4" y="37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+    </g>
+    <path d="M-30 -30H-23.5M-30 30H-23.5" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <path d="M-23.5 -16V-34M-23.5 16V34" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  </g>
+  <path d="M-30 -10H-20.3M-30 10H-20.3" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-19 -16H-8Q9 -16 18 0Q9 16 -8 16H-19Q-10 0 -19 -16Z" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-23.5 -16Q-14.5 0 -23.5 16" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M23 0H30" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <circle cx="20.5" cy="0" r="2.5" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+</svg>

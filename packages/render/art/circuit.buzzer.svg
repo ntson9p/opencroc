@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+  <path d="M-20 0H-6M6 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-10 -8H10A10 10 0 0 1 -10 -8Z" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <g data-glow="loudness" data-scale="1">
+    <path d="M-4 -11Q0 -14 4 -11M-7 -14Q0 -19 7 -14" fill="none" stroke="var(--accent, #0b6b61)" stroke-width="1.2"/>
+  </g>
+  <text x="-13" y="-4" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+</svg>

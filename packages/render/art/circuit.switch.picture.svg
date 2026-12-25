@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 40 20">
+  <path d="M-20 0H-9M9 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-15" y="-5" width="30" height="10" rx="2" fill="var(--white, #f4f4ec)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <g data-if="closed">
+    <path d="M-9 0H9" fill="none" stroke="var(--copper, #b8733a)" stroke-width="2.6"/>
+  </g>
+  <g data-if="!closed">
+    <path d="M-9 0L7 -8" fill="none" stroke="var(--copper, #b8733a)" stroke-width="2.6"/>
+  </g>
+  <g data-if="closed">
+    <circle cx="3" cy="0" r="2.6" fill="var(--red, #d13a30)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  </g>
+  <g data-if="!closed">
+    <circle cx="2.5" cy="-5.8" r="2.6" fill="var(--red, #d13a30)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  </g>
+  <circle cx="-9" cy="0" r="1.8" fill="var(--metal, #b4bfc4)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <circle cx="9" cy="0" r="1.8" fill="var(--metal, #b4bfc4)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+</svg>

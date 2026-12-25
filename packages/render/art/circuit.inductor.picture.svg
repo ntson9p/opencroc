@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 40 20">
+  <path d="M-20 0H-14M14 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-15" y="-3.5" width="30" height="7" rx="1" fill="var(--dark, #46545a)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <path d="M-11.5 -5.5L-10.5 5.5M-8.9 -5.5L-7.9 5.5M-6.3 -5.5L-5.3 5.5M-3.7 -5.5L-2.7 5.5M-1.1 -5.5L-0.1 5.5M1.5 -5.5L2.5 5.5M4.1 -5.5L5.1 5.5M6.7 -5.5L7.7 5.5M9.3 -5.5L10.3 5.5" fill="none" stroke="var(--copper, #b8733a)" stroke-width="2"/>
+</svg>

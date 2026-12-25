@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 40 20">
+  <path d="M-20 0H-12M12 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-12 -3C-12 -6 -7 -6 -5.5 -4H5.5C7 -6 12 -6 12 -3V3C12 6 7 6 5.5 4H-5.5C-7 6 -12 6 -12 3Z" fill="var(--tan, #e2cc9c)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <g data-if="bands">
+    <path d="M-9.6 -4.9V4.9" fill="none" stroke="var(--band1, #a52a2a)" stroke-width="2.2"/>
+    <path d="M-4 -3.9V3.9" fill="none" stroke="var(--band2, #1f2a2e)" stroke-width="2.2"/>
+    <path d="M0.6 -3.9V3.9" fill="none" stroke="var(--band3, #d13a30)" stroke-width="2.2"/>
+    <path d="M9.4 -4.9V4.9" fill="none" stroke="var(--gold, #c79a2e)" stroke-width="2.2"/>
+  </g>
+</svg>

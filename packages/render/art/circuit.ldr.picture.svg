@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 40 20">
+  <path d="M-20 0H-9M9 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <circle cx="0" cy="0" r="9.2" fill="var(--tan, #e2cc9c)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <path d="M-6 -5H5V-2.5H-5V0H5V2.5H-5V5H6" fill="none" stroke="var(--red, #d13a30)" stroke-width="1.2"/>
+  <g data-glow="illuminance" data-scale="0.0006">
+    <circle cx="0" cy="0" r="9.2" fill="var(--glow, #ffd84a)" opacity="0.45"/>
+  </g>
+</svg>

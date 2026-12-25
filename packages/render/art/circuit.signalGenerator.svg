@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+  <path d="M-20 0H-12M12 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <circle cx="0" cy="0" r="12" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <g data-if="waveform=sine">
+    <path d="M-6 0C-4 -7 -2 -7 0 0S4 7 6 0" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  </g>
+  <g data-if="waveform=square">
+    <path d="M-7 4V-4H0V4H7V-4" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  </g>
+  <g data-if="waveform=triangle">
+    <path d="M-7 0L-3.5 -4.5L3.5 4.5L7 0" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  </g>
+  <g data-if="waveform=pulse">
+    <path d="M-7 4H-4V-4H-1V4H4V-4H7" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  </g>
+  <text x="-15" y="-5" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+</svg>

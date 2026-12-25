@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+  <g data-if="wiredLogicSupply">
+    <path d="M0 -20V-12M0 20V12" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <text x="4" y="-17" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+    <text x="4" y="17" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+  </g>
+  <path d="M12 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-12" y="-12" width="24" height="24" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-8 4H-4V-4H0V4H4V-4H8" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <g data-if="out">
+    <path d="M-8 8.5H8" fill="none" stroke="var(--accent, #0b6b61)" stroke-width="2"/>
+  </g>
+</svg>

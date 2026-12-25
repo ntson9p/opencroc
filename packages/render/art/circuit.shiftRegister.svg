@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -90 60 180">
+  <g data-if="wiredLogicSupply">
+    <path d="M0 -90V-85.0M0 90V85.0" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <text x="4" y="-87" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+    <text x="4" y="87" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+  </g>
+  <path d="M-30 -70H-21M-30 -50H-21M-30 70H-21M30 -70H21M30 -50H21M30 -30H21M30 -10H21M30 10H21M30 30H21M30 50H21M30 70H21" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-21" y="-85" width="42" height="170" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <text x="-17.1" y="-70" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">D</text>
+  <path d="M-21 -53.5L-15 -50L-21 -46.5" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1"/>
+  <text x="-17.1" y="70" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">R</text>
+  <text x="15.8" y="-70" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Q0</text>
+  <text x="15.8" y="-50" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Q1</text>
+  <text x="15.8" y="-30" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Q2</text>
+  <text x="15.8" y="-10" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Q3</text>
+  <text x="15.8" y="10" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Q4</text>
+  <text x="15.8" y="30" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Q5</text>
+  <text x="15.8" y="50" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Q6</text>
+  <text x="15.8" y="70" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Q7</text>
+  <text x="0" y="-14" font-size="5.4" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">SRG8</text>
+  <text x="-4" y="0" font-size="9" fill="var(--accent, #0b6b61)" data-value="value" font-family="sans-serif" text-anchor="middle" dy="0.35em">0</text>
+</svg>

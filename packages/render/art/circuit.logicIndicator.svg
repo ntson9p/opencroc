@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+  <g data-if="wiredLogicSupply">
+    <path d="M0 -20V-10M0 20V10" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <text x="4" y="-17" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+    <text x="4" y="17" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+  </g>
+  <path d="M-20 0H-10" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <circle cx="0" cy="0" r="10" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <g data-if="lit">
+    <circle cx="0" cy="0" r="13" fill="var(--glow, #ffd84a)" opacity="0.5"/>
+    <circle cx="0" cy="0" r="10" fill="var(--glow, #ffd84a)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <text x="0" y="0" font-size="11" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">1</text>
+  </g>
+  <g data-if="!lit">
+    <text x="0" y="0" font-size="11" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">0</text>
+  </g>
+</svg>

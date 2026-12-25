@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -40 60 80">
+  <g data-if="wiredLogicSupply">
+    <path d="M10 -40V-35.0M10 40V35.0" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <text x="14" y="-37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+    <text x="14" y="37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+  </g>
+  <path d="M-30 -30H-21M-30 -10H-21M30 -10H21M30 10H21M-10 -40V-35M-10 40V35" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-21" y="-35" width="42" height="70" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <text x="-17.1" y="-30" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">T</text>
+  <path d="M-21 -13.5L-15 -10L-21 -6.5" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1"/>
+  <text x="17.1" y="-10" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Q</text>
+  <text x="15.8" y="10" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">Q̅</text>
+  <text x="-10" y="-31" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">S</text>
+  <text x="-10" y="31" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">R</text>
+</svg>

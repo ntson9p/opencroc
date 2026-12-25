@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+  <path d="M-20 0H-13M13 0H20M0 20V13" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <circle cx="0" cy="0" r="13" fill="var(--metal, #b4bfc4)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <circle cx="0" cy="0" r="9" fill="var(--dark, #46545a)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <g data-turn="position" data-scale="270">
+    <path d="M-2 2L-6 6" fill="none" stroke="var(--white, #f4f4ec)" stroke-width="1.8"/>
+  </g>
+  <path d="M-9.6 9.6L-10.6 10.6M9.6 9.6L10.6 10.6" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1"/>
+</svg>

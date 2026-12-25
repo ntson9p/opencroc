@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 40 20">
+  <path d="M-20 0H-14M14 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-10" y="-4" width="20" height="8" fill="var(--glass, #d9ebf2)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <rect x="-14" y="-5" width="6" height="10" rx="1" fill="var(--metal, #b4bfc4)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <rect x="8" y="-5" width="6" height="10" rx="1" fill="var(--metal, #b4bfc4)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <g data-if="!broken">
+    <path d="M-8 0H8" fill="none" stroke="var(--dark, #46545a)" stroke-width="1"/>
+  </g>
+  <g data-if="broken">
+    <path d="M-8 0H-4L-3 1M8 0H4L3 -1" fill="none" stroke="var(--dark, #46545a)" stroke-width="1"/>
+    <circle cx="0" cy="0" r="2.6" fill="var(--dark, #46545a)" opacity="0.45"/>
+  </g>
+</svg>

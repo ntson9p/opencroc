@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 40 20">
+  <path d="M-20 0H-15M15 0H20" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <rect x="-15" y="0" width="30" height="7" rx="1" fill="var(--tan, #e2cc9c)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+  <path d="M-12.5 0.4L-13 6.6M-10.5 0.4L-11 6.6M-8.5 0.4L-9 6.6M-6.5 0.4L-7 6.6M-4.5 0.4L-5 6.6M-2.5 0.4L-3 6.6M-0.5 0.4L-1 6.6M1.5 0.4L1 6.6M3.5 0.4L3 6.6M5.5 0.4L5 6.6M7.5 0.4L7 6.6M9.5 0.4L9 6.6M11.5 0.4L11 6.6M13.5 0.4L13 6.6" fill="none" stroke="var(--copper, #b8733a)" stroke-width="1"/>
+  <path d="M-15 -6H15M-15 -6V4M15 -6V4" fill="none" stroke="var(--metal, #b4bfc4)" stroke-width="1.8"/>
+  <g data-shift-x="position" data-scale="24">
+    <rect x="-14.5" y="-8.5" width="5" height="9.5" rx="1" fill="var(--dark, #46545a)" stroke="var(--ink, #1f2a2e)" stroke-width="0.8"/>
+    <path d="M-12 -8.5V-9.6" fill="none" stroke="var(--dark, #46545a)" stroke-width="2"/>
+  </g>
+</svg>

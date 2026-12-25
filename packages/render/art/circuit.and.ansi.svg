@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -40 60 80">
+  <g data-if="inputs=two">
+    <g data-if="wiredLogicSupply">
+      <path d="M0 -40V-16M0 40V16" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+      <text x="4" y="-37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+      <text x="4" y="37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+    </g>
+  </g>
+  <g data-if="inputs=three">
+    <g data-if="wiredLogicSupply">
+      <path d="M0 -40V-16M0 40V16" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+      <text x="4" y="-37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+      <text x="4" y="37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+    </g>
+    <path d="M-30 -30H-18" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <path d="M-18 -16V-34" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  </g>
+  <g data-if="inputs=four">
+    <g data-if="wiredLogicSupply">
+      <path d="M0 -40V-16M0 40V16" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+      <text x="4" y="-37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
+      <text x="4" y="37" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">−</text>
+    </g>
+    <path d="M-30 -30H-18M-30 30H-18" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+    <path d="M-18 -16V-34M-18 16V34" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  </g>
+  <path d="M-30 -10H-18M-30 10H-18" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M-18 -16H2A16 16 0 0 1 2 16H-18Z" fill="var(--paper, #ffffff)" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+  <path d="M18 0H30" fill="none" stroke="var(--ink, #1f2a2e)" stroke-width="1.2"/>
+</svg>
