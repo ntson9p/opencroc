@@ -136,6 +136,7 @@ Automated tests run budgets with slowed-down browser settings. They notice when 
 ## Storage and offline use
 
 - Labs save automatically in the browser (IndexedDB). Users can save and open files at any time.
+- Saving happens shortly after every change, never only when the page closes. The warning about unsaved work is not reliable: iPhones and iPads never show it, and Safari's engine closes a page without asking if the page is busy at that moment. Measured on a Mac: it always asked when the page was idle, skipped 7 of 25 warnings when the page was busy for 100 ms, and skipped all of them from 300 ms.
 - A service worker keeps the app and every opened lab available offline. Updates install on the next start, never during use.
 - The app warns that clearing browser data deletes saved labs, and offers a "download all" button.
 

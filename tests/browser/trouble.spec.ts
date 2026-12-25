@@ -33,7 +33,11 @@ async function middleOfBench(page: Page): Promise<[number, number]> {
   return [box.x + box.width / 2, box.y + box.height / 2];
 }
 
-/** Tries to close the page. Returns whether the browser asked first. */
+/**
+ * Tries to close the page. Returns whether the browser asked first. Safari's
+ * engine never asks if the page is still busy, so wait for a result before this.
+ * See "Storage and offline use" in docs/spec/02-architecture.md.
+ */
 async function asksBeforeClosing(page: Page): Promise<boolean> {
   const asked = page.waitForEvent("dialog").then(async (dialog) => {
     expect(dialog.type()).toBe("beforeunload");
@@ -48,6 +52,8 @@ async function asksBeforeClosing(page: Page): Promise<boolean> {
 test("closing the page warns about unsaved work", async ({ page }) => {
   await page.goto("/");
   await addPart(page);
+  await expect(partsOn(page)).toHaveCount(1);
+  await expect(page.getByRole("img", { name: "Unsaved changes" })).toBeVisible();
   expect(await asksBeforeClosing(page)).toBe(true);
   await saveLab(page);
   expect(await asksBeforeClosing(page)).toBe(false);
@@ -57,6 +63,7 @@ test("closing the page warns about a title that is still being typed", async ({ 
   await page.goto("/");
   await page.getByLabel("Lab title").click();
   await page.keyboard.type("My pendulum");
+  await expect(page.getByLabel("Lab title")).toHaveValue("My pendulum");
   expect(await asksBeforeClosing(page)).toBe(true);
 });
 
