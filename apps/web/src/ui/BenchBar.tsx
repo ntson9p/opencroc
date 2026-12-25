@@ -1,18 +1,24 @@
-import { type Command, JUNCTION, type Part } from "@lab/model";
+import { type Command, JUNCTION, type Part, type Scene } from "@lab/model";
 import { sliderScale } from "@lab/render";
 import { useEffect, useRef } from "react";
 import { useTools, useWords, useWorkbench } from "../hooks.ts";
 import { useTranslator } from "../i18n.ts";
 import { align, flip, type Plan, type Side, turn } from "../logic/building.ts";
-import { mayOperate, operationOf, slideTo } from "../logic/operating.ts";
+import {
+  mayOperate,
+  operationOf,
+  type Slide as SlideOperation,
+  slideTo,
+} from "../logic/operating.ts";
+import type { Workbench } from "../workbench.ts";
 import { Button } from "./controls.tsx";
 import type { IconName } from "./icons.tsx";
 
 /** What can be done with the thing that was chosen on the bench. It lies above the bench. */
-export function BenchBar({ onEdit }: { onEdit: () => void }) {
+export function BenchBar({ onEdit }: { onEdit?: () => void }) {
   const translator = useTranslator();
   const { workbench, bench } = useTools();
-  const { tool, question, wire, selection, several } = useWorkbench();
+  const { tool, question, wire, selection, using, several } = useWorkbench();
   if (question) return <Question plan={question} />;
   if (tool.kind !== "select") {
     return (
@@ -56,7 +62,7 @@ export function BenchBar({ onEdit }: { onEdit: () => void }) {
       </div>
     );
   }
-  return selection.size > 0 ? <SelectionBar onEdit={onEdit} /> : null;
+  return selection.size > 0 && !using ? <SelectionBar {...(onEdit && { onEdit })} /> : null;
 }
 
 const SIDES: readonly { readonly side: Side; readonly icon: IconName }[] = [
@@ -68,7 +74,7 @@ const SIDES: readonly { readonly side: Side; readonly icon: IconName }[] = [
   { side: "bottom", icon: "alignBottom" },
 ];
 
-function SelectionBar({ onEdit }: { onEdit: () => void }) {
+function SelectionBar({ onEdit }: { onEdit?: () => void }) {
   const translator = useTranslator();
   const { workbench, bench } = useTools();
   const { scene, selection, selected, several } = useWorkbench();
@@ -84,7 +90,8 @@ function SelectionBar({ onEdit }: { onEdit: () => void }) {
       locked: !locked,
     }));
   const changeable = workbench.editable && !locked;
-  if (!workbench.editable && !selected) return null;
+  const slide = selected && slideOf(scene, selected, workbench);
+  if (!workbench.editable && !slide) return null;
   return (
     <div className="bench-bar" role="toolbar" aria-label={translator.text("bench.partBar")}>
       <span className="bench-bar-name">
@@ -94,7 +101,7 @@ function SelectionBar({ onEdit }: { onEdit: () => void }) {
             : words.name(selected)
           : translator.text("bench.count", { number: String(selection.size) })}
       </span>
-      {selected && <Slide part={selected} />}
+      {selected && slide && <Slide part={selected} operation={slide} />}
       {changeable && (
         <>
           {corner && (
@@ -155,7 +162,7 @@ function SelectionBar({ onEdit }: { onEdit: () => void }) {
           onClick={() => workbench.removeSelection()}
         />
       )}
-      {selected && !corner && workbench.access === "full" && (
+      {selected && !corner && onEdit && (
         <span className="narrow-only">
           <Button icon="edit" label="properties.title" onClick={onEdit} />
         </span>
@@ -174,15 +181,18 @@ function SelectionBar({ onEdit }: { onEdit: () => void }) {
   );
 }
 
-/** A slider for parts that have one in reality, such as a potentiometer. */
-function Slide({ part }: { part: Part }) {
+/** For parts that have a slider in reality, such as a potentiometer. */
+function slideOf(scene: Scene, part: Part, { parts, access }: Workbench): SlideOperation | false {
+  const operation = operationOf(scene, part, parts);
+  // A slider on the bench is moved there.
+  if (operation?.kind !== "slide" || part.type === "common.slider") return false;
+  return mayOperate(scene, operation, parts, access === "full") && operation;
+}
+
+function Slide({ part, operation }: { part: Part; operation: SlideOperation }) {
   const { workbench } = useTools();
   const { scene } = useWorkbench();
   const words = useWords();
-  const operation = operationOf(scene, part, workbench.parts);
-  // A slider on the bench is moved there.
-  if (operation?.kind !== "slide" || part.type === "common.slider") return null;
-  if (!mayOperate(scene, operation, workbench.parts, workbench.access === "full")) return null;
   const { min, max, value, name, prop } = operation;
   return (
     <label className="slide">

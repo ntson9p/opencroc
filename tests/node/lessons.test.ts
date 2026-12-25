@@ -82,7 +82,8 @@ const SOLUTIONS: Record<string, readonly (Work | undefined)[]> = {
     { run: 3 },
     undefined,
     undefined,
-    { do: () => [set("resistor1", "resistance", 2000)], run: 3, again: true },
+    // The time constant of 2 s, and a little more.
+    { do: () => [set("resistor1", "resistance", 2000)], run: 2.2, again: true },
     undefined,
   ],
 };
@@ -168,8 +169,14 @@ describe("lessons", () => {
       if (!work) continue;
       expect(holds(step), `step ${step + 1} before`).toBe(false);
       lab = applyCommands(lab, work.do?.(scene()) ?? [], standardParts).lab;
-      if (work.again) session = open();
-      else session.apply(toEngineScene(lab, scene(), standardParts));
+      if (work.again) {
+        // What is left from the step before must not count.
+        session.apply(toEngineScene(lab, scene(), standardParts));
+        run(0);
+        expect(holds(step), `step ${step + 1} without starting again`).toBe(false);
+        session = open();
+      }
+      session.apply(toEngineScene(lab, scene(), standardParts));
       run(work.run);
       expect(holds(step), `step ${step + 1} after`).toBe(true);
     }

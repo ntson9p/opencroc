@@ -1,10 +1,22 @@
-import type { Activity, Check, Step, Value } from "@lab/model";
+import type { Activity, Check, Lab, Scene, Step, Value } from "@lab/model";
 
 /** An activity with one empty step, whose text will be written in this language first. */
 export const newActivity = (language: string): Activity => ({
   licence: "CC BY-SA 4.0",
   steps: [{ text: { [language]: "" } }],
 });
+
+/**
+ * The scene to which a step belongs: its own, or that of the nearest step before it that
+ * has one. Before all of them, that is the first scene. If no step has one, it is
+ * whichever scene the student has chosen.
+ */
+export function sceneOfStep({ activity, scenes }: Lab, step: number): Scene | undefined {
+  const steps = activity?.steps ?? [];
+  const sceneAt = ({ scene }: Step) => scenes.find(({ id }) => id === scene);
+  const own = steps.slice(0, step + 1).findLast(sceneAt);
+  return own ? sceneAt(own) : steps.some(sceneAt) ? scenes[0] : undefined;
+}
 
 export const withStep = (activity: Activity, index: number, step: Step): Activity => ({
   ...activity,

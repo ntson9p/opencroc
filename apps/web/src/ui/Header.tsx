@@ -3,6 +3,7 @@ import { useShelf, useTools, useWorkbench } from "../hooks.ts";
 import { LANGUAGES, type Language, useTranslator } from "../i18n.ts";
 import type { Window } from "./App.tsx";
 import { Button, Menu, useDraft } from "./controls.tsx";
+import { Icon } from "./icons.tsx";
 
 /** Ways to use a scene outside the app. */
 export type Export = "png" | "svg" | "print";
@@ -90,7 +91,14 @@ function SavedState() {
   if (!available)
     return unsaved && <p className="saved failed">{translator.text("file.unsaved")}</p>;
   if (saving === "nothing") return null;
+  const text = translator.text(saving === "saved" ? "labs.saved" : "labs.saving");
   return (
-    <p className="saved">{translator.text(saving === "saved" ? "labs.saved" : "labs.saving")}</p>
+    <p className="saved" title={text}>
+      {/* Phones have no room for the text. The bench would move with every change. */}
+      <span className="narrow-only">
+        <Icon name={saving === "saved" ? "done" : "save"} />
+      </span>
+      <span className="phone-hidden">{text}</span>
+    </p>
   );
 }

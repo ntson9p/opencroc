@@ -7,7 +7,7 @@ import {
   packLab,
   standardParts,
 } from "../../packages/model/src/index.ts";
-import { drag, openFile, partsOn } from "../browser/helpers.ts";
+import { onScreen, openFile, partsOn, sceneIn } from "../browser/helpers.ts";
 import { slowdown } from "./processor.ts";
 
 /**
@@ -142,23 +142,24 @@ test(`a running circuit of 100 parts, ${slowdown.toFixed(1)}× slowed down`, asy
   const { metric } = await start(page, circuit(), 100, slowdown);
   expect(await framesPerSecond(page, metric)).toBeGreaterThanOrEqual(30);
 
-  // Dragging a part and a wire: from the movement of the mouse to the next picture.
+  // Dragging a part and a wire: from the movement of the mouse to the next picture. That
+  // is finished when the frame after it begins. A message would be late by more frames,
+  // because browsers prefer drawing if they are busy.
   await page.evaluate(() => {
     const found: number[] = [];
     Object.assign(window, { answers: found });
     addEventListener(
       "pointermove",
       (event) => {
-        const { port1, port2 } = new MessageChannel();
-        port1.onmessage = () => found.push(performance.now() - event.timeStamp);
-        requestAnimationFrame(() => port2.postMessage(0));
+        const finish = () => found.push(performance.now() - event.timeStamp);
+        requestAnimationFrame(() => requestAnimationFrame(finish));
       },
       true,
     );
   });
-  await drag(page, [300, 240], [300, 260], [310, 265]);
+  await dragByHand(page, [300, 240], [300, 260], [310, 265]);
   // This one takes its wires along.
-  await drag(page, [160, 300], [170, 310], [160, 325]);
+  await dragByHand(page, [160, 300], [170, 310], [160, 325]);
   const answers = await page.evaluate(() => (window as unknown as { answers: number[] }).answers);
   answers.sort((a, b) => a - b);
   const typical = answers[Math.floor(answers.length / 2)] ?? Number.NaN;
@@ -178,7 +179,33 @@ test(`a running circuit of 100 parts, ${slowdown.toFixed(1)}× slowed down`, asy
     process.stdout.write(`${megabytes.toFixed(0)} MB of memory\n`);
     expect(megabytes).toBeLessThan(300);
   }
+
+  // Dragging nothing would be fast, too.
+  const { parts } = await sceneIn(page);
+  const placeOf = (id: string) => parts.find((part) => part.id === id)?.at;
+  expect([placeOf("loose6"), placeOf("lamp20")]).toEqual([
+    [310, 265],
+    [160, 325],
+  ]);
 });
+
+/** Drags like a hand: the mouse tells where it is about 40 times per second, at any moment. */
+async function dragByHand(page: Page, ...places: (readonly [number, number])[]): Promise<void> {
+  const [first, ...others] = await Promise.all(places.map((place) => onScreen(page, place)));
+  if (!first) return;
+  await page.mouse.move(...first);
+  await page.mouse.down();
+  let at = first;
+  for (const goal of others) {
+    for (let step = 1; step <= 10; step += 1) {
+      const share = step / 10;
+      await page.mouse.move(at[0] + (goal[0] - at[0]) * share, at[1] + (goal[1] - at[1]) * share);
+      await page.waitForTimeout(15 + ((step * 7) % 20));
+    }
+    at = goal;
+  }
+  await page.mouse.up();
+}
 
 /** Times between frames, in milliseconds. */
 const frameGaps = (page: Page, seconds: number) =>

@@ -126,7 +126,7 @@
           "props": {
             "target": "dcSupply1.voltage",
             "min": 0,
-            "max": 12
+            "max": 10
           }
         }
       ],

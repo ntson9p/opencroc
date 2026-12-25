@@ -44,7 +44,13 @@ export type Note = { readonly size: Point } & (
       /** From 0 at the left to 1 at the right. */
       readonly fraction: number;
     }
-  | { readonly kind: "button"; readonly title: string; readonly pressed: boolean }
+  | {
+      readonly kind: "button";
+      readonly title: string;
+      /** What it has switched or will set. Empty if the author has written a title. */
+      readonly value: string;
+      readonly pressed: boolean;
+    }
 );
 
 /** Knobs of sliders move between these places, measured from the ends of the slider. */
@@ -160,13 +166,20 @@ export function noteOf(
         fraction: typeof present === "number" ? toFraction(present) : 0,
       };
     }
-    case "button":
+    case "button": {
+      // What it switches over is told as it is now, everything else as the button sets it.
+      const isFlag = prop?.kind === "flag";
+      const sets = (about: NonNullable<typeof controlled>): Part =>
+        isFlag ? about.part : { ...about.part, props: { [about.name]: value("value") ?? 0 } };
       return {
         kind,
         size,
         title,
-        pressed: prop?.kind === "flag" ? present === true : present === value("value"),
+        value:
+          part.text || !controlled || !prop ? "" : words.setting(sets(controlled), controlled.name),
+        pressed: isFlag ? present === true : present === value("value"),
       };
+    }
     default:
       return undefined;
   }

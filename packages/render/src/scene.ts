@@ -46,6 +46,8 @@ export interface Options {
   readonly words: Words;
   /** Remembers the ways of wires from one call to the next. */
   readonly router?: Router;
+  /** Something is being dragged: wires that it does not touch stay where they are. */
+  readonly dragging?: boolean;
 }
 
 /** A value for an effect: the place in the list of quantities, or a fixed number. */
@@ -385,7 +387,10 @@ export function prepare(scene: Scene, parts: Registry, options: Options): Drawin
     const none: End = { at: [0, 0], out: undefined };
     return { from: ends.get(from) ?? none, to: ends.get(to) ?? none, net };
   });
-  const routes = (options.router ?? router).all(requests, obstacles);
+  const finder = options.router ?? router;
+  const routes = options.dragging
+    ? finder.follow(requests, obstacles)
+    : finder.all(requests, obstacles);
   return {
     parts: drawnParts,
     wires: wires.map(({ from, to, net, flow }, index) => ({

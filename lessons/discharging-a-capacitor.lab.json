@@ -15,7 +15,7 @@
       {
         "text": {
           "en": "The capacitor of 1 mF is charged to 6 V. As soon as time runs, it discharges through the resistor of 1 kΩ. Sketch how you expect its voltage to change. Then press “Run”, and compare.",
-          "vi": "Tụ điện 1 mF đã được tích điện đến 6 V. Ngay khi thời gian bắt đầu chạy, tụ phóng điện qua điện trở 1 kΩ. Hãy phác hoạ điện áp của tụ sẽ thay đổi như thế nào. Sau đó bấm “Chạy” và so sánh."
+          "vi": "Tụ điện 1 mF đã được tích điện đến 6 V. Ngay khi thời gian bắt đầu chạy, tụ phóng điện qua điện trở 1 kΩ. Hãy phác hoạ hiệu điện thế của tụ sẽ thay đổi như thế nào. Sau đó bấm “Chạy” và so sánh."
         },
         "checks": [
           {
@@ -28,7 +28,7 @@
       {
         "text": {
           "en": "Pause. Point at the curve of the voltage, and find the time at which it has fallen to 37% of its first value, that is 2.2 V. This is the time constant. Compare it with the product R·C.",
-          "vi": "Bấm tạm dừng. Trỏ vào đường điện áp và tìm thời điểm điện áp giảm còn 37% giá trị ban đầu, tức là 2,2 V. Đó là hằng số thời gian. Hãy so sánh với tích R·C."
+          "vi": "Bấm tạm dừng. Trỏ vào đường hiệu điện thế và tìm thời điểm hiệu điện thế giảm còn 37% giá trị ban đầu, tức là 2,2 V. Đó là hằng số thời gian. Hãy so sánh với tích R·C."
         },
         "hint": {
           "en": "After the time R·C, a share of 1/e ≈ 0.37 is left. Zooming in helps to read the time.",
@@ -37,18 +37,18 @@
       },
       {
         "text": {
-          "en": "The gradient of the discharge is steep at first and becomes smaller. Look at the current in the second strip: why does it fall together with the voltage?\n\nThe area under the current is the charge that has flowed. Set mark A at the beginning and mark B at the end, choose the line of the current, and compare the area with Q = C·U.",
-          "vi": "Lúc đầu điện áp giảm nhanh, sau đó chậm dần. Hãy nhìn dòng điện ở phần đồ thị thứ hai: vì sao nó giảm cùng với điện áp?\n\nDiện tích dưới đường dòng điện là điện lượng đã chạy qua. Đặt mốc A ở đầu và mốc B ở cuối, chọn đường của dòng điện, rồi so sánh diện tích với Q = C·U."
+          "en": "The voltage falls quickly at first, then more and more slowly. Look at the current in the second strip: why does it fall together with the voltage?\n\nThe area under the current is the charge that has flowed. Set mark A at the beginning and mark B at the end, choose the line of the current, and compare the area with Q = C·U.",
+          "vi": "Lúc đầu hiệu điện thế giảm nhanh, sau đó chậm dần. Hãy nhìn dòng điện ở phần đồ thị thứ hai: vì sao nó giảm cùng với hiệu điện thế?\n\nDiện tích dưới đường dòng điện là điện lượng đã chạy qua. Đặt mốc A ở đầu và mốc B ở cuối, chọn đường của dòng điện, rồi so sánh diện tích với Q = C·U."
         },
         "hint": {
-          "en": "C·U = 0.001 F · 6 V = 6 mC. The current flows out of the capacitor, so its sign can be negative.",
-          "vi": "C·U = 0,001 F · 6 V = 6 mC. Dòng điện chạy ra khỏi tụ nên có thể mang dấu âm."
+          "en": "C·U = 0.001 F · 6 V = 6 mC. The graph shows the current through the resistor, which is positive here.",
+          "vi": "C·U = 0,001 F · 6 V = 6 mC. Đồ thị cho thấy dòng điện qua điện trở, ở đây có giá trị dương."
         }
       },
       {
         "text": {
-          "en": "Go back to the start. Change the resistor to 2 kΩ, and run again. How long does it take now until 2.2 V are left?",
-          "vi": "Quay về lúc đầu. Đổi điện trở thành 2 kΩ và chạy lại. Bây giờ mất bao lâu để điện áp còn 2,2 V?"
+          "en": "Press “Reset”. Change the resistor to 2 kΩ, and press “Run” again. How long does it take now until 2.2 V are left?",
+          "vi": "Bấm “Đặt lại”. Đổi điện trở thành 2 kΩ rồi bấm “Chạy” lần nữa. Bây giờ mất bao lâu để hiệu điện thế còn 2,2 V?"
         },
         "checks": [
           {
@@ -59,14 +59,15 @@
           {
             "type": "value",
             "quantity": "capacitor1.voltage",
+            "min": 1.5,
             "max": 2.2
           }
         ]
       },
       {
         "text": {
-          "en": "The dashed line is the theory for the first circuit: 6*exp(-t/1). It no longer fits. Open the settings of the graph, and change the formula so that it describes the new circuit.\n\nU = U₀ · e^(−t/(R·C))",
-          "vi": "Đường nét đứt là đường lí thuyết của mạch đầu tiên: 6*exp(-t/1). Nó không còn khớp nữa. Hãy mở phần thiết lập của đồ thị và sửa công thức để mô tả mạch mới.\n\nU = U₀ · e^(−t/(R·C))"
+          "en": "The dashed line is the theory for the first circuit: 6*exp(-t/1). It no longer fits. Open “What the graph shows”, and change the formula so that it describes the new circuit.\n\nU = U₀ · e^(−t/(R·C))",
+          "vi": "Đường nét đứt là đường lí thuyết của mạch đầu tiên: 6*exp(-t/1). Nó không còn khớp nữa. Hãy mở “Nội dung đồ thị” và sửa công thức để mô tả mạch mới.\n\nU = U₀ · e^(−t/(R·C))"
         },
         "hint": {
           "en": "R·C = 2000 Ω · 0.001 F = 2 s",

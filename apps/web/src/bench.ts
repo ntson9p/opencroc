@@ -58,12 +58,6 @@ export type Hover =
 
 const LESS_MOTION = "(prefers-reduced-motion: reduce)";
 
-/** Benches narrower than this, in pixels, are those of phones. */
-const NARROW = 600;
-
-/** Pixels that the zoom buttons take at the bottom. */
-const BUTTONS = 56;
-
 /** Draws the bench. Mouse, pen and touch are in `Pointers`, the keyboard in `PartList`. */
 export class Bench {
   readonly canvas: HTMLCanvasElement;
@@ -181,7 +175,8 @@ export class Bench {
     this.#view = view;
     // The grid is a page background, so moving it costs nothing per frame.
     const step = [10, 50, 100, 500].find((mm) => mm * view.scale >= 14) ?? 1000;
-    const { style } = this.canvas;
+    const { style, dataset } = this.canvas;
+    dataset.grid = String(step);
     style.backgroundSize = `${step * view.scale}px ${step * view.scale}px`;
     const offset = (origin: number) => (-origin - step / 2) * view.scale;
     style.backgroundPosition = `${offset(view.x)}px ${offset(view.y)}px`;
@@ -281,10 +276,18 @@ export class Bench {
     return toBench(this.#view, [width / 2, height / 2]);
   }
 
-  /** The bench without the zoom buttons, which cover much of it on phones. */
+  /**
+   * The bench without what lies above it: the zoom buttons at the right, or at the bottom
+   * on phones, and below everything what can be done with a chosen part.
+   */
   get #room(): Size {
     const { width, height } = this.#size;
-    return { width, height: width < NARROW && height > 4 * BUTTONS ? height - BUTTONS : height };
+    const zoom = this.canvas.parentElement?.querySelector<HTMLElement>(".zoom");
+    if (!zoom || height === 0) return { width, height };
+    const button = zoom.querySelector("button")?.offsetHeight ?? 0;
+    if (zoom.offsetWidth > zoom.offsetHeight) return { width, height: zoom.offsetTop };
+    const bar = this.workbench.editable ? 1.75 * button : 0;
+    return { width: zoom.offsetLeft, height: height - bar };
   }
 
   // ---- What the rest of the app can ask for ----
@@ -336,7 +339,7 @@ export class Bench {
   }
 
   #reveal([x, y]: Point, [width, height]: Point): void {
-    const { width: w, height: h } = this.#size;
+    const { width: w, height: h } = this.#room;
     const [left, top] = toCanvas(this.#view, [x - width / 2, y - height / 2]);
     const [right, bottom] = toCanvas(this.#view, [x + width / 2, y + height / 2]);
     if (w === 0 || (left >= 0 && top >= 0 && right <= w && bottom <= h)) return;
@@ -359,10 +362,10 @@ export class Bench {
     return this.#words;
   }
 
-  #prepare(scene: Scene): Drawing {
+  #prepare(scene: Scene, dragging = false): Drawing {
     const words = this.#makeWords(scene);
     const { parts } = this.workbench;
-    return prepare(scene, parts, { style: this.style, words, router: this.#router });
+    return prepare(scene, parts, { style: this.style, words, router: this.#router, dragging });
   }
 
   #forget(): void {
@@ -379,7 +382,7 @@ export class Bench {
     try {
       const next: Lab = applyCommands(lab, this.#previewed, this.workbench.parts).lab;
       const shown = next.scenes.find(({ id }) => id === scene.id);
-      if (shown) this.#preview = { scene: shown, drawing: this.#prepare(shown) };
+      if (shown) this.#preview = { scene: shown, drawing: this.#prepare(shown, true) };
     } catch {
       // Something that is not allowed. The user learns why after letting go.
     }

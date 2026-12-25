@@ -231,6 +231,34 @@ test("CIR-07: the mouse shows voltage, current and power of parts and wires", as
   await expect(box).toBeHidden();
 });
 
+test("CIR-07: the values of a wire can be read without a mouse", async ({ page, isMobile }) => {
+  await openLabIn(page, loopWith({}));
+  await step(page);
+  const voltage = /Voltage against 0 V: (5\.9\d|6\.00)\sV/;
+  const box = page.locator(".hover");
+  if (isMobile) {
+    const [x, y] = await onScreen(page, [0, -20]);
+    await page.touchscreen.tap(x, y);
+    await expect(box).toContainText("Wire between Switch 1 b and Filament lamp 1 a");
+    await expect(box).toContainText(voltage);
+    await page.touchscreen.tap(...(await onScreen(page, [40, -20])));
+    await expect(box).toContainText(/Filament lamp 1.*Current: \d/);
+    await page.touchscreen.tap(...(await onScreen(page, [0, 10])));
+    await expect(box).toHaveCount(0);
+  } else {
+    await page.mouse.click(...(await onScreen(page, [0, -20])));
+    const properties = page.locator(".properties");
+    await expect(properties).toContainText("Wire between Switch 1 b and Filament lamp 1 a");
+    await expect(properties).toContainText(voltage);
+  }
+  // With the keyboard, they stand where the part is connected.
+  await partsOn(page, /^Filament/).focus();
+  await page.keyboard.press("w");
+  const wire = page.locator(".connections li", { hasText: "Switch 1 b" });
+  await expect(wire).toContainText(voltage);
+  await expect(wire).toContainText(/Current: \d/);
+});
+
 test("CIR-08: logic chips work without a supply, or with one that is wired by hand", async ({
   page,
 }) => {

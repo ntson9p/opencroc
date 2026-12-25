@@ -44,7 +44,7 @@ function prepared(bench: Bench): { box: Box; look: Look } {
 /** The whole scene as it is at this moment, as a drawing without loss. */
 export function toSvg(bench: Bench, pictures: Pictures, title: string): string {
   const { box, look } = prepared(bench);
-  const pen = new SvgPen();
+  const pen = new SvgPen((text, size, bold) => bench.words.width(text, size, bold));
   // The file must not depend on anything outside.
   const image = (name: string): Picture | undefined => {
     const found = pictures.find(name);

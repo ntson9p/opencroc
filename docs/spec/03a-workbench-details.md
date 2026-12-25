@@ -4,14 +4,19 @@ The exact behaviour behind the requirements in [03](03-workbench.md) and the fir
 
 ## Layout
 
-| Window | Layout |
-|---|---|
-| At least 900 px wide | Library on the left, below the activity if there is one; bench in the middle, with scenes, graphs and tables below it; properties on the right |
-| Narrower | Library and properties slide in over the bench. An activity stands above it |
-| Phones, below 600 px | Run controls and other tools take one row each and are icons only. The activity has its buttons beside the steps |
-| Phones held sideways | The activity stands beside the bench |
+Limits are in **letters**: 1 letter is the size of text that the user has chosen in the browser, usually 16 pixels. So somebody who doubles the text gets the layout of a window half as large.
 
-The bench always keeps a height of at least 11 lines of text. If the window is too low for everything that is open, the page scrolls. While the user has not moved or zoomed the bench, it always shows the whole scene, also after its size has changed.
+| Window | Usually | Layout |
+|---|---|---|
+| At least 56.25 letters wide | 900 pixels | Library on the left, below the activity if there is one; bench in the middle, with scenes, graphs and tables below it; properties on the right |
+| Narrower, or lower than 30 letters | | Library and properties slide in over the bench, but never over an activity. An activity stands above the bench |
+| Phones, narrower than 37.5 letters | 600 pixels | Run controls and other tools take one row each and are icons only. The activity has its buttons beside the steps |
+| Phones held sideways, low windows and labs in other pages: at least 37.5 letters wide, and lower than 30, or than 36 if library and properties slide in | 480 and 576 pixels | The activity stands beside the bench and scrolls by itself |
+
+- The bench is always at least 11 lines of text high, and graphs 13. If the window is too low for everything that is open, the page scrolls. Nothing ever has to be scrolled sideways, except a row of buttons or a table.
+- While the user has not moved or zoomed the bench, it always shows the whole scene, also after its size has changed. It leaves room for the buttons for zooming, and for the buttons of a selected part, so that they cover nothing.
+- A message such as "Saving …" never moves anything else.
+- **Small screens**: values on the bench are never written smaller than 9 pixels. If a label would be smaller, the value stands there alone, without its name. Other texts are left out once nobody could read them.
 
 ## Things on the bench
 
@@ -46,7 +51,7 @@ Graphs and tables are not on the bench but in a panel below it, which opens when
 ### Wires
 
 - A wire is drawn by dragging from one connection point to another. Or click the first point, then any empty places for corners, then the last point.
-- Wires run horizontally and vertically by themselves. They leave a part in the direction of its connection point and avoid crossing parts where a simple route exists.
+- Wires run horizontally and vertically by themselves. They leave a part in the direction of its connection point and avoid crossing parts where a simple route exists. While something is dragged, only its own wires and those that it lies on look for a new way. The others stay where they are until it is dropped.
 - Dragging a wire makes a **corner** that stays where it was dropped. A corner is a part of the type `circuit.junction` with one connection point. It has no electrical effect.
 - Starting or ending a wire on another wire makes a corner there and joins both. A place where three or more wires meet has a dot. Wires that cross without a dot are not connected.
 - A corner disappears when its last wire is removed.
@@ -90,6 +95,7 @@ Prefixes: p, n, u or µ, m, k or K, M, G. `m` and `M` are different. They may st
 - In slow motion, a period no longer fits into a tenth of a second, and readings follow the changes.
 - While the lab is paused, readings show the value of this moment, unless whole periods are known. Then the average or effective value stays.
 - On a slow device, a tenth of a real second is only a few steps. Readings then cover less, so that they still change several times per second.
+- **Where to find them.** With a mouse, the values of a part or a wire stand beside the pointer. With a finger or a pen, they appear after a tap and stay until the next one. The properties show the values of the selected part or wire, and below each connection of a part those of the wire there. So no value needs a mouse.
 
 | Level | Digits | Accuracy |
 |---|---|---|
@@ -106,7 +112,7 @@ What the user typed is never rounded. At every level, a reading with the grade "
 | Speeds | 0.001× to 100× in steps of 1–2–5 |
 | Step | Advances by 20 ms × speed |
 | Reset | Time returns to zero, and with it charges, temperatures, broken parts and graphs, exactly as before the first run. Edits stay, such as a switch that was closed meanwhile. Undo takes them back |
-| Operating parts | A click switches a switch, a logic input or a circuit breaker. Push buttons act while they are held down. Parts with an adjustable value, such as a potentiometer, or the light on a light-dependent resistor, show a slider while they are selected |
+| Operating parts | A click switches a switch, a logic input or a circuit breaker. Push buttons act while they are held down. Parts with an adjustable value, such as a potentiometer, or the light on a light-dependent resistor, show a slider while they are selected. Whoever only uses a part, for example moves a slider, sees no buttons for editing it |
 | Problems | Shown next to the part, in plain words, with a suggestion. At most three at once, the most important ones first, and how many more there are. They never cover each other. A short circuit stays visible for at least one second, because with alternating voltage it comes and goes. After a part has broken, the open circuit that follows is not explained as well |
 | Motors | Turn on the screen in the right direction. Slow turning is shown as it is; faster turning approaches 1.5 turns per second, because more would only flicker |
 
@@ -176,17 +182,21 @@ The accuracy of a reading is asked for again every second while the lab runs, be
 
 | Topic | Rule |
 |---|---|
-| Images | PNG, JPEG or WebP. Images wider or higher than 2,000 pixels are made smaller. Each needs a description, or is marked as decoration |
+| Images | PNG, JPEG or WebP. Images wider or higher than 2,000 pixels are made smaller. Each needs a description, or is marked as decoration. The app reminds the author until one of both is done. Decoration is left out of the text description, except for whoever can edit the lab |
 | Stopwatch | Measures simulated time |
 | Slider | For one number, with its own limits. Moves in 100 steps, or on a logarithmic scale if the limits are more than 1,000 times apart and positive |
-| Button | Switches a yes/no property over, or sets a property to a given value |
+| Button | Switches a yes/no property over, or sets a property to a given value. Unless it has a text of its own, it says which property, and whether that is on or what it will be set to |
 | Part tray | A list of part types for one scene. While it exists, the library shows only these |
 | Full screen | Hides everything except the bench, its scenes, and larger run controls. Where the browser has no full-screen mode, as on iPhones, the app fills the window |
-| Export | PNG at twice the size, or SVG. Shows the whole scene as it is at this moment, in the light colours even if the screen is dark |
+| Export | PNG at twice the size, or SVG. Shows the whole scene as it is at this moment, in the light colours even if the screen is dark. Texts keep the width that they have on the bench, whichever letters the other program has |
 
 ## Activities
 
 An activity belongs to a lab. Each step has a text and may have a picture, a scene to show, a hint, and checks. All checks of a step must be true at the same moment; the step is then done and stays done. Steps without checks are done when the student goes on. A student can always go on and back.
+
+**Scenes.** A step belongs to the scene that it names, or else to that of the nearest step before it which names one. Steps before all of these belong to the first scene. Going to a step shows its scene, and its checks only look there. If no step names a scene, checks look at whichever scene is shown.
+
+**Changes by the author.** What has been done counts for one version of the activity. After every change of the activity, nothing is done. A check about a part that no longer exists stays, is marked in the editor, and is never true.
 
 | Check | True if |
 |---|---|
@@ -212,7 +222,7 @@ An activity states its author, licence and syllabus sections. Its level is that 
 | Clearing | "My labs" says that clearing the browser's data deletes them, and offers to download all in one ZIP file. Labs that are damaged or too large are named |
 | Images | Only images that the lab shows are stored, saved and shared. All of them together must fit into a file of 20 MB |
 | Offline | After the first visit everything works without a network. A new version is loaded in the background and used from the next start, when all tabs of the app were closed |
-| Embedding | `?embed=view` shows the bench, run controls, displays and controls, and allows nothing else to change. `?embed=full` is the whole app. Neither saves automatically |
+| Embedding | `?embed=view` shows the bench, run controls, displays, controls, graphs and tables, and allows nothing else to change. Graphs and tables cannot be closed there, because nothing could open them again. `?embed=full` is the whole app. Neither saves automatically |
 
 ## Keyboard
 
@@ -229,11 +239,15 @@ Tab moves between the parts in the list of the bench. The part with the focus ha
 | Delete, Backspace | Remove what is selected, parts or a wire |
 | Ctrl + A, C, X, V, D | Select all, copy, cut, paste, duplicate |
 | Ctrl + Z, Y | Undo, redo. Work everywhere |
-| Escape | Give up the present action, or select nothing |
+| Escape | Give up the present action, or select nothing. In the properties: back to the part. In a field: the old value; long texts keep what was typed |
+
+The first Tab of the page leads to a button "Go to the bench", so nobody has to go through the library each time. **The focus is never lost**: if the button or field with the focus disappears, what stands in its place gets it, or else the nearest neighbour. After a dialog has closed, it returns to where it was.
 
 ## Text description
 
 Screen readers get the bench as a list. Each part says its name, what it is connected to, its present values and problems. A part with two connected points reads as in "Lamp 1 connects Battery 1 + to Switch 1 a". Wires that only pass through corners are described by their ends.
+
+Every part has a description of its own with its present values, whichever part has the focus. Displays say their value, controls what they control and how that is set, and stopwatches the time. While the lab runs, these texts would change all the time, so they are only written anew when the focus moves to a part, and whenever the lab stands still.
 
 ## Sound
 

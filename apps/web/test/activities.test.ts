@@ -6,6 +6,7 @@ import {
   newActivity,
   newCheck,
   removeStep,
+  sceneOfStep,
   setText,
 } from "../src/logic/activities.ts";
 import { run } from "./helpers.ts";
@@ -35,6 +36,25 @@ test("WB-52 steps are added after the present one, moved and removed", () => {
   expect(texts(moveStep(start, 0, 1))).toEqual(["b", "a", "c"]);
   expect(texts(moveStep(start, 0, -1))).toEqual(["a", "b", "c"]);
   expect(texts(removeStep(start, 1))).toEqual(["a", "c"]);
+});
+
+test("WB-50 a step without a scene belongs to that of the step before it", () => {
+  const scene = lab.scenes[0];
+  if (!scene) throw new Error("a lab has a scene");
+  const scenesOf = (...steps: (string | undefined)[]) => {
+    const activity = {
+      steps: steps.map((name) => ({ text: { en: "" }, ...(name ? { scene: name } : {}) })),
+    };
+    const scenes = ["one", "two", "three"].map((id) => ({ ...scene, id }));
+    return steps.map((_, step) => sceneOfStep({ ...lab, scenes, activity }, step)?.id);
+  };
+  expect(scenesOf("two", undefined, "three", undefined)).toEqual(["two", "two", "three", "three"]);
+  // Before the first one that is named, everybody begins with the first scene.
+  expect(scenesOf(undefined, "two")).toEqual(["one", "two"]);
+  // A scene that has been removed is like none.
+  expect(scenesOf("two", "gone")).toEqual(["two", "two"]);
+  // If no step names one, students may do everything where they are.
+  expect(scenesOf(undefined, "gone")).toEqual([undefined, undefined]);
 });
 
 test("WB-51 every kind of check begins complete, so the lab takes it", () => {

@@ -24,6 +24,14 @@
       },
       "default": ""
     },
+    "decoration": {
+      "kind": "flag",
+      "name": {
+        "en": "Only decoration",
+        "vi": "Chỉ để trang trí"
+      },
+      "default": false
+    },
     "width": {
       "kind": "number",
       "name": {

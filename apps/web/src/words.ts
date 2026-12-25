@@ -203,10 +203,20 @@ export class SceneWords implements Words {
   /** What a note says, or how a part is set that can be operated, such as "Closed: yes". */
   state(part: Part): string {
     const definition = this.#parts.find(part.type);
-    if (this.#isText(part)) return part.text ? this.#translator.local(part.text) : "";
-    const about = part.props.quantity ?? part.props.target;
-    if (definition?.subject === COMMON && typeof about === "string" && about !== "") {
-      return this.quantity(about);
+    if (this.#isText(part)) {
+      if (part.props.decoration === true)
+        return this.#translator.local(definition?.props.decoration?.name ?? {});
+      return part.text ? this.#translator.local(part.text) : "";
+    }
+    if (definition?.subject === COMMON) {
+      const { quantity, target } = part.props;
+      if (typeof target === "string" && target !== "") {
+        const [id, name] = splitEnd(target);
+        const controlled = this.part(id);
+        const present = controlled ? this.setting(controlled, name) : "";
+        return present === "" ? this.quantity(target) : `${this.quantity(target)} = ${present}`;
+      }
+      return typeof quantity === "string" && quantity !== "" ? this.quantity(quantity) : "";
     }
     const name = definition?.operate;
     const prop = name === undefined ? undefined : definition?.props[name];
@@ -214,18 +224,27 @@ export class SceneWords implements Words {
     return `${this.#translator.local(prop.name)}: ${this.setting(part, name)}`;
   }
 
-  /** All measured values of a part, such as "Current: 0.2 A". */
+  /** All measured values of a part, such as "Current: 0.2 A", or what a display shows. */
   readingsOf(part: Part, source: Measures): string[] {
     const definition = this.#parts.find(part.type);
+    const { quantity } = part.props;
+    if (definition?.subject === COMMON && typeof quantity === "string") {
+      const [id, name] = splitEnd(quantity);
+      const measured = source.measure(quantity);
+      return measured ? [this.#plain(measured, this.unit(quantity), id, name)] : [];
+    }
     return Object.entries(definition?.quantities ?? {}).flatMap(([name, { name: label, unit }]) => {
       const measured = source.measure(`${part.id}.${name}`);
       if (!measured) return [];
-      const text = this.reading(measured.value, unit, part.id, name);
-      const more = measured.alternating ? ` (${this.#translator.text("reading.effective")})` : "";
-      // Not every screen reader reads the sign out.
-      const plain = text.replace("≈", `${this.#translator.text("reading.about")} `);
-      return `${this.#translator.local(label)}: ${plain}${more}`;
+      return `${this.#translator.local(label)}: ${this.#plain(measured, unit, part.id, name)}`;
     });
+  }
+
+  /** A reading without signs, because not every screen reader reads them out. */
+  #plain({ value, alternating }: Measurement, unit: string, part: string, name: string): string {
+    const text = this.reading(value, unit, part, name);
+    const more = alternating ? ` (${this.#translator.text("reading.effective")})` : "";
+    return `${text.replace("≈", `${this.#translator.text("reading.about")} `)}${more}`;
   }
 
   list(items: readonly string[]): string {

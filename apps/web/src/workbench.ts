@@ -31,6 +31,7 @@ import {
   withUsedImages,
 } from "@lab/model";
 import { artFor } from "@lab/render";
+import { sceneOfStep } from "./logic/activities.ts";
 import { type Clip, copy, type Plan, paste, wayTo } from "./logic/building.ts";
 import { NoticeBoard } from "./logic/notices.ts";
 import { mayOperate, operationOf } from "./logic/operating.ts";
@@ -59,6 +60,8 @@ export interface WorkbenchState {
   readonly selected: Part | undefined;
   /** Chosen with Shift, so moving the focus does not change it. */
   readonly pinned: boolean;
+  /** It was only touched to use it, so nobody wants to know what else can be done with it. */
+  readonly using: boolean;
   /** The part on which the keyboard acts. */
   readonly focus: string | undefined;
   /** The chosen wire, and where it was touched. */
@@ -400,10 +403,11 @@ export class Workbench {
   // ---- What the user has chosen ----
 
   /** Selects one part, or nothing. */
-  select(id: string | undefined): void {
+  select(id: string | undefined, using = false): void {
     this.#history.endGroup();
     this.#update({
       selection: id === undefined ? NOTHING : new Set([id]),
+      using,
       pinned: false,
       wire: undefined,
     });
@@ -565,18 +569,16 @@ export class Workbench {
     );
     this.#progress = { step: next, done: passed };
     this.steps.notify();
-    const scene = steps[next]?.scene;
-    if (scene !== undefined && this.#state.lab.scenes.some(({ id }) => id === scene)) {
-      if (scene !== this.#state.scene.id) this.showScene(scene);
-    }
+    const scene = sceneOfStep(this.#state.lab, next);
+    if (scene && scene.id !== this.#state.scene.id) this.showScene(scene.id);
     this.#checkActivity();
   }
 
   #restartActivity(): void {
     this.#progress = { step: 0, done: [] };
     this.steps.notify();
-    const scene = this.#state.lab.activity?.steps[0]?.scene;
-    if (scene !== undefined) this.#state = this.#describe({ ...this.#state, scene });
+    const scene = sceneOfStep(this.#state.lab, 0);
+    if (scene) this.#state = this.#describe({ ...this.#state, scene });
   }
 
   #checkActivity(): void {
@@ -584,6 +586,7 @@ export class Workbench {
     const { step, done } = this.#progress;
     const checks = lab.activity?.steps[step]?.checks ?? [];
     if (checks.length === 0 || done[step]) return;
+    if ((sceneOfStep(lab, step) ?? scene).id !== scene.id) return;
     // Errors of instruments must not decide whether somebody has succeeded.
     const measure = (quantity: string) => this.readings.exact(quantity);
     if (!checks.every((check) => checkHolds(check, scene, this.parts, measure))) return;
@@ -620,6 +623,7 @@ export class Workbench {
       selection,
       selected: selection.size === 1 ? scene.parts.find(({ id }) => id === only) : undefined,
       pinned: (change.pinned ?? false) && selection.size > 0,
+      using: change.using ?? false,
       focus: change.focus !== undefined && known.has(change.focus) ? change.focus : undefined,
       wire: wireStays ? wire : undefined,
       tool: change.tool ?? SELECT,
@@ -636,7 +640,8 @@ export class Workbench {
   #update(change: Partial<Omit<WorkbenchState, "scene">> & { readonly scene?: string }): void {
     const old = this.#state;
     // An error stays until the user has read it or has made another edit.
-    const next = this.#describe({ ...old, ...change, lab: this.#present() });
+    const using = old.using && change.selection === undefined;
+    const next = this.#describe({ ...old, using, ...change, lab: this.#present() });
     // A question is about the scene as it was when it was asked.
     this.#state = next.scene === old.scene ? next : { ...next, question: undefined };
     const { scene, lab } = this.#state;
@@ -647,7 +652,13 @@ export class Workbench {
       void this.#changeScene();
     }
     this.changes.notify();
-    if (scene !== old.scene) this.#checkActivity();
+    if (lab.activity !== old.lab.activity) {
+      // The author has changed it, so nobody knows any more what has been done.
+      const last = lab.activity?.steps.length ?? 0;
+      this.#progress = { step: Math.min(this.#progress.step, last), done: [] };
+      this.steps.notify();
+    }
+    if (scene !== old.scene || lab.activity !== old.lab.activity) this.#checkActivity();
   }
 
   /** Quantities whose course over time is needed: by graphs, oscilloscopes and loudspeakers. */

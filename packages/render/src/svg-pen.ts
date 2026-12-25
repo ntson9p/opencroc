@@ -18,6 +18,12 @@ const round = (value: number) => String(Math.round(value * 1000) / 1000 + 0);
 /** Writes an SVG file. */
 export class SvgPen implements Pen {
   readonly #lines: string[] = [];
+  readonly #width: (text: string, size: number, bold: boolean) => number;
+
+  /** `width` tells how wide a text is. */
+  constructor(width: (text: string, size: number, bold: boolean) => number) {
+    this.#width = width;
+  }
 
   finish(box: Box, paper: string, title: string): string {
     const [width, height] = [box.right - box.left, box.bottom - box.top];
@@ -58,20 +64,23 @@ export class SvgPen implements Pen {
   }
 
   text(text: string, [x, y]: Point, letters: Letters): void {
-    const { size, colour, align = "start", bold = false, opacity = 1 } = letters;
+    const { size, colour, align = "start", bold = false, opacity = 1, room } = letters;
+    const isWide = room !== undefined && this.#width(text, size, bold) > room;
     // 0.35 of the letter size puts the middle of small letters on the line.
     const attributes = [
       `x="${round(x)}" y="${round(y + size * 0.35)}" font-size="${round(size)}"`,
       `fill="${safe(colour)}" text-anchor="${align}"`,
       bold ? 'font-weight="600"' : "",
       opacity < 1 ? `opacity="${round(opacity)}"` : "",
+      isWide ? `textLength="${round(room)}" lengthAdjust="spacingAndGlyphs"` : "",
+      /^ | {2}| $/.test(text) ? 'xml:space="preserve"' : "",
     ];
     this.#lines.push(`<text ${attributes.filter(Boolean).join(" ")}>${safe(text)}</text>`);
   }
 
   image({ address }: Picture, frame: Frame, [width, height]: Point): void {
     this.#lines.push(
-      `<image${place(frame)} x="${round(-width / 2)}" y="${round(-height / 2)}" width="${round(width)}" height="${round(height)}" href="${safe(address)}"/>`,
+      `<image${place(frame)} x="${round(-width / 2)}" y="${round(-height / 2)}" width="${round(width)}" height="${round(height)}" preserveAspectRatio="none" href="${safe(address)}"/>`,
     );
   }
 

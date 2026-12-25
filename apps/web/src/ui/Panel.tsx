@@ -21,7 +21,12 @@ export function displayName(
 }
 
 /** Graphs and tables below the bench, one at a time. */
-export function Panel({ onClose }: { onClose: () => void }) {
+export function Panel({
+  onClose,
+}: {
+  /** Left out where nothing could open them again. */
+  onClose?: () => void;
+}) {
   const translator = useTranslator();
   const { workbench } = useTools();
   const { scene, selected } = useWorkbench();
@@ -94,7 +99,7 @@ export function Panel({ onClose }: { onClose: () => void }) {
           label={large ? "panel.smaller" : "panel.larger"}
           onClick={() => setLarge(!large)}
         />
-        <Button icon="close" label="panel.close" onClick={onClose} />
+        {onClose && <Button icon="close" label="panel.close" onClick={onClose} />}
       </div>
       {!display ? (
         <p className="panel-empty">

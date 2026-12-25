@@ -24,6 +24,8 @@ const MARGIN = 1;
 const LASTING = 10;
 /** Smaller letters cannot be read anyway, in pixels. */
 const LEAST_LETTERS = 6;
+/** Size of the letters for what has to be readable all the same, in pixels. */
+const SMALL_LETTERS = 9;
 
 /** A layer drawn once, ready to be copied. Its centre is the centre of the part. */
 type Stamp = HTMLCanvasElement;
@@ -56,6 +58,7 @@ export class CanvasPen implements Pen {
   #stampTheme: unknown;
   /** Real pixels per millimetre, and the place of the bench's origin. */
   #scale = 1;
+  #pixelRatio = 1;
   #left = 0;
   #top = 0;
   #letters = "";
@@ -67,6 +70,9 @@ export class CanvasPen implements Pen {
 
   /** Clears the canvas. `theme` only tells when colours have changed. */
   begin(view: View, size: Size, pixelRatio: number, theme: unknown): void {
+    this.#pixelRatio = pixelRatio;
+    // Numbers and units keep their order on pages that are written from the right.
+    this.#context.direction = "ltr";
     const scale = view.scale * pixelRatio;
     if (scale !== this.#stampScale || theme !== this.#stampTheme) {
       this.#stamps.clear();
@@ -157,8 +163,8 @@ export class CanvasPen implements Pen {
       const across = step[1] === 0;
       const gap = Math.abs(across ? step[0] : step[1]) * this.#scale;
       const upright = across || step[0] === 0;
-      // Whole rows can be copied if they are straight and there is room between the discs.
-      if (!upright || count < 2 || gap < 2 * reach * this.#scale + 3) {
+      // Whole rows can be copied if they are straight and the discs do not touch.
+      if (!upright || count < 2 || gap < 2 * reach * this.#scale + 1) {
         single.push(...placesOf(row));
         continue;
       }
@@ -170,11 +176,11 @@ export class CanvasPen implements Pen {
       const [left, phaseX] = split(x * this.#scale + this.#left);
       const [top, phaseY] = split(y * this.#scale + this.#top);
       const strip = this.#strip(across, gap, radius, [phaseX, phaseY], ink);
-      const ahead = Math.floor(gap / 2);
+      const ahead = aheadOf(gap, across ? phaseX : phaseY);
       const most = Math.floor(STRIP / gap);
       for (let done = 0; done < count; done += most) {
         // Each piece begins at a disc, on a whole pixel like all others.
-        const length = Math.ceil(Math.min(count - done, most) * gap);
+        const length = Math.round(Math.min(count - done, most) * gap);
         const start = Math.round(done * gap) - ahead;
         if (across) {
           const { height } = strip;
@@ -212,10 +218,14 @@ export class CanvasPen implements Pen {
     }
   }
 
-  text(text: string, [x, y]: Point, letters: Letters): void {
-    const { colour, align = "start", bold = false, opacity = 1, room } = letters;
-    const size = letters.size * this.#scale;
-    if (size < LEAST_LETTERS) return;
+  text(full: string, [x, y]: Point, letters: Letters): void {
+    const { colour, align = "start", bold = false, opacity = 1 } = letters;
+    const least = letters.small === undefined ? LEAST_LETTERS : SMALL_LETTERS * this.#pixelRatio;
+    const isSmall = letters.size * this.#scale < least;
+    const text = isSmall ? letters.small : full;
+    if (!text) return;
+    const size = isSmall ? least : letters.size * this.#scale;
+    const room = isSmall ? undefined : letters.room;
     const context = this.#context;
     const font = `${bold ? "600 " : ""}${size}px ${this.#font}`;
     const [left, top] = [
@@ -328,7 +338,7 @@ export class CanvasPen implements Pen {
     strip.width = across ? STRIP : thick;
     strip.height = across ? thick : STRIP;
     const context = contextOf(strip);
-    const begin = Math.floor(gap / 2);
+    const begin = aheadOf(gap, across ? phaseX : phaseY);
     for (let k = 0; k < Math.floor(STRIP / gap); k += 1) {
       const [x, y] = across ? [begin + k * gap, thick / 2] : [thick / 2, begin + k * gap];
       context.setTransform(scale, 0, 0, scale, x + phaseX / PHASES, y + phaseY / PHASES);
@@ -425,6 +435,9 @@ function split(place: number): [whole: number, phase: number] {
   const whole = Math.floor(steps / PHASES);
   return [whole, steps - whole * PHASES];
 }
+
+/** Whole pixels from the beginning of a strip to its first disc, so that cuts lie between discs. */
+const aheadOf = (gap: number, phase: number) => Math.max(0, Math.round(gap / 2 - phase / PHASES));
 
 export function contextOf(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
   const context = canvas.getContext("2d");

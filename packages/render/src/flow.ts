@@ -72,13 +72,15 @@ export interface Wiring {
   readonly sums: ReadonlyMap<string, readonly Flow[]>;
 }
 
-const known = new WeakMap<Scene, Wiring>();
+/** Moving a part changes no connection, so its wiring stays as it was. */
+const known = new WeakMap<Scene["connections"], { corners: string; wiring: Wiring }>();
 
 /** What to ask the engine for, to know the current and the voltage of every wire. */
 export function wiringOf(scene: Scene): Wiring {
-  const before = known.get(scene);
-  if (before) return before;
   const corners = new Set(scene.parts.filter(({ type }) => type === JUNCTION).map(({ id }) => id));
+  const names = [...corners].join(" ");
+  const before = known.get(scene.connections);
+  if (before?.corners === names) return before.wiring;
   const nets = netsOf(scene);
   const byNet = new Map<number, { ends: string[]; edges: Edge[]; wires: number[] }>();
   for (const [index, [from, to]] of scene.connections.entries()) {
@@ -127,7 +129,7 @@ export function wiringOf(scene: Scene): Wiring {
     quantities: [...quantities],
     sums,
   };
-  known.set(scene, wiring);
+  known.set(scene.connections, { corners: names, wiring });
   return wiring;
 }
 

@@ -76,15 +76,24 @@ export function ReferenceChoice({
   disabled?: boolean;
   onChange: (value: string) => void;
 }) {
+  const translator = useTranslator();
+  const { workbench } = useTools();
+  const present = useWorkbench().scene;
+  const scene = wanted ?? present;
+  const known = referencesIn(scene, workbench.parts, useWords(scene), kind);
+  const isKnown = [...extra, ...known].some((one) => one.value === value);
   return (
-    <Field label={label}>
-      {(id) => (
+    <Field label={label} problem={!isKnown && translator.text("properties.gone")}>
+      {(id, describedBy) => (
         <select
           id={id}
           value={value}
           disabled={disabled}
+          aria-invalid={!isKnown}
+          aria-describedby={describedBy}
           onChange={(event) => onChange(event.target.value)}
         >
+          {!isKnown && <option value={value}>{value}</option>}
           <References kind={kind} extra={extra} scene={wanted} />
         </select>
       )}

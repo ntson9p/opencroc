@@ -2,10 +2,10 @@ import { hashToLab, type LabFile } from "@lab/model";
 import { useCallback, useEffect, useRef, useState } from "react";
 import brand from "../../../../brand.json" with { type: "json" };
 import { forgetLink } from "../address.ts";
-import { PART_LIST } from "../bench.ts";
+import { PART_LIST, partButtonId } from "../bench.ts";
 import { printScene, toPng, toSvg } from "../export.ts";
 import { chooseFile, download, fileNameFor, saveFile } from "../files.ts";
-import { leaveField } from "../focus.ts";
+import { keepFocus, leaveField } from "../focus.ts";
 import { useRun, useTools, useWords, useWorkbench } from "../hooks.ts";
 import { type Language, useTranslator } from "../i18n.ts";
 import { emptyLab } from "../labs.ts";
@@ -33,7 +33,7 @@ export type Window = "labs" | "examples" | "activity" | "share" | "settings" | u
 export function App({ onLanguage }: { onLanguage: (language: Language) => void }) {
   const translator = useTranslator();
   const { workbench, pictures, bench } = useTools();
-  const { lab, scene, opened } = useWorkbench();
+  const { lab, scene, opened, selected } = useWorkbench();
   const [open, setOpen] = useState<Window>();
   /** On narrow screens the side areas slide in, one at a time. */
   const [drawer, setDrawer] = useState<Drawer>();
@@ -41,6 +41,11 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
   const panel = usePanel(`${opened} ${scene.id}`, scene.displays.length);
   const { waiting, propose, openEntry, answer } = useOpening();
   const { presenting, present } = useFullScreen();
+  useEffect(() => {
+    const stop = new AbortController();
+    keepFocus(stop.signal);
+    return () => stop.abort();
+  }, []);
   usePageKeys();
   useSound();
 
@@ -88,24 +93,41 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
   const toggle = (wanted: Drawer) => setDrawer(drawer === wanted ? undefined : wanted);
   const closeWindow = useCallback(() => setOpen(undefined), []);
 
+  const toBench = () => {
+    const button = selected && document.getElementById(partButtonId(selected.id));
+    (button ?? document.getElementById(PART_LIST))?.focus();
+  };
+  const skip = (
+    <button type="button" className="skip button main" onClick={toBench}>
+      {translator.text("app.toBench")}
+    </button>
+  );
+
   const guided = lab.activity !== undefined;
   if (workbench.access === "view" || presenting) {
     return (
       <div className="app plain">
+        {skip}
         <Problem />
         <section className="toolbar" aria-label={translator.text("app.tools")}>
           <RunControls large={presenting} />
           {presenting && (
-            <Button icon="close" label="present.end" wide onClick={() => present(false)} />
+            <Button
+              id={LEAVE}
+              icon="close"
+              label="present.end"
+              wide
+              onClick={() => present(false)}
+            />
           )}
         </section>
         <main className={guided && !presenting ? "guided" : undefined}>
           <h1 className="visually-hidden">{translator.local(lab.title)}</h1>
           {guided && !presenting && <ActivityPanel />}
           <div className="middle">
-            <BenchView onEdit={() => {}} />
+            <BenchView />
             <SceneTabs />
-            {!presenting && panel.open && <Panel onClose={panel.toggle} />}
+            {!presenting && scene.displays.length > 0 && <Panel />}
           </div>
         </main>
       </div>
@@ -118,6 +140,7 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
       data-guided={guided || undefined}
       data-panel={panel.open || undefined}
     >
+      {skip}
       <Header
         onLanguage={onLanguage}
         onWindow={setOpen}
@@ -138,7 +161,7 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
       <Toolbar>
         <Button icon="graph" label="panel.title" aria-pressed={panel.open} onClick={panel.toggle} />
         <span className="gap" />
-        <Button icon="fullScreen" label="present.start" onClick={() => present(true)} />
+        <Button id={ENTER} icon="fullScreen" label="present.start" onClick={() => present(true)} />
         <div className="drawer-buttons">
           <button
             type="button"
@@ -166,7 +189,16 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
           <SceneTabs />
           {panel.open && <Panel onClose={panel.toggle} />}
         </div>
-        <div ref={side} className="side">
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: the keys belong to the fields inside */}
+        <div
+          ref={side}
+          className="side"
+          onKeyDown={(event) => {
+            if (event.key !== "Escape" || event.defaultPrevented) return;
+            setDrawer(undefined);
+            toBench();
+          }}
+        >
           <Properties />
         </div>
       </main>
@@ -276,17 +308,34 @@ function useOpening() {
   };
 }
 
+const ENTER = "full-screen";
+const LEAVE = "leave-full-screen";
+
 /** Large and without distraction. Where browsers have no such mode, the app fills the window. */
 function useFullScreen() {
   const [presenting, setPresenting] = useState(false);
+  // The button that was pressed has gone, and the one for the way back stands elsewhere.
+  const before = useRef(presenting);
   useEffect(() => {
-    const onChange = () => setPresenting(document.fullscreenElement !== null);
+    if (before.current === presenting) return;
+    before.current = presenting;
+    document.getElementById(presenting ? LEAVE : ENTER)?.focus();
+  }, [presenting]);
+  const wanted = useRef(false);
+  useEffect(() => {
+    const onChange = () => {
+      const isFull = document.fullscreenElement !== null;
+      // Somebody may have left again before the browser got there.
+      if (isFull && !wanted.current) void document.exitFullscreen();
+      else setPresenting(isFull);
+    };
     document.addEventListener("fullscreenchange", onChange);
     return () => document.removeEventListener("fullscreenchange", onChange);
   }, []);
-  const present = (wanted: boolean) => {
-    setPresenting(wanted);
-    if (wanted) document.documentElement.requestFullscreen?.().catch(() => {});
+  const present = (start: boolean) => {
+    wanted.current = start;
+    setPresenting(start);
+    if (start) document.documentElement.requestFullscreen?.().catch(() => {});
     else if (document.fullscreenElement) void document.exitFullscreen();
   };
   return { presenting, present };

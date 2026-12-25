@@ -87,4 +87,6 @@ Every edit is a command, whether it comes from the mouse, keyboard, undo or MCP:
 
 Commands of one list are applied together. Removing a part also removes its wires, its lines in graphs, and the displays and controls that belong to it.
 
+`replacePart` puts another part in the place of an old one and keeps the wires: a new one of a given `type`, or, `with` its name, one that lies in the scene and has no wires yet.
+
 A command either works completely or changes nothing and returns a clear error.

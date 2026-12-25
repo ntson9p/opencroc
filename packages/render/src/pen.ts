@@ -18,6 +18,11 @@ export interface Letters {
   readonly opacity?: number;
   /** Text wider than this is made narrower. */
   readonly room?: number;
+  /**
+   * On a screen, letters that are too small to read are left out. This takes their
+   * place, in letters that can be read, even if it is wider than the thing it belongs to.
+   */
+  readonly small?: string;
 }
 
 /** Where something stands and how it is turned: the six numbers of a canvas transform. */

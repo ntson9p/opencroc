@@ -21,13 +21,11 @@ const WRONG_WAY = 100;
 const INSIDE = 10;
 const ON_TOP = 6;
 
-const LEFT = 0;
-const DIRECTIONS = [
-  [-1, 0],
-  [0, -1],
-  [1, 0],
-  [0, 1],
-] as const;
+/** Directions are numbers: left, up, right, down. */
+const ACROSS = [-1, 0, 1, 0];
+const DOWN = [0, -1, 0, 1];
+/** At the beginning, a wire comes from nowhere. */
+const NOWHERE = -1;
 
 const overlap = (a1: number, a2: number, b1: number, b2: number) =>
   Math.max(
@@ -48,6 +46,17 @@ export function regionOf(from: End, to: End): Box {
 
 export const meets = (a: Box, b: Box) =>
   a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+/** The box around some points, a little larger, so that it is never flat. */
+function boundsOf(points: readonly Point[]): Box {
+  const [xs, ys] = [points.map(([x]) => x), points.map(([, y]) => y)];
+  return {
+    left: Math.min(...xs) - 1,
+    right: Math.max(...xs) + 1,
+    top: Math.min(...ys) - 1,
+    bottom: Math.max(...ys) + 1,
+  };
+}
 
 const tidy = (values: Iterable<number>) =>
   [...new Set([...values].map((value) => Math.round(value * 1000) / 1000))].sort((a, b) => a - b);
@@ -73,12 +82,11 @@ class Queue {
     items[at] = item;
   }
 
-  pop(): [cost: number, item: number] | undefined {
+  pop(): number | undefined {
     const [costs, items] = [this.#costs, this.#items];
-    const [first, firstItem] = [costs[0], items[0]];
+    const first = items[0];
     const [cost, item] = [costs.pop(), items.pop()];
-    if (first === undefined || firstItem === undefined) return undefined;
-    if (cost === undefined || item === undefined || costs.length === 0) return [first, firstItem];
+    if (cost === undefined || item === undefined || costs.length === 0) return first;
     let at = 0;
     for (;;) {
       let child = 2 * at + 1;
@@ -91,7 +99,7 @@ class Queue {
     }
     costs[at] = cost;
     items[at] = item;
-    return [first, firstItem];
+    return first;
   }
 }
 
@@ -130,27 +138,40 @@ export function route(
   const goal = [find(xs, to.at[0]), find(ys, to.at[1])] as const;
   if (start[0] === goal[0] && start[1] === goal[1]) return [from.at, to.at];
 
-  const stepCost = (x1: number, y1: number, x2: number, y2: number) => {
-    let cost = Math.abs(x2 - x1) + Math.abs(y2 - y1);
-    const level = y1 === y2;
-    for (const box of parts) {
+  /** What lies along a line, from where to where, and what it costs per millimetre. */
+  type Obstacle = readonly [from: number, to: number, cost: number];
+  const along = (axis: 0 | 1, place: number): Obstacle[] => {
+    const across = axis === 0 ? 1 : 0;
+    const found: Obstacle[] = [];
+    for (const { left, right, top, bottom } of parts) {
       // A little larger than the part, so that wires do not run along its edge.
-      const [left, right] = [box.left - 3, box.right + 3];
-      const [top, bottom] = [box.top - 3, box.bottom + 3];
-      if (level ? y1 > top && y1 < bottom : x1 > left && x1 < right) {
-        cost += INSIDE * (level ? overlap(x1, x2, left, right) : overlap(y1, y2, top, bottom));
-      }
+      const [near, far] = axis === 0 ? [top - 3, bottom + 3] : [left - 3, right + 3];
+      if (place <= near || place >= far) continue;
+      found.push(axis === 0 ? [left - 3, right + 3, INSIDE] : [top - 3, bottom + 3, INSIDE]);
     }
     for (const [a, b] of wires) {
-      if (level && a[1] === b[1] && Math.abs(a[1] - y1) < GAP / 2) {
-        cost += ON_TOP * overlap(x1, x2, a[0], b[0]);
-      } else if (!level && a[0] === b[0] && Math.abs(a[0] - x1) < GAP / 2) {
-        cost += ON_TOP * overlap(y1, y2, a[1], b[1]);
-      }
+      if (a[across] !== b[across] || Math.abs(a[across] - place) >= GAP / 2) continue;
+      found.push([a[axis], b[axis], ON_TOP]);
     }
+    return found;
+  };
+  const rows: Obstacle[][] = [];
+  const columns: Obstacle[][] = [];
+  const steps = new Float64Array(xs.length * ys.length * 2).fill(-1);
+  /** From a crossing to the next one at the right, if `level`, or below. */
+  const stepCost = (level: boolean, x: number, y: number) => {
+    const step = (y * xs.length + x) * 2 + (level ? 0 : 1);
+    const known = steps[step] ?? 0;
+    if (known >= 0) return known;
+    const [own, other, first, line] = level ? [xs, ys, x, y] : [ys, xs, y, x];
+    const [start, end, place] = [own[first] ?? 0, own[first + 1] ?? 0, other[line] ?? 0];
+    const lines = level ? rows : columns;
+    lines[line] ??= along(level ? 0 : 1, place);
     // Among equal ways, the one with its long piece in the middle looks best.
-    const off = level ? Math.abs(y1 - (middle[1] ?? 0)) : Math.abs(x1 - (middle[0] ?? 0));
-    return cost + off * 1e-3;
+    let cost = end - start + Math.abs(place - (middle[level ? 1 : 0] ?? 0)) * 1e-3;
+    for (const [from, to, more] of lines[line] ?? []) cost += more * overlap(start, end, from, to);
+    steps[step] = cost;
+    return cost;
   };
 
   const push = (cost: number, x: number, y: number, direction: number, last: number) => {
@@ -158,17 +179,19 @@ export function route(
     if (cost >= (costs[state] ?? 0)) return;
     costs[state] = cost;
     before[state] = last;
-    queue.push(cost, state);
+    // No way is shorter than the straight distance. So ways that lead off are tried last.
+    const ahead = Math.abs((xs[x] ?? 0) - to.at[0]) + Math.abs((ys[y] ?? 0) - to.at[1]);
+    queue.push(cost + ahead, state);
   };
   const go = (cost: number, x: number, y: number, last: number, came: number) => {
-    for (const [direction, [dx, dy]] of DIRECTIONS.entries()) {
+    for (let direction = 0; direction < 4; direction += 1) {
       // Never straight back.
-      if (came >= 0 && (direction + 2) % 4 === came) continue;
+      if (came !== NOWHERE && (direction + 2) % 4 === came) continue;
+      const [dx, dy] = [ACROSS[direction] ?? 0, DOWN[direction] ?? 0];
       const [nx, ny] = [x + dx, y + dy];
-      const [x1, y1, x2, y2] = [xs[x], ys[y], xs[nx], ys[ny]];
-      if (x1 === undefined || y1 === undefined || x2 === undefined || y2 === undefined) continue;
-      let more = stepCost(x1, y1, x2, y2);
-      if (came < 0) {
+      if (nx < 0 || ny < 0 || nx >= xs.length || ny >= ys.length) continue;
+      let more = stepCost(dy === 0, Math.min(x, nx), Math.min(y, ny));
+      if (came === NOWHERE) {
         if (from.out && (from.out[0] !== dx || from.out[1] !== dy)) more += WRONG_WAY;
       } else if (came !== direction) more += BEND;
       const arrives = nx === goal[0] && ny === goal[1];
@@ -177,10 +200,12 @@ export function route(
     }
   };
 
-  go(0, start[0], start[1], -1, LEFT - 1);
-  for (let entry = queue.pop(); entry; entry = queue.pop()) {
-    const [cost, state] = entry;
-    if (cost > (costs[state] ?? 0)) continue;
+  go(0, start[0], start[1], -1, NOWHERE);
+  const done = new Uint8Array(costs.length);
+  for (let state = queue.pop(); state !== undefined; state = queue.pop()) {
+    if (done[state]) continue;
+    done[state] = 1;
+    const cost = costs[state] ?? 0;
     const direction = state % 4;
     const crossing = (state - direction) / 4;
     const x = crossing % xs.length;
@@ -233,53 +258,93 @@ export interface Request {
   readonly net: number;
 }
 
+const nameOf = ({ left, right, top, bottom }: Box) => `${left} ${right} ${top} ${bottom}`;
+const endsOf = ({ from, to }: Request) => [from.at, from.out, to.at, to.out].join("|");
+
+/** Whether a way leads through one of these parts. */
+const isBlocked = (points: readonly Point[], parts: readonly Box[]) =>
+  parts.length > 0 &&
+  segmentsOf(points).some((ends) => {
+    const box = boundsOf(ends);
+    return parts.some((part) => meets(box, part));
+  });
+
 /**
  * Finds the ways of all wires of a scene. While something is dragged, most wires
  * stay as they were, so earlier results are kept.
  */
 export class Router {
   #known = new Map<string, Point[]>();
+  /** The result of the last search for all wires, and the parts that it went around. */
+  #ways = new Map<string, Point[]>();
+  #parts = new Set<string>();
 
   all(requests: readonly Request[], parts: readonly Box[]): Point[][] {
-    const known = new Map<string, Point[]>();
-    const find = ({ from, to }: Request, avoid: readonly Segment[]): Point[] => {
+    const before = this.#known;
+    // Only what this scene needs is kept.
+    this.#known = new Map();
+    const routes = this.#search(requests, parts, [], before);
+    this.#ways = new Map(requests.map((request, index) => [endsOf(request), routes[index] ?? []]));
+    this.#parts = new Set(parts.map(nameOf));
+    return routes;
+  }
+
+  /**
+   * The same while something is dragged. Only the wires that go along or are in the way
+   * look for a new way. That is faster, and nothing else on the bench moves.
+   */
+  follow(requests: readonly Request[], parts: readonly Box[]): Point[][] {
+    const moved = parts.filter((box) => !this.#parts.has(nameOf(box)));
+    const kept = requests.map((request) => {
+      const points = this.#ways.get(endsOf(request));
+      return points && !isBlocked(points, moved) ? points : undefined;
+    });
+    return this.#search(requests, parts, kept);
+  }
+
+  #search(
+    requests: readonly Request[],
+    parts: readonly Box[],
+    kept: readonly (Point[] | undefined)[],
+    before?: ReadonlyMap<string, Point[]>,
+  ): Point[][] {
+    const names = parts.map(nameOf);
+    const find = (request: Request, avoid: readonly Segment[]): Point[] => {
+      const { from, to } = request;
       const region = regionOf(from, to);
-      const near = parts.filter((box) => meets(box, region));
-      const key = JSON.stringify([from, to, near.map(Object.values), avoid]);
-      const points = known.get(key) ?? this.#known.get(key) ?? route(from, to, near, avoid);
-      known.set(key, points);
+      const around = names.filter((_, index) => meets(parts[index] ?? region, region));
+      const key = [endsOf(request), ...around, "", ...avoid.flat()].join("|");
+      const near = () => parts.filter((box) => meets(box, region));
+      const points = this.#known.get(key) ?? before?.get(key) ?? route(from, to, near(), avoid);
+      this.#known.set(key, points);
       return points;
     };
-    const placed: { net: number; segments: Segment[] }[] = [];
-    const routes = requests.map((request) => {
+    const placed: { net: number; segments: Segment[]; box: Box }[] = [];
+    const place = ({ net }: Request, points: Point[]) => {
+      placed.push({ net, segments: segmentsOf(points), box: boundsOf(points) });
+      return points;
+    };
+    for (const [index, request] of requests.entries()) {
+      const points = kept[index];
+      if (points) place(request, points);
+    }
+    return requests.map((request, index) => {
+      const known = kept[index];
+      if (known) return known;
       const direct = find(request, []);
       const others = placed.filter(({ net }) => net !== request.net);
-      const covers = (points: readonly Point[]) => {
-        const segments = segmentsOf(points);
-        return others.some((other) =>
+      const [segments, box] = [segmentsOf(direct), boundsOf(direct)];
+      const isCovered = others.some(
+        (other) =>
+          meets(other.box, box) &&
           other.segments.some((one) => segments.some((two) => coincide(one, two))),
-        );
-      };
-      let points = direct;
-      if (covers(direct)) {
-        const region = regionOf(request.from, request.to);
-        const avoid = others
-          .flatMap(({ segments }) => segments)
-          .filter(([a, b]) =>
-            meets(region, {
-              left: Math.min(a[0], b[0]) - 1,
-              right: Math.max(a[0], b[0]) + 1,
-              top: Math.min(a[1], b[1]) - 1,
-              bottom: Math.max(a[1], b[1]) + 1,
-            }),
-          );
-        points = find(request, avoid);
-      }
-      placed.push({ net: request.net, segments: segmentsOf(points) });
-      return points;
+      );
+      if (!isCovered) return place(request, direct);
+      const region = regionOf(request.from, request.to);
+      const avoid = others
+        .flatMap(({ segments }) => segments)
+        .filter((ends) => meets(region, boundsOf(ends)));
+      return place(request, find(request, avoid));
     });
-    // Only what this scene needs is kept.
-    this.#known = known;
-    return routes;
   }
 }

@@ -15,6 +15,7 @@ import {
   boundsOf,
   COLOUR_NAMES,
   currentIn,
+  type End,
   fit,
   type Look,
   labelAt,
@@ -102,6 +103,9 @@ const add = (id: string, type: string, at: Point, props = {}, more = {}) => ({
 });
 const join = (from: string, to: string) => ({ command: "connect", from, to });
 
+/** Every letter is 0.6 times as wide as high. */
+const letterWidth = (text: string, size: number) => 0.6 * size * text.length;
+
 /** Draws a scene as SVG with values given by name. */
 function draw(
   scene: Scene,
@@ -114,7 +118,7 @@ function draw(
   const numbers = Float64Array.from(drawing.quantities, (name) => values[name] ?? 0);
   const alternating = drawing.quantities.map((name) => effective.includes(name));
   const moment: Moment = { values: numbers, readings: numbers, alternating, time: 1.5 };
-  const pen = new SvgPen();
+  const pen = new SvgPen(letterWidth);
   const all: Look = {
     theme,
     words,
@@ -471,6 +475,37 @@ describe("wires", () => {
         if (upright) expect(shared(y1, y2, y3, y4)).toBeLessThanOrEqual(0.5);
       }
     }
+  });
+
+  test("stay where they are while something else is dragged", () => {
+    const end = (x: number, y: number, right: 1 | -1): End => ({ at: [x, y], out: [right, 0] });
+    const box = (x: number, y: number) => ({
+      left: x - 20,
+      right: x + 20,
+      top: y - 10,
+      bottom: y + 10,
+    });
+    const wire = (y: number, net: number) => ({ from: end(20, y, 1), to: end(180, y, -1), net });
+    const [upper, lower] = [wire(0, 1), wire(100, 2)];
+    const standing = [box(0, 0), box(200, 0), box(0, 100), box(200, 100)];
+    const router = new Router();
+    const before = router.all([upper, lower], [...standing, box(100, 300)]);
+    expect(before.map(({ length }) => length)).toEqual([2, 2]);
+
+    // Dropped here, it would only be in the way of the upper wire.
+    const over = router.follow([upper, lower], [...standing, box(100, 0)]);
+    expect(over[0]?.length).toBeGreaterThan(2);
+    expect(over[1]).toBe(before[1]);
+    // What went around it comes back once it has left.
+    expect(router.follow([upper, lower], [...standing, box(100, 200)])).toEqual(before);
+    // A wire of the dragged part goes along.
+    const away = { ...lower, to: end(180, 140, -1) };
+    const [first, second] = router.follow([upper, away], [...standing.slice(0, 3), box(200, 140)]);
+    expect(first).toBe(before[0]);
+    expect(second?.at(-1)).toEqual([180, 140]);
+    // After it was dropped, all wires look for the best way again.
+    const dropped = [...standing, box(100, 0)];
+    expect(router.all([upper, lower], dropped)).toEqual(new Router().all([upper, lower], dropped));
   });
 
   test("can be found, and are marked where three meet", () => {
@@ -898,6 +933,14 @@ describe("WB-40 notes, instruments, displays and controls", () => {
     expect(toFraction(6)).toBe(0.25);
     expect(fromFraction(0.25)).toBe(6);
     expect([fromFraction(-1), fromFraction(2)]).toEqual([0, 24]);
+    // A button says what it does, or how it stands.
+    expect(show("button", { target: "b1.limitedCharge" }).svg).toMatch(
+      />b1\.limitedCharge = limitedCharge \S+</,
+    );
+    expect(
+      show("button", { target: "b1.limitedCharge" }, {}, { text: { en: "Press me" } }).svg,
+    ).toContain(">Press me<");
+
     // Limits far apart: every piece of the way is the same factor.
     const wide = sliderScale(1, 1e6);
     expect(wide.toFraction(1000)).toBeCloseTo(0.5, 12);
@@ -912,12 +955,30 @@ test("WB-45 the SVG file is complete and stands alone", () => {
   expect(svg).not.toMatch(/var\(|undefined|NaN/);
 });
 
+test("WB-45 in the SVG file, texts and pictures have the same size as on the bench", () => {
+  const pen = new SvgPen((text, size) => text.length * size);
+  const letters = { size: 4, colour: "#000", room: 30 };
+  pen.text("1234567", [0, 0], letters);
+  pen.text("12345678", [0, 0], letters);
+  pen.text("a  b", [0, 0], letters);
+  pen.image({ address: "data:image/png;base64,AA==" } as never, [1, 0, 0, 1, 0, 0], [40, 10]);
+  const [short, long, spaced, image] = pen
+    .finish({ left: 0, top: 0, right: 10, bottom: 10 }, "#fff", "")
+    .split("\n")
+    .slice(3);
+  expect(short).not.toContain("textLength");
+  expect(long).toContain('textLength="30" lengthAdjust="spacingAndGlyphs"');
+  expect(short).not.toContain("xml:space");
+  expect(spaced).toContain('xml:space="preserve"');
+  expect(image).toContain('width="40" height="10" preserveAspectRatio="none"');
+});
+
 describe("what stands still is painted once", () => {
   /** The same picture in two rounds: what never changes, then what does. */
   function inPieces({ drawing, moment, look }: ReturnType<typeof draw>) {
     const split = splitOf(drawing);
     const lines = (which: "still" | "moving") => {
-      const pen = new SvgPen();
+      const pen = new SvgPen(letterWidth);
       paintBelow(pen, drawing, moment, look, which);
       paintAbove(pen, drawing, moment, look, which, split);
       const svg = pen.finish({ left: 0, top: 0, right: 10, bottom: 10 }, "#ffffff", "A <test>");

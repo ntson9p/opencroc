@@ -14,8 +14,8 @@
     "steps": [
       {
         "text": {
-          "en": "On the bench are a battery, a switch and a lamp. Join them with wires, so that they form one loop.\n\n1. From the + of the battery to the left end of the switch\n2. From the right end of the switch to the left end of the lamp\n3. From the right end of the lamp to the − of the battery",
-          "vi": "Trên bàn có một bộ pin, một công tắc và một bóng đèn. Hãy nối chúng bằng dây dẫn để tạo thành một vòng kín.\n\n1. Từ cực + của bộ pin đến đầu trái của công tắc\n2. Từ đầu phải của công tắc đến đầu trái của bóng đèn\n3. Từ đầu phải của bóng đèn đến cực − của bộ pin"
+          "en": "On the bench are a battery, a switch and a lamp. Join them with wires, so that they form one loop.\n\n1. From the + of the battery to the left end (a) of the switch\n2. From the right end (b) of the switch to the left end (a) of the lamp\n3. From the right end (b) of the lamp to the − of the battery",
+          "vi": "Trên bàn có một bộ pin, một công tắc và một bóng đèn. Hãy nối chúng bằng dây dẫn để tạo thành một vòng kín.\n\n1. Từ cực + của bộ pin đến đầu trái (a) của công tắc\n2. Từ đầu phải (b) của công tắc đến đầu trái (a) của bóng đèn\n3. Từ đầu phải (b) của bóng đèn đến cực − của bộ pin"
         },
         "hint": {
           "en": "Every part has small circles at its ends. Click one of them, then click the one where the wire should end.",
@@ -81,8 +81,8 @@
       },
       {
         "text": {
-          "en": "Now drag a second lamp from the list onto one of the wires. It becomes part of the loop. Close the switch. Are the lamps as bright as the single lamp was?",
-          "vi": "Bây giờ hãy kéo thêm một bóng đèn từ danh sách thả vào một đoạn dây. Bóng đèn đó trở thành một phần của mạch. Đóng công tắc. Hai bóng đèn có sáng bằng lúc chỉ có một bóng không?"
+          "en": "Now add a second lamp to the loop: drag it from the list onto a wire, or tap it and then tap the wire. It becomes part of the loop. Close the switch. Are the lamps as bright as the single lamp was?",
+          "vi": "Bây giờ hãy thêm một bóng đèn vào mạch: kéo nó từ danh sách thả vào một đoạn dây, hoặc chạm vào nó rồi chạm vào đoạn dây. Bóng đèn đó trở thành một phần của mạch. Đóng công tắc. Hai bóng đèn có sáng bằng lúc chỉ có một bóng không?"
         },
         "hint": {
           "en": "Lamps one behind the other in the same loop are “in series”.",

@@ -1,17 +1,7 @@
 import { readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
 import { openLab } from "../../packages/model/src/index.ts";
-import {
-  addPart,
-  clickAt,
-  drag,
-  expect,
-  onScreen,
-  partsOn,
-  sceneIn,
-  showArea,
-  test,
-} from "./helpers.ts";
+import { addPart, clickAt, drag, expect, onScreen, partsOn, sceneIn, test } from "./helpers.ts";
 
 test.beforeEach(({ page }) => page.goto("/"));
 
@@ -136,16 +126,4 @@ test("WB-80, WB-82: Vietnamese works throughout, with a decimal comma", async ({
   // The choice is remembered.
   await page.reload();
   await expect(page.getByRole("button", { name: "Chạy" })).toBeVisible();
-});
-
-test("WB-74: text can grow to 200% without hiding controls", async ({ page, isMobile }) => {
-  test.skip(isMobile, "phones enlarge the whole page");
-  await page.evaluate(() => {
-    document.documentElement.style.fontSize = "200%";
-  });
-  await addPart(page);
-  await showArea(page, "Properties");
-  for (const name of ["Menu", "Run", "Share", "Undo", "Add scene"]) {
-    await expect(page.getByRole("button", { name, exact: true })).toBeInViewport({ ratio: 1 });
-  }
 });

@@ -106,15 +106,42 @@ test("WB-71: screen readers get a description of the circuit, with its values an
   page,
 }) => {
   await page.goto("/");
-  await openLabIn(page, labOf(LOOP.parts, LOOP.connections));
+  const more = [
+    part("resistor1", [0, 120]),
+    part("number1", [-80, 90], { quantity: "lamp1.current" }),
+    part("stopwatch1", [80, 90]),
+    part("slider1", [0, 90], { target: "battery1.voltage", min: 0, max: 12 }),
+    part("button1", [0, 150], { target: "switch1.closed" }),
+  ];
+  await openLabIn(page, labOf([...LOOP.parts, ...more], LOOP.connections));
   await expect(partsOn(page)).toHaveText([
     "Battery 1 connects Switch 1 a to Filament lamp 1 b",
     "Switch 1 connects Battery 1 + to Filament lamp 1 a. Closed: yes",
     "Filament lamp 1 connects Switch 1 b to Battery 1 −",
+    "Resistor 1, not connected",
+    "Number display 1. Filament lamp 1: Current",
+    "Stopwatch 1",
+    /^Slider 1\. Battery 1: Voltage = 6\sV$/,
+    "Button 1. Switch 1: Closed = yes",
   ]);
+  // Every part tells its own values, whichever has the focus. The lamp has not lit up yet.
+  await page.getByRole("button", { name: "Single step" }).click();
+  const own = async () => {
+    await expect(partsOn(page, /^Battery/)).toHaveAccessibleDescription(
+      /^Voltage: 6\.00\sV\. Curr/,
+    );
+    await expect(partsOn(page, /^Switch/)).toHaveAccessibleDescription(/^Voltage: \d{3}\sµV\. C/);
+    await expect(partsOn(page, /^Resistor/)).toHaveAccessibleDescription(/^Voltage: 0\sV\. Curr/);
+    await expect(partsOn(page, /^Number/)).toHaveAccessibleDescription(/^\d{3}\smA$/);
+    await expect(partsOn(page, /^Stopwatch/)).toHaveAccessibleDescription(/^00:00\.\d[1-9]$/);
+  };
+  await own();
   const lamp = partsOn(page, /^Filament/);
   await lamp.focus();
-  await expect(lamp).toHaveAccessibleDescription(/Voltage: 6\.00\sV.*Current: 200\smA|Current:/);
+  await own();
+  await expect(lamp).toHaveAccessibleDescription(
+    /^Voltage: (5\.9\d|6\.00)\sV\. Current: \d{3}\smA\. Power/,
+  );
   // A problem belongs to the description of its part, and is announced.
   await openLabIn(
     page,
@@ -128,6 +155,89 @@ test("WB-71: screen readers get a description of the circuit, with its values an
   await expect(page.getByRole("status").filter({ hasText: "short-circuited" })).toBeAttached();
 });
 
+const focused = (page: Page) => page.locator(":focus");
+
+test("WB-70: the bench can be reached at once, and left again", async ({ page }) => {
+  await page.goto("/");
+  await openLabIn(page, labOf(LOOP.parts, LOOP.connections));
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  const way = page.getByRole("button", { name: "Go to the bench" });
+  await way.focus();
+  expect((await way.boundingBox())?.height).toBeGreaterThan(30);
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await expect(partsOn(page, /^Battery/)).toBeFocused();
+  // To the properties of a part and back.
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".side :focus")).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(partsOn(page, /^Battery/)).toBeFocused();
+});
+
+test("WB-70: the focus never gets lost", async ({ page }) => {
+  await page.goto("/");
+  const menu = page.getByRole("button", { name: "Menu", exact: true });
+  for (const name of ["Settings", "My labs", "Examples", "Guided activity"]) {
+    await menu.press("Enter");
+    await page.locator(".menu-list").getByRole("button", { name, exact: true }).press("Enter");
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(menu).toBeFocused();
+  }
+  await openLabIn(page, labOf(LOOP.parts, LOOP.connections));
+  await expect(menu).toBeFocused();
+
+  await page.getByRole("button", { name: "Full screen" }).press("Enter");
+  await expect(page.getByRole("button", { name: "Leave full screen" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Full screen", exact: true })).toBeFocused();
+
+  await page.getByRole("button", { name: "Add scene" }).press("Enter");
+  await page.getByRole("button", { name: "Edit this scene" }).press("Enter");
+  await page.getByRole("button", { name: "Remove this scene" }).press("Enter");
+  await expect(page.getByRole("button", { name: "Edit this scene" })).toBeFocused();
+
+  // What disappears gives the focus to its neighbour.
+  await page.getByRole("button", { name: "Graphs and tables" }).press("Enter");
+  const panel = page.getByRole("region", { name: "Graphs and tables" });
+  await panel.getByRole("button", { name: "Add a graph" }).press("Enter");
+  await panel.getByRole("button", { name: "What the graph shows" }).press("Enter");
+  await page.getByRole("button", { name: "Delete graph" }).press("Enter");
+  await expect(panel.locator(":focus")).toHaveCount(1);
+  await panel.getByRole("button", { name: "Close graphs and tables" }).press("Enter");
+  await expect(panel).toHaveCount(0);
+  await expect(focused(page)).toHaveCount(1);
+  await expect(page.locator(".middle :focus")).toHaveCount(1);
+});
+
+test("WB-74: main buttons can be read in forced colours", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "Safari has no such mode");
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ forcedColors: "active", colorScheme });
+    await page.goto("/");
+    const run = page.getByRole("button", { name: "Run", exact: true });
+    const picture = await run.locator(".icon").screenshot();
+    const colours = await page.evaluate(async (data) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const { width, height } = image;
+      const pen = Object.assign(document.createElement("canvas"), { width, height }).getContext(
+        "2d",
+      );
+      pen?.drawImage(image, 0, 0);
+      const pixels = pen?.getImageData(0, 0, width, height).data ?? [];
+      const light: number[] = [];
+      for (let i = 0; i < pixels.length; i += 4) {
+        light.push(((pixels[i] ?? 0) + (pixels[i + 1] ?? 0) + (pixels[i + 2] ?? 0)) / 3);
+      }
+      return Math.max(...light) - Math.min(...light);
+    }, picture.toString("base64"));
+    expect(colours, colorScheme).toBeGreaterThan(60);
+  }
+});
+
 test("WB-73: everything can be hit with a finger", async ({ page, isMobile }) => {
   test.skip(!isMobile, "for touch screens");
   await page.goto("/");
@@ -136,7 +246,8 @@ test("WB-73: everything can be hit with a finger", async ({ page, isMobile }) =>
     page.evaluate(() =>
       [...document.querySelectorAll<HTMLElement>("button, select, summary, input")]
         .filter((element) => {
-          if (element.closest(".visually-hidden")) return false;
+          // The way to the bench is only there for keyboards.
+          if (element.closest(".visually-hidden, .skip")) return false;
           const target = element.closest("label") ?? element;
           const { width, height } = target.getBoundingClientRect();
           return width > 0 && (width < 43.5 || height < 43.5);

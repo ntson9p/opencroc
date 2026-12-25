@@ -295,7 +295,8 @@ function drawPart(
       const reading = value === undefined ? undefined : part.readings.get(value);
       const shown = reading ? readingText(reading, moment, look.words) : text;
       const letters = { size, colour: colours(colour), align: "middle", opacity } as const;
-      pen.text(shown, apply(frame, at), reading ? { ...letters, room: 23 } : letters);
+      const more = reading ? { room: 23, small: shown } : {};
+      pen.text(shown, apply(frame, at), { ...letters, ...more });
     }
   }
   if (to === Number.POSITIVE_INFINITY) drawScreen(pen, part, look);
@@ -489,8 +490,8 @@ function drawLabel(
   { theme, words }: Look,
 ): void {
   const shown = reading ? readingText(reading, moment, words) : text;
-  const letters = { size: LABEL_SIZE, colour: theme.ink, align, bold: reading !== undefined };
-  pen.text(shown, at, letters);
+  const letters = { size: LABEL_SIZE, colour: theme.ink, align };
+  pen.text(shown, at, reading ? { ...letters, bold: true, small: shown } : letters);
 }
 
 function drawPorts(pen: Pen, part: DrawnPart, { theme }: Look): void {

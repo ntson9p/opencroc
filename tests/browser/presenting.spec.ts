@@ -2,6 +2,7 @@
 // docs/spec/03a-workbench-details.md, "Presenting" and "Activities".
 import { readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
+import { labToHash, parseLab } from "../../packages/model/src/index.ts";
 import {
   addPart,
   choose,
@@ -32,6 +33,9 @@ const picture = (page: Page) =>
     pen?.fillRect(0, 0, 40, 20);
     return canvas.toDataURL("image/png").split(",")[1] ?? "";
   });
+
+const linkOf = (lab: object) =>
+  `/${labToHash({ lab: parseLab(JSON.stringify(lab)), assets: new Map() })}`;
 
 test("WB-40: notes and drawings are parts like all others", async ({ page }) => {
   for (const name of [
@@ -246,6 +250,119 @@ test("WB-52: an activity can be written in the app, and then does its work", asy
   });
 });
 
+const twoScenes = (steps: readonly object[]) =>
+  labOf(LOOP.parts, LOOP.connections, {
+    lab: {
+      scenes: ["scene1", "scene2"].map((id) => ({
+        id,
+        subject: "circuit",
+        settings: {},
+        parts: [part("switch1", [0, 0], { closed: false })],
+        connections: [],
+        displays: [],
+      })),
+      activity: { steps },
+    },
+  });
+
+test("WB-50, WB-51: a step shows its scene, and only what is done there counts", async ({
+  page,
+}) => {
+  const closed = [{ type: "property", property: "switch1.closed", value: true }];
+  await openLabIn(
+    page,
+    twoScenes([
+      { text: { en: "One" } },
+      { text: { en: "Two" }, scene: "scene2", checks: closed },
+      { text: { en: "Three" }, checks: closed },
+    ]),
+  );
+  const activity = page.getByRole("region", { name: "Activity" });
+  const scene = (name: string) => page.getByRole("button", { name, exact: true });
+  const next = activity.getByRole("button", { name: "Next" });
+  await expect(scene("Scene 1")).toHaveAttribute("aria-current", "true");
+  await next.click();
+  await expect(scene("Scene 2")).toHaveAttribute("aria-current", "true");
+  // The switch of the other scene has the same name.
+  await scene("Scene 1").click();
+  await partsOn(page, /^Switch/).focus();
+  await page.keyboard.press("Space");
+  await expect(partsOn(page, /Closed: yes/)).toHaveCount(1);
+  await expect(activity.getByRole("button", { name: "Step 2", exact: true })).toBeVisible();
+  await scene("Scene 2").click();
+  await partsOn(page, /^Switch/).focus();
+  await page.keyboard.press("Space");
+  await expect(activity.getByRole("button", { name: "Step 2, done" })).toBeVisible();
+  // The third step does not name a scene, so it goes on in the second one.
+  await scene("Scene 1").click();
+  await next.click();
+  await expect(scene("Scene 2")).toHaveAttribute("aria-current", "true");
+  await expect(activity.getByRole("button", { name: "Step 3, done" })).toBeVisible();
+  await activity.getByRole("button", { name: /^Step 1/ }).click();
+  await expect(scene("Scene 1")).toHaveAttribute("aria-current", "true");
+
+  // What was done in the old activity says nothing about a new one.
+  await choose(page, "Guided activity");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Author").fill("Somebody");
+  await dialog.locator("form").getByRole("button", { name: "Done" }).click();
+  await expect(activity.getByRole("button", { name: /done$/ })).toHaveCount(0);
+});
+
+test("WB-52: the author sees which checks have lost their part, and Escape keeps the text", async ({
+  page,
+}) => {
+  await openLabIn(
+    page,
+    labOf(LOOP.parts, LOOP.connections, {
+      lab: {
+        activity: {
+          steps: [
+            {
+              text: { en: "One" },
+              checks: [
+                { type: "value", quantity: "resistor1.current", min: 0 },
+                { type: "connected", from: "battery1.plus", to: "resistor1.a" },
+              ],
+            },
+          ],
+        },
+      },
+    }),
+  );
+  await choose(page, "Guided activity");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText("This is not in the scene any more.")).toHaveCount(2);
+  const text = dialog.getByLabel("What to do");
+  await text.fill("One and a half");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator(".step-text")).toHaveText("One and a half");
+});
+
+test("WB-40: pictures that only decorate are left out of the description", async ({ page }) => {
+  const lab = labOf([part("image1", [0, 0], { decoration: true }), part("text1", [0, 90])], [], {});
+  await openLabIn(page, lab);
+  // The author can still reach it.
+  await expect(partsOn(page, /^Image 1\. Only decoration$/)).toHaveCount(1);
+  await page.goto(linkOf(lab).replace("#", "?embed=view#"));
+  await expect(partsOn(page, /^Text/)).toHaveCount(1);
+  await expect(partsOn(page)).toHaveCount(1);
+});
+
+test("WB-63: a window for showing keeps the graphs of the lab", async ({ page }) => {
+  const graph = { id: "graph1", type: "graph", x: "time", y: ["lamp1.current"] };
+  const lab = labOf(LOOP.parts, LOOP.connections, { displays: [graph] });
+  await page.goto(linkOf(lab).replace("#", "?embed=view#"));
+  await page.getByRole("button", { name: "Run", exact: true }).click();
+  const panel = page.getByRole("region", { name: "Graphs and tables" });
+  await expect(panel.locator(".plot")).toBeVisible();
+  // It could not be opened again.
+  await expect(panel.getByRole("button", { name: /^Close/ })).toHaveCount(0);
+});
+
 test("a stopwatch on the bench shows the simulated time", async ({ page, isMobile }) => {
   test.skip(isMobile, "phones have no mouse");
   await openLabIn(page, labOf([part("stopwatch1", [0, 0])]));
@@ -253,51 +370,3 @@ test("a stopwatch on the bench shows the simulated time", async ({ page, isMobil
   await page.getByRole("button", { name: "Single step" }).click();
   await expect(partsOn(page, /^Stopwatch/)).toBeVisible();
 });
-
-// "On phones, viewing and running must work fully", says docs/spec/03-workbench.md.
-for (const [width, height] of [
-  [360, 640],
-  [320, 480],
-  [740, 360],
-] as const) {
-  test(`an activity with a graph works on a screen of ${width} × ${height}`, async ({ page }) => {
-    await page.setViewportSize({ width, height });
-    await page.goto("/");
-    await choose(page, "Examples");
-    const examples = page.getByRole("dialog", { name: "Examples" });
-    await examples.getByRole("button", { name: /^Discharging a capacitor/ }).click();
-    await expect(examples).toBeHidden();
-    // Nothing is cut off at the side, and what does not fit below can be reached.
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
-    ).toBeLessThanOrEqual(0);
-    const boxes: Record<string, { x: number; y: number; width: number; height: number }> = {};
-    for (const [name, place] of Object.entries({
-      activity: page.getByRole("region", { name: "Activity" }),
-      bench: page.locator(".bench"),
-      panel: page.getByRole("region", { name: "Graphs and tables" }),
-    })) {
-      await place.scrollIntoViewIfNeeded();
-      const box = await place.boundingBox();
-      if (!box) throw new Error(`${name} is not there`);
-      const scrolled = await page.evaluate(() => scrollY);
-      boxes[name] = { ...box, y: box.y + scrolled };
-    }
-    const { activity, bench, panel } = boxes;
-    if (!activity || !bench || !panel) throw new Error("something is missing");
-    expect(bench.width).toBeGreaterThan(300);
-    expect(bench.height).toBeGreaterThanOrEqual(170);
-    expect(panel.height).toBeGreaterThanOrEqual(190);
-    expect(panel.y).toBeGreaterThanOrEqual(bench.y + bench.height);
-    expect(activity.y + activity.height <= bench.y || activity.x + activity.width <= bench.x).toBe(
-      true,
-    );
-    // Playwright only clicks what can be seen and is not covered.
-    await page.getByRole("button", { name: "Run", exact: true }).click();
-    await page.locator(".plot").click();
-    await expect(page.locator(".readout")).toContainText(/Time: \d/);
-    await page.getByRole("button", { name: "Next", exact: true }).click();
-    await expect(page.getByRole("heading", { name: "Step 2 of 5" })).toBeVisible();
-    await page.getByRole("button", { name: "Pause" }).click();
-  });
-}

@@ -24,7 +24,7 @@
       "kind": "number",
       "name": {
         "en": "Voltage",
-        "vi": "Điện áp"
+        "vi": "Hiệu điện thế"
       },
       "unit": "V",
       "min": 0,

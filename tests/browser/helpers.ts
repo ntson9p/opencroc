@@ -176,15 +176,15 @@ export async function onScreen(page: Page, [x, y]: Point): Promise<[number, numb
   const canvas = page.locator(".bench > canvas");
   const box = await canvas.boundingBox();
   if (!box) throw new Error("the page is incomplete");
-  // The dots of the grid tell what is shown: they are 10 mm apart.
-  const [size, left, top] = await canvas.evaluate((element: HTMLElement) => {
+  // The dots of the grid tell what is shown.
+  const [step = 10, size = 0, left = 0, top = 0] = await canvas.evaluate((element: HTMLElement) => {
     const { backgroundSize, backgroundPosition } = element.style;
-    return [backgroundSize, ...backgroundPosition.split(" ")].map((text) =>
+    return [element.dataset.grid, backgroundSize, ...backgroundPosition.split(" ")].map((text) =>
       Number.parseFloat(text ?? ""),
     );
   });
-  const scale = (size ?? 0) / 10;
-  return [box.x + (x + 5) * scale + (left ?? 0), box.y + (y + 5) * scale + (top ?? 0)];
+  const scale = size / step;
+  return [box.x + (x + step / 2) * scale + left, box.y + (y + step / 2) * scale + top];
 }
 
 export async function clickAt(

@@ -41,6 +41,12 @@ The same drawing code writes to a canvas or to SVG.
 
 Before M2, unsaved work was lost when another lab was opened, so the app asked first. Now every lab has its own entry in the browser's storage and nothing can replace it. The question only remains where storage is blocked.
 
+The review found ways to lose work all the same: a full storage that nobody noticed, a second tab, a file that was too large to be opened again. So everything that is stored is read back in the tests under these conditions, the app says so as soon as something could not be stored, and a lab that is open elsewhere is opened as a copy.
+
+## The layout follows the letters
+
+At first, the layout changed at fixed widths in pixels, and the bench got what the other areas left over. In low windows that was nothing at all: with an activity and a graph, a bench of 40 pixels. The same happened with larger text. Now limits are in letters, every area has a least height, and the page scrolls when they do not fit. `tests/browser/layout.spec.ts` does one lesson in 12 sizes of windows and with doubled text.
+
 ## Requirements and tests
 
 Every test that proves a requirement carries its ID in the title, such as `WB-06`. `npm run check` fails if a requirement for the present stage has no such test.

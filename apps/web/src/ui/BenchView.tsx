@@ -9,7 +9,12 @@ import { Banners, Overlays } from "./Overlays.tsx";
 import { PartList } from "./PartList.tsx";
 
 /** The bench: a canvas for the eyes, and a list with the same contents for everybody else. */
-export function BenchView({ onEdit }: { onEdit: (section: "properties" | "connections") => void }) {
+export function BenchView({
+  onEdit,
+}: {
+  /** Left out where there are no properties. */
+  onEdit?: (section: "properties" | "connections") => void;
+}) {
   const translator = useTranslator();
   const { workbench, pictures, bench } = useTools();
   const { scene, several } = useWorkbench();
@@ -34,13 +39,13 @@ export function BenchView({ onEdit }: { onEdit: (section: "properties" | "connec
     <section className="bench" aria-label={translator.text("app.bench")}>
       {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a canvas without tabindex takes no focus */}
       <canvas ref={canvas} aria-hidden="true" />
-      <PartList onEdit={onEdit} />
+      <PartList {...(onEdit && { onEdit })} />
       {scene.parts.length === 0 && workbench.editable && (
         <p className="hint">{translator.text("bench.empty")}</p>
       )}
       <Banners />
       {ready && <Overlays bench={ready} />}
-      <BenchBar onEdit={() => onEdit("properties")} />
+      <BenchBar {...(onEdit && { onEdit: () => onEdit("properties") })} />
       <div className="zoom">
         {workbench.editable && (
           <Button

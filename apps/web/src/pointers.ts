@@ -74,6 +74,8 @@ export class Pointers {
   #last: Point | undefined;
   /** Where the mouse is on the canvas, in pixels. */
   #mouse: Point | undefined;
+  /** The values were asked for with a tap. Lifting the finger must not remove them. */
+  #stays = false;
 
   constructor(bench: Bench, signal: AbortSignal) {
     this.#bench = bench;
@@ -256,16 +258,17 @@ export class Pointers {
       const movable = workbench.editable && part.locked !== true;
       // The upper half has the title. There the slider can be moved to another place.
       if (drawn && (!movable || this.#inside(drawn, this.#from)[1] > -2)) {
-        this.#choose(part);
+        this.#choose(part, true);
         const gesture: Gesture = { kind: "slide", slider: part, slide: operation };
         this.#slide(gesture, this.#from);
         return gesture;
       }
     }
     if (operation?.kind === "hold" && usable) {
-      this.#choose(part);
       // While it is pressed it cannot be moved. The keyboard and the name can do that.
-      if (!workbench.editable || this.#nearCentre(part)) {
+      const held = !workbench.editable || this.#nearCentre(part);
+      this.#choose(part, held);
+      if (held) {
         workbench.hold(part.id);
         return { kind: "hold" };
       }
@@ -301,8 +304,8 @@ export class Pointers {
     return mayChange(scene, part, prop, workbench.parts, true) ? found : undefined;
   }
 
-  #choose(part: Part): void {
-    this.#bench.workbench.select(part.id);
+  #choose(part: Part, using = false): void {
+    this.#bench.workbench.select(part.id, using);
     document.getElementById(partButtonId(part.id))?.focus({ preventScroll: true });
   }
 
@@ -428,6 +431,10 @@ export class Pointers {
       default:
     }
     this.#markGrip();
+    // A finger cannot point at something without touching it.
+    const isTap =
+      !moved && (gesture.kind === "pan" || gesture.kind === "bend" || gesture.kind === "move");
+    if (isTap && event.pointerType !== "mouse") this.#tapped(at);
   }
 
   #lost(event: PointerEvent): void {
@@ -441,7 +448,7 @@ export class Pointers {
     if (this.#pointers.size > 0) return;
     this.#last = undefined;
     this.#mouse = undefined;
-    this.#bench.setHover(undefined);
+    if (!this.#stays) this.#bench.setHover(undefined);
     if (this.#bench.workbench.getState().tool.kind !== "select") this.#show(undefined, {});
   }
 
@@ -703,11 +710,32 @@ export class Pointers {
     this.#hoverOn(wire && { kind: "wire", wire: [wire.wire.from, wire.wire.to], at: wire.at });
   }
 
+  /** The values of what was touched stay until the bench is touched again. */
+  #tapped(at: Point): void {
+    const { drawing, view, workbench, getEdited } = this.#bench;
+    const { tool, scene, several, question } = workbench.getState();
+    if (tool.kind !== "select" || several || question || getEdited()) return;
+    const id = partAt(drawing, at, this.#reach.part / view.scale);
+    const part = scene.parts.find((one) => one.id === id);
+    if (part) {
+      const measured = Object.keys(workbench.parts.find(part.type)?.quantities ?? {});
+      if (measured.length > 0) this.#hoverOn({ kind: "part", part: part.id, at }, true);
+      return;
+    }
+    const wire = wireAt(drawing, at, this.#within(this.#reach.wire));
+    this.#hoverOn(
+      wire && { kind: "wire", wire: [wire.wire.from, wire.wire.to], at: wire.at },
+      true,
+    );
+  }
+
   /** Moving over the same thing changes nothing. */
-  #hoverOn(hover: Hover | undefined): void {
+  #hoverOn(hover: Hover | undefined, stays = false): void {
+    this.#stays ||= stays;
     const old = this.#bench.getHover();
     if (old?.kind === "part" && hover?.kind === "part" && old.part === hover.part) return;
     if (old?.kind === "wire" && hover?.kind === "wire" && isSameWire(old.wire, hover.wire)) return;
+    this.#stays = stays;
     this.#bench.setHover(hover);
   }
 

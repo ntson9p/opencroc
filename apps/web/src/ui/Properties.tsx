@@ -18,7 +18,7 @@ import { useNumbers, useTools, useWords, useWorkbench } from "../hooks.ts";
 import { type TextKey, useTranslator } from "../i18n.ts";
 import { graphOf } from "../logic/displays.ts";
 import { mayChange } from "../logic/operating.ts";
-import { reachedFrom, removeWire } from "../logic/wiring.ts";
+import { reachedFrom, removeWire, type Wire } from "../logic/wiring.ts";
 import { Button, Check, Choice, ChooseAndDo, TextField } from "./controls.tsx";
 import { Icon } from "./icons.tsx";
 import { NumberInput, PropInput } from "./PropInput.tsx";
@@ -26,12 +26,14 @@ import { NumberInput, PropInput } from "./PropInput.tsx";
 /** The selected part, or the scene and the lab if nothing is selected. */
 export function Properties() {
   const translator = useTranslator();
-  const { selected, selection } = useWorkbench();
+  const { selected, selection, wire } = useWorkbench();
   return (
     <section className="properties" aria-labelledby="properties-title">
       <h2 id="properties-title">{translator.text("properties.title")}</h2>
       {selected && selected.type !== JUNCTION ? (
         <Selected key={selected.id} part={selected} />
+      ) : wire ? (
+        <SelectedWire wire={wire.wire} />
       ) : selection.size > 1 ? (
         <p>{translator.text("bench.count", { number: String(selection.size) })}</p>
       ) : (
@@ -51,6 +53,8 @@ function Selected({ part }: { part: Part }) {
   const disabled = !workbench.editable || part.locked === true;
   const { language } = translator;
   const isText = definition.type === "common.text";
+  const isSilent =
+    definition.type === "common.image" && !part.text && part.props.decoration !== true;
   const nameKey: TextKey = isText
     ? "properties.text"
     : definition.type === "common.image"
@@ -73,6 +77,7 @@ function Selected({ part }: { part: Part }) {
           return workbench.run([{ command: "setPart", scene: scene.id, part: part.id, text }]);
         }}
       />
+      {isSilent && <p className="field-problem">{translator.text("image.silent")}</p>}
       {Object.entries(definition.props).map(([name, prop]) => (
         <PropInput
           key={name}
@@ -86,6 +91,35 @@ function Selected({ part }: { part: Part }) {
       <Connections part={part} definition={definition} />
     </>
   );
+}
+
+function SelectedWire({ wire }: { wire: Wire }) {
+  const words = useWords();
+  const translator = useTranslator();
+  return (
+    <>
+      <p className="part-name">
+        <strong>
+          {translator.text("bench.wireBetween", {
+            from: words.end(wire[0]),
+            to: words.end(wire[1]),
+          })}
+        </strong>
+      </p>
+      <p className="wire-values">
+        <WireValues wire={wire} />
+      </p>
+    </>
+  );
+}
+
+/** What can also be seen with the mouse on the wire. */
+function WireValues({ wire }: { wire: Wire }) {
+  const { bench } = useTools();
+  useNumbers();
+  return (bench.current?.readWire(wire) ?? []).map((line) => (
+    <span key={line.split(":")[0]}>{line}</span>
+  ));
 }
 
 function Readings({ part, definition }: { part: Part; definition: PartDefinition }) {
@@ -134,9 +168,12 @@ function ReadingRow({
     <div className="reading">
       <dt>{translator.local(label)}</dt>
       <dd>
-        {measured?.alternating && "~ "}
-        {shown}
-        {lab.level === "advanced" && tolerance && ` ± ${tolerance}`}
+        {/* Numbers and units keep their order in languages that are written from the right. */}
+        <bdi dir="ltr">
+          {measured?.alternating && "~ "}
+          {shown}
+          {lab.level === "advanced" && tolerance && ` ± ${tolerance}`}
+        </bdi>
         <button
           type="button"
           className="about"
@@ -215,22 +252,28 @@ function Connections({ part, definition }: { part: Part; definition: PartDefinit
           <div key={name} className="field">
             <label htmlFor={`connect-${name}`}>{label}</label>
             <ul>
-              {reached.map((to) => (
-                <li key={to}>
-                  <span>{words.end(to)}</span>
-                  {workbench.editable && (
-                    <Button
-                      icon="delete"
-                      label="properties.disconnect"
-                      name={translator.text("properties.disconnectFrom", { end: words.end(to) })}
-                      onClick={() => {
-                        run(disconnect(end, to));
-                        document.getElementById(`connect-${name}`)?.focus();
-                      }}
-                    />
-                  )}
-                </li>
-              ))}
+              {reached.map((to) => {
+                const piece = pieceBetween(end, to);
+                return (
+                  <li key={to}>
+                    <span>
+                      {words.end(to)}
+                      <small className="wire-values">{piece && <WireValues wire={piece} />}</small>
+                    </span>
+                    {workbench.editable && (
+                      <Button
+                        icon="delete"
+                        label="properties.disconnect"
+                        name={translator.text("properties.disconnectFrom", { end: words.end(to) })}
+                        onClick={() => {
+                          run(piece ? removeWire(scene, piece) : []);
+                          document.getElementById(`connect-${name}`)?.focus();
+                        }}
+                      />
+                    )}
+                  </li>
+                );
+              })}
             </ul>
             {workbench.editable && (
               <ChooseAndDo
@@ -255,12 +298,12 @@ function Connections({ part, definition }: { part: Part; definition: PartDefinit
     </section>
   );
 
-  /** Removes the wire that begins here and leads to the other point. */
-  function disconnect(end: string, to: string): Command[] {
+  /** The wire that begins here and leads to the other point, or a piece of it. */
+  function pieceBetween(end: string, to: string): Wire | undefined {
     const direct = scene.connections.find((wire) => wire.includes(end) && wire.includes(to));
-    if (direct) return removeWire(scene, direct);
+    if (direct) return direct;
     // Past corners: the piece next to the other point belongs to it alone or ends in a branch.
-    const last = scene.connections.find(
+    return scene.connections.find(
       (wire) =>
         wire.includes(to) &&
         wire.some((one) => one !== to && reachedFrom(scene, one).includes(end)) &&
@@ -268,7 +311,6 @@ function Connections({ part, definition }: { part: Part; definition: PartDefinit
           (one) => scene.parts.find(({ id }) => id === splitEnd(one)[0])?.type === JUNCTION,
         ),
     );
-    return last ? removeWire(scene, last) : [];
   }
 }
 

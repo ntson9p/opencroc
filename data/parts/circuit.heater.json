@@ -45,7 +45,7 @@
       "kind": "number",
       "name": {
         "en": "Heat loss",
-        "vi": "Hệ số tỏa nhiệt"
+        "vi": "Hệ số toả nhiệt"
       },
       "unit": "W/K",
       "min": 0,

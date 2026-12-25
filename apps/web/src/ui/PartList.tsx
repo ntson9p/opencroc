@@ -26,7 +26,7 @@ function moveBy(part: Part, [dx, dy]: readonly [number, number]): readonly [numb
  * The bench again, as a list that screen readers and the keyboard can use.
  * The canvas marks the part whose button has the focus.
  */
-export function PartList({ onEdit }: { onEdit: (section: "properties" | "connections") => void }) {
+export function PartList({ onEdit }: { onEdit?: (section: "properties" | "connections") => void }) {
   const translator = useTranslator();
   const { workbench, bench } = useTools();
   const { scene, selection, tool } = useWorkbench();
@@ -76,7 +76,7 @@ export function PartList({ onEdit }: { onEdit: (section: "properties" | "connect
         break;
       case "Enter":
         if (event.shiftKey) workbench.toggle(part.id);
-        else if (workbench.access === "full") onEdit("properties");
+        else if (onEdit) onEdit("properties");
         else workbench.operate(part.id);
         done();
         break;
@@ -89,7 +89,7 @@ export function PartList({ onEdit }: { onEdit: (section: "properties" | "connect
         const key = event.key.toLowerCase();
         if (key === "r") run(turn(scene, ids));
         else if (key === "f") run(flip(scene, ids));
-        else if (key === "w") onEdit("connections");
+        else if (key === "w" && onEdit) onEdit("connections");
         else return;
         done();
       }
@@ -97,12 +97,19 @@ export function PartList({ onEdit }: { onEdit: (section: "properties" | "connect
   };
 
   const corners = scene.parts.filter(({ type }) => type === JUNCTION);
-  const parts = scene.parts.filter(({ type }) => type !== JUNCTION);
+  const parts = scene.parts.filter(
+    ({ type, props }) =>
+      type !== JUNCTION &&
+      // Whoever builds must be able to reach pictures that only decorate.
+      (props.decoration !== true || workbench.access === "full"),
+  );
   const placing = tool.kind !== "select";
   return (
     <>
       <p id="bench-keys" className="visually-hidden">
-        {translator.text(workbench.access === "full" ? "bench.keys" : "bench.keysView")}
+        {translator.text(
+          onEdit ? "bench.keys" : workbench.editable ? "bench.keysFull" : "bench.keysView",
+        )}
       </p>
       <ul
         id={PART_LIST}
@@ -121,7 +128,7 @@ export function PartList({ onEdit }: { onEdit: (section: "properties" | "connect
               type="button"
               id={partButtonId(part.id)}
               aria-pressed={selection.has(part.id)}
-              aria-describedby="part-now"
+              aria-describedby={nowId(part.id)}
               onFocus={() => {
                 workbench.focusOn(part.id);
                 bench.current?.revealPart(part.id);
@@ -140,7 +147,7 @@ export function PartList({ onEdit }: { onEdit: (section: "properties" | "connect
           </li>
         ))}
       </ul>
-      <PartNow />
+      <PartsNow />
     </>
   );
 }
@@ -192,28 +199,36 @@ function PartSlider({ part }: { part: Part }) {
   );
 }
 
+const nowId = (part: string) => `now-${part}`;
+
 /**
- * Values and problems of the part that has the focus. While the lab runs they
- * change all the time, so they are only written anew when it stands still.
+ * Values and problems of all parts. While the lab runs they change all the time, and
+ * screen readers would never stop talking. So they are only written anew when it stands
+ * still, or when the focus moves on.
  */
-function PartNow() {
+function PartsNow() {
   const translator = useTranslator();
   const { workbench } = useTools();
   const { scene, focus } = useWorkbench();
   const words = useWords();
-  const { notices } = useNumbers();
+  const { notices, time } = useNumbers();
   const { running } = workbench.getRun();
-  const kept = useRef({ focus, text: "" });
-  const part = scene.parts.find(({ id }) => id === focus);
-  if (part && (!running || kept.current.focus !== focus)) {
-    const problems = notices
-      .filter((notice) => notice.part === part.id)
-      .map((notice) => noticeText(translator, words, workbench.parts, notice));
-    kept.current = { focus, text: [...problems, ...words.readingsOf(part, workbench)].join(". ") };
+  const kept = useRef({ focus, words, texts: new Map<string, string>() });
+  if (!running || kept.current.focus !== focus || kept.current.words !== words) {
+    const texts = new Map<string, string>();
+    for (const part of scene.parts) {
+      const problems = notices
+        .filter((notice) => notice.part === part.id)
+        .map((notice) => noticeText(translator, words, workbench.parts, notice));
+      const isWatch = part.type === "common.stopwatch";
+      const values = isWatch ? [words.time(time)] : words.readingsOf(part, workbench);
+      texts.set(part.id, [...problems, ...values].join(". "));
+    }
+    kept.current = { focus, words, texts };
   }
-  return (
-    <p id="part-now" className="visually-hidden">
-      {part ? kept.current.text : ""}
+  return [...kept.current.texts].map(([part, text]) => (
+    <p key={part} id={nowId(part)} hidden>
+      {text}
     </p>
-  );
+  ));
 }

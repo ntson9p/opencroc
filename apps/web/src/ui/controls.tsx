@@ -28,6 +28,7 @@ export function Button({
   disabled?: boolean;
   "aria-pressed"?: boolean;
   "aria-expanded"?: boolean;
+  id?: string;
   onClick: () => void;
 }) {
   const text = useTranslator().text(label);
@@ -60,7 +61,12 @@ export function Dialog({
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useId();
   useEffect(() => {
+    const before = document.activeElement;
     dialog.current?.showModal();
+    return () => {
+      // Browsers only do so if the window was closed before it disappeared.
+      if (before instanceof HTMLElement && before.isConnected) before.focus();
+    };
   }, []);
   return (
     <dialog
@@ -109,6 +115,8 @@ export function Menu({
       className="menu"
       onKeyDown={(event) => {
         if (event.key !== "Escape" || !open) return;
+        // The window around it stays open.
+        event.preventDefault();
         event.stopPropagation();
         close();
         box.current?.querySelector("button")?.focus();
@@ -126,6 +134,8 @@ export function Menu({
         // biome-ignore lint/a11y/useKeyWithClickEvents: keys send clicks to buttons
         <div
           className="menu-list"
+          // Before the button does its work, because a window gives the focus back to where it was.
+          onClickCapture={() => box.current?.querySelector("button")?.focus()}
           onClick={(event) => {
             if (event.target instanceof Element && event.target.closest("button")) close();
           }}
@@ -173,15 +183,21 @@ export function Choice<Value extends string>({
   disabled?: boolean;
   onChange: (value: Value) => void;
 }) {
+  const translator = useTranslator();
+  // Otherwise browsers show the first choice, as if it had been chosen.
+  const isKnown = options.some((option) => option.value === value);
   return (
-    <Field label={label}>
-      {(id) => (
+    <Field label={label} problem={!isKnown && translator.text("properties.gone")}>
+      {(id, describedBy) => (
         <select
           id={id}
           value={value}
           disabled={disabled}
+          aria-invalid={!isKnown}
+          aria-describedby={describedBy}
           onChange={(event) => onChange(event.target.value as Value)}
         >
+          {!isKnown && <option value={value}>{value}</option>}
           {options.map((option) => (
             <option key={option.value} value={option.value}>
               {option.text}
@@ -279,7 +295,11 @@ export function useDraft(value: string, commit: (text: string) => boolean, lines
         // While typing, undo belongs to the field. Otherwise it belongs to the lab.
         if (draft !== undefined && (event.ctrlKey || event.metaKey)) event.stopPropagation();
         if (event.key === "Enter" && !lines) finish();
-        if (event.key === "Escape") {
+        if (event.key === "Escape" && (draft !== undefined || refused)) {
+          // The first time, only the field is as before, and the window around it stays open.
+          event.preventDefault();
+          // Nobody wants to lose a long text. "Undo" can still take it back.
+          if (lines) return finish();
           setDraft(undefined);
           setRefused(false);
         }

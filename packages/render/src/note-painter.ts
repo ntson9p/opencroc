@@ -89,25 +89,29 @@ export function drawNote(
         stroke: theme.ink,
         width: 0.8,
       });
-      pen.path(frame, rounded(-w / 2 + 4, -7, w - 8, 14, 2), { fill: theme.glass });
+      pen.path(frame, rounded(-w / 2 + 4, -7, w - 8, 14, 2), { fill: theme.paper });
       pen.text(words.time(moment.time), at(0, 0), {
         size: 8,
-        colour: theme.dark,
+        colour: theme.ink,
         align: "middle",
         room: w - 10,
+        small: words.time(moment.time),
       });
       break;
-    case "number":
+    case "number": {
       card();
       title(note.title, -h / 2 + 5);
-      pen.text(note.reading ? readingText(note.reading, moment, words) : "–", at(0, 3.5), {
+      const shown = note.reading ? readingText(note.reading, moment, words) : "–";
+      pen.text(shown, at(0, 3.5), {
         size: 7.5,
         colour: theme.ink,
         align: "middle",
         bold: true,
         room: w - 4,
+        small: shown,
       });
       break;
+    }
     case "bar": {
       card();
       title(note.title, -h / 2 + 5);
@@ -130,12 +134,14 @@ export function drawNote(
         pen.path(frame, `M-6 ${from}h12V${to}h-12Z`, { fill: theme.accent });
       }
       pen.path(frame, `M-6 ${from}h12`, { stroke: theme.ink, width: 0.8 });
-      pen.text(reading ? readingText(reading, moment, words) : "–", at(0, h / 2 - 5), {
+      const shown = reading ? readingText(reading, moment, words) : "–";
+      pen.text(shown, at(0, h / 2 - 5), {
         size: 5,
         colour: theme.ink,
         align: "middle",
         bold: true,
         room: w - 4,
+        small: shown,
       });
       break;
     }
@@ -149,6 +155,7 @@ export function drawNote(
         colour: theme.ink,
         align: "middle",
         room: w - 4,
+        small: note.value,
       });
       pen.path(frame, `M${left} 4H${right}`, { stroke: theme.soft, width: 1.2 });
       pen.path(frame, `M${left} 4H${knob}`, { stroke: theme.accent, width: 1.8 });
@@ -166,12 +173,13 @@ export function drawNote(
         stroke: theme.accent,
         width: 1,
       });
-      pen.text(note.title, at(0, 0), {
+      pen.text([note.title, note.value].filter(Boolean).join(" = "), at(0, 0), {
         size: 5.5,
         colour: note.pressed ? theme.paper : theme.accent,
         align: "middle",
         bold: true,
         room: w - 6,
+        small: note.value || note.title,
       });
     }
   }

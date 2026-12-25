@@ -22,6 +22,7 @@ import {
   newActivity,
   newCheck,
   removeStep,
+  sceneOfStep,
   setField,
   setText,
   withStep,
@@ -76,7 +77,12 @@ export function ActivityEditor({ onClose }: { onClose: () => void }) {
               }}
             />
           </div>
-          <StepEditor key={at} step={step} onChange={(next) => set(withStep(activity, at, next))} />
+          <StepEditor
+            key={at}
+            at={at}
+            step={step}
+            onChange={(next) => set(withStep(activity, at, next))}
+          />
           <div className="row">
             <Button
               icon="left"
@@ -146,13 +152,22 @@ export function ActivityEditor({ onClose }: { onClose: () => void }) {
   );
 }
 
-function StepEditor({ step, onChange }: { step: Step; onChange: (step: Step) => boolean }) {
+function StepEditor({
+  step,
+  at,
+  onChange,
+}: {
+  step: Step;
+  /** Its place in the activity. */
+  at: number;
+  onChange: (step: Step) => boolean;
+}) {
   const translator = useTranslator();
   const { workbench, pictures } = useTools();
   const { lab } = useWorkbench();
   const { language } = translator;
   const { text, hint, image, imageText, checks = [] } = step;
-  const scene = sceneOf(lab.scenes, step, workbench.getState().scene);
+  const scene = sceneOfStep(lab, at) ?? workbench.getState().scene;
   const words = useWords(scene);
   const setChecks = (next: readonly ActivityCheck[]) =>
     onChange(setField(step, "checks", next.length > 0 ? next : undefined));
@@ -213,6 +228,7 @@ function StepEditor({ step, onChange }: { step: Step; onChange: (step: Step) => 
       ) : (
         <div className="step-image">
           <img src={pictures.address(image)} alt="" />
+          {!imageText && <p className="field-problem">{translator.text("activity.silent")}</p>}
           <TextField
             label={translator.text("properties.description")}
             value={imageText ? translator.local(imageText) : ""}
@@ -267,11 +283,6 @@ function StepEditor({ step, onChange }: { step: Step; onChange: (step: Step) => 
       )}
     </div>
   );
-}
-
-/** The scene that is on the bench during this step. */
-function sceneOf(scenes: readonly Scene[], step: Step, present: Scene): Scene {
-  return scenes.find(({ id }) => id === step.scene) ?? present;
 }
 
 /** What a property like "switch1.closed" is as long as nobody has set it. */
@@ -416,7 +427,7 @@ function CheckEditor({
         <div className="columns">
           <Choice
             label={translator.text("check.parts")}
-            value={workbench.parts.find(check.part ?? "")?.type ?? ""}
+            value={workbench.parts.find(check.part ?? "")?.type ?? check.part ?? ""}
             options={workbench.parts.all
               .filter(
                 ({ group, subject }) =>
