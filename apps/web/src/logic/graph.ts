@@ -158,36 +158,44 @@ export function bestFit(
 
 /**
  * Turns many points into few that look the same: for each pixel across, the
- * first, the lowest, the highest and the last one. `x` must never go back.
+ * lowest and the highest one, and the first and the last one if there are only
+ * a few. `x` must never go back.
  */
 export function thinned(
   count: number,
   { from, to }: Span,
   x: (index: number) => number,
-  y: (index: number) => number,
+  values: readonly number[],
 ): number[] {
   const kept: number[] = [];
-  if (to - from <= 2000 || count === 0) {
-    for (let i = from; i < to; i += 1) kept.push(i);
-    return kept;
-  }
-  let [first, low, high, last] = [from, from, from, from];
-  let column = Math.floor(x(from));
-  const finish = () => {
-    const inside = [first, low, high, last].sort((a, b) => a - b);
-    for (const [i, one] of inside.entries()) if (one !== inside[i - 1]) kept.push(one);
+  if (count === 0 || to <= from) return kept;
+  const keep = (index: number) => {
+    if (kept.length === 0 || index > (kept.at(-1) ?? 0)) kept.push(index);
   };
+  let [first, low, high] = [from, from, from];
+  let [lowest, highest] = [Number.NaN, Number.NaN];
+  let column = Number.NaN;
   for (let i = from; i < to; i += 1) {
     const here = Math.floor(x(i));
     if (here !== column) {
-      finish();
+      if (i > from) {
+        const few = i - first < 8;
+        if (few || first === from) keep(first);
+        keep(Math.min(low, high));
+        keep(Math.max(low, high));
+        if (few) keep(i - 1);
+      }
       [first, low, high, column] = [i, i, i, here];
+      [lowest, highest] = [Number.NaN, Number.NaN];
     }
+    const value = values[i] ?? Number.NaN;
     // A gap in the line must stay a gap.
-    if (y(i) < y(low) || Number.isNaN(y(low))) low = i;
-    if (y(i) > y(high) || Number.isNaN(y(high))) high = i;
-    last = i;
+    if (value < lowest || Number.isNaN(lowest)) [low, lowest] = [i, value];
+    if (value > highest || Number.isNaN(highest)) [high, highest] = [i, value];
   }
-  finish();
+  keep(first);
+  keep(Math.min(low, high));
+  keep(Math.max(low, high));
+  keep(to - 1);
   return kept;
 }

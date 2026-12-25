@@ -4,6 +4,7 @@ import { type RefObject, useEffect, useRef, useSyncExternalStore } from "react";
 import { type Bench, partButtonId } from "../bench.ts";
 import { useNumbers, useTools, useWords, useWorkbench } from "../hooks.ts";
 import { useTranslator } from "../i18n.ts";
+import { placeCallouts } from "../logic/callouts.ts";
 import { noticeText } from "./notices.ts";
 import { PropInput } from "./PropInput.tsx";
 
@@ -28,15 +29,10 @@ function useAnchor(
 
 /** Messages, values and fields that belong to a place on the bench. */
 export function Overlays({ bench }: { bench: Bench }) {
-  const { notices } = useNumbers();
   const edited = useSyncExternalStore(bench.editing.subscribe, bench.getEdited);
   return (
     <>
-      <div className="callouts" role="status">
-        {notices.map((notice) => (
-          <Callout key={notice.part} bench={bench} notice={notice} />
-        ))}
-      </div>
+      <Callouts bench={bench} />
       <Hovering bench={bench} />
       <DotCharge bench={bench} />
       {edited && <Editor key={`${edited.part} ${edited.prop}`} bench={bench} {...edited} />}
@@ -44,24 +40,47 @@ export function Overlays({ bench }: { bench: Bench }) {
   );
 }
 
-function Callout({ bench, notice }: { bench: Bench; notice: Parameters<typeof noticeText>[3] }) {
+/** So many messages can be read. More would only hide the circuit. */
+const MOST = 3;
+
+/** What is wrong, next to the parts. */
+function Callouts({ bench }: { bench: Bench }) {
   const translator = useTranslator();
   const { workbench } = useTools();
   const words = useWords();
-  const box = useRef<HTMLParagraphElement>(null);
-  useAnchor(bench, box, () => {
-    const at = bench.screenBoxOf(notice.part);
-    if (!at) return undefined;
-    const { width } = bench.size;
-    const [w, h] = [box.current?.offsetWidth ?? 0, box.current?.offsetHeight ?? 0];
-    const x = Math.min(Math.max((at.left + at.right - w) / 2, 4), Math.max(width - w - 4, 4));
-    // Above the part, or below it at the upper edge.
-    return [x, at.top - h - 8 >= 0 ? at.top - h - 8 : at.bottom + 22];
+  const { notices } = useNumbers();
+  const list = useRef<HTMLDivElement>(null);
+  const shown = notices.slice(0, MOST);
+  const more = notices.length - shown.length;
+  useEffect(() => {
+    const follow = () => {
+      const elements = [...(list.current?.querySelectorAll<HTMLElement>("[data-part]") ?? [])];
+      const callouts = elements.flatMap((element) => {
+        const part = bench.screenBoxOf(element.dataset.part ?? "");
+        element.style.visibility = part ? "visible" : "hidden";
+        const { offsetWidth: width, offsetHeight: height } = element;
+        return part ? [{ element, part, size: { width, height } }] : [];
+      });
+      const places = placeCallouts(callouts, bench.size);
+      for (const [index, { element }] of callouts.entries()) {
+        const [x, y] = places[index] ?? [0, 0];
+        element.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+      }
+    };
+    follow();
+    return bench.moves.subscribe(follow);
   });
   return (
-    <p ref={box} className="callout">
-      {noticeText(translator, words, workbench.parts, notice)}
-    </p>
+    <div className="callouts" role="status" ref={list}>
+      {shown.map((notice) => (
+        <p key={notice.part} className="callout" data-part={notice.part}>
+          {noticeText(translator, words, workbench.parts, notice)}
+        </p>
+      ))}
+      {more > 0 && (
+        <p className="callout more">{translator.text("notice.more", { number: String(more) })}</p>
+      )}
+    </div>
   );
 }
 

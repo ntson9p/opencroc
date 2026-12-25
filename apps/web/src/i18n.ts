@@ -14,8 +14,11 @@ export const LANGUAGES = Object.keys(languages) as Language[];
 
 export type Params = Readonly<Record<string, string>>;
 
-/** Smaller values are errors of rounding, or currents through a part that is switched off. */
-const NOTHING = 0.5e-12;
+/**
+ * Smaller readings are shown as 0. For voltages and currents this is what the
+ * engine promises at best: see "Accuracy targets" in docs/spec/04-circuits.md.
+ */
+const nothing = (unit: string) => (unit === "V" || unit === "A" ? 1e-9 : 0.5e-12);
 
 /** Beginners read whole numbers, and one decimal below 10. */
 function roundFor(value: number, level: Level): number {
@@ -85,7 +88,7 @@ export class Translator {
   /** A measured value, with as many digits as suit the level: "0.2 A". */
   quantity(value: number, unit: string, level: Level): string {
     if (!Number.isFinite(value)) return "–";
-    const base = scaled(Math.abs(value) < NOTHING ? 0 : value, unit);
+    const base = scaled(Math.abs(value) < nothing(unit) ? 0 : value, unit);
     const rounded = roundFor(base.value, level);
     // 999.7 mA is shown as 1 A, not as 1000 mA.
     const next = Math.abs(rounded) >= 1000 ? scaled(value * (1 + 1e-3), unit) : base;

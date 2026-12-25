@@ -155,9 +155,15 @@ describe("WB-07 dropping a part on another", () => {
     expect(drop(transistor, "pnp", [0, 0]).plan.replaces).toBe("q");
   });
 
-  test("a loose part of the bench brings its values along", () => {
-    const loose = run(circuit, add("m", "resistor", [200, 0], { resistance: 47 }));
+  test("a loose part of the bench brings its names and values along", () => {
+    const loose = run(circuit, add("m", "resistor", [200, 0], { resistance: 47 }), {
+      command: "setPart",
+      scene: "scene1",
+      part: "m",
+      text: { en: "Mine" },
+    });
     const { plan, lab } = drop(loose, "m", [3, 0]);
+    expect(partOf(lab, "m")).toMatchObject({ at: [0, 0], text: { en: "Mine" } });
     expect(plan.replaces).toBe("l");
     expect(sceneOf(lab).parts.map(({ type }) => type)).toEqual([
       "circuit.resistor",

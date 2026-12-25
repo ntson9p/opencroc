@@ -1,6 +1,7 @@
 import { hashToLab, type LabFile } from "@lab/model";
 import { useCallback, useEffect, useRef, useState } from "react";
 import brand from "../../../../brand.json" with { type: "json" };
+import { PART_LIST } from "../bench.ts";
 import { printScene, toPng, toSvg } from "../export.ts";
 import { chooseFile, download, fileNameFor, saveFile } from "../files.ts";
 import { leaveField } from "../focus.ts";
@@ -90,6 +91,7 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
           )}
         </section>
         <main className={guided && !presenting ? "guided" : undefined}>
+          <h1 className="visually-hidden">{translator.local(lab.title)}</h1>
           {guided && !presenting && <ActivityPanel />}
           <div className="middle">
             <BenchView onEdit={() => {}} />
@@ -117,6 +119,8 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
         }
         onSaveFile={() =>
           void attempt(() => {
+            // What comes now is a new step, so undo leads back to the file.
+            workbench.endGroup();
             saveFile(workbench.file, translator.local(lab.title));
             workbench.markSaved();
           })
@@ -270,7 +274,7 @@ function useFullScreen() {
 
 /** Keys and events that belong to the whole page. */
 function usePageKeys() {
-  const { workbench, shelf, embedded } = useTools();
+  const { workbench, shelf, embedded, bench } = useTools();
   useEffect(() => {
     const stop = new AbortController();
     const { signal } = stop;
@@ -293,6 +297,8 @@ function usePageKeys() {
       "click",
       (event) => {
         const active = document.activeElement;
+        // The bench has done so already, and may have opened a field with this click.
+        if (event.target instanceof HTMLCanvasElement) return;
         if (!(event.target instanceof Node && active?.contains(event.target))) leaveField();
       },
       { capture: true, signal },
@@ -301,19 +307,41 @@ function usePageKeys() {
       "keydown",
       (event) => {
         // Some browsers go back a page, although the user only wanted to delete a part.
-        const field = event.target instanceof Element && event.target.closest("input, textarea");
+        const at = event.target instanceof Element ? event.target : document.body;
+        const field = at.closest("input:not([type=range]), textarea");
+        const elsewhere = field ?? at.closest("select, .side, .panel, .activity");
         if (event.key === "Backspace" && !field) event.preventDefault();
-        if (!(event.ctrlKey || event.metaKey) || document.querySelector("dialog[open]")) return;
+        if (document.querySelector("dialog[open]")) return;
+        // A part or a wire that was begun is given up, wherever the focus is.
+        if (event.key === "Escape" && workbench.getState().tool.kind !== "select") {
+          bench.current?.cancel();
+        }
+        const remove = () => {
+          // The next key must not go nowhere.
+          if (workbench.editable && workbench.removeSelection()) {
+            document.getElementById(PART_LIST)?.focus({ preventScroll: true });
+          }
+        };
+        if ((event.key === "Delete" || event.key === "Backspace") && !elsewhere) remove();
+        if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
         const key = event.key.toLowerCase();
         if (key === "y" || (key === "z" && event.shiftKey)) workbench.redo();
         else if (key === "z") workbench.undo();
+        // Texts of fields and of the page can be copied as everywhere.
+        else if (elsewhere || document.getSelection()?.toString()) return;
+        else if (key === "a") workbench.selectAll();
+        else if (key === "c") workbench.copy();
+        else if (key === "x") {
+          if (workbench.copy()) remove();
+        } else if (key === "v") workbench.paste();
+        else if (key === "d") workbench.duplicate();
         else return;
         event.preventDefault();
       },
       { signal },
     );
     return () => stop.abort();
-  }, [workbench, shelf, embedded]);
+  }, [workbench, shelf, embedded, bench]);
 }
 
 /** Errors stay until the user has read them, and are announced by screen readers. */

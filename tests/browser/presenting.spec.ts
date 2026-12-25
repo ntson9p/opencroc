@@ -1,0 +1,255 @@
+// Notes, controls, trays, full screen, export and activities:
+// docs/spec/03a-workbench-details.md, "Presenting" and "Activities".
+import { readFileSync } from "node:fs";
+import type { Page } from "@playwright/test";
+import {
+  addPart,
+  choose,
+  clickAt,
+  closeAreas,
+  downloaded,
+  expect,
+  LOOP,
+  labOf,
+  openFile,
+  openLabIn,
+  part,
+  partsOn,
+  saveLab,
+  sceneIn,
+  showArea,
+  test,
+} from "./helpers.ts";
+
+test.beforeEach(({ page }) => page.goto("/"));
+
+/** A red square of 40 × 20 pixels. */
+const picture = (page: Page) =>
+  page.evaluate(() => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 40, height: 20 });
+    const pen = canvas.getContext("2d");
+    if (pen) pen.fillStyle = "#c00";
+    pen?.fillRect(0, 0, 40, 20);
+    return canvas.toDataURL("image/png").split(",")[1] ?? "";
+  });
+
+test("WB-40: notes and drawings are parts like all others", async ({ page }) => {
+  for (const name of [
+    "Text",
+    "Arrow",
+    "Rectangle",
+    "Ellipse",
+    "Ruler",
+    "Protractor",
+    "Stopwatch",
+  ]) {
+    await addPart(page, name);
+  }
+  await expect(partsOn(page)).toHaveCount(7);
+  await partsOn(page, /^Text/).focus();
+  await showArea(page, "Properties");
+  await page.getByLabel("Text", { exact: true }).fill("Ohm’s law\nU = R I");
+  await page.getByLabel("Text", { exact: true }).blur();
+  await expect(partsOn(page, /^Text 1\. Ohm’s law/)).toHaveCount(1);
+  expect((await sceneIn(page)).parts[0]?.text).toEqual({ en: "Ohm’s law\nU = R I" });
+});
+
+test("WB-40: images are stored inside the lab file, with a description", async ({ page }) => {
+  const image = Buffer.from(await picture(page), "base64");
+  await addPart(page, "Image");
+  await showArea(page, "Properties");
+  const chooser = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "Choose an image" }).click();
+  await (await chooser).setFiles({ name: "red.png", mimeType: "image/png", buffer: image });
+  await page.getByLabel("Description").first().fill("A red square");
+  await page.getByLabel("Description").first().blur();
+  await expect(partsOn(page, /A red square/)).toHaveCount(1);
+  const { file, name, bytes } = await saveLab(page);
+  expect(name).toMatch(/\.lab$/);
+  expect(file.assets.size).toBe(1);
+  // It comes back from the file.
+  await choose(page, "New lab");
+  await expect(partsOn(page)).toHaveCount(0);
+  await openFile(page, name, bytes);
+  await expect(partsOn(page, /A red square/)).toHaveCount(1);
+});
+
+test("WB-41: buttons and sliders set the property of any part", async ({ page }) => {
+  await openLabIn(
+    page,
+    labOf(
+      [
+        ...LOOP.parts,
+        part("slider1", [0, 90], { target: "lamp1.ratedPower", min: 0.5, max: 2.5 }),
+        part("button1", [80, 90], { target: "switch1.closed" }),
+      ],
+      LOOP.connections,
+    ),
+  );
+  await page.getByRole("slider", { name: /^Filament lamp 1/ }).fill("50");
+  await partsOn(page, /^Button/).focus();
+  await page.keyboard.press("Space");
+  const { parts } = await sceneIn(page);
+  expect(parts.find(({ id }) => id === "lamp1")?.props).toEqual({ ratedPower: 1.5 });
+  expect(parts.find(({ id }) => id === "switch1")?.props.closed ?? false).toBe(false);
+});
+
+test("WB-42: a tray offers only the chosen parts", async ({ page }) => {
+  await openLabIn(page, labOf([], [], { tray: ["circuit.lamp", "circuit.battery"] }));
+  await showArea(page, "Parts");
+  const offered = page.locator(".library .library-part");
+  await expect(offered).toHaveCount(2);
+  await page.getByLabel("Search parts").or(page.getByRole("searchbox")).first().isVisible();
+  // The author can change the tray.
+  await closeAreas(page);
+  await page.getByRole("button", { name: "Edit this scene" }).click();
+  await page.getByLabel("Offer only some parts").uncheck();
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await showArea(page, "Parts");
+  expect(await offered.count()).toBeGreaterThan(70);
+});
+
+test("WB-44: full screen shows the bench, its scenes and large controls", async ({ page }) => {
+  await openLabIn(page, labOf(LOOP.parts, LOOP.connections));
+  const run = page.getByRole("button", { name: "Run", exact: true });
+  const before = (await run.boundingBox())?.height ?? 0;
+  await page.getByRole("button", { name: "Full screen" }).click();
+  await expect(page.getByRole("button", { name: "Menu", exact: true })).toBeHidden();
+  await expect(page.locator(".library")).toBeHidden();
+  await expect(page.locator(".side")).toBeHidden();
+  expect((await run.boundingBox())?.height ?? 0).toBeGreaterThan(before);
+  const [bench, size] = [await page.locator(".bench").boundingBox(), page.viewportSize()];
+  expect(bench?.width).toBe(size?.width);
+  await run.click();
+  await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
+  await page.getByRole("button", { name: "Leave full screen" }).click();
+  await expect(page.getByRole("button", { name: "Menu", exact: true })).toBeVisible();
+  // The lab still runs.
+  await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
+});
+
+test("WB-45: the bench as PNG at twice the size, as SVG, and on paper", async ({ page }) => {
+  await openLabIn(page, labOf([...LOOP.parts, part("text1", [0, 90])], LOOP.connections));
+  const png = await downloaded(page, () => choose(page, "Save as a picture (PNG)"));
+  expect(png.name).toBe("From a file.png");
+  expect(png.bytes.subarray(1, 4).toString()).toBe("PNG");
+  const [width, height] = [png.bytes.readUInt32BE(16), png.bytes.readUInt32BE(20)];
+  expect(width).toBeGreaterThan(600);
+  expect(height).toBeGreaterThan(300);
+
+  const svg = await downloaded(page, () => choose(page, "Save as a drawing (SVG)"));
+  expect(svg.name).toBe("From a file.svg");
+  const text = svg.bytes.toString("utf8");
+  expect(text).toMatch(/^<svg|^<\?xml/);
+  expect(text).toContain("<title>From a file</title>");
+  expect(text).not.toMatch(/<script|<foreignObject|href="http/);
+  const problems = await page.evaluate((source) => {
+    const { documentElement } = new DOMParser().parseFromString(source, "image/svg+xml");
+    return documentElement.querySelectorAll("parsererror").length;
+  }, text);
+  expect(problems).toBe(0);
+
+  // The print window itself belongs to the browser.
+  await page.evaluate(() => {
+    window.print = () => {
+      const pages = document.querySelectorAll<HTMLImageElement>(".print-only");
+      document.title = `${pages.length} page, ${pages[0]?.naturalWidth} wide`;
+      window.dispatchEvent(new Event("afterprint"));
+    };
+  });
+  await choose(page, "Print");
+  await expect(page).toHaveTitle(/^1 page, [1-9]\d+ wide$/);
+});
+
+test("WB-50, WB-51, WB-53: an activity leads through a lab and checks what was done", async ({
+  page,
+}) => {
+  await choose(page, "Examples");
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: /^Light a lamp/ })
+    .click();
+  const activity = page.getByRole("region", { name: "Activity" });
+  await expect(activity.getByRole("heading")).toHaveText(/^Step 1 of \d+$/);
+  await expect(activity).not.toContainText("Done");
+  const lesson = JSON.parse(readFileSync("lessons/light-a-lamp.lab.json", "utf8"));
+  const { steps, author, licence, syllabus } = lesson.activity;
+  await expect(activity).toContainText(steps[0].text.en.split("\n")[0]);
+  // Students can go on without having done a step, and back.
+  for (let i = 0; i < steps.length; i += 1) {
+    await activity.getByRole("button", { name: /^(Next|Finish)$/ }).click();
+  }
+  await expect(activity.getByRole("heading")).toHaveText("Finished");
+  await expect(activity).toContainText(`${author} · ${licence} · ${syllabus[0]}`);
+  await activity.getByRole("button", { name: "Back" }).click();
+  await expect(activity.getByRole("heading")).toHaveText(`Step ${steps.length} of ${steps.length}`);
+});
+
+test("WB-52: an activity can be written in the app, and then does its work", async ({ page }) => {
+  await openLabIn(
+    page,
+    labOf(
+      LOOP.parts.map((one) => (one.id === "switch1" ? { ...one, props: {} } : one)),
+      LOOP.connections,
+    ),
+  );
+  await choose(page, "Guided activity");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Write an activity" }).click();
+  await dialog.getByLabel("What to do").fill("Close the switch.");
+  await dialog.getByLabel("Hint, which students can open").fill("Click it.");
+  await dialog.getByRole("button", { name: "Add a check" }).click();
+  await dialog.getByRole("button", { name: "A quantity lies between limits" }).click();
+  await dialog
+    .locator(".check-editor select")
+    .first()
+    .selectOption({ label: "Filament lamp 1: Current" });
+  const least = dialog.getByLabel("At least");
+  await least.fill("0.19");
+  await least.press("Enter");
+  const most = dialog.getByLabel("At most");
+  await most.fill("0.21");
+  await most.press("Enter");
+  await dialog.getByRole("button", { name: "Add a step" }).click();
+  await dialog.getByLabel("What to do").fill("Look at the lamp.");
+  await dialog.getByLabel("Author").fill("A. Teacher");
+  await dialog.getByLabel("Licence").fill("CC BY 4.0");
+  await dialog.getByLabel("Syllabus sections, one per line").fill("One\nTwo");
+  await dialog.locator("form").getByRole("button", { name: "Done" }).click();
+
+  const activity = page.getByRole("region", { name: "Activity" });
+  await activity.getByRole("button", { name: "Step 1", exact: true }).click();
+  await expect(activity).toContainText("Close the switch.");
+  await page.getByRole("button", { name: "Run", exact: true }).click();
+  await partsOn(page, /^Switch/).focus();
+  await page.keyboard.press("Space");
+  await expect(activity.getByRole("button", { name: "Step 1, done" })).toBeVisible();
+  await expect(activity.getByRole("status")).toHaveText("Done");
+  // Once done, it stays done.
+  await partsOn(page, /^Switch/).focus();
+  await page.keyboard.press("Space");
+  await expect(activity.getByRole("button", { name: "Step 1, done" })).toBeVisible();
+
+  const { lab } = (await saveLab(page)).file;
+  expect(lab.activity).toEqual({
+    author: "A. Teacher",
+    licence: "CC BY 4.0",
+    syllabus: ["One", "Two"],
+    steps: [
+      {
+        text: { en: "Close the switch." },
+        hint: { en: "Click it." },
+        checks: [{ type: "value", quantity: "lamp1.current", min: 0.19, max: 0.21 }],
+      },
+      { text: { en: "Look at the lamp." } },
+    ],
+  });
+});
+
+test("a stopwatch on the bench shows the simulated time", async ({ page, isMobile }) => {
+  test.skip(isMobile, "phones have no mouse");
+  await openLabIn(page, labOf([part("stopwatch1", [0, 0])]));
+  await clickAt(page, [60, 60]);
+  await page.getByRole("button", { name: "Single step" }).click();
+  await expect(partsOn(page, /^Stopwatch/)).toBeVisible();
+});

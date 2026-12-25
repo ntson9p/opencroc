@@ -1,7 +1,7 @@
 import { type Command, JUNCTION, type Part } from "@lab/model";
 import { sliderScale } from "@lab/render";
 import { type KeyboardEvent, useEffect, useRef } from "react";
-import { partButtonId } from "../bench.ts";
+import { PART_LIST, partButtonId } from "../bench.ts";
 import { useNumbers, useTools, useWords, useWorkbench } from "../hooks.ts";
 import { type Translator, useTranslator } from "../i18n.ts";
 import { flip, GRID, turn } from "../logic/building.ts";
@@ -29,20 +29,18 @@ function moveBy(part: Part, [dx, dy]: readonly [number, number]): readonly [numb
 export function PartList({ onEdit }: { onEdit: (section: "properties" | "connections") => void }) {
   const translator = useTranslator();
   const { workbench, bench } = useTools();
-  const { scene, selection, selected, tool } = useWorkbench();
+  const { scene, selection, tool } = useWorkbench();
   const words = useWords();
-  const list = useRef<HTMLUListElement>(null);
 
-  // A part that was just added can be moved with the keyboard at once.
-  // While the user types in a field, the focus stays there.
-  const id = selected?.id;
+  // Parts that were just added or chosen with the mouse can be moved with the
+  // keyboard at once. While the user types in a field, the focus stays there.
   useEffect(() => {
+    const buttons = [...selection].map((id) => document.getElementById(partButtonId(id)));
     const active = document.activeElement;
     const busy = active?.matches("input, select, textarea") || active?.closest("dialog, .side");
-    if (id !== undefined && !busy) {
-      document.getElementById(partButtonId(id))?.focus({ preventScroll: true });
-    }
-  }, [id]);
+    if (busy || buttons.some((button) => button === active)) return;
+    buttons.findLast((button) => button !== null)?.focus({ preventScroll: true });
+  }, [selection]);
 
   const editable = workbench.editable;
   const onKeyDown = (event: KeyboardEvent, part: Part) => {
@@ -52,31 +50,8 @@ export function PartList({ onEdit }: { onEdit: (section: "properties" | "connect
       event.preventDefault();
       event.stopPropagation();
     };
-    if (event.altKey) return;
-    if (event.ctrlKey || event.metaKey) {
-      switch (event.key.toLowerCase()) {
-        case "a":
-          workbench.selectAll(scene.parts.map((one) => one.id));
-          break;
-        case "c":
-          workbench.copy();
-          break;
-        case "x":
-          if (workbench.copy()) workbench.removeSelection();
-          list.current?.focus();
-          break;
-        case "v":
-          workbench.paste();
-          break;
-        case "d":
-          workbench.duplicate();
-          break;
-        default:
-          return;
-      }
-      done();
-      return;
-    }
+    // Those keys work wherever the focus is: see App.tsx.
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const arrow = ARROWS[event.key];
     if (arrow && editable) {
       const all = new Set([...ids, ...(ids.size > 1 ? cornersBetween(scene, ids) : [])]);
@@ -105,11 +80,6 @@ export function PartList({ onEdit }: { onEdit: (section: "properties" | "connect
         else workbench.operate(part.id);
         done();
         break;
-      case "Delete":
-      case "Backspace":
-        if (editable && workbench.removeSelection()) list.current?.focus();
-        done();
-        break;
       case "Escape":
         if (!bench.current?.cancel()) workbench.select(undefined);
         done();
@@ -135,7 +105,7 @@ export function PartList({ onEdit }: { onEdit: (section: "properties" | "connect
         {translator.text(workbench.access === "full" ? "bench.keys" : "bench.keysView")}
       </p>
       <ul
-        ref={list}
+        id={PART_LIST}
         className="visually-hidden"
         tabIndex={-1}
         aria-label={translator.text("app.bench")}

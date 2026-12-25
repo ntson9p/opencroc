@@ -12,7 +12,6 @@ import {
   type Box,
   boundsOf,
   boxOf,
-  CanvasPen,
   currentIn,
   type Drawing,
   fit,
@@ -21,10 +20,10 @@ import {
   type Moment,
   Motion,
   type Picture,
-  paint,
   prepare,
   Router,
   type Size,
+  Stage,
   type Style,
   type Theme,
   type Trace,
@@ -46,6 +45,8 @@ import { Listeners, type Workbench } from "./workbench.ts";
 
 /** The button that stands for a part in the list for keyboards and screen readers. */
 export const partButtonId = (part: string) => `part-${part}`;
+/** That list, which takes the focus when its part has gone. */
+export const PART_LIST = "bench-parts";
 
 /** What the user has chosen for all labs. */
 export interface Showing {
@@ -70,7 +71,7 @@ export class Bench {
   readonly motion = new Motion();
   /** A value that is edited where it is written. */
   readonly editing = new Listeners();
-  readonly #pen: CanvasPen;
+  readonly #stage: Stage;
   readonly #pictures: Pictures;
   readonly #pointers: Pointers;
   readonly #stop = new AbortController();
@@ -91,6 +92,8 @@ export class Bench {
   #edited: { readonly part: string; readonly prop: string } | undefined;
   #words: SceneWords | undefined;
   #frame = 0;
+  /** Whether nothing but time has changed since the last picture. */
+  #calm = false;
   /** Which lab and scene the view belongs to, and views of other scenes of this lab. */
   #shown = "";
   #views = new Map<string, View>();
@@ -110,11 +113,9 @@ export class Bench {
     pictures: Pictures,
     showing: Showing,
   ) {
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("This browser cannot draw.");
     this.canvas = canvas;
     this.workbench = workbench;
-    this.#pen = new CanvasPen(context, FONT);
+    this.#stage = new Stage(canvas, FONT);
     this.#pictures = pictures;
     this.#showing = showing;
     this.#theme = readTheme(canvas);
@@ -133,7 +134,7 @@ export class Bench {
       signal.addEventListener("abort", listeners.subscribe(listener));
     follow(workbench.changes, () => this.#changed());
     follow(workbench.runs, () => this.#ran());
-    follow(workbench.numbers, () => this.schedule());
+    follow(workbench.numbers, () => this.#goOn());
     follow(pictures.changes, () => this.schedule());
     this.#observer = new ResizeObserver(() => this.#resize());
     this.#observer.observe(canvas);
@@ -247,7 +248,7 @@ export class Bench {
     if (!drawn) return [];
     const readings = this.#readings(drawing);
     const flow = Math.abs(currentIn(drawn, readings));
-    const potential = drawing.potentials[drawn.net] ?? -1;
+    const potential = drawing.nets.find(({ net }) => net === drawn.net)?.index ?? -1;
     // With alternating current, the average of a wire would be about 0 and mean nothing.
     if (workbench.alternates(drawn.net)) return [translator.text("bench.alternating")];
     const line = (key: "wire.current" | "wire.voltage", value: number, unit: string) =>
@@ -409,7 +410,7 @@ export class Bench {
     }
     this.#time = time;
     this.#speed = state.speed;
-    this.schedule();
+    this.#goOn();
   }
 
   /** Averages of the last frame in the order of the drawing. */
@@ -473,11 +474,19 @@ export class Bench {
       };
     }
     // At once, because resizing clears the canvas.
+    this.#calm = false;
     this.#draw();
     this.moves.notify();
   }
 
+  /** Something has changed that is on the screen. */
   schedule(): void {
+    this.#calm = false;
+    this.#goOn();
+  }
+
+  /** Nothing has changed except for time and what depends on it. */
+  #goOn(): void {
     if (this.#frame === 0) this.#frame = requestAnimationFrame((now) => this.#onFrame(now));
   }
 
@@ -486,7 +495,7 @@ export class Bench {
     const { runner } = this.workbench;
     if (runner.state.running) {
       void runner.frame(now);
-      this.schedule();
+      this.#goOn();
     }
     this.#draw();
   }
@@ -528,16 +537,18 @@ export class Bench {
     const { workbench } = this;
     const { selection, focus, wire } = workbench.getState();
     const drawing = this.shown;
-    this.#pen.begin(this.#view, this.#size, this.#pixelRatio, this.#theme);
+    const place = { view: this.#view, size: this.#size, pixelRatio: this.#pixelRatio };
     const chosen = wire ? this.#pointers.piecesOf(wire.wire) : undefined;
-    paint(this.#pen, drawing, this.moment(drawing), {
+    const look: Look = {
       ...this.look(),
       theme: this.#theme,
       selection,
       focus: this.#focusVisible ? focus : undefined,
       editable: workbench.editable,
       marks: chosen ? { ...this.#marks, chosen } : this.#marks,
-    });
+    };
+    this.#stage.paint(place, drawing, this.moment(drawing), look, this.#calm);
+    this.#calm = true;
   }
 
   /** The frame around a part is for people who use the keyboard. */

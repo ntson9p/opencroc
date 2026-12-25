@@ -144,16 +144,11 @@ test("WB-32 100,000 points are drawn as few, and no peak is lost", () => {
   const count = 100_000;
   const ys = range(count, (i) => (i === 54_321 ? 9 : i === 77_777 ? -9 : Math.sin(i)));
   ys[10] = Number.NaN;
-  const kept = thinned(
-    count,
-    { from: 0, to: count },
-    (i) => (i * 800) / count,
-    (i) => ys[i] ?? 0,
-  );
+  const kept = thinned(count, { from: 0, to: count }, (i) => (i * 800) / count, ys);
   expect(kept.length).toBeLessThanOrEqual(4 * 801);
   expect(kept).toContain(54_321);
   expect(kept).toContain(77_777);
   expect(kept[0]).toBe(0);
   expect(kept.at(-1)).toBe(count - 1);
-  expect(kept).toEqual([...kept].sort((a, b) => a - b));
+  expect(kept).toEqual([...new Set(kept)].sort((a, b) => a - b));
 });

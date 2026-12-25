@@ -125,11 +125,20 @@ export interface DrawnWire {
 }
 
 /** A scene prepared for drawing, so that a frame needs no searching. */
+/** Wires that are joined, so that they all have the same voltage. */
+export interface DrawnNet {
+  readonly net: number;
+  /** The place of its potential in the list of quantities, or -1. */
+  readonly index: number;
+  readonly lines: readonly (readonly Point[])[];
+  /** The middle of its longest straight piece. */
+  readonly middle: Point | undefined;
+}
+
 export interface Drawing {
   readonly parts: readonly DrawnPart[];
   readonly wires: readonly DrawnWire[];
-  /** By net: the place of its potential in the list of quantities, or -1. */
-  readonly potentials: readonly number[];
+  readonly nets: readonly DrawnNet[];
   /** Where wires are joined, and where one ends without a part. */
   readonly joints: readonly { readonly at: Point; readonly wires: number }[];
   /** The quantities a frame needs, in the order the painter expects them. */
@@ -402,13 +411,13 @@ export function prepare(scene: Scene, parts: Registry, options: Options): Drawin
   }
 
   const flows: DrawnWire["flow"][] = [];
-  const potentials: number[] = [];
+  const potentials = new Map<number, number>();
   const isCorner = (end: string) =>
     scene.parts.find(({ id }) => id === splitEnd(end)[0])?.type === JUNCTION;
   for (const [net, { ends: names, edges, wires: numbers }] of byNet) {
     const terminals = names.map((end) => (isCorner(end) ? -1 : needs.place(`${end}Current`)));
     const first = names[terminals.findIndex((index) => index >= 0)];
-    potentials[net] = first === undefined ? -1 : needs.place(`${first}Potential`);
+    potentials.set(net, first === undefined ? -1 : needs.place(`${first}Potential`));
     // The engine tells what flows into the part, which is out of the wires.
     for (const [row, share] of shares(names.length, edges).entries()) {
       flows[numbers[row] ?? -1] = terminals.flatMap((index, end) => {
@@ -429,10 +438,23 @@ export function prepare(scene: Scene, parts: Registry, options: Options): Drawin
       points: routes[index] ?? [],
       flow: flows[index] ?? [],
     })),
-    potentials: Array.from({ length: potentials.length }, (_, net) => potentials[net] ?? -1),
+    nets: [...potentials].map(([net, index]) => {
+      const lines = routes.filter((_, wire) => wires[wire]?.net === net);
+      return { net, index, lines, middle: middleOfLongest(lines) };
+    }),
     joints,
     quantities: needs.names,
   };
+}
+
+function middleOfLongest(lines: readonly (readonly Point[])[]): Point | undefined {
+  let best: { at: Point; length: number } | undefined;
+  for (const [a, b] of lines.flatMap(segmentsOf)) {
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (length <= (best?.length ?? 0)) continue;
+    best = { at: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], length };
+  }
+  return best?.at;
 }
 
 /** All measurable quantities of a scene, such as "lamp1.current". */

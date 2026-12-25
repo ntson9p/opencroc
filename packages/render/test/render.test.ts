@@ -42,6 +42,7 @@ import {
   wireAt,
   zoom,
 } from "../src/index.ts";
+import { paintAbove, paintBelow, splitOf } from "../src/painter.ts";
 
 const theme = Object.fromEntries(
   COLOUR_NAMES.map((name, index) => [name, `#0000${index.toString(16).padStart(2, "0")}`]),
@@ -111,7 +112,7 @@ function draw(
   const numbers = Float64Array.from(drawing.quantities, (name) => values[name] ?? 0);
   const moment: Moment = { values: numbers, readings: numbers, span: 0.1, time: 1.5 };
   const pen = new SvgPen();
-  paint(pen, drawing, moment, {
+  const all: Look = {
     theme,
     words,
     motion: new Motion(),
@@ -126,9 +127,10 @@ function draw(
     trace: () => ({ lines: [], captions: [] }),
     marks: {},
     ...look,
-  });
+  };
+  paint(pen, drawing, moment, all);
   const svg = pen.finish({ left: 0, top: 0, right: 10, bottom: 10 }, "#ffffff", "A <test>");
-  return { drawing, svg };
+  return { drawing, svg, moment, look: all };
 }
 const has = (svg: string, colour: keyof Theme) => svg.includes(`"${theme[colour]}"`);
 
@@ -762,8 +764,8 @@ describe("parts at work", () => {
     ];
     const trace = () => ({ lines, captions: ["5 V, 5 V", "10 ms"] });
     const { svg } = draw(scene, {}, { trace });
-    expect(svg).toContain('points="-20,-4 22,-4"');
-    expect(svg).toMatch(/points="-20,14 22,-22"[^>]*stroke-dasharray/);
+    expect(svg).toContain('d="M-20 -4L22 -4"');
+    expect(svg).toMatch(/d="M-20 14L22 -22"[^>]*stroke-dasharray/);
     expect(svg).toContain(">10 ms<");
   });
 });
@@ -831,4 +833,81 @@ test("WB-45 the SVG file is complete and stands alone", () => {
   expect(svg).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 10 10"/);
   expect(svg).toContain("<title>A &#60;test&#62;</title>");
   expect(svg).not.toMatch(/var\(|undefined|NaN/);
+});
+
+describe("what stands still is painted once", () => {
+  /** The same picture in two rounds: what never changes, then what does. */
+  function inPieces({ drawing, moment, look }: ReturnType<typeof draw>) {
+    const split = splitOf(drawing);
+    const lines = (which: "still" | "moving") => {
+      const pen = new SvgPen();
+      paintBelow(pen, drawing, moment, look, which);
+      paintAbove(pen, drawing, moment, look, which, split);
+      const svg = pen.finish({ left: 0, top: 0, right: 10, bottom: 10 }, "#ffffff", "A <test>");
+      return svg.split("\n").slice(3, -2);
+    };
+    return { still: lines("still"), moving: lines("moving") };
+  }
+  const linesOf = (svg: string) => svg.split("\n").slice(3, -2);
+
+  test("both rounds together paint exactly what one round paints", async () => {
+    const types = ["lamp", "ammeter", "resistor", "switch", "motor", "oscilloscope", "cell", "led"];
+    const notes = ["common.text", "common.number", "common.slider", "common.rectangle"];
+    const parts = fc.array(
+      fc.record({
+        type: fc.constantFrom(...types, ...notes),
+        x: fc.integer({ min: -20, max: 20 }),
+        y: fc.integer({ min: -20, max: 20 }),
+      }),
+      { minLength: 1, maxLength: 12 },
+    );
+    const looks = fc.record({
+      voltages: fc.boolean(),
+      current: fc.constantFrom("none" as const, "conventional" as const),
+      still: fc.boolean(),
+      editable: fc.boolean(),
+    });
+    await fc.assert(
+      fc.property(parts, looks, fc.integer({ min: 0, max: 12 }), (list, look, chosen) => {
+        const scene = sceneOf(
+          ...list.map(({ type, x, y }, i) => add(`p${i}`, type, [10 * x, 10 * y])),
+        );
+        const values = Object.fromEntries(
+          list.flatMap((_, i) => [
+            [`p${i}.current`, 0.2],
+            [`p${i}.voltage`, 5],
+            [`p${i}.brightness`, 0.5],
+            [`p${i}.broken`, i % 3 === 0 ? 1 : 0],
+          ]),
+        );
+        const whole = draw(scene, values, { ...look, selection: new Set([`p${chosen}`]) });
+        const { still, moving } = inPieces(whole);
+        expect([...still, ...moving].sort()).toEqual(linesOf(whole.svg).sort());
+        // With other values, only the second round may change.
+        const numbers = whole.moment.values.map((value, i) => value + i + 1);
+        const later = { ...whole.moment, values: numbers, readings: numbers, time: 9 };
+        expect(inPieces({ ...whole, moment: later }).still).toEqual(still);
+      }),
+      { numRuns: 100 },
+    );
+  });
+
+  test("something that lies on a part that changes is painted after it", () => {
+    const text = (id: string, at: Point, en: string) =>
+      add(id, "common.text", at, {}, { text: { en } });
+    const scene = sceneOf(
+      add("lamp", "lamp", [0, 0]),
+      text("a", [5, 0], "on top"),
+      text("b", [300, 0], "far away"),
+    );
+    const { still, moving } = inPieces(draw(scene, { "lamp.brightness": 1 }));
+    expect(still.some((line) => line.includes("far away"))).toBe(true);
+    expect(moving.findLastIndex((line) => line.includes("on top"))).toBeGreaterThan(0);
+    expect(moving[0]).not.toContain("on top");
+  });
+
+  test("a circuit without anything that changes needs no second round", () => {
+    const scene = sceneOf(add("a", "resistor", [0, 0]), add("b", "cell", [0, 60]));
+    expect(inPieces(draw(scene)).moving).toEqual([]);
+  });
 });

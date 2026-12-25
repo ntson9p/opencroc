@@ -181,7 +181,14 @@ export class Shelf {
       this.#set({ id: undefined, saving: "nothing" });
       return;
     }
-    if (file.lab === this.#known.lab && file.assets === this.#known.assets) return;
+    if (file.lab === this.#known.lab && file.assets === this.#known.assets) {
+      // Everything was taken back before it was stored.
+      if (this.#state.saving === "waiting") {
+        clearTimeout(this.#timer);
+        this.#set({ saving: this.#state.id === undefined ? "nothing" : "saved" });
+      }
+      return;
+    }
     if (this.#state.saving !== "waiting") this.#set({ saving: "waiting" });
     clearTimeout(this.#timer);
     this.#timer = setTimeout(() => void this.flush(), PAUSE);
@@ -225,7 +232,10 @@ export class Shelf {
     transaction.objectStore("entries").put(entry, id);
     transaction.objectStore("labs").put(lab satisfies Lab, id);
     if (withImages) transaction.objectStore("images").put(new Map(assets), id);
-    return finished(transaction);
+    const written = finished(transaction);
+    // Otherwise the browser waits for this page, which may be about to close.
+    transaction.commit();
+    return written;
   }
 
   /** Reserves a lab for this tab. Returns whether that was possible. */

@@ -1,7 +1,10 @@
-import type { Activity, Check, Step } from "@lab/model";
+import type { Activity, Check, Step, Value } from "@lab/model";
 
-/** An activity with one empty step. */
-export const newActivity = (): Activity => ({ licence: "CC BY-SA 4.0", steps: [{ text: {} }] });
+/** An activity with one empty step, whose text will be written in this language first. */
+export const newActivity = (language: string): Activity => ({
+  licence: "CC BY-SA 4.0",
+  steps: [{ text: { [language]: "" } }],
+});
 
 export const withStep = (activity: Activity, index: number, step: Step): Activity => ({
   ...activity,
@@ -9,9 +12,9 @@ export const withStep = (activity: Activity, index: number, step: Step): Activit
 });
 
 /** Adds an empty step after this one. */
-export function insertStep(activity: Activity, after: number): Activity {
+export function insertStep(activity: Activity, after: number, language: string): Activity {
   const steps = [...activity.steps];
-  steps.splice(after + 1, 0, { text: {} });
+  steps.splice(after + 1, 0, { text: { [language]: "" } });
   return { ...activity, steps };
 }
 
@@ -63,7 +66,8 @@ export function newCheck(
   first: {
     quantity?: string | undefined;
     ends: readonly string[];
-    property?: string | undefined;
+    /** With the value that it has at first. */
+    property?: { readonly name: string; readonly value: Value } | undefined;
     part?: string | undefined;
   },
 ): Check | undefined {
@@ -76,7 +80,7 @@ export function newCheck(
     case "property":
       return first.property === undefined
         ? undefined
-        : { type, property: first.property, value: true };
+        : { type, property: first.property.name, value: first.property.value };
     case "parts":
       return first.part === undefined ? undefined : { type, part: first.part, count: 1 };
     default:

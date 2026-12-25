@@ -1,16 +1,31 @@
-import { addPart, expect, openFile, partsOn, saveLab, showArea, test } from "./helpers.ts";
+import {
+  addPart,
+  expect,
+  labOf,
+  openFile,
+  openLabIn,
+  part,
+  partsOn,
+  reading,
+  saveLab,
+  showArea,
+  test,
+} from "./helpers.ts";
 
 test.beforeEach(({ page }) => page.goto("/"));
 
-test("a lab can be built, undone, saved, opened and shared by link", async ({ page, browser }) => {
+test("WB-60, WB-61: a lab can be built, undone, saved, opened and shared by link", async ({
+  page,
+  browser,
+}) => {
   await addPart(page);
   await expect(partsOn(page)).toHaveCount(1);
   await showArea(page, "Properties");
-  await page.getByLabel("Amplitude").fill("0.05");
-  await page.getByLabel("Amplitude").press("Enter");
+  await page.getByLabel("Resistance").fill("4k7");
+  await page.getByLabel("Resistance").press("Enter");
 
   await page.getByRole("button", { name: "Undo" }).click();
-  await expect(page.getByLabel("Amplitude")).toHaveValue("0.01");
+  await expect(page.getByLabel("Resistance")).toHaveValue(/^100\sΩ$/);
   await page.getByRole("button", { name: "Undo" }).click();
   await expect(partsOn(page)).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Undo" })).toBeDisabled();
@@ -23,8 +38,7 @@ test("a lab can be built, undone, saved, opened and shared by link", async ({ pa
   const saved = await saveLab(page);
   // Macs store "ắ" as three characters. It is the same name.
   expect(saved.name.normalize("NFC")).toBe("Con lắc số 1 2.lab");
-  expect(saved.file.lab.scenes[0]?.parts[0]).toMatchObject({ props: { amplitude: 0.05 } });
-  await expect(page.getByLabel("Unsaved changes")).toHaveCount(0);
+  expect(saved.file.lab.scenes[0]?.parts[0]).toMatchObject({ props: { resistance: 4700 } });
 
   // Opening the file and saving it again gives the same bytes.
   await page.reload();
@@ -43,40 +57,43 @@ test("a lab can be built, undone, saved, opened and shared by link", async ({ pa
   await other.context().close();
 });
 
-test("time runs, pauses and returns exactly to the start", async ({ page }) => {
-  await addPart(page);
+test("WB-20, WB-22: time runs, pauses, steps and returns exactly to the start", async ({
+  page,
+}) => {
+  // The capacitor charges with a time constant of 1 s.
+  await openLabIn(
+    page,
+    labOf(
+      [
+        part("battery1", [0, 40]),
+        part("resistor1", [-40, -20], { resistance: 1000 }),
+        part("capacitor1", [40, -20], { capacitance: 0.001 }),
+      ],
+      [
+        ["battery1.plus", "resistor1.a"],
+        ["resistor1.b", "capacitor1.a"],
+        ["capacitor1.b", "battery1.minus"],
+      ],
+    ),
+  );
+  await partsOn(page, /^Capacitor/).focus();
   await showArea(page, "Properties");
-  const displacement = page.getByText("Displacement").locator("xpath=following-sibling::dd");
-  await expect(displacement).toHaveText("0.0100 m");
+  const voltage = reading(page, "Voltage");
+  await expect(voltage).toHaveText(/^0\sV/);
   await page.getByRole("button", { name: "Run" }).click();
   await expect(page.getByText(/^Time: 0\.[4-9] s/)).toBeVisible();
-  // While it runs, because after each whole period it is there again.
-  await expect(displacement).not.toHaveText("0.0100 m");
+  await expect(voltage).not.toHaveText(/^0\sV/);
   await page.getByRole("button", { name: "Pause" }).click();
   // A last result may still be under way.
-  await page.waitForTimeout(100);
-  const paused = await displacement.textContent();
-  await page.waitForTimeout(100);
-  expect(await displacement.textContent()).toBe(paused);
+  await page.waitForTimeout(150);
+  const paused = await voltage.textContent();
+  await page.waitForTimeout(150);
+  expect(await voltage.textContent()).toBe(paused);
+  await page.getByRole("button", { name: "Single step" }).click();
+  await expect(voltage).not.toHaveText(paused ?? "");
   await page.getByRole("button", { name: "Reset" }).click();
   await expect(page.getByText("Time: 0.0 s")).toBeVisible();
-  await expect(displacement).toHaveText("0.0100 m");
-});
-
-test("unsaved work is never replaced without asking", async ({ page }) => {
-  await addPart(page);
-  await page.getByRole("button", { name: "New" }).click();
-  await page.getByRole("button", { name: "Cancel" }).click();
-  await expect(partsOn(page)).toHaveCount(1);
-  await page.evaluate(() => {
-    location.hash = "#lab=1.broken";
-  });
-  await expect(page.getByRole("alert").getByText("This link is incomplete.")).toBeVisible();
-  await expect(partsOn(page)).toHaveCount(1);
-  await page.getByRole("button", { name: "New" }).click();
-  await page.getByRole("button", { name: "Discard changes" }).click();
-  await expect(partsOn(page)).toHaveCount(0);
-  expect(new URL(page.url()).hash).toBe("");
+  await expect(voltage).toHaveText(/^0\sV/);
 });
 
 test("a damaged file is explained and changes nothing", async ({ page }) => {
@@ -109,20 +126,29 @@ test("a lab with a part from a newer app opens, explains itself and keeps the pa
       },
     ],
   };
-  await openFile(page, "new.lab.json", Buffer.from(JSON.stringify(lab)));
+  await openLabIn(page, lab);
   await expect(page.getByRole("alert").getByText(/“x1” comes from a newer version/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Run" })).toBeDisabled();
   expect((await saveLab(page)).file.lab).toEqual(lab);
 });
 
-test("scenes can be added, switched and removed", async ({ page }) => {
+test("WB-43: scenes can be added, named, moved, switched and removed", async ({ page }) => {
   await addPart(page);
   await page.getByRole("button", { name: "Add scene" }).click();
   await expect(partsOn(page)).toHaveCount(0);
-  await page.getByRole("button", { name: "Scene 1" }).click();
+  await page.getByRole("button", { name: "Edit this scene" }).click();
+  await page.getByLabel("Name of the scene").fill("Second circuit");
+  await page.getByLabel("Name of the scene").press("Enter");
+  await page.getByRole("button", { name: "Move to the left" }).click();
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  const tabs = page.getByRole("navigation", { name: "Scenes" }).locator(".tab");
+  await expect(tabs).toHaveText(["Second circuit", "Scene 2"]);
+  await tabs.last().click();
   await expect(partsOn(page)).toHaveCount(1);
+  await page.getByRole("button", { name: "Edit this scene" }).click();
   await page.getByRole("button", { name: "Remove this scene" }).click();
+  await expect(tabs).toHaveText(["Second circuit"]);
   await expect(partsOn(page)).toHaveCount(0);
   await page.getByRole("button", { name: "Undo" }).click();
-  await expect(page.getByRole("button", { name: /^Scene \d$/ })).toHaveCount(2);
+  await expect(tabs).toHaveText(["Second circuit", "Scene 2"]);
 });

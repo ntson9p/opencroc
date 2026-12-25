@@ -188,9 +188,11 @@ function planReplace(bench: Bench, part: Part, isNew: boolean): Plan | undefined
     ...(rotation === undefined ? {} : { rotation }),
     ...(flipped === undefined ? {} : { flipped }),
   };
-  const id = isNew ? part.id : freeId(scene, part.type, parts);
+  const { id, text } = part;
   const commands: Command[] = [
+    ...(isNew ? [] : [{ command: "removePart", scene: scene.id, part: id } as const]),
     { command: "replacePart", ...target, type: part.type, id },
+    ...(text ? [{ command: "setPart", scene: scene.id, part: id, text } as const] : []),
     ...Object.entries(part.props).map(
       ([name, value]): Command => ({
         command: "setProp",
@@ -201,7 +203,6 @@ function planReplace(bench: Bench, part: Part, isNew: boolean): Plan | undefined
       }),
     ),
   ];
-  if (!isNew) commands.push({ command: "removePart", scene: scene.id, part: part.id });
   return { parts: [shown], commands, replaces: old.id };
 }
 
@@ -270,7 +271,7 @@ function planInsert(
   return { part, commands: wiring.commands };
 }
 
-/** A place near `at` where nothing lies yet. */
+/** The nearest place around `at` where nothing lies yet. Of two equally near ones, the right or lower. */
 export function freePlace(drawing: Drawing, at: Point, [width, height]: Point): Point {
   const boxes = drawing.parts.map(boxOf);
   const step = [Math.max(width + 10, 50), Math.max(height + 20, 50)] as const;
@@ -283,12 +284,17 @@ export function freePlace(drawing: Drawing, at: Point, [width, height]: Point): 
         y - height / 2 >= box.bottom,
     );
   for (let ring = 0; ring < 30; ring += 1) {
-    for (let row = -ring; row <= ring; row += 1) {
-      for (let column = -ring; column <= ring; column += 1) {
+    const ways: Point[] = [];
+    for (let row = ring; row >= -ring; row -= 1) {
+      for (let column = ring; column >= -ring; column -= 1) {
         if (Math.max(Math.abs(row), Math.abs(column)) !== ring) continue;
-        const place = snap([at[0] + column * step[0], at[1] + row * step[1]], false);
-        if (clear(place)) return place;
+        ways.push([column * step[0], row * step[1]]);
       }
+    }
+    ways.sort((a, b) => Math.hypot(...a) - Math.hypot(...b) || b[0] - a[0] || b[1] - a[1]);
+    for (const [dx, dy] of ways) {
+      const place = snap([at[0] + dx, at[1] + dy], false);
+      if (clear(place)) return place;
     }
   }
   return snap(at, false);

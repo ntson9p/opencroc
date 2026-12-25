@@ -1,6 +1,14 @@
 import type { Point } from "@lab/model";
 import type { Layer } from "./art.ts";
-import type { Frame, Ink, Letters, Pen, Picture } from "./pen.ts";
+import {
+  type Frame,
+  type Ink,
+  type Letters,
+  type Pen,
+  type Picture,
+  placesOf,
+  type Row,
+} from "./pen.ts";
 import type { Box } from "./view.ts";
 
 const safe = (text: string) => text.replace(/[&<>"]/g, (letter) => `&#${letter.charCodeAt(0)};`);
@@ -28,9 +36,15 @@ export class SvgPen implements Pen {
     this.#lines.push(`<path${place(frame)} d="${safe(outline)}"${style(ink)}/>`);
   }
 
-  line(points: readonly Point[], ink: Ink): void {
-    const list = points.map(([x, y]) => `${round(x)},${round(y)}`).join(" ");
-    this.#lines.push(`<polyline points="${list}"${style(ink)}/>`);
+  lines(lines: readonly (readonly Point[])[], ink: Ink): void {
+    const outline = lines
+      .map((points) => `M${points.map(([x, y]) => `${round(x)} ${round(y)}`).join("L")}`)
+      .join("");
+    if (outline) this.#lines.push(`<path d="${outline}"${style(ink)}/>`);
+  }
+
+  rows(rows: readonly Row[], radius: number, ink: Ink): void {
+    this.discs(rows.flatMap(placesOf), radius, ink);
   }
 
   discs(places: readonly number[], radius: number, ink: Ink): void {

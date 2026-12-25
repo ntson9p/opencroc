@@ -73,7 +73,7 @@ export class Motion {
    * user. The values are averages over this time.
    */
   step(drawing: Drawing, values: Float64Array, simulated: number, real: number): void {
-    for (const index of drawing.potentials) {
+    for (const { index } of drawing.nets) {
       this.highest = Math.max(this.highest, Math.abs(values[index] ?? 0));
     }
     const currents = drawing.wires.map((wire) => currentIn(wire, values));

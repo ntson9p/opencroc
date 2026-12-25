@@ -729,6 +729,11 @@ main.guided {
   pointer-events: none;
 }
 
+.callout.more {
+  inset: auto auto 0.5rem 50%;
+  translate: -50%;
+}
+
 .hover {
   display: grid;
   max-width: 18rem;
@@ -1312,6 +1317,11 @@ dialog .check {
   input:not([type="checkbox"]) {
     min-width: 2.75rem;
     min-height: 2.75rem;
+  }
+
+  .properties summary,
+  .activity summary {
+    padding-block: 0.75rem;
   }
 }
 

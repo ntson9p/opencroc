@@ -65,8 +65,13 @@ const BOTTOM = 38;
 const GAP = 14;
 /** Strips lower than this cannot be read, so the graph grows and the page scrolls. */
 export const STRIP_HEIGHT = 64;
-/** So many frames per second are enough for a line that grows. */
-const PAUSE = 40;
+/**
+ * A line that grows does not need every picture of the bench. On slow
+ * computers, where pictures take longer than `slow`, it waits twice as long.
+ */
+const PAUSE = { milliseconds: 40, pictures: 3, slow: 20 } as const;
+/** Browsers draw several short lines much faster than a long one, in points. */
+const PIECE = 100;
 /** Travel in CSS pixels that turns a click into a drag. */
 const DRAG_START = 5;
 
@@ -362,8 +367,15 @@ export class Plot {
 
   #schedule(): void {
     if (this.#frame !== 0) return;
+    let pictures = 0;
+    let begin = 0;
     const wait = (now: number) => {
-      if (now - this.#drawnAt < PAUSE) this.#frame = requestAnimationFrame(wait);
+      if (pictures === 0) begin = now;
+      const isSlow = now - begin > PAUSE.slow * pictures;
+      pictures += 1;
+      const few = pictures < (isSlow ? 2 : 1) * PAUSE.pictures;
+      if ((few || now - this.#drawnAt < PAUSE.milliseconds) && this.#drawnAt > 0)
+        this.#frame = requestAnimationFrame(wait);
       else {
         this.#frame = 0;
         this.#drawnAt = now;
@@ -518,23 +530,45 @@ export class Plot {
     context.beginPath();
     let pen = false;
     let last: [number, number] = [Number.NaN, Number.NaN];
+    /** The end of a level piece, which is drawn once the line leaves that level. */
+    let level: number | undefined;
+    let points = 0;
+    const lineTo = (a: number, b: number) => {
+      context.lineTo(a, b);
+      points += 1;
+      if (points % PIECE !== 0) return;
+      context.stroke();
+      context.beginPath();
+      context.moveTo(a, b);
+    };
+    const settle = () => {
+      if (level !== undefined) lineTo(level, last[1]);
+      level = undefined;
+    };
     const visit = (i: number, always: boolean) => {
       const [a, b] = [px(i), py(i)];
       if (!Number.isFinite(a) || !Number.isFinite(b)) {
+        settle();
         pen = false;
         return;
       }
-      if (!pen) context.moveTo(a, b);
       // Steps that nobody can see are left out.
-      else if (!always && Math.abs(a - last[0]) + Math.abs(b - last[1]) < 0.5) return;
-      else context.lineTo(a, b);
+      if (pen && !always && Math.abs(a - last[0]) + Math.abs(b - last[1]) < 0.5) return;
+      if (pen && Math.abs(b - last[1]) < 0.01) {
+        level = a;
+        last = [a, last[1]];
+        return;
+      }
+      settle();
+      if (pen) lineTo(a, b);
+      else context.moveTo(a, b);
       last = [a, b];
       pen = true;
     };
     if (data.x.name === "time") {
-      const values = (i: number) => series.values[i] ?? Number.NaN;
-      for (const i of thinned(xs.length, span, px, values)) visit(i, true);
+      for (const i of thinned(xs.length, span, px, series.values)) visit(i, i === span.to - 1);
     } else for (let i = span.from; i < span.to; i += 1) visit(i, i === span.to - 1);
+    settle();
     context.stroke();
   }
 

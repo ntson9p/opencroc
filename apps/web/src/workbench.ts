@@ -366,7 +366,7 @@ export class Workbench {
     });
   }
 
-  selectAll(ids: Iterable<string>): void {
+  selectAll(ids: Iterable<string> = this.#state.scene.parts.map(({ id }) => id)): void {
     this.#history.endGroup();
     const selection = new Set(ids);
     this.#update({ selection, pinned: selection.size > 1, wire: undefined });
@@ -422,7 +422,6 @@ export class Workbench {
 
   /** Back to time zero, exactly as before the first run. */
   reset(): void {
-    this.#notices.clear();
     void this.#startScene();
   }
 
@@ -462,8 +461,11 @@ export class Workbench {
     const now = performance.now();
     const before = readings.time;
     if (!readings.take(state, now)) return;
-    const { notices } = state;
-    const changed = this.#notices.update(notices, now, state.running || state.time > 0);
+    const { notices, running } = state;
+    const changed = this.#notices.update(notices, now, {
+      started: running || state.time > 0,
+      running,
+    });
     // Broken parts make their neighbours less certain.
     if (changed) this.#explainSoon();
     this.#shown = {

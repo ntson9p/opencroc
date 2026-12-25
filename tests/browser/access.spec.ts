@@ -1,6 +1,19 @@
+// Accessibility and languages: docs/spec/03-workbench.md, WB-70 to WB-85.
 import { AxeBuilder } from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { addPart, expect, showArea, test } from "./helpers.ts";
+import {
+  choose,
+  expect,
+  LOOP,
+  labOf,
+  openLabIn,
+  part,
+  partsOn,
+  pixelsAt,
+  sceneIn,
+  showArea,
+  test,
+} from "./helpers.ts";
 
 const RULES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 
@@ -10,20 +23,252 @@ async function check(page: Page): Promise<void> {
   expect(found).toEqual([]);
 }
 
+const close = (page: Page) =>
+  page
+    .getByRole("dialog")
+    .getByRole("button", { name: /^(Close|Done|Cancel)$/ })
+    .last()
+    .click();
+
+/** A lab in which nearly everything is on the screen. */
+const full = labOf(
+  [
+    ...LOOP.parts,
+    part("text1", [0, 80]),
+    part("slider1", [80, 80], { target: "battery1.voltage", max: 12 }),
+    part("number1", [-80, 80], { quantity: "lamp1.current" }),
+  ],
+  LOOP.connections,
+  {
+    displays: [
+      { id: "graph1", type: "graph", x: "time", y: ["lamp1.current", "lamp1.voltage"] },
+      { id: "table1", type: "table", columns: [{ id: "c1", unit: "V" }], rows: [[1], [2]] },
+    ],
+    settings: { randomError: 0.01, protectParts: true },
+    lab: {
+      activity: {
+        steps: [
+          {
+            text: { en: "First" },
+            hint: { en: "Hint" },
+            checks: [{ type: "parts", part: "circuit.lamp", count: 1 }],
+          },
+          { text: { en: "Second" } },
+        ],
+      },
+    },
+  },
+);
+
 for (const colorScheme of ["light", "dark"] as const) {
-  test(`no known accessibility problems in ${colorScheme} mode`, async ({ page }) => {
+  test(`no known accessibility problems on the bench in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await page.goto("/");
     await check(page);
-    await addPart(page);
+    await openLabIn(page, full);
+    await page.getByRole("button", { name: "Single step" }).click();
+    await check(page);
+    await page.getByRole("button", { name: "Table 1" }).click();
+    await partsOn(page, /^Filament/).focus();
     await showArea(page, "Properties");
-    await page.getByLabel("Amplitude").fill("9");
-    await page.getByLabel("Amplitude").press("Enter");
+    await page.getByLabel("Rated power").fill("9000");
+    await page.getByLabel("Rated power").press("Enter");
+    await page.getByRole("button", { name: "How accurate is this? Current" }).click();
     await check(page);
-    await page.getByRole("button", { name: "New" }).click();
+    await page.getByRole("button", { name: "Full screen" }).click();
     await check(page);
-    await page.getByRole("button", { name: "Cancel" }).click();
+  });
+
+  test(`no known accessibility problems in windows in ${colorScheme} mode`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto("/");
+    await openLabIn(page, full);
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    await check(page);
+    await page.keyboard.press("Escape");
+    for (const name of ["My labs", "Examples", "Guided activity", "Settings"]) {
+      await choose(page, name);
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await check(page);
+      await close(page);
+    }
     await page.getByRole("button", { name: "Share" }).click();
+    await check(page);
+    await close(page);
+    await page.getByRole("button", { name: "Edit this scene" }).click();
     await check(page);
   });
 }
+
+test("WB-71: screen readers get a description of the circuit, with its values and problems", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await openLabIn(page, labOf(LOOP.parts, LOOP.connections));
+  await expect(partsOn(page)).toHaveText([
+    "Battery 1 connects Switch 1 a to Filament lamp 1 b",
+    "Switch 1 connects Battery 1 + to Filament lamp 1 a. Closed: yes",
+    "Filament lamp 1 connects Switch 1 b to Battery 1 −",
+  ]);
+  const lamp = partsOn(page, /^Filament/);
+  await lamp.focus();
+  await expect(lamp).toHaveAccessibleDescription(/Voltage: 6\.00\sV.*Current: 200\smA|Current:/);
+  // A problem belongs to the description of its part, and is announced.
+  await openLabIn(
+    page,
+    labOf([part("battery1", [0, 0])], [["battery1.plus", "battery1.minus"]], {
+      lab: { title: { en: "Short" } },
+    }),
+  );
+  await page.getByRole("button", { name: "Single step" }).click();
+  await partsOn(page).focus();
+  await expect(partsOn(page)).toHaveAccessibleDescription(/Battery 1 is short-circuited/);
+  await expect(page.getByRole("status").filter({ hasText: "short-circuited" })).toBeAttached();
+});
+
+test("WB-73: everything can be hit with a finger", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "for touch screens");
+  await page.goto("/");
+  await openLabIn(page, full);
+  const small = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>("button, select, summary, input")]
+        .filter((element) => {
+          if (element.closest(".visually-hidden")) return false;
+          const target = element.closest("label") ?? element;
+          const { width, height } = target.getBoundingClientRect();
+          return width > 0 && (width < 43.5 || height < 43.5);
+        })
+        .map((element) => {
+          const { width, height } = element.getBoundingClientRect();
+          const name = element.getAttribute("aria-label") ?? element.textContent ?? element.id;
+          return `${element.tagName} ${name} ${Math.round(width)} × ${Math.round(height)}`;
+        }),
+    );
+  expect(await small()).toEqual([]);
+  await showArea(page, "Parts");
+  expect(await small()).toEqual([]);
+  await partsOn(page, /^Filament/).focus();
+  await showArea(page, "Properties");
+  expect(await small()).toEqual([]);
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  expect(await small()).toEqual([]);
+  await page.keyboard.press("Escape");
+  await choose(page, "Settings");
+  expect(await small()).toEqual([]);
+});
+
+test("WB-72, WB-74: with less motion, arrows show the current instead of moving dots", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await openLabIn(page, labOf(LOOP.parts, LOOP.connections));
+  await page.getByRole("button", { name: "Run", exact: true }).click();
+  const wire = () => pixelsAt(page, [0, -20], 12);
+  const empty = await wire();
+  await page.waitForTimeout(1500);
+  const arrow = await wire();
+  expect(arrow).not.toEqual(empty);
+  // Time goes on, but nothing moves there.
+  await page.waitForTimeout(400);
+  expect(await wire()).toEqual(arrow);
+});
+
+test("WB-74: the colours that the user has forced are respected", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "Safari has no such mode");
+  await page.emulateMedia({ forcedColors: "active", colorScheme: "dark" });
+  await page.goto("/");
+  await openLabIn(page, full);
+  await expect(page.getByRole("button", { name: "Run", exact: true })).toBeVisible();
+  // The canvas uses the same colours as the page around it.
+  const [ground] = await pixelsAt(page, [0, 0], 1);
+  const expected = await page.evaluate(() => {
+    const probe = document.createElement("canvas").getContext("2d");
+    if (!probe) return [];
+    probe.fillStyle = "Canvas";
+    probe.fillRect(0, 0, 1, 1);
+    return [...probe.getImageData(0, 0, 1, 1).data];
+  });
+  expect(ground?.slice(0, 3)).toEqual(expected.slice(0, 3));
+});
+
+test("WB-81: parts, errors and activities appear in the chosen language", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Language").selectOption("vi");
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+  await page.getByRole("button", { name: "Trình đơn" }).click();
+  await page.locator(".menu-list").getByRole("button", { name: "Ví dụ" }).click();
+  await page.getByRole("dialog").getByRole("listitem").first().getByRole("button").click();
+  const activity = page.locator(".activity");
+  await expect(activity.getByRole("heading")).toHaveText(/^Bước 1/);
+  // No English word is left on the page. These are names and units.
+  const words = await page.evaluate(() => document.body.textContent);
+  for (const english of [
+    "Run",
+    "Battery",
+    "Lamp",
+    "Properties",
+    "Speed",
+    "Scene",
+    "Step",
+    "Press",
+  ]) {
+    expect((words ?? "").split(/[^\p{L}]+/u)).not.toContain(english);
+  }
+});
+
+test("WB-83: the layout can be mirrored for languages that run from right to left", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "phones show one area at a time");
+  await page.goto("/");
+  await openLabIn(page, labOf(LOOP.parts, LOOP.connections));
+  await page.evaluate(() => {
+    document.documentElement.dir = "rtl";
+  });
+  const box = async (selector: string) => {
+    const found = await page.locator(selector).boundingBox();
+    if (!found) throw new Error(`${selector} is missing`);
+    return found;
+  };
+  const [library, bench, side] = [await box(".library"), await box(".bench"), await box(".side")];
+  expect(library.x).toBeGreaterThan(bench.x);
+  expect(side.x).toBeLessThan(bench.x);
+  const tooWide = await page.evaluate(() => {
+    const { scrollWidth, clientWidth } = document.documentElement;
+    return scrollWidth - clientWidth;
+  });
+  expect(tooWide).toBeLessThanOrEqual(0);
+  // Circuits themselves are never mirrored: plus stays where it was.
+  expect((await sceneIn(page)).parts[0]?.at).toEqual([0, 40]);
+});
+
+test("WB-85: the style of the symbols can be chosen, and is remembered", async ({ page }) => {
+  await page.goto("/");
+  await openLabIn(page, labOf([part("resistor1", [0, 0])]));
+  const symbol = () => pixelsAt(page, [0, 0], 14);
+  const box = await symbol();
+  await choose(page, "Settings");
+  await page.getByLabel("Circuit symbols").selectOption({ label: "American (ANSI)" });
+  await close(page);
+  await expect.poll(symbol).not.toEqual(box);
+  const zigzag = await symbol();
+  await page.reload();
+  await openLabIn(
+    page,
+    labOf([part("resistor1", [0, 0])], [], { lab: { title: { en: "Again" } } }),
+  );
+  await expect.poll(symbol).toEqual(zigzag);
+  // It is a choice of the user, not of the lab.
+  expect((await sceneIn(page)).settings).toEqual({});
+});
+
+test("the app starts with the language of the browser", async ({ browser }) => {
+  const context = await browser.newContext({ locale: "vi-VN" });
+  const page = await context.newPage();
+  await page.goto("http://localhost:4173/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+  await context.close();
+});

@@ -2,13 +2,14 @@ import { JUNCTION, type Point } from "@lab/model";
 import { COLOUR_NAMES, type ColourName } from "./art.ts";
 import { currentIn, DOT_GAP, type Motion } from "./motion.ts";
 import { drawNote } from "./note-painter.ts";
-import { apply, BENCH, type Frame, type Pen, type Picture, within } from "./pen.ts";
+import { apply, BENCH, type Frame, type Pen, type Picture, type Row, within } from "./pen.ts";
 import { segmentsOf } from "./route.ts";
 import {
+  boxOf,
   type Drawing,
   type DrawnEffect,
+  type DrawnLabel,
   type DrawnPart,
-  type DrawnWire,
   isBehind,
   LABEL_SIZE,
   type Reading,
@@ -81,22 +82,141 @@ export interface Trace {
 
 const WIRE = 1.2;
 
+/** What is painted: everything, or only what stays the same or changes as time goes on. */
+export type Which = "all" | "still" | "moving";
+
 /** Draws the whole scene with one pen. */
 export function paint(pen: Pen, drawing: Drawing, moment: Moment, look: Look): void {
-  for (const part of drawing.parts) if (isBehind(part)) drawPart(pen, part, moment, look);
-  const { theme, pixel, marks } = look;
-  for (const line of marks.chosen ?? []) {
-    pen.line(line, { stroke: theme.accent, width: WIRE + 5 * pixel, opacity: 0.55 });
+  paintBelow(pen, drawing, moment, look, "all");
+  paintAbove(pen, drawing, moment, look, "all");
+}
+
+/** Frames, images and wires. */
+export function paintBelow(
+  pen: Pen,
+  drawing: Drawing,
+  moment: Moment,
+  look: Look,
+  which: Which,
+): void {
+  const { theme, pixel, marks, voltages } = look;
+  if (which !== "moving") {
+    for (const part of drawing.parts) if (isBehind(part)) drawPart(pen, part, moment, look);
+    if (marks.chosen) {
+      pen.lines(marks.chosen, { stroke: theme.accent, width: WIRE + 5 * pixel, opacity: 0.55 });
+    }
+    // All together is much faster than wire by wire.
+    if (!voltages) {
+      const lines = drawing.wires.map(({ points }) => points);
+      pen.lines(lines, { stroke: theme.ink, width: WIRE });
+    }
   }
-  drawWires(pen, drawing, moment, look);
-  for (const part of drawing.parts) if (!isBehind(part)) drawPart(pen, part, moment, look);
+  if (which !== "still") {
+    if (voltages) drawColours(pen, drawing, moment, look);
+    if (look.current !== "none") {
+      if (look.still) drawArrows(pen, drawing, moment.values, look);
+      else drawDots(pen, drawing, look);
+    }
+    if (voltages) drawVoltages(pen, drawing, moment, look);
+  }
+}
+
+/** Parts, joints and all marks. Without `split`, everything is painted. */
+export function paintAbove(
+  pen: Pen,
+  drawing: Drawing,
+  moment: Moment,
+  look: Look,
+  which: Which,
+  split: Split = { still: new Map(), labels: new Set(), marks: new Set() },
+): void {
+  if (which !== "moving") drawJoints(pen, drawing, look);
   for (const part of drawing.parts) {
-    drawLabels(pen, part, moment, look);
-    if (look.editable) drawPorts(pen, part, look);
-    if (part.broken >= 0 && (moment.values[part.broken] ?? 0) > 0.5) drawBroken(pen, part, look);
-    if (look.selection.has(part.id)) drawSelection(pen, part, look);
-    if (look.focus === part.id) drawFocus(pen, part, look);
+    if (isBehind(part)) continue;
+    const still = split.still.get(part) ?? 0;
+    if (which === "all") drawPart(pen, part, moment, look);
+    else if (which === "still" && still > 0) drawPart(pen, part, moment, look, 0, still);
+    else if (which === "moving" && still < Number.POSITIVE_INFINITY) {
+      drawPart(pen, part, moment, look, still);
+    }
   }
+  for (const part of drawing.parts) {
+    for (const label of part.labels) {
+      const changes = label.reading !== undefined || split.labels.has(label);
+      if (isNow(which, changes)) drawLabel(pen, label, moment, look);
+    }
+    const marks = isNow(which, split.marks.has(part));
+    if (marks && look.editable) drawPorts(pen, part, look);
+    if (which !== "still" && part.broken >= 0 && (moment.values[part.broken] ?? 0) > 0.5) {
+      drawBroken(pen, part, look);
+    }
+    if (marks && look.selection.has(part.id)) drawSelection(pen, part, look);
+    if (marks && look.focus === part.id) drawFocus(pen, part, look);
+  }
+  if (which !== "still") drawMarks(pen, look);
+}
+
+/** What does not change as time goes on, so that it needs to be painted only once. */
+export interface Split {
+  /** How many layers of a part, counted from the lowest one. */
+  readonly still: ReadonlyMap<DrawnPart, number>;
+  /** Labels on top of something that moves. */
+  readonly labels: ReadonlySet<DrawnLabel>;
+  /** Parts whose marks lie on top of something else that moves. */
+  readonly marks: ReadonlySet<DrawnPart>;
+}
+
+/** Whether something that changes as time goes on, or not, is painted now. */
+const isNow = (which: Which, changes: boolean): boolean =>
+  which === "all" || (which === "moving") === changes;
+
+export function splitOf(drawing: Drawing): Split {
+  const still = new Map<DrawnPart, number>();
+  const labels = new Set<DrawnLabel>();
+  const marks = new Set<DrawnPart>();
+  const moving = new Map<DrawnPart, Box>();
+  const covers = (box: Box, but?: DrawnPart) => {
+    for (const [part, other] of moving) if (part !== but && overlap(box, other)) return true;
+    return false;
+  };
+  for (const part of drawing.parts) {
+    if (isBehind(part) || part.type === JUNCTION) continue;
+    const box = boxOf(part);
+    // What lies on top of something that moves must be painted after it.
+    const layers = covers(box) ? 0 : stillLayers(part);
+    still.set(part, layers);
+    if (layers < Number.POSITIVE_INFINITY) moving.set(part, box);
+  }
+  for (const part of drawing.parts) {
+    for (const label of part.labels) {
+      const [x, y] = label.at;
+      const left = label.align === "middle" ? x - label.width / 2 : x;
+      const half = LABEL_SIZE * 0.7;
+      const box = { left, right: left + label.width, top: y - half, bottom: y + half };
+      if (covers(box)) labels.add(label);
+    }
+    if (covers(boxOf(part), part)) marks.add(part);
+  }
+  return { still, labels, marks };
+}
+
+const overlap = (a: Box, b: Box) =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+function stillLayers({ note, art, layers, readings }: DrawnPart): number {
+  const all = Number.POSITIVE_INFINITY;
+  if (note) return ["stopwatch", "number", "bar"].includes(note.kind) ? 0 : all;
+  if (!art) return all;
+  const first = layers.findIndex(
+    ({ layer, effects }) =>
+      effects.some(({ effect, source }) => source.index >= 0 || effect.kind === "spin") ||
+      layer.texts.some(({ value }) => value !== undefined && readings.has(value)),
+  );
+  if (first >= 0) return first;
+  return art.screen ? layers.length : all;
+}
+
+function drawMarks(pen: Pen, { theme, pixel, marks }: Look): void {
   if (marks.target) pen.discs(marks.target, 3, { stroke: theme.accent, width: 1.2 });
   if (marks.grip) {
     pen.discs(marks.grip, 5 * pixel, { fill: theme.paper, stroke: theme.accent, width: 2 * pixel });
@@ -113,7 +233,15 @@ export function paint(pen: Pen, drawing: Drawing, moment: Moment, look: Look): v
 
 const frameOf = ({ at, turn: [a, b, c, d] }: DrawnPart): Frame => [a, b, c, d, at[0], at[1]];
 
-function drawPart(pen: Pen, part: DrawnPart, moment: Moment, look: Look): void {
+/** Draws the layers of a part from `from` to before `to`. */
+function drawPart(
+  pen: Pen,
+  part: DrawnPart,
+  moment: Moment,
+  look: Look,
+  from = 0,
+  to = Number.POSITIVE_INFINITY,
+): void {
   const { theme } = look;
   if (part.type === JUNCTION) return;
   if (part.note) {
@@ -130,7 +258,7 @@ function drawPart(pen: Pen, part: DrawnPart, moment: Moment, look: Look): void {
   };
   const variant = Object.values(part.colours).join();
   const base = frameOf(part);
-  for (const { layer, effects } of part.layers) {
+  for (const { layer, effects } of part.layers.slice(from, to)) {
     let opacity = 1;
     let visible = true;
     /** Movement without turning can use prepared copies. */
@@ -173,7 +301,7 @@ function drawPart(pen: Pen, part: DrawnPart, moment: Moment, look: Look): void {
       pen.text(shown, apply(frame, at), reading ? { ...letters, room: 23 } : letters);
     }
   }
-  drawScreen(pen, part, look);
+  if (to === Number.POSITIVE_INFINITY) drawScreen(pen, part, look);
 }
 
 const valueIn = ({ index, fixed }: DrawnEffect["source"], values: Float64Array): number =>
@@ -215,8 +343,8 @@ function drawScreen(pen: Pen, part: DrawnPart, { theme, trace }: Look): void {
   const inside = (x: number, y: number) => apply(frame, [left + width * x, top + height * (1 - y)]);
   for (const line of [0.25, 0.5, 0.75]) {
     const ink = { stroke: theme.soft, width: 0.3 };
-    pen.line([inside(line, 0.02), inside(line, 0.98)], ink);
-    pen.line([inside(0.02, line), inside(0.98, line)], ink);
+    pen.lines([[inside(line, 0.02), inside(line, 0.98)]], ink);
+    pen.lines([[inside(0.02, line), inside(0.98, line)]], ink);
   }
   const { lines, captions } = trace(part.id, screen.quantities);
   for (const [row, text] of captions.entries()) {
@@ -232,7 +360,7 @@ function drawScreen(pen: Pen, part: DrawnPart, { theme, trace }: Look): void {
       points.push(inside(list[i] ?? 0, list[i + 1] ?? 0));
     // The second line has gaps, so nobody needs to know the colours.
     const ink = { stroke: index === 0 ? theme.glow : theme.glass, width: 0.9 };
-    if (points.length > 1) pen.line(points, index === 0 ? ink : { ...ink, dash: [3, 1.8] });
+    if (points.length > 1) pen.lines([points], index === 0 ? ink : { ...ink, dash: [3, 1.8] });
   }
 }
 
@@ -251,21 +379,24 @@ export function mix(from: string, to: string, share: number): string {
   return `#${parts.map((value) => value.toString(16).padStart(2, "0")).join("")}`;
 }
 
-function drawWires(pen: Pen, drawing: Drawing, moment: Moment, look: Look): void {
-  const { theme, motion, voltages } = look;
-  const { values } = moment;
-  const colours = drawing.potentials.map((index) => {
+/** Wires in the colour of their voltage. */
+function drawColours(pen: Pen, { nets }: Drawing, { values }: Moment, look: Look): void {
+  const { theme, motion } = look;
+  // Everything of one colour together is much faster than wire by wire.
+  const byColour = new Map<string, (readonly Point[])[]>();
+  for (const { index, lines } of nets) {
     const share = motion.highest > 0 ? (values[index] ?? 0) / motion.highest : 0;
-    return mix(theme.soft, share < 0 ? theme.blue : theme.orange, Math.min(Math.abs(share), 1));
-  });
-  for (const { points, net } of drawing.wires) {
-    if (voltages) pen.line(points, { stroke: colours[net] ?? theme.ink, width: 2 * WIRE });
-    else pen.line(points, { stroke: theme.ink, width: WIRE });
+    const full = share < 0 ? theme.blue : theme.orange;
+    const stroke = mix(theme.soft, full, Math.min(Math.abs(share), 1));
+    const same = byColour.get(stroke);
+    if (same) same.push(...lines);
+    else byColour.set(stroke, [...lines]);
   }
-  if (look.current !== "none") {
-    if (look.still) drawArrows(pen, drawing, values, look);
-    else drawDots(pen, drawing, look);
-  }
+  for (const [stroke, lines] of byColour) pen.lines(lines, { stroke, width: 2 * WIRE });
+}
+
+/** Where wires are joined, and where one ends without a part. */
+function drawJoints(pen: Pen, drawing: Drawing, { theme }: Look): void {
   const places: number[] = [];
   for (const { at, wires } of drawing.joints) {
     if (wires >= 3) places.push(at[0], at[1]);
@@ -273,7 +404,6 @@ function drawWires(pen: Pen, drawing: Drawing, moment: Moment, look: Look): void
       pen.discs(at, 1.4, { fill: theme.paper, stroke: theme["warn-ink"], width: 0.8 });
   }
   pen.discs(places, 1.7, { fill: theme.ink });
-  if (voltages) drawVoltages(pen, drawing, moment, look);
 }
 
 /** The point at a distance along the wire, and the direction there. */
@@ -298,7 +428,7 @@ export const lengthOf = (points: readonly Point[]): number =>
 
 function drawDots(pen: Pen, { wires }: Drawing, { theme, motion, current }: Look): void {
   if (motion.charge === 0) return;
-  const places: number[] = [];
+  const rows: Row[] = [];
   for (const wire of wires) {
     const phase = motion.phase(wire);
     const start = (current === "electrons" ? 1 - phase : phase) * DOT_GAP;
@@ -307,15 +437,18 @@ function drawDots(pen: Pen, { wires }: Drawing, { theme, motion, current }: Look
     let next = start;
     for (const [a, b] of segmentsOf(wire.points)) {
       const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      for (; next < before + length; next += DOT_GAP) {
-        const share = (next - before) / length;
-        places.push(a[0] + (b[0] - a[0]) * share, a[1] + (b[1] - a[1]) * share);
+      const count = Math.ceil((before + length - next) / DOT_GAP);
+      if (count > 0) {
+        const [dx, dy] = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
+        const first: Point = [a[0] + dx * (next - before), a[1] + dy * (next - before)];
+        rows.push({ first, step: [dx * DOT_GAP, dy * DOT_GAP], count });
+        next += count * DOT_GAP;
       }
       before += length;
     }
   }
   const fill = current === "electrons" ? theme.blue : theme.yellow;
-  pen.discs(places, 1.5, { fill, stroke: theme.ink, width: 0.5 });
+  pen.rows(rows, 1.5, { fill, stroke: theme.ink, width: 0.5 });
 }
 
 /** For people who asked for less motion: one arrow per wire, larger for more current. */
@@ -337,43 +470,41 @@ function drawArrows(pen: Pen, { wires }: Drawing, values: Float64Array, look: Lo
 }
 
 /** Every piece of wiring tells its voltage, so nobody has to know the colours. */
-function drawVoltages(pen: Pen, drawing: Drawing, { readings }: Moment, look: Look): void {
+function drawVoltages(pen: Pen, { nets }: Drawing, { readings }: Moment, look: Look): void {
   const { theme, words } = look;
-  for (const [net, index] of drawing.potentials.entries()) {
-    if (index < 0) continue;
-    let best: { at: Point; length: number } | undefined;
-    for (const [a, b] of drawing.wires
-      .filter((wire: DrawnWire) => wire.net === net)
-      .flatMap(({ points }) => segmentsOf(points))) {
-      const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      if (length <= (best?.length ?? 0)) continue;
-      best = { at: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], length };
-    }
-    if (!best) continue;
+  const size = LABEL_SIZE * 0.9;
+  // From far away nobody can read them, and empty boxes would only hide the wires.
+  if (size < 5 * look.pixel) return;
+  const labels = nets.flatMap(({ index, middle }) => {
+    if (index < 0 || !middle) return [];
     const text = words.reading(readings[index] ?? 0, "V", "", "potential");
-    const width = words.width(text, LABEL_SIZE * 0.9, false) + 2;
-    const [x, y] = best.at;
-    pen.path(BENCH, `M${x - width / 2} ${y - 3}h${width}v6h${-width}Z`, {
-      fill: theme.paper,
-      stroke: theme.soft,
-      width: 0.4,
-    });
-    pen.text(text, best.at, { size: LABEL_SIZE * 0.9, colour: theme.ink, align: "middle" });
+    return [{ text, middle, half: words.width(text, size, false) / 2 + 1 }];
+  });
+  // The boxes first and together, which is faster.
+  const boxes = labels.map(({ middle: [x, y], half }): Point[] => [
+    [x - half, y - 3],
+    [x + half, y - 3],
+    [x + half, y + 3],
+    [x - half, y + 3],
+    [x - half, y - 3],
+  ]);
+  pen.lines(boxes, { fill: theme.paper, stroke: theme.soft, width: 0.4 });
+  for (const { text, middle } of labels) {
+    pen.text(text, middle, { size, colour: theme.ink, align: "middle" });
   }
 }
 
 // ---- Marks ----
 
-function drawLabels(pen: Pen, part: DrawnPart, moment: Moment, { theme, words }: Look): void {
-  for (const { text, reading, at, align } of part.labels) {
-    const shown = reading ? readingText(reading, moment, words) : text;
-    pen.text(shown, at, {
-      size: LABEL_SIZE,
-      colour: theme.ink,
-      align,
-      bold: reading !== undefined,
-    });
-  }
+function drawLabel(
+  pen: Pen,
+  { text, reading, at, align }: DrawnLabel,
+  moment: Moment,
+  { theme, words }: Look,
+): void {
+  const shown = reading ? readingText(reading, moment, words) : text;
+  const letters = { size: LABEL_SIZE, colour: theme.ink, align, bold: reading !== undefined };
+  pen.text(shown, at, letters);
 }
 
 function drawPorts(pen: Pen, part: DrawnPart, { theme }: Look): void {

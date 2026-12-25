@@ -46,6 +46,17 @@ export interface Picture {
   readonly address: string;
 }
 
+/** Places at equal distances: the first one, the step to the next one, and how many. */
+export interface Row {
+  readonly first: Point;
+  readonly step: Point;
+  readonly count: number;
+}
+
+/** The places of a row, x and y of each. */
+export const placesOf = ({ first: [x, y], step: [dx, dy], count }: Row): number[] =>
+  Array.from({ length: count }, (_, k) => [x + k * dx, y + k * dy]).flat();
+
 /**
  * Everything on the bench is drawn with this. One kind of pen draws on the
  * screen, another writes an SVG file, so both always look the same.
@@ -53,8 +64,10 @@ export interface Picture {
 export interface Pen {
   /** An outline in SVG's language, seen from `frame`. */
   path(frame: Frame, outline: string, ink: Ink): void;
-  /** Straight pieces on the bench. */
-  line(points: readonly Point[], ink: Ink): void;
+  /** Lines on the bench, each through some points. */
+  lines(lines: readonly (readonly Point[])[], ink: Ink): void;
+  /** Rows of equal discs on the bench. */
+  rows(rows: readonly Row[], radius: number, ink: Ink): void;
   /** Equal discs on the bench: x and y of each. */
   discs(places: readonly number[], radius: number, ink: Ink): void;
   /** One line of text. `at` is on the middle line. It is never turned. */

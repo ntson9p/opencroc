@@ -5,9 +5,11 @@ import {
   parseQuantity,
   portsOf,
   problemWith,
+  type Registry,
   type Scene,
   type Step,
   splitEnd,
+  type Value,
 } from "@lab/model";
 import { useState } from "react";
 import { chooseImage } from "../files.ts";
@@ -43,7 +45,12 @@ export function ActivityEditor({ onClose }: { onClose: () => void }) {
       {!activity || !step ? (
         <>
           <p>{translator.text("activity.none")}</p>
-          <Button icon="add" label="activity.create" wide onClick={() => set(newActivity())} />
+          <Button
+            icon="add"
+            label="activity.create"
+            wide
+            onClick={() => set(newActivity(translator.language))}
+          />
         </>
       ) : (
         <>
@@ -65,7 +72,7 @@ export function ActivityEditor({ onClose }: { onClose: () => void }) {
               label="activity.addStep"
               disabled={steps.length >= LIMITS.steps}
               onClick={() => {
-                if (set(insertStep(activity, at))) setChosen(at + 1);
+                if (set(insertStep(activity, at, translator.language))) setChosen(at + 1);
               }}
             />
           </div>
@@ -151,9 +158,13 @@ function StepEditor({ step, onChange }: { step: Step; onChange: (step: Step) => 
     onChange(setField(step, "checks", next.length > 0 ? next : undefined));
 
   const known = scene.parts.filter(({ type }) => workbench.parts.find(type)?.group !== undefined);
+  const property = referencesIn(scene, workbench.parts, words, "property")[0]?.value;
   const first = {
     quantity: referencesIn(scene, workbench.parts, words, "quantity")[0]?.value,
-    property: referencesIn(scene, workbench.parts, words, "property")[0]?.value,
+    property:
+      property === undefined
+        ? undefined
+        : { name: property, value: defaultOf(scene, workbench.parts, property) },
     ends: endsIn(scene, workbench.parts),
     part: known[0]?.type,
   };
@@ -171,7 +182,9 @@ function StepEditor({ step, onChange }: { step: Step; onChange: (step: Step) => 
         label={translator.text("activity.text")}
         value={text[language] ?? translator.local(text)}
         lines
-        onCommit={(typed) => onChange({ ...step, text: setText(text, language, typed) ?? {} })}
+        onCommit={(typed) =>
+          onChange({ ...step, text: setText(text, language, typed) ?? { [language]: "" } })
+        }
       />
       <TextField
         label={translator.text("activity.hintText")}
@@ -261,10 +274,14 @@ function sceneOf(scenes: readonly Scene[], step: Step, present: Scene): Scene {
   return scenes.find(({ id }) => id === step.scene) ?? present;
 }
 
-function endsIn(
-  scene: Scene,
-  parts: ReturnType<typeof useTools>["workbench"]["parts"],
-): readonly string[] {
+/** What a property like "switch1.closed" is as long as nobody has set it. */
+function defaultOf(scene: Scene, parts: Registry, property: string): Value {
+  const [id, name] = splitEnd(property);
+  const part = scene.parts.find((one) => one.id === id);
+  return (part && parts.find(part.type)?.props[name]?.default) ?? 0;
+}
+
+function endsIn(scene: Scene, parts: Registry): readonly string[] {
   return scene.parts.flatMap((part) => {
     const definition = parts.find(part.type);
     if (!definition?.group) return [];
@@ -357,10 +374,8 @@ function CheckEditor({
             scene={scene}
             value={property}
             onChange={(next) => {
-              const [owner, key] = splitEnd(next);
-              const target = scene.parts.find((one) => one.id === owner);
-              const start = target && workbench.parts.find(target.type)?.props[key]?.default;
-              onChange({ type: "property", property: next, value: start ?? 0 });
+              const value = defaultOf(scene, workbench.parts, next);
+              onChange({ type: "property", property: next, value });
             }}
           />
           {prop?.kind === "flag" && (

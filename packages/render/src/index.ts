@@ -36,6 +36,7 @@ export {
   type Words,
   wireAt,
 } from "./scene.ts";
+export { Stage } from "./stage.ts";
 export { artFor, artNames, type Style } from "./standard-art.ts";
 export { SvgPen } from "./svg-pen.ts";
 export {

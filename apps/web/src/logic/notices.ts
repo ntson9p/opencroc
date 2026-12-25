@@ -30,19 +30,36 @@ export class NoticeBoard {
     this.shown = [];
   }
 
-  /** `started` tells whether the scene has been running. Returns whether `shown` has changed. */
-  update(notices: readonly EngineNotice[], now: number, started: boolean): boolean {
+  /** What the engine said last. */
+  #last: readonly EngineNotice[] = [];
+
+  /**
+   * `started` tells whether the scene has been running. Returns whether `shown` has
+   * changed. While the lab stands still nothing comes and goes, so news counts at once.
+   */
+  update(
+    notices: readonly EngineNotice[],
+    now: number,
+    { started, running }: { readonly started: boolean; readonly running: boolean },
+  ): boolean {
+    if (!running && notices !== this.#last) this.#seen.clear();
+    this.#last = notices;
     for (const notice of notices) {
       if (LATER.has(notice.code) && !started) continue;
       this.#seen.set(`${notice.code} ${notice.part}`, { notice, at: now });
     }
     for (const [key, { at }] of this.#seen) if (now - at >= LEAST) this.#seen.delete(key);
+    const all = [...this.#seen.values()].map(({ notice }) => notice);
+    // A broken part has opened the circuit. "Not closed" would only distract from that.
+    const broken = all.some(({ code }) => code === "circuit.broken");
     const byPart = new Map<string, EngineNotice>();
-    for (const { notice } of this.#seen.values()) {
+    for (const notice of all) {
+      if (broken && notice.code === "circuit.incomplete") continue;
       const other = byPart.get(notice.part);
       if (!other || rank(notice) < rank(other)) byPart.set(notice.part, notice);
     }
-    const next = [...byPart.values()];
+    // Only the first ones are shown on the bench.
+    const next = [...byPart.values()].sort((a, b) => rank(a) - rank(b));
     const key = (list: readonly EngineNotice[]) =>
       list.map(({ code, part, limit = "" }) => `${part} ${code} ${limit}`).join();
     if (key(next) === key(this.shown)) return false;
