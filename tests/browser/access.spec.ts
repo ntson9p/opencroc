@@ -20,7 +20,10 @@ const RULES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-pra
 
 /** Of the whole page, or of what lies above it: that may cover half a button. */
 async function check(page: Page, above?: string): Promise<void> {
-  const builder = new AxeBuilder({ page }).withTags(RULES);
+  // Otherwise axe opens a second page to put its results together, and Firefox once never
+  // answered there. This mode only leaves out frames from other websites, so there must be none.
+  expect(page.frames()).toHaveLength(1);
+  const builder = new AxeBuilder({ page }).withTags(RULES).setLegacyMode();
   const { violations } = await (above ? builder.include(above) : builder).analyze();
   const found = violations.map(({ id, nodes }) => `${id}: ${nodes.map((n) => n.html).join(" ")}`);
   expect(found).toEqual([]);
