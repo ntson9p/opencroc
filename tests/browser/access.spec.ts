@@ -17,8 +17,10 @@ import {
 
 const RULES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 
-async function check(page: Page): Promise<void> {
-  const { violations } = await new AxeBuilder({ page }).withTags(RULES).analyze();
+/** Of the whole page, or of what lies above it: that may cover half a button. */
+async function check(page: Page, above?: string): Promise<void> {
+  const builder = new AxeBuilder({ page }).withTags(RULES);
+  const { violations } = await (above ? builder.include(above) : builder).analyze();
   const found = violations.map(({ id, nodes }) => `${id}: ${nodes.map((n) => n.html).join(" ")}`);
   expect(found).toEqual([]);
 }
@@ -84,19 +86,19 @@ for (const colorScheme of ["light", "dark"] as const) {
     await page.goto("/");
     await openLabIn(page, full);
     await page.getByRole("button", { name: "Menu", exact: true }).click();
-    await check(page);
+    await check(page, ".menu-list");
     await page.keyboard.press("Escape");
     for (const name of ["My labs", "Examples", "Guided activity", "Settings"]) {
       await choose(page, name);
       await expect(page.getByRole("dialog")).toBeVisible();
-      await check(page);
+      await check(page, "dialog");
       await close(page);
     }
     await page.getByRole("button", { name: "Share" }).click();
-    await check(page);
+    await check(page, "dialog");
     await close(page);
     await page.getByRole("button", { name: "Edit this scene" }).click();
-    await check(page);
+    await check(page, "dialog");
   });
 }
 
@@ -179,18 +181,23 @@ test("WB-74: the colours that the user has forced are respected", async ({ page,
   test.skip(browserName === "webkit", "Safari has no such mode");
   await page.emulateMedia({ forcedColors: "active", colorScheme: "dark" });
   await page.goto("/");
-  await openLabIn(page, full);
-  await expect(page.getByRole("button", { name: "Run", exact: true })).toBeVisible();
+  await openLabIn(page, labOf([part("resistor1", [0, 0])]));
+  await expect(partsOn(page)).toHaveCount(1);
   // The canvas uses the same colours as the page around it.
-  const [ground] = await pixelsAt(page, [0, 0], 1);
-  const expected = await page.evaluate(() => {
+  const colours = await page.evaluate(() => {
     const probe = document.createElement("canvas").getContext("2d");
-    if (!probe) return [];
-    probe.fillStyle = "Canvas";
-    probe.fillRect(0, 0, 1, 1);
-    return [...probe.getImageData(0, 0, 1, 1).data];
+    return ["CanvasText", "Canvas"].map((name) => {
+      if (!probe) return "";
+      probe.fillStyle = name;
+      probe.fillRect(0, 0, 1, 1);
+      return [...probe.getImageData(0, 0, 1, 1).data].join();
+    });
   });
-  expect(ground?.slice(0, 3)).toEqual(expected.slice(0, 3));
+  expect(new Set(colours).size).toBe(2);
+  const painted = (await pixelsAt(page, [0, 0], 30)).map((pixel) => pixel.join());
+  for (const colour of colours) {
+    expect(painted.filter((one) => one === colour).length, colour).toBeGreaterThan(30);
+  }
 });
 
 test("WB-81: parts, errors and activities appear in the chosen language", async ({ page }) => {

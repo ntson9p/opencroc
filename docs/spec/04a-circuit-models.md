@@ -141,10 +141,19 @@ The exponent follows from the measured resistivity of tungsten: 5.00 µΩ cm at 
 
 | Part | Electrical behaviour | Shown |
 |---|---|---|
-| `led` | Diode with ideality 2 that has `forwardVoltage` at 20 mA. `colour` only affects the picture; choosing it in the app also sets a typical `forwardVoltage` | `brightness` = current/20 mA, never below 0 (B) |
+| `led` | Diode with ideality 2 that has `forwardVoltage` at 20 mA. `colour` only affects the picture; choosing it in the app also sets a typical `forwardVoltage` ([below](#colours-of-leds)) | `brightness` = current/20 mA, never below 0 (B) |
 | `buzzer` | Resistor `ratedVoltage`/`ratedCurrent` | `loudness` = voltage/`ratedVoltage`, 0 below `minVoltage` (B) |
 | `heater` | Resistor `resistance` | `energy`; `temperature` from `heatCapacity` × dT/dt = power − `heatLoss` × (T − 293.15 K), starting at 293.15 K |
 | `bell`, `loudspeaker`, `electromagnet`, `solenoid` | `resistance` in series with `inductance` | Bell: `loudness` = \|current\| × `resistance`/`ratedVoltage`, 0 below half (B). Loudspeaker: `soundLevel` = power averaged like RMS values (B). Electromagnet: `field` = μ₀ × `turns` × current/`length` (long coil without core; μ₀ = 1.25663706127 × 10⁻⁶). Solenoid: `pulled` follows the rule of the relay's contacts, so it changes after `delay` |
+
+### Colours of LEDs
+
+The voltage depends on the material, so real LEDs differ. These values lie in the [published ranges](https://en.wikipedia.org/wiki/Light-emitting_diode_physics#Materials), and the user can change them.
+
+| | Red | Orange | Yellow | Green | Blue | White |
+|---|---|---|---|---|---|---|
+| Set by the app, V | 2.0 | 2.1 | 2.1 | 2.2 | 3.2 | 3.2 |
+| Published range, V | 1.63–2.03 | 2.03–2.10 | 2.10–2.18 | 1.9–4.0 | 2.48–3.7 | 2.8–4.2 |
 
 ## Semiconductors
 

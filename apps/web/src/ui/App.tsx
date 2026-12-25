@@ -32,12 +32,12 @@ export type Window = "labs" | "examples" | "activity" | "share" | "settings" | u
 export function App({ onLanguage }: { onLanguage: (language: Language) => void }) {
   const translator = useTranslator();
   const { workbench, pictures, bench } = useTools();
-  const { lab, scene } = useWorkbench();
+  const { lab, scene, opened } = useWorkbench();
   const [open, setOpen] = useState<Window>();
   /** On narrow screens the side areas slide in, one at a time. */
   const [drawer, setDrawer] = useState<Drawer>();
   const side = useRef<HTMLDivElement>(null);
-  const panel = usePanel(scene.id, scene.displays.length);
+  const panel = usePanel(`${opened} ${scene.id}`, scene.displays.length);
   const { waiting, propose, answer } = useOpening();
   const { presenting, present } = useFullScreen();
   usePageKeys();
@@ -103,7 +103,12 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
     );
   }
   return (
-    <div className="app" data-drawer={drawer}>
+    <div
+      className="app"
+      data-drawer={drawer}
+      data-guided={guided || undefined}
+      data-panel={panel.open || undefined}
+    >
       <Header
         onLanguage={onLanguage}
         onWindow={setOpen}

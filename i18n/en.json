@@ -292,7 +292,7 @@
   "run.reset": "Reset",
   "run.speed": "Speed",
   "run.step": "Single step",
-  "run.time": "Time: {time} s",
+  "run.time": "Time",
   "scene.add": "Add scene",
   "scene.earlier": "Move to the left",
   "scene.edit": "Edit this scene",

@@ -253,3 +253,51 @@ test("a stopwatch on the bench shows the simulated time", async ({ page, isMobil
   await page.getByRole("button", { name: "Single step" }).click();
   await expect(partsOn(page, /^Stopwatch/)).toBeVisible();
 });
+
+// "On phones, viewing and running must work fully", says docs/spec/03-workbench.md.
+for (const [width, height] of [
+  [360, 640],
+  [320, 480],
+  [740, 360],
+] as const) {
+  test(`an activity with a graph works on a screen of ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await choose(page, "Examples");
+    const examples = page.getByRole("dialog", { name: "Examples" });
+    await examples.getByRole("button", { name: /^Discharging a capacitor/ }).click();
+    await expect(examples).toBeHidden();
+    // Nothing is cut off at the side, and what does not fit below can be reached.
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+    ).toBeLessThanOrEqual(0);
+    const boxes: Record<string, { x: number; y: number; width: number; height: number }> = {};
+    for (const [name, place] of Object.entries({
+      activity: page.getByRole("region", { name: "Activity" }),
+      bench: page.locator(".bench"),
+      panel: page.getByRole("region", { name: "Graphs and tables" }),
+    })) {
+      await place.scrollIntoViewIfNeeded();
+      const box = await place.boundingBox();
+      if (!box) throw new Error(`${name} is not there`);
+      const scrolled = await page.evaluate(() => scrollY);
+      boxes[name] = { ...box, y: box.y + scrolled };
+    }
+    const { activity, bench, panel } = boxes;
+    if (!activity || !bench || !panel) throw new Error("something is missing");
+    expect(bench.width).toBeGreaterThan(300);
+    expect(bench.height).toBeGreaterThanOrEqual(170);
+    expect(panel.height).toBeGreaterThanOrEqual(190);
+    expect(panel.y).toBeGreaterThanOrEqual(bench.y + bench.height);
+    expect(activity.y + activity.height <= bench.y || activity.x + activity.width <= bench.x).toBe(
+      true,
+    );
+    // Playwright only clicks what can be seen and is not covered.
+    await page.getByRole("button", { name: "Run", exact: true }).click();
+    await page.locator(".plot").click();
+    await expect(page.locator(".readout")).toContainText(/Time: \d/);
+    await page.getByRole("button", { name: "Next", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Step 2 of 5" })).toBeVisible();
+    await page.getByRole("button", { name: "Pause" }).click();
+  });
+}

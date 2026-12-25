@@ -104,6 +104,7 @@ The same lab and the same actions must give the same numbers on every device. Th
 - Wave fields use WebGL2, with a Canvas fallback.
 - A hidden, structured copy of the scene is kept for screen readers and keyboard use.
 - 200 moving parts must draw at 60 frames per second on the reference laptop. M0 reached this on a browser slowed down four times ([decision 0001](../decisions/0001-drawing.md)); a real laptop must still confirm it. If it fails there, the drawing layer moves to WebGL behind the same interface.
+- While only time goes on, everything that stands still is painted once, and only what moves is painted for each picture.
 
 ## Supported browsers
 
@@ -133,7 +134,7 @@ The last line needs a **sparse** solver. Our dense prototype took 10.6 µs per s
 
 It is measured with a circuit as built in class: a power supply on 50 Hz mains with a bridge rectifier and a regulator, which feeds LEDs, lamps, a motor and transistor switches (45 nodes, 75 parts). A second circuit with many more diodes and transistors (50 nodes, 97 parts) has no budget, but must not get slower. [Decision 0002](../decisions/0002-circuit-time-method.md) lists the results.
 
-Automated tests run budgets with slowed-down browser settings. They notice when our own code gets slower, but they cannot replace a real device. Drawing is slowed down four times. Calculation is measured and converted with PassMark's ratings of one core: 1,122 for the [reference laptop](https://www.cpubenchmark.net/cpu.php?id=3683), and [2,369 to 3,538](https://runs-on.com/benchmarks/github-actions-cpu-performance/) for the test computers. This is an estimate: ratings describe our calculation only to about 10%. A release also needs one manual run on a real low-end device.
+Automated tests run budgets with slowed-down browser settings. They notice when our own code gets slower, but they cannot replace a real device. The scene of 200 moving parts is slowed down four times. Two more measurements are converted to the reference laptop: calculation, and a circuit of 100 parts with coloured wires, moving dots and a graph, which must reach 30 pictures per second, follow the mouse within 50 ms, and use less than 300 MB. They are converted with PassMark's ratings of one core: 1,122 for the [reference laptop](https://www.cpubenchmark.net/cpu.php?id=3683), and [2,369 to 3,538](https://runs-on.com/benchmarks/github-actions-cpu-performance/) for the test computers. This is an estimate: ratings describe our calculation only to about 10%, and say nothing about a graphics card. A release also needs one manual run on a real low-end device.
 
 ## Storage and offline use
 

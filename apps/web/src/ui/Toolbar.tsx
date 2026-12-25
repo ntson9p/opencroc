@@ -45,7 +45,7 @@ export function RunControls({ large = false }: { large?: boolean }) {
       />
       <Button icon="reset" label="run.reset" onClick={() => workbench.reset()} />
       <label className="speed">
-        <span>{translator.text("run.speed")}</span>
+        <span className="phone-hidden">{translator.text("run.speed")}</span>
         <select
           aria-label={translator.text("run.speed")}
           value={speed}
@@ -110,7 +110,8 @@ function Clock() {
   return (
     <>
       <span className="clock">
-        {translator.text("run.time", { time: translator.fixed(shown, decimals) })}
+        <span className="phone-hidden">{translator.text("run.time")}: </span>
+        {translator.fixed(shown, decimals)} s
       </span>
       <span className="behind" role="status">
         {behind > 0 &&

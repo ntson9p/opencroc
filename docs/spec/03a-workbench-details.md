@@ -2,6 +2,17 @@
 
 The exact behaviour behind the requirements in [03](03-workbench.md) and the first table of [04](04-circuits.md). Tests are written from this page. Lengths on the bench are in millimetres (mm) at 100% zoom.
 
+## Layout
+
+| Window | Layout |
+|---|---|
+| At least 900 px wide | Library on the left, below the activity if there is one; bench in the middle, with scenes, graphs and tables below it; properties on the right |
+| Narrower | Library and properties slide in over the bench. An activity stands above it |
+| Phones, below 600 px | Run controls and other tools take one row each and are icons only. The activity has its buttons beside the steps |
+| Phones held sideways | The activity stands beside the bench |
+
+The bench always keeps a height of at least 11 lines of text. If the window is too low for everything that is open, the page scrolls. While the user has not moved or zoomed the bench, it always shows the whole scene, also after its size has changed.
+
 ## Things on the bench
 
 Everything on the bench is a part: a lamp, a text, a ruler or a slider. So moving, copying, aligning, locking and undo work the same way for all of them. Part types that begin with `common.` can be used in every subject. The engines never see them.
@@ -13,23 +24,27 @@ Everything on the bench is a part: a lamp, a text, a ruler or a slider. So movin
 | Displays | `number`, `bar` |
 | Controls | `slider`, `button` |
 
-Graphs and tables are not on the bench but in the panel below it.
+Graphs and tables are not on the bench but in a panel below it, which opens when the first one is added.
 
 ## Building
 
 | Topic | Rule |
 |---|---|
-| Adding | **Drag** from the library. Or **click** a part in the library and click where it should go; Escape cancels. Or press **Enter** on it: it is placed on a free spot near the middle of the view |
+| Adding | **Drag** from the library. Or **click** a part in the library and click where it should go; Escape cancels. Or press **Enter** on it, or click it a second time: it is placed on the free spot that is nearest to the middle of the view |
+| Library | Shows the parts up to the level of the lab. "Show parts of all levels" and a search show all of them |
+| Names | Parts are numbered by the letter of their symbol, such as R1 and R2. A name counts within one scene |
 | Grid | 5 mm. Holding Alt switches all snapping off |
 | Connection points | If a free connection point of a moved part comes within 6 mm of a point of another part, the part jumps so that both meet. On release they are connected |
 | Dropping on a wire | A part is inserted if its centre is within 6 mm of the wire. A part with two connection points turns to the direction of the wire. Any other part is inserted only if exactly two of its points lie on the wire |
-| Dropping on a part | If the centres are within 8 mm and the new part fits, the app asks whether to replace the old one. It fits if every connected point has a partner: the point of the same name, or, if both parts have two points, the one in the same place of the order |
+| Dropping on a part | If the centres are within 8 mm and the new part fits, the app asks whether to replace the old one. It fits if every connected point has a partner: the point of the same name, or, if both parts have two points, the one in the same place of the order. The new part keeps its own name |
 | Several parts | Shift + click adds or removes one. Shift + drag on the empty bench draws a frame. On touch screens, "Select several" does both |
 | Align | Left, centre, right, top, middle, bottom. Needs two or more parts |
-| Paste | Copies keep their wires to each other. They appear 10 mm to the right and below, or at the pointer |
+| Paste | Copies keep their wires to each other. They appear 10 mm to the right and below, or at the pointer. There are buttons for people without a keyboard |
+| Deleting | Removes a part together with its wires, up to the next part or branch |
 
 ### Wires
 
+- A wire is drawn by dragging from one connection point to another. Or click the first point, then any empty places for corners, then the last point.
 - Wires run horizontally and vertically by themselves. They leave a part in the direction of its connection point and avoid crossing parts where a simple route exists.
 - Dragging a wire makes a **corner** that stays where it was dropped. A corner is a part of the type `circuit.junction` with one connection point. It has no electrical effect.
 - Starting or ending a wire on another wire makes a corner there and joins both. A place where three or more wires meet has a dot. Wires that cross without a dot are not connected.
@@ -57,9 +72,11 @@ In both cases, a property can still be changed if a slider or button in the scen
 | `20 mA` | A | 0.02 A |
 | `25 °C`, `25` | K | 298.15 K |
 
-Prefixes: p, n, u or µ, m, k or K, M, G. `m` and `M` are different. Another unit than that of the field is refused.
+Prefixes: p, n, u or µ, m, k or K, M, G. `m` and `M` are different. Another unit than that of the field is refused. Fields without a unit also understand `%`.
 
-**Showing.** Values are shown with a prefix, so that one to three digits stand before the decimal sign. Temperatures are shown in °C.
+**Showing.** Values are shown with a prefix, so that one to three digits stand before the decimal sign. Temperatures are shown in °C. Voltages below 1 nV and currents below 1 nA are shown as 0: they are only the calculation's own rounding.
+
+A reading is the average over the last tenth of a second. If the direction changes all the time, the effective (root mean square) value is shown instead, marked with `~`. That needs at least one period of 50 Hz mains, so in slow motion readings follow the changes.
 
 | Level | Digits | Accuracy |
 |---|---|---|
@@ -76,14 +93,15 @@ What the user typed is never rounded. At every level, a reading with the grade "
 | Speeds | 0.001× to 100× in steps of 1–2–5 |
 | Step | Advances by 20 ms × speed |
 | Reset | Time returns to zero, and with it charges, temperatures, broken parts and graphs, exactly as before the first run. Edits stay, such as a switch that was closed meanwhile. Undo takes them back |
-| Operating parts | A click switches a switch, a logic input or a circuit breaker. Push buttons act while they are held down. Parts with an adjustable value, such as a potentiometer, show a slider while they are selected |
-| Problems | Shown next to the part, in plain words, with a suggestion. A short circuit stays visible for at least one second, because with alternating voltage it comes and goes |
+| Operating parts | A click switches a switch, a logic input or a circuit breaker. Push buttons act while they are held down. Parts with an adjustable value, such as a potentiometer, or the light on a light-dependent resistor, show a slider while they are selected |
+| Problems | Shown next to the part, in plain words, with a suggestion. At most three at once, the most important ones first, and how many more there are. They never cover each other. A short circuit stays visible for at least one second, because with alternating voltage it comes and goes. After a part has broken, the open circuit that follows is not explained as well |
+| Motors | Turn on the screen in the right direction. Slow turning is shown as it is; faster turning approaches 1.5 turns per second, because more would only flicker |
 
 ### Moving dots
 
 Dots stand 10 mm apart on the wires. **Each dot stands for the same charge**, so as many dots arrive at a branch as leave it, and twice the current moves them twice as fast. The charge is written on the bench, for example "1 dot = 5 mC".
 
-The charge per dot is 1, 2 or 5 × 10ⁿ coulomb. It is chosen so that the largest average current since the start moves the dots at 25 to 62.5 mm per real second. It grows when a larger current flows, and is chosen anew only after a reset, or when the speed or the scene changes.
+The charge per dot is 1, 2 or 5 × 10ⁿ coulomb. It is chosen so that the largest average current since the start moves the dots at 25 to 62.5 mm per real second. It grows when a larger current flows. It is chosen anew after a reset, when the speed changes, when another scene is shown, and after an edit if the dots would otherwise seem to stand still. Currents below 1 nA are not shown.
 
 With alternating current the dots move to and fro, which is hard to see at 50 Hz unless the lab runs slowly.
 
@@ -97,7 +115,17 @@ Off by default. When on, the colour goes from blue (below 0 V) over grey (0 V) t
 
 ### Pictures and symbols
 
-A scene shows pictures or symbols. Unless the author has chosen, pictures are shown at Starter level and symbols otherwise. Whether symbols follow IEC 60617 or the American style (ANSI) is a choice of the user, like the language. It starts as American only if the device is set to the USA.
+A scene shows pictures or symbols. Unless the author has chosen, pictures are shown at Starter level and symbols otherwise. 
+
+The style of the symbols is a choice of the user, like the language, and not part of the lab:
+
+| Style | Symbols |
+|---|---|
+| School | IEC 60617, but logic gates and amplifiers have the well-known curved and triangular shapes, as in most schoolbooks. The default outside the USA |
+| IEC | IEC 60617 throughout |
+| American | ANSI, for example a zigzag line for a resistor. The default if the device is set to the USA |
+
+Pictures of resistors show the colour rings of their value if it has at most two significant digits.
 
 ## Measuring
 
@@ -106,11 +134,11 @@ A scene shows pictures or symbols. Unless the author has chosen, pictures are sh
 | Recording | While the lab runs, quantities in graphs are recorded at every step of the calculation, but not more often than 200 times per screen frame at 60 frames per second |
 | Limit | 100,000 moments. After that, every second moment of the older half is dropped |
 | Axes | Any quantity or time across; up to 8 quantities up. Each unit gets its own strip with its own scale. The strips lie above each other and share the axis across |
-| Zoom and pan | Wheel or pinch; drag; the buttons; the keys +, −, arrows and 0 for everything |
-| Cursor | Shows the values of all lines at one moment. It moves with the pointer or the arrow keys |
+| Zoom and pan | Wheel or pinch; drag; the buttons; the keys + and −, 0 for everything, and Shift with the arrows to move |
+| Cursor | Shows the values of all lines at one moment. It moves with the pointer, the arrow keys, or Page Up and Page Down for larger steps. The keys A and B set the marks |
 | Gradient | Of the straight line through the recorded points just before and after the cursor, 1% of the visible width apart |
-| Area | Between the line and zero, from mark A to mark B. Trapezium rule. Below zero counts as negative |
-| Best fit | Least squares for y = mx + c or y = mx, over the visible points of one line. Shows m and c with units, and R² |
+| Area | Between one chosen line and zero, from mark A to mark B. Trapezium rule. Below zero counts as negative |
+| Best fit | Least squares for y = mx + c or y = mx, over the visible points of one line. Shows m and c with units, and R², which compares the line with a level one through the mean |
 | Theory curve | A formula in x, in SI units |
 
 **Formulas** may contain numbers, `x` (or `t` if time is across), `+ − * / ^`, brackets, `pi`, `e` and the functions `sqrt sin cos tan asin acos atan exp ln log abs`. Angles are in radians, `log` is base 10. `2x` means `2*x`, and `-x^2` means `-(x^2)`. `×`, `·`, `÷`, `²`, `³`, `√` and `π` are understood.
@@ -136,7 +164,7 @@ reading = value × (1 + systematic + random × z), where z is a random number wi
 | Button | Switches a yes/no property over, or sets a property to a given value |
 | Part tray | A list of part types for one scene. While it exists, the library shows only these |
 | Full screen | Hides everything except the bench, its scenes, and larger run controls. Where the browser has no full-screen mode, as on iPhones, the app fills the window |
-| Export | PNG at twice the size, or SVG. Shows the whole scene as it is at this moment |
+| Export | PNG at twice the size, or SVG. Shows the whole scene as it is at this moment, in the light colours even if the screen is dark |
 
 ## Activities
 
@@ -167,7 +195,7 @@ An activity states its author, licence and syllabus sections. Its level is that 
 
 ## Keyboard
 
-Works when a part in the list of the bench has the focus. Tab moves between parts.
+Tab moves between the parts in the list of the bench. The part with the focus has a frame. The first six rows need the focus there. The others work everywhere except where something is typed or in the areas beside the bench.
 
 | Key | Effect |
 |---|---|
@@ -177,7 +205,7 @@ Works when a part in the list of the bench has the focus. Tab moves between part
 | Shift + Enter | Add to the selection or remove from it |
 | R, F | Turn by 90°, flip |
 | W | Go to the connections of the part. Each point has a list of everything it can be connected to |
-| Delete | Remove |
+| Delete, Backspace | Remove what is selected, parts or a wire |
 | Ctrl + A, C, X, V, D | Select all, copy, cut, paste, duplicate |
 | Ctrl + Z, Y | Undo, redo. Work everywhere |
 | Escape | Give up the present action, or select nothing |
@@ -188,4 +216,4 @@ Screen readers get the bench as a list. Each part says its name, what it is conn
 
 ## Sound
 
-Buzzers, bells and loudspeakers sound while the lab runs, louder with larger values. They also show waves whose size follows the loudness. Sound is off in labs opened from a link or embedded, until the user switches it on. Pitches are an illustration, except for a loudspeaker: it plays the frequency of its current, from 20 Hz to 5 kHz, as it is at normal speed.
+Buzzers, bells and loudspeakers sound while the lab runs, louder with larger values. They also show waves whose size follows the loudness. Sound is off in labs opened from a link or embedded, until the user switches it on. Pitches are an illustration, except for a loudspeaker: it plays the frequency of its current, from 20 Hz to 5 kHz, as it is at normal speed. When the lab runs faster than normal, loudspeakers are silent, because the recorded moments are too few to tell the pitch.

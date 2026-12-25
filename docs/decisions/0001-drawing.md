@@ -32,3 +32,16 @@ The difference comes from blending. A copy that starts on a whole pixel took abo
 
 - The slowed-down browser stands in for the reference laptop. **It has not been measured on a real one.** The release checklist requires that.
 - Parts that turn continuously, such as wheels in R2, use the slower method. Measure again then.
+
+## Addition in M2: paint once what stands still
+
+Names, values, connection points and wires made each picture twice as expensive as in M0, although hardly any of them change while a circuit runs. Now they are painted once, into two pictures: one below the moving dots, one above. For each frame, the app copies both and paints only what moves in between and on top. A full-size copy took about 0.2 ms.
+
+Parts that lie on top of something that moves are painted each time, so the order never changes. A test compares both ways for random scenes.
+
+| Work per frame, browser slowed down four times | Everything each time | Only what moves |
+|---|---|---|
+| 200 placeholder parts | 23 ms | 14 ms |
+| Circuit of 100 parts with coloured wires, dots and a graph | 43 ms | 23 ms |
+
+The second row also contains three smaller changes: rows of dots are copied as a whole, all wires of one colour are one line, and the graph is drawn at every third picture. While something is dragged, everything is painted each time.

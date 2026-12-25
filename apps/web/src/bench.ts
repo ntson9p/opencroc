@@ -61,6 +61,12 @@ export type Hover =
 
 const LESS_MOTION = "(prefers-reduced-motion: reduce)";
 
+/** Benches narrower than this, in pixels, are those of phones. */
+const NARROW = 600;
+
+/** Pixels that the zoom buttons take at the bottom. */
+const BUTTONS = 56;
+
 /** Draws the bench. Mouse, pen and touch are in `Pointers`, the keyboard in `PartList`. */
 export class Bench {
   readonly canvas: HTMLCanvasElement;
@@ -81,6 +87,8 @@ export class Bench {
   #theme: Theme;
   #still = matchMedia(LESS_MOTION).matches;
   #view: View = { x: 0, y: 0, scale: 1 };
+  /** The view that shows everything, for as long as the user has not chosen another. */
+  #fitted: View | undefined;
   #size: Size = { width: 0, height: 0 };
   #pixelRatio = 1;
   /** The scene as it is, and as it would be if the user let go now. */
@@ -266,7 +274,14 @@ export class Bench {
   }
 
   get middle(): Point {
-    return toBench(this.#view, [this.#size.width / 2, this.#size.height / 2]);
+    const { width, height } = this.#room;
+    return toBench(this.#view, [width / 2, height / 2]);
+  }
+
+  /** The bench without the zoom buttons, which cover much of it on phones. */
+  get #room(): Size {
+    const { width, height } = this.#size;
+    return { width, height: width < NARROW && height > 4 * BUTTONS ? height - BUTTONS : height };
   }
 
   // ---- What the rest of the app can ask for ----
@@ -292,11 +307,13 @@ export class Bench {
   }
 
   zoomBy(factor: number): void {
-    this.view = zoom(this.#view, factor, [this.#size.width / 2, this.#size.height / 2]);
+    const { width, height } = this.#room;
+    this.view = zoom(this.#view, factor, [width / 2, height / 2]);
   }
 
   fitAll(): void {
-    this.view = fit(boundsOf(this.drawing), this.#size);
+    this.view = fit(boundsOf(this.drawing), this.#room);
+    this.#fitted = this.#view;
   }
 
   /** Gives up whatever the pointer has begun. Returns whether there was anything. */
@@ -464,7 +481,9 @@ export class Bench {
     this.canvas.width = Math.round(width * this.#pixelRatio);
     this.canvas.height = Math.round(height * this.#pixelRatio);
     if (before.width === 0) this.#changed();
-    // What was in the middle stays there.
+    // Everything stays in sight, also when a graph opens below.
+    else if (this.#view === this.#fitted) this.fitAll();
+    // Otherwise, what was in the middle stays there.
     else if (width !== before.width || height !== before.height) {
       const { x, y, scale } = this.#view;
       this.view = {

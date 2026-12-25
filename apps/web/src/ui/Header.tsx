@@ -37,7 +37,7 @@ export function Header({
         <Button icon="print" label="export.print" wide onClick={() => onExport("print")} />
         <Button icon="settings" label="settings.title" wide onClick={() => onWindow("settings")} />
       </Menu>
-      <h1>{brand.name}</h1>
+      <h1 className="phone-hidden">{brand.name}</h1>
       <TitleField />
       <SavedState />
       <Button icon="share" label="file.share" wide onClick={() => onWindow("share")} />

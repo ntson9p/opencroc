@@ -8,6 +8,7 @@ import {
   expect,
   onScreen,
   openFile,
+  openLabIn,
   partsOn,
   reading,
   saveLab,
@@ -32,8 +33,12 @@ const labWith = (props: object, more: object[] = []) => ({
     },
   ],
 });
-const open = (page: Page, lab: object) =>
-  openFile(page, "test.lab.json", Buffer.from(JSON.stringify(lab)));
+let opened = 0;
+/** Each lab gets its own title, so the test goes on when it has really been opened. */
+const open = (page: Page, lab: object) => {
+  opened += 1;
+  return openLabIn(page, { ...lab, title: { en: `Lab ${opened}` } });
+};
 const positions = async (page: Page) =>
   (await saveLab(page)).file.lab.scenes.map(({ parts }) => parts.map(({ at }) => at));
 const displacement = (page: Page) => reading(page, "Displacement");
