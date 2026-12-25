@@ -127,8 +127,9 @@ for (const [width, height] of [
       await page.mouse.up();
       await expect(page.locator(".bench-bar")).toHaveCount(0);
       // Small screens have less than one pixel for each step of the slider.
-      const text = (await slider.textContent()) ?? "";
-      expect(Number(/= ([\d.]+)\sV/.exec(text)?.[1]), text).toBeCloseTo(Number(volts), 0);
+      const shown = async () =>
+        Number(/= ([\d.]+)\sV/.exec((await slider.textContent()) ?? "")?.[1]);
+      await expect.poll(shown).toBeCloseTo(Number(volts), 0);
       // "Saving …" must not move what somebody is about to touch.
       expect(await placeOf(page, ".bench")).toEqual(bench);
     }

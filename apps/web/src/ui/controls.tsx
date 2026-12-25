@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -60,12 +61,18 @@ export function Dialog({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useId();
-  useEffect(() => {
-    const before = document.activeElement;
-    dialog.current?.showModal();
+  useLayoutEffect(() => {
+    const window = dialog.current;
+    window?.showModal();
     return () => {
-      // Browsers only do so if the window was closed before it disappeared.
-      if (before instanceof HTMLElement && before.isConnected) before.focus();
+      // Closing gives the focus back. If somebody has closed it already, the focus may have
+      // moved on since then, and must stay there.
+      if (!window?.open) return;
+      window.addEventListener("close", (event) => event.stopImmediatePropagation(), {
+        capture: true,
+        once: true,
+      });
+      window.close();
     };
   }, []);
   return (

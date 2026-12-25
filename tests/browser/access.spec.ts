@@ -211,6 +211,33 @@ test("WB-70: the focus never gets lost", async ({ page }) => {
   await expect(page.locator(".middle :focus")).toHaveCount(1);
 });
 
+test("WB-70: a window gives the focus back, but never takes it away later", async ({ page }) => {
+  await page.goto("/");
+  await openLabIn(page, full);
+  const menu = page.getByRole("button", { name: "Menu", exact: true });
+  await choose(page, "Settings");
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  // Choosing a lab closes the window without anybody closing it.
+  const title = page.getByLabel("Lab title");
+  const before = await title.inputValue();
+  await choose(page, "Examples");
+  await page.getByRole("dialog").getByRole("listitem").first().getByRole("button").click();
+  await expect(title).not.toHaveValue(before);
+  await expect(menu).toBeFocused();
+
+  // Somebody is faster than the window.
+  await choose(page, "Settings");
+  await title.evaluate((field) => {
+    const buttons = document.querySelectorAll<HTMLElement>("dialog button");
+    [...buttons].find(({ textContent }) => textContent?.includes("Close"))?.click();
+    if (field instanceof HTMLElement) field.focus();
+  });
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await page.waitForTimeout(200);
+  await expect(title).toBeFocused();
+});
+
 test("WB-74: main buttons can be read in forced colours", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "Safari has no such mode");
   for (const colorScheme of ["light", "dark"] as const) {
