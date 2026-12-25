@@ -329,13 +329,21 @@ test("whoever begins to work before a lab is restored keeps that work", async ({
   const copied = await page.evaluate(() => ({ ...sessionStorage }));
   // A tab that was duplicated: the lab is still open in the first one.
   const second = await context.newPage();
-  await second.addInitScript((copied) => Object.assign(sessionStorage, copied), copied);
+  await second.addInitScript((copied) => {
+    Object.assign(sessionStorage, copied);
+    // Restoring waits for this lock, here until the work has begun, however slow that is.
+    const { locks } = navigator;
+    const request = locks.request.bind(locks) as (...all: unknown[]) => Promise<unknown>;
+    const begun = new Promise((resolve) => addEventListener("begun", resolve, { once: true }));
+    locks.request = (...all: unknown[]) => begun.then(() => request(...all));
+  }, copied);
   await second.goto("/");
   await addPart(second, "Buzzer");
-  await second.waitForTimeout(1500);
+  await second.evaluate(() => dispatchEvent(new Event("begun")));
+  // Nothing is saved before the lab has been restored, or not.
+  await saved(second);
   await expect(partsOn(second)).toHaveCount(1);
   await expect(partsOn(second, /^Buzzer/)).toHaveCount(1);
-  await saved(second);
 });
 
 test("what is being typed is stored when the page is hidden", async ({ page, context }) => {
