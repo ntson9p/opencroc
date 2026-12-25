@@ -122,7 +122,8 @@ function SelectionBar({ onEdit }: { onEdit: () => void }) {
                 label="properties.flip"
                 onClick={() => workbench.run(flip(scene, selection))}
               />
-              <Button icon="copy" label="edit.duplicate" onClick={() => workbench.duplicate()} />
+              <Button icon="twice" label="edit.duplicate" onClick={() => workbench.duplicate()} />
+              <Button icon="copy" label="edit.copy" onClick={() => workbench.copy()} />
             </>
           )}
           {selection.size > 1 &&

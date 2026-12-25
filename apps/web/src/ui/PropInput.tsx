@@ -63,19 +63,23 @@ export function ReferenceChoice({
   value,
   extra = [],
   disabled = false,
+  scene: wanted,
   onChange,
 }: {
   label: string;
   kind: "quantity" | "property";
   value: string;
+  /** Another scene than the one on the bench. */
+  scene?: Scene;
   /** Further choices, such as "time". */
   extra?: readonly { readonly value: string; readonly text: string }[];
   disabled?: boolean;
   onChange: (value: string) => void;
 }) {
   const { workbench } = useTools();
-  const { scene } = useWorkbench();
-  const words = useWords();
+  const present = useWorkbench().scene;
+  const scene = wanted ?? present;
+  const words = useWords(scene);
   const all = referencesIn(scene, workbench.parts, words, kind);
   const groups = new Map<string, typeof all>();
   for (const one of all) groups.set(one.group, [...(groups.get(one.group) ?? []), one]);

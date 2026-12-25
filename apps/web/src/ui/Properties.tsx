@@ -5,6 +5,7 @@ import {
   type Part,
   type PartDefinition,
   portsOf,
+  type Setting,
   settingOf,
   settingsOf,
   splitEnd,
@@ -14,8 +15,10 @@ import { useId, useState } from "react";
 import brand from "../../../../brand.json" with { type: "json" };
 import { useNumbers, useTools, useWords, useWorkbench } from "../hooks.ts";
 import { type TextKey, useTranslator } from "../i18n.ts";
+import { graphOf } from "../logic/displays.ts";
 import { reachedFrom, removeWire } from "../logic/wiring.ts";
 import { Button, Check, Choice, TextField } from "./controls.tsx";
+import { Icon } from "./icons.tsx";
 import { NumberInput, PropInput } from "./PropInput.tsx";
 
 /** The selected part, or the scene and the lab if nothing is selected. */
@@ -105,7 +108,7 @@ function ReadingRow({
 }) {
   const translator = useTranslator();
   const { workbench } = useTools();
-  const { lab } = useWorkbench();
+  const { scene, lab } = useWorkbench();
   const words = useWords();
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -133,6 +136,15 @@ function ReadingRow({
           onClick={() => setOpen(!open)}
         >
           {about?.grade === "trendOnly" ? "≈" : "✓"}
+        </button>
+        <button
+          type="button"
+          className="about"
+          title={translator.text("graph.show")}
+          aria-label={translator.text("graph.showOf", { quantity: translator.local(label) })}
+          onClick={() => workbench.run([graphOf(scene, quantity)])}
+        >
+          <Icon name="graph" />
         </button>
       </dd>
       {open && (
@@ -257,53 +269,61 @@ function SceneProperties() {
   const disabled = workbench.access === "view";
   const set = (name: string, value: Value) =>
     workbench.run([{ command: "setScene", scene: scene.id, settings: { [name]: value } }]);
+  const all = Object.entries(settingsOf(scene.subject));
+  // Few people need the numbers and switches.
+  const isChoice = ([, { prop }]: [string, Setting]) => prop.kind === "choice";
+  const field = ([name, { prop }]: [string, Setting]) => {
+    const label = translator.local(prop.name);
+    const value = settingOf(scene, name, lab.level) ?? prop.default;
+    switch (prop.kind) {
+      case "number":
+        return (
+          <NumberInput
+            key={name}
+            label={label}
+            prop={prop}
+            value={value}
+            disabled={disabled}
+            onChange={(next) => set(name, next)}
+          />
+        );
+      case "flag":
+        return (
+          <Check
+            key={name}
+            label={label}
+            checked={value === true}
+            disabled={disabled}
+            onChange={(next) => set(name, next)}
+          />
+        );
+      case "choice":
+        return (
+          <Choice
+            key={name}
+            label={label}
+            value={String(value)}
+            disabled={disabled}
+            options={Object.entries(prop.choices).map(([choice, text]) => ({
+              value: choice,
+              text: translator.local(text),
+            }))}
+            onChange={(next) => set(name, next)}
+          />
+        );
+      default:
+        return null;
+    }
+  };
   return (
     <>
       <p>{translator.text("properties.none")}</p>
       <h3>{translator.text("properties.scene")}</h3>
-      {Object.entries(settingsOf(scene.subject)).map(([name, { prop }]) => {
-        const label = translator.local(prop.name);
-        const value = settingOf(scene, name, lab.level) ?? prop.default;
-        switch (prop.kind) {
-          case "number":
-            return (
-              <NumberInput
-                key={name}
-                label={label}
-                prop={prop}
-                value={value}
-                disabled={disabled}
-                onChange={(next) => set(name, next)}
-              />
-            );
-          case "flag":
-            return (
-              <Check
-                key={name}
-                label={label}
-                checked={value === true}
-                disabled={disabled}
-                onChange={(next) => set(name, next)}
-              />
-            );
-          case "choice":
-            return (
-              <Choice
-                key={name}
-                label={label}
-                value={String(value)}
-                disabled={disabled}
-                options={Object.entries(prop.choices).map(([choice, text]) => ({
-                  value: choice,
-                  text: translator.local(text),
-                }))}
-                onChange={(next) => set(name, next)}
-              />
-            );
-          default:
-            return null;
-        }
-      })}
+      {all.filter(isChoice).map(field)}
+      <details>
+        <summary>{translator.text("properties.more")}</summary>
+        {all.filter((one) => !isChoice(one)).map(field)}
+      </details>
       <h3>{translator.text("properties.lab")}</h3>
       <Choice
         label={translator.text("lab.level")}

@@ -3,9 +3,10 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path/posix";
 import {
-  circuitParts,
   LAB_ERROR_CODES,
   type LocalText,
+  type PropDefinition,
+  settingsOf,
   standardParts,
 } from "../packages/model/src/index.ts";
 
@@ -114,8 +115,18 @@ function checkTranslations(): void {
   for (const key of errors) {
     if (english[key] === undefined) problems.push(`The error "${key}" has no text.`);
   }
+  // Such as `level.${lab.level}` or "method.".
+  const beginnings = source.flatMap((text) =>
+    [...text.matchAll(/`([a-z][\w.]*\.)\$\{[^`]*`|"([a-z]+\.)"/gi)].map(
+      ([, template, plain]) => template ?? plain ?? "",
+    ),
+  );
   for (const key of Object.keys(english)) {
-    if (!errors.has(key) && !source.some((text) => text.includes(`"${key}"`))) {
+    const used =
+      errors.has(key) ||
+      source.some((text) => text.includes(`"${key}"`)) ||
+      beginnings.some((beginning) => key.startsWith(beginning));
+    if (!used) {
       problems.push(`The text "${key}" is not used.`);
     }
   }
@@ -125,21 +136,54 @@ function checkTranslations(): void {
       if (!text[language]?.trim()) problems.push(`${where} has no name in "${language}".`);
     }
   };
-  const parts = [...standardParts.all, ...circuitParts.all];
-  for (const { type, name, props, quantities } of parts) {
+  const completeProp = (prop: PropDefinition, where: string) => {
+    complete(prop.name, where);
+    if (prop.kind !== "choice") return;
+    for (const [choice, text] of Object.entries(prop.choices)) complete(text, `${where} ${choice}`);
+  };
+  const parts = standardParts.all;
+  for (const { type, name, group, words, props, quantities } of parts) {
     complete(name, type);
-    for (const [key, prop] of Object.entries(props)) {
-      complete(prop.name, `${type} ${key}`);
-      if (prop.kind !== "choice") continue;
-      for (const [choice, text] of Object.entries(prop.choices))
-        complete(text, `${type} ${choice}`);
+    for (const language of languages) {
+      // The search finds parts by these. An empty list would be a forgotten translation.
+      if (group && !words?.[language]?.length)
+        problems.push(`${type} has no words in "${language}".`);
     }
+    for (const [key, prop] of Object.entries(props)) completeProp(prop, `${type} ${key}`);
     for (const [key, quantity] of Object.entries(quantities)) {
       complete(quantity.name, `${type} ${key}`);
     }
   }
+  for (const [name, { prop }] of Object.entries(settingsOf("circuit"))) {
+    completeProp(prop, `The setting ${name}`);
+  }
+  for (const [port, text] of Object.entries(json("data/ports.json"))) {
+    complete(text as LocalText, `The connection point ${port}`);
+  }
   const folder = files.filter((file) => file.startsWith("data/parts/"));
   if (folder.length !== parts.length) problems.push("A part in data/ is not registered.");
+}
+
+/** Requirements that are finished later in the same release, and where that is written. */
+const LATER: Readonly<Record<string, string>> = {
+  "WB-54": "needed for R1, not for M2 (docs/spec/13-delivery.md)",
+};
+
+/** Every requirement of the first release has a test that names it. */
+function checkRequirements(): void {
+  const wanted = ["03-workbench.md", "04-circuits.md"].flatMap((name) =>
+    [...read(`docs/spec/${name}`).matchAll(/^\| ((?:WB|CIR)-\d+) \|(.*)$/gm)]
+      .filter(([, , text = ""]) => !/\bR[2-9]\b/.test(text))
+      .map(([, id = ""]) => id),
+  );
+  const titles = files
+    .filter((file) => /\.(test|spec)\.ts$|^crates\/.*tests.*\.rs$/.test(file))
+    .map(read)
+    .join("\n");
+  const named = new Set([...titles.matchAll(/\b(?:WB|CIR)-\d+\b/g)].map(String));
+  for (const id of wanted) {
+    if (!named.has(id) && !Object.hasOwn(LATER, id)) problems.push(`No test names ${id}.`);
+  }
 }
 
 /**
@@ -168,6 +212,7 @@ checkLicences();
 checkDependencies();
 checkName();
 checkTranslations();
+checkRequirements();
 if (process.env.BASE) checkReferences(process.env.BASE);
 
 for (const problem of problems) process.stdout.write(`- ${problem}\n`);

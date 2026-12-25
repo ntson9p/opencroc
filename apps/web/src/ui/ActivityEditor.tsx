@@ -1,0 +1,465 @@
+import {
+  type Activity,
+  type Check as ActivityCheck,
+  LIMITS,
+  parseQuantity,
+  portsOf,
+  problemWith,
+  type Scene,
+  type Step,
+  splitEnd,
+} from "@lab/model";
+import { useState } from "react";
+import { chooseImage } from "../files.ts";
+import { useTools, useWords, useWorkbench } from "../hooks.ts";
+import { useTranslator } from "../i18n.ts";
+import {
+  around,
+  insertStep,
+  moveStep,
+  newActivity,
+  newCheck,
+  removeStep,
+  setField,
+  setText,
+  withStep,
+} from "../logic/activities.ts";
+import { Button, Check, Choice, Dialog, Field, Menu, TextField, useDraft } from "./controls.tsx";
+import { ReferenceChoice, referencesIn } from "./PropInput.tsx";
+import { sceneName } from "./SceneTabs.tsx";
+
+/** Writes a guided activity: its steps, and what must be true at the end of each. */
+export function ActivityEditor({ onClose }: { onClose: () => void }) {
+  const translator = useTranslator();
+  const { workbench } = useTools();
+  const { activity } = useWorkbench().lab;
+  const [chosen, setChosen] = useState(workbench.getProgress().step);
+  const set = (next: Activity | null) => workbench.run([{ command: "setLab", activity: next }]);
+  const { steps = [] } = activity ?? {};
+  const at = Math.min(chosen, steps.length - 1);
+  const step = steps[at];
+  return (
+    <Dialog title={translator.text("activity.title")} onClose={onClose} large>
+      {!activity || !step ? (
+        <>
+          <p>{translator.text("activity.none")}</p>
+          <Button icon="add" label="activity.create" wide onClick={() => set(newActivity())} />
+        </>
+      ) : (
+        <>
+          <div className="row">
+            {steps.map((_, index) => (
+              <button
+                // biome-ignore lint/suspicious/noArrayIndexKey: steps have no other name than their number
+                key={index}
+                type="button"
+                className="tab"
+                aria-current={index === at}
+                onClick={() => setChosen(index)}
+              >
+                {translator.text("activity.step", { number: String(index + 1) })}
+              </button>
+            ))}
+            <Button
+              icon="add"
+              label="activity.addStep"
+              disabled={steps.length >= LIMITS.steps}
+              onClick={() => {
+                if (set(insertStep(activity, at))) setChosen(at + 1);
+              }}
+            />
+          </div>
+          <StepEditor key={at} step={step} onChange={(next) => set(withStep(activity, at, next))} />
+          <div className="row">
+            <Button
+              icon="left"
+              label="activity.earlier"
+              disabled={at === 0}
+              onClick={() => {
+                if (set(moveStep(activity, at, -1))) setChosen(at - 1);
+              }}
+            />
+            <Button
+              icon="right"
+              label="activity.later"
+              disabled={at === steps.length - 1}
+              onClick={() => {
+                if (set(moveStep(activity, at, 1))) setChosen(at + 1);
+              }}
+            />
+            <Button
+              icon="delete"
+              label="activity.removeStep"
+              wide
+              disabled={steps.length === 1}
+              onClick={() => set(removeStep(activity, at))}
+            />
+          </div>
+          <h3>{translator.text("activity.about")}</h3>
+          <div className="columns">
+            <TextField
+              label={translator.text("activity.author")}
+              value={activity.author ?? ""}
+              onCommit={(text) =>
+                set(setField(activity, "author", text.trim().slice(0, 200) || undefined))
+              }
+            />
+            <TextField
+              label={translator.text("activity.licence")}
+              value={activity.licence ?? ""}
+              onCommit={(text) =>
+                set(setField(activity, "licence", text.trim().slice(0, 200) || undefined))
+              }
+            />
+            <TextField
+              label={translator.text("activity.syllabus")}
+              value={activity.syllabus?.join("\n") ?? ""}
+              lines
+              onCommit={(text) => {
+                const list = text
+                  .split("\n")
+                  .map((line) => line.trim().slice(0, 200))
+                  .filter(Boolean)
+                  .slice(0, 50);
+                return set(setField(activity, "syllabus", list.length > 0 ? list : undefined));
+              }}
+            />
+          </div>
+        </>
+      )}
+      <form method="dialog" className="row end">
+        {activity && (
+          <Button icon="delete" label="activity.remove" wide onClick={() => set(null)} />
+        )}
+        <button type="submit" className="button main">
+          {translator.text("dialog.done")}
+        </button>
+      </form>
+    </Dialog>
+  );
+}
+
+function StepEditor({ step, onChange }: { step: Step; onChange: (step: Step) => boolean }) {
+  const translator = useTranslator();
+  const { workbench, pictures } = useTools();
+  const { lab } = useWorkbench();
+  const { language } = translator;
+  const { text, hint, image, imageText, checks = [] } = step;
+  const scene = sceneOf(lab.scenes, step, workbench.getState().scene);
+  const words = useWords(scene);
+  const setChecks = (next: readonly ActivityCheck[]) =>
+    onChange(setField(step, "checks", next.length > 0 ? next : undefined));
+
+  const known = scene.parts.filter(({ type }) => workbench.parts.find(type)?.group !== undefined);
+  const first = {
+    quantity: referencesIn(scene, workbench.parts, words, "quantity")[0]?.value,
+    property: referencesIn(scene, workbench.parts, words, "property")[0]?.value,
+    ends: endsIn(scene, workbench.parts),
+    part: known[0]?.type,
+  };
+  const addImage = async () => {
+    try {
+      const chosen = await chooseImage();
+      if (chosen) onChange({ ...step, image: workbench.addImage(chosen.data, chosen.kind) });
+    } catch (error) {
+      workbench.report(error);
+    }
+  };
+  return (
+    <div className="fields">
+      <TextField
+        label={translator.text("activity.text")}
+        value={text[language] ?? translator.local(text)}
+        lines
+        onCommit={(typed) => onChange({ ...step, text: setText(text, language, typed) ?? {} })}
+      />
+      <TextField
+        label={translator.text("activity.hintText")}
+        value={hint ? translator.local(hint) : ""}
+        lines
+        onCommit={(typed) => onChange(setField(step, "hint", setText(hint, language, typed)))}
+      />
+      {lab.scenes.length > 1 && (
+        <Choice
+          label={translator.text("activity.scene")}
+          value={step.scene ?? ""}
+          options={[
+            { value: "", text: translator.text("activity.sameScene") },
+            ...lab.scenes.map((one) => ({
+              value: one.id,
+              text: sceneName(translator, lab.scenes, one),
+            })),
+          ]}
+          onChange={(id) => onChange(setField(step, "scene", id === "" ? undefined : id))}
+        />
+      )}
+      {image === undefined ? (
+        <div>
+          <Button icon="open" label="image.choose" wide onClick={() => void addImage()} />
+        </div>
+      ) : (
+        <div className="step-image">
+          <img src={pictures.address(image)} alt="" />
+          <TextField
+            label={translator.text("properties.description")}
+            value={imageText ? translator.local(imageText) : ""}
+            onCommit={(typed) =>
+              onChange(setField(step, "imageText", setText(imageText, language, typed)))
+            }
+          />
+          <Button
+            icon="delete"
+            label="activity.removeImage"
+            onClick={() =>
+              onChange(setField(setField(step, "image", undefined), "imageText", undefined))
+            }
+          />
+        </div>
+      )}
+      <h3>{translator.text("activity.checks")}</h3>
+      <p>{translator.text("activity.checksHelp")}</p>
+      {checks.map((check, index) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: checks have no other name than their place
+        <div key={index} className="check-editor">
+          <CheckEditor
+            check={check}
+            scene={scene}
+            ends={first.ends}
+            onChange={(next) => setChecks(checks.map((one, at) => (at === index ? next : one)))}
+          />
+          <Button
+            icon="delete"
+            label="activity.removeCheck"
+            onClick={() => setChecks(checks.filter((_, at) => at !== index))}
+          />
+        </div>
+      ))}
+      {checks.length < 10 && (
+        <Menu icon="add" label="activity.addCheck" wide>
+          {(["value", "connected", "property", "parts"] as const).map((type) => {
+            const check = newCheck(type, first);
+            return (
+              <button
+                key={type}
+                type="button"
+                className="button"
+                disabled={!check}
+                onClick={() => check && setChecks([...checks, check])}
+              >
+                {translator.text(`check.${type}`)}
+              </button>
+            );
+          })}
+        </Menu>
+      )}
+    </div>
+  );
+}
+
+/** The scene that is on the bench during this step. */
+function sceneOf(scenes: readonly Scene[], step: Step, present: Scene): Scene {
+  return scenes.find(({ id }) => id === step.scene) ?? present;
+}
+
+function endsIn(
+  scene: Scene,
+  parts: ReturnType<typeof useTools>["workbench"]["parts"],
+): readonly string[] {
+  return scene.parts.flatMap((part) => {
+    const definition = parts.find(part.type);
+    if (!definition?.group) return [];
+    return portsOf(part, definition, scene).map((name) => `${part.id}.${name}`);
+  });
+}
+
+function CheckEditor({
+  check,
+  scene,
+  ends,
+  onChange,
+}: {
+  check: ActivityCheck;
+  scene: Scene;
+  ends: readonly string[];
+  onChange: (check: ActivityCheck) => boolean;
+}) {
+  const translator = useTranslator();
+  const { workbench } = useTools();
+  const words = useWords(scene);
+  switch (check.type) {
+    case "value": {
+      const { quantity = "", min, max } = check;
+      const unit = words.unit(quantity);
+      const measured = workbench.measure(quantity)?.value;
+      // At least one limit is needed.
+      const setLimit = (name: "min" | "max") => (value: number | undefined) =>
+        (value !== undefined || (name === "min" ? max : min) !== undefined) &&
+        onChange(setField(check, name, value));
+      return (
+        <div className="columns">
+          <ReferenceChoice
+            label={translator.text("check.value")}
+            kind="quantity"
+            scene={scene}
+            value={quantity}
+            onChange={(next) => onChange({ type: "value", quantity: next, min: 0 })}
+          />
+          <Limit
+            label={translator.text("check.atLeast")}
+            value={min}
+            unit={unit}
+            onChange={setLimit("min")}
+          />
+          <Limit
+            label={translator.text("check.atMost")}
+            value={max}
+            unit={unit}
+            onChange={setLimit("max")}
+          />
+          {measured !== undefined && (
+            <button
+              type="button"
+              className="button outlined"
+              onClick={() => onChange({ ...check, ...around(measured, 0.05) })}
+            >
+              {translator.text("check.asNow", {
+                value: translator.quantity(measured, unit, "standard"),
+              })}
+            </button>
+          )}
+        </div>
+      );
+    }
+    case "connected":
+      return (
+        <div className="columns">
+          {(["from", "to"] as const).map((name) => (
+            <Choice
+              key={name}
+              label={translator.text(name === "from" ? "check.connected" : "check.with")}
+              value={check[name] ?? ""}
+              options={ends.map((end) => ({ value: end, text: words.end(end) }))}
+              onChange={(end) => onChange({ ...check, [name]: end })}
+            />
+          ))}
+        </div>
+      );
+    case "property": {
+      const { property = "", value } = check;
+      const [id, name] = splitEnd(property);
+      const part = scene.parts.find((one) => one.id === id);
+      const prop = part && workbench.parts.find(part.type)?.props[name];
+      return (
+        <div className="columns">
+          <ReferenceChoice
+            label={translator.text("check.property")}
+            kind="property"
+            scene={scene}
+            value={property}
+            onChange={(next) => {
+              const [owner, key] = splitEnd(next);
+              const target = scene.parts.find((one) => one.id === owner);
+              const start = target && workbench.parts.find(target.type)?.props[key]?.default;
+              onChange({ type: "property", property: next, value: start ?? 0 });
+            }}
+          />
+          {prop?.kind === "flag" && (
+            <Check
+              label={translator.text("value.yes")}
+              checked={value === true}
+              onChange={(next) => onChange({ ...check, value: next })}
+            />
+          )}
+          {prop?.kind === "number" && (
+            <Limit
+              label={translator.text("check.equals")}
+              value={typeof value === "number" ? value : undefined}
+              unit={prop.unit}
+              onChange={(next) =>
+                next !== undefined &&
+                problemWith(prop, next) === undefined &&
+                onChange({ ...check, value: next })
+              }
+            />
+          )}
+          {prop?.kind === "choice" && (
+            <Choice
+              label={translator.text("check.equals")}
+              value={String(value)}
+              options={Object.entries(prop.choices).map(([key, text]) => ({
+                value: key,
+                text: translator.local(text),
+              }))}
+              onChange={(next) => onChange({ ...check, value: next })}
+            />
+          )}
+        </div>
+      );
+    }
+    case "parts":
+      return (
+        <div className="columns">
+          <Choice
+            label={translator.text("check.parts")}
+            value={workbench.parts.find(check.part ?? "")?.type ?? ""}
+            options={workbench.parts.all
+              .filter(
+                ({ group, subject }) =>
+                  group && (subject === scene.subject || subject === "common"),
+              )
+              .map(({ type, name }) => ({ value: type, text: translator.local(name) }))}
+            onChange={(part) => onChange({ ...check, part })}
+          />
+          <Limit
+            label={translator.text("check.atLeast")}
+            value={check.count ?? 1}
+            unit=""
+            onChange={(count) =>
+              count !== undefined &&
+              Number.isInteger(count) &&
+              count >= 1 &&
+              onChange({ ...check, count })
+            }
+          />
+        </div>
+      );
+    default:
+      return <p>{translator.text("check.unknown")}</p>;
+  }
+}
+
+/** A number that may be left out. */
+function Limit({
+  label,
+  value,
+  unit,
+  onChange,
+}: {
+  label: string;
+  value: number | undefined;
+  unit: string;
+  onChange: (value: number | undefined) => boolean;
+}) {
+  const translator = useTranslator();
+  const { refused, input } = useDraft(
+    value === undefined ? "" : translator.exact(value, unit),
+    (text) => {
+      if (text.trim() === "") return onChange(undefined);
+      const next = parseQuantity(text, unit);
+      return next !== undefined && onChange(next);
+    },
+  );
+  return (
+    <Field label={label} problem={refused && translator.text("check.wrong")}>
+      {(id, describedBy) => (
+        <input
+          id={id}
+          autoComplete="off"
+          aria-invalid={refused}
+          aria-describedby={describedBy}
+          {...input}
+        />
+      )}
+    </Field>
+  );
+}

@@ -1,0 +1,175 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Voltage and current in a resistor",
+    "vi": "Hiệu điện thế và cường độ dòng điện qua điện trở"
+  },
+  "level": "standard",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0625: 4.2.4"],
+    "steps": [
+      {
+        "text": {
+          "en": "The voltmeter measures the voltage across the resistor, the ammeter the current through it. Press “Run”, and set the supply to 2 V with the slider.",
+          "vi": "Vôn kế đo hiệu điện thế giữa hai đầu điện trở, ampe kế đo cường độ dòng điện chạy qua nó. Bấm “Chạy” rồi dùng thanh trượt để đặt nguồn ở 2 V."
+        },
+        "hint": {
+          "en": "You can also click the voltage beside the supply and type a value.",
+          "vi": "Em cũng có thể bấm vào giá trị hiệu điện thế bên cạnh nguồn và gõ một số."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "min": 1.9,
+            "max": 2.1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Open “Table 1” below the bench and press “Record a row”. Then do the same at 4 V, 6 V, 8 V and 10 V.",
+          "vi": "Mở “Bảng 1” phía dưới bàn và bấm “Ghi một hàng”. Sau đó làm tương tự với 4 V, 6 V, 8 V và 10 V."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "min": 9.9,
+            "max": 10.1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Look at the last column of the table. What do you notice?\n\nThen open “Graph 1”. The points lie on a straight line through the origin: the current is proportional to the voltage. The gradient m of the line is 1/R. Calculate R from it, and compare it with the value beside the resistor.",
+          "vi": "Hãy nhìn cột cuối của bảng. Em nhận thấy điều gì?\n\nSau đó mở “Đồ thị 1”. Các điểm nằm trên một đường thẳng đi qua gốc toạ độ: cường độ dòng điện tỉ lệ thuận với hiệu điện thế. Độ dốc m của đường thẳng là 1/R. Hãy tính R từ đó và so sánh với giá trị ghi bên cạnh điện trở."
+        },
+        "hint": {
+          "en": "R = 1/m. If m is given in mA/V, divide 1000 by it.",
+          "vi": "R = 1/m. Nếu m tính bằng mA/V, hãy lấy 1000 chia cho m."
+        }
+      },
+      {
+        "text": {
+          "en": "How large will the current be at 6 V if the resistance is twice as large? Write down your answer first. Then change the resistor to 240 Ω, set the supply to 6 V, and measure.",
+          "vi": "Nếu điện trở lớn gấp đôi thì cường độ dòng điện ở 6 V bằng bao nhiêu? Hãy viết câu trả lời trước. Sau đó đổi điện trở thành 240 Ω, đặt nguồn ở 6 V và đo."
+        },
+        "hint": {
+          "en": "I = U/R",
+          "vi": "I = U/R"
+        },
+        "checks": [
+          {
+            "type": "property",
+            "property": "resistor1.resistance",
+            "value": 240
+          },
+          {
+            "type": "value",
+            "quantity": "ammeter1.current",
+            "min": 0.0245,
+            "max": 0.0255
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "At a constant temperature, the resistance of this part does not depend on the voltage. Such parts obey Ohm's law.\n\nReplace the resistor with a filament lamp and record a few rows. Is its resistance constant too? What could be the reason?",
+          "vi": "Ở nhiệt độ không đổi, điện trở của linh kiện này không phụ thuộc vào hiệu điện thế. Những linh kiện như vậy tuân theo định luật Ohm.\n\nHãy thay điện trở bằng bóng đèn sợi đốt và ghi vài hàng. Điện trở của nó có không đổi không? Nguyên nhân có thể là gì?"
+        }
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "parts": [
+        {
+          "id": "dcSupply1",
+          "type": "circuit.dcSupply",
+          "at": [0, 50],
+          "props": {
+            "voltage": 0
+          }
+        },
+        {
+          "id": "ammeter1",
+          "type": "circuit.ammeter",
+          "at": [-50, -20],
+          "props": {}
+        },
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [40, -20],
+          "props": {
+            "resistance": 120
+          }
+        },
+        {
+          "id": "voltmeter1",
+          "type": "circuit.voltmeter",
+          "at": [40, -70],
+          "props": {}
+        },
+        {
+          "id": "slider1",
+          "type": "common.slider",
+          "at": [0, 90],
+          "props": {
+            "target": "dcSupply1.voltage",
+            "min": 0,
+            "max": 12
+          }
+        }
+      ],
+      "connections": [
+        ["dcSupply1.plus", "ammeter1.a"],
+        ["ammeter1.b", "resistor1.a"],
+        ["resistor1.b", "dcSupply1.minus"],
+        ["voltmeter1.a", "resistor1.a"],
+        ["voltmeter1.b", "resistor1.b"]
+      ],
+      "displays": [
+        {
+          "id": "table1",
+          "type": "table",
+          "columns": [
+            {
+              "id": "c1",
+              "from": "voltmeter1.voltage"
+            },
+            {
+              "id": "c2",
+              "from": "ammeter1.current"
+            },
+            {
+              "id": "c3",
+              "formula": "c1/c2",
+              "unit": "Ω",
+              "name": {
+                "en": "Voltage / current",
+                "vi": "Hiệu điện thế / cường độ"
+              }
+            }
+          ],
+          "rows": []
+        },
+        {
+          "id": "graph1",
+          "type": "graph",
+          "x": "table1.c1",
+          "y": ["table1.c2"],
+          "fit": "proportional"
+        }
+      ]
+    }
+  ]
+}

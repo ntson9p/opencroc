@@ -31,6 +31,7 @@ import { type Clip, copy, type Plan, paste } from "./logic/building.ts";
 import { NoticeBoard } from "./logic/notices.ts";
 import { mayOperate, operationOf } from "./logic/operating.ts";
 import { type Measurement, measurable, Readings } from "./logic/readings.ts";
+import { MOMENTS } from "./logic/scope.ts";
 import { removeParts, removeWire, type Wire, type WireEnd } from "./logic/wiring.ts";
 
 /** What a click on the bench does. */
@@ -100,8 +101,6 @@ export interface Progress {
 
 const SELECT: Tool = { kind: "select" };
 const NOTHING: ReadonlySet<string> = new Set();
-/** Graphs get at most this many moments per second on the screen. */
-const MOMENTS = 200 * 60;
 /** Pasted parts appear beside the originals, in millimetres. */
 const PASTE = 10;
 
@@ -284,8 +283,10 @@ export class Workbench {
 
   copy(): boolean {
     const clip = copy(this.#state.scene, this.#state.selection);
-    if (clip) [this.#clip, this.#pastes] = [clip, 0];
-    return clip !== undefined;
+    if (!clip) return false;
+    [this.#clip, this.#pastes] = [clip, 0];
+    this.#update({});
+    return true;
   }
 
   get canPaste(): boolean {
@@ -602,7 +603,7 @@ export class Workbench {
     if (scene !== old.scene) this.#checkActivity();
   }
 
-  /** Quantities that graphs and oscilloscopes draw over time. */
+  /** Quantities whose course over time is needed: by graphs, oscilloscopes and loudspeakers. */
   #graphed(): string[] {
     const { scene } = this.#state;
     const names = new Set<string>();
@@ -615,6 +616,10 @@ export class Workbench {
       const definition = this.parts.find(part.type);
       const screen = definition && artFor(definition.type, definition.group, "iec")?.screen;
       for (const name of screen?.quantities ?? []) names.add(`${part.id}.${name}`);
+      // The pitch of a loudspeaker is that of its current.
+      if (definition && Object.hasOwn(definition.quantities, "soundLevel")) {
+        names.add(`${part.id}.current`);
+      }
     }
     return [...names];
   }

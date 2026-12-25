@@ -50,6 +50,9 @@ export function BenchView({ onEdit }: { onEdit: (section: "properties" | "connec
             onClick={() => workbench.setSeveral(!several)}
           />
         )}
+        {workbench.editable && workbench.canPaste && (
+          <Button icon="paste" label="edit.paste" onClick={() => workbench.paste()} />
+        )}
         <Button icon="add" label="bench.zoomIn" onClick={() => bench.current?.zoomBy(1.25)} />
         <Button icon="minus" label="bench.zoomOut" onClick={() => bench.current?.zoomBy(0.8)} />
         <Button icon="fit" label="bench.fit" onClick={() => bench.current?.fitAll()} />

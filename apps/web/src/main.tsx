@@ -91,3 +91,8 @@ createRoot(root).render(
     <Root tools={start()} />
   </StrictMode>,
 );
+
+// From now on the app also works without a network. The browser may not allow that.
+if (import.meta.env.PROD && !embedded && "serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+}

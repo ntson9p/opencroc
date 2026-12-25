@@ -1,0 +1,193 @@
+import { lowerBound } from "./scope.ts";
+
+/** Which moments are visible. `to` is not included. */
+export interface Span {
+  readonly from: number;
+  readonly to: number;
+}
+
+/** A least-squares line y = mx + c. */
+export interface Fit {
+  readonly m: number;
+  readonly c: number;
+  /** 1 if the points lie exactly on the line, 0 if a horizontal line would do as well. */
+  readonly r2: number;
+  readonly points: number;
+}
+
+/** Numbers of 1, 2 or 5 × 10ⁿ apart, at most about `most` of them. */
+export function ticks(min: number, max: number, most: number): number[] {
+  const width = max - min;
+  if (!(width > 0) || !Number.isFinite(width) || most < 1) return [];
+  const power = Math.floor(Math.log10(width / most));
+  const factor = [1, 2, 5, 10].find((one) => width / (one * 10 ** power) <= most) ?? 10;
+  const step = Number(`${factor}e${power}`);
+  const found: number[] = [];
+  for (let k = Math.ceil(min / step - 1e-9); k * step <= max + step * 1e-9; k += 1) {
+    // 3 × 0.1 is 0.3, not 0.30000000000000004.
+    found.push(Number((k * step).toPrecision(12)));
+  }
+  return found;
+}
+
+/** Decimals that tell neighbouring ticks apart. */
+export function decimalsFor(marks: readonly number[]): number {
+  const [first, second] = marks;
+  if (first === undefined || second === undefined) return 2;
+  return Math.min(Math.max(-Math.floor(Math.log10(second - first) + 1e-9), 0), 12);
+}
+
+/** The smallest and the largest value, or nothing if there are no values. */
+export function extentOf(
+  values: readonly number[],
+  { from, to }: Span = { from: 0, to: values.length },
+): [number, number] | undefined {
+  let [low, high] = [Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY];
+  for (let i = from; i < to; i += 1) {
+    const value = values[i] ?? Number.NaN;
+    if (value < low) low = value;
+    if (value > high) high = value;
+  }
+  return high >= low && Number.isFinite(high - low) ? [low, high] : undefined;
+}
+
+/** A little air above and below. A line that never changes gets a range around it. */
+export function roomy([low, high]: readonly [number, number]): [number, number] {
+  const size = Math.max(Math.abs(low), Math.abs(high));
+  // Rounding errors of a constant must not look like a wild curve.
+  if (high - low <= size * 1e-9) {
+    if (size === 0) return [-1, 1];
+    return low > 0 ? [0, 2 * size] : [-2 * size, 0];
+  }
+  const air = (high - low) * 0.06;
+  // Zero is a natural edge.
+  return [low === 0 ? 0 : low - air, high === 0 ? 0 : high + air];
+}
+
+/** The place of the moment that is nearest to `value`. */
+export function nearest(sorted: readonly number[], value: number): number {
+  const after = lowerBound(sorted, value);
+  const [a, b] = [sorted[after - 1], sorted[after]];
+  if (a === undefined) return 0;
+  if (b === undefined) return sorted.length - 1;
+  return value - a <= b - value ? after - 1 : after;
+}
+
+/**
+ * How steep the line is: through the recorded points just before and after
+ * place `at`, which are at least 1% of the visible `width` apart.
+ */
+export function gradientAt(
+  xs: readonly number[],
+  ys: readonly number[],
+  at: number,
+  width: number,
+): number | undefined {
+  const middle = xs[at];
+  if (middle === undefined) return undefined;
+  const least = width / 200;
+  const far = (i: number) => Math.abs((xs[i] ?? middle) - middle) >= least * (1 - 1e-9);
+  const usable = (i: number) => i >= 0 && i < xs.length && Number.isFinite(ys[i]);
+  let [a, b] = [at - 1, at + 1];
+  while (usable(a - 1) && !far(a)) a -= 1;
+  while (usable(b + 1) && !far(b)) b += 1;
+  // At the first and the last point there is only one side.
+  if (!usable(a)) a = at;
+  if (!usable(b)) b = at;
+  const [dx, dy] = [(xs[b] ?? 0) - (xs[a] ?? 0), (ys[b] ?? Number.NaN) - (ys[a] ?? Number.NaN)];
+  return dx === 0 || !Number.isFinite(dy / dx) ? undefined : dy / dx;
+}
+
+/** Area between the line and zero from one place to another, by the trapezium rule. */
+export function areaBetween(
+  xs: readonly number[],
+  ys: readonly number[],
+  a: number,
+  b: number,
+): number | undefined {
+  const [from, to] = [Math.min(a, b), Math.max(a, b)];
+  if (from < 0 || to >= xs.length) return undefined;
+  let sum = 0;
+  for (let i = from; i < to; i += 1) {
+    const piece =
+      ((xs[i + 1] ?? Number.NaN) - (xs[i] ?? Number.NaN)) *
+      (((ys[i] ?? Number.NaN) + (ys[i + 1] ?? Number.NaN)) / 2);
+    if (!Number.isFinite(piece)) return undefined;
+    sum += piece;
+  }
+  return sum;
+}
+
+/** The best straight line through these points, by least squares. */
+export function bestFit(
+  xs: readonly number[],
+  ys: readonly number[],
+  kind: "line" | "proportional",
+  { from, to }: Span = { from: 0, to: xs.length },
+): Fit | undefined {
+  let [points, meanX, meanY] = [0, 0, 0];
+  const each = (visit: (x: number, y: number) => void) => {
+    for (let i = from; i < to; i += 1) {
+      const [x, y] = [xs[i] ?? Number.NaN, ys[i] ?? Number.NaN];
+      if (Number.isFinite(x) && Number.isFinite(y)) visit(x, y);
+    }
+  };
+  // Means that are updated step by step stay exact, however many points there are.
+  each((x, y) => {
+    points += 1;
+    meanX += (x - meanX) / points;
+    meanY += (y - meanY) / points;
+  });
+  if (points < 2) return undefined;
+  const [originX, originY] = kind === "line" ? [meanX, meanY] : [0, 0];
+  let [xx, xy, total] = [0, 0, 0];
+  each((x, y) => {
+    xx += (x - originX) ** 2;
+    xy += (x - originX) * (y - originY);
+    total += (y - meanY) ** 2;
+  });
+  if (xx === 0) return undefined;
+  const m = xy / xx;
+  const c = kind === "line" ? meanY - m * meanX : 0;
+  let rest = 0;
+  each((x, y) => {
+    rest += (y - m * x - c) ** 2;
+  });
+  return { m, c, r2: total === 0 ? (rest === 0 ? 1 : 0) : 1 - rest / total, points };
+}
+
+/**
+ * Turns many points into few that look the same: for each pixel across, the
+ * first, the lowest, the highest and the last one. `x` must never go back.
+ */
+export function thinned(
+  count: number,
+  { from, to }: Span,
+  x: (index: number) => number,
+  y: (index: number) => number,
+): number[] {
+  const kept: number[] = [];
+  if (to - from <= 2000 || count === 0) {
+    for (let i = from; i < to; i += 1) kept.push(i);
+    return kept;
+  }
+  let [first, low, high, last] = [from, from, from, from];
+  let column = Math.floor(x(from));
+  const finish = () => {
+    const inside = [first, low, high, last].sort((a, b) => a - b);
+    for (const [i, one] of inside.entries()) if (one !== inside[i - 1]) kept.push(one);
+  };
+  for (let i = from; i < to; i += 1) {
+    const here = Math.floor(x(i));
+    if (here !== column) {
+      finish();
+      [first, low, high, column] = [i, i, i, here];
+    }
+    // A gap in the line must stay a gap.
+    if (y(i) < y(low) || Number.isNaN(y(low))) low = i;
+    if (y(i) > y(high) || Number.isNaN(y(high))) high = i;
+    last = i;
+  }
+  finish();
+  return kept;
+}

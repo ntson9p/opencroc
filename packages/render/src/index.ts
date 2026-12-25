@@ -38,4 +38,14 @@ export {
 } from "./scene.ts";
 export { artFor, artNames, type Style } from "./standard-art.ts";
 export { SvgPen } from "./svg-pen.ts";
-export { type Box, fit, pan, type Size, toBench, toCanvas, type View, zoom } from "./view.ts";
+export {
+  type Box,
+  DEFAULT_SCALE,
+  fit,
+  pan,
+  type Size,
+  toBench,
+  toCanvas,
+  type View,
+  zoom,
+} from "./view.ts";

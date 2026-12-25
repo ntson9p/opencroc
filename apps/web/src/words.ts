@@ -13,6 +13,7 @@ import type { Words } from "@lab/render";
 import ports from "../../../data/ports.json" with { type: "json" };
 import type { Translator } from "./i18n.ts";
 import type { Measurement } from "./logic/readings.ts";
+import { unitOf } from "./logic/series.ts";
 import { reachedFrom } from "./logic/wiring.ts";
 
 /** Quantities that are 1 for yes and 0 for no. */
@@ -117,7 +118,8 @@ export class SceneWords implements Words {
     const [id, key] = splitEnd(name);
     const table = this.#scene.displays.find((display) => display.id === id);
     const column = table?.columns?.find((one) => one.id === key);
-    if (column) return column.name ? this.#translator.local(column.name) : key;
+    if (column?.name) return this.#translator.local(column.name);
+    if (column) return column.from ? this.quantity(column.from) : key;
     const part = this.part(id);
     const definition = part && this.#parts.find(part.type);
     const about = definition?.quantities[key] ?? definition?.props[key];
@@ -126,6 +128,17 @@ export class SceneWords implements Words {
       part: this.name(part),
       quantity: this.#translator.local(about.name),
     });
+  }
+
+  /** The unit in which something like "lamp1.current" is stored. */
+  unit(name: string): string {
+    return unitOf(this.#scene, this.#parts, name);
+  }
+
+  /** The heading of a column of numbers, such as "Lamp 1: current (A)". */
+  heading(name: string, unit: string, isText = false): string {
+    const text = isText ? name : name === "" ? "" : this.quantity(name);
+    return unit === "" ? text : `${text} (${unit})`;
   }
 
   time(seconds: number): string {

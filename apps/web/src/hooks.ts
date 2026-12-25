@@ -1,4 +1,5 @@
 import type { RunnerState } from "@lab/engine-client";
+import type { Scene } from "@lab/model";
 import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
 import type { Bench } from "./bench.ts";
 import { useTranslator } from "./i18n.ts";
@@ -55,11 +56,12 @@ export function useRun<Result extends string | number | boolean | object | undef
   return useSyncExternalStore(workbench.runs.subscribe, () => select(workbench.getRun()));
 }
 
-/** Names of parts, quantities and connection points in the present scene. */
-export function useWords(): SceneWords {
+/** Names of parts, quantities and connection points in the present scene, or in another one. */
+export function useWords(other?: Scene): SceneWords {
   const translator = useTranslator();
   const { workbench } = useTools();
-  const { scene, lab } = useWorkbench();
+  const { scene: present, lab } = useWorkbench();
+  const scene = other ?? present;
   return useMemo(
     () => new SceneWords(translator, workbench.parts, lab.level, scene, workbench),
     [translator, workbench, scene, lab.level],

@@ -1,5 +1,8 @@
 import type { Scene } from "@lab/model";
 
+/** Graphs get at most this many moments per second on the screen. */
+export const MOMENTS = 200 * 60;
+
 /** Divisions of the screen in each direction. */
 const DIVISIONS = 4;
 /** Points of one line. More would not be visible. */

@@ -111,6 +111,11 @@ export class Translator {
     return this.#format("starter", { maximumFractionDigits: 1 });
   }
 
+  /** The decimal sign of this language. */
+  get decimal(): "." | "," {
+    return this.number(0.5).includes(",") ? "," : ".";
+  }
+
   /** When something was changed, in the time of this device. */
   date(moment: Date): string {
     const format = { dateStyle: "medium", timeStyle: "short" } as const;

@@ -76,8 +76,8 @@ export function fileNameFor(title: string, ending = "lab"): string {
 }
 
 /** Gives a file to the user. */
-export function download(data: Uint8Array | string, name: string, type: string): void {
-  const blob = new Blob([data as Uint8Array<ArrayBuffer> | string], { type });
+export function download(data: Uint8Array | string | Blob, name: string, type: string): void {
+  const blob = new Blob([data as Uint8Array<ArrayBuffer> | string | Blob], { type });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
   link.download = name;

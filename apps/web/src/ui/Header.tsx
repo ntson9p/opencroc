@@ -4,6 +4,9 @@ import { LANGUAGES, type Language, useTranslator } from "../i18n.ts";
 import type { Window } from "./App.tsx";
 import { Button, Menu, useDraft } from "./controls.tsx";
 
+/** Ways to use a scene outside the app. */
+export type Export = "png" | "svg" | "print";
+
 /** The name of the lab, and everything that concerns it as a whole. */
 export function Header({
   onLanguage,
@@ -11,20 +14,27 @@ export function Header({
   onNew,
   onOpenFile,
   onSaveFile,
+  onExport,
 }: {
   onLanguage: (language: Language) => void;
   onWindow: (window: Window) => void;
   onNew: () => void;
   onOpenFile: () => void;
   onSaveFile: () => void;
+  onExport: (kind: Export) => void;
 }) {
   return (
     <header>
       <Menu icon="menu" label="app.menu">
         <Button icon="new" label="file.new" wide onClick={onNew} />
         <Button icon="labs" label="labs.title" wide onClick={() => onWindow("labs")} />
+        <Button icon="book" label="examples.title" wide onClick={() => onWindow("examples")} />
         <Button icon="open" label="file.open" wide onClick={onOpenFile} />
         <Button icon="save" label="file.save" wide onClick={onSaveFile} />
+        <Button icon="activity" label="activity.edit" wide onClick={() => onWindow("activity")} />
+        <Button icon="export" label="export.png" wide onClick={() => onExport("png")} />
+        <Button icon="export" label="export.svg" wide onClick={() => onExport("svg")} />
+        <Button icon="print" label="export.print" wide onClick={() => onExport("print")} />
         <Button icon="settings" label="settings.title" wide onClick={() => onWindow("settings")} />
       </Menu>
       <h1>{brand.name}</h1>

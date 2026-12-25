@@ -1,0 +1,85 @@
+import type { Activity, Check, Step } from "@lab/model";
+
+/** An activity with one empty step. */
+export const newActivity = (): Activity => ({ licence: "CC BY-SA 4.0", steps: [{ text: {} }] });
+
+export const withStep = (activity: Activity, index: number, step: Step): Activity => ({
+  ...activity,
+  steps: activity.steps.map((one, at) => (at === index ? step : one)),
+});
+
+/** Adds an empty step after this one. */
+export function insertStep(activity: Activity, after: number): Activity {
+  const steps = [...activity.steps];
+  steps.splice(after + 1, 0, { text: {} });
+  return { ...activity, steps };
+}
+
+export const removeStep = (activity: Activity, index: number): Activity => ({
+  ...activity,
+  steps: activity.steps.filter((_, at) => at !== index),
+});
+
+/** Moves a step to an earlier (-1) or later (1) place. */
+export function moveStep(activity: Activity, index: number, by: number): Activity {
+  const steps = [...activity.steps];
+  const [step] = steps.splice(index, 1);
+  if (!step) return activity;
+  steps.splice(Math.min(Math.max(index + by, 0), steps.length), 0, step);
+  return { ...activity, steps };
+}
+
+/** Leaves a field out if it is empty, so that files stay small. */
+export function setField<Kind extends object, Name extends keyof Kind>(
+  target: Kind,
+  name: Name,
+  value: Kind[Name] | undefined,
+): Kind {
+  const { [name]: _old, ...rest } = target;
+  return (value === undefined ? rest : { ...rest, [name]: value }) as Kind;
+}
+
+/** A text in one language more or less. Nothing is left if it was the last one. */
+export function setText(
+  old: Readonly<Record<string, string>> | undefined,
+  language: string,
+  text: string,
+): Record<string, string> | undefined {
+  const next = Object.fromEntries(Object.entries(old ?? {}).filter(([key]) => key !== language));
+  if (text.trim() !== "") next[language] = text;
+  return Object.keys(next).length > 0 ? next : undefined;
+}
+
+/** Limits around a value that was just measured, so that a teacher only has to show it once. */
+export function around(value: number, share: number): { min: number; max: number } {
+  const room = Math.abs(value) * share || share;
+  const round = (one: number) => Number(one.toPrecision(3));
+  return { min: round(value - room), max: round(value + room) };
+}
+
+/** A check of this kind, with whatever fits best to begin with. */
+export function newCheck(
+  type: string,
+  first: {
+    quantity?: string | undefined;
+    ends: readonly string[];
+    property?: string | undefined;
+    part?: string | undefined;
+  },
+): Check | undefined {
+  const [from, to] = first.ends;
+  switch (type) {
+    case "value":
+      return first.quantity === undefined ? undefined : { type, quantity: first.quantity, min: 0 };
+    case "connected":
+      return from === undefined || to === undefined ? undefined : { type, from, to };
+    case "property":
+      return first.property === undefined
+        ? undefined
+        : { type, property: first.property, value: true };
+    case "parts":
+      return first.part === undefined ? undefined : { type, part: first.part, count: 1 };
+    default:
+      return undefined;
+  }
+}

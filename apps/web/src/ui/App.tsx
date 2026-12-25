@@ -1,17 +1,23 @@
 import { hashToLab, type LabFile } from "@lab/model";
 import { useCallback, useEffect, useRef, useState } from "react";
 import brand from "../../../../brand.json" with { type: "json" };
-import { chooseFile, saveFile } from "../files.ts";
+import { printScene, toPng, toSvg } from "../export.ts";
+import { chooseFile, download, fileNameFor, saveFile } from "../files.ts";
 import { leaveField } from "../focus.ts";
 import { useRun, useTools, useWorkbench } from "../hooks.ts";
 import { type Language, useTranslator } from "../i18n.ts";
 import { emptyLab } from "../labs.ts";
 import { usePreferences } from "../preferences.ts";
+import { Sound } from "../sound.ts";
+import { ActivityEditor } from "./ActivityEditor.tsx";
+import { ActivityPanel } from "./ActivityPanel.tsx";
 import { BenchView } from "./BenchView.tsx";
 import { Button, Dialog } from "./controls.tsx";
-import { Header } from "./Header.tsx";
+import { ExamplesDialog } from "./ExamplesDialog.tsx";
+import { type Export, Header } from "./Header.tsx";
 import { LabsDialog } from "./LabsDialog.tsx";
 import { Library } from "./Library.tsx";
+import { Panel } from "./Panel.tsx";
 import { Properties } from "./Properties.tsx";
 import { SceneTabs } from "./SceneTabs.tsx";
 import { SettingsDialog } from "./SettingsDialog.tsx";
@@ -20,19 +26,21 @@ import { RunControls, Toolbar } from "./Toolbar.tsx";
 
 type Drawer = "library" | "properties" | undefined;
 /** Windows that can be opened from the menu. */
-export type Window = "labs" | "share" | "settings" | undefined;
+export type Window = "labs" | "examples" | "activity" | "share" | "settings" | undefined;
 
 export function App({ onLanguage }: { onLanguage: (language: Language) => void }) {
   const translator = useTranslator();
-  const { workbench } = useTools();
-  const { lab } = useWorkbench();
+  const { workbench, pictures, bench } = useTools();
+  const { lab, scene } = useWorkbench();
   const [open, setOpen] = useState<Window>();
   /** On narrow screens the side areas slide in, one at a time. */
   const [drawer, setDrawer] = useState<Drawer>();
   const side = useRef<HTMLDivElement>(null);
+  const panel = usePanel(scene.id, scene.displays.length);
   const { waiting, propose, answer } = useOpening();
   const { presenting, present } = useFullScreen();
   usePageKeys();
+  useSound();
 
   const attempt = async (action: () => void | Promise<void>) => {
     try {
@@ -56,9 +64,21 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
     });
   }, []);
 
+  const exportScene = async (kind: Export) => {
+    const view = bench.current;
+    if (!view) return;
+    const title = [lab.title, ...(lab.scenes.length > 1 && scene.title ? [scene.title] : [])]
+      .map((text) => translator.local(text))
+      .join(" – ");
+    if (kind === "print") await printScene(view, pictures, title);
+    else if (kind === "png") download(await toPng(view), fileNameFor(title, "png"), "image/png");
+    else download(toSvg(view, pictures, title), fileNameFor(title, "svg"), "image/svg+xml");
+  };
+
   const toggle = (wanted: Drawer) => setDrawer(drawer === wanted ? undefined : wanted);
   const closeWindow = () => setOpen(undefined);
 
+  const guided = lab.activity !== undefined;
   if (workbench.access === "view" || presenting) {
     return (
       <div className="app plain">
@@ -69,10 +89,14 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
             <Button icon="close" label="present.end" wide onClick={() => present(false)} />
           )}
         </section>
-        <main>
-          <BenchView onEdit={() => {}} />
+        <main className={guided && !presenting ? "guided" : undefined}>
+          {guided && !presenting && <ActivityPanel />}
+          <div className="middle">
+            <BenchView onEdit={() => {}} />
+            <SceneTabs />
+            {!presenting && panel.open && <Panel onClose={panel.toggle} />}
+          </div>
         </main>
-        <SceneTabs />
       </div>
     );
   }
@@ -97,9 +121,11 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
             workbench.markSaved();
           })
         }
+        onExport={(kind) => void attempt(() => exportScene(kind))}
       />
       <Problem />
       <Toolbar>
+        <Button icon="graph" label="panel.title" aria-pressed={panel.open} onClick={panel.toggle} />
         <span className="gap" />
         <Button icon="fullScreen" label="present.start" onClick={() => present(true)} />
         <div className="drawer-buttons">
@@ -121,14 +147,18 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
           </button>
         </div>
       </Toolbar>
-      <main>
+      <main className={guided ? "guided" : undefined}>
+        {guided && <ActivityPanel />}
         <Library onUsed={() => setDrawer(undefined)} />
-        <BenchView onEdit={onEdit} />
+        <div className="middle">
+          <BenchView onEdit={onEdit} />
+          <SceneTabs />
+          {panel.open && <Panel onClose={panel.toggle} />}
+        </div>
         <div ref={side} className="side">
           <Properties />
         </div>
       </main>
-      <SceneTabs />
       {waiting && (
         <Dialog
           key={waiting.id}
@@ -147,10 +177,33 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
         </Dialog>
       )}
       {open === "labs" && <LabsDialog onClose={closeWindow} />}
+      {open === "examples" && <ExamplesDialog onOpen={propose} onClose={closeWindow} />}
+      {open === "activity" && <ActivityEditor onClose={closeWindow} />}
       {open === "share" && <ShareDialog onClose={closeWindow} />}
       {open === "settings" && <SettingsDialog onClose={closeWindow} onLanguage={onLanguage} />}
     </div>
   );
+}
+
+/** Buzzers, bells and loudspeakers can be heard, if the user wants that. */
+function useSound() {
+  const { workbench } = useTools();
+  const { sound } = usePreferences().preferences;
+  useEffect(() => {
+    if (!sound) return;
+    const player = new Sound(workbench);
+    return () => player.dispose();
+  }, [workbench, sound]);
+}
+
+/** Graphs and tables are shown as soon as there are any, until the user closes them. */
+function usePanel(scene: string, count: number) {
+  const [state, setState] = useState({ scene, count, open: count > 0 });
+  // A graph was added, or another scene is shown.
+  if (state.scene !== scene) setState({ scene, count, open: count > 0 });
+  else if (state.count !== count)
+    setState({ scene, count, open: state.open || count > state.count });
+  return { open: state.open, toggle: () => setState((old) => ({ ...old, open: !old.open })) };
 }
 
 /** Opens labs from files and links. Work that could not be stored is never replaced unasked. */

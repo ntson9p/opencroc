@@ -102,7 +102,7 @@ Target: **WCAG 2.2 level AA**.
 | WB-81 | Interface, part names, errors and activities are all translatable without changing code |
 | WB-82 | Number and decimal format follow the language, while files always store plain numbers |
 | WB-83 | Layout supports right-to-left languages, even though none ship in R1 |
-| WB-84 | Chemical names follow the chosen language, with IUPAC names always available |
+| WB-84 | Chemical names follow the chosen language, with IUPAC names always available (R4, together with the chemicals) |
 | WB-85 | Circuit symbols can be switched between IEC and ANSI styles |
 
 Machine-written translations are marked as such until a native speaker confirms them.
