@@ -44,6 +44,8 @@ Measured on one cloud machine, Rust compared with JavaScript for the same calcul
 | Folder | Contents | Licence |
 |---|---|---|
 | `crates/num` | Repeatable maths, sparse solver, units | Apache-2.0 |
+| `crates/engine` | The engine interface, and tests that every engine must pass | Apache-2.0 |
+| `crates/placeholder` | A minimal engine for testing everything around it | Apache-2.0 |
 | `crates/circuit`, `optics`, `mechanics`, `waves`, `chemistry` | One engine each | Apache-2.0 |
 | `crates/wasm` | The only crate that talks to JavaScript | Apache-2.0 |
 | `packages/model` | Lab file schema, commands, undo, validation | Apache-2.0 |
@@ -51,9 +53,9 @@ Measured on one cloud machine, Rust compared with JavaScript for the same calcul
 | `packages/mcp-server` | MCP tools | Apache-2.0 |
 | `packages/render` | Draws parts and scenes | AGPL-3.0 |
 | `apps/web` | The application | AGPL-3.0 |
-| `data/` | Part definitions, chemistry data with sources | Apache-2.0 |
+| `data/` | Part definitions with their names in every language, chemistry data with sources | Apache-2.0 |
 | `lessons/` | Example labs and activities | CC BY-SA 4.0 |
-| `i18n/` | Translations | AGPL-3.0 |
+| `i18n/` | Translations of the app. Part names are in `data/`, so that MCP can use them too | AGPL-3.0 |
 | `tests/reference/` | Trusted values and how each was obtained | Apache-2.0 |
 
 Apache folders must never import from AGPL folders. An automated check enforces this.
@@ -65,8 +67,8 @@ Every engine offers the same six operations:
 | Operation | Purpose |
 |---|---|
 | `load(scene)` | Build the internal model; return errors and warnings |
-| `apply(change)` | Change a value or part while running |
-| `advance(seconds)` | Move simulated time forward |
+| `apply(scene)` | Continue with an edited scene. Parts that stay keep their state |
+| `advance(nanoseconds)` | Move simulated time forward by a whole number of nanoseconds |
 | `read(quantities)` | Return values for display and graphs |
 | `snapshot()` / `restore()` | Save and reload the exact state |
 | `explain(quantity)` | Return grade, tolerance, method and sources |
@@ -74,7 +76,7 @@ Every engine offers the same six operations:
 Rules:
 
 1. An engine never reads the clock, the network or the browser.
-2. An engine chooses its own internal step size. Callers only ask for a length of time.
+2. An engine chooses its own internal step size. Callers only ask for a length of time, and **dividing that time differently must not change a single bit of the result**. Slow devices divide it into more pieces than fast ones.
 3. If an engine cannot answer, it returns a named error. It never returns a guess, zero or `NaN`.
 4. All values cross the boundary in SI units.
 5. One message per frame crosses the JavaScript–Rust boundary, not one per part.
@@ -101,7 +103,7 @@ The same lab and the same actions must give the same numbers on every device. Th
 - Part artwork is stored as SVG and drawn on a Canvas 2D surface.
 - Wave fields use WebGL2, with a Canvas fallback.
 - A hidden, structured copy of the scene is kept for screen readers and keyboard use.
-- M0 must prove that 200 moving parts draw at 60 frames per second on the reference laptop. If they do not, the drawing layer moves to WebGL behind the same interface.
+- 200 moving parts must draw at 60 frames per second on the reference laptop. M0 reached this on a browser slowed down four times ([decision 0001](../decisions/0001-drawing.md)); a real laptop must still confirm it. If it fails there, the drawing layer moves to WebGL behind the same interface.
 
 ## Supported browsers
 

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import * as fc from "fast-check";
-import { strToU8, zipSync } from "fflate";
+import { deflateSync, strToU8, zipSync } from "fflate";
 import { describe, expect, test } from "vitest";
 import {
   applyCommands,
@@ -17,6 +17,7 @@ import {
   parseLab,
   standardParts,
 } from "../src/index.ts";
+import { inflate } from "../src/zip.ts";
 import { emptyLab, expectError } from "./helpers.ts";
 
 const folder = new URL("../../../tests/files/", import.meta.url);
@@ -164,6 +165,10 @@ describe("files from strangers", () => {
     view.setUint32(22, 10, true);
     view.setUint32(view.getUint32(liar.length - 6, true) + 24, 10, true);
     expectError("file.tooLarge", () => openLab(liar));
+    // Unpacking itself gives up. It does not fill the memory and check afterwards.
+    const packed = deflateSync(new Uint8Array(10_000));
+    expect(inflate(packed, 10_000)).toHaveLength(10_000);
+    expectError("file.tooLarge", () => inflate(packed, 9_999));
   });
 
   test("only real images with safe names are accepted", () => {

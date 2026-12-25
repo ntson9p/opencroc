@@ -159,6 +159,25 @@ describe("running a scene", () => {
   });
 });
 
+test("a device that runs out of time reports only what it has done", async () => {
+  let now = 0;
+  // Every look at the clock finds that 5 ms have passed.
+  const server = createServer(
+    async () => engines,
+    () => {
+      now += 5;
+      return now;
+    },
+  );
+  await server("open", { scene, quantities: names });
+  const first = await server("advance", { nanos: 100e6, budget: 12 });
+  expect(first.nanos).toBeLessThan(100e6);
+  expect(first.time).toBe(first.nanos);
+  expect(first.values[0]).toBeCloseTo(0.05 * Math.cos((2 * Math.PI * first.time) / 1e9), 9);
+  const second = await server("advance", { nanos: 100e6, budget: 12 });
+  expect(second.time).toBe(first.nanos + second.nanos);
+});
+
 describe("working in slices", () => {
   /** An engine that needs `cost` milliseconds per simulated millisecond. */
   function engine(cost: number) {

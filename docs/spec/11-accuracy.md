@@ -39,7 +39,7 @@ ngspice and PHREEQC are test tools only and are not shipped with the app. PHREEQ
 ## Rules that stop tests being weakened
 
 1. Reference values live in `tests/reference/`, each with its source and how it was obtained.
-2. A pull request may change an engine **or** its reference values and tolerances, not both.
+2. A pull request may change an engine **or** existing reference values and tolerances, not both. New reference files may arrive together with a new engine.
 3. Loosening a tolerance needs a written reason in this document and the owner's approval.
 4. Tests may not be skipped or deleted to make a build pass.
 5. Each engine has an "error test": we add a deliberate mistake and confirm that the tests catch it.
