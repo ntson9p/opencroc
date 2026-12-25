@@ -1,0 +1,42 @@
+{
+  "id": "manganese-dioxide-with-hot-sulfuric-acid",
+  "equation": "2 MnO2(s) + 2 H2SO4(l) = 2 MnSO4(aq) + O2(g) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 173",
+      "text": "concentrated sulphuric acid with heat decomposes it, evolving oxygen and forming manganous sulphate",
+      "note": "\"It\" is manganese dioxide."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 173",
+          "text": "concentrated sulphuric acid with heat decomposes it, evolving oxygen and forming manganous sulphate"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless gas (oxygen)",
+        "vi": "sủi bọt khí không màu (oxi)"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 173",
+          "text": "concentrated sulphuric acid with heat decomposes it, evolving oxygen and forming manganous sulphate"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,59 @@
+{
+  "id": "carbon-dioxide-with-ammonia",
+  "equation": "CO2(g) + 2 NH3(g) = NH4CO2NH2(s)",
+  "from": [
+    {
+      "source": "mendeleeff-1901-2",
+      "place": "p. 408",
+      "text": "is easily and immediately formed by mixing 2 volumes of dry ammonia with 1 volume of dry carbonic anhydride",
+      "note": "About ammonium carbamate."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 423",
+      "text": "The ammonium salt of carbamic acid is formed as a white crystalline mass on bringing ammonia and carbon dioxide together."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 680",
+      "text": "formed when ammonia and carbon dioxide gases are mixed",
+      "note": "About ammonium carbamate."
+    }
+  ],
+  "needs": [],
+  "except": ["air(g)"],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "The two colourless gases turn into a white solid",
+        "vi": "Hai khí không màu tạo thành chất rắn màu trắng"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 423",
+          "text": "The ammonium salt of carbamic acid is formed as a white crystalline mass on bringing ammonia and carbon dioxide together."
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "at once",
+    "from": [
+      {
+        "source": "mendeleeff-1901-2",
+        "place": "p. 408",
+        "text": "is easily and immediately formed by mixing 2 volumes of dry ammonia with 1 volume of dry carbonic anhydride"
+      }
+    ]
+  },
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "air",
+      "why": "Air has so little carbon dioxide that nobody sees anything."
+    }
+  ],
+  "reviewedBy": []
+}

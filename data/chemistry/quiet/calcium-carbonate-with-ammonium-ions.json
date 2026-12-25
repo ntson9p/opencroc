@@ -1,0 +1,17 @@
+{
+  "id": "calcium-carbonate-with-ammonium-ions",
+  "between": ["CaCO3(s)"],
+  "and": ["NH4+(aq)"],
+  "why": {
+    "en": "Ammonium salts dissolve only a little calcium carbonate.",
+    "vi": "Muối amoni chỉ hoà tan rất ít canxi cacbonat."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 218",
+      "text": "carbonates of barium, strontium and calcium are all slightly soluble in ammonium chloride solution"
+    }
+  ],
+  "reviewedBy": []
+}

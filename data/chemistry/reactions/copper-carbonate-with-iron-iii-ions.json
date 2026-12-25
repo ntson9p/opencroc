@@ -1,0 +1,61 @@
+{
+  "id": "copper-carbonate-with-iron-iii-ions",
+  "equation": "3 Cu2(OH)2CO3(s) + 4 Fe+3(aq) + 3 H2O(l) = 4 Fe(OH)3(s) + 6 Cu+2(aq) + 3 CO2(g)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 154",
+      "text": "carbonates of Ca , Mg , Mn . Zn , and Cu react similar to the barium carbonate",
+      "note": "Carbonate of copper as it is made in water is the basic one."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 154",
+      "text": "2FeCl3 -(- 3BaC03 -|3H20 = 2Fe(OH)8 + 3BaCl2 + 3C02",
+      "note": "Read from the scan: 2FeCl3 + 3BaCO3 + 3H2O = 2Fe(OH)3 + 3BaCl2 + 3CO2."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "red-brown precipitate",
+        "vi": "kết tủa nâu đỏ"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 153",
+          "text": "carbonate completely precipitates ferric salts in the cold as ferric",
+          "note": "The sentence goes on on p. 154: \"hydroxide\"."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 254",
+          "text": "a reddish-brown precipitate of ferric hydroxide will be formed"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "Smith, Mellor and Ostwald do not describe it."
+    },
+    {
+      "what": "speed",
+      "why": "Prescott lets the mixture stand for several hours, but that is for a complete separation, also from chromium, which is slower."
+    },
+    {
+      "what": "bubbles",
+      "why": "The equation gives carbon dioxide. No source says whether bubbles can be seen."
+    },
+    {
+      "what": "old powder",
+      "why": "The source speaks of freshly precipitated carbonates. It says nothing about older powders and lumps."
+    }
+  ],
+  "reviewedBy": []
+}

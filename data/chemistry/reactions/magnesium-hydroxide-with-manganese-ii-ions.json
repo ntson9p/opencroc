@@ -1,0 +1,51 @@
+{
+  "id": "magnesium-hydroxide-with-manganese-ii-ions",
+  "equation": "Mg(OH)2(s) + Mn+2(aq) = Mn(OH)2(s) + Mg+2(aq)",
+  "from": [
+    {
+      "source": "mellor-1923",
+      "place": "p. 287",
+      "text": "when magnesium hydroxide is added to soln. of manganese, iron, or nickel sulphate, basic salts of these metals are precipitated"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "The white powder turns brown after a while in air",
+        "vi": "Bột trắng để ngoài không khí một lúc thì hoá nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 878",
+          "text": "is formed as a white precipitate when a soluble base is added to a solution of a manganous salt",
+          "note": "About manganese(II) hydroxide."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 174",
+          "text": "white, soon turning brown in the air by oxidation to manganic hydroxide, MnO(OH)",
+          "note": "About manganese(II) hydroxide."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "formula of the solid",
+      "why": "The source speaks of basic salts and gives no formula. The equation shows the simplest case, the hydroxide."
+    },
+    {
+      "what": "second source",
+      "why": "Smith, Mellor, Ostwald and Prescott do not describe it."
+    },
+    {
+      "what": "speed",
+      "why": "No source says how fast it is."
+    }
+  ],
+  "reviewedBy": []
+}

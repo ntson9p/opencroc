@@ -1,6 +1,15 @@
 import { parseEquation, parseFormula } from "./formula.ts";
 import { converted, perWater } from "./grade.ts";
-import { isAcidOrBase, isExplosive, type Match, Records, STRONG_ALKALI, TRACE } from "./match.ts";
+import {
+  isAcidIon,
+  isAcidOrBase,
+  isAcidSalt,
+  isExplosive,
+  type Match,
+  Records,
+  STRONG_ALKALI,
+  TRACE,
+} from "./match.ts";
 import type {
   Equilibrium,
   Indicator,
@@ -11,7 +20,15 @@ import type {
   Shelf,
   Substance,
 } from "./schema.ts";
-import { type Balance, balance, type Constants, constantsOf, excess } from "./solution.ts";
+import {
+  type Amounts,
+  type Balance,
+  balance,
+  type Constants,
+  constantsOf,
+  excess,
+  formed,
+} from "./solution.ts";
 import { ATTACKS, bare, HALOGENS, isWater, isWet, STRENGTH, type Thing } from "./thing.ts";
 
 /** Everything that says what two chemicals do together. */
@@ -44,6 +61,10 @@ export interface Meeting {
 const DISSOLVES = 0.1;
 /** Precipitates must be this far beyond their limit, as a logarithm: a factor of 2. */
 const MARGIN = 0.3;
+/** The same for hydroxides, for each OH-: metals also form basic salts, which dissolve less. */
+const BASIC = 1;
+/** In stronger solutions, in mol/L, the forces between ions are not known: a factor of 8. */
+const TOO_STRONG = 0.5;
 /**
  * An acid and a base react if this many protons change sides, in mol/L. Less moves in every
  * mixture, such as between two acids, and nobody sees or feels it.
@@ -58,6 +79,10 @@ const VOLTS = 0.2;
 const CLEARLY_ALKALINE = 9;
 /** Less of a solid than this, in mol/L, cannot be seen. */
 const SEEN = 0.001;
+/** So close to the start of a colour step, the pH is not known well enough to say what people see. */
+const PH_MARGIN = 0.2;
+/** Slower reactions with the water must not hide what is dissolved in it. */
+const SLOW = ["minutes", "hours", "days"];
 
 const AS_MOLECULES: Readonly<Record<string, string>> = {
   CH3COOH: "CH3COOH",
@@ -188,8 +213,9 @@ export class Coverage {
     });
     const now = matches.find(({ by, needs }) => by !== "slow" && needs.length === 0);
     // That a gas dissolves in the water must not hide what it does with the rest.
-    const isGas = [a, b].some(({ kind }) => kind === "gas") && ![a, b].some(isWater);
-    if (now && !(isGas && now.by === "water")) return reacts(now);
+    const isGas = [a, b].some(({ kind }) => kind === "gas");
+    const isWeak = now?.by === "water" && (isGas || SLOW.includes(this.#speed(now.id) ?? ""));
+    if (now && (!isWeak || [a, b].some(isWater))) return reacts(now);
     const calculated = this.#dissolving(a, b) ?? this.#calculated(a, b);
     // One that needs heat still counts, but only if nothing happens before. If only protons
     // move, the record knows better what people notice. In pure water, the mildest comes first.
@@ -205,7 +231,54 @@ export class Coverage {
     if (now) return reacts(now);
     const slow = matches.find(({ by }) => by === "slow");
     if (slow && !this.#isKept(a, b)) return reacts(slow);
+    const except = this.#excepted(a, b);
+    if (except) return { result: "unknown", by: `except: ${except}` };
     return { result: "nothing", by: calculated?.by ?? "quiet" };
+  }
+
+  /**
+   * A record that would apply if something else were not there. It does not say what happens
+   * instead. That is fine if a source says "nothing", if it is what forms, or if a constant
+   * has already told us how much of a solid can form.
+   */
+  #excepted(a: Thing, b: Thing): string | undefined {
+    const all = [...a.species.keys(), ...b.species.keys()];
+    return this.#records.excepted(a, b).find(({ equation: { left, right }, found }) => {
+      const made = right.map(({ formula }) => formula);
+      const isSalt = left.every(({ state }) => state === "aq");
+      if (isSalt && this.#constants.solids.some(({ formula }) => made.includes(formula)))
+        return false;
+      return !found.some(
+        (name) => made.includes(bare(name)) || all.some((other) => this.#isQuiet(name, other)),
+      );
+    })?.id;
+  }
+
+  /** Whether a source says that a metal ion forms no such solid with the other chemical. */
+  #isKnown(a: Thing, b: Thing, { ions }: { ions: readonly { species: string }[] }): boolean {
+    const metal = ions.find(({ species }) => chargeOf(species) > 0)?.species ?? "";
+    const rest = ions.find(({ species }) => chargeOf(species) < 0)?.species ?? "";
+    const elements = [...parseFormula(rest).atoms.keys()].filter(
+      (one) => !["O", "H"].includes(one),
+    );
+    // Carbon dioxide can bring carbonate, for example. Mixtures such as air have no formula.
+    const atomsOf = (name: string) => (/^[A-Z]/.test(name) ? parseFormula(bare(name)).atoms : null);
+    const brings = (name: string) =>
+      name === `${rest}(aq)` || elements.some((element) => atomsOf(name)?.has(element));
+    return [
+      { one: a, other: b },
+      { one: b, other: a },
+    ].some(
+      ({ one, other }) =>
+        one.species.has(`${metal}(aq)`) &&
+        [...other.species.keys()].some(
+          (name) => brings(name) && this.#isQuiet(`${metal}(aq)`, name),
+        ),
+    );
+  }
+
+  #speed(id: string): string | undefined {
+    return this.#knowledge.reactions.find((one) => one.id === id)?.speed?.word;
   }
 
   /** Whether something in the water, such as an alkali, keeps a metal from rusting. */
@@ -241,12 +314,15 @@ export class Coverage {
     const formula = substance.formula.split("·")[0] ?? "";
     const asGas = forms.includes("gas");
     const dissolved = AS_MOLECULES[formula];
-    const most = this.#most(substance);
+    const known = this.#most(substance);
+    // What is sold as a solution dissolves at least that much, even without a value.
+    const isSolution = known === undefined && forms.includes("solution");
+    const most = known ?? (isSolution ? STRENGTH : 0);
     if (asGas) species.set(`${formula}(g)`, 1);
     if (forms.includes("solution") || asGas) {
       // So little calcium hydroxide dissolves that limewater is always weaker.
       const strength = most > 0 ? Math.min(STRENGTH, most) : STRENGTH;
-      if (dissolved) amounts.set(dissolved, STRENGTH);
+      if (dissolved) amounts.set(dissolved, asGas ? strength : STRENGTH);
       else for (const [ion, count] of this.#split(formula)) amounts.set(ion, strength * count);
       for (const [ion, amount] of this.#dissolved(amounts)) species.set(`${ion}(aq)`, amount);
       // These acids act in their own ways, so they need their own records.
@@ -273,9 +349,9 @@ export class Coverage {
    * Strength of the strongest solution at room temperature, in mol/L. 0 means next to
    * nothing. Liquids and gases without a value mix with water as much as one likes.
    */
-  #most({ formula, solubility, roomState }: Substance): number {
+  #most({ formula, solubility, roomState }: Substance): number | undefined {
     const grams = this.#solubility(solubility);
-    if (grams === undefined) return roomState === "solid" ? 0 : Number.POSITIVE_INFINITY;
+    if (grams === undefined) return roomState === "solid" ? undefined : Number.POSITIVE_INFINITY;
     if (grams < DISSOLVES) return 0;
     const { elements } = this.#knowledge;
     const [dry = ""] = formula.split("·");
@@ -301,8 +377,10 @@ export class Coverage {
   #dissolved(amounts: ReadonlyMap<string, number>): [string, number][] {
     if (amounts.size === 0) return [];
     const { species } = balance(amounts, this.#constants);
+    // Metal ions that make water acidic go on doing so while the acid is used up.
+    const acid = [...amounts.keys()].some(isAcidIon) ? ATTACKS / 4 : ATTACKS;
     return [...species].filter(
-      ([name, amount]) => amount > (/^(H\+|OH-)$/.test(name) ? ATTACKS : STRENGTH / 1000),
+      ([name, amount]) => amount > (/^(H\+|OH-)$/.test(name) ? acid : STRENGTH / 1000),
     );
   }
 
@@ -372,7 +450,10 @@ export class Coverage {
   // ---- What follows from constants ----
 
   /** Equal volumes of both, each before the other comes, and each with as much pure water. */
-  #mixed(a: Thing, b: Thing): { mix: Balance; alone: Balance[]; thinner: Balance[] } | undefined {
+  #mixed(
+    a: Thing,
+    b: Thing,
+  ): { amounts: Amounts; mix: Balance; alone: Balance[]; thinner: Balance[] } | undefined {
     const amounts = new Map<string, number>();
     const both = [a, b].map((thing) => thing.amounts);
     const halves = both.map((one) => new Map([...one].map(([name, n]) => [name, n / 2])));
@@ -382,6 +463,7 @@ export class Coverage {
     if (amounts.size === 0) return undefined;
     const constants = this.#constants;
     return {
+      amounts,
       mix: balance(amounts, constants),
       alone: both.map((one) => balance(one, constants)),
       thinner: halves.map((one) => balance(one, constants)),
@@ -400,7 +482,7 @@ export class Coverage {
     if (a.amounts.size === 0 || b.amounts.size === 0 || !(isWet(a) || isWet(b))) return undefined;
     const mixed = this.#mixed(a, b);
     if (!mixed) return undefined;
-    const { mix, alone, thinner } = mixed;
+    const { amounts, mix, alone, thinner } = mixed;
     // Protons that each family gives away because the two have met. Limewater is weak, but
     // whatever it takes up counts.
     const alkali = Math.max(a.amounts.get("OH-") ?? 0, b.amounts.get("OH-") ?? 0);
@@ -437,9 +519,12 @@ export class Coverage {
       if (taken < SEEN && solid.ions.some(({ species }) => species === "OH-")) continue;
       const before = Math.max(...alone.map((one) => excess(one, solid)));
       const now = excess(mix, solid);
-      if (now > MARGIN && before < MARGIN) return { result: "reacts", by: solid.record };
+      const enough = mix.strength > TOO_STRONG ? 3 * MARGIN : MARGIN;
+      const forms = now > enough && before < enough;
+      if (forms && formed(amounts, this.#constants, solid) > SEEN)
+        return { result: "reacts", by: solid.record };
       // The constants are not good enough to say on which side of the limit it is.
-      if (now > -MARGIN && before < -MARGIN) close = solid.record;
+      if (now > -MARGIN && before < -MARGIN && !this.#isKnown(a, b, solid)) close = solid.record;
     }
     if (salts[0]) return named(salts[0]);
     const all = [...a.amounts.keys(), ...b.amounts.keys()];
@@ -486,13 +571,25 @@ export class Coverage {
     }
     const pH = this.#pH(other);
     if (changes.length === 0 || pH === undefined) return undefined;
-    // From water, which is neutral, to the other end of a colour step.
-    const crossed = changes.some(({ from: [first] }) => {
-      if (!first) return false;
+    // How far it is on the way from water, which is neutral, to the other end of a colour step:
+    // half of the step is needed to be sure.
+    const ways = changes.flatMap(({ from: [first] }) => {
+      if (!first) return [];
       const { low, high } = first;
-      return high <= 7 ? pH < high : low >= 7 ? pH > low : pH < 6 || pH > 8;
+      const middle = (low + high) / 2;
+      if (high <= 7) return [{ past: high - pH, enough: high - middle }];
+      if (low >= 7) return [{ past: pH - low, enough: middle - low }];
+      // Water is in the middle of the others. At the end of the step, all of it has changed.
+      const isOver = isWet(other) && (pH < low || pH > high);
+      return [{ past: Math.abs(pH - 7) - 1, enough: isOver ? -1 : PH_MARGIN }];
     });
-    if (crossed && other.kind === "solid" && pH > 7 && pH < CLEARLY_ALKALINE)
+    const isClose = ways.some(({ past }) => past > -PH_MARGIN);
+    const crossed = ways.some(({ past, enough }) => past > enough);
+    const isWeak = other.kind === "solid" && pH > 7 && pH < CLEARLY_ALKALINE;
+    // That close to it, a source may know better.
+    const isQuiet = [...other.species.keys()].some((name) => this.#isQuiet(`${id}(aq)`, name));
+    if (isClose && !crossed && isQuiet) return { result: "nothing", by: "quiet" };
+    if (isClose && (!crossed || isWeak))
       return { result: "unknown", by: `close to the limit: colour of ${id}` };
     return { result: crossed ? "reacts" : "nothing", by: `colour of ${id}` };
   }
@@ -587,8 +684,14 @@ export class Coverage {
           thing.species.has(acid) &&
           [...other.species.keys()].every((name) => this.#isQuiet(name, acid)),
       );
+    // Solids that dissolve only in hot acid leave the little acid of metal salts alone.
+    const isSlow = [...other.species.keys()].some(
+      (name) => this.#records.withAcid(bare(name)) === "slow",
+    );
+    const isLeft = isAcidSalt(thing) && other.kind === "solid" && isSlow;
     const all = [...thing.species]
       .filter(([name, amount]) => {
+        if (name === "H+(aq)" && isLeft) return false;
         // Hydrochloric acid is what its ions are.
         if (name === "HCl(aq)" || (isSpecial && name === "H+(aq)")) return false;
         if (amount < TRACE && !isAcidOrBase(name)) return false;
@@ -623,6 +726,9 @@ export class Coverage {
         ? undefined
         : gap;
     }
+    // Two ions of one metal, such as iron(II) and iron(III), can only trade places.
+    const isIon = [one, other].every((name) => /^[A-Z][a-z]?\+\d?\(aq\)$/.test(name));
+    if (isIon && x.split("+")[0] === y.split("+")[0]) return undefined;
     // What a reaction leaves behind does not react back.
     const isEnd = dissolved(one) && dissolved(other) && this.#ends.has(together(x, y));
     if (!isEnd && (GIVERS[x]?.includes(y) || GIVERS[y]?.includes(x))) return gap;
@@ -712,10 +818,8 @@ export class Coverage {
     if (isMetal && TAKERS.includes(ion)) return false;
     // Acids only attack what can take up protons.
     const salty = this.#split(solid).some(([part]) => STRONG_ACIDS.includes(part));
-    if (ion === "NH4+") {
-      const attack = this.#records.withAcid(solid);
-      if (this.#isQuiet(`${solid}(s)`, "H+(aq)") || attack === "slow") return true;
-    }
+    if (ion === "NH4+" && this.#isQuiet(`${solid}(s)`, "H+(aq)")) return true;
+    if (ion === "NH4+" && this.#records.withAcid(solid) === "slow") return true;
     if (["H+", "HNO3", "H2SO4", "NH4+"].includes(ion)) return salty;
     if (["OH-", "NH3"].includes(ion)) return false;
     const isBase = /CO3|OH/.test(solid) || OXIDES.includes(solid);
@@ -740,7 +844,8 @@ export class Coverage {
     );
     const per = (one: typeof salt) =>
       one.logK / (one.ions.find(({ species }) => species === kept)?.count ?? 1);
-    return other !== undefined && per(other) > per(salt);
+    const enough = kept === "OH-" ? BASIC : MARGIN;
+    return other !== undefined && per(other) > per(salt) + enough;
   }
 
   /** Volts of a metal, or `undefined` for anything else. */

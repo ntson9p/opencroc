@@ -977,6 +977,24 @@
     ]
   },
   {
+    "cation": "Mg+2",
+    "anion": "Cr2O7-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 150",
+        "text": "The chromates of the alkalis, and those of magnesium, calcium, xinc and copper are soluble"
+      },
+      {
+        "source": "ostwald-1914",
+        "place": "p. 639",
+        "text": "every cation that forms a sparingly soluble chromate will precipitate this from solutions of the dichromates",
+        "note": "So those whose chromate dissolves, such as magnesium, give no solid."
+      }
+    ]
+  },
+  {
     "cation": "Mn+2",
     "anion": "Cr2O7-2",
     "kind": "soluble",

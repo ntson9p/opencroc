@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { checkChemistry } from "../../tools/chemistry/check.ts";
 import type { Coverage } from "../../tools/chemistry/coverage.ts";
 import { readChemistry } from "../../tools/chemistry/read.ts";
-import { balance, constantsOf, excess } from "../../tools/chemistry/solution.ts";
+import { balance, constantsOf, excess, formed } from "../../tools/chemistry/solution.ts";
 
 const meet = (coverage: Coverage | undefined, first: string, second: string) => {
   const [a, b] = [first, second].map((id) => coverage?.things.find((thing) => thing.id === id));
@@ -30,6 +30,16 @@ describe("what is calculated", () => {
     ];
     const held = 2 * 4 * 0.509 * (0.6325 / 1.6325 - 0.3 * 0.4);
     expect(excess(salt, { ...solid, ions: both })).toBeCloseTo(-2 - held, 2);
+  });
+
+  it("counts how much of a solid forms", () => {
+    const ion = (species: string) => ({ species, count: 1 });
+    const solid = { record: "", formula: "", ions: [ion("Ag+"), ion("Cl-")] };
+    const both = ions(["Ag+", 0.2], ["Cl-", 0.2]);
+    // Half of it is left dissolved, if the limit is that of 0.1 mol/L: 2 · (−1 − 0.107).
+    expect(formed(both, constantsOf([]), { ...solid, logK: -2.214 })).toBeCloseTo(0.1, 3);
+    expect(formed(both, constantsOf([]), { ...solid, logK: -9.7 })).toBeCloseTo(0.2, 3);
+    expect(formed(both, constantsOf([]), { ...solid, logK: 0 })).toBeLessThan(1e-5);
   });
 });
 
@@ -89,6 +99,10 @@ describe("pairs without any record of a reaction", () => {
     ["magnesium", "lead-bromide", "two dry solids have no water to react in"],
     ["zinc-oxide", "bromothymol-blue", "hardly any of the oxide dissolves"],
     ["sodium-hydrogencarbonate", "potassium-dichromate", "dichromate is a weak acid"],
+    ["lead-nitrate", "carbon-dioxide", "too little solid to see"],
+    ["nickel-sulfate", "litmus", "too close to the start of its colour step"],
+    ["zinc-oxide", "lead-nitrate", "basic salts dissolve less than the hydroxide"],
+    ["zinc-oxide", "silver-nitrate", "the two oxides dissolve about as little"],
   ])("%s and %s stay without data: %s", (a, b) => {
     expect(meet(coverage, a, b).result).toBe("unknown");
   });
@@ -113,6 +127,16 @@ describe("the record that fits two chemicals", () => {
     ["hydrochloric-acid", "iron-iii-nitrate", "iron-iii-with-hydrochloric-acid", "yellow instead"],
     ["zinc-oxide", "iron-iii-chloride", "zinc-oxide-with-iron-iii-ions", "not with an acid"],
     ["aluminium", "copper-chloride", "aluminium-with-copper-ions", "chloride opens the oxide"],
+    ["magnesium-oxide", "iron-iii-chloride", "magnesium-oxide-with-iron-iii-ions", "brown solid"],
+    ["magnesium-oxide", "ammonium-chloride", "magnesium-oxide-with-ammonium-ions", "not the water"],
+    ["magnesium-hydroxide", "nickel-sulfate", "magnesium-hydroxide-with-nickel-ii-ions", ""],
+    ["calcium-hydroxide", "sulfur-dioxide", "calcium-hydroxide-with-sulfur-dioxide", "milky"],
+    ["tin", "iron-iii-chloride", "tin-with-iron-iii-ions", "there is more iron(III) than acid"],
+    ["carbon-dioxide", "ammonia", "carbon-dioxide-with-ammonia", "two gases make a solid"],
+    ["magnesium", "sodium-chloride", "magnesium-with-salt-solutions", "without heat"],
+    ["magnesium", "calcium-nitrate", "magnesium-with-salt-solutions", "without heat"],
+    ["magnesium", "sodium-hydrogencarbonate", "magnesium-metal-with-hydrogencarbonate", ""],
+    ["magnesium", "cobalt-chloride", "displacement: Mg Co+2", "cobalt comes before the water"],
   ])("%s and %s: %s %s", (a, b, record) => {
     expect(meet(coverage, a, b)).toEqual({ result: "reacts", by: record });
   });
@@ -127,8 +151,14 @@ describe("the record that fits two chemicals", () => {
     // A third chemical, which people can add.
     ["potassium-dichromate", "potassium-iodide", ["acid"]],
     ["magnesium", "water", ["heat"]],
+    ["magnesium", "sodium-sulfate", ["heat"]],
+    // In the usual test for iodides, dilute nitric acid sets no iodine free.
+    ["nitric-acid", "potassium-iodide", ["concentrated"]],
     ["lead-nitrate", "sodium-chloride", ["concentrated"]],
     ["silver-nitrate", "sodium-sulfate", ["concentrated"]],
+    // At this strength, the forces between ions are not known well enough.
+    ["silver-nitrate", "aluminium-sulfate", ["concentrated"]],
+    ["manganese-dioxide", "sulfuric-acid", ["heat", "concentrated"]],
     ["magnesium-chloride", "sulfuric-acid", ["concentrated"]],
     ["ammonia", "air", ["strong heat", "catalyst"]],
   ])("%s and %s need %j", (a, b, needs) => {
@@ -147,6 +177,11 @@ describe("the record that fits two chemicals", () => {
     ["starch", "calcium-chloride", "only the alkali in limewater makes starch a solid"],
     ["iron-iii-nitrate", "sodium-chloride", "nobody asks for an acid to change a shade"],
     ["zinc-oxide", "nickel-sulfate", "the oxide is too weak a base"],
+    ["iron-ii-sulfate", "iron-iii-nitrate", "two ions of one metal only trade places"],
+    ["methyl-orange", "carbon-dioxide", "a source says so, close to the colour step"],
+    ["lead-nitrate", "carbon-dioxide", "a source says so, close to the limit"],
+    ["iron-iii-oxide", "iron-iii-chloride", "only hot acid dissolves the oxide"],
+    ["calcium-carbonate", "ammonium-chloride", "hardly any of it dissolves"],
   ])("%s and %s show nothing: %s", (a, b) => {
     expect(meet(coverage, a, b).result).toBe("nothing");
   });
@@ -159,9 +194,18 @@ describe("the record that fits two chemicals", () => {
     ["aluminium", "copper-sulfate", "without chloride, the oxide can keep it from reacting"],
     ["copper", "copper-chloride", "chloride lets dissolved copper attack copper"],
     ["starch", "calcium-hydroxide", "limewater can make starch a solid"],
-    ["iron-iii-oxide", "iron-iii-chloride", "its acid only comes from the iron"],
     ["lead-oxide", "sodium-sulfate", "it can turn into the sulfate"],
-    ["carbon-dioxide", "ammonia", "two dry gases"],
+    ["magnesium", "sodium-carbonate", "it reacts, but no source says what forms"],
+    ["phenolphthalein", "sodium-hydrogencarbonate", "pink if some of it has become carbonate"],
+    ["magnesium-oxide", "aluminium-chloride", "that water turns it into the hydroxide hides more"],
+    ["zinc", "aluminium-sulfate", "the acid that the metal ion makes does not run out"],
+    ["ethanoic-acid", "iron-iii-nitrate", "a record leaves it out: it may turn darker"],
+    [
+      "sulfuric-acid",
+      "ammonium-nitrate",
+      "a record leaves it out: hot ammonium nitrate can explode",
+    ],
+    ["magnesium-oxide", "ammonium-iron-ii-sulfate", "a record leaves iron(II) out"],
   ])("%s and %s stay without data: %s", (a, b) => {
     expect(meet(coverage, a, b).result).toBe("unknown");
   });
@@ -179,7 +223,9 @@ describe("the record that fits two chemicals", () => {
     ["lead-oxide", "phosphoric-acid", "unknown", ""],
     ["lead-oxide", "ethanoic-acid", "reacts", "lead-oxide-with-acid"],
     ["calcium-oxide", "phosphoric-acid", "reacts", "calcium-oxide-with-water"],
-    ["manganese-dioxide", "phosphoric-acid", "unknown", ""],
+    // The oxide takes electrons, and these acids could give some.
+    ["manganese-dioxide", "phosphoric-acid", "nothing", ""],
+    ["manganese-dioxide", "ethanoic-acid", "unknown", ""],
   ])("%s and %s: %s %s", (a, b, result, record) => {
     const meeting = meet(coverage, a, b);
     expect([meeting.result, meeting.result === "reacts" ? meeting.by : ""]).toEqual([

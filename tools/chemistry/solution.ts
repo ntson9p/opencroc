@@ -216,3 +216,21 @@ export function excess({ species, strength }: Balance, { ions, logK }: Solid): n
   }
   return log;
 }
+
+/** How much of a solid forms, in mol per litre, until its ions are down to the limit. */
+export function formed(amounts: Amounts, constants: Constants, solid: Solid): number {
+  let [low, high] = [0, Math.max(...amounts.values())];
+  for (let i = 0; i < 20; i += 1) {
+    const middle = (low + high) / 2;
+    const rest = new Map(amounts);
+    // Taking away OH- leaves H+: the charge decides about the pH.
+    for (const { species, count } of solid.ions) {
+      rest.set(species, (rest.get(species) ?? 0) - middle * count);
+    }
+    const left = balance(rest, constants);
+    const isThere = [...left.species.values()].every((amount) => amount >= 0);
+    if (isThere && excess(left, solid) > 0) low = middle;
+    else high = middle;
+  }
+  return low;
+}

@@ -38,8 +38,8 @@
     {
       "what": "colour",
       "words": {
-        "en": "Soon the gas turns yellow and brown, because bromine forms",
-        "vi": "Sau đó khí chuyển sang màu vàng rồi nâu do tạo thành brom"
+        "en": "Soon the gas turns yellow and brown, because bromine forms. It is poisonous.",
+        "vi": "Sau đó khí chuyển sang màu vàng rồi nâu do có brom tạo thành. Khí này độc."
       },
       "from": [
         {
@@ -53,6 +53,36 @@
           "place": "p. 271",
           "text": "free bromine is being produced at the same time",
           "note": "Potassium bromide."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 261",
+          "text": "It is poisonous, and attacks the skin"
+        }
+      ]
+    },
+    {
+      "what": "smell",
+      "words": {
+        "en": "Sulfur dioxide forms too. It smells like burning sulfur and is poisonous.",
+        "vi": "Có cả lưu huỳnh đioxit, mùi hắc như lưu huỳnh cháy. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 271",
+          "text": "If we examine the gas still further, we recognize also the presence of sulphur dioxide.",
+          "note": "Potassium bromide."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 318",
+          "text": "is a colorless gas of a strong- suffocating- odor of burning sulphur"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 318",
+          "text": "The gas and the free acid, not the salts, are quite poisonous"
         }
       ]
     }
@@ -62,6 +92,10 @@
     {
       "what": "salt that forms",
       "why": "The books name it only for potassium bromide: potassium hydrogensulfate (Smith, p. 271)."
+    },
+    {
+      "what": "solutions",
+      "why": "The sources describe the solid salts. None says what happens with a solution."
     }
   ],
   "reviewedBy": []

@@ -1,0 +1,47 @@
+{
+  "id": "magnesium-metal-with-hydrogencarbonate",
+  "equation": "Mg(s) + 2 HCO3-(aq) = MgCO3(s) + CO3-2(aq) + H2(g)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 214",
+      "text": "to form MgCO, , Na.CO, and H",
+      "note": "The words before: it is also attacked by the acid alkali carbonates, as NaHCO3."
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 273",
+      "text": "hydrocarbonates dissolve the metal with the evolution of hydrogen",
+      "note": "Hydrogencarbonates of the alkali metals."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless gas",
+        "vi": "sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 273",
+          "text": "hydrocarbonates dissolve the metal with the evolution of hydrogen"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "No source says how fast it is."
+    },
+    {
+      "what": "the solid",
+      "why": "Prescott writes MgCO3. Other sources find that solids from such solutions also hold water and hydroxide (smith-1922, p. 766). No source says whether it can be seen here."
+    }
+  ],
+  "reviewedBy": []
+}

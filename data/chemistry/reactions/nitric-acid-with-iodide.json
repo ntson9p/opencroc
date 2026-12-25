@@ -16,10 +16,23 @@
       "source": "smith-1922",
       "place": "p. 537",
       "text": "acid the products are free sulphur, iodine, and sulphuric acid",
-      "note": "The sentence starts on p. 536: hydrogen sulphide, hydrogen iodide and sulphurous acid interact with nitric acid. With diluted nitric acid …"
+      "note": "The sentence starts on p. 536: hydrogen sulphide, hydrogen iodide and sulphurous acid interact with nitric acid. With diluted nitric acid … Smith does not say how dilute. Mendeleeff (p. 285) finds no iodine with dilute acid."
     }
   ],
-  "needs": [],
+  "needs": [
+    {
+      "what": "concentrated",
+      "detail": "nitric acid",
+      "from": [
+        {
+          "source": "mendeleeff-1901",
+          "place": "p. 285",
+          "text": "but not by dilute nitric acid",
+          "note": "The sentence is about what sets iodine free from potassium iodide."
+        }
+      ]
+    }
+  ],
   "sees": [
     {
       "what": "colour",
@@ -40,7 +53,15 @@
   "missing": [
     {
       "what": "how long it takes",
-      "why": "Unless it is warmed, nitric acid works slowly (Prescott and Johnson, p. 278). No source gives a time."
+      "why": "No source gives a time. Nitrous acid does the same much faster than nitric acid (Prescott and Johnson, p. 355)."
+    },
+    {
+      "what": "how strong the acid must be",
+      "why": "No source gives a number. The halide test with dilute nitric acid and silver nitrate works because dilute acid leaves iodide alone."
+    },
+    {
+      "what": "more acid",
+      "why": "Concentrated acid also turns some of the iodine into iodic acid (Prescott and Johnson, p. 355)."
     }
   ],
   "reviewedBy": []

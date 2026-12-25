@@ -1,0 +1,22 @@
+{
+  "id": "methyl-orange-with-carbon-dioxide",
+  "between": ["methyl-orange(aq)"],
+  "and": ["CO2(g)", "CO2(aq)"],
+  "why": {
+    "en": "Carbonic acid is too weak to change the colour of methyl orange clearly.",
+    "vi": "Axit cacbonic quá yếu để làm metyl da cam đổi màu rõ rệt."
+  },
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 564",
+      "text": "methyl orange T.S. is not affected by the presence of carbonic acid"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 625",
+      "text": "As is the case with carbonic acid, boric acid is not affected by methyl orange."
+    }
+  ],
+  "reviewedBy": []
+}

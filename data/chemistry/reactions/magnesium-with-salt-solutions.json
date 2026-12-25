@@ -1,0 +1,85 @@
+{
+  "id": "magnesium-with-salt-solutions",
+  "equation": "Mg(s) + 2 H2O(l) = Mg(OH)2(s) + H2(g)",
+  "from": [
+    {
+      "source": "mellor-1923",
+      "place": "p. 273",
+      "text": "magnesium furnishes hydrogen more rapidly than with water, and magnesium",
+      "note": "With solutions of the alkali chlorides. The sentence goes on: hydroxide is formed."
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 273",
+      "text": "earths are feebly attacked by magnesium with the evolution of hydrogen",
+      "note": "Solutions of salts of the alkaline earths."
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 274",
+      "text": "with aq. soln. of magnesium nitrate, chloride, sulphate, and acetate",
+      "note": "The words before: magnesium liberates hydrogen from solutions of magnesium salts."
+    }
+  ],
+  "except": ["Al+3(aq)", "Fe+3(aq)", "Co+2(aq)", "Cl2(aq)", "H+(aq)", "OH-(aq)"],
+  "needs": [
+    {
+      "what": "catalyst",
+      "detail": "Cl-(aq), Mg+2(aq), Ca+2(aq) or Ba+2(aq)",
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 273",
+          "text": "the potassium chloride remains unchanged, and magnesium hydroxide",
+          "note": "The words before: the action is catalytic."
+        },
+        {
+          "source": "mellor-1923",
+          "place": "p. 273",
+          "text": "anions of neutral salts in soln. act catalytically on the decomposition of water by magnesium"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "a few small bubbles of a colourless gas, slowly",
+        "vi": "sủi ít bọt khí không màu, chậm"
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 273",
+          "text": "sodium hydroxide is formed with the slow development of hydrogen",
+          "note": "With a solution of sodium chloride."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "Smith, Ostwald and Prescott do not describe it. Mellor names several chemists who measured it."
+    },
+    {
+      "what": "agreement of the sources",
+      "why": "With sodium chloride, one chemist finds sodium hydroxide, another that the salt does not change and magnesium hydroxide forms (Mellor 1923, p. 273). With magnesium salts, basic salts form (p. 274). The equation gives the simplest case."
+    },
+    {
+      "what": "other salts",
+      "why": "Mellor (1923, p. 273) calls the action of the sulfates of sodium and potassium very slow, and that of sodium nitrate feeble. So we say for them what holds for water: it takes heat."
+    },
+    {
+      "what": "speed",
+      "why": "Mellor (1923, p. 273) has a graph for 18 to 19 °C, but it cannot be read in the scan. Magnesium chloride works fastest and potassium chloride slowest (p. 274)."
+    },
+    {
+      "what": "chlorides of other metals",
+      "why": "The source only speaks of the alkali metals, magnesium and the alkaline earths. The chlorides of less reactive metals first give the metal, and those of aluminium and iron(III) are acidic."
+    }
+  ],
+  "reviewedBy": []
+}

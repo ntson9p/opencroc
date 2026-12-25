@@ -24,8 +24,8 @@
     {
       "what": "dissolves",
       "words": {
-        "en": "The powder dissolves",
-        "vi": "Bột tan dần"
+        "en": "Some of the powder dissolves. With more ammonium salt, all of it does",
+        "vi": "Một phần bột tan ra. Nếu có nhiều muối amoni hơn thì tan hết"
       },
       "from": [
         {
@@ -37,7 +37,7 @@
           "source": "smith-1922",
           "place": "p. 766",
           "text": "all the magnesium hydroxide may thus dissolve",
-          "note": "Only with much more ammonium chloride than hydroxide."
+          "note": "With sufficiently much ammonium chloride. \"With only a small excess\", some solid is left."
         }
       ]
     }

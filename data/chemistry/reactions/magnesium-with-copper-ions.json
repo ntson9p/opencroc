@@ -6,7 +6,7 @@
       "source": "smith-1922",
       "place": "p. 404",
       "text": "the metals can be set down in an order such that each metal displaces those following it in the list and is displaced by those preceding it.",
-      "note": "Mellor (1923, p. 273) also finds hydrogen and copper compounds that do not dissolve, because magnesium reacts with the water too."
+      "note": "Mellor (1923, p. 274) also finds hydrogen and copper compounds that do not dissolve, because magnesium reacts with the water too."
     },
     {
       "source": "prescott-johnson-1904",
@@ -60,8 +60,28 @@
           "note": "About the magnesium ion."
         }
       ]
+    },
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless gas",
+        "vi": "sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 274",
+          "text": "and hydrogen when magnesium acts on a soln. of a copper salt"
+        }
+      ]
     }
   ],
   "syllabus": ["0620: 9.4", "9701: 24.2"],
+  "missing": [
+    {
+      "what": "copper chloride",
+      "why": "Mellor (1923, p. 274) names chemists who found other things as well: from a neutral solution much copper(I) oxide, or no copper but copper(I) chloride, a basic copper chloride and hydrogen. With acid, only copper forms. We show the copper."
+    }
+  ],
   "reviewedBy": []
 }

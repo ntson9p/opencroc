@@ -104,12 +104,12 @@ Published and calculated mean activity coefficients for hydrochloric acid:
 
 | Concentration (mol/kg) | Published | PHREEQC default data | PHREEQC Pitzer data |
 |---|---|---|---|
-| 0.1 | 0.796 | 0.795 | 0.795 |
-| 0.5 | 0.757 | 0.705 | 0.759 |
-| 1.0 | 0.809 | 0.673 | 0.812 |
+| 0.1 | 0.797 | 0.795 | 0.795 |
+| 0.5 | 0.759 | 0.705 | 0.759 |
+| 1.0 | 0.811 | 0.673 | 0.812 |
 | 2.0 | 1.009 | 0.650 | 1.011 |
 
-Published values are from Robinson and Stokes, *Electrolyte Solutions*, entered from memory while drafting. They must be confirmed against the book before use as test references.
+Published values, at 25 °C, are from W. J. Hamer and Y.-C. Wu of the US National Bureau of Standards, [*J. Phys. Chem. Ref. Data* 1, 1047 (1972)](https://srd.nist.gov/jpcrdreprint/1.3253108.pdf), table 4. The same tables hold 78 more acids, bases and salts with one charge each.
 
 Schools often use 1–2 M acids, so:
 
@@ -153,9 +153,19 @@ The build creates a table of every pair of chemicals. Each pair must be one of: 
 The table asks: what happens if the two are brought together at room temperature, in water if one of them is dissolved, at 0.1 mol/L? `tools/chemistry/coverage.ts` decides in this order, and `tools/chemistry/match.ts` finds the record:
 
 1. A record in `reactions` applies. If it only needs heat, light, a strong solution or a third chemical, namely an acid, the table says so. Of several records, the one that names more of what is there comes first, then the one with more of it. A metal such as sodium reacts with the water of any solution. Rust and the like come last, but in pure water the mildest conditions come first: iron rusts long before there is steam.
-2. A calculation with our constants shows that a solid forms, that protons move, or that one metal pushes out another. The forces between ions are estimated with the equation of Davies. Closer to a limit than the constants are good, which is a factor of 2 for solids and 0.2 V for metals, the pair is "not modelled".
+2. A calculation with our constants shows that a solid forms, that protons move, or that one metal pushes out another. The forces between ions are estimated with the equation of Davies. Closer to a limit than the constants are good, the pair is "not modelled". The table below gives these margins.
 3. A gas or a solid dissolves in pure water.
 4. For every particle of one and every particle of the other, a record in `quiet`, a rule for salts or a constant says that nothing happens. **One particle without an answer makes the whole pair "not modelled".**
+
+The margins are our own choice, because no source gives one number for how good the constants are:
+
+| What is decided | Margin |
+|---|---|
+| Whether a solid forms | A factor of 2. Above an ionic strength of 0.5 mol/L, where the equation of Davies no longer holds, a factor of 8 |
+| Whether people see the solid | More than 0.001 mol/L of it |
+| Whether an oxide or hydroxide takes hydroxide from the ions of another metal | A factor of 10 for each OH⁻, because metals also form basic salts, which dissolve less |
+| Whether one metal pushes out another | 0.2 V |
+| Colour of an indicator | The pH must be past the middle of the colour step. From 0.2 before the start of the step to its middle, only a source can say "no visible change" |
 
 More rules, each with a test:
 
@@ -164,7 +174,12 @@ More rules, each with a test:
 - Metal ions such as iron(III) make water acidic. That does not count as an acid: a hydroxide may form and cover the solid. Such pairs need their own records.
 - Air brings oxygen, and so little carbon dioxide that only a solid, as in limewater, makes it visible.
 - A reaction that needs nothing does not run backwards. So what it leaves dissolved shows nothing together.
-- A record can name exceptions (`except`), if a source or a school experiment shows that a third particle changes the result. With an exception, the record does not apply, and nothing takes its place.
+- A record can name exceptions (`except`), if a source or a school experiment shows that a third particle changes the result. With an exception, the record does not apply. The pair is then "not modelled", unless another record says what happens instead.
+- A slow reaction with the water, such as that of magnesium oxide, does not hide what the solid could do with what is dissolved.
+- Metal ions such as iron(III) go on making acid while it is used up. So their acid counts from a quarter of the usual amount. Solids that dissolve only in hot acid stay as they are.
+- Closer to a limit than the margin, a source can still settle it: Ostwald writes that carbon dioxide gives no solid with lead nitrate.
+- Something that only speeds up a reaction with cold water, such as chloride with magnesium, counts only if it is there.
+- Two ions of the same metal, such as iron(II) and iron(III), can only trade places, which nobody sees.
 
 Chlorine, bromine or iodine with ammonia or an ammonium salt is always "not modelled", even though there are records: with too little ammonia, explosive compounds can form. The app must say that this is dangerous. The same holds for potassium permanganate with *concentrated* sulfuric acid. The table is about dilute acid, which is common in schools and shows nothing.
 

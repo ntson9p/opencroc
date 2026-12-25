@@ -44,5 +44,11 @@
     }
   ],
   "syllabus": ["9701: 24.2"],
+  "missing": [
+    {
+      "what": "the oxide on aluminium",
+      "why": "With copper sulfate, the oxide can keep aluminium from reacting. For iron(III) salts, whose solutions are acidic, Prescott names no such limit, but also no time."
+    }
+  ],
   "reviewedBy": []
 }

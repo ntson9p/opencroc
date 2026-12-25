@@ -20,7 +20,7 @@
       "what": "colour",
       "words": {
         "en": "the yellow-brown solution becomes much paler",
-        "vi": "dung dịch vàng nâu nhạt màu đi nhiều"
+        "vi": "màu vàng nâu của dung dịch nhạt đi nhiều"
       },
       "from": [
         {
@@ -40,7 +40,7 @@
   "missing": [
     {
       "what": "weak acids",
-      "why": "Ethanoic, citric and phosphoric acid form compounds with iron(III) that have their own colours. No source of ours describes them."
+      "why": "Ethanoic, citric and phosphoric acid form compounds with iron(III) that have their own colours. Ostwald (p. 607) describes the dark red colour with sodium ethanoate. No source of ours says what the acids alone do."
     }
   ],
   "reviewedBy": []

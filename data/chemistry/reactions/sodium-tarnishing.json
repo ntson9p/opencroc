@@ -6,7 +6,7 @@
       "source": "mellor-1918",
       "place": "p. 352",
       "text": "tarnish at once when exposed to the air owing to the formation of a film of oxide",
-      "note": "About sodium and potassium. Perfectly dry air does nothing (Mellor 1918, p. 352). The oxide takes up water and carbon dioxide from the air, so later the layer is not pure oxide."
+      "note": "About sodium and potassium. Perfectly dry air does nothing (Mellor 1918, p. 352)."
     },
     {
       "source": "smith-1922",
@@ -75,5 +75,11 @@
     ]
   },
   "syllabus": ["0620: 8.2"],
+  "missing": [
+    {
+      "what": "what the layer becomes",
+      "why": "Hydroxides of sodium and potassium take up water and carbon dioxide from the air (Mellor 1918, p. 349), so later the layer is not pure oxide. No source of ours says how fast."
+    }
+  ],
   "reviewedBy": []
 }

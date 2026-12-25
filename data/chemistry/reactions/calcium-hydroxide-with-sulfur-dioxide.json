@@ -1,0 +1,53 @@
+{
+  "id": "calcium-hydroxide-with-sulfur-dioxide",
+  "equation": "Ca+2(aq) + 2 OH-(aq) + SO2(g) = CaSO3(s) + H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 318",
+      "text": "made by action of sulphurous acid upon the oxides or hydroxides of the metals",
+      "note": "The sentence is about the sulfites of the ordinary metals."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 320",
+      "text": "the precipitate of calcium sulphite being less soluble in water than the corresponding sulphate"
+    },
+    {
+      "source": "mendeleeff-1901-2",
+      "place": "p. 522",
+      "text": "in order to form the insoluble calcium sulphite",
+      "note": "Sulfur dioxide with calcium chloride and magnesium hydroxide."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "The clear limewater turns milky: a white precipitate",
+        "vi": "Nước vôi trong vẩn đục: xuất hiện kết tủa trắng"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 320",
+          "text": "Calcium chloride reacts similar to barium chloride, the precipitate of calcium sulphite",
+          "note": "A few lines above: with barium chloride, the precipitate is white."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "the same in limewater",
+      "why": "Mendeleeff describes it with magnesium hydroxide as the alkali. Smith, Mellor, Ostwald and Remsen do not describe calcium sulfite in limewater."
+    },
+    {
+      "what": "more gas",
+      "why": "Calcium sulfite dissolves in sulfurous acid (Prescott, p. 213). No source says when limewater becomes clear again."
+    }
+  ],
+  "reviewedBy": []
+}

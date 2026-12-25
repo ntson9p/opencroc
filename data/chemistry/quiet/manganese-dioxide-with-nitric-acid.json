@@ -1,7 +1,7 @@
 {
   "id": "manganese-dioxide-with-nitric-acid",
   "between": ["MnO2(s)"],
-  "and": ["HNO3(aq)"],
+  "and": ["HNO3(aq)", "H+(aq)"],
   "why": {
     "en": "Manganese dioxide does not dissolve in nitric acid.",
     "vi": "Mangan đioxit không tan trong axit nitric."
@@ -10,7 +10,8 @@
     {
       "source": "prescott-johnson-1904",
       "place": "p. 173",
-      "text": "insoluble in nitric acid, dilute or concentrated: concentrated sulphuric acid with heat decomposes it"
+      "text": "insoluble in nitric acid, dilute or concentrated: concentrated sulphuric acid with heat decomposes it",
+      "note": "That dilute sulfuric and phosphoric acid do not dissolve it either is our conclusion: they are no stronger, and like nitric acid they give no electrons."
     }
   ],
   "reviewedBy": []

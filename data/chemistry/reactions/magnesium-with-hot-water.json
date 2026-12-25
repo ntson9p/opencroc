@@ -19,6 +19,7 @@
       "text": "Magnesium very slowly decomposes boiling water."
     }
   ],
+  "except": ["CO3-2(aq)"],
   "needs": [
     {
       "what": "heat",
@@ -64,6 +65,10 @@
     {
       "what": "speed",
       "why": "The sources say \"slowly\" and \"very slowly\", but give no time."
+    },
+    {
+      "what": "carbonates",
+      "why": "Mellor (1923, p. 273) says that magnesium reacts with a cold solution of sodium carbonate, but not what forms. It could be a basic carbonate."
     }
   ],
   "reviewedBy": []

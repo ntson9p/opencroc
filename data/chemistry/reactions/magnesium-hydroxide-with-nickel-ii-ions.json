@@ -1,0 +1,44 @@
+{
+  "id": "magnesium-hydroxide-with-nickel-ii-ions",
+  "equation": "Mg(OH)2(s) + Ni+2(aq) = Ni(OH)2(s) + Mg+2(aq)",
+  "from": [
+    {
+      "source": "mellor-1923",
+      "place": "p. 287",
+      "text": "when magnesium hydroxide is added to soln. of manganese, iron, or nickel sulphate, basic salts of these metals are precipitated"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "pale green precipitate",
+        "vi": "kết tủa xanh lục nhạt"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 496",
+          "text": "tion of a nickel salt, a pale green precipitate of nickelous hydroxide, Ni(OH)2"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "formula of the solid",
+      "why": "The source speaks of basic salts and gives no formula. The equation shows the simplest case, the hydroxide."
+    },
+    {
+      "what": "second source",
+      "why": "Smith, Mellor, Ostwald and Prescott do not describe it."
+    },
+    {
+      "what": "speed",
+      "why": "No source says how fast it is."
+    }
+  ],
+  "reviewedBy": []
+}

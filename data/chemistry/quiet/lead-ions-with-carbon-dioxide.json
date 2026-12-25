@@ -1,0 +1,17 @@
+{
+  "id": "lead-ions-with-carbon-dioxide",
+  "between": ["Pb+2(aq)"],
+  "and": ["CO2(g)", "CO2(aq)"],
+  "why": {
+    "en": "Carbon dioxide gives no solid with lead nitrate, because the nitric acid that would form dissolves lead carbonate.",
+    "vi": "Cacbon đioxit không tạo kết tủa với chì nitrat, vì axit nitric sinh ra sẽ hoà tan chì cacbonat."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 681",
+      "text": "No carbonate is precipitated by carbon dioxide from the lead salts of strong acids, e.g. lead nitrate"
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,16 +1,22 @@
 {
   "id": "magnesium-hydroxide-with-alkali",
-  "between": ["Mg(OH)2(s)"],
+  "between": ["Mg(OH)2(s)", "MgO(s)"],
   "and": ["OH-(aq)"],
   "why": {
-    "en": "Magnesium hydroxide is a base and does not dissolve in alkalis.",
-    "vi": "Magie hiđroxit là bazơ và không tan trong kiềm."
+    "en": "Magnesium hydroxide is a base and does not dissolve in alkalis. Magnesium oxide turns into it.",
+    "vi": "Magie hiđroxit là bazơ và không tan trong kiềm. Magie oxit chuyển thành chất này."
   },
   "from": [
     {
       "source": "prescott-johnson-1904",
       "place": "p. 215",
       "text": "white, gelatinous, from solutions of magnesium salts; insoluble in excess of the reagent"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 766",
+      "text": "It combines slowly with water to form the hydroxide",
+      "note": "Magnesium oxide."
     }
   ],
   "reviewedBy": []

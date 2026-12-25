@@ -47,11 +47,15 @@
       ]
     }
   ],
-  "syllabus": [],
+  "syllabus": ["9701: 11.3"],
   "missing": [
     {
       "what": "salt that forms",
       "why": "The books write the sulfate. With more sulfuric acid, a sulfate becomes a hydrogensulfate (Smith, p. 674, for potassium)."
+    },
+    {
+      "what": "solutions",
+      "why": "The sources describe the solid salts. None says what happens with a solution."
     }
   ],
   "reviewedBy": []

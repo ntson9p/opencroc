@@ -36,9 +36,11 @@ const CONCENTRATED_ACID = "H2SO4(l)";
 export const isAcidOrBase = (name: string) => ["H+(aq)", "OH-(aq)"].includes(name);
 const isMetalIon = (name: string) => /^[A-Z][a-z]?\+\d?\(aq\)$/.test(name) && name !== "H+(aq)";
 
-/** Whether its H+ only comes from metal ions, such as iron(III), which take OH- from water. */
-const isAcidSalt = ({ amounts }: Thing) =>
-  !amounts.has("H+") && [...amounts.keys()].some((name) => /^(Fe|Al|Cr)\+3$/.test(name));
+/** Metal ions that take OH- from water and leave H+. */
+export const isAcidIon = (name: string) => /^(Fe|Al|Cr)\+3$/.test(name);
+/** Whether its H+ only comes from metal ions. */
+export const isAcidSalt = ({ amounts }: Thing) =>
+  !amounts.has("H+") && [...amounts.keys()].some(isAcidIon);
 
 /** Whether so little dissolves that some of the solid is always left. */
 const hasRest = ({ most }: Thing) => most < STRENGTH;
@@ -92,11 +94,29 @@ export class Records {
 
   /** The record that fits best of each kind: without needs, with needs, with water. */
   matching(a: Thing, b: Thing): Match[] {
+    return this.#matching(a, b, isUsual);
+  }
+
+  /** Records that would fit if they had no exceptions, and the exceptions that are there. */
+  excepted(a: Thing, b: Thing): { equation: Equation; id: string; found: string[] }[] {
+    const isException = (record: Reaction, things: Two<Thing>) => !isUsual(record, things);
+    const ids = new Set(this.#matching(a, b, isException).map(({ id }) => id));
+    return this.#reactions
+      .filter(({ record }) => ids.has(record.id))
+      .map(({ record, equation }) => ({
+        equation,
+        id: record.id,
+        found: record.except.filter((name) => [a, b].some(({ species }) => species.has(name))),
+      }));
+  }
+
+  #matching(a: Thing, b: Thing, counts: typeof isUsual): Match[] {
     const fits = [false, true].flatMap((dry) => {
       // Two solids can also be ground together. That matters if they usually are solutions.
       if (dry && !(a.solids.size > 0 && b.solids.size > 0)) return [];
       const sides = [brings(a, b, dry), brings(b, a, dry)] as const;
       return this.#reactions.flatMap(({ record, equation }) => {
+        if (!counts(record, [a, b])) return [];
         const fit = fitOf(record, equation, [a, b], sides, dry);
         return fit ? [{ ...fit, dry }] : [];
       });
@@ -119,6 +139,10 @@ export class Records {
 
 type Two<T> = readonly [T, T];
 
+/** Whether none of the exceptions of a record is there. */
+const isUsual = ({ except }: Reaction, things: Two<Thing>): boolean =>
+  !except.some((name) => things.some(({ species }) => species.has(name)));
+
 function fitOf(
   record: Reaction,
   { left, right }: Equation,
@@ -127,9 +151,6 @@ function fitOf(
   dry: boolean,
 ): (Match & { amount: number; names: number; makesSolid: boolean }) | undefined {
   const all = left.map(({ formula, state }) => `${formula}(${state})`);
-  if (record.except.some((name) => things.some(({ species }) => species.has(name)))) {
-    return undefined;
-  }
   const makesSolid = right.some(({ state }) => state === "s");
   // Nobody sees what so little carbon dioxide does, unless a solid forms.
   if (all.includes("CO2(g)") && things.some(({ id }) => id === "air") && !makesSolid) {
@@ -193,6 +214,8 @@ function fitOf(
     } else if (needs.has("concentrated") && named.some((name) => side.has(name))) {
       // More of what is there already, such as chloride, is what it takes.
     } else if (all.includes("H2O(l)") && isWet(other)) {
+      // Something that makes it faster in cold water only matters if it is there.
+      if (needs.has("catalyst")) return undefined;
       by = record.needs.length > 0 ? "slow" : "water";
     } else if (
       !(all.includes("H2O(g)") && (needs.has("steam") ? isWater(other) : other.id === "air"))

@@ -87,6 +87,9 @@ const MISSING: Readonly<Record<string, string>> = {
 const OTHER_SIGNS: Readonly<Record<string, string>> = {
   "aluminium + copper-chloride: bubbles": "Chloride opens the oxide. Our sources only name copper.",
   "calcium + water: precipitate": "The water turns cloudy.",
+  "magnesium + copper-chloride: bubbles": "Magnesium also reacts with the water (Mellor 1923).",
+  "magnesium + copper-nitrate: bubbles": "Magnesium also reacts with the water (Mellor 1923).",
+  "magnesium + copper-sulfate: bubbles": "Magnesium also reacts with the water (Mellor 1923).",
   "magnesium + water: bubbles": "In hot water there are bubbles. The syllabus means steam.",
   "potassium-manganate-vii + hydrogen-peroxide: precipitate": "Without acid: a brown solid.",
   "potassium-manganate-vii + sodium-sulfite: precipitate": "Without acid: a brown solid.",

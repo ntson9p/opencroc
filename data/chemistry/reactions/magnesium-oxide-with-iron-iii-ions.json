@@ -1,0 +1,54 @@
+{
+  "id": "magnesium-oxide-with-iron-iii-ions",
+  "equation": "3 MgO(s) + 2 Fe+3(aq) + 3 H2O(l) = 2 Fe(OH)3(s) + 3 Mg+2(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 68",
+      "text": "The antidote may be prepared by adding magnesia (magnesium oxide)",
+      "note": "The sentence goes on: \"to ferric chloride\". The antidote is freshly made iron(III) hydroxide."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 168",
+      "text": "Ferric Hydroxide with Magnesium Oxide",
+      "note": "Made from iron(III) sulfate and magnesium oxide."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 169",
+      "text": "slowly add to it the diluted solution of ferric sulphate",
+      "note": "\"It\" is magnesium oxide in water."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "red-brown precipitate",
+        "vi": "kết tủa nâu đỏ"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 254",
+          "text": "a reddish-brown precipitate of ferric hydroxide will be formed"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 896",
+          "text": "Ferric hydroxide Fe(OH)3 appears as a brown precipitate when a base is added to a ferric salt."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "No source says how fast it is."
+    }
+  ],
+  "reviewedBy": []
+}

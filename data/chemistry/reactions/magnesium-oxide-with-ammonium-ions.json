@@ -1,0 +1,57 @@
+{
+  "id": "magnesium-oxide-with-ammonium-ions",
+  "equation": "MgO(s) + 2 NH4+(aq) = Mg+2(aq) + 2 NH3(aq) + H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 766",
+      "text": "Magnesium oxide also dissolves in salts of ammonium."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 563",
+      "text": "magnesia dissolves abundantly in any ammonium salt, e.g. ammonium chloride"
+    }
+  ],
+  "except": ["Fe+2(aq)"],
+  "needs": [],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "Some of the powder dissolves. With more ammonium salt, all of it does",
+        "vi": "Một phần bột tan ra. Nếu có nhiều muối amoni hơn thì tan hết"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 766",
+          "text": "Magnesium oxide also dissolves in salts of ammonium."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 766",
+          "text": "magnesium hydroxide interacts with solutions of ammonium salts and passes into solution"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 766",
+          "text": "all the magnesium hydroxide may thus dissolve",
+          "note": "With sufficiently much ammonium chloride. \"With only a small excess\", some solid is left."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "No source says how fast it is. Even boiling drives out the ammonia only with difficulty (Mellor 1923, p. 287)."
+    },
+    {
+      "what": "ammonium iron(II) sulfate",
+      "why": "Iron(II) forms a solid with magnesium hydroxide. No source describes it with the oxide."
+    }
+  ],
+  "reviewedBy": []
+}

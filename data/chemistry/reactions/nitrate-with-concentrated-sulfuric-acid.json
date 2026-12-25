@@ -42,14 +42,20 @@
     {
       "what": "smoke",
       "words": {
-        "en": "Brown-red fumes. They are poisonous.",
-        "vi": "Khói màu nâu đỏ. Khói này độc."
+        "en": "Brown-red fumes, because some of the nitric acid breaks down. They are poisonous.",
+        "vi": "Khói màu nâu đỏ, vì một phần axit nitric bị phân huỷ. Khói này độc."
       },
       "from": [
         {
           "source": "mellor-1918",
           "place": "p. 510",
           "text": "Brownish-red fumes appear",
+          "note": "For sodium nitrate."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 510",
+          "text": "The brownish-red gas is a product of the decomposition of the nitric acid by heat",
           "note": "For sodium nitrate."
         },
         {
