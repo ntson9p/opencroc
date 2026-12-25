@@ -6,6 +6,7 @@ export {
   commandSchema,
   freeId,
   isControlled,
+  numberOf,
   partnersFor,
 } from "./commands.ts";
 export { type LabFile, MAX_FILE_BYTES, openLab, packLab } from "./container.ts";
@@ -48,3 +49,4 @@ export { findParts, simplified } from "./search.ts";
 export { type Setting, settingOf, settingsOf } from "./settings.ts";
 export { cellsOf } from "./table.ts";
 export { fromShown, parseQuantity, scaled, shownUnit, toShown } from "./units.ts";
+export { zip } from "./zip.ts";

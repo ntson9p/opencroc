@@ -4,6 +4,10 @@ import type { Drawing, DrawnWire } from "./scene.ts";
 export const DOT_GAP = 10;
 /** The largest current moves the dots at most this fast, in millimetres per second. */
 const FASTEST = 62.5;
+/** If the largest current moves the dots slower than this, their charge is chosen anew after an edit. */
+const SLOWEST = 1;
+/** Smaller currents are within the error of the calculation, in amperes. */
+const NO_CURRENT = 1e-9;
 /** Things that turn never turn faster than this on the screen, in radians per second. */
 const FASTEST_TURN = 3 * Math.PI;
 
@@ -27,6 +31,7 @@ export class Motion {
   highest = 0;
   /** The largest current since the charge was chosen. */
   largest = 0;
+  #edited = false;
   readonly #phases = new Map<string, number>();
   readonly #angles = new Map<string, number>();
 
@@ -52,6 +57,15 @@ export class Motion {
   rescale(): void {
     this.charge = 0;
     this.largest = 0;
+    this.#edited = false;
+  }
+
+  /**
+   * The circuit was changed. Usually the dots keep their charge, so that people
+   * can compare. But after a short circuit was removed, they would stand still.
+   */
+  edited(): void {
+    this.#edited = true;
   }
 
   /**
@@ -63,8 +77,16 @@ export class Motion {
       this.highest = Math.max(this.highest, Math.abs(values[index] ?? 0));
     }
     const currents = drawing.wires.map((wire) => currentIn(wire, values));
-    this.largest = currents.reduce((most, one) => Math.max(most, Math.abs(one)), this.largest);
-    if (!(simulated > 0) || !(real > 0)) return;
+    const most = currents.reduce((so, one) => Math.max(so, Math.abs(one)), 0);
+    if (!(simulated > 0) || !(real > 0)) {
+      this.largest = Math.max(this.largest, most);
+      return;
+    }
+    if (this.#edited && most > NO_CURRENT) {
+      this.#edited = false;
+      if ((most * (simulated / real) * DOT_GAP) / this.charge < SLOWEST) this.rescale();
+    }
+    this.largest = Math.max(this.largest, most > NO_CURRENT ? most : 0);
 
     const least = roundUp((this.largest * (simulated / real) * DOT_GAP) / FASTEST);
     this.charge = Math.max(this.charge, least);

@@ -91,6 +91,7 @@ export function parseQuantity(text: string, unit: string): number | undefined {
 /** What the letters after a number mean in this field. */
 function factorOf(letters: string, unit: string): number | undefined {
   if (letters === "") return 1;
+  if (unit === "" && letters === "%") return 0.01;
   const shown = shownUnit(unit).replace(/\s+/g, "");
   const names = [shown, ...(SPELLINGS[unit] ?? [])];
   // Letters in the wrong case are accepted for whole units, but not for prefixes.

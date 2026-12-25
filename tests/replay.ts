@@ -60,10 +60,10 @@ export function sceneOf({ settings = {}, parts, connections }: ShortScene): Engi
 
 function requestsFor({ scene, edits = [], checks }: Reference) {
   let current = sceneOf(scene);
-  const quantities = [...new Set(checks.map(({ quantity }) => quantity))];
+  const selection = { quantities: [...new Set(checks.map(({ quantity }) => quantity))] };
   const times = [...new Set(checks.flatMap((check) => check.times))].sort((a, b) => a - b);
 
-  const requests: Mutable<Request>[] = [{ name: "open", input: { scene: current, quantities } }];
+  const requests: Mutable<Request>[] = [{ name: "open", input: { scene: current, selection } }];
   const compared: number[] = [];
   let now = 0;
   const advanceTo = (time: number) => {
@@ -79,7 +79,7 @@ function requestsFor({ scene, edits = [], checks }: Reference) {
         old.id === part ? { ...old, props: { ...old.props, [prop]: value } } : old,
       );
       current = { ...current, parts };
-      requests.push({ name: "apply", input: { scene: current, quantities } });
+      requests.push({ name: "apply", input: { scene: current, selection } });
       next += 1;
     }
     advanceTo(time);

@@ -19,6 +19,7 @@
     "b": [20, 0]
   },
   "labels": ["temperature"],
+  "operate": "temperature",
   "props": {
     "temperature": {
       "kind": "number",

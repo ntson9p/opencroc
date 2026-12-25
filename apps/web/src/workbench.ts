@@ -1,23 +1,68 @@
-import { EngineFailure, type EngineLink, Runner, type RunnerState } from "@lab/engine-client";
+import {
+  EngineFailure,
+  type EngineLink,
+  type EngineNotice,
+  type Explanation,
+  Recording,
+  Runner,
+  type RunnerState,
+  type Selection,
+} from "@lab/engine-client";
 import {
   applyCommands,
   type Command,
+  checkHolds,
+  freeId,
   History,
+  isControlled,
+  JUNCTION,
   type Lab,
   LabError,
   type LabFile,
-  type LocalText,
+  netsOf,
   type Part,
   type Registry,
   type Scene,
+  splitEnd,
   toEngineScene,
 } from "@lab/model";
-import { quantitiesOf } from "@lab/render";
+import { artFor } from "@lab/render";
+import { type Clip, copy, type Plan, paste } from "./logic/building.ts";
+import { NoticeBoard } from "./logic/notices.ts";
+import { mayOperate, operationOf } from "./logic/operating.ts";
+import { type Measurement, measurable, Readings } from "./logic/readings.ts";
+import { removeParts, removeWire, type Wire, type WireEnd } from "./logic/wiring.ts";
+
+/** What a click on the bench does. */
+export type Tool =
+  | { readonly kind: "select" }
+  | { readonly kind: "place"; readonly type: string }
+  | {
+      readonly kind: "wire";
+      readonly from: WireEnd;
+      readonly corners: readonly (readonly [number, number])[];
+    };
+
+/** What visitors of an embedded lab may do. */
+export type Access = "full" | "view";
 
 export interface WorkbenchState {
   readonly lab: Lab;
   readonly scene: Scene;
-  readonly selection: Part | undefined;
+  readonly selection: ReadonlySet<string>;
+  /** The only selected part. */
+  readonly selected: Part | undefined;
+  /** Chosen with Shift, so moving the focus does not change it. */
+  readonly pinned: boolean;
+  /** The part on which the keyboard acts. */
+  readonly focus: string | undefined;
+  /** The chosen wire, and where it was touched. */
+  readonly wire: { readonly wire: Wire; readonly at: readonly [number, number] } | undefined;
+  readonly tool: Tool;
+  /** Every touch adds to the selection. */
+  readonly several: boolean;
+  /** A part was dropped on another one. The user has to decide. */
+  readonly question: Plan | undefined;
   readonly canUndo: boolean;
   readonly canRedo: boolean;
   readonly unsaved: boolean;
@@ -28,7 +73,7 @@ export interface WorkbenchState {
 }
 
 /** Lets React follow a value that lives outside it. */
-class Listeners {
+export class Listeners {
   readonly #all = new Set<() => void>();
   readonly subscribe = (listener: () => void) => {
     this.#all.add(listener);
@@ -39,67 +84,121 @@ class Listeners {
   }
 }
 
-export function emptyLab(title: LocalText): Lab {
-  return {
-    format: "lab",
-    version: 1,
-    title,
-    level: "starter",
-    seed: 1,
-    scenes: [
-      { id: "scene1", subject: "bench", settings: {}, parts: [], connections: [], displays: [] },
-    ],
-  };
+/** What numbers, notices and activities show at the moment. Replaced as a whole. */
+export interface Shown {
+  readonly time: number;
+  readonly notices: readonly EngineNotice[];
+  /** Goes up with every change. */
+  readonly version: number;
 }
+
+export interface Progress {
+  readonly step: number;
+  /** For each step whether its checks were all true at some moment. */
+  readonly done: readonly boolean[];
+}
+
+const SELECT: Tool = { kind: "select" };
+const NOTHING: ReadonlySet<string> = new Set();
+/** Graphs get at most this many moments per second on the screen. */
+const MOMENTS = 200 * 60;
+/** Pasted parts appear beside the originals, in millimetres. */
+const PASTE = 10;
 
 /** The open lab, everything that can be done to it, and the running simulation. */
 export class Workbench {
   readonly runner: Runner;
   readonly parts: Registry;
+  readonly access: Access;
+  readonly recording = new Recording();
+  readonly readings = new Readings();
+  /** Edits, and everything else that the user chooses. */
   readonly changes = new Listeners();
+  /** Every answer of the engine. */
   readonly runs = new Listeners();
   /** Like `runs`, but at most ten times per second while running. */
-  readonly readings = new Listeners();
-  #lastReading = 0;
+  readonly numbers = new Listeners();
+  /** Progress in an activity. */
+  readonly steps = new Listeners();
+  readonly #link: EngineLink;
+  readonly #notices = new NoticeBoard();
   #history: History;
+  /** Push buttons that are held down. They are not part of the file, nor of undo. */
+  #held: readonly Command[] = [];
   #assets: LabFile["assets"] = new Map();
   #saved: Lab;
+  #savedAssets: LabFile["assets"] = this.#assets;
   #state: WorkbenchState;
+  #shown: Shown = { time: 0, notices: [], version: 0 };
+  #progress: Progress = { step: 0, done: [] };
+  #explanations = new Map<string, Explanation>();
+  #explaining: ReturnType<typeof setTimeout> | undefined;
   /** What the engine is working on, to notice when it has to change. */
   #engineScene = "";
+  #recorded = "";
+  #measured: { readonly scene: Scene; readonly names: string[] } | undefined;
+  #clip: Clip | undefined;
+  #pastes = 0;
 
-  constructor(lab: Lab, parts: Registry, link: EngineLink) {
+  constructor(lab: Lab, parts: Registry, link: EngineLink, access: Access = "full") {
     this.parts = parts;
-    this.runner = new Runner(link, () => {
-      this.runs.notify();
-      const now = performance.now();
-      if (this.runner.state.running && now - this.#lastReading < 100) return;
-      this.#lastReading = now;
-      this.readings.notify();
-    });
+    this.access = access;
+    this.#link = link;
+    this.runner = new Runner(
+      link,
+      () => this.#answered(),
+      (rows) => this.recording.add(rows),
+    );
     this.#history = new History(lab);
     this.#saved = lab;
-    this.#state = this.#describe(undefined, undefined, 0);
+    this.#state = this.#describe({ lab, opened: 0 });
+    this.#restartActivity();
     void this.#startScene();
   }
 
   readonly getState = (): WorkbenchState => this.#state;
   readonly getRun = (): RunnerState => this.runner.state;
+  readonly getShown = (): Shown => this.#shown;
+  readonly getProgress = (): Progress => this.#progress;
 
   get file(): LabFile {
     return { lab: this.#history.current, assets: this.#assets };
   }
 
+  get editable(): boolean {
+    return this.access === "full" && this.#state.scene.locked !== true;
+  }
+
+  // ---- Edits ----
+
   /** Makes one edit, which can be undone in one step. Returns false if refused. */
   run(commands: readonly Command[], group?: string): boolean {
+    if (commands.length === 0) return true;
+    if (this.access === "view" && !commands.every((command) => this.#isControl(command))) {
+      return false;
+    }
     try {
       const { lab, created } = applyCommands(this.#history.current, commands, this.parts);
       this.#history.push(lab, group);
-      this.#setProblem(undefined);
-      const added = created.at(-1);
-      if (added === undefined) this.#update();
-      else if (lab.scenes.some((scene) => scene.id === added)) this.#update({ scene: added });
-      else this.#update({ selection: added });
+      const scene = created.find((id) => lab.scenes.some((one) => one.id === id));
+      if (scene !== undefined && commands.some(({ command }) => command === "addScene")) {
+        this.#update({ problem: undefined, scene });
+        return true;
+      }
+      const shown = lab.scenes.find(({ id }) => id === this.#state.scene.id);
+      const added = (shown?.parts ?? []).filter(
+        ({ id, type }) => type !== JUNCTION && created.includes(id),
+      );
+      this.#update({
+        problem: undefined,
+        ...(added.length > 0
+          ? {
+              selection: new Set(added.map(({ id }) => id)),
+              pinned: added.length > 1,
+              wire: undefined,
+            }
+          : {}),
+      });
       return true;
     } catch (error) {
       this.report(error);
@@ -107,109 +206,448 @@ export class Workbench {
     }
   }
 
+  /** In a lab that can only be viewed, sliders and buttons still work. */
+  #isControl(command: Command): boolean {
+    const scene = this.#history.current.scenes.find(
+      (one) => "scene" in command && one.id === command.scene,
+    );
+    return (
+      command.command === "setProp" &&
+      scene !== undefined &&
+      isControlled(scene, `${command.part}.${command.name}`, this.parts)
+    );
+  }
+
   undo(): void {
+    if (this.access === "view") return;
     this.#history.undo();
-    this.#setProblem(undefined);
-    this.#update();
+    this.#update({ problem: undefined, tool: SELECT });
   }
 
   redo(): void {
+    if (this.access === "view") return;
     this.#history.redo();
-    this.#setProblem(undefined);
-    this.#update();
+    this.#update({ problem: undefined, tool: SELECT });
   }
+
+  /** Uses a part: switches a switch, presses a button. Returns whether that is possible. */
+  operate(id: string): boolean {
+    const { scene } = this.#state;
+    const part = scene.parts.find((one) => one.id === id);
+    const operation = part && operationOf(scene, part, this.parts);
+    if (!operation || operation.kind === "slide") return false;
+    if (operation.kind === "hold") return this.hold(id);
+    return this.run(operation.commands);
+  }
+
+  /** Presses a push button until `release`. Returns whether there is one that may be pressed. */
+  hold(id: string): boolean {
+    const { scene } = this.#state;
+    const part = scene.parts.find((one) => one.id === id);
+    const operation = part && operationOf(scene, part, this.parts);
+    if (operation?.kind !== "hold" || this.#held.length > 0) return false;
+    if (!mayOperate(scene, operation, this.parts, this.access === "full")) return false;
+    this.#held = operation.commands;
+    this.#update({});
+    return true;
+  }
+
+  release(): void {
+    if (this.#held.length === 0) return;
+    this.#held = [];
+    this.#update({});
+  }
+
+  /** The lab as it is at this moment, with buttons that are held down. */
+  #present(): Lab {
+    const { current } = this.#history;
+    if (this.#held.length === 0) return current;
+    try {
+      return applyCommands(current, this.#held, this.parts).lab;
+    } catch {
+      // The button has disappeared under the finger.
+      this.#held = [];
+      return current;
+    }
+  }
+
+  /** The next edit is undone on its own. */
+  endGroup(): void {
+    this.#history.endGroup();
+  }
+
+  removeSelection(): boolean {
+    const { scene, selection, wire } = this.#state;
+    if (wire) return this.run(removeWire(scene, wire.wire));
+    return this.run(removeParts(scene, [...selection]));
+  }
+
+  copy(): boolean {
+    const clip = copy(this.#state.scene, this.#state.selection);
+    if (clip) [this.#clip, this.#pastes] = [clip, 0];
+    return clip !== undefined;
+  }
+
+  get canPaste(): boolean {
+    return this.#clip !== undefined;
+  }
+
+  /** Adds the copied parts beside the last ones. */
+  paste(): boolean {
+    if (!this.#clip) return false;
+    this.#pastes += 1;
+    return this.#paste(this.#clip, PASTE * this.#pastes);
+  }
+
+  duplicate(): boolean {
+    const clip = copy(this.#state.scene, this.#state.selection);
+    return clip !== undefined && this.#paste(clip, PASTE);
+  }
+
+  #paste(clip: Clip, by: number): boolean {
+    const { scene } = this.#state;
+    return this.run(paste(scene, this.parts, clip, [by, by]).commands);
+  }
+
+  /** Gives an image a name in the lab. It is part of the file from then on. */
+  addImage(data: Uint8Array, kind: "png" | "jpg" | "webp"): string {
+    let number = this.#assets.size + 1;
+    while ([...this.#assets.keys()].some((name) => name.startsWith(`assets/image${number}.`))) {
+      number += 1;
+    }
+    const name = `assets/image${number}.${kind}`;
+    this.#assets = new Map([...this.#assets, [name, data]]);
+    return name;
+  }
+
+  freeId(type: string): string {
+    return freeId(this.#state.scene, type, this.parts);
+  }
+
+  // ---- The lab as a whole ----
 
   /** Replaces the whole lab. The caller first asks about unsaved changes. */
   open({ lab, assets }: LabFile): void {
     this.#history = new History(lab);
+    this.#held = [];
     this.#assets = assets;
     this.#saved = lab;
-    this.#state = this.#describe(undefined, undefined, this.#state.opened + 1);
+    this.#savedAssets = assets;
+    this.#state = this.#describe({ lab, opened: this.#state.opened + 1 });
+    this.#restartActivity();
     this.changes.notify();
-    this.runner.clear();
+    this.#clear();
     void this.#startScene();
   }
 
-  markSaved(): void {
-    this.#saved = this.#history.current;
-    // One undo must not go past the saved state.
-    this.#history.endGroup();
-    this.#update();
-  }
-
-  select(id: string | undefined): void {
-    if (id === this.#state.selection?.id) return;
-    this.#history.endGroup();
-    this.#update({ selection: id });
+  /** `file` is what was stored. The user may have gone on since. */
+  markSaved(file: LabFile = this.file): void {
+    this.#saved = file.lab;
+    this.#savedAssets = file.assets;
+    this.#update({});
   }
 
   showScene(id: string): void {
     this.#history.endGroup();
-    this.#update({ scene: id });
+    this.#held = [];
+    this.#update({ scene: id, selection: NOTHING, wire: undefined, tool: SELECT });
+  }
+
+  // ---- What the user has chosen ----
+
+  /** Selects one part, or nothing. */
+  select(id: string | undefined): void {
+    this.#history.endGroup();
+    this.#update({
+      selection: id === undefined ? NOTHING : new Set([id]),
+      pinned: false,
+      wire: undefined,
+    });
+  }
+
+  selectAll(ids: Iterable<string>): void {
+    this.#history.endGroup();
+    const selection = new Set(ids);
+    this.#update({ selection, pinned: selection.size > 1, wire: undefined });
+  }
+
+  /** Adds to the selection or removes from it. */
+  toggle(id: string): void {
+    this.#history.endGroup();
+    const selection = new Set(this.#state.selection);
+    if (!selection.delete(id)) selection.add(id);
+    this.#update({ selection, pinned: selection.size > 0, wire: undefined });
+  }
+
+  /** The keyboard has reached a part, or left all of them. */
+  focusOn(id: string | undefined): void {
+    if (id === this.#state.focus) return;
+    if (id === undefined || this.#state.pinned || this.#state.selection.has(id)) {
+      this.#update({ focus: id });
+      return;
+    }
+    this.#history.endGroup();
+    this.#update({ focus: id, selection: new Set([id]), wire: undefined });
+  }
+
+  selectWire(wire: Wire | undefined, at: readonly [number, number] = [0, 0]): void {
+    this.#history.endGroup();
+    this.#update({ selection: NOTHING, pinned: false, wire: wire && { wire, at } });
+  }
+
+  setSeveral(several: boolean): void {
+    this.#update({ several });
+  }
+
+  setTool(tool: Tool): void {
+    if (tool.kind !== "select" && !this.editable) return;
+    this.#update({ tool, ...(tool.kind === "select" ? {} : { wire: undefined }) });
+  }
+
+  ask(question: Plan | undefined): void {
+    this.#update({ question });
   }
 
   report(problem: unknown): void {
     if (!(problem instanceof LabError || problem instanceof EngineFailure)) console.error(problem);
-    this.#setProblem(problem);
+    this.#update({ problem });
   }
 
   dismissProblem(): void {
-    this.#setProblem(undefined);
+    this.#update({ problem: undefined });
   }
+
+  // ---- Running ----
 
   /** Back to time zero, exactly as before the first run. */
   reset(): void {
+    this.#notices.clear();
     void this.#startScene();
   }
 
-  #setProblem(problem: unknown): void {
-    this.#state = { ...this.#state, problem };
-    this.changes.notify();
+  setSpeed(speed: number): void {
+    this.runner.setSpeed(speed);
+    if (this.#recorded !== "[]") void this.runner.select(this.#selection());
   }
 
+  /** The present value of something like "lamp1.current", as an instrument shows it. */
+  measure(quantity: string): Measurement | undefined {
+    const { scene, lab } = this.#state;
+    const [id, name] = splitEnd(quantity);
+    const part = scene.parts.find((one) => one.id === id);
+    if (!part) return undefined;
+    return this.readings.measure(scene, lab.seed, part, this.parts.find(part.type), name);
+  }
+
+  /** Whether the direction changes all the time in a part that a piece of wiring leads to. */
+  alternates(net: number): boolean {
+    const { scene } = this.#state;
+    const ends = [...netsOf(scene)].filter(([, one]) => one === net).map(([end]) => end);
+    return ends.some((end) => {
+      const [id] = splitEnd(end);
+      return ["current", "voltage"].some((name) => this.measure(`${id}.${name}`)?.alternating);
+    });
+  }
+
+  /** How accurate a value is. `undefined` until the engine has answered. */
+  explain(quantity: string): Explanation | undefined {
+    return this.#explanations.get(quantity);
+  }
+
+  #answered(): void {
+    this.runs.notify();
+    const { runner, readings } = this;
+    const { state } = runner;
+    const now = performance.now();
+    const before = readings.time;
+    if (!readings.take(state, now)) return;
+    const { notices } = state;
+    const changed = this.#notices.update(notices, now, state.running || state.time > 0);
+    // Broken parts make their neighbours less certain.
+    if (changed) this.#explainSoon();
+    this.#shown = {
+      time: readings.time,
+      notices: this.#notices.shown,
+      version: this.#shown.version + 1,
+    };
+    this.numbers.notify();
+    if (readings.time !== before || !state.running) this.#checkActivity();
+  }
+
+  #clear(): void {
+    this.runner.clear();
+    this.recording.clear();
+    this.#notices.clear();
+    this.#explanations = new Map();
+  }
+
+  /** Asks for the accuracy of everything, after a short while without changes. */
+  #explainSoon(): void {
+    if (this.#explaining !== undefined) return;
+    this.#explaining = setTimeout(() => {
+      this.#explaining = undefined;
+      const scene = this.#engineScene;
+      const { averaged, error } = this.runner.state;
+      if (error || averaged.length === 0) return;
+      this.#link.request("explain", { quantities: averaged }).then(
+        (answers) => {
+          if (scene !== this.#engineScene) return this.#explainSoon();
+          const pairs = answers.flatMap((answer, index) => {
+            const name = averaged[index];
+            return answer && name !== undefined ? [[name, answer] as const] : [];
+          });
+          this.#explanations = new Map(pairs);
+          this.#shown = { ...this.#shown, version: this.#shown.version + 1 };
+          this.numbers.notify();
+          this.runs.notify();
+        },
+        // The next request to the engine tells what is wrong.
+        () => {},
+      );
+    }, 100);
+  }
+
+  // ---- Activities ----
+
+  goToStep(step: number): void {
+    const steps = this.#state.lab.activity?.steps ?? [];
+    const next = Math.min(Math.max(step, 0), steps.length);
+    const { step: old, done } = this.#progress;
+    // Steps without checks are done when the student goes on.
+    const passed = steps.map(
+      (one, index) =>
+        done[index] === true || (index >= old && index < next && (one.checks?.length ?? 0) === 0),
+    );
+    this.#progress = { step: next, done: passed };
+    this.steps.notify();
+    const scene = steps[next]?.scene;
+    if (scene !== undefined && this.#state.lab.scenes.some(({ id }) => id === scene)) {
+      if (scene !== this.#state.scene.id) this.showScene(scene);
+    }
+    this.#checkActivity();
+  }
+
+  #restartActivity(): void {
+    this.#progress = { step: 0, done: [] };
+    this.steps.notify();
+    const scene = this.#state.lab.activity?.steps[0]?.scene;
+    if (scene !== undefined) this.#state = this.#describe({ ...this.#state, scene });
+  }
+
+  #checkActivity(): void {
+    const { lab, scene } = this.#state;
+    const { step, done } = this.#progress;
+    const checks = lab.activity?.steps[step]?.checks ?? [];
+    if (checks.length === 0 || done[step]) return;
+    const measure = (quantity: string) => this.measure(quantity)?.value;
+    if (!checks.every((check) => checkHolds(check, scene, this.parts, measure))) return;
+    const next = [...done];
+    for (let index = 0; index <= step; index += 1) next[index] ??= false;
+    next[step] = true;
+    this.#progress = { step, done: next };
+    this.steps.notify();
+  }
+
+  // ---- Inside ----
+
   #describe(
-    sceneId: string | undefined,
-    selection: string | undefined,
-    opened: number,
+    change: Partial<Omit<WorkbenchState, "scene">> & {
+      readonly scene?: string | Scene;
+      readonly lab: Lab;
+      readonly opened: number;
+    },
   ): WorkbenchState {
-    const lab = this.#history.current;
-    const scene = lab.scenes.find(({ id }) => id === sceneId) ?? (lab.scenes[0] as Scene);
+    const { lab } = change;
+    const wanted = typeof change.scene === "object" ? change.scene.id : change.scene;
+    const scene = lab.scenes.find(({ id }) => id === wanted) ?? (lab.scenes[0] as Scene);
+    const known = new Set(scene.parts.map(({ id }) => id));
+    const old = change.selection ?? NOTHING;
+    const kept = [...old].filter((id) => known.has(id));
+    const selection = kept.length === old.size ? old : new Set(kept);
+    const [only] = selection;
+    const wire = change.wire;
+    const wireStays =
+      wire && scene.connections.some((ends) => wire.wire.every((end) => ends.includes(end)));
     return {
       lab,
       scene,
-      selection: scene.parts.find(({ id }) => id === selection),
+      selection,
+      selected: selection.size === 1 ? scene.parts.find(({ id }) => id === only) : undefined,
+      pinned: (change.pinned ?? false) && selection.size > 0,
+      focus: change.focus !== undefined && known.has(change.focus) ? change.focus : undefined,
+      wire: wireStays ? wire : undefined,
+      tool: change.tool ?? SELECT,
+      several: change.several ?? false,
+      question: change.question,
       canUndo: this.#history.canUndo,
       canRedo: this.#history.canRedo,
-      unsaved: lab !== this.#saved,
-      opened,
-      problem: undefined,
+      unsaved: this.#history.current !== this.#saved || this.#assets !== this.#savedAssets,
+      opened: change.opened,
+      problem: change.problem,
     };
   }
 
-  #update(change: { scene?: string; selection?: string | undefined } = {}): void {
+  #update(change: Partial<Omit<WorkbenchState, "scene">> & { readonly scene?: string }): void {
     const old = this.#state;
-    const { problem } = old;
-    const selection = "selection" in change ? change.selection : old.selection?.id;
-    // Errors stay until the user has read them or has made another edit.
-    const next = this.#describe(change.scene ?? old.scene.id, selection, old.opened);
-    this.#state = { ...next, problem };
-    this.changes.notify();
-    if (this.#state.scene.id !== old.scene.id) {
-      this.runner.clear();
+    // An error stays until the user has read it or has made another edit.
+    this.#state = this.#describe({ ...old, ...change, lab: this.#present() });
+    const { scene, lab } = this.#state;
+    if (scene.id !== old.scene.id) {
+      this.#clear();
       void this.#startScene();
-    } else if (this.#state.scene !== old.scene || this.#state.lab.seed !== old.lab.seed) {
+    } else if (scene !== old.scene || lab.seed !== old.lab.seed) {
       void this.#changeScene();
     }
+    this.changes.notify();
+    if (scene !== old.scene) this.#checkActivity();
+  }
+
+  /** Quantities that graphs and oscilloscopes draw over time. */
+  #graphed(): string[] {
+    const { scene } = this.#state;
+    const names = new Set<string>();
+    const known = new Set(this.#names());
+    for (const { type, x, y = [] } of scene.displays) {
+      if (type !== "graph") continue;
+      for (const name of [x, ...y]) if (name !== undefined && known.has(name)) names.add(name);
+    }
+    for (const part of scene.parts) {
+      const definition = this.parts.find(part.type);
+      const screen = definition && artFor(definition.type, definition.group, "iec")?.screen;
+      for (const name of screen?.quantities ?? []) names.add(`${part.id}.${name}`);
+    }
+    return [...names];
+  }
+
+  #names(): string[] {
+    const { scene } = this.#state;
+    const old = this.#measured;
+    if (old?.scene === scene) return old.names;
+    const next = measurable(scene, this.parts);
+    // The same list object tells the readings that nothing has changed.
+    const same =
+      old && old.names.length === next.length && next.every((name, i) => name === old.names[i]);
+    this.#measured = { scene, names: same ? old.names : next };
+    return this.#measured.names;
+  }
+
+  #selection(): Selection {
+    const recorded = this.#graphed();
+    this.#recorded = JSON.stringify(recorded);
+    this.recording.choose(recorded);
+    const interval = Math.round((1e9 * this.runner.state.speed) / MOMENTS);
+    return { quantities: [], averages: this.#names(), recorded, interval };
   }
 
   async #startScene(): Promise<void> {
     this.#engineScene = "";
-    await this.#sendScene((scene, names) => this.runner.reset(scene, names));
+    this.recording.clear();
+    await this.#sendScene((scene, selection) => this.runner.reset(scene, selection));
   }
 
   /** Moving a part on the bench does not concern the engine, so nothing is sent. */
   async #changeScene(): Promise<void> {
-    await this.#sendScene((scene, names) => this.runner.apply(scene, names));
+    await this.#sendScene((scene, selection) => this.runner.apply(scene, selection));
   }
 
   async #sendScene(send: Runner["apply"]): Promise<void> {
@@ -217,9 +655,15 @@ export class Workbench {
     try {
       const input = toEngineScene(lab, scene, this.parts);
       const text = JSON.stringify(input);
-      if (text === this.#engineScene) return;
+      if (text === this.#engineScene) {
+        if (JSON.stringify(this.#graphed()) !== this.#recorded) {
+          await this.runner.select(this.#selection());
+        }
+        return;
+      }
       this.#engineScene = text;
-      await send(input, quantitiesOf(scene, this.parts));
+      await send(input, this.#selection());
+      this.#explainSoon();
     } catch (error) {
       if (!(error instanceof LabError)) throw error;
       this.#engineScene = "";

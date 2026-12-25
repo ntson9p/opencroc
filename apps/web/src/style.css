@@ -1,17 +1,35 @@
-/* Canvases read --ink, --soft, --paper and --accent too. See theme.ts. */
+/*
+ * Canvases read all colours from here. See theme.ts. The names after "accent"
+ * belong to pictures of parts: "dark" is black plastic, "tan" a resistor.
+ */
 :root {
   color-scheme: light;
   --ink: #1f2a2e;
   --soft: #57656a;
   --paper: #ffffff;
   --accent: #0b6b61;
+  --metal: #b7c1c5;
+  --dark: #3b464b;
+  --glass: #dcedf2;
+  --copper: #b2632f;
+  --tan: #e2cda0;
+  --glow: #ffd23d;
+  --hot: #ff6a2a;
+  --white: #ffffff;
+  --red: #cf3029;
+  --orange: #d9700f;
+  --yellow: #e3b000;
+  --green: #26914a;
+  --blue: #2b69c9;
   --on-accent: #ffffff;
   --surface: #fbfaf6;
   --bench: #eef1ea;
   --grid: #c3ccc0;
   --line: #d8d9d0;
+  --edge: #7f8a86;
   --warn-ink: #7a2e0b;
   --warn: #fdeadd;
+  --shadow: 0 0.2rem 0.8rem rgb(20 30 30 / 18%);
   font-family: system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   font-size: 100%;
   line-height: 1.4;
@@ -26,13 +44,28 @@
     --soft: #9dabab;
     --paper: #26302f;
     --accent: #5fd0bf;
+    --metal: #76848a;
+    --dark: #0b1010;
+    --glass: #34484e;
+    --copper: #d08450;
+    --tan: #94804f;
+    --glow: #ffdf6b;
+    --hot: #ff8b52;
+    --white: #f3f6f4;
+    --red: #ef6a61;
+    --orange: #f29a45;
+    --yellow: #ecc63f;
+    --green: #56bd76;
+    --blue: #74a5f2;
     --on-accent: #0c2521;
     --surface: #1a2121;
     --bench: #141a1a;
     --grid: #35403e;
     --line: #323c3b;
+    --edge: #7c8a87;
     --warn-ink: #ffd2b8;
     --warn: #4a2513;
+    --shadow: 0 0.2rem 0.8rem rgb(0 0 0 / 50%);
   }
 }
 
@@ -42,11 +75,23 @@
     --soft: GrayText;
     --paper: Canvas;
     --accent: Highlight;
+    --metal: Canvas;
+    --dark: Canvas;
+    --glass: Canvas;
+    --copper: CanvasText;
+    --tan: Canvas;
+    --glow: Highlight;
+    --hot: Highlight;
+    --white: Canvas;
     --on-accent: HighlightText;
     --surface: Canvas;
     --bench: Canvas;
     --grid: GrayText;
     --line: CanvasText;
+    --edge: CanvasText;
+    --warn-ink: CanvasText;
+    --warn: Canvas;
+    --shadow: none;
   }
 }
 
@@ -74,7 +119,8 @@ ul {
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -85,8 +131,8 @@ select {
 }
 
 .app {
-  display: grid;
-  grid-template: auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   height: 100vh;
 }
 
@@ -95,6 +141,7 @@ select {
 .button,
 .tab,
 select,
+textarea,
 input {
   min-height: 2.25rem;
   padding: 0.25rem 0.6rem;
@@ -134,10 +181,51 @@ input {
   filter: brightness(1.1);
 }
 
-select,
-input {
-  border-color: var(--line);
+.button[aria-pressed="true"],
+.library-part[aria-pressed="true"] {
+  border-color: var(--accent);
   background: var(--paper);
+  color: var(--accent);
+}
+
+select,
+textarea,
+input {
+  border-color: var(--edge);
+  background: var(--paper);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="checkbox"],
+input[type="range"] {
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+input[type="checkbox"] {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.75rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+small {
+  color: var(--soft);
 }
 
 .icon {
@@ -167,6 +255,28 @@ input {
 .row.end {
   justify-content: flex-end;
   gap: 0.5rem;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu-list {
+  position: absolute;
+  inset-block-start: calc(100% + 0.25rem);
+  inset-inline-start: 0;
+  z-index: 3;
+  display: grid;
+  min-width: 14rem;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.menu-list .button {
+  justify-content: flex-start;
 }
 
 /* ---- Top ---- */
@@ -199,11 +309,14 @@ h1 {
   border-color: var(--line);
 }
 
-.unsaved {
-  margin-inline-start: -0.75rem;
-  color: var(--accent);
-  font-size: 1.4rem;
-  line-height: 1;
+.saved {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+.saved.failed {
+  color: var(--warn-ink);
+  font-weight: 600;
 }
 
 .language {
@@ -212,7 +325,6 @@ h1 {
 }
 
 .toolbar {
-  grid-row: 3;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -220,8 +332,26 @@ h1 {
   padding: 0.35rem 0.9rem;
 }
 
+.run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* For projectors and touch boards. */
+.run.large {
+  gap: 0.6rem;
+  font-size: 1.35rem;
+}
+
+.run.large .button {
+  min-width: 3.5rem;
+  min-height: 3.5rem;
+}
+
 .gap {
-  width: 0.75rem;
+  flex: 1;
 }
 
 /* "Run" and "Pause" take the same space, so nothing jumps. */
@@ -246,7 +376,6 @@ h1 {
 }
 
 .problem {
-  grid-row: 2;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -262,7 +391,7 @@ h1 {
 
 main {
   position: relative;
-  grid-row: 4;
+  flex: 1;
   display: grid;
   grid-template: minmax(0, 1fr) / 12rem minmax(0, 1fr) 17rem;
   min-height: 0;
@@ -285,14 +414,24 @@ h3 {
   background: var(--surface);
 }
 
-.library ul {
+.library {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.6rem;
+}
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr));
   gap: 0.5rem;
-  margin-block-start: 0.6rem;
+  margin-block-start: 0.4rem;
 }
 
 .library-part {
+  align-content: start;
+  height: 100%;
+  overflow-wrap: anywhere;
   display: grid;
   justify-items: center;
   gap: 0.25rem;
@@ -303,16 +442,20 @@ h3 {
   background: var(--paper);
   font-size: 0.85rem;
   cursor: grab;
-  touch-action: none;
 }
 
-.library-part:hover {
+.library-part:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.library-part:hover:not(:disabled) {
   border-color: var(--accent);
 }
 
 .library-part canvas {
-  width: 3rem;
-  height: 3rem;
+  width: 3.5rem;
+  height: 3.5rem;
 }
 
 .bench {
@@ -325,6 +468,7 @@ h3 {
   width: 100%;
   height: 100%;
   background: radial-gradient(circle, var(--grid) 1.2px, transparent 1.6px) var(--bench);
+  outline: none;
   touch-action: none;
 }
 
@@ -340,10 +484,138 @@ h3 {
   position: absolute;
   inset-block-end: 0.75rem;
   inset-inline-end: 0.75rem;
-  display: flex;
+  display: grid;
   border: 1px solid var(--line);
   border-radius: 0.5rem;
   background: var(--surface);
+}
+
+.bench-bar {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline: 0.75rem 4.25rem;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.35rem;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.bench-bar p {
+  padding-inline: 0.4rem;
+}
+
+.bench-bar-name {
+  max-width: 12rem;
+  overflow: hidden;
+  padding-inline: 0.4rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slide {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.slide span {
+  min-width: 4.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.narrow-only {
+  display: none;
+}
+
+.dot-charge {
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline-start: 0.75rem;
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+/* Places on the bench are counted from the left in every language. */
+.callout,
+.hover,
+.editor {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.callout {
+  max-width: 17rem;
+  padding: 0.35rem 0.6rem;
+  border: 1.5px solid var(--warn-ink);
+  border-radius: 0.6rem;
+  background: var(--warn);
+  color: var(--warn-ink);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+.hover {
+  display: grid;
+  max-width: 18rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.editor {
+  z-index: 1;
+  padding: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.editor input {
+  width: 9rem;
+}
+
+.editor .field-problem {
+  max-width: 14rem;
+}
+
+.banners {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  pointer-events: none;
+}
+
+.banners p {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  font-size: 0.875rem;
+}
+
+.banners .marked {
+  border-color: var(--warn-ink);
+  background: var(--warn);
+  color: var(--warn-ink);
 }
 
 .properties {
@@ -353,6 +625,7 @@ h3 {
 }
 
 .part-name span {
+  margin-inline-start: 0.5rem;
   color: var(--soft);
 }
 
@@ -360,6 +633,22 @@ h3 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.2rem;
+}
+
+.field > select,
+.field > input,
+.field > textarea {
+  width: 100%;
+}
+
+.connections .field {
+  margin-block-start: 0.5rem;
+}
+
+.connections li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .with-unit {
@@ -387,19 +676,47 @@ dl {
   gap: 0.25rem;
 }
 
-dl div {
+.reading {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
+  gap: 0 0.5rem;
 }
 
 dd {
   font-variant-numeric: tabular-nums;
 }
 
+/* The sign tells whether a value is checked or only a trend. A click explains it. */
+.about {
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  margin-inline-start: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.accuracy {
+  display: grid;
+  flex-basis: 100%;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background: var(--bench);
+  font-size: 0.875rem;
+}
+
+.accuracy a {
+  margin-inline-end: 0.75rem;
+}
+
 /* ---- Bottom ---- */
 
 .scenes {
-  grid-row: 5;
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -429,6 +746,10 @@ dialog {
   color: inherit;
 }
 
+dialog.large {
+  width: min(56rem, calc(100vw - 2rem));
+}
+
 dialog::backdrop {
   background: rgb(10 20 20 / 45%);
 }
@@ -441,9 +762,55 @@ dialog p {
   margin-block: 0.6rem;
 }
 
-dialog input {
-  width: 100%;
-  margin-block: 0.4rem 0.2rem;
+dialog h3 {
+  margin-block-start: 1rem;
+}
+
+dialog .field,
+dialog .check {
+  margin-block-start: 0.6rem;
+}
+
+.tray {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0 0.75rem;
+  max-height: 14rem;
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+}
+
+.labs {
+  display: grid;
+  gap: 0.25rem;
+  max-height: 50vh;
+  margin-block: 0.75rem;
+  overflow-y: auto;
+}
+
+.labs li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lab-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.lab-name.button {
+  justify-content: space-between;
+  border-color: var(--line);
+  background: var(--paper);
+}
+
+.lab-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ---- Narrow screens: the sides become drawers ---- */
@@ -491,7 +858,11 @@ dialog input {
     visibility: visible;
   }
 
-  header .button span {
+  .narrow-only {
+    display: contents;
+  }
+
+  header > .button span {
     display: none;
   }
 }
@@ -506,7 +877,6 @@ dialog input {
     min-width: 0;
   }
 
-  .gap,
   .speed span {
     display: none;
   }
@@ -523,8 +893,10 @@ dialog input {
 @media (pointer: coarse) {
   .button,
   .tab,
+  .about,
+  .check,
   select,
-  input {
+  input:not([type="checkbox"]) {
     min-width: 2.75rem;
     min-height: 2.75rem;
   }

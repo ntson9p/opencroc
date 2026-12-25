@@ -1,4 +1,12 @@
-import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import {
+  type KeyboardEvent,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { type TextKey, useTranslator } from "../i18n.ts";
 import { Icon, type IconName } from "./icons.tsx";
 
@@ -6,25 +14,30 @@ import { Icon, type IconName } from "./icons.tsx";
 export function Button({
   icon,
   label,
+  name,
   wide = false,
+  main = false,
   ...rest
 }: {
   icon: IconName;
   label: TextKey;
+  /** Instead of the label, if that would not be clear enough on its own. */
+  name?: string;
   wide?: boolean;
   main?: boolean;
   disabled?: boolean;
+  "aria-pressed"?: boolean;
+  "aria-expanded"?: boolean;
   onClick: () => void;
 }) {
   const text = useTranslator().text(label);
-  const { main, ...button } = rest;
   return (
     <button
       type="button"
       className={main ? "button main" : "button"}
-      aria-label={text}
-      title={wide ? undefined : text}
-      {...button}
+      aria-label={name ?? text}
+      title={wide ? undefined : (name ?? text)}
+      {...rest}
     >
       <Icon name={icon} />
       {wide && <span>{text}</span>}
@@ -37,10 +50,12 @@ export function Dialog({
   title,
   onClose,
   children,
+  large = false,
 }: {
   title: string;
   onClose: () => void;
   children: ReactNode;
+  large?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useId();
@@ -48,15 +63,162 @@ export function Dialog({
     dialog.current?.showModal();
   }, []);
   return (
-    <dialog ref={dialog} aria-labelledby={heading} onClose={onClose}>
+    <dialog
+      ref={dialog}
+      className={large ? "large" : undefined}
+      aria-labelledby={heading}
+      onClose={onClose}
+    >
       <h2 id={heading}>{title}</h2>
       {children}
     </dialog>
   );
 }
 
+/** A button that opens a short list of further buttons. */
+export function Menu({
+  icon,
+  label,
+  wide = false,
+  children,
+}: {
+  icon: IconName;
+  label: TextKey;
+  wide?: boolean;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const close = useCallback(() => setOpen(false), []);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: Event) => {
+      if (!(event.target instanceof Node && box.current?.contains(event.target))) close();
+    };
+    document.addEventListener("pointerdown", outside, { capture: true });
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("pointerdown", outside, { capture: true });
+      document.removeEventListener("focusin", outside);
+    };
+  }, [open, close]);
+  return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: the keys belong to the buttons inside
+    <div
+      ref={box}
+      className="menu"
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || !open) return;
+        event.stopPropagation();
+        close();
+        box.current?.querySelector("button")?.focus();
+      }}
+    >
+      <Button
+        icon={icon}
+        label={label}
+        wide={wide}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      />
+      {open && (
+        // biome-ignore lint/a11y/noStaticElementInteractions: a click on a button inside also closes the list
+        // biome-ignore lint/a11y/useKeyWithClickEvents: keys send clicks to buttons
+        <div
+          className="menu-list"
+          onClick={(event) => {
+            if (event.target instanceof Element && event.target.closest("button")) close();
+          }}
+        >
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A field and its name. The problem below it is read out when it appears. */
+export function Field({
+  label,
+  problem,
+  children,
+}: {
+  label: string;
+  problem?: string | false | undefined;
+  children: (id: string, describedBy: string) => ReactNode;
+}) {
+  const id = useId();
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      {children(id, `${id}-problem`)}
+      <p id={`${id}-problem`} className="field-problem" role="alert">
+        {problem || null}
+      </p>
+    </div>
+  );
+}
+
+/** A choice from a short list. */
+export function Choice<Value extends string>({
+  label,
+  value,
+  options,
+  disabled = false,
+  onChange,
+}: {
+  label: string;
+  value: Value;
+  options: readonly { readonly value: Value; readonly text: string }[];
+  disabled?: boolean;
+  onChange: (value: Value) => void;
+}) {
+  return (
+    <Field label={label}>
+      {(id) => (
+        <select
+          id={id}
+          value={value}
+          disabled={disabled}
+          onChange={(event) => onChange(event.target.value as Value)}
+        >
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.text}
+            </option>
+          ))}
+        </select>
+      )}
+    </Field>
+  );
+}
+
+export function Check({
+  label,
+  checked,
+  disabled = false,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  disabled?: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <label className="check">
+      <input
+        type="checkbox"
+        checked={checked}
+        disabled={disabled}
+        onChange={(event) => onChange(event.target.checked)}
+      />
+      <span>{label}</span>
+    </label>
+  );
+}
+
 /** A text field that reports its value when the user finishes, not on every key. */
-export function useDraft(value: string, commit: (text: string) => boolean) {
+export function useDraft(value: string, commit: (text: string) => boolean, lines = false) {
   const [draft, setDraft] = useState<string>();
   const [refused, setRefused] = useState(false);
   const finish = () => {
@@ -74,7 +236,7 @@ export function useDraft(value: string, commit: (text: string) => boolean) {
       onKeyDown: (event: KeyboardEvent) => {
         // While typing, undo belongs to the field. Otherwise it belongs to the lab.
         if (draft !== undefined && (event.ctrlKey || event.metaKey)) event.stopPropagation();
-        if (event.key === "Enter") finish();
+        if (event.key === "Enter" && !lines) finish();
         if (event.key === "Escape") {
           setDraft(undefined);
           setRefused(false);
@@ -82,4 +244,32 @@ export function useDraft(value: string, commit: (text: string) => boolean) {
       },
     },
   };
+}
+
+/** A text of one or several lines. */
+export function TextField({
+  label,
+  value,
+  onCommit,
+  lines = false,
+  disabled = false,
+}: {
+  label: string;
+  value: string;
+  onCommit: (text: string) => boolean;
+  lines?: boolean;
+  disabled?: boolean;
+}) {
+  const { input } = useDraft(value, onCommit, lines);
+  return (
+    <Field label={label}>
+      {(id) =>
+        lines ? (
+          <textarea id={id} rows={3} disabled={disabled} {...input} />
+        ) : (
+          <input id={id} autoComplete="off" disabled={disabled} {...input} />
+        )
+      }
+    </Field>
+  );
 }

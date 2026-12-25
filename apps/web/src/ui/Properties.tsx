@@ -1,19 +1,36 @@
-import { type Part, type PartDefinition, type PropDefinition, problemWith } from "@lab/model";
-import { useId } from "react";
-import { useReadings, useTools, useWorkbench } from "../hooks.ts";
-import { parseNumber, useTranslator } from "../i18n.ts";
-import { Button, useDraft } from "./controls.tsx";
+import {
+  type Command,
+  JUNCTION,
+  type Level,
+  type Part,
+  type PartDefinition,
+  portsOf,
+  settingOf,
+  settingsOf,
+  splitEnd,
+  type Value,
+} from "@lab/model";
+import { useId, useState } from "react";
+import brand from "../../../../brand.json" with { type: "json" };
+import { useNumbers, useTools, useWords, useWorkbench } from "../hooks.ts";
+import { type TextKey, useTranslator } from "../i18n.ts";
+import { reachedFrom, removeWire } from "../logic/wiring.ts";
+import { Button, Check, Choice, TextField } from "./controls.tsx";
+import { NumberInput, PropInput } from "./PropInput.tsx";
 
+/** The selected part, or the scene and the lab if nothing is selected. */
 export function Properties() {
   const translator = useTranslator();
-  const { selection } = useWorkbench();
+  const { selected, selection } = useWorkbench();
   return (
     <section className="properties" aria-labelledby="properties-title">
       <h2 id="properties-title">{translator.text("properties.title")}</h2>
-      {selection ? (
-        <Selected key={selection.id} part={selection} />
+      {selected && selected.type !== JUNCTION ? (
+        <Selected key={selected.id} part={selected} />
+      ) : selection.size > 1 ? (
+        <p>{translator.text("bench.count", { number: String(selection.size) })}</p>
       ) : (
-        <p>{translator.text("properties.none")}</p>
+        <SceneProperties />
       )}
     </section>
   );
@@ -23,114 +40,278 @@ function Selected({ part }: { part: Part }) {
   const translator = useTranslator();
   const { workbench } = useTools();
   const { scene } = useWorkbench();
+  const words = useWords();
   const definition = workbench.parts.find(part.type);
-  const target = { scene: scene.id, part: part.id };
-  const remove = () => workbench.run([{ command: "removePart", ...target }]);
-  if (!definition) {
-    return (
-      <>
-        <p>{translator.text("properties.unknown")}</p>
-        <Button icon="delete" label="properties.delete" wide onClick={remove} />
-      </>
-    );
-  }
-  const rotation = ((part.rotation ?? 0) + 90) % 360;
+  if (!definition) return <p>{translator.text("properties.unknown")}</p>;
+  const disabled = !workbench.editable || part.locked === true;
+  const { language } = translator;
+  const isText = definition.type === "common.text";
+  const nameKey: TextKey = isText
+    ? "properties.text"
+    : definition.type === "common.image"
+      ? "properties.description"
+      : "properties.name";
   return (
     <>
       <p className="part-name">
-        <strong>{translator.local(definition.name)}</strong> <span>{part.id}</span>
+        <strong>{words.name(part)}</strong>
+        {definition.symbol && <span>{words.title(part)}</span>}
       </p>
-      {Object.entries(definition.props).map(
-        ([name, prop]) =>
-          prop.kind === "number" && <NumberField key={name} part={part} name={name} prop={prop} />,
-      )}
+      <TextField
+        label={translator.text(nameKey)}
+        value={part.text ? translator.local(part.text) : ""}
+        lines={isText}
+        disabled={disabled}
+        onCommit={(typed) => {
+          const plain = isText ? typed : typed.trim().slice(0, 200);
+          const text = plain === "" ? null : { ...part.text, [language]: plain };
+          return workbench.run([{ command: "setPart", scene: scene.id, part: part.id, text }]);
+        }}
+      />
+      {Object.entries(definition.props).map(([name, prop]) => (
+        <PropInput key={name} part={part} name={name} prop={prop} disabled={disabled} />
+      ))}
       <Readings part={part} definition={definition} />
-      <div className="row">
-        <Button
-          icon="rotate"
-          label="properties.rotate"
-          onClick={() => workbench.run([{ command: "movePart", ...target, rotation }])}
-        />
-        <Button
-          icon="flip"
-          label="properties.flip"
-          onClick={() =>
-            workbench.run([{ command: "movePart", ...target, flipped: !part.flipped }])
-          }
-        />
-        <Button icon="delete" label="properties.delete" wide onClick={remove} />
-      </div>
+      <Connections part={part} definition={definition} />
     </>
-  );
-}
-
-function NumberField({
-  part,
-  name,
-  prop,
-}: {
-  part: Part;
-  name: string;
-  prop: Extract<PropDefinition, { kind: "number" }>;
-}) {
-  const translator = useTranslator();
-  const { workbench } = useTools();
-  const { scene } = useWorkbench();
-  const id = useId();
-  // A file from elsewhere can hold anything. It is shown as it is, and marked.
-  const stored = part.props[name] ?? prop.default;
-  const shown = typeof stored === "number" ? translator.number(stored, 15) : String(stored);
-  const { refused: refusedDraft, input } = useDraft(shown, (text) => {
-    const next = parseNumber(text);
-    if (next === undefined || problemWith(prop, next)) return false;
-    return workbench.run([
-      { command: "setProp", scene: scene.id, part: part.id, name, value: next },
-    ]);
-  });
-  const refused = refusedDraft || problemWith(prop, stored) !== undefined;
-  return (
-    <div className="field">
-      <label htmlFor={id}>{translator.local(prop.name)}</label>
-      <span className="with-unit">
-        <input
-          id={id}
-          inputMode="decimal"
-          autoComplete="off"
-          aria-invalid={refused}
-          aria-describedby={`${id}-unit ${id}-problem`}
-          {...input}
-        />
-        <span id={`${id}-unit`}>{prop.unit}</span>
-      </span>
-      <p id={`${id}-problem`} className="field-problem" role="alert">
-        {refused &&
-          translator.text("properties.range", {
-            min: translator.number(prop.min),
-            max: translator.number(prop.max),
-            unit: prop.unit,
-          })}
-      </p>
-    </div>
   );
 }
 
 function Readings({ part, definition }: { part: Part; definition: PartDefinition }) {
   const translator = useTranslator();
-  const { quantities, values } = useReadings();
+  const names = Object.keys(definition.quantities);
+  if (names.length === 0) return null;
   return (
-    <>
+    <section className="readings">
       <h3>{translator.text("properties.readings")}</h3>
       <dl>
-        {Object.entries(definition.quantities).map(([name, { name: label, unit }]) => {
-          const value = values[quantities.indexOf(`${part.id}.${name}`)];
-          return (
-            <div key={name}>
-              <dt>{translator.local(label)}</dt>
-              <dd>{value === undefined ? "–" : `${translator.fixed(value, 4)} ${unit}`}</dd>
-            </div>
-          );
-        })}
+        {names.map((name) => (
+          <ReadingRow key={name} part={part} name={name} definition={definition} />
+        ))}
       </dl>
+    </section>
+  );
+}
+
+/** One measured value. The button tells how far it can be trusted. */
+function ReadingRow({
+  part,
+  name,
+  definition,
+}: {
+  part: Part;
+  name: string;
+  definition: PartDefinition;
+}) {
+  const translator = useTranslator();
+  const { workbench } = useTools();
+  const { lab } = useWorkbench();
+  const words = useWords();
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  useNumbers();
+  const quantity = `${part.id}.${name}`;
+  const { name: label, unit } = definition.quantities[name] ?? { name: {}, unit: "" };
+  const measured = workbench.measure(quantity);
+  const about = workbench.explain(quantity);
+  const shown = measured ? words.reading(measured.value, unit, part.id, name) : "–";
+  const tolerance =
+    about?.tolerance == null ? undefined : translator.quantity(about.tolerance, unit, "standard");
+  return (
+    <div className="reading">
+      <dt>{translator.local(label)}</dt>
+      <dd>
+        {measured?.alternating && "~ "}
+        {shown}
+        {lab.level === "advanced" && tolerance && ` ± ${tolerance}`}
+        <button
+          type="button"
+          className="about"
+          aria-expanded={open}
+          aria-controls={id}
+          aria-label={translator.text("accuracy.show", { quantity: translator.local(label) })}
+          onClick={() => setOpen(!open)}
+        >
+          {about?.grade === "trendOnly" ? "≈" : "✓"}
+        </button>
+      </dd>
+      {open && (
+        <dd id={id} className="accuracy">
+          {!about ? (
+            translator.text("accuracy.unknown")
+          ) : (
+            <>
+              <p>
+                {about.grade === "checked"
+                  ? translator.text("accuracy.checked", { tolerance: tolerance ?? "–" })
+                  : translator.text("accuracy.trendOnly")}
+              </p>
+              {measured?.alternating && <p>{translator.text("accuracy.effective")}</p>}
+              <p>
+                {translator.text("accuracy.method", { method: translator.method(about.method) })}
+              </p>
+              <p>
+                {about.sources.map((source) => (
+                  <a key={source} href={`${brand.repository}/blob/HEAD/${source}`}>
+                    {translator.text(
+                      source.startsWith("tests/") ? "accuracy.tests" : "accuracy.source",
+                    )}
+                  </a>
+                ))}
+              </p>
+              <p>{translator.text("accuracy.reviewed")}</p>
+            </>
+          )}
+        </dd>
+      )}
+    </div>
+  );
+}
+
+/** Wiring without a mouse: every connection point has a list of everything it can lead to. */
+function Connections({ part, definition }: { part: Part; definition: PartDefinition }) {
+  const translator = useTranslator();
+  const { workbench } = useTools();
+  const { scene } = useWorkbench();
+  const words = useWords();
+  const ports = portsOf(part, definition, scene);
+  if (ports.length === 0) return null;
+  const others = scene.parts.flatMap((other) => {
+    const known = other.id === part.id ? undefined : workbench.parts.find(other.type);
+    if (!known || other.type === JUNCTION) return [];
+    return portsOf(other, known, scene).map((name) => `${other.id}.${name}`);
+  });
+  const run = (commands: Command[]) => workbench.run(commands);
+  return (
+    <section className="connections" data-section="connections">
+      <h3>{translator.text("properties.connections")}</h3>
+      {ports.map((name) => {
+        const end = `${part.id}.${name}`;
+        const reached = reachedFrom(scene, end);
+        const label = translator.text("properties.connect", { port: words.port(name) });
+        return (
+          <div key={name} className="field">
+            <label htmlFor={`connect-${name}`}>{label}</label>
+            <ul>
+              {reached.map((to) => (
+                <li key={to}>
+                  <span>{words.end(to)}</span>
+                  {workbench.editable && (
+                    <Button
+                      icon="delete"
+                      label="properties.disconnect"
+                      name={translator.text("properties.disconnectFrom", { end: words.end(to) })}
+                      onClick={() => run(disconnect(end, to))}
+                    />
+                  )}
+                </li>
+              ))}
+            </ul>
+            {workbench.editable && (
+              <select
+                id={`connect-${name}`}
+                value=""
+                onChange={(event) =>
+                  run([{ command: "connect", scene: scene.id, from: end, to: event.target.value }])
+                }
+              >
+                <option value="">{translator.text("properties.connectTo")}</option>
+                {others
+                  .filter((to) => !reached.includes(to))
+                  .map((to) => (
+                    <option key={to} value={to}>
+                      {words.end(to)}
+                    </option>
+                  ))}
+              </select>
+            )}
+          </div>
+        );
+      })}
+    </section>
+  );
+
+  /** Removes the wire that begins here and leads to the other point. */
+  function disconnect(end: string, to: string): Command[] {
+    const direct = scene.connections.find((wire) => wire.includes(end) && wire.includes(to));
+    if (direct) return removeWire(scene, direct);
+    // Past corners: the piece next to the other point belongs to it alone or ends in a branch.
+    const last = scene.connections.find(
+      (wire) =>
+        wire.includes(to) &&
+        wire.some((one) => one !== to && reachedFrom(scene, one).includes(end)) &&
+        wire.some(
+          (one) => scene.parts.find(({ id }) => id === splitEnd(one)[0])?.type === JUNCTION,
+        ),
+    );
+    return last ? removeWire(scene, last) : [];
+  }
+}
+
+const LEVELS: readonly Level[] = ["starter", "standard", "advanced"];
+
+function SceneProperties() {
+  const translator = useTranslator();
+  const { workbench } = useTools();
+  const { scene, lab } = useWorkbench();
+  const disabled = workbench.access === "view";
+  const set = (name: string, value: Value) =>
+    workbench.run([{ command: "setScene", scene: scene.id, settings: { [name]: value } }]);
+  return (
+    <>
+      <p>{translator.text("properties.none")}</p>
+      <h3>{translator.text("properties.scene")}</h3>
+      {Object.entries(settingsOf(scene.subject)).map(([name, { prop }]) => {
+        const label = translator.local(prop.name);
+        const value = settingOf(scene, name, lab.level) ?? prop.default;
+        switch (prop.kind) {
+          case "number":
+            return (
+              <NumberInput
+                key={name}
+                label={label}
+                prop={prop}
+                value={value}
+                disabled={disabled}
+                onChange={(next) => set(name, next)}
+              />
+            );
+          case "flag":
+            return (
+              <Check
+                key={name}
+                label={label}
+                checked={value === true}
+                disabled={disabled}
+                onChange={(next) => set(name, next)}
+              />
+            );
+          case "choice":
+            return (
+              <Choice
+                key={name}
+                label={label}
+                value={String(value)}
+                disabled={disabled}
+                options={Object.entries(prop.choices).map(([choice, text]) => ({
+                  value: choice,
+                  text: translator.local(text),
+                }))}
+                onChange={(next) => set(name, next)}
+              />
+            );
+          default:
+            return null;
+        }
+      })}
+      <h3>{translator.text("properties.lab")}</h3>
+      <Choice
+        label={translator.text("lab.level")}
+        value={lab.level}
+        disabled={disabled}
+        options={LEVELS.map((level) => ({ value: level, text: translator.text(`level.${level}`) }))}
+        onChange={(level) => workbench.run([{ command: "setLab", level }])}
+      />
     </>
   );
 }

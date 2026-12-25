@@ -1,50 +1,39 @@
-import { hashToLab, type LabFile, labToHash } from "@lab/model";
+import { hashToLab, type LabFile } from "@lab/model";
 import { useCallback, useEffect, useRef, useState } from "react";
 import brand from "../../../../brand.json" with { type: "json" };
 import { chooseFile, saveFile } from "../files.ts";
 import { leaveField } from "../focus.ts";
 import { useRun, useTools, useWorkbench } from "../hooks.ts";
-import { LANGUAGES, type Language, useTranslator } from "../i18n.ts";
-import { emptyLab } from "../workbench.ts";
+import { type Language, useTranslator } from "../i18n.ts";
+import { emptyLab } from "../labs.ts";
+import { usePreferences } from "../preferences.ts";
 import { BenchView } from "./BenchView.tsx";
-import { Button, Dialog, useDraft } from "./controls.tsx";
+import { Button, Dialog } from "./controls.tsx";
+import { Header } from "./Header.tsx";
+import { LabsDialog } from "./LabsDialog.tsx";
 import { Library } from "./Library.tsx";
 import { Properties } from "./Properties.tsx";
 import { SceneTabs } from "./SceneTabs.tsx";
+import { SettingsDialog } from "./SettingsDialog.tsx";
 import { ShareDialog } from "./ShareDialog.tsx";
-import { Toolbar } from "./Toolbar.tsx";
+import { RunControls, Toolbar } from "./Toolbar.tsx";
 
 type Drawer = "library" | "properties" | undefined;
+/** Windows that can be opened from the menu. */
+export type Window = "labs" | "share" | "settings" | undefined;
 
 export function App({ onLanguage }: { onLanguage: (language: Language) => void }) {
   const translator = useTranslator();
   const { workbench } = useTools();
-  const { lab, unsaved } = useWorkbench();
-  /**
-   * The lab that would replace unsaved work. Browsers report a closed window a
-   * moment later, so the number keeps that from closing the next question.
-   */
-  const [waiting, setWaiting] = useState<{ id: number; file: LabFile }>();
-  const [link, setLink] = useState<string>();
+  const { lab } = useWorkbench();
+  const [open, setOpen] = useState<Window>();
   /** On narrow screens the side areas slide in, one at a time. */
   const [drawer, setDrawer] = useState<Drawer>();
   const side = useRef<HTMLDivElement>(null);
+  const { waiting, propose, answer } = useOpening();
+  const { presenting, present } = useFullScreen();
+  usePageKeys();
 
-  const open = useCallback(
-    (file: LabFile) => {
-      workbench.open(file);
-      setWaiting(undefined);
-    },
-    [workbench],
-  );
-  /** Never replaces unsaved work without asking. */
-  const propose = useCallback(
-    (file: LabFile) => {
-      if (workbench.getState().unsaved) setWaiting((old) => ({ id: (old?.id ?? 0) + 1, file }));
-      else open(file);
-    },
-    [workbench, open],
-  );
   const attempt = async (action: () => void | Promise<void>) => {
     try {
       await action();
@@ -52,136 +41,67 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
       workbench.report(error);
     }
   };
-  const forgetLink = () => history.replaceState(null, "", location.pathname + location.search);
-
-  useEffect(() => {
-    const onHash = () => {
-      try {
-        const shared = hashToLab(location.hash);
-        if (shared) propose({ lab: shared, assets: new Map() });
-      } catch (error) {
-        workbench.report(error);
-      }
-    };
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
-  }, [workbench, propose]);
-
-  useEffect(() => {
-    const warn = (event: BeforeUnloadEvent) => {
-      leaveField();
-      if (!workbench.getState().unsaved) return;
-      event.preventDefault();
-      // Chrome and Edge before 119 need this instead.
-      event.returnValue = "unsaved";
-    };
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [workbench]);
-
-  useEffect(() => {
-    // Before any button does its work.
-    const onClick = (event: MouseEvent) => {
-      const active = document.activeElement;
-      if (!(event.target instanceof Node && active?.contains(event.target))) leaveField();
-    };
-    document.addEventListener("click", onClick, { capture: true });
-    return () => document.removeEventListener("click", onClick, { capture: true });
-  }, []);
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      // Some browsers go back a page, although the user only wanted to delete a part.
-      const typing = event.target instanceof HTMLInputElement && !event.target.readOnly;
-      if (event.key === "Backspace" && !typing) event.preventDefault();
-      if (!(event.ctrlKey || event.metaKey) || document.querySelector("dialog[open]")) return;
-      const key = event.key.toLowerCase();
-      if (key === "y" || (key === "z" && event.shiftKey)) workbench.redo();
-      else if (key === "z") workbench.undo();
-      else return;
-      event.preventDefault();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [workbench]);
 
   useEffect(() => {
     document.title = `${translator.local(lab.title)} – ${brand.name}`;
   }, [translator, lab.title]);
 
+  const onEdit = useCallback((section: "properties" | "connections") => {
+    setDrawer("properties");
+    // After the drawer has become visible, so it can take the focus.
+    requestAnimationFrame(() => {
+      const area = side.current;
+      const inside = section === "connections" ? area?.querySelector(".connections") : area;
+      inside?.querySelector<HTMLElement>("input, select, textarea, button")?.focus();
+    });
+  }, []);
+
   const toggle = (wanted: Drawer) => setDrawer(drawer === wanted ? undefined : wanted);
+  const closeWindow = () => setOpen(undefined);
+
+  if (workbench.access === "view" || presenting) {
+    return (
+      <div className="app plain">
+        <Problem />
+        <section className="toolbar" aria-label={translator.text("app.tools")}>
+          <RunControls large={presenting} />
+          {presenting && (
+            <Button icon="close" label="present.end" wide onClick={() => present(false)} />
+          )}
+        </section>
+        <main>
+          <BenchView onEdit={() => {}} />
+        </main>
+        <SceneTabs />
+      </div>
+    );
+  }
   return (
     <div className="app" data-drawer={drawer}>
-      <header>
-        <h1>{brand.name}</h1>
-        <TitleField />
-        {unsaved && (
-          <span className="unsaved" role="img" aria-label={translator.text("file.unsaved")}>
-            •
-          </span>
-        )}
-        <div className="row">
-          <Button
-            icon="new"
-            label="file.new"
-            wide
-            onClick={() => {
-              const title = { [translator.language]: translator.text("file.defaultTitle") };
-              forgetLink();
-              propose({ lab: emptyLab(title), assets: new Map() });
-            }}
-          />
-          <Button
-            icon="open"
-            label="file.open"
-            wide
-            onClick={() =>
-              void attempt(async () => {
-                const file = await chooseFile();
-                if (!file) return;
-                forgetLink();
-                propose(file);
-              })
-            }
-          />
-          <Button
-            icon="save"
-            label="file.save"
-            wide
-            onClick={() =>
-              void attempt(() => {
-                saveFile(workbench.file, translator.local(lab.title));
-                workbench.markSaved();
-              })
-            }
-          />
-          <Button
-            icon="share"
-            label="file.share"
-            wide
-            onClick={() =>
-              void attempt(() => {
-                const page = location.origin + location.pathname + location.search;
-                setLink(page + labToHash(workbench.file));
-              })
-            }
-          />
-        </div>
-        <select
-          className="language"
-          aria-label={translator.text("app.language")}
-          value={translator.language}
-          onChange={(event) => onLanguage(event.target.value as Language)}
-        >
-          {LANGUAGES.map((language) => (
-            <option key={language} value={language} lang={language}>
-              {translator.languageName(language)}
-            </option>
-          ))}
-        </select>
-      </header>
+      <Header
+        onLanguage={onLanguage}
+        onWindow={setOpen}
+        onNew={() => {
+          const title = { [translator.language]: translator.text("file.defaultTitle") };
+          propose({ lab: emptyLab(title), assets: new Map() });
+        }}
+        onOpenFile={() =>
+          void attempt(async () => {
+            const file = await chooseFile();
+            if (file) propose(file);
+          })
+        }
+        onSaveFile={() =>
+          void attempt(() => {
+            saveFile(workbench.file, translator.local(lab.title));
+            workbench.markSaved();
+          })
+        }
+      />
       <Problem />
       <Toolbar>
+        <span className="gap" />
+        <Button icon="fullScreen" label="present.start" onClick={() => present(true)} />
         <div className="drawer-buttons">
           <button
             type="button"
@@ -202,14 +122,8 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
         </div>
       </Toolbar>
       <main>
-        <Library onAdded={() => setDrawer(undefined)} />
-        <BenchView
-          onEdit={() => {
-            setDrawer("properties");
-            // After the drawer has become visible, so it can take the focus.
-            requestAnimationFrame(() => side.current?.querySelector("input")?.focus());
-          }}
-        />
+        <Library onUsed={() => setDrawer(undefined)} />
+        <BenchView onEdit={onEdit} />
         <div ref={side} className="side">
           <Properties />
         </div>
@@ -219,33 +133,134 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
         <Dialog
           key={waiting.id}
           title={translator.text("replace.title")}
-          onClose={() => setWaiting((now) => (now?.id === waiting.id ? undefined : now))}
+          onClose={() => answer(waiting.id, false)}
         >
           <p>{translator.text("replace.message")}</p>
           <form method="dialog" className="row end">
             <button type="submit" className="button">
               {translator.text("dialog.cancel")}
             </button>
-            <button type="button" className="button main" onClick={() => open(waiting.file)}>
+            <button type="button" className="button main" onClick={() => answer(waiting.id, true)}>
               {translator.text("replace.confirm")}
             </button>
           </form>
         </Dialog>
       )}
-      {link && <ShareDialog link={link} onClose={() => setLink(undefined)} />}
+      {open === "labs" && <LabsDialog onClose={closeWindow} />}
+      {open === "share" && <ShareDialog onClose={closeWindow} />}
+      {open === "settings" && <SettingsDialog onClose={closeWindow} onLanguage={onLanguage} />}
     </div>
   );
 }
 
-function TitleField() {
-  const translator = useTranslator();
-  const { workbench } = useTools();
-  const { lab } = useWorkbench();
-  const { input } = useDraft(translator.local(lab.title), (text) => {
-    const title = { ...lab.title, [translator.language]: text.trim().slice(0, 200) };
-    return text.trim() === "" || workbench.run([{ command: "setLab", title }]);
-  });
-  return <input className="title" aria-label={translator.text("file.title")} {...input} />;
+/** Opens labs from files and links. Work that could not be stored is never replaced unasked. */
+function useOpening() {
+  const { workbench, shelf } = useTools();
+  const { mute } = usePreferences();
+  /**
+   * Browsers report a closed window a moment later, so the number keeps that
+   * from closing the next question.
+   */
+  const [waiting, setWaiting] = useState<{ id: number; file: LabFile }>();
+  const open = useCallback(
+    (file: LabFile) => {
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      workbench.open(file);
+    },
+    [workbench],
+  );
+  const propose = useCallback(
+    async (file: LabFile) => {
+      leaveField();
+      await shelf.flush();
+      if (workbench.getState().unsaved) setWaiting((old) => ({ id: (old?.id ?? 0) + 1, file }));
+      else open(file);
+    },
+    [workbench, shelf, open],
+  );
+  useEffect(() => {
+    const onHash = () => {
+      try {
+        const lab = hashToLab(location.hash);
+        if (!lab) return;
+        mute();
+        void propose({ lab, assets: new Map() });
+      } catch (error) {
+        workbench.report(error);
+      }
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, [workbench, propose, mute]);
+  const answer = (id: number, yes: boolean) => {
+    if (yes && waiting) open(waiting.file);
+    setWaiting((now) => (now?.id === id ? undefined : now));
+  };
+  return { waiting, propose: (file: LabFile) => void propose(file), answer };
+}
+
+/** Large and without distraction. Where browsers have no such mode, the app fills the window. */
+function useFullScreen() {
+  const [presenting, setPresenting] = useState(false);
+  useEffect(() => {
+    const onChange = () => setPresenting(document.fullscreenElement !== null);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+  const present = (wanted: boolean) => {
+    setPresenting(wanted);
+    if (wanted) document.documentElement.requestFullscreen?.().catch(() => {});
+    else if (document.fullscreenElement) void document.exitFullscreen();
+  };
+  return { presenting, present };
+}
+
+/** Keys and events that belong to the whole page. */
+function usePageKeys() {
+  const { workbench, shelf, embedded } = useTools();
+  useEffect(() => {
+    const stop = new AbortController();
+    const { signal } = stop;
+    window.addEventListener(
+      "beforeunload",
+      (event) => {
+        leaveField();
+        void shelf.flush();
+        const { available, saving } = shelf.getState();
+        const safe = embedded || (available && saving !== "failed");
+        if (safe || !workbench.getState().unsaved) return;
+        event.preventDefault();
+        // Chrome and Edge before 119 need this instead.
+        event.returnValue = "unsaved";
+      },
+      { signal },
+    );
+    // Before any button does its work.
+    document.addEventListener(
+      "click",
+      (event) => {
+        const active = document.activeElement;
+        if (!(event.target instanceof Node && active?.contains(event.target))) leaveField();
+      },
+      { capture: true, signal },
+    );
+    window.addEventListener(
+      "keydown",
+      (event) => {
+        // Some browsers go back a page, although the user only wanted to delete a part.
+        const field = event.target instanceof Element && event.target.closest("input, textarea");
+        if (event.key === "Backspace" && !field) event.preventDefault();
+        if (!(event.ctrlKey || event.metaKey) || document.querySelector("dialog[open]")) return;
+        const key = event.key.toLowerCase();
+        if (key === "y" || (key === "z" && event.shiftKey)) workbench.redo();
+        else if (key === "z") workbench.undo();
+        else return;
+        event.preventDefault();
+      },
+      { signal },
+    );
+    return () => stop.abort();
+  }, [workbench, shelf, embedded]);
 }
 
 /** Errors stay until the user has read them, and are announced by screen readers. */

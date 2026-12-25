@@ -18,6 +18,7 @@
     "minus": [20, 0]
   },
   "labels": ["irradiance"],
+  "operate": "irradiance",
   "props": {
     "irradiance": {
       "kind": "number",

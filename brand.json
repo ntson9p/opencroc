@@ -1,4 +1,5 @@
 {
   "name": "OpenCroc",
-  "isCodename": true
+  "isCodename": true,
+  "repository": "https://github.com/ntson9p/opencroc"
 }

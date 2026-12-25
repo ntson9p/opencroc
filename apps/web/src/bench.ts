@@ -1,95 +1,140 @@
-import type { RunnerState } from "@lab/engine-client";
-import type { Part, Point } from "@lab/model";
 import {
+  applyCommands,
+  type Command,
+  hasErrors,
+  type Lab,
+  type Point,
+  readingOf,
+  type Scene,
+  settingOf,
+} from "@lab/model";
+import {
+  type Box,
   boundsOf,
+  boxOf,
+  CanvasPen,
+  currentIn,
   type Drawing,
   fit,
-  Painter,
-  pan,
-  partAt,
+  type Look,
+  type Marks,
+  type Moment,
+  Motion,
+  type Picture,
+  paint,
   prepare,
+  Router,
   type Size,
-  standardArt,
+  type Style,
   type Theme,
+  type Trace,
   toBench,
+  toCanvas,
   type View,
   zoom,
 } from "@lab/render";
-import { leaveField } from "./focus.ts";
+import type { Translator } from "./i18n.ts";
+import { freePlace } from "./logic/building.ts";
+import { autoScope } from "./logic/scope.ts";
+import { isSameWire, type Wire } from "./logic/wiring.ts";
+import type { Pictures } from "./pictures.ts";
+import { Pointers } from "./pointers.ts";
+import type { Symbols } from "./preferences.ts";
 import { onThemeChange, readTheme } from "./theme.ts";
-import type { Workbench } from "./workbench.ts";
-
-/** Parts snap to this grid, in millimetres. */
-export const GRID = 5;
-/** Pointer travel, in pixels, that turns a click into a drag. */
-const DRAG_START = 4;
+import { FONT, SceneWords } from "./words.ts";
+import { Listeners, type Workbench } from "./workbench.ts";
 
 /** The button that stands for a part in the list for keyboards and screen readers. */
 export const partButtonId = (part: string) => `part-${part}`;
 
-type Gesture =
-  | { readonly kind: "part"; readonly part: Part; readonly grab: Point; readonly start: Point }
-  | { readonly kind: "pan"; readonly start: Point; moved: boolean };
-
-/** Travel is measured on the screen, because the canvas may move under the pointer. */
-const onScreen = (event: MouseEvent): Point => [event.clientX, event.clientY];
-
-function snap([x, y]: Point, free: boolean): Point {
-  // Dividing by a whole number keeps files tidy: 0.3, not 0.30000000000000004.
-  const round = (value: number) =>
-    free ? Math.round(value * 10) / 10 : Math.round(value / GRID) * GRID;
-  // Adding 0 turns -0 into 0.
-  return [round(x) + 0, round(y) + 0];
+/** What the user has chosen for all labs. */
+export interface Showing {
+  readonly translator: Translator;
+  readonly symbols: Symbols;
 }
 
-/** Draws the bench and handles mouse, pen and touch. The keyboard is in `PartList`. */
+/** What lies under the mouse. */
+export type Hover =
+  | { readonly kind: "part"; readonly part: string; readonly at: Point }
+  | { readonly kind: "wire"; readonly wire: Wire; readonly at: Point };
+
+const LESS_MOTION = "(prefers-reduced-motion: reduce)";
+
+/** Draws the bench. Mouse, pen and touch are in `Pointers`, the keyboard in `PartList`. */
 export class Bench {
-  readonly #canvas: HTMLCanvasElement;
-  readonly #painter: Painter;
-  readonly #workbench: Workbench;
+  readonly canvas: HTMLCanvasElement;
+  readonly workbench: Workbench;
+  /** The view or the drawing has changed, so messages next to parts must follow. */
+  readonly moves = new Listeners();
+  readonly hovers = new Listeners();
+  readonly motion = new Motion();
+  /** A value that is edited where it is written. */
+  readonly editing = new Listeners();
+  readonly #pen: CanvasPen;
+  readonly #pictures: Pictures;
+  readonly #pointers: Pointers;
   readonly #stop = new AbortController();
   readonly #observer: ResizeObserver;
-  readonly #pointers = new Map<number, Point>();
+  readonly #router = new Router();
+  #showing: Showing;
+  #theme: Theme;
+  #still = matchMedia(LESS_MOTION).matches;
   #view: View = { x: 0, y: 0, scale: 1 };
   #size: Size = { width: 0, height: 0 };
   #pixelRatio = 1;
-  #theme: Theme;
-  #drawing: Drawing | undefined;
-  /** A part shown at a new place before the user lets go. */
-  #preview: Part | undefined;
-  #gesture: Gesture | undefined;
+  /** The scene as it is, and as it would be if the user let go now. */
+  #base: { readonly scene: Scene; readonly drawing: Drawing } | undefined;
+  #preview: { readonly scene: Scene; readonly drawing: Drawing } | undefined;
+  #previewed: readonly Command[] | undefined;
+  #marks: Marks = {};
+  #hover: Hover | undefined;
+  #edited: { readonly part: string; readonly prop: string } | undefined;
+  #words: SceneWords | undefined;
   #frame = 0;
-  #opened = -1;
-  /** Where each drawn quantity is found while the engine still has the old scene. */
-  #order:
-    | { from: readonly string[]; to: readonly string[]; places: number[] | undefined }
-    | undefined;
+  /** Which lab and scene the view belongs to, and views of other scenes of this lab. */
+  #shown = "";
+  #views = new Map<string, View>();
+  /** Where each drawn quantity is found in the answers of the engine. */
+  #places: { from: readonly string[]; to: readonly string[]; places: number[] } | undefined;
+  #read: { source: Float64Array; drawing: Drawing; values: Float64Array } | undefined;
+  /** To notice what has changed since the last answer. */
+  #answer: Float64Array | undefined;
+  #time = 0;
+  #speed = 1;
+  #errors = "";
+  #engineScene: Scene | undefined;
 
-  constructor(canvas: HTMLCanvasElement, workbench: Workbench) {
+  constructor(
+    canvas: HTMLCanvasElement,
+    workbench: Workbench,
+    pictures: Pictures,
+    showing: Showing,
+  ) {
     const context = canvas.getContext("2d");
     if (!context) throw new Error("This browser cannot draw.");
-    this.#canvas = canvas;
-    this.#painter = new Painter(context);
-    this.#workbench = workbench;
+    this.canvas = canvas;
+    this.workbench = workbench;
+    this.#pen = new CanvasPen(context, FONT);
+    this.#pictures = pictures;
+    this.#showing = showing;
     this.#theme = readTheme(canvas);
-
     const { signal } = this.#stop;
-    // Otherwise the browser would take the focus away from the chosen part.
-    canvas.addEventListener("mousedown", (event) => event.preventDefault(), { signal });
-    canvas.addEventListener("pointerdown", (event) => this.#down(event), { signal });
-    canvas.addEventListener("pointermove", (event) => this.#move(event), { signal });
-    canvas.addEventListener("pointerup", (event) => this.#up(event), { signal });
-    canvas.addEventListener("pointercancel", (event) => this.#cancel(event), { signal });
-    canvas.addEventListener("wheel", (event) => this.#wheel(event), { signal, passive: false });
+    this.#pointers = new Pointers(this, signal);
     onThemeChange(() => this.#recolour(), signal);
-    signal.addEventListener(
-      "abort",
-      workbench.changes.subscribe(() => this.#changed()),
+    matchMedia(LESS_MOTION).addEventListener(
+      "change",
+      ({ matches }) => {
+        this.#still = matches;
+        this.schedule();
+      },
+      { signal },
     );
-    signal.addEventListener(
-      "abort",
-      workbench.runs.subscribe(() => this.#schedule()),
-    );
+    const follow = (listeners: Listeners, listener: () => void) =>
+      signal.addEventListener("abort", listeners.subscribe(listener));
+    follow(workbench.changes, () => this.#changed());
+    follow(workbench.runs, () => this.#ran());
+    follow(workbench.numbers, () => this.schedule());
+    follow(pictures.changes, () => this.schedule());
     this.#observer = new ResizeObserver(() => this.#resize());
     this.#observer.observe(canvas);
     this.#resize();
@@ -101,257 +146,425 @@ export class Bench {
     cancelAnimationFrame(this.#frame);
   }
 
-  /** Shows a new part under the pointer. Returns whether it is over the bench. */
-  previewNew(type: string, event: PointerEvent): boolean {
-    const at = this.#placeFor(event);
-    this.#setPreview(at && { id: "+", type, at, props: {} });
-    return at !== undefined;
+  /** Another language or another kind of symbols. */
+  show(showing: Showing): void {
+    if (
+      showing.translator === this.#showing.translator &&
+      showing.symbols === this.#showing.symbols
+    )
+      return;
+    this.#showing = showing;
+    this.#forget();
+    this.schedule();
   }
 
-  dropNew(type: string, event: PointerEvent): void {
-    const at = this.#placeFor(event);
-    this.#setPreview(undefined);
-    if (at) this.#add(type, at);
+  get size(): Size {
+    return this.#size;
   }
 
-  cancelNew(): void {
-    this.#setPreview(undefined);
+  get view(): View {
+    return this.#view;
   }
+
+  set view(view: View) {
+    this.#view = view;
+    // The grid is a page background, so moving it costs nothing per frame.
+    const step = [10, 50, 100, 500].find((mm) => mm * view.scale >= 14) ?? 1000;
+    const { style } = this.canvas;
+    style.backgroundSize = `${step * view.scale}px ${step * view.scale}px`;
+    const offset = (origin: number) => (-origin - step / 2) * view.scale;
+    style.backgroundPosition = `${offset(view.x)}px ${offset(view.y)}px`;
+    this.schedule();
+    this.moves.notify();
+  }
+
+  /** The scene without anything that only follows the pointer. */
+  get drawing(): Drawing {
+    const { scene } = this.workbench.getState();
+    if (this.#base?.scene !== scene) this.#base = { scene, drawing: this.#prepare(scene) };
+    return this.#base.drawing;
+  }
+
+  /** What is on the screen. */
+  get shown(): Drawing {
+    return this.#preview?.drawing ?? this.drawing;
+  }
+
+  get style(): Style {
+    const { scene, lab } = this.workbench.getState();
+    return settingOf(scene, "view", lab.level) === "picture" ? "picture" : this.#showing.symbols;
+  }
+
+  get words(): SceneWords {
+    return this.#words ?? this.#makeWords(this.workbench.getState().scene);
+  }
+
+  readonly getHover = (): Hover | undefined => this.#hover;
+  setHover(hover: Hover | undefined): void {
+    if (hover === this.#hover) return;
+    this.#hover = hover;
+    this.hovers.notify();
+  }
+
+  readonly getEdited = () => this.#edited;
+  /** Opens a field on top of a value on the bench, or closes it. */
+  edit(part?: string, prop?: string): void {
+    if (part === undefined && !this.#edited) return;
+    this.#edited = part === undefined || prop === undefined ? undefined : { part, prop };
+    this.editing.notify();
+    this.schedule();
+  }
+
+  /** Shows what these commands would do, without doing it. */
+  preview(commands: readonly Command[] | undefined): void {
+    if (commands === this.#previewed) return;
+    this.#previewed = commands;
+    this.#makePreview();
+    this.schedule();
+    this.moves.notify();
+  }
+
+  mark(marks: Marks): void {
+    this.#marks = marks;
+    this.schedule();
+  }
+
+  /** Puts the box of a part, in CSS pixels, into words that HTML understands. */
+  screenBoxOf(id: string): Box | undefined {
+    const part = this.shown.parts.find((one) => one.id === id);
+    if (!part) return undefined;
+    const { left, top, right, bottom } = boxOf(part);
+    const [x0, y0] = toCanvas(this.#view, [left, top]);
+    const [x1, y1] = toCanvas(this.#view, [right, bottom]);
+    return { left: x0, top: y0, right: x1, bottom: y1 };
+  }
+
+  /** Current and voltage of a wire, as lines of text. */
+  readWire(wire: Wire): string[] {
+    const { drawing, workbench, words } = this;
+    const { translator } = this.#showing;
+    const drawn = drawing.wires.find(({ from, to }) => isSameWire(wire, [from, to]));
+    if (!drawn) return [];
+    const readings = this.#readings(drawing);
+    const flow = Math.abs(currentIn(drawn, readings));
+    const potential = drawing.potentials[drawn.net] ?? -1;
+    // With alternating current, the average of a wire would be about 0 and mean nothing.
+    if (workbench.alternates(drawn.net)) return [translator.text("bench.alternating")];
+    const line = (key: "wire.current" | "wire.voltage", value: number, unit: string) =>
+      `${translator.text(key)}: ${words.reading(value, unit, "", "")}`;
+    return [
+      line("wire.current", flow, "A"),
+      ...(potential < 0 ? [] : [line("wire.voltage", readings[potential] ?? 0, "V")]),
+    ];
+  }
+
+  /** The charge for which one moving dot stands, in coulombs. 0 if there are no dots. */
+  get dotCharge(): number {
+    const { current, still } = this.look();
+    return current === "none" || still ? 0 : this.motion.charge;
+  }
+
+  get middle(): Point {
+    return toBench(this.#view, [this.#size.width / 2, this.#size.height / 2]);
+  }
+
+  // ---- What the rest of the app can ask for ----
 
   /** Adds a part near the middle of the view, beside any parts already there. */
-  addNew(type: string): void {
-    const { width, height } = this.#size;
-    const [x, y] = toBench(this.#view, [width / 2, height / 2]);
-    const drawing = this.#drawingNow();
-    for (let i = 0; ; i += 1) {
-      const at = snap([x + (i % 5) * 50, y + Math.floor(i / 5) * 50], false);
-      if (partAt(drawing, at)) continue;
-      this.#add(type, at);
-      return;
-    }
+  addNew(type: string): boolean {
+    const definition = this.workbench.parts.find(type);
+    if (!definition) return false;
+    const { scene } = this.workbench.getState();
+    const at = freePlace(this.drawing, this.middle, definition.size);
+    const added = this.workbench.run([{ command: "addPart", scene: scene.id, type, at }]);
+    if (added) this.#reveal(at, definition.size);
+    return added;
+  }
+
+  /** Drags a new part from the library over the bench. */
+  previewNew(type: string, event: PointerEvent): boolean {
+    return this.#pointers.previewNew(type, event);
+  }
+
+  dropNew(type: string, event: PointerEvent): boolean {
+    return this.#pointers.dropNew(type, event);
   }
 
   zoomBy(factor: number): void {
-    this.#setView(zoom(this.#view, factor, [this.#size.width / 2, this.#size.height / 2]));
+    this.view = zoom(this.#view, factor, [this.#size.width / 2, this.#size.height / 2]);
   }
 
   fitAll(): void {
-    this.#setView(fit(boundsOf(this.#drawingNow()), this.#size));
+    this.view = fit(boundsOf(this.drawing), this.#size);
   }
 
-  #add(type: string, at: Point): void {
-    const { scene } = this.#workbench.getState();
-    this.#workbench.run([{ command: "addPart", scene: scene.id, type, at }]);
+  /** Gives up whatever the pointer has begun. Returns whether there was anything. */
+  cancel(): boolean {
+    return this.#pointers.cancel();
   }
 
-  #placeFor(event: PointerEvent): Point | undefined {
-    const [x, y] = this.#pointOf(event);
-    const { width, height } = this.#size;
-    if (x < 0 || y < 0 || x > width || y > height) return undefined;
-    return snap(toBench(this.#view, [x, y]), event.altKey);
+  /** Moves the view, if necessary, so that a part can be seen. */
+  revealPart(id: string): void {
+    const part = this.drawing.parts.find((one) => one.id === id);
+    if (part) this.#reveal(part.at, part.size);
   }
 
-  #pointOf(event: MouseEvent): Point {
-    const box = this.#canvas.getBoundingClientRect();
-    return [event.clientX - box.left, event.clientY - box.top];
+  #reveal([x, y]: Point, [width, height]: Point): void {
+    const { width: w, height: h } = this.#size;
+    const [left, top] = toCanvas(this.#view, [x - width / 2, y - height / 2]);
+    const [right, bottom] = toCanvas(this.#view, [x + width / 2, y + height / 2]);
+    if (w === 0 || (left >= 0 && top >= 0 && right <= w && bottom <= h)) return;
+    const { scale } = this.#view;
+    this.view = { x: x - w / 2 / scale, y: y - h / 2 / scale, scale };
   }
 
-  // ---- Pointer ----
+  // ---- Following the workbench ----
 
-  #down(event: PointerEvent): void {
-    if (event.button > 1) return;
-    // Leaving a field stores what was typed, before another part is selected.
-    leaveField();
-    const point = this.#pointOf(event);
-    this.#canvas.setPointerCapture(event.pointerId);
-    this.#pointers.set(event.pointerId, point);
-    if (this.#pointers.size > 1) {
-      // A second finger means zooming, not moving a part.
-      this.#gesture = undefined;
-      this.#setPreview(undefined);
-      return;
-    }
-    const at = toBench(this.#view, point);
-    const slack = (event.pointerType === "mouse" ? 3 : 12) / this.#view.scale;
-    const id = event.button === 0 ? partAt(this.#drawingNow(), at, slack) : undefined;
-    const part = this.#workbench.getState().scene.parts.find((item) => item.id === id);
-    if (part) {
-      this.#workbench.select(part.id);
-      document.getElementById(partButtonId(part.id))?.focus({ preventScroll: true });
-      const grab: Point = [part.at[0] - at[0], part.at[1] - at[1]];
-      this.#gesture = { kind: "part", part, grab, start: onScreen(event) };
-    } else {
-      this.#gesture = { kind: "pan", start: onScreen(event), moved: false };
-    }
+  #makeWords(scene: Scene): SceneWords {
+    const { workbench } = this;
+    const { lab } = workbench.getState();
+    this.#words = new SceneWords(
+      this.#showing.translator,
+      workbench.parts,
+      lab.level,
+      scene,
+      workbench,
+    );
+    return this.#words;
   }
 
-  #move(event: PointerEvent): void {
-    const before = this.#pointers.get(event.pointerId);
-    if (!before) return;
-    const point = this.#pointOf(event);
-    this.#pointers.set(event.pointerId, point);
-    if (this.#pointers.size === 2) {
-      this.#pinch(event.pointerId, before, point);
-      return;
-    }
-    const gesture = this.#gesture;
-    if (!gesture) return;
-    const [x0, y0] = onScreen(event);
-    const [dx, dy] = [x0 - gesture.start[0], y0 - gesture.start[1]];
-    const travel = Math.hypot(dx, dy);
-    if (gesture.kind === "pan") {
-      if (!gesture.moved && travel < DRAG_START) return;
-      const step: Point = gesture.moved ? [point[0] - before[0], point[1] - before[1]] : [dx, dy];
-      gesture.moved = true;
-      this.#setView(pan(this.#view, ...step));
-    } else if (this.#preview || travel >= DRAG_START) {
-      const [x, y] = toBench(this.#view, point);
-      const at = snap([x + gesture.grab[0], y + gesture.grab[1]], event.altKey);
-      this.#setPreview({ ...gesture.part, at });
+  #prepare(scene: Scene): Drawing {
+    const words = this.#makeWords(scene);
+    const { parts } = this.workbench;
+    return prepare(scene, parts, { style: this.style, words, router: this.#router });
+  }
+
+  #forget(): void {
+    this.#base = undefined;
+    this.#words = undefined;
+    this.#read = undefined;
+    this.#makePreview();
+  }
+
+  #makePreview(): void {
+    this.#preview = undefined;
+    if (!this.#previewed || this.#previewed.length === 0) return;
+    const { lab, scene } = this.workbench.getState();
+    try {
+      const next: Lab = applyCommands(lab, this.#previewed, this.workbench.parts).lab;
+      const shown = next.scenes.find(({ id }) => id === scene.id);
+      if (shown) this.#preview = { scene: shown, drawing: this.#prepare(shown) };
+    } catch {
+      // Something that is not allowed. The user learns why after letting go.
     }
   }
 
-  #pinch(moved: number, before: Point, now: Point): void {
-    const [fixed] = [...this.#pointers].filter(([id]) => id !== moved).map(([, at]) => at);
-    if (!fixed) return;
-    const span = (point: Point) => Math.hypot(point[0] - fixed[0], point[1] - fixed[1]);
-    const middle = (point: Point): Point => [(point[0] + fixed[0]) / 2, (point[1] + fixed[1]) / 2];
-    const [from, to] = [middle(before), middle(now)];
-    const moving = pan(this.#view, to[0] - from[0], to[1] - from[1]);
-    this.#setView(zoom(moving, span(now) / Math.max(span(before), 1), to));
-  }
-
-  #up(event: PointerEvent): void {
-    this.#pointers.delete(event.pointerId);
-    const [gesture, preview] = [this.#gesture, this.#preview];
-    this.#gesture = undefined;
-    this.#setPreview(undefined);
-    if (gesture?.kind === "part" && preview) {
-      const { scene } = this.#workbench.getState();
-      const { id: part, at } = preview;
-      this.#workbench.run([{ command: "movePart", scene: scene.id, part, at }]);
-    } else if (gesture?.kind === "pan" && !gesture.moved) {
-      this.#workbench.select(undefined);
-      // Otherwise the keyboard would still act on the part.
-      const active = document.activeElement;
-      if (active instanceof HTMLElement && active.id.startsWith(partButtonId(""))) active.blur();
+  #level = "";
+  #changed(): void {
+    const { scene, opened, lab } = this.workbench.getState();
+    if (this.#level !== lab.level) {
+      this.#level = lab.level;
+      this.#forget();
+    } else if (this.#base?.scene !== scene) {
+      this.#read = undefined;
+      this.#makePreview();
     }
+    const shown = `${opened} ${scene.id}`;
+    if (shown !== this.#shown) this.#showScene(shown);
+    if (this.#edited && !scene.parts.some(({ id }) => id === this.#edited?.part)) this.edit();
+    this.#pointers.follow();
+    this.schedule();
+    this.moves.notify();
   }
 
-  #cancel(event: PointerEvent): void {
-    this.#pointers.delete(event.pointerId);
-    this.#gesture = undefined;
-    this.#setPreview(undefined);
+  /** Shows a scene as a whole for the first time, and later as the user has left it. */
+  #showScene(shown: string): void {
+    if (this.#size.width === 0) return;
+    if (this.#shown) this.#views.set(this.#shown, this.#view);
+    if (this.#shown.split(" ")[0] !== shown.split(" ")[0]) this.#views.clear();
+    this.#shown = shown;
+    this.motion.reset();
+    this.edit();
+    this.setHover(undefined);
+    const known = this.#views.get(shown);
+    if (known) this.view = known;
+    else this.fitAll();
   }
 
-  #wheel(event: WheelEvent): void {
-    event.preventDefault();
-    // Browsers report pixels, lines or pages.
-    const pixels = event.deltaY * ([1, 16, 400][event.deltaMode] ?? 1);
-    // Pinching on a touchpad arrives as a wheel with Ctrl and small steps.
-    const factor = Math.exp(-pixels * (event.ctrlKey ? 0.01 : 0.0015));
-    this.#setView(zoom(this.#view, factor, this.#pointOf(event)));
+  /** Everything that moves has moved a little. */
+  #ran(): void {
+    const { state } = this.workbench.runner;
+    const { scene } = this.workbench.getState();
+    const time = state.time / 1e9;
+    if (time < this.#time || state.error) this.motion.reset();
+    if (state.speed !== this.#speed) this.motion.rescale();
+    if (scene !== this.#engineScene) {
+      if (scene.id === this.#engineScene?.id) this.motion.edited();
+      this.#engineScene = scene;
+    }
+    if (state.averages !== this.#answer) {
+      const passed = Math.max(time - this.#time, 0);
+      this.motion.step(this.drawing, this.#values(this.drawing), passed, passed / state.speed);
+      this.#answer = state.averages;
+    }
+    this.#time = time;
+    this.#speed = state.speed;
+    this.schedule();
+  }
+
+  /** Averages of the last frame in the order of the drawing. */
+  #values(drawing: Drawing): Float64Array {
+    const { averages } = this.workbench.runner.state;
+    return this.#inOrder(drawing, this.workbench.runner.state.averaged, averages);
+  }
+
+  /** The engine answers a moment after an edit. Until then, values are matched by name. */
+  #inOrder(drawing: Drawing, from: readonly string[], values: Float64Array): Float64Array {
+    const to = drawing.quantities;
+    if (this.#places?.from !== from || this.#places.to !== to) {
+      const known = new Map(from.map((name, index) => [name, index]));
+      this.#places = { from, to, places: to.map((name) => known.get(name) ?? -1) };
+    }
+    const { places } = this.#places;
+    const result = new Float64Array(places.length);
+    for (let i = 0; i < places.length; i += 1) result[i] = values[places[i] ?? -1] ?? 0;
+    return result;
+  }
+
+  /** What instruments show, with the errors that the author of the lab asked for. */
+  #readings(drawing: Drawing): Float64Array {
+    const { readings } = this.workbench;
+    const { scene, lab } = this.workbench.getState();
+    const errors = `${scene.settings.systematicError} ${scene.settings.randomError} ${lab.seed}`;
+    const old = this.#read;
+    if (old?.source === readings.values && old.drawing === drawing && errors === this.#errors) {
+      return old.values;
+    }
+    const values = this.#inOrder(drawing, readings.names, readings.values);
+    if (hasErrors(scene)) {
+      const time = Math.round(readings.time * 1e9);
+      for (const [index, name] of drawing.quantities.entries()) {
+        values[index] = readingOf(values[index] ?? 0, scene, lab.seed, name, time);
+      }
+    }
+    this.#read = { source: readings.values, drawing, values };
+    this.#errors = errors;
+    return values;
   }
 
   // ---- Drawing ----
 
-  #changed(): void {
-    this.#drawing = undefined;
-    if (this.#opened !== this.#workbench.getState().opened) this.#firstView();
-    this.#schedule();
-  }
-
-  /** Shows a newly opened lab as a whole, as soon as the size is known. */
-  #firstView(): void {
-    if (this.#size.width === 0) return;
-    this.#opened = this.#workbench.getState().opened;
-    this.fitAll();
-  }
-
   #resize(): void {
-    const { clientWidth: width, clientHeight: height } = this.#canvas;
+    const { clientWidth: width, clientHeight: height } = this.canvas;
     // Sharper than 2 is hard to see and expensive on phones.
     this.#pixelRatio = Math.min(devicePixelRatio, 2);
+    const before = this.#size;
     this.#size = { width, height };
-    this.#canvas.width = Math.round(width * this.#pixelRatio);
-    this.#canvas.height = Math.round(height * this.#pixelRatio);
-    if (this.#opened < 0) this.#firstView();
+    this.canvas.width = Math.round(width * this.#pixelRatio);
+    this.canvas.height = Math.round(height * this.#pixelRatio);
+    if (before.width === 0) this.#changed();
+    // What was in the middle stays there.
+    else if (width !== before.width || height !== before.height) {
+      const { x, y, scale } = this.#view;
+      this.view = {
+        x: x + (before.width - width) / 2 / scale,
+        y: y + (before.height - height) / 2 / scale,
+        scale,
+      };
+    }
     // At once, because resizing clears the canvas.
     this.#draw();
+    this.moves.notify();
   }
 
-  #setView(view: View): void {
-    this.#view = view;
-    // The grid is a page background, so moving it costs nothing per frame.
-    const step = [10, 50, 100, 500].find((mm) => mm * view.scale >= 14) ?? 1000;
-    const { style } = this.#canvas;
-    style.backgroundSize = `${step * view.scale}px ${step * view.scale}px`;
-    const offset = (origin: number) => (-origin - step / 2) * view.scale;
-    style.backgroundPosition = `${offset(view.x)}px ${offset(view.y)}px`;
-    this.#schedule();
-  }
-
-  #setPreview(part: Part | undefined): void {
-    if (part === this.#preview) return;
-    this.#preview = part;
-    this.#drawing = undefined;
-    this.#schedule();
-  }
-
-  #drawingNow(): Drawing {
-    this.#drawing ??= (() => {
-      const { scene } = this.#workbench.getState();
-      const preview = this.#preview;
-      if (!preview) return prepare(scene, this.#workbench.parts, standardArt);
-      const known = scene.parts.some(({ id }) => id === preview.id);
-      const parts = known
-        ? scene.parts.map((part) => (part.id === preview.id ? preview : part))
-        : [...scene.parts, preview];
-      return prepare({ ...scene, parts }, this.#workbench.parts, standardArt);
-    })();
-    return this.#drawing;
-  }
-
-  /** The engine answers a moment after an edit. Until then, match values by name. */
-  #valuesFor(drawing: Drawing, run: RunnerState): Float64Array {
-    const [from, to] = [run.quantities, drawing.quantities];
-    if (this.#order?.from !== from || this.#order.to !== to) {
-      const same = from.length === to.length && from.every((name, i) => name === to[i]);
-      const places = same ? undefined : to.map((name) => from.indexOf(name));
-      this.#order = { from, to, places };
-    }
-    const { places } = this.#order;
-    return places ? Float64Array.from(places, (place) => run.values[place] ?? 0) : run.values;
-  }
-
-  #schedule(): void {
+  schedule(): void {
     if (this.#frame === 0) this.#frame = requestAnimationFrame((now) => this.#onFrame(now));
   }
 
   #onFrame(now: number): void {
     this.#frame = 0;
-    const { runner } = this.#workbench;
+    const { runner } = this.workbench;
     if (runner.state.running) {
       void runner.frame(now);
-      this.#schedule();
+      this.schedule();
     }
     this.#draw();
   }
 
+  /** What is drawn at this moment, for the screen or for a file. */
+  moment(drawing: Drawing): Moment {
+    const { readings } = this.workbench;
+    return {
+      values: this.#values(drawing),
+      readings: this.#readings(drawing),
+      span: readings.span,
+      time: readings.time,
+    };
+  }
+
+  /** Everything except what helps while building. */
+  look(): Omit<Look, "theme"> {
+    const { scene } = this.workbench.getState();
+    const current = settingOf(scene, "current");
+    return {
+      words: this.words,
+      motion: this.motion,
+      current: current === "conventional" || current === "electrons" ? current : "none",
+      still: this.#still,
+      voltages: settingOf(scene, "wireColours") === "voltage",
+      selection: new Set(),
+      focus: undefined,
+      editable: false,
+      pixel: 1 / this.#view.scale,
+      image: (name): Picture | undefined => this.#pictures.find(name),
+      trace: (part, quantities) => this.#trace(part, quantities),
+      marks: {},
+    };
+  }
+
   #draw(): void {
-    const { runner } = this.#workbench;
-    const drawing = this.#drawingNow();
-    this.#painter.paint(drawing, this.#valuesFor(drawing, runner.state), {
-      view: this.#view,
-      size: this.#size,
-      pixelRatio: this.#pixelRatio,
+    const { width, height } = this.#size;
+    if (width === 0 || height === 0) return;
+    const { workbench } = this;
+    const { selection, focus, wire } = workbench.getState();
+    const drawing = this.shown;
+    this.#pen.begin(this.#view, this.#size, this.#pixelRatio, this.#theme);
+    const chosen = wire ? this.#pointers.piecesOf(wire.wire) : undefined;
+    paint(this.#pen, drawing, this.moment(drawing), {
+      ...this.look(),
       theme: this.#theme,
-      selection: this.#workbench.getState().selection?.id,
+      selection,
+      focus: this.#focusVisible ? focus : undefined,
+      editable: workbench.editable,
+      marks: chosen ? { ...this.#marks, chosen } : this.#marks,
     });
   }
 
+  /** The frame around a part is for people who use the keyboard. */
+  get #focusVisible(): boolean {
+    const active = document.activeElement;
+    return active?.id.startsWith(partButtonId("")) === true && active.matches(":focus-visible");
+  }
+
+  #trace(part: string, quantities: readonly string[]): Trace {
+    const { recording, runner } = this.workbench;
+    const channels = quantities.map((name) => recording.values(`${part}.${name}`));
+    const screen = autoScope(recording.times, channels, 0.1 * runner.state.speed);
+    if (!screen) return { lines: [], captions: [] };
+    const { translator } = this.#showing;
+    const [first, second] = screen.scales;
+    const per = (value: number, unit: string) => translator.exact(value, unit);
+    return {
+      lines: screen.lines,
+      captions: [
+        `${per(first ?? 1, "V")}, ${per(second ?? first ?? 1, "V")}`,
+        `${per(screen.time, "s")}`,
+      ],
+    };
+  }
+
   #recolour(): void {
-    this.#theme = readTheme(this.#canvas);
-    this.#schedule();
+    this.#theme = readTheme(this.canvas);
+    this.schedule();
   }
 }

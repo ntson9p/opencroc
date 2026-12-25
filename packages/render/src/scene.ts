@@ -251,12 +251,17 @@ function labelsOf(
   options: Options,
   needs: Needs,
   shownInside: ReadonlySet<string>,
+  several: boolean,
 ): DrawnLabel[] {
   const { words, style } = options;
   type Piece = Pick<DrawnLabel, "text" | "prop" | "reading">;
   const pieces: Piece[] = [];
-  // In pictures, only names that somebody chose are written.
-  const title = style === "picture" && part.text === undefined ? "" : words.title(part);
+  // Names that somebody chose, letters of symbols, and whatever is needed to tell parts apart.
+  const named =
+    part.text !== undefined ||
+    (Object.keys(definition.quantities).length > 0 &&
+      (several || (style !== "picture" && definition.symbol !== undefined)));
+  const title = named ? words.title(part) : "";
   for (const name of definition.labels ?? []) {
     if (Object.hasOwn(definition.props, name)) {
       pieces.push({ text: words.setting(part, name), prop: name, reading: undefined });
@@ -306,6 +311,8 @@ export function prepare(scene: Scene, parts: Registry, options: Options): Drawin
   const wireCounts = new Map<string, number>();
   for (const end of scene.connections.flat()) wireCounts.set(end, (wireCounts.get(end) ?? 0) + 1);
 
+  const kinds = new Map<string, number>();
+  for (const { type } of scene.parts) kinds.set(type, (kinds.get(type) ?? 0) + 1);
   const drawnParts: DrawnPart[] = [];
   /** Every connection point of the scene, also those that are not shown. */
   const ends = new Map<string, End>();
@@ -355,7 +362,16 @@ export function prepare(scene: Scene, parts: Registry, options: Options): Drawin
       ports,
       labels:
         definition && !note
-          ? labelsOf(base, part, definition, outs, options, needs, new Set(readings.keys()))
+          ? labelsOf(
+              base,
+              part,
+              definition,
+              outs,
+              options,
+              needs,
+              new Set(readings.keys()),
+              (kinds.get(part.type) ?? 0) > 1,
+            )
           : [],
       note,
       broken:

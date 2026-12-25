@@ -19,6 +19,7 @@
     "b": [20, 0]
   },
   "labels": ["illuminance"],
+  "operate": "illuminance",
   "props": {
     "illuminance": {
       "kind": "number",

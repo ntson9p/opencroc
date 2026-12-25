@@ -4,7 +4,17 @@ export { CanvasPen } from "./canvas-pen.ts";
 export { shares } from "./flow.ts";
 export { currentIn, DOT_GAP, Motion, roundUp } from "./motion.ts";
 export { SLIDER_MARGIN, sliderScale, wrap } from "./notes.ts";
-export { type Look, type Moment, mix, paint, readingText, type Theme } from "./painter.ts";
+export {
+  type Look,
+  type Marks,
+  type Moment,
+  mix,
+  paint,
+  readingAt,
+  readingText,
+  type Theme,
+  type Trace,
+} from "./painter.ts";
 export type { Pen, Picture } from "./pen.ts";
 export { type End, Router, route } from "./route.ts";
 export {

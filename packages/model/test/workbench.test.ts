@@ -322,8 +322,17 @@ describe("scenes and labs", () => {
   });
 
   test("free names never collide", () => {
-    expect(freeId(scene(lampCircuit), "circuit.lamp")).toBe("lamp1");
-    expect(freeId(scene(lampCircuit), "circuit.lamp", ["lamp1"])).toBe("lamp2");
+    expect(freeId(scene(lampCircuit), "circuit.lamp", standardParts)).toBe("lamp1");
+    // All transistors are "Q", so the second one is Q2, whatever its type.
+    const at = [0, 0] as const;
+    const add = (type: string) => ({ command: "addPart", scene: "s1", type, at }) as const;
+    const types = ["circuit.npn", "circuit.pnp", "circuit.npn", "circuit.resistor"];
+    expect(run(lampCircuit, ...types.map(add)).created).toEqual([
+      "npn1",
+      "pnp2",
+      "npn3",
+      "resistor1",
+    ]);
   });
 });
 

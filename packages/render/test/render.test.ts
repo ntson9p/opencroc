@@ -109,7 +109,7 @@ function draw(
 ) {
   const drawing = prepare(scene, standardParts, options(more));
   const numbers = Float64Array.from(drawing.quantities, (name) => values[name] ?? 0);
-  const moment: Moment = { values: numbers, readings: numbers, time: 1.5 };
+  const moment: Moment = { values: numbers, readings: numbers, span: 0.1, time: 1.5 };
   const pen = new SvgPen();
   paint(pen, drawing, moment, {
     theme,
@@ -119,10 +119,12 @@ function draw(
     still: false,
     voltages: false,
     selection: new Set(),
+    focus: undefined,
     editable: false,
     pixel: 0.4,
     image: () => undefined,
-    trace: () => [],
+    trace: () => ({ lines: [], captions: [] }),
+    marks: {},
     ...look,
   });
   const svg = pen.finish({ left: 0, top: 0, right: 10, bottom: 10 }, "#ffffff", "A <test>");
@@ -577,9 +579,32 @@ describe("CIR-02 moving dots", () => {
     expect(motion.charge).toBe(0.1);
   });
 
+  test("move again after a short circuit was removed, but keep their charge otherwise", () => {
+    const drawing = prepare(loop, standardParts, options());
+    const at = (share: number) =>
+      Float64Array.from(drawing.quantities, (name) => (values[name] ?? 0) * share);
+    const motion = new Motion();
+    motion.step(drawing, at(1000), 0.01, 0.01);
+    expect(motion.charge).toBe(100);
+    // Without an edit it stays, so that currents can be compared.
+    motion.step(drawing, at(1), 0.01, 0.01);
+    expect(motion.charge).toBe(100);
+    motion.edited();
+    motion.step(drawing, at(1), 0.01, 0.01);
+    expect(motion.charge).toBe(0.1);
+    // Half the current is still easy to see.
+    motion.edited();
+    motion.step(drawing, at(0.5), 0.01, 0.01);
+    expect(motion.charge).toBe(0.1);
+    // Nothing flows but errors of the calculation. They must not look like a current.
+    motion.reset();
+    motion.step(drawing, at(1e-9), 0.01, 0.01);
+    expect(motion.charge).toBe(0);
+  });
+
   test("move at 25 to 62.5 mm per second in the wire with the largest current", async () => {
     const drawing = prepare(loop, standardParts, options());
-    const size = fc.double({ min: -12, max: 5, noNaN: true }).map((power) => 10 ** power);
+    const size = fc.double({ min: -8.9, max: 5, noNaN: true }).map((power) => 10 ** power);
     await fc.assert(
       fc.property(size, fc.constantFrom(0.001, 0.05, 1, 100), (scale, speed) => {
         const numbers = Float64Array.from(
@@ -673,6 +698,22 @@ describe("parts at work", () => {
     expect(turn(1e6)).toBeLessThanOrEqual(3 * Math.PI * 0.01 + 1e-12);
   });
 
+  test("marks for building are drawn in the colour of the selection", () => {
+    const scene = sceneOf(add("r", "resistor", [0, 0]));
+    const line: readonly [number, number][] = [
+      [0, 0],
+      [50, 0],
+    ];
+    const all = [
+      { chosen: [line] },
+      { target: line[0] },
+      { grip: line[1] },
+      { frame: { left: 0, top: 0, right: 10, bottom: 10 } },
+    ];
+    expect(has(draw(scene).svg, "accent")).toBe(false);
+    for (const marks of all) expect(has(draw(scene, {}, { marks }).svg, "accent")).toBe(true);
+  });
+
   test("CIR-05 a broken part has a crack", () => {
     const scene = sceneOf(add("r", "resistor", [0, 0]));
     expect(has(draw(scene).svg, "warn-ink")).toBe(false);
@@ -715,10 +756,15 @@ describe("parts at work", () => {
 
   test("an oscilloscope draws both channels, the second one with gaps", () => {
     const scene = sceneOf(add("o", "oscilloscope", [0, 0]));
-    const trace = (name: string) => (name === "o.channel1" ? [0, 0.5, 1, 0.5] : [0, 0, 1, 1]);
+    const lines = [
+      [0, 0.5, 1, 0.5],
+      [0, 0, 1, 1],
+    ];
+    const trace = () => ({ lines, captions: ["5 V, 5 V", "10 ms"] });
     const { svg } = draw(scene, {}, { trace });
     expect(svg).toContain('points="-20,-4 22,-4"');
     expect(svg).toMatch(/points="-20,14 22,-22"[^>]*stroke-dasharray/);
+    expect(svg).toContain(">10 ms<");
   });
 });
 

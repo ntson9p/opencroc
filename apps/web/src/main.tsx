@@ -1,43 +1,85 @@
 import { WorkerLink } from "@lab/engine-client";
 import { hashToLab, standardParts } from "@lab/model";
-import { StrictMode, useEffect, useMemo, useState } from "react";
+import { StrictMode, useCallback, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { type Tools, ToolsContext } from "./hooks.ts";
 import { firstLanguage, saveLanguage, Translator, TranslatorContext } from "./i18n.ts";
+import { emptyLab } from "./labs.ts";
+import { Pictures } from "./pictures.ts";
+import {
+  firstPreferences,
+  type Preferences,
+  PreferencesContext,
+  savePreferences,
+} from "./preferences.ts";
+import { Shelf } from "./shelf.ts";
 import "./style.css";
 import { App } from "./ui/App.tsx";
-import { emptyLab, Workbench } from "./workbench.ts";
+import { Workbench } from "./workbench.ts";
 
-function start(): Workbench {
+/** Another page can show a lab with `?embed=view` or `?embed=full`. */
+const embed = new URLSearchParams(location.search).get("embed");
+const embedded = embed === "view" || embed === "full";
+let shared = false;
+
+function start(): Tools {
   const language = firstLanguage();
-  const title = { [language]: new Translator(language).text("file.defaultTitle") };
   let problem: unknown;
-  let lab = emptyLab(title);
+  let lab = emptyLab({ [language]: new Translator(language).text("file.defaultTitle") });
   try {
-    lab = hashToLab(location.hash) ?? lab;
+    const linked = hashToLab(location.hash);
+    shared = linked !== undefined;
+    lab = linked ?? lab;
   } catch (error) {
     problem = error;
   }
-  const workbench = new Workbench(lab, standardParts, new WorkerLink());
+  const access = embed === "view" ? "view" : "full";
+  const workbench = new Workbench(lab, standardParts, new WorkerLink(), access);
   if (problem !== undefined) workbench.report(problem);
-  return workbench;
+  const shelf = new Shelf(workbench);
+  if (!embedded) void shelf.start(!shared && problem === undefined);
+  return {
+    workbench,
+    pictures: new Pictures(workbench),
+    shelf,
+    embedded,
+    bench: { current: undefined },
+  };
 }
 
 function Root({ tools }: { tools: Tools }) {
   const [language, setLanguage] = useState(firstLanguage);
+  const [stored, setStored] = useState(firstPreferences);
+  const [muted, setMuted] = useState(shared || embedded);
   const translator = useMemo(() => new Translator(language), [language]);
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
-  const choose = (next: typeof language) => {
-    saveLanguage(next);
-    setLanguage(next);
-  };
+  const change = useCallback((next: Partial<Preferences>) => {
+    if (next.sound !== undefined) setMuted(false);
+    setStored((old) => {
+      const all = { ...old, ...next };
+      savePreferences(all);
+      return all;
+    });
+  }, []);
+  const mute = useCallback(() => setMuted(true), []);
+  const preferences = useMemo(
+    () => ({ preferences: { ...stored, sound: stored.sound && !muted }, change, mute }),
+    [stored, muted, change, mute],
+  );
   return (
     <TranslatorContext value={translator}>
-      <ToolsContext value={tools}>
-        <App onLanguage={choose} />
-      </ToolsContext>
+      <PreferencesContext value={preferences}>
+        <ToolsContext value={tools}>
+          <App
+            onLanguage={(next) => {
+              saveLanguage(next);
+              setLanguage(next);
+            }}
+          />
+        </ToolsContext>
+      </PreferencesContext>
     </TranslatorContext>
   );
 }
@@ -46,6 +88,6 @@ const root = document.getElementById("root");
 if (!root) throw new Error("The page is incomplete.");
 createRoot(root).render(
   <StrictMode>
-    <Root tools={{ workbench: start(), bench: { current: undefined } }} />
+    <Root tools={start()} />
   </StrictMode>,
 );

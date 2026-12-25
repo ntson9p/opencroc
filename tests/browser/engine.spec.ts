@@ -86,9 +86,9 @@ test("a running scene gives the same bits here and in Node.js", async ({ page })
 
   const [, reply, refused] = await ask(
     page,
-    { name: "open", input: { scene, quantities } },
+    { name: "open", input: { scene, selection: { quantities } } },
     { name: "advance", input: { nanos: 98_765_432_109, budget: 1e9 } },
-    { name: "open", input: { scene: { ...scene, subject: "magic" }, quantities } },
+    { name: "open", input: { scene: { ...scene, subject: "magic" }, selection: { quantities } } },
   );
   expect(reply?.output).toMatchObject({ time: 98_765_432_109, values: expected });
   expect(refused?.error?.code).toBe("engine.unknownSubject");

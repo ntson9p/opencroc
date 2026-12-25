@@ -4,7 +4,8 @@ import { type Command, checkLab, LabError, standardParts } from "@lab/model";
 import { describe, expect, test } from "vitest";
 import { fileNameFor } from "../src/files.ts";
 import { parseNumber, Translator } from "../src/i18n.ts";
-import { emptyLab, Workbench } from "../src/workbench.ts";
+import { emptyLab } from "../src/labs.ts";
+import { Workbench } from "../src/workbench.ts";
 
 describe("numbers", () => {
   test("are read with a comma or a point, and nothing is guessed", () => {
@@ -39,7 +40,7 @@ describe("the workbench", () => {
   const add: Command = {
     command: "addPart",
     scene: "scene1",
-    type: "bench.placeholder",
+    type: "circuit.resistor",
     at: [0, 0],
   };
   const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
@@ -71,8 +72,8 @@ describe("the workbench", () => {
     workbench.run([add]);
     await settle();
     expect(requests).toEqual(["open", "apply"]);
-    expect(workbench.getState().selection?.id).toBe("placeholder1");
-    workbench.run([{ command: "movePart", scene: "scene1", part: "placeholder1", at: [50, 0] }]);
+    expect(workbench.getState().selected?.id).toBe("resistor1");
+    workbench.run([{ command: "movePart", scene: "scene1", part: "resistor1", at: [50, 0] }]);
     workbench.run([{ command: "setLab", title: { en: "Renamed" } }]);
     await settle();
     expect(requests).toHaveLength(2);
@@ -81,7 +82,7 @@ describe("the workbench", () => {
     workbench.undo();
     await settle();
     expect(requests).toEqual(["open", "apply", "apply"]);
-    expect(workbench.getState()).toMatchObject({ unsaved: false, selection: undefined });
+    expect(workbench.getState()).toMatchObject({ unsaved: false, selected: undefined });
   });
 
   test("a refused edit changes nothing and says why", async () => {

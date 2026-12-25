@@ -135,16 +135,35 @@ function fail(code: LabErrorCode, message: string, params?: Record<string, strin
 }
 
 /** "circuit.lamp" gives "lamp1", and "circuit.4017" gives "part4017_1". */
-function nextId(type: string, taken: ReadonlySet<string>): string {
+function nextId(type: string, taken: ReadonlySet<string>, numbers?: ReadonlySet<number>): string {
   const last = (type.split(".").at(-1) ?? "").slice(0, 40);
   const base = /^[A-Za-z]/.test(last) ? last : `part${last}_`;
   let number = 1;
-  while (taken.has(`${base}${number}`)) number += 1;
+  while (taken.has(`${base}${number}`) || numbers?.has(number)) number += 1;
   return `${base}${number}`;
 }
 
-function chooseId(wanted: string | undefined, base: string, taken: ReadonlySet<string>): string {
-  if (wanted === undefined) return nextId(base, taken);
+/** The number in the name of a part, which people see as in "R12". */
+export const numberOf = ({ id }: Pick<Part, "id">): number | undefined => {
+  const digits = /\d+$/.exec(id)?.[0];
+  return digits === undefined ? undefined : Number(digits);
+};
+
+/** Two parts with the same letters never get the same number, so that there is only one "R1". */
+function numbersOf(scene: Scene, definition: PartDefinition, parts: Registry): Set<number> {
+  const { symbol } = definition;
+  if (symbol === undefined) return new Set();
+  const same = scene.parts.filter(({ type }) => parts.find(type)?.symbol === symbol);
+  return new Set(same.map(numberOf).filter((number) => number !== undefined));
+}
+
+function chooseId(
+  wanted: string | undefined,
+  base: string,
+  taken: ReadonlySet<string>,
+  numbers?: ReadonlySet<number>,
+): string {
+  if (wanted === undefined) return nextId(base, taken, numbers);
   if (taken.has(wanted)) {
     fail("command.duplicateId", `The name "${wanted}" is already used.`, { id: wanted });
   }
@@ -251,8 +270,13 @@ const namesIn = (scene: Scene) =>
   new Set([...scene.parts, ...scene.displays].map((item) => item.id));
 
 /** The name that the next part of this type gets. */
-export function freeId(scene: Scene, type: string, alsoTaken: Iterable<string> = []): string {
-  return nextId(type, new Set([...namesIn(scene), ...alsoTaken]));
+export function freeId(scene: Scene, type: string, parts: Registry): string {
+  const definition = parts.find(type);
+  return nextId(
+    definition?.type ?? type,
+    namesIn(scene),
+    definition && numbersOf(scene, definition, parts),
+  );
 }
 
 function definitionFor(scene: Scene, type: string, parts: Registry): PartDefinition {
@@ -382,7 +406,8 @@ function editScene(scene: Scene, command: SceneCommand, parts: Registry, created
       for (const [name, value] of Object.entries(props)) {
         checkProp(scene, definition, name, value, parts);
       }
-      const id = chooseId(command.id, definition.type, namesIn(scene));
+      const numbers = numbersOf(scene, definition, parts);
+      const id = chooseId(command.id, definition.type, namesIn(scene), numbers);
       created.push(id);
       const part: Part = {
         id,
@@ -411,7 +436,8 @@ function editScene(scene: Scene, command: SceneCommand, parts: Registry, created
       }
       const names = namesIn(scene);
       names.delete(old.id);
-      const id = chooseId(command.id, definition.type, names);
+      const others = { ...scene, parts: scene.parts.filter((part) => part !== old) };
+      const id = chooseId(command.id, definition.type, names, numbersOf(others, definition, parts));
       created.push(id);
       const { rotation, flipped } = old;
       const next: Part = {

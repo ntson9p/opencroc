@@ -1,10 +1,19 @@
 import type { RunnerState } from "@lab/engine-client";
-import { createContext, useContext, useSyncExternalStore } from "react";
+import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
 import type { Bench } from "./bench.ts";
-import type { Workbench } from "./workbench.ts";
+import { useTranslator } from "./i18n.ts";
+import type { Pictures } from "./pictures.ts";
+import type { Shelf } from "./shelf.ts";
+import { SceneWords } from "./words.ts";
+import type { Listeners, Workbench } from "./workbench.ts";
 
 export interface Tools {
   readonly workbench: Workbench;
+  readonly pictures: Pictures;
+  /** Labs in the storage of this browser. */
+  readonly shelf: Shelf;
+  /** The app is part of another page. */
+  readonly embedded: boolean;
   /** Filled in once the bench is on the screen. */
   readonly bench: { current: Bench | undefined };
 }
@@ -22,10 +31,20 @@ export function useWorkbench() {
   return useSyncExternalStore(workbench.changes.subscribe, workbench.getState);
 }
 
-/** Follows the measured values, at a pace that people can read. */
-export function useReadings(): RunnerState {
+/** Draws again whenever there are new numbers to read, about ten times per second. */
+export function useNumbers() {
   const { workbench } = useTools();
-  return useSyncExternalStore(workbench.readings.subscribe, workbench.getRun);
+  return useSyncExternalStore(workbench.numbers.subscribe, workbench.getShown);
+}
+
+export function useProgress() {
+  const { workbench } = useTools();
+  return useSyncExternalStore(workbench.steps.subscribe, workbench.getProgress);
+}
+
+export function useShelf() {
+  const { shelf } = useTools();
+  return useSyncExternalStore(shelf.changes.subscribe, shelf.getState);
 }
 
 /** Follows one simple value of the running simulation. Others cause no work. */
@@ -34,4 +53,21 @@ export function useRun<Result extends string | number | boolean | object | undef
 ): Result {
   const { workbench } = useTools();
   return useSyncExternalStore(workbench.runs.subscribe, () => select(workbench.getRun()));
+}
+
+/** Names of parts, quantities and connection points in the present scene. */
+export function useWords(): SceneWords {
+  const translator = useTranslator();
+  const { workbench } = useTools();
+  const { scene, lab } = useWorkbench();
+  return useMemo(
+    () => new SceneWords(translator, workbench.parts, lab.level, scene, workbench),
+    [translator, workbench, scene, lab.level],
+  );
+}
+
+const never = () => () => {};
+/** Follows something that may not exist yet. */
+export function useOptional<Value>(listeners: Listeners | undefined, get: () => Value): Value {
+  return useSyncExternalStore(listeners?.subscribe ?? never, get);
 }

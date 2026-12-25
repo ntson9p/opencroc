@@ -37,7 +37,7 @@ for (const { name, make, quantity, most } of cases) {
     const { scene, nodes } = make();
     const advance = { nanos: SECONDS * 1e9, budget: 1e9 };
     const requests = [
-      { name: "open", input: { scene, quantities: [quantity] } },
+      { name: "open", input: { scene, selection: { quantities: [quantity] } } },
       ...Array.from({ length: PERIODS + 2 }, () => ({ name: "advance", input: advance })),
     ];
     const file = await workerFile(page);

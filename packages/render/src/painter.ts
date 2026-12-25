@@ -14,6 +14,7 @@ import {
   type Reading,
   type Words,
 } from "./scene.ts";
+import type { Box } from "./view.ts";
 
 /** Colours for this screen, such as `{ ink: "#1f2a2e", … }`. */
 export type Theme = Readonly<Record<ColourName, string>>;
@@ -24,9 +25,17 @@ export interface Moment {
   readonly values: Float64Array;
   /** Averages over a longer time, for numbers that people read. */
   readonly readings: Float64Array;
+  /** Simulated seconds over which the readings are averages. */
+  readonly span: number;
   /** Simulated seconds. */
   readonly time: number;
 }
+
+/**
+ * In less than one period at 50 Hz, an average says nothing about alternating
+ * current. Then people want to see how the value rises and falls.
+ */
+const LEAST_SPAN = 0.0199;
 
 export interface Look {
   readonly theme: Theme;
@@ -39,13 +48,35 @@ export interface Look {
   /** Whether wires are coloured by voltage. */
   readonly voltages: boolean;
   readonly selection: ReadonlySet<string>;
+  /** The part on which the keyboard acts. */
+  readonly focus: string | undefined;
   /** Connection points without wires are only marked while somebody can use them. */
   readonly editable: boolean;
   /** Millimetres per CSS pixel, for marks that keep their size on the screen. */
   readonly pixel: number;
   readonly image: (name: string) => Picture | undefined;
-  /** Recorded values between 0 (bottom or left) and 1, as x and y in turn. */
-  readonly trace: (quantity: string) => readonly number[];
+  readonly trace: (part: string, quantities: readonly string[]) => Trace;
+  readonly marks: Marks;
+}
+
+/** What only helps while building. It is never part of an exported picture. */
+export interface Marks {
+  /** The ways of selected wires. */
+  readonly chosen?: readonly (readonly Point[])[];
+  /** The connection point or place on a wire that a click would use. */
+  readonly target?: Point | undefined;
+  /** The handle that changes the size of the selected part. */
+  readonly grip?: Point | undefined;
+  /** Everything inside is going to be selected. */
+  readonly frame?: Box | undefined;
+}
+
+/** What an oscilloscope shows. */
+export interface Trace {
+  /** For each channel x and y in turn, from 0 (left or bottom) to 1. */
+  readonly lines: readonly (readonly number[])[];
+  /** Up to two lines of text about the scales. */
+  readonly captions: readonly string[];
 }
 
 const WIRE = 1.2;
@@ -53,6 +84,10 @@ const WIRE = 1.2;
 /** Draws the whole scene with one pen. */
 export function paint(pen: Pen, drawing: Drawing, moment: Moment, look: Look): void {
   for (const part of drawing.parts) if (isBehind(part)) drawPart(pen, part, moment, look);
+  const { theme, pixel, marks } = look;
+  for (const line of marks.chosen ?? []) {
+    pen.line(line, { stroke: theme.accent, width: WIRE + 5 * pixel, opacity: 0.55 });
+  }
   drawWires(pen, drawing, moment, look);
   for (const part of drawing.parts) if (!isBehind(part)) drawPart(pen, part, moment, look);
   for (const part of drawing.parts) {
@@ -60,6 +95,19 @@ export function paint(pen: Pen, drawing: Drawing, moment: Moment, look: Look): v
     if (look.editable) drawPorts(pen, part, look);
     if (part.broken >= 0 && (moment.values[part.broken] ?? 0) > 0.5) drawBroken(pen, part, look);
     if (look.selection.has(part.id)) drawSelection(pen, part, look);
+    if (look.focus === part.id) drawFocus(pen, part, look);
+  }
+  if (marks.target) pen.discs(marks.target, 3, { stroke: theme.accent, width: 1.2 });
+  if (marks.grip) {
+    pen.discs(marks.grip, 5 * pixel, { fill: theme.paper, stroke: theme.accent, width: 2 * pixel });
+  }
+  if (marks.frame) {
+    const { left, top, right, bottom } = marks.frame;
+    pen.path(BENCH, `M${left} ${top}H${right}V${bottom}H${left}Z`, {
+      stroke: theme.accent,
+      width: 1.5 * pixel,
+      dash: [4 * pixel, 4 * pixel],
+    });
   }
 }
 
@@ -141,13 +189,21 @@ function turned(degrees: number, [x, y]: readonly [number, number]): Frame {
  * Meters show the average. If the direction changes all the time, that is about
  * 0, and the effective value is shown instead, marked with "~".
  */
-export function readingText(reading: Reading, { readings }: Moment, words: Words): string {
-  const { unit, part, name, index, rms } = reading;
+export function readingText(reading: Reading, moment: Moment, words: Words): string {
+  const { unit, part, name } = reading;
+  const { value, alternating } = readingAt(reading, moment);
+  return `${alternating ? "~ " : ""}${words.reading(value, unit, part, name)}`;
+}
+
+export function readingAt(
+  { index, rms }: Pick<Reading, "index" | "rms">,
+  { readings, span }: Pick<Moment, "readings" | "span">,
+): { readonly value: number; readonly alternating: boolean } {
   const value = readings[index] ?? 0;
-  const effective = rms < 0 ? 0 : (readings[rms] ?? 0);
+  const effective = rms < 0 || span < LEAST_SPAN ? 0 : (readings[rms] ?? 0);
   return Math.abs(value) < effective / 2
-    ? `~ ${words.reading(effective, unit, part, name)}`
-    : words.reading(value, unit, part, name);
+    ? { value: effective, alternating: true }
+    : { value, alternating: false };
 }
 
 /** The screen of an oscilloscope. */
@@ -162,8 +218,15 @@ function drawScreen(pen: Pen, part: DrawnPart, { theme, trace }: Look): void {
     pen.line([inside(line, 0.02), inside(line, 0.98)], ink);
     pen.line([inside(0.02, line), inside(0.98, line)], ink);
   }
-  for (const [index, name] of screen.quantities.entries()) {
-    const list = trace(`${part.id}.${name}`);
+  const { lines, captions } = trace(part.id, screen.quantities);
+  for (const [row, text] of captions.entries()) {
+    pen.text(text, apply(frame, [left - 4, top + height + 3.6 + row * 4.4]), {
+      size: 3.4,
+      colour: theme.ink,
+      room: 28,
+    });
+  }
+  for (const [index, list] of lines.entries()) {
     const points: Point[] = [];
     for (let i = 0; i + 1 < list.length; i += 2)
       points.push(inside(list[i] ?? 0, list[i + 1] ?? 0));
@@ -337,6 +400,16 @@ function drawUnknown(pen: Pen, part: DrawnPart, { theme }: Look): void {
   const [x, y] = part.at;
   pen.text("?", [x, y - 2], { size: 16, colour: theme.soft, align: "middle" });
   pen.text(part.type, [x, y + 12], { size: 4, colour: theme.soft, align: "middle", room: w - 4 });
+}
+
+/** Where the keyboard is, like the frame around a button. */
+function drawFocus(pen: Pen, part: DrawnPart, { theme, pixel }: Look): void {
+  const [w, h] = [part.size[0] + 14 * pixel, part.size[1] + 14 * pixel];
+  pen.path(frameOf(part), `M${-w / 2} ${-h / 2}h${w}v${h}h${-w}Z`, {
+    stroke: theme.accent,
+    width: 1.5 * pixel,
+    dash: [4 * pixel, 5 * pixel],
+  });
 }
 
 /** Four corner marks. A shape, not only a colour, shows what is selected. */

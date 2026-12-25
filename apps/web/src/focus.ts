@@ -5,5 +5,6 @@
  */
 export function leaveField(): void {
   const active = document.activeElement;
-  if (active instanceof HTMLElement && active.matches("input:not([readonly])")) active.blur();
+  if (active instanceof HTMLElement && active.matches("input:not([readonly]), textarea"))
+    active.blur();
 }
