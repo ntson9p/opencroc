@@ -186,15 +186,17 @@ export function splitOf(drawing: Drawing): Split {
   }
   for (const part of drawing.parts) {
     for (const label of part.labels) {
-      const [x, y] = label.at;
-      const left = label.align === "middle" ? x - label.width / 2 : x;
-      const half = LABEL_SIZE * 0.7;
-      const box = { left, right: left + label.width, top: y - half, bottom: y + half };
-      if (covers(box)) labels.add(label);
+      if (covers(labelBox(label))) labels.add(label);
     }
     if (covers(boxOf(part), part)) marks.add(part);
   }
   return { still, labels, marks };
+}
+
+function labelBox({ at: [x, y], align, width }: DrawnLabel): Box {
+  const left = align === "middle" ? x - width / 2 : x;
+  const half = LABEL_SIZE * 0.7;
+  return { left, right: left + width, top: y - half, bottom: y + half };
 }
 
 const overlap = (a: Box, b: Box) =>
@@ -520,10 +522,15 @@ function drawUnknown(pen: Pen, part: DrawnPart, { theme }: Look): void {
   pen.text(part.type, [x, y + 12], { size: 4, colour: theme.soft, align: "middle", room: w - 4 });
 }
 
-/** Where the keyboard is, like the frame around a button. */
+/** Where the keyboard is, like the frame around a button. It never crosses the values. */
 function drawFocus(pen: Pen, part: DrawnPart, { theme, pixel }: Look): void {
-  const [w, h] = [part.size[0] + 14 * pixel, part.size[1] + 14 * pixel];
-  pen.path(frameOf(part), `M${-w / 2} ${-h / 2}h${w}v${h}h${-w}Z`, {
+  const boxes = [boxOf(part), ...part.labels.map(labelBox)];
+  const gap = 7 * pixel;
+  const left = Math.min(...boxes.map((box) => box.left)) - gap;
+  const top = Math.min(...boxes.map((box) => box.top)) - gap;
+  const right = Math.max(...boxes.map((box) => box.right)) + gap;
+  const bottom = Math.max(...boxes.map((box) => box.bottom)) + gap;
+  pen.path(BENCH, `M${left} ${top}H${right}V${bottom}H${left}Z`, {
     stroke: theme.accent,
     width: 1.5 * pixel,
     dash: [4 * pixel, 5 * pixel],

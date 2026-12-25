@@ -13,6 +13,7 @@ import {
   artFor,
   artNames,
   boundsOf,
+  boxOf,
   COLOUR_NAMES,
   currentIn,
   type End,
@@ -879,6 +880,24 @@ describe("parts at work", () => {
     expect(svg).toContain('d="M-20 -4L22 -4"');
     expect(svg).toMatch(/d="M-20 14L22 -22"[^>]*stroke-dasharray/);
     expect(svg).toContain(">10 ms<");
+  });
+});
+
+describe("the frame of the keyboard focus", () => {
+  test.each([0, 90, 180, 270])("goes around the part and its value, turned by %i°", (rotation) => {
+    const scene = sceneOf(add("b1", "battery", [10, 20], {}, { rotation }));
+    const { drawing, svg } = draw(scene, {}, { focus: "b1" });
+    const [part] = drawing.parts;
+    const [label] = part?.labels ?? [];
+    if (!part || !label) throw new Error("no label");
+    const found = /d="M(\S+) (\S+)H(\S+)V(\S+)H\S+Z"[^>]*stroke-dasharray/.exec(svg);
+    const [left = 0, top = 0, right = 0, bottom = 0] = (found ?? []).slice(1).map(Number);
+    const box = boxOf(part);
+    const start = label.align === "middle" ? label.at[0] - label.width / 2 : label.at[0];
+    expect(left).toBeLessThan(Math.min(box.left, start));
+    expect(right).toBeGreaterThan(Math.max(box.right, start + label.width));
+    expect(top).toBeLessThan(Math.min(box.top, label.at[1] - 3));
+    expect(bottom).toBeGreaterThan(Math.max(box.bottom, label.at[1] + 3));
   });
 });
 
