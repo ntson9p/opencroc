@@ -87,6 +87,9 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      // Some browsers go back a page, although the user only wanted to delete a part.
+      const typing = event.target instanceof HTMLInputElement && !event.target.readOnly;
+      if (event.key === "Backspace" && !typing) event.preventDefault();
       if (!(event.ctrlKey || event.metaKey) || document.querySelector("dialog[open]")) return;
       const key = event.key.toLowerCase();
       if (key === "y" || (key === "z" && event.shiftKey)) workbench.redo();
