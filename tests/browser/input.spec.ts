@@ -1,7 +1,17 @@
 import { readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
 import { openLab } from "../../packages/model/src/index.ts";
-import { addPart, clickAt, drag, expect, onScreen, partsOn, sceneIn, test } from "./helpers.ts";
+import {
+  addPart,
+  clickAt,
+  drag,
+  expect,
+  onScreen,
+  partsOn,
+  pressTab,
+  sceneIn,
+  test,
+} from "./helpers.ts";
 
 test.beforeEach(({ page }) => page.goto("/"));
 
