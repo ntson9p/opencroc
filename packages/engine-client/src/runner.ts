@@ -1,13 +1,23 @@
 import type { EngineScene, LabError } from "@lab/model";
 import { EngineFailure } from "./errors.ts";
-import type { EngineLink } from "./protocol.ts";
+import type { EngineLink, Values } from "./protocol.ts";
+import type { EngineNotice, Selection } from "./wasm.ts";
 
+const NO_VALUES = new Float64Array();
 /** Nothing has been measured. */
-const NOTHING = { quantities: [], values: new Float64Array() } as const;
+const NOTHING = {
+  quantities: [],
+  values: NO_VALUES,
+  averaged: [],
+  averages: NO_VALUES,
+  notices: [],
+} as const;
 /** Longest real time that one frame may catch up, in milliseconds. */
 const MAX_FRAME = 100;
 /** Work allowed per frame. Leaves time for messages and drawing. */
 const BUDGET = 12;
+/** One single step at normal speed, in nanoseconds. */
+const STEP = 20e6;
 
 export interface RunnerState {
   readonly running: boolean;
@@ -20,6 +30,10 @@ export interface RunnerState {
   /** Values of `quantities`, in the same order. */
   readonly quantities: readonly string[];
   readonly values: Float64Array;
+  /** Mean values of `averaged` since the last answer, for everything that eyes cannot follow. */
+  readonly averaged: readonly string[];
+  readonly averages: Float64Array;
+  readonly notices: readonly EngineNotice[];
   /** Why nothing can run now. */
   readonly error: EngineFailure | LabError | undefined;
 }
@@ -34,6 +48,7 @@ export interface RunnerState {
 export class Runner {
   readonly #link: EngineLink;
   readonly #changed: () => void;
+  readonly #recorded: (rows: Float64Array) => void;
   #state: RunnerState = {
     running: false,
     time: 0,
@@ -47,9 +62,14 @@ export class Runner {
   #busy = false;
   #lastFrame: number | undefined;
 
-  constructor(link: EngineLink, changed: () => void = () => {}) {
+  constructor(
+    link: EngineLink,
+    changed: () => void = () => {},
+    recorded: (rows: Float64Array) => void = () => {},
+  ) {
     this.#link = link;
     this.#changed = changed;
+    this.#recorded = recorded;
   }
 
   get state(): RunnerState {
@@ -60,9 +80,9 @@ export class Runner {
    * Starts again from time zero with this scene. The old values stay until the
    * new ones arrive, so nothing flickers. For another scene, call `clear` first.
    */
-  async reset(scene: EngineScene, quantities: readonly string[]): Promise<void> {
+  async reset(scene: EngineScene, selection: Selection): Promise<void> {
     this.#update({ running: false, achieved: 1 });
-    await this.#replace("open", scene, quantities);
+    await this.#replace("open", scene, selection);
   }
 
   /** Forgets everything about the old scene. */
@@ -72,10 +92,39 @@ export class Runner {
   }
 
   /** Changes the scene without going back to time zero. */
-  async apply(scene: EngineScene, quantities: readonly string[]): Promise<void> {
+  async apply(scene: EngineScene, selection: Selection): Promise<void> {
     // After an error there is no running scene left to change.
-    if (this.#state.error) await this.reset(scene, quantities);
-    else await this.#replace("apply", scene, quantities);
+    if (this.#state.error) await this.reset(scene, selection);
+    else await this.#replace("apply", scene, selection);
+  }
+
+  /** Measures something else, without any change to the scene. */
+  async select(selection: Selection): Promise<void> {
+    if (this.#state.error) return;
+    this.#scene += 1;
+    await this.#ask(
+      () => this.#link.request("select", { selection }),
+      () => ({ quantities: selection.quantities, averaged: selection.averages ?? [] }),
+    );
+  }
+
+  /** Moves on by a fixed time, while paused. */
+  async step(): Promise<void> {
+    const { running, error, speed } = this.#state;
+    if (running || error || this.#busy) return;
+    const scene = this.#scene;
+    let left = Math.round(STEP * speed);
+    while (left > 0 && scene === this.#scene && !this.#state.error) {
+      const before = left;
+      await this.#ask(
+        () => this.#link.request("advance", { nanos: left, budget: MAX_FRAME }),
+        ({ nanos }) => {
+          left -= nanos;
+          return {};
+        },
+      );
+      if (left === before) return;
+    }
   }
 
   play(): void {
@@ -106,17 +155,13 @@ export class Runner {
     this.#lastFrame = now;
     if (passed <= 0) return;
     const nanos = Math.round(Math.min(passed, MAX_FRAME) * 1e6 * speed);
-    await this.#ask(async () => {
-      const reply = await this.#link.request("advance", { nanos, budget: BUDGET });
-      return {
-        time: reply.time,
-        values: reply.values,
-        // Smoothed over roughly half a second. A pause of a second or more
-        // means the page was hidden, which says nothing about speed.
-        achieved:
-          passed < 1000 ? this.#smooth(reply.nanos / (passed * 1e6), passed) : this.#state.achieved,
-      };
-    });
+    await this.#ask(
+      () => this.#link.request("advance", { nanos, budget: BUDGET }),
+      // Smoothed over roughly half a second. A pause of a second or more means the
+      // page was hidden, which says nothing about speed.
+      (reply) =>
+        passed < 1000 ? { achieved: this.#smooth(reply.nanos / (passed * 1e6), passed) } : {},
+    );
   }
 
   #smooth(measured: number, passed: number): number {
@@ -125,21 +170,31 @@ export class Runner {
     return achieved + (measured / speed - achieved) * share;
   }
 
-  async #replace(name: "open" | "apply", scene: EngineScene, quantities: readonly string[]) {
+  async #replace(name: "open" | "apply", scene: EngineScene, selection: Selection) {
     this.#scene += 1;
-    await this.#ask(async () => {
-      const { time, values } = await this.#link.request(name, { scene, quantities });
-      return { time, values, quantities, error: undefined };
-    });
+    await this.#ask(
+      () => this.#link.request(name, { scene, selection }),
+      () => ({
+        quantities: selection.quantities,
+        averaged: selection.averages ?? [],
+        error: undefined,
+      }),
+    );
   }
 
   /** Sends one request and stores the answer, unless the scene has changed since. */
-  async #ask(send: () => Promise<Partial<RunnerState>>): Promise<void> {
+  async #ask<Reply extends Values>(
+    send: () => Promise<Reply>,
+    also: (reply: Reply) => Partial<RunnerState>,
+  ): Promise<void> {
     const scene = this.#scene;
     this.#busy = true;
     try {
-      const update = await send();
-      if (scene === this.#scene) this.#update(update);
+      const reply = await send();
+      if (scene !== this.#scene) return;
+      const { time, values, averages, rows, notices = this.#state.notices } = reply;
+      this.#recorded(rows);
+      this.#update({ time, values, averages, notices, ...also(reply) });
     } catch (error) {
       if (scene === this.#scene) {
         // Without an answer there is nothing to show. Old values would mislead.

@@ -1,7 +1,7 @@
 import type { EngineScene } from "@lab/model";
 import { type EngineErrorData, EngineFailure } from "./errors.ts";
 
-const ABI_VERSION = 3;
+const ABI_VERSION = 4;
 
 /** So many that an engine never gets there. */
 const MOST_STEPS = 2 ** 32 - 1;
@@ -15,6 +15,8 @@ interface Exports {
   lab_reply_len(): number;
   lab_values_ptr(): number;
   lab_values_len(): number;
+  lab_rows_ptr(): number;
+  lab_rows_len(): number;
   lab_crash_ptr(): number;
   lab_crash_len(): number;
   lab_open(ptr: number, length: number): number;
@@ -46,6 +48,18 @@ export interface EngineNotice {
   readonly message: string;
   /** The property whose limit was exceeded. */
   readonly limit?: string;
+}
+
+/** What to measure. All names are quantities such as "lamp1.current". */
+export interface Selection {
+  /** Values at the end of each call. */
+  readonly quantities: readonly string[];
+  /** Mean values over each call. */
+  readonly averages?: readonly string[];
+  /** Values at the end of each step of the engine, for graphs. */
+  readonly recorded?: readonly string[];
+  /** Least time between two recorded moments, in nanoseconds. */
+  readonly interval?: number;
 }
 
 /** One loaded copy of the engines. Used in the browser's worker and in Node.js. */
@@ -129,6 +143,12 @@ export class EngineModule {
     return new Float64Array(memory.buffer, lab_values_ptr(), lab_values_len()).slice() as never;
   }
 
+  /** @internal */
+  rows(): Float64Array<ArrayBuffer> {
+    const { memory, lab_rows_ptr, lab_rows_len } = this.#exports;
+    return new Float64Array(memory.buffer, lab_rows_ptr(), lab_rows_len()).slice() as never;
+  }
+
   #bytes(ptr: number, length: number): Uint8Array {
     return new Uint8Array(this.#exports.memory.buffer, ptr, length).slice();
   }
@@ -186,10 +206,18 @@ export class EngineSession {
     this.#module.request("apply", this.#number, scene);
   }
 
-  /** Chooses what `advance` and `restore` return, in this order. */
-  select(quantities: readonly string[]): Float64Array<ArrayBuffer> {
-    this.#module.request("select", this.#number, quantities);
+  /** Chooses what `advance` and `restore` return: first the quantities, then the averages. */
+  select(selection: Selection): Float64Array<ArrayBuffer> {
+    this.#module.request("select", this.#number, selection);
     return this.#module.values();
+  }
+
+  /**
+   * What was recorded during the last call, as rows of the simulated time in
+   * nanoseconds and the recorded values.
+   */
+  rows(): Float64Array<ArrayBuffer> {
+    return this.#module.rows();
   }
 
   /**

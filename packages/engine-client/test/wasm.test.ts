@@ -33,7 +33,7 @@ describe("the engines in WebAssembly", () => {
 
   test("follow the exact formula for an hour", () => {
     const session = engines.open(scene);
-    session.select(["a.displacement", "a.velocity"]);
+    session.select({ quantities: ["a.displacement", "a.velocity"] });
     const omega = 2 * Math.PI * 1.5;
     // 0.123 s past the hour, so that the formula is not simply zero.
     const [x = Number.NaN, v = Number.NaN] = session.advance(3_600_123_000_000);
@@ -42,16 +42,16 @@ describe("the engines in WebAssembly", () => {
     session.close();
   });
 
-  test("give the same bits however time is divided", () => {
+  test("give the same bits however time is divided", async () => {
     const whole = engines.open(scene);
-    whole.select(["a.displacement", "a.velocity"]);
+    whole.select({ quantities: ["a.displacement", "a.velocity"] });
     const nanos = fc.integer({ min: 0, max: 50_000_000 });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(nanos, { minLength: 1, maxLength: 20 }), (steps) => {
         const start = whole.snapshot();
         const expected = whole.advance(steps.reduce((sum, step) => sum + step, 0));
         const pieces = engines.open(scene);
-        pieces.select(["a.displacement", "a.velocity"]);
+        pieces.select({ quantities: ["a.displacement", "a.velocity"] });
         pieces.restore(start);
         let actual = new Float64Array();
         for (const step of steps) actual = pieces.advance(step);
@@ -66,8 +66,8 @@ describe("the engines in WebAssembly", () => {
   test("keep separate scenes apart", () => {
     const one = engines.open(scene);
     const two = engines.open(sceneOf(swing({ amplitude: 0.01, frequency: 0 })));
-    one.select(["a.velocity"]);
-    two.select(["a.velocity"]);
+    one.select({ quantities: ["a.velocity"] });
+    two.select({ quantities: ["a.velocity"] });
     one.advance(1e9);
     expect(two.advance(1e9)[0]).toBeCloseTo(0, 15);
     two.close();
@@ -95,12 +95,12 @@ describe("the engines in WebAssembly", () => {
     expect(wrong.part).toBe("big");
 
     const session = engines.open(scene);
-    expectFailure("engine.unknownQuantity", () => session.select(["a.colour"]));
+    expectFailure("engine.unknownQuantity", () => session.select({ quantities: ["a.colour"] }));
     expectFailure("engine.badSnapshot", () => session.restore(Uint8Array.of(1, 2, 3)));
     for (const nanos of [-1, 0.5, Number.NaN, Number.POSITIVE_INFINITY]) {
       expectFailure("engine.badInput", () => session.advance(nanos));
     }
-    session.select(["a.velocity"]);
+    session.select({ quantities: ["a.velocity"] });
     expect(session.advance(1e6)).toHaveLength(1);
     session.close();
   });

@@ -1,6 +1,6 @@
 import type { EngineScene } from "@lab/model";
 import { describe, expect, test } from "vitest";
-import { createServer, type EngineLink, EngineModule, Runner } from "../src/index.ts";
+import { createServer, type EngineLink, EngineModule, Recording, Runner } from "../src/index.ts";
 import { loadEngines } from "../src/node.ts";
 import { advanceWithin } from "../src/server.ts";
 
@@ -13,6 +13,7 @@ const sceneWith = (amplitude: number): EngineScene => ({
 });
 const scene = sceneWith(0.05);
 const names = ["a.displacement"];
+const selection = { quantities: names };
 const engines = await loadEngines();
 
 /** Engines without a worker, on a clock that the test controls. */
@@ -43,7 +44,7 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 describe("running a scene", () => {
   test("simulated time follows real time and the chosen speed", async () => {
     const runner = new Runner(directLink());
-    await runner.reset(scene, names);
+    await runner.reset(scene, selection);
     runner.play();
     for (let frame = 0; frame <= 60; frame += 1) await runner.frame(5000 + frame * 16);
     expect(runner.state.time).toBe(960e6);
@@ -63,7 +64,7 @@ describe("running a scene", () => {
 
   test("a hidden page does not jump ahead", async () => {
     const runner = new Runner(directLink());
-    await runner.reset(scene, names);
+    await runner.reset(scene, selection);
     runner.play();
     await runner.frame(0);
     await runner.frame(60_000);
@@ -79,7 +80,7 @@ describe("running a scene", () => {
       },
     };
     const runner = new Runner(link);
-    await runner.reset(scene, names);
+    await runner.reset(scene, selection);
     runner.setSpeed(2);
     runner.play();
     for (let frame = 0; frame < 300; frame += 1) await runner.frame(frame * 16);
@@ -89,7 +90,7 @@ describe("running a scene", () => {
   test("only one request is under way at a time", async () => {
     const { link, release } = slowLink(directLink());
     const runner = new Runner(link);
-    await runner.reset(scene, names);
+    await runner.reset(scene, selection);
     runner.play();
     await runner.frame(0);
     const first = runner.frame(10);
@@ -109,12 +110,12 @@ describe("running a scene", () => {
   test("an edit while time is running keeps the engine's time", async () => {
     const { link, release } = slowLink(directLink());
     const runner = new Runner(link);
-    await runner.reset(scene, names);
+    await runner.reset(scene, selection);
     runner.play();
     await runner.frame(0);
     const late = runner.frame(50);
     await settle();
-    await runner.apply(sceneWith(0.02), names);
+    await runner.apply(sceneWith(0.02), selection);
     release();
     await late;
     // The engine did move by 50 ms, although its answer came too late to show.
@@ -131,12 +132,12 @@ describe("running a scene", () => {
   test("a reset ignores answers from the old scene", async () => {
     const { link, release } = slowLink(directLink());
     const runner = new Runner(link);
-    await runner.reset(scene, names);
+    await runner.reset(scene, selection);
     runner.play();
     await runner.frame(0);
     const late = runner.frame(50);
     await settle();
-    await runner.reset(scene, names);
+    await runner.reset(scene, selection);
     release();
     await late;
     expect(runner.state).toMatchObject({ time: 0, running: false });
@@ -145,33 +146,33 @@ describe("running a scene", () => {
 
   test("nothing is shown about an old scene after moving to another", async () => {
     const runner = new Runner(directLink());
-    await runner.reset(scene, names);
-    const again = runner.reset(scene, names);
+    await runner.reset(scene, selection);
+    const again = runner.reset(scene, selection);
     // The same scene: values stay until the new ones arrive.
     expect(runner.state.values).toHaveLength(1);
     await again;
     runner.clear();
     expect(runner.state).toMatchObject({ quantities: [], time: 0, running: false });
     expect(runner.state.values).toHaveLength(0);
-    await runner.reset(sceneWith(9), names);
+    await runner.reset(sceneWith(9), selection);
     expect(runner.state.values).toHaveLength(0);
-    await runner.reset(scene, names);
+    await runner.reset(scene, selection);
     expect(runner.state).toMatchObject({ error: undefined, quantities: names });
   });
 
   test("an error stops the clock, and the next good edit starts again", async () => {
     const runner = new Runner(directLink());
-    await runner.reset(scene, names);
+    await runner.reset(scene, selection);
     runner.play();
     await runner.frame(0);
     await runner.frame(20);
-    await runner.apply(sceneWith(9), names);
+    await runner.apply(sceneWith(9), selection);
     expect(runner.state.running).toBe(false);
     expect(runner.state.error).toMatchObject({ code: "engine.badValue", part: "a" });
     expect(runner.state.values).toHaveLength(0);
     runner.play();
     expect(runner.state.running).toBe(false);
-    await runner.apply(scene, names);
+    await runner.apply(scene, selection);
     expect(runner.state).toMatchObject({ error: undefined, time: 0 });
   });
 });
@@ -189,7 +190,7 @@ test("a device that runs out of time reports only what it has done", async () =>
   // A clock of 1 MHz changes twice per microsecond.
   const clock = { id: "k", type: "circuit.clock", props: { frequency: 1e6 } };
   const fast = { ...scene, subject: "circuit", parts: [clock] } as unknown as EngineScene;
-  await server("open", { scene: fast, quantities: ["k.out"] });
+  await server("open", { scene: fast, selection: { quantities: ["k.out"] } });
   const first = await server("advance", { nanos: 100e6, budget: 12 });
   expect(first.nanos).toBeGreaterThan(0);
   expect(first.nanos).toBeLessThan(1e6);
@@ -197,6 +198,109 @@ test("a device that runs out of time reports only what it has done", async () =>
   const second = await server("advance", { nanos: 100e6, budget: 12 });
   expect(second.time).toBe(first.nanos + second.nanos);
   expect(second.values).toHaveLength(1);
+});
+
+describe("measuring", () => {
+  const dc: EngineScene = {
+    subject: "circuit",
+    seed: 1,
+    settings: {},
+    parts: [
+      {
+        id: "s",
+        type: "circuit.acSupply",
+        props: { rmsVoltage: 10, frequency: 50, phase: 0, internalResistance: 0 },
+      },
+      { id: "r", type: "circuit.resistor", props: { resistance: 10, maxPower: 100 } },
+    ],
+    connections: [
+      ["s.plus", "r.a"],
+      ["r.b", "s.minus"],
+    ],
+  };
+
+  test("graphs get every step, eyes get the mean, and one step can be made", async () => {
+    const rows: number[] = [];
+    const runner = new Runner(directLink(), undefined, (more) => rows.push(...more));
+    await runner.reset(dc, {
+      quantities: ["r.current"],
+      averages: ["r.power"],
+      recorded: ["r.voltage"],
+      interval: 1e6,
+    });
+    expect(rows).toEqual([0, 0]);
+    await runner.step();
+    // One period of 50 Hz: 20 ms.
+    expect(runner.state).toMatchObject({ time: 20e6, running: false, averaged: ["r.power"] });
+    expect(runner.state.averages[0]).toBeCloseTo(10, 1);
+    expect(rows.length / 2).toBeGreaterThan(15);
+    expect(rows.length / 2).toBeLessThanOrEqual(21);
+    const peak = Math.max(...rows.filter((_, index) => index % 2 === 1));
+    expect(peak).toBeCloseTo(Math.SQRT2 * 10, 0);
+    // Measuring something else needs no new scene and loses no time.
+    await runner.select({ quantities: ["s.current"] });
+    expect(runner.state).toMatchObject({ time: 20e6, quantities: ["s.current"], averaged: [] });
+    runner.setSpeed(0.1);
+    await runner.step();
+    expect(runner.state.time).toBe(22e6);
+    // While the lab runs, there are no single steps.
+    runner.play();
+    await runner.step();
+    expect(runner.state.time).toBe(22e6);
+  });
+
+  test("notices arrive with the values", async () => {
+    const runner = new Runner(directLink());
+    const short = { ...dc, connections: [["s.plus", "s.minus"]] } as EngineScene;
+    await runner.reset({ ...short, connections: [] }, { quantities: [] });
+    expect(runner.state.notices.map(({ code }) => code)).toContain("circuit.incomplete");
+    await runner.apply(dc, { quantities: [] });
+    expect(runner.state.notices).toEqual([]);
+  });
+
+  test("explanations are given for everything that exists", async () => {
+    const link = directLink();
+    await link.request("open", { scene: dc, selection: { quantities: [] } });
+    const answers = await link.request("explain", { quantities: ["r.current", "x.current"] });
+    expect(answers).toEqual([expect.objectContaining({ unit: "A", grade: "checked" }), null]);
+  });
+});
+
+describe("a recording", () => {
+  const rows = (from: number, count: number) =>
+    new Float64Array(
+      Array.from({ length: count }, (_, i) => [(from + i) * 1e9, from + i, -from - i]).flat(),
+    );
+
+  test("keeps time in seconds and one column per quantity", () => {
+    const recording = new Recording();
+    recording.choose(["a", "b"]);
+    recording.add(rows(0, 3));
+    expect(recording.times).toEqual([0, 1, 2]);
+    expect(recording.values("b")).toEqual([-0, -1, -2]);
+    // "a" is no longer wanted, "c" begins now.
+    recording.choose(["b", "c"]);
+    recording.add(rows(3, 1));
+    expect(recording.values("a")).toEqual([]);
+    expect(recording.values("b")).toEqual([-0, -1, -2, 3]);
+    expect(recording.values("c")).toEqual([Number.NaN, Number.NaN, Number.NaN, -3]);
+    recording.clear();
+    expect(recording.times).toEqual([]);
+    expect(recording.values("c")).toEqual([]);
+  });
+
+  test("never grows without end, and the newest half stays complete", () => {
+    const recording = new Recording();
+    recording.choose(["a", "b"]);
+    for (let from = 0; from < 250_000; from += 1000) recording.add(rows(from, 1000));
+    const { times } = recording;
+    expect(times.length).toBeLessThanOrEqual(100_000);
+    expect(times.length).toBeGreaterThan(70_000);
+    expect(times[0]).toBe(0);
+    expect(times.at(-1)).toBe(249_999);
+    expect(times.slice(-25_000)).toEqual(Array.from({ length: 25_000 }, (_, i) => 225_000 + i));
+    expect(recording.values("a")).toEqual(times);
+  });
 });
 
 describe("working in slices", () => {
@@ -215,15 +319,18 @@ describe("working in slices", () => {
           session.time = Math.min(until, session.time + (session.time < quiet ? 10_000 : 10));
           now += cost;
         }
-        return new Float64Array([session.time]);
+        // The value at the end, and the mean of the time during this call.
+        const mean = (session.time + (until - nanos)) / 2;
+        return new Float64Array([session.time, mean]);
       },
+      rows: () => new Float64Array([session.time]),
     };
     return { session, clock: () => now };
   }
 
   test("a fast engine finishes everything", () => {
     const { session, clock } = engine(0.001);
-    expect(advanceWithin(session, 100e6, 12, clock).nanos).toBe(100e6);
+    expect(advanceWithin(session, 100e6, 12, clock, 1).nanos).toBe(100e6);
     expect(clock()).toBeLessThan(12);
   });
 
@@ -232,9 +339,16 @@ describe("working in slices", () => {
       // Even if something fast begins in the middle.
       for (const quiet of [undefined, 1e6]) {
         const { session, clock } = engine(cost, quiet);
-        const { nanos, values } = advanceWithin(session, 1000e6, 12, clock);
+        const answer = advanceWithin(session, 1000e6, 12, clock, 1);
+        const { nanos, values, averages, rows } = answer;
         expect(nanos).toBeLessThan(1000e6);
         expect([...values]).toEqual([nanos]);
+        // However it is cut, the mean of all the time is half of it.
+        expect(averages).toHaveLength(1);
+        expect((averages[0] ?? 0) / nanos).toBeCloseTo(0.5, 12);
+        // The rows of every slice are there, in their order.
+        expect(rows.at(-1)).toBe(nanos);
+        expect([...rows]).toEqual([...rows].sort((a, b) => a - b));
         expect(clock()).toBeGreaterThanOrEqual(12);
         expect(clock()).toBeLessThan(16);
       }
@@ -242,7 +356,7 @@ describe("working in slices", () => {
   });
 
   test("a clock that does not move is no problem", () => {
-    expect(advanceWithin(engine(0).session, 100e6, 12, () => 0).nanos).toBe(100e6);
+    expect(advanceWithin(engine(0).session, 100e6, 12, () => 0, 1).nanos).toBe(100e6);
   });
 });
 

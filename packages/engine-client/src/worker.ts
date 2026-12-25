@@ -36,11 +36,11 @@ scope.onmessage = ({ data: { id, name, input } }) => {
   queue = queue.then(async () => {
     try {
       const output = await answer(name, input);
-      const values = "values" in output ? output.values : undefined;
-      scope.postMessage(
-        { id, output },
-        values instanceof Float64Array ? [values.buffer] : undefined,
-      );
+      // Handing over the memory is faster than copying it.
+      const buffers = Object.values(output)
+        .filter((value) => value instanceof Float64Array)
+        .map((value) => (value as Float64Array<ArrayBuffer>).buffer);
+      scope.postMessage({ id, output }, buffers);
     } catch (error) {
       const failure =
         error instanceof EngineFailure

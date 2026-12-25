@@ -81,7 +81,7 @@ test("a running scene gives the same bits here and in Node.js", async ({ page })
   const quantities = parts.flatMap(({ id }) => [`${id}.displacement`, `${id}.velocity`]);
 
   const session = (await loadEngines()).open(scene);
-  session.select(quantities);
+  session.select({ quantities });
   const expected = [...new BigUint64Array(session.advance(98_765_432_109).buffer)].map(String);
 
   const [, reply, refused] = await ask(
