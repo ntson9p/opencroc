@@ -21,7 +21,8 @@ test("a lab can be built, undone, saved, opened and shared by link", async ({ pa
   await page.getByLabel("Lab title").fill("Con lắc: số 1/2");
   await page.getByLabel("Lab title").press("Enter");
   const saved = await saveLab(page);
-  expect(saved.name).toBe("Con lắc số 1 2.lab");
+  // Macs store "ắ" as three characters. It is the same name.
+  expect(saved.name.normalize("NFC")).toBe("Con lắc số 1 2.lab");
   expect(saved.file.lab.scenes[0]?.parts[0]).toMatchObject({ props: { amplitude: 0.05 } });
   await expect(page.getByLabel("Unsaved changes")).toHaveCount(0);
 

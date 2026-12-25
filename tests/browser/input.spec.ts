@@ -5,11 +5,13 @@ test.beforeEach(({ page }) => page.goto("/"));
 const partsIn = async (page: Parameters<typeof saveLab>[0]) =>
   (await saveLab(page)).file.lab.scenes[0]?.parts ?? [];
 
-test("everything works with the keyboard alone", async ({ page, isMobile }) => {
+test("everything works with the keyboard alone", async ({ page, isMobile, browserName }) => {
   test.skip(isMobile, "phones have no Tab key");
+  // Safari on a Mac moves to buttons with Option+Tab, unless its settings say otherwise.
+  const tab = browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab";
   const add = page.getByRole("button", { name: "Add Placeholder" });
   for (let i = 0; i < 20 && !(await add.evaluate((node) => node === document.activeElement)); ) {
-    await page.keyboard.press("Tab");
+    await page.keyboard.press(tab);
     i += 1;
   }
   await expect(add).toBeFocused();
