@@ -1,0 +1,41 @@
+{
+  "id": "manganese-ii-hydroxide-precipitate",
+  "equation": "Mn+2(aq) + 2 OH-(aq) = Mn(OH)2(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 878",
+      "text": "is formed as a white precipitate when a soluble base is added to a solution of a manganous salt"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 174",
+      "text": "white, soon turning brown in the air by oxidation to manganic hydroxide, MnO(OH)"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "off-white precipitate, brown after a while in air",
+        "vi": "kết tủa trắng ngà, để ngoài không khí một lúc thì hoá nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 878",
+          "text": "is formed as a white precipitate when a soluble base is added to a solution of a manganous salt"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 174",
+          "text": "white, soon turning brown in the air by oxidation to manganic hydroxide, MnO(OH)"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

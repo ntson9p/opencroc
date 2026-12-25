@@ -1,0 +1,88 @@
+{
+  "id": "potassium-iodide-with-concentrated-sulfuric-acid",
+  "equation": "8 KI(s) + 9 H2SO4(l) = 8 KHSO4(s) + 4 I2(s) + H2S(g) + 4 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 277",
+      "text": "the hydrogen halide reduces the sulphuric acid, and much free iodine is lormed"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 277",
+      "text": "the reduction of the sulphuric acid is much more complete, the product being hydrogen sulphide"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 277",
+      "text": "KI + H2S04^HI + KHS04 and H2S04 + SHI"
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "Much iodine forms, black or with violet vapour",
+        "vi": "Tạo thành nhiều iot, màu đen hoặc hơi màu tím"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 277",
+          "text": "the hydrogen halide reduces the sulphuric acid, and much free iodine is lormed"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 275",
+          "text": "solid substance (sp. gr. 5), exhibiting large, black crystalline plates"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 275",
+          "text": "The vapor has at first a reddish-violet tint"
+        }
+      ]
+    },
+    {
+      "what": "smell",
+      "words": {
+        "en": "Hydrogen sulfide, which smells of rotten eggs. It is very poisonous.",
+        "vi": "Khí hiđro sunfua mùi trứng thối. Khí này rất độc."
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 277",
+          "text": "the reduction of the sulphuric acid is much more complete, the product being hydrogen sulphide"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 415",
+          "text": "The gas is very poisonous, one part in two hundred being fatal to mammals"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 402, Physical Description",
+          "text": "Hydrogen sulfide appears as a colorless gas having a strong odor of rotten eggs."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 298",
+          "text": "Hydrogen sulphide has an extremely unpleasant smell of rotten eggs"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.3"],
+  "missing": [
+    {
+      "what": "sulfur dioxide and sulfur",
+      "why": "With much acid (Smith, p. 277), or with hot acid (Prescott and Johnson, p. 353), sulfur dioxide also forms."
+    },
+    {
+      "what": "one equation",
+      "why": "Smith gives two equations. This one is their sum."
+    }
+  ],
+  "reviewedBy": []
+}

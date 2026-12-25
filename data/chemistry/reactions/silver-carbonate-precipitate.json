@@ -1,0 +1,36 @@
+{
+  "id": "silver-carbonate-precipitate",
+  "equation": "2 Ag+(aq) + CO3-2(aq) = Ag2CO3(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 754",
+      "text": "is precipitated from solutions of salts of silver by soluble carbonates. It is slightly yellow in color"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 47",
+      "text": "white or yellow- ish white"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "pale yellow precipitate",
+        "vi": "kết tủa vàng nhạt"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 754",
+          "text": "is precipitated from solutions of salts of silver by soluble carbonates. It is slightly yellow in color"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

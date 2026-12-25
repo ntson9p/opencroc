@@ -1,0 +1,45 @@
+{
+  "id": "zinc-with-chlorine",
+  "equation": "Zn(s) + Cl2(g) = ZnCl2(s)",
+  "from": [
+    {
+      "source": "mellor-1923",
+      "place": "p. 476",
+      "text": "zinc-foil at ordinary temp. inflames in chlorine",
+      "note": "Only if the gas is a little moist: \"perfectly dry chlorine has no action whatever at ordinary temp.\""
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 535",
+      "text": "thin strips of zinc burn in chlorine gas with a white flame, forming zinc chloride"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 222",
+      "text": "All the familiar metals, with the exceptions of gold and platinum, combine readily with chlorine."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 23994, Reactivity Profile",
+      "text": "Zinc burns in moist chlorine."
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "burns with a white flame",
+        "vi": "cháy với ngọn lửa trắng"
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 535",
+          "text": "thin strips of zinc burn in chlorine gas with a white flame, forming zinc chloride"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

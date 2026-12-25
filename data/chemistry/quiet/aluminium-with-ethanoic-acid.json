@@ -1,0 +1,23 @@
+{
+  "id": "aluminium-with-ethanoic-acid",
+  "between": ["Al(s)"],
+  "and": ["CH3COOH(aq)"],
+  "why": {
+    "en": "Vinegar hardly attacks aluminium in the cold.",
+    "vi": "Ở nhiệt độ thường, giấm hầu như không tác dụng với nhôm."
+  },
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 634",
+      "text": "are almost without action on the metal at ordinary temperatures",
+      "note": "\"Organic acids (e.g. acetic acid)\""
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 143",
+      "text": "It is not at all attacked by cold four per cent acetic acid (vinegar)"
+    }
+  ],
+  "reviewedBy": []
+}

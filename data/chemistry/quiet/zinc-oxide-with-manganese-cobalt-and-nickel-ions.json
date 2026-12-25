@@ -1,0 +1,18 @@
+{
+  "id": "zinc-oxide-with-manganese-cobalt-and-nickel-ions",
+  "between": ["ZnO(s)"],
+  "and": ["Mn+2(aq)", "Co+2(aq)", "Ni+2(aq)"],
+  "why": {
+    "en": "Zinc oxide is too weak a base to make these metal ions form solids.",
+    "vi": "Kẽm oxit có tính bazơ quá yếu nên không làm kết tủa các ion kim loại này."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 158",
+      "text": "a separation of these metals from Mn , Co and Ni",
+      "note": "Zinc oxide precipitates iron(III), aluminium, chromium(III) and copper, but not these."
+    }
+  ],
+  "reviewedBy": []
+}

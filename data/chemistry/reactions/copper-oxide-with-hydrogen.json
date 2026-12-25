@@ -1,0 +1,57 @@
+{
+  "id": "copper-oxide-with-hydrogen",
+  "equation": "CuO(s) + H2(g) = Cu(s) + H2O(g)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 661",
+      "text": "Copper oxide is very readily reduced to the metal by means of hydrogen with production of water."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 389",
+      "text": "Cupric oxide, when heated, is reduced to the metal by reducing agents — hydrocarbons, carbon monoxide, hydrogen, etc."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 389",
+          "text": "Cupric oxide, when heated, is reduced to the metal by reducing agents — hydrocarbons, carbon monoxide, hydrogen, etc."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 47",
+          "text": "when hydrogen is passed over hot ferric oxide, lead oxide, nickel oxide, copper, oxide, etc., the hydrogen combines with the oxygen of the oxide"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "Copper remains as a metal, and steam forms",
+        "vi": "Còn lại kim loại đồng, đồng thời có hơi nước tạo thành"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 661",
+          "text": "Copper oxide is very readily reduced to the metal by means of hydrogen with production of water."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.4"],
+  "missing": [
+    {
+      "what": "colour",
+      "why": "No quote found that describes the black powder turning red-brown."
+    }
+  ],
+  "reviewedBy": []
+}

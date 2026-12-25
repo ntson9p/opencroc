@@ -1,0 +1,47 @@
+{
+  "id": "copper-ii-sulfate-with-water",
+  "equation": "CuSO4(s) + 5 H2O(l) = CuSO4·5H2O(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 442",
+      "text": "it turns blue by the absorption of moisture"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 442",
+      "text": "Hence anhydrous copper sulphate is used as a test for small amounts of water"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 36",
+      "text": "powdered anhydrous copper sulphate; the latter does not become blue (water)",
+      "note": "So with water it does become blue."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "white powder turns blue",
+        "vi": "bột trắng chuyển sang xanh lam"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 442",
+          "text": "it turns blue by the absorption of moisture"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 10.1", "0620: 6.3"],
+  "missing": [
+    {
+      "what": "heat that is given off",
+      "why": "The cited pages do not say how warm it gets."
+    }
+  ],
+  "reviewedBy": []
+}

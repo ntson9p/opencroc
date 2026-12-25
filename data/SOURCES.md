@@ -20,6 +20,7 @@ Commercial handbooks are never the first source of a value (spec [11](../docs/sp
 | `ict-1`, `ict-2`, `ict-3`, `ict-4`, `ict-5`, `ict-6`, `ict-7` | Densities, melting and boiling points, solubilities, heats | Printed 1926–1930, [public domain in the USA after 95 years](https://www.copyright.gov/circs/circ15a.pdf) |
 | `seidell-1919` | Solubilities | Printed 1919, public domain in the USA |
 | `smith-1922`, `ostwald-1914`, `mellor-1918`, `mellor-1923` | Colours of ions in water and of salts, single values | Textbooks printed before 1931, [public domain in the USA after 95 years](https://www.copyright.gov/circs/circ15a.pdf) |
+| `brownlee-1926`, `remsen-1903`, `mendeleeff-1901`, `mendeleeff-1901-2` | What happens when chemicals meet, and what does not | Textbooks printed in the USA before 1931, [public domain in the USA after 95 years](https://www.copyright.gov/circs/circ15a.pdf) |
 | `usgs-1452` | Melting and boiling points, heats | [Public domain](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits), work of the US government. Predecessor of `usgs-2131` by the same authors |
 | `kolthoff-1926`, `erban-2010` | pH ranges of indicators | A book printed 1926, [public domain in the USA after 95 years](https://www.copyright.gov/circs/circ15a.pdf), and a paper under CC BY |
 | `penfield-1898`, `duncan-2025` | Flame colours | A book printed 1898, public domain in the USA, and a paper under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |

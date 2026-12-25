@@ -1,0 +1,44 @@
+{
+  "id": "calcium-with-acid",
+  "equation": "Ca(s) + 2 H+(aq) = Ca+2(aq) + H2(g)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 211",
+      "text": "Calcium is soluble in acids with evolution of hydrogen"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 539",
+      "text": "It is only slowly attacked by water, but quickly by dilute acids."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 5460341, Reactivity Profile",
+      "text": "Reacts violently with acids"
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "violent bubbling of a colourless gas",
+        "vi": "sủi bọt khí không màu rất mãnh liệt"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 334",
+          "text": "If an acid be present, the reaction is rather violent."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 211",
+          "text": "Calcium is soluble in acids with evolution of hydrogen"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 10.1"],
+  "reviewedBy": []
+}

@@ -1,0 +1,70 @@
+{
+  "id": "ammonium-chloride-heated",
+  "equation": "NH4Cl(s) = NH3(g) + HCl(g)",
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 45",
+      "text": "Ammonium Chloride, on ignition, is volatilized without fusing."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 520",
+      "text": "When strongly heated, all ammonium salts are decomposed and many, but not all, give ammonia and the acid."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 520",
+      "text": "it reunites with the ammonia to form the solid salt when the vapor reaches a cool part of the tube"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 542",
+      "text": "NH4C1 = NH3 + HC1"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 45",
+          "text": "Ammonium Chloride, on ignition, is volatilized without fusing."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 541",
+          "text": "The ammonium chloride volatilizes and the solid condenses as a white crystalline fibrous mass inside the cover."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "The salt disappears without melting, and a white solid forms again on the cold glass",
+        "vi": "Muối biến mất mà không nóng chảy, chất rắn màu trắng lại bám trên thành ống lạnh"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 45",
+          "text": "Ammonium Chloride, on ignition, is volatilized without fusing."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 541",
+          "text": "The ammonium chloride volatilizes and the solid condenses as a white crystalline fibrous mass inside the cover."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 520",
+          "text": "it reunites with the ammonia to form the solid salt when the vapor reaches a cool part of the tube"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,36 @@
+{
+  "id": "lead-ii-hydroxide-precipitate",
+  "equation": "Pb+2(aq) + 2 OH-(aq) = Pb(OH)2(s)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 679",
+      "text": "bases give a white flocculent pre- cipitate of lead hydroxide, Pb(OH)2"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 795",
+      "text": "Lead hydroxide is best made by the addition of alkali"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate",
+        "vi": "kết tủa trắng"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 679",
+          "text": "bases give a white flocculent pre- cipitate of lead hydroxide, Pb(OH)2"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

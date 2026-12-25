@@ -1,0 +1,46 @@
+{
+  "id": "manganate-vii-with-iodide-and-acid",
+  "equation": "2 MnO4-(aq) + 10 I-(aq) + 16 H+(aq) = 2 Mn+2(aq) + 5 I2(aq) + 8 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 176",
+      "text": "ganese to manganous salts with evolution of the corresponding halogen",
+      "note": "The sentence starts: HCl, HBr, and HI readily reduce the higher compounds of manganese."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "purple colour disappears and the solution turns brown",
+        "vi": "màu tím biến mất và dung dịch chuyển sang nâu"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 627",
+          "text": "ganate, the red colour disappears so long as reducing substance is still present"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 223",
+          "text": "The iodine, when moist, is deep brown in color."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.4", "9701: 6.1"],
+  "missing": [
+    {
+      "what": "without acid",
+      "why": "The potassium manganate(VII) on our shelf has no acid in it. What is seen then has a record of its own, if a source says it."
+    },
+    {
+      "what": "second source",
+      "why": "smith-1922, mellor-1918 and ostwald-1914 do not describe it for iodides with acid."
+    }
+  ],
+  "reviewedBy": []
+}

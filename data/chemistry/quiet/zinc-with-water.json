@@ -1,0 +1,28 @@
+{
+  "id": "zinc-with-water",
+  "between": ["Zn(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "Zinc does not react with cold water.",
+    "vi": "Kẽm không phản ứng với nước lạnh."
+  },
+  "from": [
+    {
+      "source": "mellor-1923",
+      "place": "p. 474",
+      "text": "zinc does not attack purified water at ordinary temp."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 178",
+      "text": "but not dissolved by water unless by aid of certain salts"
+    },
+    {
+      "source": "hsdb",
+      "origin": "hawley",
+      "place": "PubChem CID 23994, Solubility",
+      "text": "Soluble in acids and alkalies; insoluble in water"
+    }
+  ],
+  "reviewedBy": []
+}

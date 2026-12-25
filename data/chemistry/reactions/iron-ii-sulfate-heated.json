@@ -1,0 +1,90 @@
+{
+  "id": "iron-ii-sulfate-heated",
+  "equation": "2 FeSO4(s) = Fe2O3(s) + SO2(g) + SO3(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 429",
+      "text": "6FeS04.H20 = Fe2(S04)3 + 2Fe203 + 3S02 + 6H20"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 429",
+      "text": "followed by Fe2(S04)3 = Fe203 + 3S03."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 497",
+      "text": "Ferric oxide is a reddish-brown powder formed when ferrous sulphate, or carbonate, or hydroxide"
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 24393, Decomposition",
+      "text": "When heated to decomposition it emit toxic fumes of /sulfur oxide/.",
+      "origin": "sax"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 497",
+          "text": "Ferric oxide is a reddish-brown powder formed when ferrous sulphate, or carbonate, or hydroxide"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 497",
+          "text": "organic salts of iron are calcined in air. It is stable at a red heat"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "A red-brown powder remains",
+        "vi": "Còn lại bột màu nâu đỏ"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 497",
+          "text": "Ferric oxide is a reddish-brown powder formed when ferrous sulphate, or carbonate, or hydroxide"
+        }
+      ]
+    },
+    {
+      "what": "smell",
+      "words": {
+        "en": "A choking smell. The gases are poisonous.",
+        "vi": "Khí mùi hắc. Các khí này độc."
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Sulfur dioxide appears as a colorless gas with a choking or suffocating odor."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Very toxic by inhalation and may irritate the eyes and mucous membranes."
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "one equation",
+      "why": "Mellor gives two steps, and the equation is their sum. With air Ostwald (p. 601) gives other steps, but also iron(III) oxide."
+    },
+    {
+      "what": "second source",
+      "why": "HSDB only names sulfur oxides, and Smith (p. 430) sulfur dioxide and sulfuric acid."
+    }
+  ],
+  "reviewedBy": []
+}

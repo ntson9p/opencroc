@@ -1,0 +1,46 @@
+{
+  "id": "manganate-vii-with-sulfur-dioxide",
+  "equation": "2 MnO4-(aq) + 5 SO2(aq) + 2 H2O(l) = 2 Mn+2(aq) + 5 SO4-2(aq) + 4 H+(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 882",
+      "text": "2KMnO4 + 3H2SO4+ 5H2SO3^K2S04 + 2MnSO4 + 3H2O + 5H2SO4"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 882",
+      "text": "In this case, since sulphuric acid is a product, the preliminary addi- tion of the acid was superfluous"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 421",
+      "text": "It reduces permanganates to manganous salts"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "purple solution turns colourless",
+        "vi": "dung dịch chuyển từ tím sang không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 320",
+          "text": "The permanganate is deep reddish-purple in color, while the products are colorless"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 627",
+          "text": "ganate, the red colour disappears so long as reducing substance is still present"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5", "9701: 6.1"],
+  "missing": [],
+  "reviewedBy": []
+}

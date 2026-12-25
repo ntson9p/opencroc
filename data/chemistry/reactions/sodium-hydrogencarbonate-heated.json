@@ -1,0 +1,76 @@
+{
+  "id": "sodium-hydrogencarbonate-heated",
+  "equation": "2 NaHCO3(s) = Na2CO3(s) + CO2(g) + H2O(g)",
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 384",
+      "text": "When heated, the salt is decomposed into normal sodium carbonate, water, and carbon dioxide, and at 100° C., the loss is about 36.5 per cent."
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 516892, Decomposition",
+      "text": "Sodium bicarbonate starts decomposing when heated over 50 °C, releasing CO2, H2O and Na2CO3, with total decomposition at 270 °C.",
+      "origin": "other-work",
+      "note": "OECD Screening Information Data Set"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 688",
+      "text": "The solid sodium bicarbonate, after being freed from the liquid, is heated strongly and leaves behind sodium carbonate"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 688",
+      "text": "is heated strongly and leaves behind sodium carbonate"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "detail": "50 to 270 °C",
+      "from": [
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 516892, Decomposition",
+          "text": "Sodium bicarbonate starts decomposing when heated over 50 °C, releasing CO2, H2O and Na2CO3, with total decomposition at 270 °C.",
+          "origin": "other-work",
+          "note": "OECD Screening Information Data Set"
+        },
+        {
+          "source": "usp-1916",
+          "place": "p. 384",
+          "text": "When heated, the salt is decomposed into normal sodium carbonate, water, and carbon dioxide, and at 100° C., the loss is about 36.5 per cent."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "A solid remains, sodium carbonate, while carbon dioxide and steam escape",
+        "vi": "Còn lại chất rắn là natri cacbonat, khí cacbon đioxit và hơi nước thoát ra"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 384",
+          "text": "When heated, the salt is decomposed into normal sodium carbonate, water, and carbon dioxide, and at 100° C., the loss is about 36.5 per cent."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 688",
+          "text": "is heated strongly and leaves behind sodium carbonate"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "drops of water",
+      "why": "No source found that describes drops on the cold glass."
+    }
+  ],
+  "reviewedBy": []
+}

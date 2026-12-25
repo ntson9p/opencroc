@@ -1,0 +1,44 @@
+{
+  "id": "insoluble-powders-with-each-other",
+  "between": ["CaCO3(s)", "MgCO3(s)", "ZnCO3(s)", "Cu2(OH)2CO3(s)", "Mg(OH)2(s)", "PbBr2(s)"],
+  "and": [
+    "MgO(s)",
+    "CaO(s)",
+    "CuO(s)",
+    "ZnO(s)",
+    "Fe2O3(s)",
+    "PbO(s)",
+    "Al2O3(s)",
+    "MnO2(s)",
+    "SiO2(s)",
+    "CaCO3(s)",
+    "MgCO3(s)",
+    "ZnCO3(s)",
+    "Cu2(OH)2CO3(s)",
+    "Mg(OH)2(s)",
+    "PbBr2(s)"
+  ],
+  "why": {
+    "en": "Dry powders that do not dissolve lie side by side.",
+    "vi": "Các bột khô không tan chỉ nằm cạnh nhau, không phản ứng."
+  },
+  "from": [
+    {
+      "source": "remsen-1903",
+      "place": "p. 90",
+      "text": "it is generally necessary to bring them together in solution",
+      "note": "If one solid is to act upon another. The book says that the grains stay apart, however fine the powder is."
+    },
+    {
+      "source": "remsen-1903",
+      "place": "p. 90",
+      "text": "Many substances which do not act upon one another at all when brought together in dry condition act readily when brought together in solution."
+    },
+    {
+      "source": "mendeleeff-1901",
+      "place": "p. 187",
+      "text": "The solid state is characterised by the immobility of its particles"
+    }
+  ],
+  "reviewedBy": []
+}

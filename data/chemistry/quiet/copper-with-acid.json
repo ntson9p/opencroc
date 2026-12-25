@@ -1,0 +1,33 @@
+{
+  "id": "copper-with-acid",
+  "between": ["Cu(s)"],
+  "and": ["H+(aq)", "H2SO4(l)"],
+  "why": {
+    "en": "Copper does not set hydrogen free from acids.",
+    "vi": "Đồng không đẩy được hiđro ra khỏi axit."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 738",
+      "text": "It does not decompose water at any temperature or displace hydrogen from dilute acids"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 378",
+      "text": "Hydrochloric and sulphuric acids have little or no action on the metal in the cold"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 438",
+      "text": "The cold concentrated acid does not perceptibly attack copper, mercury, antimony, tin, lead, and silver",
+      "note": "About sulfuric acid."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 659",
+      "text": "Without the co-operation of the atmospheric oxygen, dilute acids have no appreciable action on metallic copper"
+    }
+  ],
+  "reviewedBy": []
+}

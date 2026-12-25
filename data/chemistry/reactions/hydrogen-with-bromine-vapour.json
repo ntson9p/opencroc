@@ -1,0 +1,69 @@
+{
+  "id": "hydrogen-with-bromine-vapour",
+  "equation": "H2(g) + Br2(g) = 2 HBr(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 271",
+      "text": "Bromine unites directly with hydrogen to form hydrogen bromide HBr"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 262",
+      "text": "If a mixture of hydrogen and bromine be passed through a red-hot tube containing platinized asbestos"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 253",
+      "text": "the issuing gases contain large quantities of hydrogen bromide"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "detail": "Gently heated with a catalyst, red-hot in another source",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 253",
+          "text": "passed through a gently heated tube filled with finely divided platinum"
+        }
+      ]
+    },
+    {
+      "what": "catalyst",
+      "detail": "Platinum",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 262",
+          "text": "The platinum acts as a stimulant or catalytic agent."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 253",
+          "text": "for this purpose platinum and the metals like it have been found to be specially active"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "dense white mist where the gas comes out",
+        "vi": "sương mù dày đặc ở chỗ khí thoát ra"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 262",
+          "text": "when ignited, dense clouds of hydrogen bromide are formed",
+          "note": "Of hydrogen full of bromine vapour, burning in air."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.2"],
+  "reviewedBy": []
+}

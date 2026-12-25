@@ -1,0 +1,95 @@
+{
+  "id": "copper-nitrate-heated",
+  "equation": "2 Cu(NO3)2(s) = 2 CuO(s) + 4 NO2(g) + O2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 531",
+      "text": "This substance is liberated by heating nitrates, other than those of potassium, sodium, or ammonium, such as the nitrates of lead and copper"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 531",
+      "text": "2Cu(NO3)2 -rt 2CuO + 4N02 + O2."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 517",
+      "text": "Lead nitrate, and the nitrates of the heavy metals generally form an oxide of the metal and give off a mixture of oxygen and nitrogen oxides"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 517",
+      "text": "2Cu(N03)2 = 2CuO + 4N02 + 02 ; 2Pb(N03)2 = 2PbO + 02 + 4N02."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 707",
+      "text": "The copper nitrate is thereby decomposed into copper oxide, which remains behind, and nitrogen peroxide and oxygen, which escape"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 531",
+          "text": "This substance is liberated by heating nitrates, other than those of potassium, sodium, or ammonium, such as the nitrates of lead and copper"
+        },
+        {
+          "source": "penfield-1898",
+          "place": "p. 100",
+          "text": "for they are so readily decomposed that .NO, gas is given off even on moderate ignition."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "A red-brown gas. It is poisonous.",
+        "vi": "Khí màu nâu đỏ. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "Nitrogen dioxide appears as a reddish brown gas"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas"
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "A black powder remains",
+        "vi": "Còn lại bột màu đen"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 389",
+          "text": "Cupric oxide, CuO, is formed as a black hygroscopic powder when copper is heated in air or in oxygen"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 389",
+          "text": "or by the calcination of copper nitrate, carbonate, or hydroxide."
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "crystals",
+      "why": "The crystals contain water and first form a basic nitrate at about 60 °C (Mellor, p. 518)."
+    }
+  ],
+  "reviewedBy": []
+}

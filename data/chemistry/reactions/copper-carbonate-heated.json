@@ -1,0 +1,71 @@
+{
+  "id": "copper-carbonate-heated",
+  "equation": "Cu2(OH)2CO3(s) = 2 CuO(s) + CO2(g) + H2O(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 743",
+      "text": "is formed by heating copper in a stream of oxygen, or by igniting the nitrate, carbonate, or hydroxide."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 389",
+      "text": "or by the calcination of copper nitrate, carbonate, or hydroxide."
+    },
+    {
+      "source": "penfield-1898",
+      "place": "p. 203",
+      "text": "Give water in the closed tube."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 262",
+      "text": "At a lower temperature, ignition changes all other carbonates to the oxide and CO"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 389",
+          "text": "or by the calcination of copper nitrate, carbonate, or hydroxide."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "The green powder turns black",
+        "vi": "Bột màu xanh lục chuyển sang màu đen"
+      },
+      "from": [
+        {
+          "source": "penfield-1898",
+          "place": "p. 203",
+          "text": "Bright-green."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 389",
+          "text": "Cupric oxide, CuO, is formed as a black hygroscopic powder when copper is heated in air or in oxygen"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 389",
+          "text": "or by the calcination of copper nitrate, carbonate, or hydroxide."
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "temperature",
+      "why": "The sources only say \"ignited\" and \"calcined\"."
+    }
+  ],
+  "reviewedBy": []
+}

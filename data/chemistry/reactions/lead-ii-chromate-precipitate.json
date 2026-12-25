@@ -1,0 +1,36 @@
+{
+  "id": "lead-ii-chromate-precipitate",
+  "equation": "Pb+2(aq) + CrO4-2(aq) = PbCrO4(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 466",
+      "text": "is a bright sulphur-yellow salt precipitated by adding potassium chromate to the solution of a lead salt"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 681",
+      "text": "a yellow precipitate of lead chromate is produced, which is very sparingly soluble in water"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "bright yellow precipitate",
+        "vi": "kết tủa vàng tươi"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 466",
+          "text": "is a bright sulphur-yellow salt precipitated by adding potassium chromate to the solution of a lead salt"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

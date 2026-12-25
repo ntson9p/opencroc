@@ -1,0 +1,68 @@
+{
+  "id": "sodium-nitrate-heated",
+  "equation": "2 NaNO3(s) = 2 NaNO2(s) + O2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 537",
+      "text": "When the nitrates of potassium and sodium are heated, they lose one unit of oxygen, and the nitrites remain"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 537",
+      "text": "2NaNO3 *+ 2NaNO2 + O2."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 517",
+      "text": "The nitrates of the alkalies form nitrites and oxygen"
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 24268, Decomposition",
+      "text": "decomposes on heating producing nitrogen oxides and oxygen, which increases fire hazard.",
+      "origin": "other-work",
+      "note": "International Chemical Safety Card of IPCS"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 341",
+          "text": "When strongly heated, the salt melts without decomposition. At higher temperatures it evolves oxygen and is partly reduced to nitrite."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "melts",
+      "words": {
+        "en": "The salt melts first, then a gas comes out: oxygen",
+        "vi": "Muối nóng chảy trước, sau đó có khí thoát ra là oxi"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 537",
+          "text": "When the nitrates of potassium and sodium are heated, they lose one unit of oxygen, and the nitrites remain"
+        },
+        {
+          "source": "usp-1916",
+          "place": "p. 341",
+          "text": "When strongly heated, the salt melts without decomposition. At higher temperatures it evolves oxygen and is partly reduced to nitrite."
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "strong heat",
+      "why": "The quote is about potassium nitrate, which behaves in the same way (Smith, p. 537)."
+    }
+  ],
+  "reviewedBy": []
+}

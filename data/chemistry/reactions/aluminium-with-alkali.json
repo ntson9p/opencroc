@@ -1,0 +1,60 @@
+{
+  "id": "aluminium-with-alkali",
+  "equation": "2 Al(s) + 2 OH-(aq) + 6 H2O(l) = 2 Al(OH)4-(aq) + 3 H2(g)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 580",
+      "text": "Further, aluminium readily dissolves in a solution of caustic potash or soda, with evolution of hydrogen.",
+      "note": "Today we write the aluminate ion with hydroxide groups."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 634",
+      "text": "Aluminium is rapidly dissolved by sodium and potassium hydroxides with the evolution of hydrogen"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 143",
+      "text": "evolving hydrogen with formation of an aluminate"
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless gas",
+        "vi": "sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 580",
+          "text": "Further, aluminium readily dissolves in a solution of caustic potash or soda, with evolution of hydrogen."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves",
+        "vi": "kim loại tan dần"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 634",
+          "text": "Aluminium is rapidly dissolved by sodium and potassium hydroxides with the evolution of hydrogen"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "Smith (p. 810) speaks of boiling solutions, the others of none. No source gives a time."
+    }
+  ],
+  "reviewedBy": []
+}

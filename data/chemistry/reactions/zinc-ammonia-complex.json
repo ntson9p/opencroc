@@ -1,0 +1,55 @@
+{
+  "id": "zinc-ammonia-complex",
+  "equation": "Zn+2(aq) + 4 NH3(aq) = Zn(NH3)4+2(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 771",
+      "text": "Zinc hydroxide interacts with ammonium hydroxide, giving a soluble complex compound"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 343",
+      "text": "Both hydroxides are soluble in ammonia, not because of the acidic character of the hydroxide"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 653",
+      "text": "On the contrary, we have here to assume the formation of new zincammonium ions"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "with a little ammonia first a white precipitate",
+        "vi": "lúc đầu, khi có ít amoniac: kết tủa trắng"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 770",
+          "text": "The hydroxide Zn(OH)2 of zinc appears as a white, flocculent solid when alkalies are added to solutions of zinc salts"
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "with more ammonia it dissolves to a colourless solution",
+        "vi": "khi dư amoniac: kết tủa tan thành dung dịch không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 771",
+          "text": "Zinc hydroxide interacts with ammonium hydroxide, giving a soluble complex compound"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5"],
+  "missing": [],
+  "reviewedBy": []
+}

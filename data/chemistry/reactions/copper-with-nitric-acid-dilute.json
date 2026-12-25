@@ -1,0 +1,92 @@
+{
+  "id": "copper-with-nitric-acid-dilute",
+  "equation": "3 Cu(s) + 8 HNO3(aq) = 3 Cu+2(aq) + 6 NO3-(aq) + 2 NO(g) + 4 H2O(l)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 513",
+      "text": "when dilute nitric acid acts upon copper, copper nitrate and a colourless gas, nitric oxide, are formed"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 534",
+      "text": "copper, with somewhat diluted nitric acid (density 1.2) gives cupric nitrate and nitric oxide NO.",
+      "note": "Density 1.2 is stronger than the acid on our shelf."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 105",
+      "text": "it dissolves most readily in nitric acid chiefly with evolution of nitric oxide"
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 23978, Other Experimental Properties",
+      "text": "readily by dil nitric acid",
+      "note": "The sentence: attacked \"very slowly\" by cold hydrochloric acid, \"readily\" by dilute nitric acid."
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless, poisonous gas that turns brown in air",
+        "vi": "sủi bọt khí không màu, độc, hoá nâu trong không khí"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 535",
+          "text": "The nitric oxide is liberated as a colorless gas, but forms the brown tetroxide at once on meeting the oxygen of the air"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas",
+          "note": "\"Nitrogen peroxide\" is nitrogen dioxide."
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "the solution turns blue",
+        "vi": "dung dịch chuyển sang màu xanh lam"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 513",
+          "text": "when dilute nitric acid acts upon copper, copper nitrate and a colourless gas, nitric oxide, are formed"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 735",
+          "text": "cupric ion Cu++ is blue"
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves",
+        "vi": "kim loại tan dần"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 378",
+          "text": "Nitric acid — hot or cold, dilute or concentrated — dissolves the metal rapidly"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "\"The action is very slow at first, and gathers speed\" (Smith, p. 535). Cold dilute acid does not act at all if it is free of nitrous acid (Veley, in Mellor 1918, p. 514). No source gives a time."
+    }
+  ],
+  "reviewedBy": []
+}

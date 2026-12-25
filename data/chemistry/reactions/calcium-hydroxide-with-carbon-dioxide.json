@@ -1,0 +1,64 @@
+{
+  "id": "calcium-hydroxide-with-carbon-dioxide",
+  "equation": "Ca+2(aq) + 2 OH-(aq) + CO2(g) = CaCO3(s) + H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 501",
+      "text": "The presence of carbon dioxide in the breath may be shown very quickly by blowing through a tube into calcium hydroxide solution"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 501",
+      "text": "blowing through a tube into calcium hydroxide solution (limewater). Calcium carbonate CaCOs is precipitated."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 663",
+      "text": "Hence clear lime-water is rendered turbid by contact with carbon dioxide. This is a common test for carbon dioxide."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 540",
+      "text": "is passed through clear lime-water, this at once becomes turbid owing to the separation of carbonate."
+    }
+  ],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "The clear limewater turns milky: a white precipitate",
+        "vi": "Nước vôi trong vẩn đục: xuất hiện kết tủa trắng"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 663",
+          "text": "Hence clear lime-water is rendered turbid by contact with carbon dioxide. This is a common test for carbon dioxide."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 540",
+          "text": "is passed through clear lime-water, this at once becomes turbid owing to the separation of carbonate."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 261",
+          "text": "a white precipitate or turbidity of insoluble carbonate is obtained"
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "at once",
+    "from": [
+      {
+        "source": "ostwald-1914",
+        "place": "p. 540",
+        "text": "is passed through clear lime-water, this at once becomes turbid owing to the separation of carbonate."
+      }
+    ]
+  },
+  "syllabus": ["0620: 12.5"],
+  "reviewedBy": []
+}

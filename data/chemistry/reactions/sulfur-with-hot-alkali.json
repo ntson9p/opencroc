@@ -1,0 +1,76 @@
+{
+  "id": "sulfur-with-hot-alkali",
+  "equation": "4 S(s) + 6 OH-(aq) = S2O3-2(aq) + 2 S-2(aq) + 3 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 691",
+      "text": "tained by boiling sulphur with caustic soda, and crystallizes from the mixed solution",
+      "note": "About sodium thiosulfate. The equation there: 4S + 6NaOH -> Na2S2O3 + 2Na2S + 3H2O."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 305",
+      "text": "It dissolves readily in hot solutions of the hydroxides of potassium, sodium, calcium or barium, forming polysulphides"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 691",
+          "text": "tained by boiling sulphur with caustic soda, and crystallizes from the mixed solution"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 305",
+          "text": "It dissolves readily in hot solutions of the hydroxides of potassium, sodium, calcium or barium, forming polysulphides"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the yellow powder dissolves",
+        "vi": "bột màu vàng tan dần"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 305",
+          "text": "It dissolves readily in hot solutions of the hydroxides of potassium, sodium, calcium or barium, forming polysulphides"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "the solution turns golden yellow",
+        "vi": "dung dịch chuyển sang màu vàng óng"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 421",
+          "text": "Boil the mixture until the liquid is of a transparent, golden-yellow color",
+          "note": "Sulfur in a solution of potassium hydroxide."
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "sulfite",
+      "why": "School books often write sulfide and sulfite. The sources found name thiosulfate."
+    },
+    {
+      "what": "polysulfides",
+      "why": "With more sulfur, the sulfide takes up sulfur and becomes a polysulfide such as CaS5 (Prescott and Johnson, p. 305)."
+    }
+  ],
+  "reviewedBy": []
+}

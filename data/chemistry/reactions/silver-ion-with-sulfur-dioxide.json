@@ -1,0 +1,41 @@
+{
+  "id": "silver-ion-with-sulfur-dioxide",
+  "equation": "2 Ag+(aq) + SO2(aq) + H2O(l) = Ag2SO3(s) + 2 H+(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 48",
+      "text": "Sulphurous acid and soluble sulphites precipitate"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 48",
+      "text": "white, readily soluble in excess of alkali sulphite or in dilute nitric acid"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate",
+        "vi": "kết tủa trắng"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 48",
+          "text": "white, readily soluble in excess of alkali sulphite or in dilute nitric acid"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "smith-1922, mellor-1918 and ostwald-1914 do not describe silver sulfite."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,59 @@
+{
+  "id": "chlorine-with-hot-alkali",
+  "equation": "3 Cl2(aq) + 6 OH-(aq) = 5 Cl-(aq) + ClO3-(aq) + 3 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 481",
+      "text": "3C12 + 6KOH -» KC103 + 5KC1 + 3H20"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 287",
+      "text": "A similar result is obtained when chlorine is passed into a hot (70°) aqueous solution of potassium hydroxide"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 327",
+      "text": "Chlorine when passed into a solution of KOH produces, if cold, KC1 and KC1O , if hot, KC1 and KC103"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "detail": "the alkali must be hot",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 287",
+          "text": "chlorine is passed into a hot (70°) aqueous solution of potassium hydroxide"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "yellow-green colour disappears",
+        "vi": "màu vàng lục nhạt biến mất"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 237",
+          "text": "is yellowish-green in colour, and it has the taste and smell of chlorine itself"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 481",
+          "text": "3C12 + 6KOH -» KC103 + 5KC1 + 3H20",
+          "note": "The colour belongs to the halogen, which is used up."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.4"],
+  "missing": [],
+  "reviewedBy": []
+}

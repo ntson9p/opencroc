@@ -1,0 +1,41 @@
+{
+  "id": "iron-iii-with-iodide",
+  "equation": "2 Fe+3(aq) + 2 I-(aq) = 2 Fe+2(aq) + I2(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 158",
+      "text": "Ferric salts are reduced to ferrous salts by hydriodic acid with liberation of iodine"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 598",
+      "text": "and iodine is liberated"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 598",
+      "text": "some iodidion is brought together with a large excess of triferrion"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "yellow-brown solution turns dark brown",
+        "vi": "dung dịch vàng nâu chuyển sang nâu sẫm"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 223",
+          "text": "The iodine, when moist, is deep brown in color."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 26.2"],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,83 @@
+{
+  "id": "ammonia-from-nitrogen-and-hydrogen",
+  "equation": "N2(g) + 3 H2(g) = 2 NH3(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 516",
+      "text": "The direct union of nitrogen and hydrogen (1 vol.: 3 vols.) to form ammonia"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 535",
+      "text": "The two gases nitrogen and hydrogen also combine if heated in the presence of finely divided iron, manganese, uranium, etc."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 366",
+      "text": "As is apparent from the equation N2 + 3H2 = 2NH3"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "Below 500 °C, under high pressure. Only a part reacts.",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 516",
+          "text": "at low temperatures the action is so slow that no union to form ammonia is perceptible"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 517",
+          "text": "Below 500°, with these conditions, about 8 per cent of the gases combine."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 535",
+          "text": "also combine if heated in the presence of finely divided iron"
+        }
+      ]
+    },
+    {
+      "what": "catalyst",
+      "detail": "Iron",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 516",
+          "text": "a contact agent — such as specially prepared iron — to hasten the action"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 535",
+          "text": "in the presence of finely divided iron"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smell",
+      "words": {
+        "en": "a little gas with a sharp smell",
+        "vi": "một ít khí mùi khai"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 517",
+          "text": "Ammonia is a colorless gas with a pun- gent, characteristic odor familiar in smelling-salts."
+        },
+        {
+          "source": "brownlee-1926",
+          "place": "p. 253",
+          "text": "a colorless gas possessing a characteristic, pungent, overpowering odor"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.3", "9701: 7.1", "9701: 26.2"],
+  "reviewedBy": []
+}

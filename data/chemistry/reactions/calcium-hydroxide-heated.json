@@ -1,0 +1,56 @@
+{
+  "id": "calcium-hydroxide-heated",
+  "equation": "Ca(OH)2(s) = CaO(s) + H2O(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 331",
+      "text": "at 450°, nearly all the water may be driven off"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 709",
+      "text": "at a high temperature the hydroxide can be dehydrated"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "450 °C",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 331",
+          "text": "at 450°, nearly all the water may be driven off"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 709",
+          "text": "at a high temperature the hydroxide can be dehydrated"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "A solid remains, calcium oxide, while steam escapes",
+        "vi": "Còn lại chất rắn là canxi oxit, hơi nước thoát ra"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 331",
+          "text": "at 450°, nearly all the water may be driven off"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 709",
+          "text": "at a high temperature the hydroxide can be dehydrated"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

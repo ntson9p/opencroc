@@ -1,0 +1,74 @@
+{
+  "id": "iron-with-hot-nitric-acid",
+  "equation": "Fe(s) + 4 HNO3(aq) = Fe+3(aq) + 3 NO3-(aq) + NO(g) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 152",
+      "text": "in moderately dilute nitric acid, with heat, to ferric nitrate, liberating chiefly nitric oxide",
+      "note": "The subject is \"Iron dissolves\"."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 152",
+          "text": "in moderately dilute nitric acid, with heat, to ferric nitrate, liberating chiefly nitric oxide"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless, poisonous gas that turns brown in air",
+        "vi": "sủi bọt khí không màu, độc, hoá nâu trong không khí"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 152",
+          "text": "in moderately dilute nitric acid, with heat, to ferric nitrate, liberating chiefly nitric oxide"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 524",
+          "text": "When brought in contact with air, it immediately combines with the oxygen forming brownish-red fumes of nitrogen peroxide.",
+          "note": "\"It\": nitrogen monoxide."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas",
+          "note": "\"Nitrogen peroxide\" is nitrogen dioxide."
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "the solution turns yellow-brown",
+        "vi": "dung dịch chuyển sang màu vàng nâu"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 153",
+          "text": "Ferric salts in solution have a brownish-yellow color"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "Mellor (1918, p. 485) says that hot nitric acid gives iron(II) nitrate and nitrogen oxides. Smith (p. 893) names iron(III) nitrate only for concentrated acid."
+    }
+  ],
+  "reviewedBy": []
+}

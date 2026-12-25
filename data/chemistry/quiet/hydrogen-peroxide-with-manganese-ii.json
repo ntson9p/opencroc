@@ -1,0 +1,23 @@
+{
+  "id": "hydrogen-peroxide-with-manganese-ii",
+  "between": ["H2O2(aq)"],
+  "and": ["Mn+2(aq)"],
+  "why": {
+    "en": "Without an alkali, hydrogen peroxide does not turn manganese(II) into brown manganese(IV) oxide.",
+    "vi": "Khi không có kiềm, hiđro peoxit không oxi hoá mangan(II) thành mangan(IV) oxit màu nâu."
+  },
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 189",
+      "text": "turned brown by ozone, but not by hydrogen peroxide",
+      "note": "This is about paper with a solution of manganese(II) chloride."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 197",
+      "text": "in alkaline solutions oxidizes manganese oxide, MnO, to manganese dioxide"
+    }
+  ],
+  "reviewedBy": []
+}

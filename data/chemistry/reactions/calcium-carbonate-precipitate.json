@@ -1,0 +1,37 @@
+{
+  "id": "calcium-carbonate-precipitate",
+  "equation": "Ca+2(aq) + CO3-2(aq) = CaCO3(s)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 19",
+      "text": "when the solution of a carbonate is added to the solution of a calcium salt, a precipitate is obtained"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 566",
+      "text": "precipitation of a calcium salt with a soluble carbonate"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate",
+        "vi": "kết tủa trắng"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 421",
+          "text": "This is precipitated from the solution in the form of a white powder",
+          "note": "Seen with limewater and carbon dioxide."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3", "9701: 27.1"],
+  "missing": [],
+  "reviewedBy": []
+}

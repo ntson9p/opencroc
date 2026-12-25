@@ -1,0 +1,54 @@
+{
+  "id": "nitrate-with-aluminium-and-alkali",
+  "equation": "3 NO3-(aq) + 8 Al(s) + 5 OH-(aq) + 18 H2O(l) = 3 NH3(g) + 8 Al(OH)4-(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 233",
+      "text": "8A1 + 8KOH = 8KA1O2 + 3NH, + H20",
+      "note": "The book writes nitric acid and the old formula of the aluminate."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 533",
+      "text": "Ammonia can be obtained by reducing nitric acid, nitrates, or nitrites with nascent hydrogen"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 533",
+          "text": "For instance, by boiling a mixture of 25 grams of sodium hydroxide",
+          "note": "The quoted experiment boils zinc and iron with nitric acid and alkali."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smell",
+      "words": {
+        "en": "sharp-smelling gas that turns damp red litmus blue: ammonia",
+        "vi": "khí mùi khai, làm quỳ tím ẩm hoá xanh: amoniac"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 477",
+          "text": "evolve ammonia gas, which can be detected by its smell and by the fumes"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5"],
+  "missing": [
+    {
+      "what": "Devarda alloy",
+      "why": "No source that we may use describes it."
+    }
+  ],
+  "reviewedBy": []
+}

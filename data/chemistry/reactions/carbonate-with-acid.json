@@ -1,0 +1,50 @@
+{
+  "id": "carbonate-with-acid",
+  "equation": "CO3-2(aq) + 2 H+(aq) = CO2(g) + H2O(l)",
+  "from": [
+    {
+      "source": "penfield-1898",
+      "place": "p. 62",
+      "text": "When carbonates are dissolved in acids, carbon dioxide gas, CO 3 , is given off with effervescence."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 261",
+      "text": "The decomposition of carbonates by acids is usually attended by marked effervescence of gaseous"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 654",
+      "text": "H2S04 = Na2S04 + H20 + C02."
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "Bubbles of a colourless gas",
+        "vi": "Sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "penfield-1898",
+          "place": "p. 62",
+          "text": "When carbonates are dissolved in acids, carbon dioxide gas, CO 3 , is given off with effervescence."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 261",
+          "text": "The decomposition of carbonates by acids is usually attended by marked effervescence of gaseous"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3", "0620: 12.5", "9701: 18.1"],
+  "missing": [
+    {
+      "what": "dilute solutions",
+      "why": "In very dilute solutions there are few or no bubbles, because carbon dioxide stays dissolved (Penfield, p. 64)."
+    }
+  ],
+  "reviewedBy": []
+}

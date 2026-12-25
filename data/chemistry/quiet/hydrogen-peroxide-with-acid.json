@@ -1,0 +1,23 @@
+{
+  "id": "hydrogen-peroxide-with-acid",
+  "between": ["H2O2(aq)"],
+  "and": ["H+(aq)"],
+  "why": {
+    "en": "A little acid keeps hydrogen peroxide from falling apart.",
+    "vi": "Một ít axit giúp hiđro peoxit khó bị phân huỷ hơn."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 286",
+      "text": "they are quite stable and may be preserved a long time especially if acid"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 182",
+      "text": "taining a small quantity of some acid or a little spirit of wine",
+      "note": "The sentence starts: The peroxide can be best preserved in a solution containing …"
+    }
+  ],
+  "reviewedBy": []
+}

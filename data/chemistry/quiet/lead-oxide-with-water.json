@@ -1,0 +1,22 @@
+{
+  "id": "lead-oxide-with-water",
+  "between": ["PbO(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "Next to nothing of the lead oxide dissolves, and nobody sees it.",
+    "vi": "Chì(II) oxit hầu như không tan trong nước, không thấy hiện tượng gì."
+  },
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 329",
+      "text": "Lead Oxide is almost insoluble in water, to which, however, it imparts a faintly alkaline reaction; insoluble in alcohol"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 14827, Air and Water Reactions",
+      "text": "No rapid reaction with water."
+    }
+  ],
+  "reviewedBy": []
+}

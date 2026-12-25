@@ -1,0 +1,64 @@
+{
+  "id": "zinc-with-copper-ions",
+  "equation": "Zn(s) + Cu+2(aq) = Zn+2(aq) + Cu(s)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 664",
+      "text": "This process immediately occurs when metallic zinc is introduced into a solution of copper sulphate ; copper is deposited and zinc is dissolved."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 364",
+      "text": "zinc will precipitate copper from solutions of its salts"
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 490",
+      "text": "If a piece of metallic zinc be immersed in a one per cent. soln. of copper sulphate, copper is precipitated on the zinc."
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "red-brown copper on the metal",
+        "vi": "lớp đồng màu nâu đỏ bám trên kim loại"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 404",
+          "text": "Here the copper appears as a red precipitate."
+        },
+        {
+          "source": "mellor-1923",
+          "place": "p. 490",
+          "text": "If a piece of metallic zinc be immersed in a one per cent. soln. of copper sulphate, copper is precipitated on the zinc."
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "the blue solution becomes colourless",
+        "vi": "dung dịch chuyển từ xanh lam sang không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 735",
+          "text": "cupric ion Cu++ is blue"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 651",
+          "text": "Like the latter it is colourless",
+          "note": "About the zinc ion."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.4", "9701: 24.2"],
+  "reviewedBy": []
+}

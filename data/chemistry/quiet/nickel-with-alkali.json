@@ -1,0 +1,23 @@
+{
+  "id": "nickel-with-alkali",
+  "between": ["Ni(s)"],
+  "and": ["OH-(aq)", "NH3(aq)"],
+  "why": {
+    "en": "Nickel does not react with alkalis.",
+    "vi": "Niken không phản ứng với dung dịch kiềm."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 169",
+      "text": "It is not attacked when heated in contact with the alkali hydroxides or carbonates."
+    },
+    {
+      "source": "hsdb",
+      "origin": "crc-handbook",
+      "place": "PubChem CID 935, Solubility",
+      "text": "INSOL IN WATER, AMMONIA; SOL IN DIL NITRIC ACID; SLIGHTLY SOL IN HYDROCHLORIC ACID, SULFURIC ACID"
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,32 @@
+{
+  "id": "magnesium-and-calcium-oxide-with-carbon",
+  "between": ["MgO(s)", "CaO(s)"],
+  "and": ["C(s)"],
+  "why": {
+    "en": "Carbon cannot take the oxygen from these oxides, even in a hot flame.",
+    "vi": "Cacbon không khử được các oxit này, kể cả trong ngọn lửa nóng."
+  },
+  "from": [
+    {
+      "source": "mellor-1923",
+      "place": "p. 253",
+      "text": "tried to reduce magnesium oxide by carbon under the conditions which"
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 253",
+      "text": "His results were negative"
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 253",
+      "text": "begins slowly at 1950°, and becomes violent at 2030°."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 709",
+      "text": "is not reducible by sodium, or by carbon excepting at the temperature of the electric furnace"
+    }
+  ],
+  "reviewedBy": []
+}

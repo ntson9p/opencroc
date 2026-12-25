@@ -1,0 +1,25 @@
+{
+  "id": "magnesium-carbonate-with-ammonia",
+  "between": ["MgCO3(s)"],
+  "and": ["NH3(aq)"],
+  "why": {
+    "en": "Magnesium carbonate does not dissolve in ammonia solution.",
+    "vi": "Magie cacbonat không tan trong dung dịch amoniac."
+  },
+  "from": [
+    {
+      "source": "mellor-1923",
+      "place": "p. 305",
+      "text": "A mixture of ammonia and carbon dioxide gave an immediate precipitation of magnesium carbonate",
+      "note": "In a solution of magnesium chloride. So it stays solid in ammonia solution."
+    },
+    {
+      "source": "hsdb",
+      "origin": "crc-handbook",
+      "place": "PubChem CID 11029, Solubility",
+      "text": "SOL IN ACID, AQ CARBON DIOXIDE; INSOL IN ACETONE, AMMONIA",
+      "note": "It does not say whether this is ammonia solution or liquid ammonia."
+    }
+  ],
+  "reviewedBy": []
+}

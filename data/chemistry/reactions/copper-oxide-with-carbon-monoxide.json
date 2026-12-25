@@ -1,0 +1,62 @@
+{
+  "id": "copper-oxide-with-carbon-monoxide",
+  "equation": "CuO(s) + CO(g) = Cu(s) + CO2(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 389",
+      "text": "Cupric oxide, when heated, is reduced to the metal by reducing agents — hydrocarbons, carbon monoxide, hydrogen, etc."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 690",
+      "text": "On passing pure carbon monoxide over copper oxide, it was found that the loss of weight was"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 690",
+      "text": "the amount of carbon dioxide formed was"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 389",
+          "text": "Cupric oxide, when heated, is reduced to the metal by reducing agents — hydrocarbons, carbon monoxide, hydrogen, etc."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "Copper remains as a metal. Carbon monoxide is poisonous.",
+        "vi": "Còn lại kim loại đồng. Khí cacbon monoxit độc."
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 389",
+          "text": "Cupric oxide, when heated, is reduced to the metal by reducing agents — hydrocarbons, carbon monoxide, hydrogen, etc."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 579",
+          "text": "The gas is an active poison. When inhaled it unites with the haemoglobin of the blood"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.4"],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "Only Mellor names copper oxide with carbon monoxide."
+    }
+  ],
+  "reviewedBy": []
+}

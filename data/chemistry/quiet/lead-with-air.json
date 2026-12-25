@@ -1,0 +1,22 @@
+{
+  "id": "lead-with-air",
+  "between": ["Pb(s)"],
+  "and": ["O2(g)", "air(g)"],
+  "why": {
+    "en": "Lead hardly reacts with cold air.",
+    "vi": "Chì hầu như không phản ứng với không khí ở nhiệt độ thường."
+  },
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 794",
+      "text": "Perfectly dry air, and air-free water, have no action on the metal"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 830",
+      "text": "Lead oxidizes very superficially in the air."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -150,6 +150,30 @@ Every substance and reaction is one JSON file. The build rejects a file with a m
 
 The build creates a table of every pair of chemicals. Each pair must be one of: *reacts*, *no visible change (with source or class rule)*, or *not modelled*. The share of "not modelled" is published. Target for R4: below 20% of pairs, and zero for pairs named in the target syllabuses.
 
+The table asks: what happens if the two are brought together at room temperature, in water if one of them is dissolved, at 0.1 mol/L? `tools/chemistry/coverage.ts` decides in this order, and `tools/chemistry/match.ts` finds the record:
+
+1. A record in `reactions` applies. If it only needs heat, light, a strong solution or a third chemical, namely an acid, the table says so. Of several records, the one that names more of what is there comes first, then the one with more of it. A metal such as sodium reacts with the water of any solution. Rust and the like come last, but in pure water the mildest conditions come first: iron rusts long before there is steam.
+2. A calculation with our constants shows that a solid forms, that protons move, or that one metal pushes out another. The forces between ions are estimated with the equation of Davies. Closer to a limit than the constants are good, which is a factor of 2 for solids and 0.2 V for metals, the pair is "not modelled".
+3. A gas or a solid dissolves in pure water.
+4. For every particle of one and every particle of the other, a record in `quiet`, a rule for salts or a constant says that nothing happens. **One particle without an answer makes the whole pair "not modelled".**
+
+More rules, each with a test:
+
+- The table names only what people see first. The app shows everything that happens.
+- Two dry chemicals meet as they are. Nothing of them is dissolved.
+- Metal ions such as iron(III) make water acidic. That does not count as an acid: a hydroxide may form and cover the solid. Such pairs need their own records.
+- Air brings oxygen, and so little carbon dioxide that only a solid, as in limewater, makes it visible.
+- A reaction that needs nothing does not run backwards. So what it leaves dissolved shows nothing together.
+- A record can name exceptions (`except`), if a source or a school experiment shows that a third particle changes the result. With an exception, the record does not apply, and nothing takes its place.
+
+Chlorine, bromine or iodine with ammonia or an ammonium salt is always "not modelled", even though there are records: with too little ammonia, explosive compounds can form. The app must say that this is dangerous. The same holds for potassium permanganate with *concentrated* sulfuric acid. The table is about dilute acid, which is common in schools and shows nothing.
+
+Particles that can take electrons and those that can give them count as open until a record says what they do. So do acids and alkalis with anything whose constants we do not know. This makes the share of "not modelled" larger than it could be, and keeps false "no visible change" out.
+
+`tests/chemistry/syllabus.json` lists the pairs that the syllabuses name, and their result. It was written from the syllabuses alone, without looking at the data. A test compares both. It lists every difference and the reason for it.
+
+Universal indicators differ from maker to maker. Ours is a mixture of methyl orange, bromothymol blue and phenolphthalein, whose colour steps are published. Together they give red, orange, yellow, green, blue and violet.
+
 ## Safety limits
 
 - Only reactions found in the target school syllabuses are included.

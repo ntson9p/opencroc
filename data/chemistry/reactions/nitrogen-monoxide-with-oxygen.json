@@ -1,0 +1,78 @@
+{
+  "id": "nitrogen-monoxide-with-oxygen",
+  "equation": "2 NO(g) + O2(g) = 2 NO2(g)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 351",
+      "text": "The most conspicuous property of this compound is its power of combining at the ordinary temperature with oxygen."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 280",
+      "text": "oxidizing immediately in the air to nitrogen peroxide"
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 259",
+      "text": "It readily combines with oxygen, forming nitrogen peroxide, with a slight rise of temperature"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 533",
+      "text": "to permit the union of 2NO + 02"
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "colourless gas turns brown in air, poisonous",
+        "vi": "khí không màu hoá nâu trong không khí, độc"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 351",
+          "text": "If a cylinder filled with nitric oxide is opened in the air, its contents at once become brown"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas"
+        }
+      ]
+    },
+    {
+      "what": "warmer",
+      "words": {
+        "en": "a little warmer",
+        "vi": "hơi nóng lên"
+      },
+      "from": [
+        {
+          "source": "brownlee-1926",
+          "place": "p. 259",
+          "text": "forming nitrogen peroxide, with a slight rise of temperature"
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "at once",
+    "from": [
+      {
+        "source": "ostwald-1914",
+        "place": "p. 351",
+        "text": "its contents at once become brown"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 280",
+        "text": "oxidizing immediately in the air to nitrogen peroxide"
+      }
+    ]
+  },
+  "syllabus": ["9701: 12.1", "9701: 26.2"],
+  "reviewedBy": []
+}

@@ -1,0 +1,105 @@
+{
+  "id": "manganese-dioxide-with-concentrated-hydrochloric-acid",
+  "equation": "MnO2(s) + 4 HCl(aq) = MnCl2(aq) + Cl2(g) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 219",
+      "text": "MnO2 + 4HC1 -> 2H2O + MnCl2 + 2C1."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 266",
+      "text": "When heated with hydrochloric acid, it is converted into manganous chloride and chlorine is evolved."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 173",
+      "text": "They are soluble, upon warming, in hydrochloric acid"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 173",
+      "text": "the higher oxides and hydroxides being reduced with evohition of chlorine"
+    },
+    {
+      "source": "penfield-1898",
+      "place": "p. 27",
+      "text": "a little of it may be prepared by warming powdered pyrolusite, MnO a , with concentrated hydrochloric acid"
+    }
+  ],
+  "needs": [
+    {
+      "what": "concentrated",
+      "from": [
+        {
+          "source": "penfield-1898",
+          "place": "p. 27",
+          "text": "a little of it may be prepared by warming powdered pyrolusite, MnO a , with concentrated hydrochloric acid"
+        }
+      ]
+    },
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 266",
+          "text": "When heated with hydrochloric acid, it is converted into manganous chloride and chlorine is evolved."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 173",
+          "text": "They are soluble, upon warming, in hydrochloric acid"
+        },
+        {
+          "source": "penfield-1898",
+          "place": "p. 27",
+          "text": "a little of it may be prepared by warming powdered pyrolusite, MnO a , with concentrated hydrochloric acid"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smell",
+      "words": {
+        "en": "A yellow-green gas with a choking smell. It is poisonous.",
+        "vi": "Khí màu vàng lục, mùi hắc. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 24526, Physical Description",
+          "text": "Chlorine appears as a greenish yellow gas with a pungent suffocating odor. Toxic by inhalation."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 195",
+          "text": "a gaseous substance is obtained of a yellowish-green colour"
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The black powder dissolves",
+        "vi": "Bột màu đen tan dần"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 173",
+          "text": "They are soluble, upon warming, in hydrochloric acid"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "cold",
+      "why": "In the cold it only gives a brown solution, which gives chlorine when warmed (Prescott and Johnson, p. 173)."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "barium-sulfate-with-acid",
+  "between": ["BaSO4(s)"],
+  "and": ["H+(aq)", "Cl-(aq)", "NO3-(aq)"],
+  "why": {
+    "en": "Barium sulfate does not dissolve in dilute acids. This is the test for sulfate.",
+    "vi": "Bari sunfat không tan trong axit loãng. Đây là cách nhận biết ion sunfat."
+  },
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 25",
+      "text": "With barium chloride T.S. it yields a white precipitate insoluble in hydro- chloric acid"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 318",
+      "text": "The reaction, therefore, is also given in acid solutions"
+    }
+  ],
+  "reviewedBy": []
+}

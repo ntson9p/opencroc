@@ -1,0 +1,64 @@
+{
+  "id": "calcium-carbonate-coated-by-sulfuric-acid",
+  "equation": "CaCO3(s) + 2 H+(aq) + SO4-2(aq) = CaSO4(s) + CO2(g) + H2O(l)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 653",
+      "text": "If sulphuric acid be used in place of hydrochloric acid, the fragments of \" marble quickly become coated"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 653",
+      "text": "film of \" insoluble \" calcium sulphate which prevents further attack by the acid, and the evolution of gas practically ceases"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 653",
+      "text": "If the powdered calcium carbonate be suspended in water, sulphuric acid may be used."
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "Bubbles of a colourless gas at first, but they soon stop",
+        "vi": "Lúc đầu sủi bọt khí không màu, nhưng nhanh chóng ngừng lại"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 653",
+          "text": "film of \" insoluble \" calcium sulphate which prevents further attack by the acid, and the evolution of gas practically ceases"
+        }
+      ]
+    },
+    {
+      "what": "coating",
+      "words": {
+        "en": "A layer of calcium sulfate covers the lumps",
+        "vi": "Một lớp canxi sunfat bao phủ bề mặt cục đá vôi"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 653",
+          "text": "If sulphuric acid be used in place of hydrochloric acid, the fragments of \" marble quickly become coated"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 653",
+          "text": "film of \" insoluble \" calcium sulphate which prevents further attack by the acid, and the evolution of gas practically ceases"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 10.1"],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "None of the other sources describes the coating."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,82 @@
+{
+  "id": "carbon-burning",
+  "equation": "C(s) + O2(g) = CO2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 572",
+      "text": "Carbon dioxide is produced by combustion of carbon with an excess of oxygen"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 653",
+      "text": "Carbon dioxide is produced when carbon burns in the presence of an excess of oxygen."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 407",
+      "text": "When heated in the air carbon unites with oxygen, and is con- verted into carbon dioxide."
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 322",
+      "text": "this, on burning, combines with oxygen, forming carbon dioxide"
+    }
+  ],
+  "needs": [
+    {
+      "what": "flame",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 407",
+          "text": "When heated in the air carbon unites with oxygen"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 134",
+          "text": "piece of charcoal burns"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "glow",
+      "words": {
+        "en": "black charcoal glows very brightly in oxygen",
+        "vi": "than đen cháy sáng chói trong khí oxi"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 135",
+          "text": "very brightly and forms a gaseous oxide"
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "the solid gets less",
+        "vi": "chất rắn ít dần"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 572",
+          "text": "Carbon dioxide is produced by combustion of carbon with an excess of oxygen",
+          "note": "The product is a gas."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.6", "0620: 10.3"],
+  "missing": [
+    {
+      "what": "too little oxygen",
+      "why": "Then carbon monoxide forms too, which is poisonous and cannot be seen or smelled. That needs its own record."
+    }
+  ],
+  "reviewedBy": []
+}

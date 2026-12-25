@@ -1,0 +1,75 @@
+{
+  "id": "hydrogen-peroxide-with-alkali",
+  "equation": "2 H2O2(aq) = 2 H2O(l) + O2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 318",
+      "text": "Free alkalies and most salts assist the decomposition"
+    },
+    {
+      "source": "mendeleeff-1901",
+      "place": "p. 211",
+      "text": "therefore alkalis evince a decomposing (catalytic) influence on solutions of hydrogen peroxide"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 195",
+      "text": "Alkaline solutions do not keep very well."
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 784, Decomposition",
+      "text": "Rapidly decomposed by alkalies, finely divided metals; the presence of mineral acid renders it more stable."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 181",
+      "text": "2H202 = 2H20 + 02, i.e. the substance decomposes into water and oxygen gas"
+    }
+  ],
+  "except": ["Ca+2(aq)", "Ba+2(aq)"],
+  "needs": [
+    {
+      "what": "catalyst",
+      "detail": "OH-(aq)",
+      "from": [
+        {
+          "source": "mendeleeff-1901",
+          "place": "p. 211",
+          "text": "therefore alkalis evince a decomposing (catalytic) influence on solutions of hydrogen peroxide"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless gas, faster than without alkali",
+        "vi": "sủi bọt khí không màu, nhanh hơn khi không có kiềm"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 318",
+          "text": "Free alkalies and most salts assist the decomposition"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 181",
+          "text": "2H202 = 2H20 + 02, i.e. the substance decomposes into water and oxygen gas"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.2"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "One source says \"rapidly\", another only that alkaline solutions do not keep well. None gives a time."
+    }
+  ],
+  "reviewedBy": []
+}

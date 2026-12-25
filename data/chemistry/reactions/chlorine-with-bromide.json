@@ -1,0 +1,47 @@
+{
+  "id": "chlorine-with-bromide",
+  "equation": "Cl2(aq) + 2 Br-(aq) = Br2(aq) + 2 Cl-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 274",
+      "text": "Chlorine dissolved in water displaces bromine from hydrobromic acid and from soluble bromides with ease"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 347",
+      "text": "Chlorine liberates bromine from all bromides"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 255",
+      "text": "all such solutions on addition of chlorine water become yellow in colour"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "colourless solution turns yellow to orange",
+        "vi": "dung dịch không màu chuyển sang vàng đến da cam"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 255",
+          "text": "all such solutions on addition of chlorine water become yellow in colour"
+        },
+        {
+          "source": "usp-1916",
+          "place": "p. 353",
+          "text": "orange color is produced, due to the liberation of bromine",
+          "note": "Seen with a bromide in sulfuric acid."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 8.3", "9701: 11.2"],
+  "missing": [],
+  "reviewedBy": []
+}

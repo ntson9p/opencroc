@@ -1,0 +1,74 @@
+{
+  "id": "aluminium-with-copper-ions",
+  "equation": "2 Al(s) + 3 Cu+2(aq) = 2 Al+3(aq) + 3 Cu(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 404",
+      "text": "the metals can be set down in an order such that each metal displaces those following it in the list and is displaced by those preceding it."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 146",
+      "text": "Aluminum reduces solutions of Pb , Ag , Hg *, Sn . Bi (incompletely), Cu f, Cd , Co . Ni",
+      "note": "The signs after Hg and Cu are footnotes. The sentence ends: \"to the metallic state\"."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 109",
+      "text": "are reduced to the metallic state by Zn , Cd , Sn , Al , Pb , Fe , Co , Ni , Bi , Mg",
+      "note": "About solutions of copper salts."
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 5359268, Other Experimental Properties",
+      "text": "Reduces the cations of many heavy metals to the metallic state"
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "red-brown copper on the metal",
+        "vi": "lớp đồng màu nâu đỏ bám trên kim loại"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 404",
+          "text": "Here the copper appears as a red precipitate."
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "the blue solution becomes colourless",
+        "vi": "dung dịch chuyển từ xanh lam sang không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 735",
+          "text": "cupric ion Cu++ is blue"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 580",
+          "text": "Aluminion is colourless",
+          "note": "\"Aluminion\" is the aluminium ion."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.4"],
+  "missing": [
+    {
+      "what": "oxide layer",
+      "why": "No source describes how the oxide layer delays this reaction, or that chloride ions speed it up. So the app says \"no data\" for copper(II) sulfate and nitrate."
+    }
+  ],
+  "reviewedBy": [],
+  "except": ["SO4-2(aq)", "NO3-(aq)"]
+}

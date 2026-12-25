@@ -1,0 +1,71 @@
+{
+  "id": "nitrate-with-concentrated-sulfuric-acid",
+  "equation": "NO3-(aq) + H2SO4(l) = HSO4-(aq) + HNO3(g)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 395",
+      "text": "Nitric from all nitrates",
+      "note": "Made \"by adding sulphuric acid in excess to their respective salts and distilling\"."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 346",
+      "text": "Pure nitric acid, HN03, is obtained by distilling its salts with sulphuric acid."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 346",
+      "text": "The corresponding sulphate is formed, and the nitric acid, which is readily volatile, can be distilled"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 346",
+          "text": "Pure nitric acid, HN03, is obtained by distilling its salts with sulphuric acid."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 510",
+          "text": "If a mixture of concentrated sulphuric acid and sodium nitrate be heated to about 130°, nitric acid, HN03, is volatilized.",
+          "note": "For sodium nitrate."
+        }
+      ]
+    }
+  ],
+  "except": ["HNO3(aq)", "NH4+(aq)"],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "Brown-red fumes. They are poisonous.",
+        "vi": "Khói màu nâu đỏ. Khói này độc."
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 510",
+          "text": "Brownish-red fumes appear",
+          "note": "For sodium nitrate."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "Vapors are heavier than air. Toxic by inhalation (vapor) and skin absorption."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "ammonium nitrate",
+      "why": "Hot ammonium nitrate can explode. No source describes it with sulfuric acid, so the app must not show it."
+    }
+  ],
+  "reviewedBy": []
+}

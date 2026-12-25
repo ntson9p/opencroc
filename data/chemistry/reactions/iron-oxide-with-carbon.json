@@ -1,0 +1,77 @@
+{
+  "id": "iron-oxide-with-carbon",
+  "equation": "Fe2O3(s) + 3 C(s) = 2 Fe(s) + 3 CO(g)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 140",
+      "text": "Zinc, iron, cobalt, nickel, and, with more difficulty, manganese, chromium, and most of the other metals of the groups"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 140",
+      "text": "are reduced from their oxides by ignition at white heat with charcoal."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 681",
+      "text": "Priestley prepared it by heating iron oxide"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 681",
+      "text": "First made carbon monoxide by this reaction in 1776, and Priestley prepared it by heating iron oxide . with charcoal"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 140",
+          "text": "Zinc, iron, cobalt, nickel, and, with more difficulty, manganese, chromium, and most of the other metals of the groups"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 140",
+          "text": "are reduced from their oxides by ignition at white heat with charcoal."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "Iron remains as a metal. The gas carbon monoxide is poisonous.",
+        "vi": "Còn lại kim loại sắt. Khí cacbon monoxit độc."
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 140",
+          "text": "Zinc, iron, cobalt, nickel, and, with more difficulty, manganese, chromium, and most of the other metals of the groups"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 140",
+          "text": "are reduced from their oxides by ignition at white heat with charcoal."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 579",
+          "text": "The gas is an active poison. When inhaled it unites with the haemoglobin of the blood"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.4", "0620: 9.6"],
+  "missing": [
+    {
+      "what": "gas",
+      "why": "Mellor names carbon monoxide. School books often write carbon dioxide."
+    }
+  ],
+  "reviewedBy": []
+}

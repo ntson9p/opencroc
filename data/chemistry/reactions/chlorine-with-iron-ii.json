@@ -1,0 +1,46 @@
+{
+  "id": "chlorine-with-iron-ii",
+  "equation": "2 Fe+2(aq) + Cl2(aq) = 2 Fe+3(aq) + 2 Cl-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 895",
+      "text": "By leading chlorine into a solution of ferrous chloride"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 598",
+      "text": "this readily occurs when, for example, chlorine gas is passed into a solution of a ferrous salt"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 598",
+      "text": "The diferrion passes into triferrion, and chloridion is formed"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "pale green solution turns yellow-brown",
+        "vi": "dung dịch lục nhạt chuyển sang vàng nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 899",
+          "text": "is very pale-green"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 895",
+          "text": "the yellow-brown color of solutions of ferric salts being due to the presence of ferric hydroxide"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [],
+  "reviewedBy": []
+}

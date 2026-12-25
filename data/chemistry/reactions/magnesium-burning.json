@@ -1,0 +1,105 @@
+{
+  "id": "magnesium-burning",
+  "equation": "2 Mg(s) + O2(g) = 2 MgO(s)",
+  "from": [
+    {
+      "source": "mellor-1923",
+      "place": "p. 266",
+      "text": "The metal inflames when heated just above its m.p. in air, and burns with an intense white dazzling flame, and a white cloud of magnesium oxide is formed.",
+      "note": "The ash also contains some magnesium nitride (Smith, p. 765)."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 765",
+      "text": "Magnesium burns in air with a white light"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 338",
+      "text": "When ignited magnesium burns in air giving a brilliant white light"
+    }
+  ],
+  "needs": [
+    {
+      "what": "flame",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 338",
+          "text": "When ignited magnesium burns in air giving a brilliant white light"
+        },
+        {
+          "source": "mellor-1923",
+          "place": "p. 266",
+          "text": "The metal inflames when heated just above its m.p. in air"
+        }
+      ]
+    },
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 338",
+          "text": "When ignited magnesium burns in air giving a brilliant white light"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 765",
+          "text": "Magnesium burns in air with a white light"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "a dazzling white flame: do not look at it",
+        "vi": "ngọn lửa trắng chói loá: không nhìn trực tiếp"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 338",
+          "text": "When ignited magnesium burns in air giving a brilliant white light"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5462224, Physical Description",
+          "text": "Burns with an intense white flame."
+        }
+      ]
+    },
+    {
+      "what": "smoke",
+      "words": {
+        "en": "white smoke",
+        "vi": "khói màu trắng"
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 266",
+          "text": "and a white cloud of magnesium oxide is formed."
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "a white powder",
+        "vi": "bột màu trắng"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 345",
+          "text": "Magnesium oxide is white"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.1", "9701: 9.2", "9701: 10.1"],
+  "reviewedBy": []
+}

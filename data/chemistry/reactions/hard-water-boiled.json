@@ -1,0 +1,71 @@
+{
+  "id": "hard-water-boiled",
+  "equation": "Ca(HCO3)2(aq) = CaCO3(s) + CO2(g) + H2O(l)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 663",
+      "text": "the solution likewise decomposes when boiled : Ca(HC03)2 = CaC03 + H20 + C02"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 666",
+      "text": "mere boiling will soften the water because, as indicated above, the acid carbonates are then decomposed, and the normal carbonates are precipitated"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 722",
+      "text": "When the water is boiled, the actions (p. 576) are reversed, and the carbonates are reprecipitated."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 546",
+      "text": "can be removed by boiling, and the corresponding amount of calcium carbonate be thereby precipitated"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 663",
+          "text": "the solution likewise decomposes when boiled : Ca(HC03)2 = CaC03 + H20 + C02"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 722",
+          "text": "When the water is boiled, the actions (p. 576) are reversed, and the carbonates are reprecipitated."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "The water turns cloudy, and solid lime settles, as in a kettle",
+        "vi": "Nước vẩn đục, cặn canxi cacbonat lắng xuống như trong ấm đun nước"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 666",
+          "text": "mere boiling will soften the water because, as indicated above, the acid carbonates are then decomposed, and the normal carbonates are precipitated"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 722",
+          "text": "their decomposition produces \" fur\" in a kettle"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "syllabus",
+      "why": "Neither of the two syllabuses asks for hard water, but schools teach it."
+    }
+  ],
+  "reviewedBy": []
+}

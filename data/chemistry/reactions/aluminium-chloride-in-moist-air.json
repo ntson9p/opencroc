@@ -1,0 +1,60 @@
+{
+  "id": "aluminium-chloride-in-moist-air",
+  "equation": "AlCl3(s) + 3 H2O(g) = Al(OH)3(s) + 3 HCl(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 257",
+      "text": "The anhydrous chloride fumes strongly in moist air"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 257",
+      "text": "A1C13 + 3H20 = Al(OH)3 + 3HC1."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 811",
+      "text": "It fumes when exposed to moist air, on account of the hydrogen chloride produced by hydrolysis"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 24012, Air and Water Reactions",
+      "text": "Fumes in moist air (forms a large amount of hydrogen chloride gas)."
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "The anhydrous solid gives off white fumes in moist air. The gas is poisonous.",
+        "vi": "Chất rắn khan bốc khói trắng trong không khí ẩm. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 257",
+          "text": "The anhydrous chloride fumes strongly in moist air"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 313, Physical Description",
+          "text": "Hydrogen chloride, anhydrous appears as a colorless gas with a sharp, pungent odor. Fumes strongly in moist air."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 313, Health Hazards",
+          "text": "TOXIC and/or CORROSIVE; may be fatal if inhaled, ingested or absorbed through skin."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 9.2"],
+  "missing": [
+    {
+      "what": "with much water",
+      "why": "Ostwald (p. 584) says that it then gets very hot. No source found gives the equation for that with ions."
+    }
+  ],
+  "reviewedBy": []
+}

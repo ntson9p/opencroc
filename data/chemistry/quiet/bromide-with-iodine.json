@@ -1,0 +1,22 @@
+{
+  "id": "bromide-with-iodine",
+  "between": ["Br-(aq)"],
+  "and": ["I2(aq)"],
+  "why": {
+    "en": "Iodine is weaker than bromine, so it cannot push it out of a bromide.",
+    "vi": "Iot yếu hơn brom nên không đẩy được brom ra khỏi muối bromua."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 285",
+      "text": "The order is, therefore, F, Cl, Br, 0, I, S."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 276",
+      "text": "Both chlorine and bromine displace iodine from combination with hydrogen and the metals"
+    }
+  ],
+  "reviewedBy": []
+}

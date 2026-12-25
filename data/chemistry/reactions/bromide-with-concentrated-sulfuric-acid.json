@@ -1,0 +1,68 @@
+{
+  "id": "bromide-with-concentrated-sulfuric-acid",
+  "equation": "Br-(aq) + H2SO4(l) = HSO4-(aq) + HBr(g)",
+  "from": [
+    {
+      "source": "remsen-1903",
+      "place": "p. 188",
+      "text": "It is set free from bromides by the action of sulphuric acid, but owing to its instability it acts upon the sulphuric acid",
+      "note": "\"It\" is hydrogen bromide."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 271",
+      "text": "namely, by the action of concentrated sulphuric acid upon some common bromide such as potassium bromide"
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "At first a colourless gas that makes fumes in the air. It is poisonous.",
+        "vi": "Lúc đầu có khí không màu, bốc khói trong không khí. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 271",
+          "text": "at first a colorless gas is given off, which fumes strongly in the air",
+          "note": "Potassium bromide."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 260, Health Hazards",
+          "text": "TOXIC and/or CORROSIVE; inhalation, ingestion or skin contact with material may cause severe injury or death."
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "Soon the gas turns yellow and brown, because bromine forms",
+        "vi": "Sau đó khí chuyển sang màu vàng rồi nâu do tạo thành brom"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 264",
+          "text": "the issuing gas immediately acquires a yellow colour, and then a brown tinge",
+          "note": "Potassium bromide."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 271",
+          "text": "free bromine is being produced at the same time",
+          "note": "Potassium bromide."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.3"],
+  "missing": [
+    {
+      "what": "salt that forms",
+      "why": "The books name it only for potassium bromide: potassium hydrogensulfate (Smith, p. 271)."
+    }
+  ],
+  "reviewedBy": []
+}

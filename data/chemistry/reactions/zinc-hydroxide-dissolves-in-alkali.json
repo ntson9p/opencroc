@@ -1,0 +1,50 @@
+{
+  "id": "zinc-hydroxide-dissolves-in-alkali",
+  "equation": "Zn(OH)2(s) + 2 OH-(aq) = Zn(OH)4-2(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 770",
+      "text": "It also interacts with excess of the alkali employed to precipitate it, giving a soluble zincate"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 343",
+      "text": "is soluble in an excess of the alkaline hydroxide, forming salts of the type"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 179",
+      "text": "The alkali hydroxides precipitate zinc hydroxide, Zn(OH)2 , white, soluble in excess of the precipitant"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "with more alkali the white solid dissolves to a colourless solution",
+        "vi": "khi dư kiềm, kết tủa trắng tan thành dung dịch không màu"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 179",
+          "text": "The alkali hydroxides precipitate zinc hydroxide, Zn(OH)2 , white, soluble in excess of the precipitant"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5"],
+  "missing": [
+    {
+      "what": "strength of the alkali",
+      "why": "prescott-johnson-1904 (p. 179) says that alkali of 0.1 mol/L does not dissolve it. So it takes a stronger one."
+    },
+    {
+      "what": "formula of the ion",
+      "why": "The old books write zincates such as Zn(OK)2. The ion Zn(OH)4-2 is in equilibria (zinc-hydrolysis-4)."
+    }
+  ],
+  "reviewedBy": []
+}

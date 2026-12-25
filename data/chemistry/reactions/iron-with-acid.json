@@ -1,0 +1,79 @@
+{
+  "id": "iron-with-acid",
+  "equation": "Fe(s) + 2 H+(aq) = Fe+2(aq) + H2(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 485",
+      "text": "sulphuric acid furnishes ferrous sulphate and hydrogen ; and hydrochloric acid furnishes ferrous chloride and hydrogen."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 152",
+      "text": "Iron dissolves, in hydrochloric acid and in dilute sulphuric acid, to ferrous salts, with liberation of hydrogen"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 597",
+      "text": "Diferrion is very readily formed by treating metallic iron with acids.",
+      "note": "\"Diferrion\" is the iron(II) ion."
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless gas",
+        "vi": "sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 893",
+          "text": "Iron displaces hydrogen easily from dilute acids."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 152",
+          "text": "Iron dissolves, in hydrochloric acid and in dilute sulphuric acid, to ferrous salts, with liberation of hydrogen"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "the solution slowly turns pale green",
+        "vi": "dung dịch dần chuyển sang màu lục nhạt"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 153",
+          "text": "Ferrous salts, in crystals and in solution, have a light green color."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 899",
+          "text": "which is very pale-green",
+          "note": "About the iron(II) ion."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves",
+        "vi": "kim loại tan dần"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 152",
+          "text": "Iron dissolves, in hydrochloric acid and in dilute sulphuric acid, to ferrous salts, with liberation of hydrogen"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3", "0620: 9.1", "0620: 9.4"],
+  "reviewedBy": []
+}

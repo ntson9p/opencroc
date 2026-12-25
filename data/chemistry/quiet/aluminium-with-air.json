@@ -1,0 +1,28 @@
+{
+  "id": "aluminium-with-air",
+  "between": ["Al(s)"],
+  "and": ["O2(g)", "air(g)"],
+  "why": {
+    "en": "A thin film of oxide protects aluminium.",
+    "vi": "Lớp màng oxit mỏng bảo vệ nhôm."
+  },
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 633",
+      "text": "Aluminium remains practically unaltered in dry air"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 579",
+      "text": "remains tolerably unchanged in the air."
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 5359268, Stability/Shelf Life",
+      "text": "In moist air, oxide film forms which protects metal from corrosion."
+    }
+  ],
+  "reviewedBy": []
+}

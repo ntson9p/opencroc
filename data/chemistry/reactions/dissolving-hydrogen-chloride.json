@@ -1,0 +1,77 @@
+{
+  "id": "dissolving-hydrogen-chloride",
+  "equation": "HCl(g) = H+(aq) + Cl-(aq)",
+  "from": [
+    {
+      "source": "brownlee-1926",
+      "place": "p. 93",
+      "text": "The high solubility of the gas causes it to condense the moisture of the air."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 212",
+      "text": "The solution of hydrogen chloride in water is an entirely different substance"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 313, Air and Water Reactions",
+      "text": "Fumes strongly in moist air, generating corrosive hydrochloric acid vapors. Soluble in water with evolution of heat."
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "so much gas dissolves that water rushes up like a fountain",
+        "vi": "khí tan nhiều đến mức nước phun lên như vòi phun"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 211",
+          "text": "dissolves so much of the gas that the water is forced in by atmospheric pressure, like a fountain"
+        }
+      ]
+    },
+    {
+      "what": "smoke",
+      "words": {
+        "en": "white mist in moist air",
+        "vi": "sương mù trắng trong không khí ẩm"
+      },
+      "from": [
+        {
+          "source": "brownlee-1926",
+          "place": "p. 93",
+          "text": "The minute particles of the resulting liquid appear as a white mist, or as fumes."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 211",
+          "text": "it condenses at- mospheric moisture into a fog of drops of hydrochloric acid"
+        }
+      ]
+    },
+    {
+      "what": "warmer",
+      "words": {
+        "en": "gets warm",
+        "vi": "nóng lên"
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 313, Air and Water Reactions",
+          "text": "Soluble in water with evolution of heat."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 209",
+          "text": "the temperature of the solution rises to an undesirable height"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "9701: 7.2"],
+  "reviewedBy": []
+}

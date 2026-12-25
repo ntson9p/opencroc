@@ -1,0 +1,60 @@
+{
+  "id": "manganate-vii-with-hydrogen-peroxide",
+  "equation": "2 MnO4-(aq) + 3 H2O2(aq) = 2 MnO2(s) + 3 O2(g) + 2 OH-(aq) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 177",
+      "text": "(in neutral or alkaline solution to Mn IV)",
+      "note": "All compounds of manganese of a higher degree than the dyad are reduced by H2O2 to the dyad, in neutral or alkaline solution to Mn(IV); read from the scan"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 882",
+      "text": "the reduction proceeds further and manganese dioxide is precipitated",
+      "note": "Smith says this for alkaline solutions with anything that can be oxidized."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "brown precipitate forms and the purple colour disappears",
+        "vi": "tạo thành kết tủa nâu, màu tím biến mất"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 176",
+          "text": "reduced to the flocculent brown-black manganese dioxide by solutions of sodium sulphite or sodium thiosulphate",
+          "note": "This gives the look of the manganese(IV) oxide that forms."
+        }
+      ]
+    },
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "colourless gas bubbles",
+        "vi": "sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 320",
+          "text": "In all reductions by hydrogen peroxide, each molecule of the latter removes but one atomic weight of oxygen from the other substance",
+          "note": "The equation before this sentence shows that oxygen escapes. It is for a solution with acid."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 198",
+          "text": "is rapidly reduced by hydrogen peroxide",
+          "note": "With acid. The equation after it gives five molecules of oxygen."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [],
+  "reviewedBy": []
+}

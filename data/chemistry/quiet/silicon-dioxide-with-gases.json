@@ -1,0 +1,27 @@
+{
+  "id": "silicon-dioxide-with-gases",
+  "between": ["SiO2(s)"],
+  "and": ["Cl2(g)", "SO2(g)", "NH3(g)", "HCl(g)", "NO2(g)"],
+  "why": {
+    "en": "Sand and quartz are attacked by almost nothing.",
+    "vi": "Cát và thạch anh hầu như không phản ứng với chất nào."
+  },
+  "from": [
+    {
+      "source": "chris",
+      "place": "PubChem CID 24261, Reactivity Profile",
+      "text": "Generally unreactive chemically."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 452",
+      "text": "neither carbon nor chlorine alone can decompose silicon dioxide"
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 367",
+      "text": "it is insoluble in ordinary reagents"
+    }
+  ],
+  "reviewedBy": []
+}

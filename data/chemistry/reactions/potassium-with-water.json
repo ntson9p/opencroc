@@ -1,0 +1,69 @@
+{
+  "id": "potassium-with-water",
+  "equation": "2 K(s) + 2 H2O(l) = 2 K+(aq) + 2 OH-(aq) + H2(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 352",
+      "text": "Both metals react with water to form hydroxides : 2K + 2H20 = 2KOH + H2.",
+      "note": "\"Both\": sodium and potassium."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 222",
+      "text": "decomposes water with great violence, evolving hydrogen, burning with a violet flame"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 115",
+      "text": "The most active metals, such as potassium K, sodium Na, or calcium Ca, displace hydrogen rapidly from cold water."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 5462222, Air and Water Reactions",
+      "text": "Water (to give a caustic solution and gaseous hydrogen)."
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "a violet flame",
+        "vi": "ngọn lửa màu tím"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 222",
+          "text": "decomposes water with great violence, evolving hydrogen, burning with a violet flame"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 50",
+          "text": "This burns with a flame tinged violet, owing to the presence of the vapour of potassium"
+        }
+      ]
+    },
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "floats while bubbles of a colourless gas form",
+        "vi": "nổi trên mặt nước và sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 115",
+          "text": "Potassium and sodium are lighter than water, and float on the surface."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 222",
+          "text": "decomposes water with great violence, evolving hydrogen, burning with a violet flame"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 8.2", "0620: 9.4"],
+  "reviewedBy": []
+}

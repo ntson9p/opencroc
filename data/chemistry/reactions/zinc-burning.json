@@ -1,0 +1,90 @@
+{
+  "id": "zinc-burning",
+  "equation": "2 Zn(s) + O2(g) = 2 ZnO(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 769",
+      "text": "The metal burns in air with a greenish flame, giving zinc oxide."
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 473",
+      "text": "it burns with a bluish-white flame, forming zinc oxide"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 343",
+      "text": "The monoxides of zinc and cadmium are formed when the metals are burnt in air"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 472",
+          "text": "zinc takes fire in air at about 505°"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 178",
+          "text": "When heated to the boiling point with abundant excess of air it burns with a bluish-white flame to zinc oxide."
+        }
+      ]
+    },
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 769",
+          "text": "The metal burns in air with a greenish flame, giving zinc oxide."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "a bluish-white to greenish flame",
+        "vi": "ngọn lửa màu trắng ánh xanh lam đến xanh lục nhạt"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 769",
+          "text": "The metal burns in air with a greenish flame, giving zinc oxide."
+        },
+        {
+          "source": "mellor-1923",
+          "place": "p. 473",
+          "text": "it burns with a bluish-white flame, forming zinc oxide"
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "a powder that is yellow when hot and white when cold",
+        "vi": "bột màu vàng khi nóng, màu trắng khi nguội"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 770",
+          "text": "obtained as a white powder by burning zinc"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 345",
+          "text": "zinc oxide is white when cold, yellow when hot"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.1"],
+  "reviewedBy": []
+}

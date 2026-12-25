@@ -1,0 +1,27 @@
+{
+  "id": "copper-oxide-with-alkali",
+  "between": ["CuO(s)", "Cu(OH)2(s)"],
+  "and": ["OH-(aq)"],
+  "why": {
+    "en": "Copper oxide and hydroxide do not dissolve in dilute alkalis.",
+    "vi": "Đồng(II) oxit và hiđroxit không tan trong kiềm loãng."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 106",
+      "text": "insoluble in excess unless concentrated"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 743",
+      "text": "When the mixture is boiled, the hydroxide loses water and forms a black, hydrated cupric oxide"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 106",
+      "text": "by boiling, to CuO"
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,74 @@
+{
+  "id": "calcium-carbonate-with-acid",
+  "equation": "CaCO3(s) + 2 H+(aq) = Ca+2(aq) + CO2(g) + H2O(l)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 653",
+      "text": "Carbon dioxide is generally made in the laboratory by the action of hydrochloric acid upon calcium carbonate"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 653",
+      "text": "CaC03 + 2HC1 = CaCl2 + C02 + H20"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 90",
+      "text": "dissolved with effervescence by diluted acetic, hydrochloric, or nitric acid"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 10112, Reactivity Profile",
+      "text": "Reacts with acids and acidic salts to generate gaseous carbon dioxide with effervescence (bubbling)."
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "Many bubbles of a colourless gas without smell",
+        "vi": "Sủi bọt mạnh khí không màu, không mùi"
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 10112, Reactivity Profile",
+          "text": "Reacts with acids and acidic salts to generate gaseous carbon dioxide with effervescence (bubbling)."
+        },
+        {
+          "source": "penfield-1898",
+          "place": "p. 289",
+          "text": "Fragments effervesce freely in cold dilute HCl."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 573",
+          "text": "Carbon dioxide is a colorless, odorless gas."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The solid gets smaller and dissolves",
+        "vi": "Chất rắn nhỏ dần rồi tan hết"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 90",
+          "text": "dissolved with effervescence by diluted acetic, hydrochloric, or nitric acid"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3", "0620: 6.2", "9701: 10.1"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "No source found that gives a time. It depends on the size of the pieces."
+    }
+  ],
+  "reviewedBy": []
+}

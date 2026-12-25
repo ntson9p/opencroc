@@ -1,0 +1,40 @@
+{
+  "id": "tin-with-nitric-acid-dilute",
+  "equation": "4 Sn(s) + 10 HNO3(aq) = 4 Sn+2(aq) + 9 NO3-(aq) + NH4+(aq) + 3 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 824",
+      "text": "Nitric acid, when cold and very dilute, interacts with it, giving stannous nitrate, and a portion of the nitric acid is reduced to ammonia"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 83",
+      "text": "nitric acid dissolves it without evolution of gas as stannous nitrate and ammonium nitrate",
+      "note": "The words before: \"very dilute\"."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 789",
+      "text": "With cold dilute nitric acid, stannous nitrate, Sn(N03)2, is formed"
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves without any gas",
+        "vi": "kim loại tan dần, không có khí thoát ra"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 83",
+          "text": "nitric acid dissolves it without evolution of gas as stannous nitrate and ammonium nitrate"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

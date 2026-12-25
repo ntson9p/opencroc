@@ -1,0 +1,60 @@
+{
+  "id": "copper-ii-ammonia-complex",
+  "equation": "Cu+2(aq) + 4 NH3(aq) = Cu(NH3)4+2(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 746",
+      "text": "A very characteristic test is the formation of the deep-blue Cu(NH3)4"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 675",
+      "text": "In this the new ion Cu(NH3)4\" is formed"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 106",
+      "text": "added to supersaturation, the precipitate dis- solves to an intensely deep blue solution"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "with a little ammonia first a light blue precipitate",
+        "vi": "lúc đầu, khi có ít amoniac: kết tủa xanh lam nhạt"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 106",
+          "text": "monium hydroxide added short of saturation precipitates the pale blue basic salts"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "with more ammonia a clear, deep blue solution",
+        "vi": "khi dư amoniac: dung dịch trong suốt màu xanh lam đậm"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 746",
+          "text": "A very characteristic test is the formation of the deep-blue Cu(NH3)4"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 106",
+          "text": "added to supersaturation, the precipitate dis- solves to an intensely deep blue solution"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5", "9701: 28.2"],
+  "missing": [],
+  "reviewedBy": []
+}

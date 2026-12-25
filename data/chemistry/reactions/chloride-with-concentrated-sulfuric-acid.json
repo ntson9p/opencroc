@@ -1,0 +1,58 @@
+{
+  "id": "chloride-with-concentrated-sulfuric-acid",
+  "equation": "Cl-(aq) + H2SO4(l) = HSO4-(aq) + HCl(g)",
+  "from": [
+    {
+      "source": "remsen-1903",
+      "place": "p. 437",
+      "text": "The chlorides are for the most part decomposed when treated with sulphuric acid"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 395",
+      "text": "Hydrochloric from all chlorides except those of mercury",
+      "note": "Made \"by adding sulphuric acid in excess to their respective salts and distilling\". The next sentence says that silver and tin chlorides hardly react."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 207",
+      "text": "Ammonium chloride with sulphuric acid would represent the former variety",
+      "note": "Chlorides that dissolve well \"give more vigorous effects\"."
+    }
+  ],
+  "except": ["HCl(aq)", "HCl(g)", "Sn+2(aq)"],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "A colourless gas that makes white fumes in moist air. It is poisonous.",
+        "vi": "Khí không màu, bốc khói trắng trong không khí ẩm. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "remsen-1903",
+          "place": "p. 437",
+          "text": "Under these circumstances hydrochloric acid is given off"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 313, Physical Description",
+          "text": "Hydrogen chloride, anhydrous appears as a colorless gas with a sharp, pungent odor. Fumes strongly in moist air."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 313, Health Hazards",
+          "text": "TOXIC and/or CORROSIVE; may be fatal if inhaled, ingested or absorbed through skin."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "salt that forms",
+      "why": "The books write the sulfate. With more sulfuric acid, a sulfate becomes a hydrogensulfate (Smith, p. 674, for potassium)."
+    }
+  ],
+  "reviewedBy": []
+}

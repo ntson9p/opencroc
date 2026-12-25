@@ -1,0 +1,89 @@
+{
+  "id": "silver-nitrate-heated",
+  "equation": "2 AgNO3(s) = 2 Ag(s) + 2 NO2(g) + O2(g)",
+  "from": [
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 24470, Decomposition",
+      "text": "DECOMP @ 440 °C INTO METALLIC SILVER, NITROGEN, OXYGEN & NITROGEN OXIDES.",
+      "origin": "merck-index"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 517",
+      "text": "at higher temperatures decomposes into metallic silver"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 61",
+      "text": "At a higher temperature it is gradually decomposed with the evolution of nitrogen oxides."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 531",
+      "text": "The nitrates of mercury and of the metals below it leave the metal."
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "440 °C",
+      "from": [
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 24470, Decomposition",
+          "text": "DECOMP @ 440 °C INTO METALLIC SILVER, NITROGEN, OXYGEN & NITROGEN OXIDES.",
+          "origin": "merck-index"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "A red-brown gas. It is poisonous.",
+        "vi": "Khí màu nâu đỏ. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "Nitrogen dioxide appears as a reddish brown gas"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas"
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "Silver remains as a metal",
+        "vi": "Còn lại kim loại bạc"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 517",
+          "text": "at higher temperatures decomposes into metallic silver"
+        },
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 24470, Decomposition",
+          "text": "DECOMP @ 440 °C INTO METALLIC SILVER, NITROGEN, OXYGEN & NITROGEN OXIDES.",
+          "origin": "merck-index"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "gases",
+      "why": "Prescott and Johnson (p. 49) and the Merck Index also name nitrogen and nitrogen monoxide."
+    }
+  ],
+  "reviewedBy": []
+}

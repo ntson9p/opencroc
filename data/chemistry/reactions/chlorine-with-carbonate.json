@@ -1,0 +1,52 @@
+{
+  "id": "chlorine-with-carbonate",
+  "equation": "Cl2(aq) + CO3-2(aq) = Cl-(aq) + ClO-(aq) + CO2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 669",
+      "text": "By adding chlorine-water to potassium carbonate solution, a! mixture of the chloride and potassium hypochlorite is formed"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 669",
+      "text": "HC1 + HC10 + K2C03 <=± KC1 + KC10 + H20 + C02"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 337",
+      "text": "mixed as formed by chlorine in solution of sodium hydroxide or sodium carbonate"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "yellow-green colour disappears",
+        "vi": "màu vàng lục nhạt biến mất"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 237",
+          "text": "is yellowish-green in colour, and it has the taste and smell of chlorine itself"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 669",
+          "text": "By adding chlorine-water to potassium carbonate solution, a! mixture of the chloride and potassium hypochlorite is formed",
+          "note": "The colour belongs to the halogen, which is used up."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "bubbles",
+      "why": "No source says whether carbon dioxide escapes as bubbles or stays dissolved as hydrogencarbonate."
+    }
+  ],
+  "reviewedBy": []
+}

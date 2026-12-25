@@ -1,0 +1,79 @@
+{
+  "id": "silver-with-nitric-acid-concentrated",
+  "equation": "Ag(s) + 2 HNO3(aq) = Ag+(aq) + NO3-(aq) + NO2(g) + H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 46",
+      "text": "silver nitrate is formed and nitrogen peroxide is the chief product of the reduction of the nitric acid",
+      "note": "The sentence before names acid of \"about 50 per cent\" as the best."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 536",
+      "text": "formation of nitrogen tetroxide with concentrated acid.",
+      "note": "The sentence begins on page 535: the author calls this \"invariable\"."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 381",
+      "text": "Nitric acid — hot or cold, dilute or concentrated — readily dissolves the metal, forming silver nitrate."
+    }
+  ],
+  "needs": [
+    {
+      "what": "concentrated",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 536",
+          "text": "formation of nitrogen tetroxide with concentrated acid.",
+          "note": "The sentence begins on page 535: the author calls this \"invariable\"."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "a brown, poisonous gas (nitrogen dioxide)",
+        "vi": "khí màu nâu, độc (nitơ đioxit)"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 46",
+          "text": "silver nitrate is formed and nitrogen peroxide is the chief product of the reduction of the nitric acid"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "Nitrogen dioxide appears as a reddish brown gas"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas",
+          "note": "\"Nitrogen peroxide\" is nitrogen dioxide."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves",
+        "vi": "kim loại tan dần"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 381",
+          "text": "Nitric acid — hot or cold, dilute or concentrated — readily dissolves the metal, forming silver nitrate."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

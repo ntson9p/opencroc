@@ -1,0 +1,79 @@
+{
+  "id": "sodium-with-water",
+  "equation": "2 Na(s) + 2 H2O(l) = 2 Na+(aq) + 2 OH-(aq) + H2(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 50",
+      "text": "Sodium decomposes cold water, giving off hydrogen, and forming sodium hydroxide."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 227",
+      "text": "It decomposes water violently even at ordinary temperatures, evolving hydrogen, which frequently ignites from the heat of the reaction"
+    },
+    {
+      "source": "chris",
+      "origin": "merck-index",
+      "place": "PubChem CID 5360545, Air and Water Reactions",
+      "text": "Reacts violently with water to give sodium hydroxide and hydrogen, which ignites spontaneously"
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "floats while bubbles of a colourless gas form",
+        "vi": "nổi trên mặt nước và sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 115",
+          "text": "Potassium and sodium are lighter than water, and float on the surface."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 50",
+          "text": "Sodium decomposes cold water, giving off hydrogen, and forming sodium hydroxide."
+        }
+      ]
+    },
+    {
+      "what": "melts",
+      "words": {
+        "en": "the metal melts from the heat",
+        "vi": "kim loại nóng chảy do phản ứng toả nhiệt"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 127",
+          "text": "an energetic action takes place whereby so much heat is developed that the metal melts"
+        }
+      ]
+    },
+    {
+      "what": "flame",
+      "words": {
+        "en": "sometimes a yellow flame",
+        "vi": "đôi khi có ngọn lửa màu vàng"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 50",
+          "text": "burns with a yellow flame, owing to the contamination of the hydrogen by the vapour of sodium"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 227",
+          "text": "evolving hydrogen, which frequently ignites from the heat of the reaction",
+          "note": "Others say that the hydrogen only catches fire if the water is warm (Mellor 1918, p. 352) or the sodium cannot move (Ostwald, p. 498)."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 8.2", "0620: 9.4", "9701: 9.2"],
+  "reviewedBy": []
+}

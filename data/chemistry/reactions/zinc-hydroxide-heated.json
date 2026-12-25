@@ -1,0 +1,50 @@
+{
+  "id": "zinc-hydroxide-heated",
+  "equation": "Zn(OH)2(s) = ZnO(s) + H2O(g)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 653",
+      "text": "On being heated, zinc hydroxide loses water, and is converted into white zinc oxide, ZnO."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 178",
+      "text": "Zinc oxide (ZnO) is made by igniting in the air either metallic zinc, its hydroxide, carbonate, nitrate, oxalate"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 653",
+          "text": "On being heated, zinc hydroxide loses water, and is converted into white zinc oxide, ZnO."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "The solid is yellow while hot and white when cold",
+        "vi": "Chất rắn có màu vàng khi nóng và màu trắng khi nguội"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 653",
+          "text": "Zinc oxide is white in the cold, but appears yellow when hot"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 770",
+          "text": "It turns yellow when heated, recovering its whiteness when cold"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

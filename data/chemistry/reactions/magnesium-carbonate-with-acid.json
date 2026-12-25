@@ -1,0 +1,69 @@
+{
+  "id": "magnesium-carbonate-with-acid",
+  "equation": "MgCO3(s) + 2 H+(aq) = Mg+2(aq) + CO2(g) + H2O(l)",
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 262",
+      "text": "dissolved by dilute acids with effervescence"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 11029, Reactivity Profile",
+      "text": "Reacts with acids and acidic salts to generate gaseous carbon dioxide with effervescence (bubbling)."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 654",
+      "text": "is made by the action of sulphuric acid on magnesite, whereby magnesium sulphate is obtained as a by-product"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 654",
+      "text": "Some carbon dioxide for manufacturing operations is made by the action of sulphuric acid on magnesite"
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "Bubbles of a colourless gas",
+        "vi": "Sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 262",
+          "text": "dissolved by dilute acids with effervescence"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 11029, Reactivity Profile",
+          "text": "Reacts with acids and acidic salts to generate gaseous carbon dioxide with effervescence (bubbling)."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The powder dissolves",
+        "vi": "Bột tan dần"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 262",
+          "text": "dissolved by dilute acids with effervescence"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 10.1"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "The mineral in lumps hardly reacts with cold dilute acid (Penfield, p. 289). The powder of the shops does, but no source gives a time."
+    }
+  ],
+  "reviewedBy": []
+}

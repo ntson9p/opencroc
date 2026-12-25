@@ -1,0 +1,35 @@
+{
+  "id": "lead-with-acid",
+  "between": ["Pb(s)"],
+  "and": ["H+(aq)", "H2SO4(l)"],
+  "except": ["CH3COOH(aq)", "C6H8O7(aq)"],
+  "why": {
+    "en": "Lead hardly reacts with dilute acids.",
+    "vi": "Chì hầu như không phản ứng với axit loãng."
+  },
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 794",
+      "text": "but is little affected by dilute hydrochloric or dilute sulphuric acid in the cold, because a crust of insoluble lead chloride or sulphate is formed"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 678",
+      "text": "Free acids are not appreciably decomposed by lead, so that oxidising agents must be employed in order to dissolve it."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 30",
+      "text": "Dilute sulphuric acid is without action, the concentrated acid is almost without action in the cold",
+      "note": "Hydrochloric acid \"very slowly dissolves the metal\" (same page, and Smith p. 830), so nothing is seen at once."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 794",
+      "text": "also act as solvents for metallic lead",
+      "note": "About organic acids such as vinegar: this is why they are left out. Lead is poisonous."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "iron-with-iron-iii-ions",
+  "equation": "Fe(s) + 2 Fe+3(aq) = 3 Fe+2(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 159",
+      "text": "Fe''' is reduced to Fe''",
+      "note": "Words read from the scan. The sentence lists what does it."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 159",
+      "text": "by any of the metals which produce hydrogen when treated with acids, including Pb, As, Sb, Sn, Bi, Cu, Cd, Fe, Al, Co, Ni, Zn, and Mg",
+      "note": "Words read from the scan. The sentence is about iron(III), which becomes iron(II)."
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "the yellow-brown solution turns pale green",
+        "vi": "dung dịch chuyển từ vàng nâu sang lục nhạt"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 153",
+          "text": "Ferric salts in solution have a brownish-yellow color"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 899",
+          "text": "which is very pale-green",
+          "note": "About the iron(II) ion."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 24.2"],
+  "reviewedBy": []
+}

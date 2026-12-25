@@ -1,0 +1,66 @@
+{
+  "id": "starch-with-acid",
+  "between": ["starch(aq)"],
+  "and": [
+    "H+(aq)",
+    "HSO4-(aq)",
+    "CH3COOH(aq)",
+    "H3PO4(aq)",
+    "H2PO4-(aq)",
+    "C6H8O7(aq)",
+    "C6H7O7-(aq)"
+  ],
+  "why": {
+    "en": "Only free iodine colours starch. Dilute acid turns starch into sugar only when it is heated.",
+    "vi": "Chỉ iot tự do mới làm hồ tinh bột đổi màu. Axit loãng chỉ biến tinh bột thành đường khi đun nóng."
+  },
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 12",
+      "text": "No blue color is produced on adding a few drops of starch T.S. to 5 mils of the Acid",
+      "note": "Dilute hydriodic acid."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 604",
+      "text": "When starch is boiled with water, to which a few drops of an acid",
+      "note": "The text goes on: the liquid is then sweet. One of the sugars is glucose."
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 559",
+      "text": "Dextrose is made by boiling starch with water acidulated with hydrochloric acid."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 569",
+      "text": "sulphate V.S. until the blue color is just discharged",
+      "note": "Starch and iodine in dilute sulfuric acid. The colour goes when thiosulfate has used up the iodine."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 523",
+      "text": "potassium iodide T.S., 1 mil of acetic acid and a few drops of starch",
+      "note": "With pure ammonium nitrate. \"No blue color is produced\"."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 443",
+      "text": "starch T.S. being used as indicator just before the end of the reaction",
+      "note": "Iodine in dilute phosphoric acid is used up by thiosulfate."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 167",
+      "text": "and titrate with tenth-normal sodium thiosulphate V.S., using starch T.S. as indicator",
+      "note": "A citrate with hydrochloric acid, so there is citric acid."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 350",
+      "text": "The reaction of iodine with starch constitutes a very delicate reaction for the detection of the presence of iodine"
+    }
+  ],
+  "reviewedBy": []
+}

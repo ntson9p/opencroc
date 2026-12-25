@@ -1,0 +1,50 @@
+{
+  "id": "manganate-vii-with-nitrite",
+  "equation": "2 MnO4-(aq) + 5 NO2-(aq) + 6 H+(aq) = 2 Mn+2(aq) + 5 NO3-(aq) + 3 H2O(l)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 628",
+      "text": "2Mn04' + 5N02' + 6H* = 2Mn\" + 5N03' + 3H20."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 538",
+      "text": "acidified potassium permanganate, convert nitrous acid into nitric acid"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "purple solution turns colourless",
+        "vi": "dung dịch chuyển từ tím sang không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 320",
+          "text": "The permanganate is deep reddish-purple in color, while the products are colorless"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 627",
+          "text": "ganate, the red colour disappears so long as reducing substance is still present"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "without acid",
+      "why": "The potassium manganate(VII) on our shelf has no acid in it. What is seen then has a record of its own, if a source says it."
+    },
+    {
+      "what": "speed",
+      "why": "ostwald-1914 (p. 628) only says that it does not happen at once."
+    }
+  ],
+  "reviewedBy": []
+}

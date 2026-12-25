@@ -1,0 +1,51 @@
+{
+  "id": "lead-oxide-with-acid",
+  "equation": "PbO(s) + 2 H+(aq) = Pb+2(aq) + H2O(l)",
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 329",
+      "text": "dissolved by acetic or diluted nitric acid, and by warm solutions of the fixed alkali hydroxides."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 679",
+      "text": "It is easily obtained by dissolving lead or lead oxide in dilute nitric acid"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 518",
+      "text": "Lead nitrate is formed by dissolving the metal, the oxide, carbonate, etc., in nitric acid."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 834",
+      "text": "This salt is made by the action of acetic acid on litharge."
+    }
+  ],
+  "except": ["C6H8O7(aq)", "H3PO4(aq)"],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The powder dissolves in nitric or ethanoic acid",
+        "vi": "Bột tan trong axit nitric hoặc axit etanoic"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 329",
+          "text": "dissolved by acetic or diluted nitric acid, and by warm solutions of the fixed alkali hydroxides."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3"],
+  "missing": [
+    {
+      "what": "other acids",
+      "why": "Hydrochloric and sulfuric acid give insoluble lead salts, which have their own records."
+    }
+  ],
+  "reviewedBy": []
+}

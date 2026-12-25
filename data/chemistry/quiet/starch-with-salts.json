@@ -1,0 +1,41 @@
+{
+  "id": "starch-with-salts",
+  "between": ["starch(aq)"],
+  "and": ["Fe+2(aq)", "Mn+2(aq)", "HCO3-(aq)", "S2O3-2(aq)", "SO3-2(aq)"],
+  "why": {
+    "en": "Only free iodine colours starch. These salts do not.",
+    "vi": "Chỉ iot tự do mới làm hồ tinh bột đổi màu. Các muối này thì không."
+  },
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 429",
+      "text": "No blue color is produced in the Syrup by starch T.S. alone",
+      "note": "Syrup of iron(II) iodide."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 50",
+      "text": "saturated solution of sodium bicarbonate and a few drops of starch T.S.",
+      "note": "The blue colour comes only when iodine is left over."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 569",
+      "text": "sulphate V.S. until the blue color is just discharged",
+      "note": "Starch in a solution with thiosulfate and manganese(II) sulfate. It loses its colour when the iodine is used up."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 321",
+      "text": "in vapor or in solution, the color being destroyed by excess of the sulphurous acid",
+      "note": "Or of sulfites. Blue starch with iodine."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 350",
+      "text": "The reaction of iodine with starch constitutes a very delicate reaction for the detection of the presence of iodine"
+    }
+  ],
+  "reviewedBy": []
+}

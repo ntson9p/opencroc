@@ -1,0 +1,51 @@
+{
+  "id": "iodate-with-iodide-and-acid",
+  "equation": "IO3-(aq) + 5 I-(aq) + 6 H+(aq) = 3 I2(aq) + 3 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 487",
+      "text": "It oxidizes hydrogen iodide in dilute solution: HIO3 + 5HI"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 265",
+      "text": "If this, however, be added in the form of some acid, iodine immediately separates out"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 359",
+      "text": "KI03 is sufficient to give an immediate test for free iodine"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "colourless solution turns brown",
+        "vi": "dung dịch không màu chuyển sang nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 223",
+          "text": "The iodine, when moist, is deep brown in color."
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "at once",
+    "from": [
+      {
+        "source": "ostwald-1914",
+        "place": "p. 265",
+        "text": "If this, however, be added in the form of some acid, iodine immediately separates out"
+      }
+    ]
+  },
+  "syllabus": ["9701: 6.1"],
+  "missing": [],
+  "reviewedBy": []
+}

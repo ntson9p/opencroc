@@ -1,0 +1,27 @@
+{
+  "id": "manganate-vii-with-acid",
+  "between": ["MnO4-(aq)"],
+  "and": ["H+(aq)"],
+  "why": {
+    "en": "The purple manganate(VII) ion stays as it is in dilute acid.",
+    "vi": "Ion manganat(VII) màu tím bền trong axit loãng."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 625",
+      "text": "permanganic acid is very stable in acid solution"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 626",
+      "text": "A red solution is thus obtained which looks like that of any permanganate whatever"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 173",
+      "text": "but in water solution this decomposition does not at once take place"
+    }
+  ],
+  "reviewedBy": []
+}

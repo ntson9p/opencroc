@@ -325,6 +325,7 @@ export function checkChemistry(raw: RawChemistry): Report {
       terms.map((one) => `${one.formula}(${one.state})`);
     const same = names(equation.left).filter((name) => names(equation.right).includes(name));
     if (same.length > 0) problems.push(`${where}: "${same}" stands on both sides.`);
+    for (const species of reaction.except) readable(species, where);
     checkFrom(reaction.from, where, true);
     count(independent(reaction.from).length > 0, where, oneSource(reaction.from));
     for (const { what, from } of reaction.needs) checkFrom(from, `${where} needs ${what}`, true);
@@ -335,7 +336,7 @@ export function checkChemistry(raw: RawChemistry): Report {
   const quiet = parsed("quiet");
   for (const one of quiet) {
     const where = `quiet/${one.id}`;
-    for (const species of [...one.between, ...one.and]) readable(species, where);
+    for (const species of [...one.between, ...one.and, ...one.except]) readable(species, where);
     checkFrom(one.from, where, true);
     count(independent(one.from).length > 0, where, oneSource(one.from));
     // Both cannot be true. What only happens with heat does not count.

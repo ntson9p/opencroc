@@ -1,0 +1,28 @@
+{
+  "id": "silicon-dioxide-with-water",
+  "between": ["SiO2(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "Sand and quartz do not dissolve in water.",
+    "vi": "Cát và thạch anh không tan trong nước."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 291",
+      "text": "is insoluble in water or acids except HF"
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 24261, Solubility",
+      "text": "Practically insoluble in water or acids.",
+      "origin": "sax"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 24261, Air and Water Reactions",
+      "text": "No rapid reaction with water."
+    }
+  ],
+  "reviewedBy": []
+}

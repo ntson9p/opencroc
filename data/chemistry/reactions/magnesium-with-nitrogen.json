@@ -1,0 +1,57 @@
+{
+  "id": "magnesium-with-nitrogen",
+  "equation": "3 Mg(s) + N2(g) = Mg3N2(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 339",
+      "text": "Magnesium when heated with nitrogen forms magnesium nitride, Mg3N2."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 500",
+      "text": "the nitrogen unites with the metal to form the solid nitride Mg3N2",
+      "note": "In \"a heated tube containing magnesium\"."
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 269",
+      "text": "at a full red heat it forms an orange-yellow powder of the nitride."
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 269",
+          "text": "at a full red heat it forms an orange-yellow powder of the nitride."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 514",
+          "text": "passed through a tube over strongly heated lithium, calcium, magnesium, or boron, it forms definite chemical compounds"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "an orange-yellow powder",
+        "vi": "bột màu vàng cam"
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 269",
+          "text": "at a full red heat it forms an orange-yellow powder of the nitride."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

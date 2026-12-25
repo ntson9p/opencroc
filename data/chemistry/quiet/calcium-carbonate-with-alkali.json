@@ -1,0 +1,29 @@
+{
+  "id": "calcium-carbonate-with-alkali",
+  "between": ["CaCO3(s)"],
+  "and": ["OH-(aq)"],
+  "why": {
+    "en": "Calcium carbonate dissolves even less in alkalis than in water.",
+    "vi": "Canxi cacbonat tan trong kiềm còn ít hơn trong nước."
+  },
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 90",
+      "text": "alkali hydroxides diminish its solubility"
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 10112, Solubility",
+      "text": "ALKALI HYDROXIDE REDUCES ITS SOLUBILITY",
+      "origin": "other-handbook",
+      "note": "Remington's Pharmaceutical Sciences"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 90",
+      "text": "Precipitated Calcium Carbonate is nearly insoluble in water"
+    }
+  ],
+  "reviewedBy": []
+}

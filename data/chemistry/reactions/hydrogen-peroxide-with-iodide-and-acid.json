@@ -1,0 +1,46 @@
+{
+  "id": "hydrogen-peroxide-with-iodide-and-acid",
+  "equation": "H2O2(aq) + 2 I-(aq) + 2 H+(aq) = I2(aq) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 319",
+      "text": "it liberates iodine from hydrogen iodide"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 196",
+      "text": "It liberates iodine from solutions of potassium iodide"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 615",
+      "text": "action slowly occurs in which iodine is liberated and can be rendered visible by means of starch"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "colourless solution slowly turns yellow, then brown",
+        "vi": "dung dịch không màu chuyển dần sang vàng rồi nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 223",
+          "text": "The iodine, when moist, is deep brown in color."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 615",
+          "text": "action slowly occurs in which iodine is liberated and can be rendered visible by means of starch"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [],
+  "reviewedBy": []
+}

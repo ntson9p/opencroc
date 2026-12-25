@@ -1,0 +1,42 @@
+{
+  "id": "sodium-with-acid",
+  "equation": "2 Na(s) + 2 H+(aq) = 2 Na+(aq) + H2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 118",
+      "text": "Every one of the metals which displace (p. 115) hydrogen from water will also displace it from dilute acids.",
+      "note": "Page 115 names potassium, sodium and calcium."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 118",
+      "text": "The action is much more vigorous than that on water, so that the most active metals are not employed."
+    },
+    {
+      "source": "hsdb",
+      "origin": "other-handbook",
+      "place": "PubChem CID 5360545, Hazardous Reactivities and Incompatibilities",
+      "text": "while the aq soln react explosively",
+      "note": "Bretherick, Handbook of Reactive Chemical Hazards, about hydrochloric and sulfuric acid in water."
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "dangerous: violent bubbling of a colourless gas",
+        "vi": "nguy hiểm: sủi bọt khí không màu rất mãnh liệt"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 118",
+          "text": "The action is much more vigorous than that on water, so that the most active metals are not employed."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

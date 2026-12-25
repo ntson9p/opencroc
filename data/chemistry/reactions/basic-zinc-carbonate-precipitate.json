@@ -1,0 +1,54 @@
+{
+  "id": "basic-zinc-carbonate-precipitate",
+  "equation": "5 Zn+2(aq) + 2 CO3-2(aq) + 6 OH-(aq) = Zn5(OH)6(CO3)2(s)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 179",
+      "text": "Alkali carbonates precipitate the basic carbonate, Zn5(OH)6(C03)2 , white"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 771",
+      "text": "The normal carbonate of sodium, however, gives basic carbonates, such as Zn2(OH)2CO3"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 655",
+      "text": "As in the case of magnesia, basic carbonates, varying with the temperature and the dilution"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate",
+        "vi": "kết tủa trắng"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 179",
+          "text": "Alkali carbonates precipitate the basic carbonate, Zn5(OH)6(C03)2 , white"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [
+    {
+      "what": "where the hydroxide ions come from",
+      "why": "A solution of a carbonate is alkaline, because some carbonate ions take H+ from water."
+    },
+    {
+      "what": "hydrogencarbonates",
+      "why": "With a hydrogencarbonate, the normal carbonate forms instead (smith-1922, p. 771 and p. 833, and mellor-1918, p. 664)."
+    },
+    {
+      "what": "fixed composition",
+      "why": "The basic carbonate has no fixed composition. It changes with temperature and concentration, so the equation shows one example."
+    }
+  ],
+  "reviewedBy": []
+}

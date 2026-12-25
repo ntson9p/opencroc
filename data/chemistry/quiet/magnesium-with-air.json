@@ -1,0 +1,22 @@
+{
+  "id": "magnesium-with-air",
+  "between": ["Mg(s)"],
+  "and": ["O2(g)", "air(g)"],
+  "why": {
+    "en": "Magnesium does not react with cold dry air.",
+    "vi": "Magie không phản ứng với không khí khô ở nhiệt độ thường."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 97",
+      "text": "remains unchanged in the air as long as the temperature is low."
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 266",
+      "text": "found that magnesium does not change in dry air"
+    }
+  ],
+  "reviewedBy": []
+}

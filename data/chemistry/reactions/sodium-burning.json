@@ -1,0 +1,84 @@
+{
+  "id": "sodium-burning",
+  "equation": "2 Na(s) + O2(g) = Na2O2(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 353",
+      "text": "This oxide is formed when sodium is burnt in a stream of oxygen",
+      "note": "\"This oxide\": sodium peroxide, Na2O2. School syllabuses give Na2O as the product. Mellor (1918, p. 352) says \"a mixture of oxides\", and with little oxygen Na2O forms (p. 353)."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 685",
+      "text": "Sodium peroxide Na2O2 is made by heating sodium at 300-400°",
+      "note": "In air."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 227",
+      "text": "is formed by heating sodium in CO, free air or oxygen",
+      "note": "About Na2O2. \"CO, free\" is \"CO2-free\"."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 227",
+          "text": "It burns, when heated to a red heat, with a yellow flame."
+        }
+      ]
+    },
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 352",
+          "text": "in air, sodium and potassium burn, each metal forming a mixture of oxides."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "a yellow flame",
+        "vi": "ngọn lửa màu vàng"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 227",
+          "text": "It burns, when heated to a red heat, with a yellow flame."
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5360545, Hazardous Reactivities and Incompatibilities",
+          "text": "REACTS VIGOROUSLY WITH OXYGEN, BURNING WITH YELLOW FLAME."
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "a white to pale yellow solid",
+        "vi": "chất rắn màu trắng đến vàng nhạt"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 353",
+          "text": "Pure sodium peroxide is white, but the commercial product is usually tinged yellow."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 8.2", "9701: 9.2"],
+  "reviewedBy": []
+}

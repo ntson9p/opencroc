@@ -1,0 +1,92 @@
+{
+  "id": "sulfur-dioxide-with-oxygen",
+  "equation": "2 SO2(g) + O2(g) = 2 SO3(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 427",
+      "text": "the oxidation of the sulphur dioxide is nearly complete"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 311",
+      "text": "If a mixture of the two gases be passed through a heated tube containing finely divided platinum, union takes place."
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 221",
+      "text": "The oxygen of the air combines with the sulphur dioxide and forms the trioxide"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "About 400 °C. A part always stays unchanged.",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 427",
+          "text": "passed over platinized asbestos at about 400°"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 311",
+          "text": "passed through a heated tube containing finely divided platinum"
+        }
+      ]
+    },
+    {
+      "what": "catalyst",
+      "detail": "Platinum or vanadium(V) oxide",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 427",
+          "text": "Instead of platinized asbestos, ferric oxide, vanadium oxide, copper oxide, chromic oxide, pumice stone, etc., have been employed"
+        },
+        {
+          "source": "brownlee-1926",
+          "place": "p. 219",
+          "text": "may be made more rapid by the presence of"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "dense white mist when the hot gas meets moist air",
+        "vi": "khói trắng dày đặc khi khí nóng gặp không khí ẩm"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 311",
+          "text": "a vapour which in moist air forms dense white fumes with a choking smell"
+        }
+      ]
+    },
+    {
+      "what": "smell",
+      "words": {
+        "en": "choking smell, poisonous",
+        "vi": "khí mùi hắc, độc"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 311",
+          "text": "forms dense white fumes with a choking smell"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 419",
+          "text": "Sulphur dioxide is an acute blood poison."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.3", "9701: 7.1"],
+  "reviewedBy": []
+}

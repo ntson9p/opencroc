@@ -1,0 +1,79 @@
+{
+  "id": "sodium-tarnishing",
+  "equation": "4 Na(s) + O2(g) = 2 Na2O(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 352",
+      "text": "tarnish at once when exposed to the air owing to the formation of a film of oxide",
+      "note": "About sodium and potassium. Perfectly dry air does nothing (Mellor 1918, p. 352). The oxide takes up water and carbon dioxide from the air, so later the layer is not pure oxide."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 661",
+      "text": "A freshly cut surface of any of these metals tarnishes by oxidation as soon as it is exposed to the air.",
+      "note": "\"These metals\": the alkali metals."
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 5360545, Stability/Shelf Life",
+      "text": "TARNISHES ON EXPOSURE TO AIR, BECOMING DULL & GRAY"
+    }
+  ],
+  "needs": [
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 352",
+          "text": "tarnish at once when exposed to the air owing to the formation of a film of oxide",
+          "note": "About sodium and potassium."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 661",
+          "text": "A freshly cut surface of any of these metals tarnishes by oxidation as soon as it is exposed to the air.",
+          "note": "\"These metals\": the alkali metals."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "the shiny cut surface turns dull and grey",
+        "vi": "bề mặt mới cắt sáng bóng bị xỉn và chuyển sang màu xám"
+      },
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 5360545, Stability/Shelf Life",
+          "text": "TARNISHES ON EXPOSURE TO AIR, BECOMING DULL & GRAY"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 352",
+          "text": "tarnish at once when exposed to the air owing to the formation of a film of oxide",
+          "note": "About sodium and potassium."
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "at once",
+    "from": [
+      {
+        "source": "mellor-1918",
+        "place": "p. 352",
+        "text": "tarnish at once when exposed to the air owing to the formation of a film of oxide",
+        "note": "About sodium and potassium."
+      }
+    ]
+  },
+  "syllabus": ["0620: 8.2"],
+  "reviewedBy": []
+}

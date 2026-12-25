@@ -1,0 +1,37 @@
+{
+  "id": "metals-with-nitrogen",
+  "between": [
+    "K(s)",
+    "Na(s)",
+    "Ca(s)",
+    "Mg(s)",
+    "Al(s)",
+    "Zn(s)",
+    "Fe(s)",
+    "Ni(s)",
+    "Sn(s)",
+    "Pb(s)",
+    "Cu(s)",
+    "Ag(s)",
+    "Au(s)"
+  ],
+  "and": ["N2(g)"],
+  "why": {
+    "en": "Nitrogen hardly reacts at room temperature.",
+    "vi": "Nitơ hầu như không phản ứng ở nhiệt độ thường."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 376",
+      "text": "free nitrogen is indifferent and no substance is known which interacts with it at ordinary temperature",
+      "note": "We leave out lithium, because its surface takes up nitrogen in moist air (HSDB)."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 514",
+      "text": "At ordinary temperatures it is almost absolutely indifferent."
+    }
+  ],
+  "reviewedBy": []
+}

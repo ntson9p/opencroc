@@ -1,0 +1,55 @@
+{
+  "id": "iodine-dissolves-in-iodide",
+  "equation": "I2(s) + I-(aq) = I3-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 275",
+      "text": "potassium iodide, hydrogen iodide, or any other iodide, has likewise the power to take up large quantities of iodine"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 263",
+      "text": "to form triiodidion I3', which is coloured brown"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 351",
+      "text": "It is much more soluble in water containing hydriodic acid or soluble iodides"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "dark crystals of iodine dissolve",
+        "vi": "tinh thể iot sẫm màu tan dần"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 351",
+          "text": "It is much more soluble in water containing hydriodic acid or soluble iodides"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "a brown solution forms",
+        "vi": "tạo thành dung dịch màu nâu"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 263",
+          "text": "to form triiodidion I3', which is coloured brown"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "gold-with-air",
+  "between": ["Au(s)"],
+  "and": ["O2(g)", "air(g)"],
+  "why": {
+    "en": "Gold does not react with oxygen.",
+    "vi": "Vàng không phản ứng với oxi."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 774",
+      "text": "In the air, it remains unchanged at all temperatures"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 384",
+      "text": "Gold is not acted upon by air or oxygen at any temperature"
+    }
+  ],
+  "reviewedBy": []
+}

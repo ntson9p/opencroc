@@ -1,0 +1,22 @@
+{
+  "id": "tin-with-water",
+  "between": ["Sn(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "Tin does not react with water.",
+    "vi": "Thiếc không phản ứng với nước."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 753",
+      "text": "is very stable towards air and water at the ordinary temperature"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 5352426, Air and Water Reactions",
+      "text": "No rapid reaction with water."
+    }
+  ],
+  "reviewedBy": []
+}

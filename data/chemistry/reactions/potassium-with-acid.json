@@ -1,0 +1,35 @@
+{
+  "id": "potassium-with-acid",
+  "equation": "2 K(s) + 2 H+(aq) = 2 K+(aq) + H2(g)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 222",
+      "text": "Acids attack it violently, evolving hydrogen."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 118",
+      "text": "Every one of the metals which displace (p. 115) hydrogen from water will also displace it from dilute acids.",
+      "note": "Page 115 names potassium, sodium and calcium."
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "dangerous: violent bubbling of a colourless gas",
+        "vi": "nguy hiểm: sủi bọt khí không màu rất mãnh liệt"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 222",
+          "text": "Acids attack it violently, evolving hydrogen."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

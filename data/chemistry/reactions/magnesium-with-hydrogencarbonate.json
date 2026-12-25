@@ -1,0 +1,60 @@
+{
+  "id": "magnesium-with-hydrogencarbonate",
+  "equation": "Mg+2(aq) + 2 HCO3-(aq) = MgCO3(s) + CO2(g) + H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 215",
+      "text": "do not precipitate magnesium salts in the cold; but upon boiling",
+      "note": "\"Acid fixed alkali carbonates, as NaHCO3\". The sentence goes on: \"CO2 is evolved and the carbonate is precipitated\"."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 215",
+          "text": "do not precipitate magnesium salts in the cold; but upon boiling",
+          "note": "\"Acid fixed alkali carbonates, as NaHCO3\". The sentence goes on: \"CO2 is evolved and the carbonate is precipitated\"."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate",
+        "vi": "kết tủa trắng"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 215",
+          "text": "do not precipitate magnesium salts in the cold; but upon boiling",
+          "note": "\"Acid fixed alkali carbonates, as NaHCO3\". The sentence goes on: \"CO2 is evolved and the carbonate is precipitated\"."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 766",
+          "text": "magnesia alba",
+          "note": "The trade name means white magnesia."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "Smith, Mellor and Ostwald do not describe it."
+    },
+    {
+      "what": "exact formula",
+      "why": "From hot water a basic carbonate or one with water can form. The source only says \"the carbonate\"."
+    }
+  ],
+  "reviewedBy": []
+}

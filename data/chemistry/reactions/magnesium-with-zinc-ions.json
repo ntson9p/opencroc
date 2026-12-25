@@ -1,0 +1,41 @@
+{
+  "id": "magnesium-with-zinc-ions",
+  "equation": "Mg(s) + Zn+2(aq) = Mg+2(aq) + Zn(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 362",
+      "text": "Magnesium will also precipitate zinc from a solution of a zinc salt"
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 490",
+      "text": "metallic zinc is precipitated from soln. of its salts by magnesium",
+      "note": "With a concentrated solution of zinc chloride also \"much hydrogen\"."
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "bluish-grey zinc on the metal",
+        "vi": "lớp kẽm màu xám ánh xanh lam bám trên kim loại"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 362",
+          "text": "Magnesium will also precipitate zinc from a solution of a zinc salt"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23994, Color/Form",
+          "text": "Bluish-white, lustrous metal; distorted hexagonal close-packed structure"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.4"],
+  "reviewedBy": []
+}

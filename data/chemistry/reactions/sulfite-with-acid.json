@@ -1,0 +1,53 @@
+{
+  "id": "sulfite-with-acid",
+  "equation": "SO3-2(aq) + 2 H+(aq) = SO2(g) + H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 447",
+      "text": "The sulphites are readily decomposed by acids giving free sulphurous acid, and the latter decomposes, yielding sulphur dioxide"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 399",
+      "text": "Upon the addition of hydrochloric acid to the salt, sulphur dioxide is liberated, which is recognized by its odor"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 318",
+      "text": "By decomposition of sulphites with acids"
+    }
+  ],
+  "sees": [
+    {
+      "what": "smell",
+      "words": {
+        "en": "A choking smell like burning sulfur. The gas is poisonous.",
+        "vi": "Khí mùi hắc như lưu huỳnh cháy. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 318",
+          "text": "is a colorless gas of a strong- suffocating- odor of burning sulphur"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 318",
+          "text": "The gas and the free acid, not the salts, are quite poisonous"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "bubbles",
+      "why": "No source found that describes bubbles."
+    },
+    {
+      "what": "syllabus",
+      "why": "The two syllabuses only ask for the test of sulfites with permanganate."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,29 @@
+{
+  "id": "magnesium-with-cold-water",
+  "between": ["Mg(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "Magnesium hardly reacts with cold water.",
+    "vi": "Magie hầu như không phản ứng với nước lạnh."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 561",
+      "text": "it is scarcely attacked by cold water, but in boiling water it slowly evolves hydrogen."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 214",
+      "text": "not acted upon by water or alkalis at ordinary temperature and only slightly at 100"
+    },
+    {
+      "source": "chris",
+      "origin": "merck-index",
+      "place": "PubChem CID 5462224, Reactivity Profile",
+      "text": "Reacts very slowly with water at ordinary temperatures, less slowly at 100 °C.",
+      "note": "Very slow, so nothing is seen at once."
+    }
+  ],
+  "reviewedBy": []
+}

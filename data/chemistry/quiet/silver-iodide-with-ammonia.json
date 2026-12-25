@@ -1,0 +1,22 @@
+{
+  "id": "silver-iodide-with-ammonia",
+  "between": ["AgI(s)"],
+  "and": ["NH3(aq)"],
+  "why": {
+    "en": "Silver iodide is so insoluble that even ammonia does not dissolve it.",
+    "vi": "Bạc iotua rất khó tan, ngay cả amoniac cũng không hoà tan được."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 752",
+      "text": "The iodide hardly interacts at all"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 710",
+      "text": "a yellow powder which is dissolved only in traces, even in ammonia"
+    }
+  ],
+  "reviewedBy": []
+}

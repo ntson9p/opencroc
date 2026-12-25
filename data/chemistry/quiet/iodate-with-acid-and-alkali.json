@@ -1,0 +1,29 @@
+{
+  "id": "iodate-with-acid-and-alkali",
+  "between": ["IO3-(aq)"],
+  "and": ["H+(aq)", "OH-(aq)"],
+  "why": {
+    "en": "Iodate stays as it is in dilute acids and alkalis, and it has no colour.",
+    "vi": "Iodat bền trong axit loãng và trong kiềm, và không có màu."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 264",
+      "text": "is a very stable substance and can be obtained in various ways",
+      "note": "The substance is iodic acid."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 487",
+      "text": "by adding powdered iodine to a hot solution of potassium or sodium hydroxide",
+      "note": "Iodates are made this way, so an alkali does not destroy them."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 357",
+      "text": "All iodates may be made by action of the acid on the hydroxides or carbonates"
+    }
+  ],
+  "reviewedBy": []
+}

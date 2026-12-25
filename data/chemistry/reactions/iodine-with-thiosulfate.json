@@ -1,0 +1,51 @@
+{
+  "id": "iodine-with-thiosulfate",
+  "equation": "I2(aq) + 2 S2O3-2(aq) = S4O6-2(aq) + 2 I-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 448",
+      "text": "Iodine acts upon sodium thiosulphate solution, giving sodium tetrathionate"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 455",
+      "text": "Solutions of iodine are quickly decolorized by sodium thiosulphate with the formation of sodium tetrathionate"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 326",
+      "text": "2S203\" + 12 = S406\" + 21'"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "brown solution turns colourless",
+        "vi": "dung dịch chuyển từ nâu sang không màu"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 455",
+          "text": "Solutions of iodine are quickly decolorized by sodium thiosulphate with the formation of sodium tetrathionate"
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "at once",
+    "from": [
+      {
+        "source": "ostwald-1914",
+        "place": "p. 325",
+        "text": "The process takes place with great quickness and sharpness"
+      }
+    ]
+  },
+  "syllabus": ["9701: 6.1"],
+  "missing": [],
+  "reviewedBy": []
+}

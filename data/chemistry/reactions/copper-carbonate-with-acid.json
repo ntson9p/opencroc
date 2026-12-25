@@ -1,0 +1,83 @@
+{
+  "id": "copper-carbonate-with-acid",
+  "equation": "Cu2(OH)2CO3(s) + 4 H+(aq) = 2 Cu+2(aq) + CO2(g) + 3 H2O(l)",
+  "from": [
+    {
+      "source": "penfield-1898",
+      "place": "p. 203",
+      "text": "Soluble in HC1 with evolution of carbon dioxide (effervescence)."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 260",
+      "text": "Carbonic acid is completely displaced by strong acids, for example, from all carbonates, by HC1"
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "Bubbles of a colourless gas",
+        "vi": "Sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "penfield-1898",
+          "place": "p. 203",
+          "text": "Soluble in HC1 with evolution of carbon dioxide (effervescence)."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The green powder dissolves",
+        "vi": "Bột màu xanh lục tan dần"
+      },
+      "from": [
+        {
+          "source": "penfield-1898",
+          "place": "p. 203",
+          "text": "Soluble in HC1 with evolution of carbon dioxide (effervescence)."
+        },
+        {
+          "source": "penfield-1898",
+          "place": "p. 203",
+          "text": "Bright-green."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 668",
+          "text": "Malachite, a green mineral"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "The solution turns blue or green",
+        "vi": "Dung dịch chuyển sang màu xanh lam hoặc xanh lục"
+      },
+      "from": [
+        {
+          "source": "penfield-1898",
+          "place": "p. 74",
+          "text": "the solution will be colored blue or green."
+        },
+        {
+          "source": "penfield-1898",
+          "place": "p. 74",
+          "text": "ivory spoonful of malachite in a test-tube, in 3 cc. of hydrochloric acid"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "No source found that gives a time."
+    }
+  ],
+  "reviewedBy": []
+}

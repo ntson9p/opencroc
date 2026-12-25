@@ -1,0 +1,46 @@
+{
+  "id": "lead-ii-iodide-precipitate",
+  "equation": "Pb+2(aq) + 2 I-(aq) = PbI2(s)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 35",
+      "text": "bright yellow and crystalline"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 328",
+      "text": "a yellow precipitate with potassium iodide T.S., and a white precipitate with diluted sulphurie acid"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 679",
+      "text": "of an iodide, it is obtained as a yellow powder"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "bright yellow precipitate",
+        "vi": "kết tủa vàng tươi"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 35",
+          "text": "bright yellow and crystalline"
+        },
+        {
+          "source": "usp-1916",
+          "place": "p. 328",
+          "text": "a yellow precipitate with potassium iodide T.S., and a white precipitate with diluted sulphurie acid"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

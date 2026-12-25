@@ -1,0 +1,6481 @@
+{
+  "pairs": [
+    {
+      "a": "potassium",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 9.1"],
+      "sure": true,
+      "note": "Explodes. Never done in class."
+    },
+    {
+      "a": "sodium",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 9.1"],
+      "sure": true,
+      "note": "Too violent for class."
+    },
+    {
+      "a": "lithium",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 9.1"],
+      "sure": true,
+      "note": "Too violent for class."
+    },
+    {
+      "a": "calcium",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 9.1", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "magnesium",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves", "warmer"],
+      "syllabus": ["0620: 7.1", "0620: 9.1", "0620: 9.4", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "aluminium",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 9.1"],
+      "sure": false,
+      "note": "Reacts after a delay; with cold dilute acid many see nothing for minutes because of the oxide layer."
+    },
+    {
+      "a": "zinc",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 9.1", "0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "iron",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 9.1", "0620: 9.4"],
+      "sure": true,
+      "note": "Slow."
+    },
+    {
+      "a": "copper",
+      "b": "hydrochloric-acid",
+      "result": "nothing",
+      "syllabus": ["0620: 7.1", "0620: 9.1", "0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "silver",
+      "b": "hydrochloric-acid",
+      "result": "nothing",
+      "syllabus": ["0620: 7.1", "0620: 9.1", "0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "gold",
+      "b": "hydrochloric-acid",
+      "result": "nothing",
+      "syllabus": ["0620: 7.1", "0620: 9.1", "0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "potassium",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 9.1"],
+      "sure": true,
+      "note": "Explodes. Never done in class."
+    },
+    {
+      "a": "sodium",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 9.1"],
+      "sure": true,
+      "note": "Too violent for class."
+    },
+    {
+      "a": "lithium",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 9.1"],
+      "sure": true,
+      "note": "Too violent for class."
+    },
+    {
+      "a": "calcium",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 9.1", "9701: 10.1"],
+      "sure": true,
+      "note": "Slows down: the sulfate that forms hardly dissolves."
+    },
+    {
+      "a": "magnesium",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves", "warmer"],
+      "syllabus": ["0620: 7.1", "0620: 9.1", "0620: 7.3", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "aluminium",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 9.1"],
+      "sure": false,
+      "note": "Reacts, but so slowly with cold dilute acid that many see nothing."
+    },
+    {
+      "a": "zinc",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 9.1", "0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "iron",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 9.1", "0620: 7.3"],
+      "sure": true,
+      "note": "Slow."
+    },
+    {
+      "a": "copper",
+      "b": "sulfuric-acid",
+      "result": "nothing",
+      "syllabus": ["0620: 7.1", "0620: 9.1"],
+      "sure": true
+    },
+    {
+      "a": "silver",
+      "b": "sulfuric-acid",
+      "result": "nothing",
+      "syllabus": ["0620: 7.1", "0620: 9.1"],
+      "sure": true
+    },
+    {
+      "a": "gold",
+      "b": "sulfuric-acid",
+      "result": "nothing",
+      "syllabus": ["0620: 7.1", "0620: 9.1"],
+      "sure": true
+    },
+    {
+      "a": "magnesium",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "The gas is hydrogen only if the acid is very dilute."
+    },
+    {
+      "a": "zinc",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "The gas is not hydrogen but oxides of nitrogen."
+    },
+    {
+      "a": "iron",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "Oxides of nitrogen instead of hydrogen. Concentrated acid does nothing."
+    },
+    {
+      "a": "copper",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1"],
+      "sure": false,
+      "note": "Hardly anything in the cold below about 2 mol/L; fast with stronger or warm acid. No hydrogen."
+    },
+    {
+      "a": "magnesium",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "9701: 7.2"],
+      "sure": true,
+      "note": "Slower than with hydrochloric acid."
+    },
+    {
+      "a": "calcium",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "zinc",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "9701: 7.2"],
+      "sure": true,
+      "note": "Slow."
+    },
+    {
+      "a": "iron",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "9701: 7.2"],
+      "sure": false,
+      "note": "Reacts, but so slowly that some would say nothing is seen."
+    },
+    {
+      "a": "copper",
+      "b": "ethanoic-acid",
+      "result": "nothing",
+      "syllabus": ["0620: 7.1", "0620: 11.7", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "magnesium",
+      "b": "citric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "potassium",
+      "b": "water",
+      "result": "reacts",
+      "signs": ["bubbles", "flame"],
+      "syllabus": ["0620: 8.2", "0620: 9.1", "0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "sodium",
+      "b": "water",
+      "result": "reacts",
+      "signs": ["bubbles", "melts"],
+      "syllabus": ["0620: 8.2", "0620: 9.1", "0620: 9.4", "9701: 9.2"],
+      "sure": true
+    },
+    {
+      "a": "lithium",
+      "b": "water",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 8.2", "0620: 9.1"],
+      "sure": true
+    },
+    {
+      "a": "calcium",
+      "b": "water",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 9.1", "0620: 9.4", "9701: 10.1"],
+      "sure": true,
+      "note": "The water also goes cloudy."
+    },
+    {
+      "a": "magnesium",
+      "b": "water",
+      "result": "reacts",
+      "needs": ["steam"],
+      "syllabus": ["0620: 9.1", "0620: 9.4", "9701: 9.2", "9701: 10.1"],
+      "sure": true,
+      "note": "With cold water only a few bubbles after a long time."
+    },
+    {
+      "a": "aluminium",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["0620: 9.1", "0620: 9.4"],
+      "sure": false,
+      "note": "Nothing because of the oxide layer. Without the layer it would react."
+    },
+    {
+      "a": "zinc",
+      "b": "water",
+      "result": "reacts",
+      "needs": ["steam", "strong heat"],
+      "syllabus": ["0620: 9.1"],
+      "sure": true,
+      "note": "Nothing with cold water."
+    },
+    {
+      "a": "iron",
+      "b": "water",
+      "result": "reacts",
+      "needs": ["steam", "strong heat"],
+      "syllabus": ["0620: 9.1", "0620: 9.5"],
+      "sure": true,
+      "note": "Cold water and air together make rust in days."
+    },
+    {
+      "a": "copper",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["0620: 9.1"],
+      "sure": true,
+      "note": "Not with steam either."
+    },
+    {
+      "a": "silver",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["0620: 9.1"],
+      "sure": true,
+      "note": "Not with steam either."
+    },
+    {
+      "a": "gold",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["0620: 9.1"],
+      "sure": true,
+      "note": "Not with steam either."
+    },
+    {
+      "a": "potassium",
+      "b": "oxygen",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["flame"],
+      "syllabus": ["0620: 9.1"],
+      "sure": true
+    },
+    {
+      "a": "sodium",
+      "b": "oxygen",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["flame"],
+      "syllabus": ["0620: 9.1", "9701: 9.2"],
+      "sure": true
+    },
+    {
+      "a": "lithium",
+      "b": "oxygen",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["flame"],
+      "syllabus": ["0620: 9.1"],
+      "sure": true
+    },
+    {
+      "a": "calcium",
+      "b": "oxygen",
+      "result": "reacts",
+      "needs": ["strong heat"],
+      "signs": ["flame"],
+      "syllabus": ["0620: 9.1", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "magnesium",
+      "b": "oxygen",
+      "result": "reacts",
+      "needs": ["flame"],
+      "signs": ["flame", "residue"],
+      "colour": "white",
+      "syllabus": ["0620: 9.1", "9701: 9.2", "9701: 10.1"],
+      "sure": true,
+      "note": "White is the colour of the ash and of the light."
+    },
+    {
+      "a": "aluminium",
+      "b": "oxygen",
+      "result": "reacts",
+      "needs": ["strong heat"],
+      "syllabus": ["0620: 9.1", "9701: 9.2"],
+      "sure": false,
+      "note": "Powder burns with a white light when very hot; foil only gets a thin layer."
+    },
+    {
+      "a": "zinc",
+      "b": "oxygen",
+      "result": "reacts",
+      "needs": ["strong heat"],
+      "syllabus": ["0620: 9.1"],
+      "sure": true
+    },
+    {
+      "a": "iron",
+      "b": "oxygen",
+      "result": "reacts",
+      "needs": ["strong heat"],
+      "signs": ["glow"],
+      "syllabus": ["0620: 9.1"],
+      "sure": true,
+      "note": "Wool or powder glows and throws sparks."
+    },
+    {
+      "a": "copper",
+      "b": "oxygen",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["coating"],
+      "colour": "black",
+      "syllabus": ["0620: 9.1"],
+      "sure": true,
+      "note": "Does not burn."
+    },
+    {
+      "a": "silver",
+      "b": "oxygen",
+      "result": "nothing",
+      "syllabus": ["0620: 9.1", "0620: 9.4"],
+      "sure": true,
+      "note": "Not when heated either."
+    },
+    {
+      "a": "gold",
+      "b": "oxygen",
+      "result": "nothing",
+      "syllabus": ["0620: 9.1", "0620: 9.4"],
+      "sure": true,
+      "note": "Not when heated either."
+    },
+    {
+      "a": "carbon",
+      "b": "oxygen",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["glow"],
+      "syllabus": ["0620: 9.6", "0620: 10.3", "0620: 12.5"],
+      "sure": true,
+      "note": "Glowing charcoal or a glowing splint flares up."
+    },
+    {
+      "a": "sulfur",
+      "b": "oxygen",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["flame", "smell"],
+      "syllabus": ["0620: 6.3", "9701: 9.2"],
+      "sure": true,
+      "note": "Blue flame."
+    },
+    {
+      "a": "hydrogen",
+      "b": "oxygen",
+      "result": "reacts",
+      "needs": ["flame"],
+      "signs": ["sound"],
+      "syllabus": ["0620: 4.2", "0620: 12.5"],
+      "sure": true
+    },
+    {
+      "a": "nitrogen",
+      "b": "oxygen",
+      "result": "reacts",
+      "needs": ["strong heat"],
+      "syllabus": ["0620: 10.3", "9701: 12.1"],
+      "sure": true,
+      "note": "In engines and in lightning, not in a school flame."
+    },
+    {
+      "a": "sulfur-dioxide",
+      "b": "oxygen",
+      "result": "reacts",
+      "needs": ["heat", "catalyst"],
+      "syllabus": ["0620: 6.3", "9701: 7.1"],
+      "sure": true,
+      "note": "Reversible."
+    },
+    {
+      "a": "potassium",
+      "b": "air",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 8.2", "0620: 9.1"],
+      "sure": true,
+      "note": "The shiny cut surface goes dull. Burns when heated."
+    },
+    {
+      "a": "sodium",
+      "b": "air",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 8.2", "0620: 9.1"],
+      "sure": true,
+      "note": "The shiny cut surface goes dull. Burns when heated."
+    },
+    {
+      "a": "lithium",
+      "b": "air",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 8.2", "0620: 9.1"],
+      "sure": true,
+      "note": "The shiny cut surface goes dull. Burns when heated."
+    },
+    {
+      "a": "calcium",
+      "b": "air",
+      "result": "reacts",
+      "needs": ["strong heat"],
+      "signs": ["flame"],
+      "syllabus": ["0620: 9.1", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "magnesium",
+      "b": "air",
+      "result": "reacts",
+      "needs": ["flame"],
+      "signs": ["flame", "residue"],
+      "colour": "white",
+      "syllabus": ["0620: 9.1", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "iron",
+      "b": "air",
+      "result": "reacts",
+      "needs": ["strong heat"],
+      "signs": ["glow"],
+      "syllabus": ["0620: 9.1", "0620: 9.5"],
+      "sure": true,
+      "note": "Rusts without heat only if water is there too."
+    },
+    {
+      "a": "copper",
+      "b": "air",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["coating"],
+      "colour": "black",
+      "syllabus": ["0620: 9.1"],
+      "sure": true
+    },
+    {
+      "a": "aluminium",
+      "b": "air",
+      "result": "nothing",
+      "syllabus": ["0620: 9.2", "0620: 9.4"],
+      "sure": false,
+      "note": "Nothing visible, but a thin oxide layer forms at once."
+    },
+    {
+      "a": "gold",
+      "b": "air",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4", "0620: 9.5"],
+      "sure": true
+    },
+    {
+      "a": "carbon",
+      "b": "air",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["glow"],
+      "syllabus": ["0620: 9.6", "0620: 10.3"],
+      "sure": true
+    },
+    {
+      "a": "sulfur",
+      "b": "air",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["flame", "smell"],
+      "syllabus": ["0620: 6.3"],
+      "sure": true,
+      "note": "Blue flame."
+    },
+    {
+      "a": "hydrogen",
+      "b": "air",
+      "result": "reacts",
+      "needs": ["flame"],
+      "signs": ["sound"],
+      "syllabus": ["0620: 4.2", "0620: 12.5"],
+      "sure": true
+    },
+    {
+      "a": "sulfur-dioxide",
+      "b": "air",
+      "result": "reacts",
+      "needs": ["heat", "catalyst"],
+      "syllabus": ["0620: 6.3"],
+      "sure": true,
+      "note": "Reversible."
+    },
+    {
+      "a": "hydrochloric-acid",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["warmer"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2", "0620: 12.2"],
+      "sure": true,
+      "note": "Nothing else to see without an indicator."
+    },
+    {
+      "a": "hydrochloric-acid",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "signs": ["warmer"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2", "0620: 12.2"],
+      "sure": true,
+      "note": "Nothing else to see without an indicator."
+    },
+    {
+      "a": "hydrochloric-acid",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2"],
+      "sure": true,
+      "note": "Nothing to see without an indicator."
+    },
+    {
+      "a": "hydrochloric-acid",
+      "b": "calcium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2", "9701: 10.1"],
+      "sure": true,
+      "note": "Limewater stays clear. Solid lime dissolves."
+    },
+    {
+      "a": "hydrochloric-acid",
+      "b": "magnesium-hydroxide",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2", "9701: 10.1", "9701: 9.2"],
+      "sure": true
+    },
+    {
+      "a": "hydrochloric-acid",
+      "b": "barium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "sulfuric-acid",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["warmer"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2", "0620: 12.2"],
+      "sure": true,
+      "note": "Nothing else to see without an indicator."
+    },
+    {
+      "a": "sulfuric-acid",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "signs": ["warmer"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2", "0620: 12.2"],
+      "sure": true,
+      "note": "Nothing else to see without an indicator."
+    },
+    {
+      "a": "sulfuric-acid",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2"],
+      "sure": true,
+      "note": "Nothing to see without an indicator."
+    },
+    {
+      "a": "sulfuric-acid",
+      "b": "calcium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2", "9701: 10.1"],
+      "sure": true,
+      "note": "Limewater stays clear or nearly clear. Solid lime turns into calcium sulfate."
+    },
+    {
+      "a": "sulfuric-acid",
+      "b": "magnesium-hydroxide",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2", "9701: 10.1", "9701: 9.2"],
+      "sure": true
+    },
+    {
+      "a": "sulfuric-acid",
+      "b": "barium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "nitric-acid",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["warmer"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2", "0620: 12.2"],
+      "sure": true,
+      "note": "Nothing else to see without an indicator."
+    },
+    {
+      "a": "nitric-acid",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "signs": ["warmer"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2", "0620: 12.2"],
+      "sure": true,
+      "note": "Nothing else to see without an indicator."
+    },
+    {
+      "a": "nitric-acid",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2"],
+      "sure": true,
+      "note": "Nothing to see without an indicator."
+    },
+    {
+      "a": "nitric-acid",
+      "b": "calcium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2"],
+      "sure": true,
+      "note": "Limewater stays clear. Solid lime dissolves."
+    },
+    {
+      "a": "nitric-acid",
+      "b": "magnesium-hydroxide",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "nitric-acid",
+      "b": "barium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "ethanoic-acid",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["warmer"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "9701: 7.2", "0620: 12.2"],
+      "sure": true,
+      "note": "Nothing else to see without an indicator."
+    },
+    {
+      "a": "ethanoic-acid",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "signs": ["warmer"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "9701: 7.2", "0620: 12.2"],
+      "sure": true,
+      "note": "Nothing else to see without an indicator."
+    },
+    {
+      "a": "ethanoic-acid",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1", "0620: 11.7", "9701: 7.2"],
+      "sure": true,
+      "note": "Nothing to see without an indicator."
+    },
+    {
+      "a": "ethanoic-acid",
+      "b": "calcium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1", "0620: 11.7", "9701: 7.2"],
+      "sure": true,
+      "note": "Limewater stays clear. Solid lime dissolves."
+    },
+    {
+      "a": "ethanoic-acid",
+      "b": "magnesium-hydroxide",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "ethanoic-acid",
+      "b": "barium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1", "0620: 11.7", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "phosphoric-acid",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "The salt depends on the amounts."
+    },
+    {
+      "a": "phosphoric-acid",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "The salt depends on the amounts."
+    },
+    {
+      "a": "phosphoric-acid",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1", "0620: 10.2"],
+      "sure": true,
+      "note": "The salt depends on the amounts."
+    },
+    {
+      "a": "citric-acid",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "ammonia",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "syllabus": ["9701: 12.1"],
+      "sure": true,
+      "note": "The gas dissolves and is neutralised."
+    },
+    {
+      "a": "ammonia",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "syllabus": ["9701: 12.1", "0620: 10.2"],
+      "sure": true,
+      "note": "The gas dissolves and is neutralised."
+    },
+    {
+      "a": "ammonia",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "syllabus": ["9701: 12.1", "0620: 10.2"],
+      "sure": true,
+      "note": "The gas dissolves and is neutralised."
+    },
+    {
+      "a": "magnesium-oxide",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 9.2", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "calcium-oxide",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["warmer"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "0620: 7.2", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "zinc-oxide",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "0620: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "copper-oxide",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["dissolves", "colour"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "0620: 7.2"],
+      "sure": true,
+      "note": "Green or blue-green solution. Usually warmed, because slow in the cold."
+    },
+    {
+      "a": "magnesium-oxide",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 9.2", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "calcium-oxide",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["warmer"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "0620: 7.2", "9701: 10.1"],
+      "sure": true,
+      "note": "White calcium sulfate stays."
+    },
+    {
+      "a": "zinc-oxide",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "0620: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "copper-oxide",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["dissolves", "colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 7.1", "0620: 7.3", "0620: 7.2"],
+      "sure": true,
+      "note": "Usually warmed, because slow in the cold."
+    },
+    {
+      "a": "magnesium-oxide",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "calcium-oxide",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["warmer"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "0620: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "zinc-oxide",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 7.3", "0620: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "copper-oxide",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["dissolves", "colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 7.1", "0620: 7.3", "0620: 7.2"],
+      "sure": true,
+      "note": "Usually warmed, because slow in the cold."
+    },
+    {
+      "a": "magnesium-oxide",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 11.7"],
+      "sure": true
+    },
+    {
+      "a": "calcium-oxide",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["warmer"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "0620: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "zinc-oxide",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "0620: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "copper-oxide",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "0620: 7.2"],
+      "sure": false,
+      "note": "Reacts, but teachers warm it; in the cold it takes very long."
+    },
+    {
+      "a": "iron-iii-oxide",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "needs": ["heat"],
+      "syllabus": ["0620: 7.1", "0620: 7.3"],
+      "sure": false,
+      "note": "Dissolves only slowly in hot, fairly strong acid; often nothing is seen."
+    },
+    {
+      "a": "aluminium-oxide",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "needs": ["heat"],
+      "syllabus": ["0620: 7.2", "9701: 9.2"],
+      "sure": false,
+      "note": "The syllabus expects it, but strongly heated oxide hardly dissolves."
+    },
+    {
+      "a": "iron-iii-oxide",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "needs": ["heat"],
+      "syllabus": ["0620: 7.1", "0620: 7.3"],
+      "sure": false,
+      "note": "Dissolves only slowly in hot, fairly strong acid; often nothing is seen."
+    },
+    {
+      "a": "aluminium-oxide",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "needs": ["heat"],
+      "syllabus": ["0620: 7.2", "9701: 9.2"],
+      "sure": false,
+      "note": "The syllabus expects it, but strongly heated oxide hardly dissolves."
+    },
+    {
+      "a": "lead-oxide",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 7.3"],
+      "sure": true,
+      "note": "Better when warm."
+    },
+    {
+      "a": "lead-oxide",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1"],
+      "sure": false,
+      "note": "The chloride hardly dissolves in the cold, so the reaction soon stops."
+    },
+    {
+      "a": "lead-oxide",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1"],
+      "sure": false,
+      "note": "The sulfate does not dissolve and covers the oxide."
+    },
+    {
+      "a": "silicon-dioxide",
+      "b": "hydrochloric-acid",
+      "result": "nothing",
+      "syllabus": ["0620: 7.2"],
+      "sure": true,
+      "note": "Acidic oxide."
+    },
+    {
+      "a": "aluminium-oxide",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "needs": ["hot and concentrated"],
+      "syllabus": ["0620: 7.2", "9701: 9.2"],
+      "sure": false,
+      "note": "Amphoteric, but strongly heated oxide hardly dissolves; needs hot, strong alkali."
+    },
+    {
+      "a": "zinc-oxide",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "needs": ["concentrated"],
+      "signs": ["dissolves"],
+      "syllabus": ["0620: 7.2"],
+      "sure": false,
+      "note": "Amphoteric for certain, but at 1 mol/L only very little dissolves; strong alkali is needed."
+    },
+    {
+      "a": "magnesium-oxide",
+      "b": "sodium-hydroxide",
+      "result": "nothing",
+      "syllabus": ["0620: 7.2", "9701: 9.2"],
+      "sure": true,
+      "note": "Only basic."
+    },
+    {
+      "a": "copper-oxide",
+      "b": "sodium-hydroxide",
+      "result": "nothing",
+      "syllabus": ["0620: 7.2"],
+      "sure": true,
+      "note": "Only basic."
+    },
+    {
+      "a": "iron-iii-oxide",
+      "b": "sodium-hydroxide",
+      "result": "nothing",
+      "syllabus": ["0620: 7.2"],
+      "sure": true,
+      "note": "Counts as only basic in school."
+    },
+    {
+      "a": "magnesium-hydroxide",
+      "b": "sodium-hydroxide",
+      "result": "nothing",
+      "syllabus": ["9701: 9.2"],
+      "sure": true,
+      "note": "Only basic."
+    },
+    {
+      "a": "carbon-dioxide",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["0620: 7.2"],
+      "sure": true,
+      "note": "The gas is absorbed, nothing else to see."
+    },
+    {
+      "a": "carbon-dioxide",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["0620: 7.2"],
+      "sure": true,
+      "note": "The gas is absorbed, nothing else to see."
+    },
+    {
+      "a": "carbon-dioxide",
+      "b": "calcium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.2", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Limewater. Much more gas makes it clear again."
+    },
+    {
+      "a": "carbon-dioxide",
+      "b": "barium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "sulfur-dioxide",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["0620: 7.2", "9701: 9.2"],
+      "sure": true,
+      "note": "The gas is absorbed, nothing else to see."
+    },
+    {
+      "a": "sulfur-dioxide",
+      "b": "calcium-oxide",
+      "result": "reacts",
+      "syllabus": ["0620: 10.3"],
+      "sure": false,
+      "note": "Used to clean waste gas, hot or wet. Dry and cold it is slow."
+    },
+    {
+      "a": "silicon-dioxide",
+      "b": "calcium-oxide",
+      "result": "reacts",
+      "needs": ["strong heat"],
+      "syllabus": ["0620: 9.6"],
+      "sure": true,
+      "note": "Slag in the blast furnace."
+    },
+    {
+      "a": "calcium-oxide",
+      "b": "water",
+      "result": "reacts",
+      "signs": ["warmer"],
+      "syllabus": ["9701: 10.1"],
+      "sure": true,
+      "note": "Lumps swell, crack and steam."
+    },
+    {
+      "a": "magnesium-oxide",
+      "b": "water",
+      "result": "reacts",
+      "syllabus": ["9701: 9.2", "9701: 10.1"],
+      "sure": false,
+      "note": "Reacts slowly and only a little, pH about 9. Many call it insoluble. Depends on how it was made."
+    },
+    {
+      "a": "aluminium-oxide",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["9701: 9.2"],
+      "sure": true
+    },
+    {
+      "a": "silicon-dioxide",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["9701: 9.2"],
+      "sure": true
+    },
+    {
+      "a": "copper-oxide",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "Insoluble base."
+    },
+    {
+      "a": "zinc-oxide",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "Insoluble base."
+    },
+    {
+      "a": "iron-iii-oxide",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "Insoluble base."
+    },
+    {
+      "a": "magnesium-hydroxide",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["9701: 10.1"],
+      "sure": false,
+      "note": "Hardly dissolves, yet the water becomes slightly alkaline."
+    },
+    {
+      "a": "calcium-hydroxide",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3", "9701: 10.1"],
+      "sure": false,
+      "note": "Only dissolves a little; no new substance."
+    },
+    {
+      "a": "barium-hydroxide",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["9701: 10.1"],
+      "sure": false,
+      "note": "Only dissolves; no new substance."
+    },
+    {
+      "a": "calcium-carbonate",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-carbonate",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "copper-carbonate",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "zinc-carbonate",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "calcium-carbonate",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-carbonate",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "copper-carbonate",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves", "colour"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Green to blue-green solution."
+    },
+    {
+      "a": "zinc-carbonate",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "sodium-carbonate",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "potassium-carbonate",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "sodium-hydrogencarbonate",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "calcium-carbonate",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5", "9701: 10.1"],
+      "sure": false,
+      "note": "Lumps stop after a short time because calcium sulfate covers them; powder goes on."
+    },
+    {
+      "a": "magnesium-carbonate",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5", "9701: 10.1"],
+      "sure": true
+    },
+    {
+      "a": "copper-carbonate",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves", "colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "zinc-carbonate",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "sodium-carbonate",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "potassium-carbonate",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "sodium-hydrogencarbonate",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "calcium-carbonate",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-carbonate",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "copper-carbonate",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves", "colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "zinc-carbonate",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "sodium-carbonate",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "potassium-carbonate",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "sodium-hydrogencarbonate",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "calcium-carbonate",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-carbonate",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "copper-carbonate",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves", "colour"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Green to blue-green solution."
+    },
+    {
+      "a": "zinc-carbonate",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "dissolves"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "sodium-carbonate",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "potassium-carbonate",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "sodium-hydrogencarbonate",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1", "0620: 11.7", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "calcium-carbonate",
+      "b": "citric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "sodium-carbonate",
+      "b": "citric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "sodium-hydrogencarbonate",
+      "b": "citric-acid",
+      "result": "reacts",
+      "signs": ["bubbles", "colder"],
+      "syllabus": ["0620: 5.1", "0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "sodium-carbonate",
+      "b": "phosphoric-acid",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "sodium-hydrogencarbonate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["9701: 25.1"],
+      "sure": true,
+      "note": "Nothing to see."
+    },
+    {
+      "a": "ammonium-chloride",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["smell"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5", "9701: 12.1"],
+      "sure": true
+    },
+    {
+      "a": "ammonium-chloride",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["smell"],
+      "syllabus": ["0620: 7.1", "9701: 12.1"],
+      "sure": true
+    },
+    {
+      "a": "ammonium-chloride",
+      "b": "calcium-hydroxide",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["smell"],
+      "syllabus": ["0620: 7.1", "9701: 12.1"],
+      "sure": true
+    },
+    {
+      "a": "ammonium-chloride",
+      "b": "ammonia-solution",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5", "9701: 25.1"],
+      "sure": true,
+      "note": "Makes a buffer; nothing to see."
+    },
+    {
+      "a": "ammonium-sulfate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["smell"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5", "9701: 12.1"],
+      "sure": true
+    },
+    {
+      "a": "ammonium-sulfate",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["smell"],
+      "syllabus": ["0620: 7.1", "9701: 12.1"],
+      "sure": true
+    },
+    {
+      "a": "ammonium-sulfate",
+      "b": "calcium-hydroxide",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["smell"],
+      "syllabus": ["0620: 7.1", "9701: 12.1"],
+      "sure": true
+    },
+    {
+      "a": "ammonium-sulfate",
+      "b": "ammonia-solution",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "Makes a buffer; nothing to see."
+    },
+    {
+      "a": "ammonium-nitrate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["smell"],
+      "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 5", "9701: 12.1"],
+      "sure": true
+    },
+    {
+      "a": "ammonium-nitrate",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["smell"],
+      "syllabus": ["0620: 7.1", "9701: 12.1"],
+      "sure": true
+    },
+    {
+      "a": "ammonium-nitrate",
+      "b": "calcium-hydroxide",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["smell"],
+      "syllabus": ["0620: 7.1", "9701: 12.1"],
+      "sure": true
+    },
+    {
+      "a": "ammonium-nitrate",
+      "b": "ammonia-solution",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "Makes a buffer; nothing to see."
+    },
+    {
+      "a": "ammonium-chloride",
+      "b": "calcium-oxide",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["smell"],
+      "syllabus": ["0620: 7.1", "9701: 12.1"],
+      "sure": true
+    },
+    {
+      "a": "ammonium-chloride",
+      "b": "barium-hydroxide",
+      "result": "reacts",
+      "signs": ["colder", "smell"],
+      "syllabus": ["0620: 5.1", "0620: 7.1"],
+      "sure": false,
+      "note": "The solids react at once and get very cold; dilute solutions must be warmed."
+    },
+    {
+      "a": "aluminium-chloride",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 9.2"],
+      "sure": true,
+      "note": "Dissolves in excess."
+    },
+    {
+      "a": "aluminium-chloride",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Stays in excess."
+    },
+    {
+      "a": "aluminium-sulfate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 9.2"],
+      "sure": true,
+      "note": "Dissolves in excess."
+    },
+    {
+      "a": "aluminium-sulfate",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Stays in excess."
+    },
+    {
+      "a": "barium-chloride",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["9701: 5"],
+      "sure": false,
+      "note": "Faint white at most; clear if the solutions are dilute and free of carbonate."
+    },
+    {
+      "a": "barium-chloride",
+      "b": "ammonia-solution",
+      "result": "nothing",
+      "syllabus": ["9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["9701: 5"],
+      "sure": false,
+      "note": "Faint white at most; clear if the solutions are dilute and free of carbonate."
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "ammonia-solution",
+      "result": "nothing",
+      "syllabus": ["9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "calcium-chloride",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Stays in excess. Fails if very dilute."
+    },
+    {
+      "a": "calcium-chloride",
+      "b": "ammonia-solution",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": false,
+      "note": "Clear, or a very slight white cloud with strong solutions."
+    },
+    {
+      "a": "calcium-nitrate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Stays in excess. Fails if very dilute."
+    },
+    {
+      "a": "calcium-nitrate",
+      "b": "ammonia-solution",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": false,
+      "note": "Clear, or a very slight white cloud with strong solutions."
+    },
+    {
+      "a": "copper-chloride",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "pale blue",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 28.2"],
+      "sure": true,
+      "note": "Stays in excess."
+    },
+    {
+      "a": "copper-chloride",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "pale blue",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 28.2"],
+      "sure": true,
+      "note": "Dissolves in excess to a deep blue solution."
+    },
+    {
+      "a": "copper-chloride",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "needs": ["concentrated"],
+      "signs": ["colour"],
+      "syllabus": ["9701: 28.2", "9701: 28.3"],
+      "sure": true,
+      "note": "Yellow to yellow-green solution."
+    },
+    {
+      "a": "copper-sulfate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "pale blue",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 28.2"],
+      "sure": true,
+      "note": "Stays in excess."
+    },
+    {
+      "a": "copper-sulfate",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "pale blue",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 28.2"],
+      "sure": true,
+      "note": "Dissolves in excess to a deep blue solution."
+    },
+    {
+      "a": "copper-sulfate",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "needs": ["concentrated"],
+      "signs": ["colour"],
+      "syllabus": ["9701: 28.2", "9701: 28.3"],
+      "sure": true,
+      "note": "Yellow to yellow-green solution."
+    },
+    {
+      "a": "copper-nitrate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "pale blue",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 28.2"],
+      "sure": true,
+      "note": "Stays in excess."
+    },
+    {
+      "a": "copper-nitrate",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "pale blue",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 28.2"],
+      "sure": true,
+      "note": "Dissolves in excess to a deep blue solution."
+    },
+    {
+      "a": "copper-nitrate",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "needs": ["concentrated"],
+      "signs": ["colour"],
+      "syllabus": ["9701: 28.2", "9701: 28.3"],
+      "sure": true,
+      "note": "Yellow to yellow-green solution."
+    },
+    {
+      "a": "iron-ii-chloride",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "green",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Turns brown at the surface in air."
+    },
+    {
+      "a": "iron-ii-chloride",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "green",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Turns brown at the surface in air."
+    },
+    {
+      "a": "iron-ii-sulfate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "green",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Turns brown at the surface in air."
+    },
+    {
+      "a": "iron-ii-sulfate",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "green",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Turns brown at the surface in air."
+    },
+    {
+      "a": "ammonium-iron-ii-sulfate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "green",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Turns brown at the surface in air."
+    },
+    {
+      "a": "ammonium-iron-ii-sulfate",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "green",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Turns brown at the surface in air."
+    },
+    {
+      "a": "iron-iii-chloride",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "red-brown",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Stays in excess."
+    },
+    {
+      "a": "iron-iii-chloride",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "red-brown",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Stays in excess."
+    },
+    {
+      "a": "iron-iii-nitrate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "red-brown",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Stays in excess."
+    },
+    {
+      "a": "iron-iii-nitrate",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "red-brown",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Stays in excess."
+    },
+    {
+      "a": "magnesium-chloride",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": true,
+      "note": "Stays in excess."
+    },
+    {
+      "a": "magnesium-chloride",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": true,
+      "note": "Stays in excess. Fails if ammonium salts are there."
+    },
+    {
+      "a": "magnesium-sulfate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": true,
+      "note": "Stays in excess."
+    },
+    {
+      "a": "magnesium-sulfate",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": true,
+      "note": "Stays in excess. Fails if ammonium salts are there."
+    },
+    {
+      "a": "magnesium-nitrate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": true,
+      "note": "Stays in excess."
+    },
+    {
+      "a": "magnesium-nitrate",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": true,
+      "note": "Stays in excess. Fails if ammonium salts are there."
+    },
+    {
+      "a": "manganese-sulfate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": true,
+      "note": "Off-white, quickly brown in air."
+    },
+    {
+      "a": "manganese-sulfate",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": true,
+      "note": "Off-white, quickly brown in air."
+    },
+    {
+      "a": "zinc-chloride",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Dissolves in excess."
+    },
+    {
+      "a": "zinc-chloride",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Dissolves in excess."
+    },
+    {
+      "a": "zinc-sulfate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Dissolves in excess."
+    },
+    {
+      "a": "zinc-sulfate",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Dissolves in excess."
+    },
+    {
+      "a": "zinc-nitrate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Dissolves in excess."
+    },
+    {
+      "a": "zinc-nitrate",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Dissolves in excess."
+    },
+    {
+      "a": "nickel-sulfate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "Green to pale green."
+    },
+    {
+      "a": "nickel-sulfate",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 7.3"],
+      "sure": false,
+      "note": "Pale green at first or straight to a blue solution, depending on the amount."
+    },
+    {
+      "a": "cobalt-chloride",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3", "9701: 28.2", "9701: 28.3"],
+      "sure": true,
+      "note": "Blue at first, later pink, brown in air."
+    },
+    {
+      "a": "cobalt-chloride",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3", "9701: 28.2", "9701: 28.3"],
+      "sure": true,
+      "note": "Blue at first; dissolves in excess to a yellow-brown solution."
+    },
+    {
+      "a": "cobalt-chloride",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "needs": ["concentrated"],
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["9701: 28.2", "9701: 28.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "Dissolves in excess."
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "Stays in excess."
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "brown",
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "The oxide, because the hydroxide falls apart."
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "brown",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": false,
+      "note": "Brown with very little ammonia, but clear again with a drop more."
+    },
+    {
+      "a": "sodium-chloride",
+      "b": "sodium-hydroxide",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "potassium-chloride",
+      "b": "sodium-hydroxide",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "sodium-sulfate",
+      "b": "sodium-hydroxide",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "potassium-nitrate",
+      "b": "sodium-hydroxide",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "sodium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "potassium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "lithium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "ammonium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "calcium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "barium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "magnesium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "copper-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "zinc-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "iron-ii-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "iron-iii-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "cobalt-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "aluminium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "sodium-bromide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "cream",
+      "syllabus": ["0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "potassium-bromide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "cream",
+      "syllabus": ["0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "potassium-iodide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "yellow",
+      "syllabus": ["0620: 12.5", "9701: 5", "9701: 11.3"],
+      "sure": true,
+      "note": "Pale yellow in the A Level notes."
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "nitric-acid",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "nitric-acid",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "With dilute acid."
+    },
+    {
+      "a": "barium-chloride",
+      "b": "hydrochloric-acid",
+      "result": "nothing",
+      "syllabus": ["9701: 5"],
+      "sure": true,
+      "note": "With dilute acid."
+    },
+    {
+      "a": "barium-chloride",
+      "b": "nitric-acid",
+      "result": "nothing",
+      "syllabus": ["9701: 5"],
+      "sure": true,
+      "note": "With dilute acid."
+    },
+    {
+      "a": "nitric-acid",
+      "b": "sodium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "First step of the tests."
+    },
+    {
+      "a": "nitric-acid",
+      "b": "potassium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "First step of the tests."
+    },
+    {
+      "a": "nitric-acid",
+      "b": "sodium-bromide",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "First step of the tests."
+    },
+    {
+      "a": "nitric-acid",
+      "b": "potassium-bromide",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "First step of the tests."
+    },
+    {
+      "a": "nitric-acid",
+      "b": "sodium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "First step of the tests."
+    },
+    {
+      "a": "nitric-acid",
+      "b": "potassium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "First step of the tests."
+    },
+    {
+      "a": "nitric-acid",
+      "b": "potassium-iodide",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": false,
+      "note": "First step of the test. Stronger or old acid slowly turns iodide brown."
+    },
+    {
+      "a": "barium-chloride",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "sodium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "potassium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "ammonium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "magnesium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "copper-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "zinc-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "iron-ii-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "nickel-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "manganese-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "aluminium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "ammonium-iron-ii-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "sodium-sulfite",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["9701: 5"],
+      "sure": true,
+      "note": "Dissolves in strong acid, unlike the sulfate."
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "sodium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "potassium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "ammonium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "magnesium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "copper-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "zinc-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "iron-ii-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "nickel-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "manganese-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "aluminium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "ammonium-iron-ii-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "0620: 12.5", "9701: 5"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "sodium-sulfite",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["9701: 5"],
+      "sure": true,
+      "note": "Dissolves in strong acid, unlike the sulfate."
+    },
+    {
+      "a": "barium-hydroxide",
+      "b": "sodium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "barium-hydroxide",
+      "b": "magnesium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "calcium-chloride",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": false,
+      "note": "White with strong solutions; clear at about 0.1 mol/L."
+    },
+    {
+      "a": "calcium-chloride",
+      "b": "sodium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": false,
+      "note": "White with strong solutions; clear at about 0.1 mol/L."
+    },
+    {
+      "a": "calcium-chloride",
+      "b": "potassium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": false,
+      "note": "White with strong solutions; clear at about 0.1 mol/L."
+    },
+    {
+      "a": "calcium-chloride",
+      "b": "ammonium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": false,
+      "note": "White with strong solutions; clear at about 0.1 mol/L."
+    },
+    {
+      "a": "calcium-chloride",
+      "b": "magnesium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": false,
+      "note": "White with strong solutions; clear at about 0.1 mol/L."
+    },
+    {
+      "a": "calcium-nitrate",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": false,
+      "note": "White with strong solutions; clear at about 0.1 mol/L."
+    },
+    {
+      "a": "calcium-nitrate",
+      "b": "sodium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": false,
+      "note": "White with strong solutions; clear at about 0.1 mol/L."
+    },
+    {
+      "a": "calcium-nitrate",
+      "b": "potassium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": false,
+      "note": "White with strong solutions; clear at about 0.1 mol/L."
+    },
+    {
+      "a": "calcium-nitrate",
+      "b": "ammonium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": false,
+      "note": "White with strong solutions; clear at about 0.1 mol/L."
+    },
+    {
+      "a": "calcium-nitrate",
+      "b": "magnesium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3", "9701: 5"],
+      "sure": false,
+      "note": "White with strong solutions; clear at about 0.1 mol/L."
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "sodium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "potassium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "lithium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "ammonium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "calcium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "barium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "magnesium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "copper-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "zinc-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "iron-ii-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "iron-iii-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "cobalt-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "aluminium-chloride",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "sodium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "potassium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "ammonium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "magnesium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "copper-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "zinc-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "iron-ii-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "nickel-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "manganese-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "aluminium-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "ammonium-iron-ii-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "potassium-iodide",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "yellow",
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "Not in the rules, but the usual school example."
+    },
+    {
+      "a": "calcium-chloride",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "calcium-nitrate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-chloride",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-sulfate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-nitrate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "zinc-chloride",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "zinc-sulfate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "zinc-nitrate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "copper-chloride",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "Blue to green."
+    },
+    {
+      "a": "copper-sulfate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "Blue to green."
+    },
+    {
+      "a": "copper-nitrate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "Blue to green."
+    },
+    {
+      "a": "iron-ii-chloride",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "White to green, turns brown in air."
+    },
+    {
+      "a": "iron-ii-sulfate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "White to green, turns brown in air."
+    },
+    {
+      "a": "ammonium-iron-ii-sulfate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "White to green, turns brown in air."
+    },
+    {
+      "a": "iron-iii-chloride",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "red-brown",
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "The hydroxide, with carbon dioxide."
+    },
+    {
+      "a": "iron-iii-nitrate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "red-brown",
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "The hydroxide, with carbon dioxide."
+    },
+    {
+      "a": "aluminium-chloride",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "The hydroxide, with carbon dioxide."
+    },
+    {
+      "a": "aluminium-sulfate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "The hydroxide, with carbon dioxide."
+    },
+    {
+      "a": "manganese-sulfate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "White to pale brown."
+    },
+    {
+      "a": "nickel-sulfate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "Pale green."
+    },
+    {
+      "a": "cobalt-chloride",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "Pink to violet."
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "White to pale yellow."
+    },
+    {
+      "a": "calcium-chloride",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "calcium-nitrate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-chloride",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-sulfate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-nitrate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "zinc-chloride",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "zinc-sulfate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "zinc-nitrate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "copper-chloride",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "Blue to green."
+    },
+    {
+      "a": "copper-sulfate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "Blue to green."
+    },
+    {
+      "a": "copper-nitrate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "Blue to green."
+    },
+    {
+      "a": "iron-ii-chloride",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "White to green, turns brown in air."
+    },
+    {
+      "a": "iron-ii-sulfate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "White to green, turns brown in air."
+    },
+    {
+      "a": "ammonium-iron-ii-sulfate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "White to green, turns brown in air."
+    },
+    {
+      "a": "iron-iii-chloride",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "red-brown",
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "The hydroxide, with carbon dioxide."
+    },
+    {
+      "a": "iron-iii-nitrate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "red-brown",
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "The hydroxide, with carbon dioxide."
+    },
+    {
+      "a": "aluminium-chloride",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "The hydroxide, with carbon dioxide."
+    },
+    {
+      "a": "aluminium-sulfate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "The hydroxide, with carbon dioxide."
+    },
+    {
+      "a": "manganese-sulfate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "White to pale brown."
+    },
+    {
+      "a": "nickel-sulfate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "Pale green."
+    },
+    {
+      "a": "cobalt-chloride",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "Pink to violet."
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "potassium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "syllabus": ["0620: 7.3"],
+      "sure": true,
+      "note": "White to pale yellow."
+    },
+    {
+      "a": "calcium-hydroxide",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "barium-hydroxide",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "white",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "sodium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": false,
+      "note": "Soluble by the rule, but silver sulfate can appear with solutions near 1 mol/L."
+    },
+    {
+      "a": "sodium-chloride",
+      "b": "potassium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "sodium-chloride",
+      "b": "potassium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "sodium-chloride",
+      "b": "ammonium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "sodium-chloride",
+      "b": "potassium-bromide",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "sodium-chloride",
+      "b": "potassium-iodide",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "sodium-chloride",
+      "b": "sodium-carbonate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "potassium-chloride",
+      "b": "sodium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "potassium-chloride",
+      "b": "sodium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "potassium-chloride",
+      "b": "ammonium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "ammonium-chloride",
+      "b": "sodium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "ammonium-chloride",
+      "b": "potassium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "sodium-sulfate",
+      "b": "potassium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "sodium-carbonate",
+      "b": "potassium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "potassium-carbonate",
+      "b": "sodium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "ammonium-nitrate",
+      "b": "sodium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "potassium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "sodium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "potassium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "lead-nitrate",
+      "b": "sodium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "silver-nitrate",
+      "b": "copper-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "sodium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "copper-nitrate",
+      "b": "sodium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "zinc-nitrate",
+      "b": "potassium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-nitrate",
+      "b": "calcium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "sodium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "potassium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "barium-nitrate",
+      "b": "magnesium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "sodium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "barium-chloride",
+      "b": "potassium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "calcium-chloride",
+      "b": "sodium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "calcium-chloride",
+      "b": "potassium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "calcium-nitrate",
+      "b": "sodium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "calcium-nitrate",
+      "b": "potassium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-sulfate",
+      "b": "sodium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "zinc-sulfate",
+      "b": "sodium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "iron-ii-sulfate",
+      "b": "sodium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-chloride",
+      "b": "sodium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-chloride",
+      "b": "sodium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-chloride",
+      "b": "potassium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "zinc-chloride",
+      "b": "sodium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "copper-nitrate",
+      "b": "sodium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "copper-sulfate",
+      "b": "potassium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "zinc-nitrate",
+      "b": "sodium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "magnesium-sulfate",
+      "b": "sodium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "aluminium-chloride",
+      "b": "sodium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.3"],
+      "sure": true
+    },
+    {
+      "a": "sodium-sulfite",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["smell"],
+      "syllabus": ["9701: 5"],
+      "sure": false,
+      "note": "Sulfur dioxide forms, but it mostly stays in dilute solution; some see or smell nothing without warming."
+    },
+    {
+      "a": "sodium-sulfite",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["smell"],
+      "syllabus": ["9701: 5"],
+      "sure": false,
+      "note": "Sulfur dioxide forms, but it mostly stays in dilute solution; some see or smell nothing without warming."
+    },
+    {
+      "a": "sodium-thiosulfate",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "pale yellow",
+      "syllabus": ["0620: 6.2", "9701: 5", "9701: 8.1"],
+      "sure": true,
+      "note": "Cloudy after seconds to minutes; smells of sulfur dioxide."
+    },
+    {
+      "a": "sodium-thiosulfate",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "pale yellow",
+      "syllabus": ["0620: 6.2", "9701: 5", "9701: 8.1"],
+      "sure": true,
+      "note": "Cloudy after seconds to minutes; smells of sulfur dioxide."
+    },
+    {
+      "a": "sodium-thiosulfate",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["precipitate"],
+      "colour": "pale yellow",
+      "syllabus": ["0620: 6.2", "9701: 5"],
+      "sure": true,
+      "note": "Cloudy after seconds to minutes; smells of sulfur dioxide."
+    },
+    {
+      "a": "sodium-thiosulfate",
+      "b": "iodine",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "colourless",
+      "syllabus": ["9701: 5"],
+      "sure": true,
+      "note": "The brown iodine solution loses its colour."
+    },
+    {
+      "a": "iodine",
+      "b": "starch",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["9701: 5"],
+      "sure": true,
+      "note": "Blue-black."
+    },
+    {
+      "a": "potassium-iodide",
+      "b": "starch",
+      "result": "nothing",
+      "syllabus": ["9701: 5"],
+      "sure": true,
+      "note": "Only iodine itself gives the colour."
+    },
+    {
+      "a": "iodine",
+      "b": "potassium-iodide",
+      "result": "reacts",
+      "signs": ["dissolves", "colour"],
+      "colour": "brown",
+      "syllabus": ["9701: 5"],
+      "sure": false,
+      "note": "Dissolves to a brown solution; some call that dissolving, not reacting."
+    },
+    {
+      "a": "potassium-manganate-vii",
+      "b": "sulfuric-acid",
+      "result": "nothing",
+      "syllabus": ["0620: 6.4", "0620: 12.5"],
+      "sure": true,
+      "note": "Only gives the acid that the tests need. Dilute acid only."
+    },
+    {
+      "a": "potassium-manganate-vii",
+      "b": "sodium-sulfite",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 6.4", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "With acid purple to colourless; without acid brown."
+    },
+    {
+      "a": "potassium-manganate-vii",
+      "b": "sulfur-dioxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "colourless",
+      "syllabus": ["0620: 6.4", "0620: 12.5"],
+      "sure": true,
+      "note": "Works without extra acid, because the gas is acidic."
+    },
+    {
+      "a": "potassium-manganate-vii",
+      "b": "hydrogen-peroxide",
+      "result": "reacts",
+      "signs": ["bubbles", "colour"],
+      "syllabus": ["0620: 6.4", "9701: 5"],
+      "sure": true,
+      "note": "With acid purple to colourless; without acid brown."
+    },
+    {
+      "a": "potassium-manganate-vii",
+      "b": "iron-ii-sulfate",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 6.4", "9701: 5", "9701: 28.2"],
+      "sure": true,
+      "note": "With acid the purple disappears; without acid a brown solid forms."
+    },
+    {
+      "a": "potassium-manganate-vii",
+      "b": "ammonium-iron-ii-sulfate",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 6.4", "9701: 5", "9701: 28.2"],
+      "sure": true,
+      "note": "With acid the purple disappears; without acid a brown solid forms."
+    },
+    {
+      "a": "potassium-manganate-vii",
+      "b": "iron-ii-chloride",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 6.4", "9701: 5", "9701: 28.2"],
+      "sure": true,
+      "note": "With acid the purple disappears; without acid a brown solid forms."
+    },
+    {
+      "a": "potassium-manganate-vii",
+      "b": "potassium-iodide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "brown",
+      "syllabus": ["0620: 6.4"],
+      "sure": false,
+      "note": "Turns brown quickly with acid; without acid slower and with other products."
+    },
+    {
+      "a": "potassium-iodide",
+      "b": "hydrogen-peroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 6.4", "9701: 5"],
+      "sure": false,
+      "note": "Turns brown with acid. Without acid mainly bubbles and a yellow tint."
+    },
+    {
+      "a": "potassium-iodide",
+      "b": "iron-iii-chloride",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "brown",
+      "syllabus": ["0620: 6.4", "9701: 24.2", "9701: 28.2"],
+      "sure": true
+    },
+    {
+      "a": "potassium-iodide",
+      "b": "iron-iii-nitrate",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "brown",
+      "syllabus": ["0620: 6.4", "9701: 24.2", "9701: 28.2"],
+      "sure": true
+    },
+    {
+      "a": "potassium-iodide",
+      "b": "copper-chloride",
+      "result": "reacts",
+      "signs": ["precipitate", "colour"],
+      "syllabus": ["9701: 28.2"],
+      "sure": true,
+      "note": "Off-white solid in a brown solution."
+    },
+    {
+      "a": "potassium-iodide",
+      "b": "copper-sulfate",
+      "result": "reacts",
+      "signs": ["precipitate", "colour"],
+      "syllabus": ["9701: 28.2"],
+      "sure": true,
+      "note": "Off-white solid in a brown solution."
+    },
+    {
+      "a": "potassium-iodide",
+      "b": "copper-nitrate",
+      "result": "reacts",
+      "signs": ["precipitate", "colour"],
+      "syllabus": ["9701: 28.2"],
+      "sure": true,
+      "note": "Off-white solid in a brown solution."
+    },
+    {
+      "a": "hydrogen-peroxide",
+      "b": "manganese-dioxide",
+      "result": "reacts",
+      "signs": ["bubbles"],
+      "syllabus": ["0620: 6.2", "0620: 8.4", "0620: 12.5"],
+      "sure": true,
+      "note": "The oxide is the catalyst and stays."
+    },
+    {
+      "a": "chlorine",
+      "b": "sodium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true
+    },
+    {
+      "a": "chlorine",
+      "b": "potassium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true
+    },
+    {
+      "a": "chlorine",
+      "b": "sodium-bromide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "orange",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true
+    },
+    {
+      "a": "chlorine",
+      "b": "potassium-bromide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "orange",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true
+    },
+    {
+      "a": "chlorine",
+      "b": "potassium-iodide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "brown",
+      "syllabus": ["0620: 6.4", "0620: 8.3", "9701: 11.2"],
+      "sure": true
+    },
+    {
+      "a": "chlorine",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["9701: 11.4"],
+      "sure": true,
+      "note": "Cold: bleach. The pale green goes away."
+    },
+    {
+      "a": "chlorine",
+      "b": "litmus",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "Bleached to white."
+    },
+    {
+      "a": "chlorine-water",
+      "b": "sodium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true
+    },
+    {
+      "a": "chlorine-water",
+      "b": "potassium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true
+    },
+    {
+      "a": "chlorine-water",
+      "b": "sodium-bromide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "orange",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true
+    },
+    {
+      "a": "chlorine-water",
+      "b": "potassium-bromide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "orange",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true
+    },
+    {
+      "a": "chlorine-water",
+      "b": "potassium-iodide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "brown",
+      "syllabus": ["0620: 6.4", "0620: 8.3", "9701: 11.2"],
+      "sure": true
+    },
+    {
+      "a": "chlorine-water",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "syllabus": ["9701: 11.4"],
+      "sure": true,
+      "note": "Cold: bleach. The pale green goes away."
+    },
+    {
+      "a": "chlorine-water",
+      "b": "litmus",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "Bleached to white."
+    },
+    {
+      "a": "bromine-water",
+      "b": "sodium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true,
+      "note": "Stays orange."
+    },
+    {
+      "a": "iodine",
+      "b": "sodium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true,
+      "note": "Stays brown."
+    },
+    {
+      "a": "bromine-water",
+      "b": "potassium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true,
+      "note": "Stays orange."
+    },
+    {
+      "a": "iodine",
+      "b": "potassium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true,
+      "note": "Stays brown."
+    },
+    {
+      "a": "bromine-water",
+      "b": "sodium-bromide",
+      "result": "nothing",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true,
+      "note": "Stays orange."
+    },
+    {
+      "a": "iodine",
+      "b": "sodium-bromide",
+      "result": "nothing",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true,
+      "note": "Stays brown."
+    },
+    {
+      "a": "bromine-water",
+      "b": "potassium-bromide",
+      "result": "nothing",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true,
+      "note": "Stays orange."
+    },
+    {
+      "a": "iodine",
+      "b": "potassium-bromide",
+      "result": "nothing",
+      "syllabus": ["0620: 8.3", "9701: 11.2"],
+      "sure": true,
+      "note": "Stays brown."
+    },
+    {
+      "a": "bromine-water",
+      "b": "potassium-iodide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "brown",
+      "syllabus": ["0620: 6.4", "0620: 8.3", "9701: 11.2"],
+      "sure": true
+    },
+    {
+      "a": "chlorine",
+      "b": "water",
+      "result": "reacts",
+      "syllabus": ["9701: 11.4"],
+      "sure": true,
+      "note": "Only partly. Pale green solution."
+    },
+    {
+      "a": "chlorine",
+      "b": "hydrogen",
+      "result": "reacts",
+      "needs": ["light"],
+      "syllabus": ["9701: 11.2"],
+      "sure": true,
+      "note": "Explodes in sunlight or with a flame."
+    },
+    {
+      "a": "iodine",
+      "b": "hydrogen",
+      "result": "reacts",
+      "needs": ["heat"],
+      "syllabus": ["9701: 11.2"],
+      "sure": true,
+      "note": "Slow and only partly; reversible."
+    },
+    {
+      "a": "chlorine",
+      "b": "sodium",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["flame", "residue"],
+      "colour": "white",
+      "syllabus": ["9701: 9.2"],
+      "sure": true
+    },
+    {
+      "a": "chlorine",
+      "b": "magnesium",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["flame", "residue"],
+      "colour": "white",
+      "syllabus": ["9701: 9.2"],
+      "sure": true
+    },
+    {
+      "a": "chlorine",
+      "b": "aluminium",
+      "result": "reacts",
+      "needs": ["heat"],
+      "syllabus": ["9701: 9.2"],
+      "sure": true
+    },
+    {
+      "a": "sodium-chloride",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "needs": ["concentrated"],
+      "signs": ["smoke"],
+      "syllabus": ["9701: 11.3"],
+      "sure": true,
+      "note": "Misty fumes. Nothing with dilute acid."
+    },
+    {
+      "a": "potassium-chloride",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "needs": ["concentrated"],
+      "signs": ["smoke"],
+      "syllabus": ["9701: 11.3"],
+      "sure": true,
+      "note": "Misty fumes. Nothing with dilute acid."
+    },
+    {
+      "a": "sodium-bromide",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "needs": ["concentrated"],
+      "signs": ["smoke", "colour"],
+      "syllabus": ["9701: 11.3"],
+      "sure": true,
+      "note": "Misty fumes and orange to brown bromine. Nothing with dilute acid."
+    },
+    {
+      "a": "potassium-bromide",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "needs": ["concentrated"],
+      "signs": ["smoke", "colour"],
+      "syllabus": ["9701: 11.3"],
+      "sure": true,
+      "note": "Misty fumes and orange to brown bromine. Nothing with dilute acid."
+    },
+    {
+      "a": "potassium-iodide",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "needs": ["concentrated"],
+      "signs": ["colour"],
+      "colour": "purple",
+      "syllabus": ["9701: 11.3"],
+      "sure": true,
+      "note": "Vapour purple, solid nearly black; also a smell of bad eggs. Nothing with dilute acid."
+    },
+    {
+      "a": "magnesium",
+      "b": "zinc-chloride",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 9.4"],
+      "sure": true,
+      "note": "Grey. Some bubbles too."
+    },
+    {
+      "a": "magnesium",
+      "b": "zinc-sulfate",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 9.4"],
+      "sure": true,
+      "note": "Grey. Some bubbles too."
+    },
+    {
+      "a": "magnesium",
+      "b": "zinc-nitrate",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 9.4"],
+      "sure": true,
+      "note": "Grey. Some bubbles too."
+    },
+    {
+      "a": "magnesium",
+      "b": "iron-ii-chloride",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 9.4"],
+      "sure": true,
+      "note": "Dark grey. Some bubbles too."
+    },
+    {
+      "a": "magnesium",
+      "b": "iron-ii-sulfate",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 9.4"],
+      "sure": true,
+      "note": "Dark grey. Some bubbles too."
+    },
+    {
+      "a": "magnesium",
+      "b": "copper-chloride",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 9.4", "9701: 24.2"],
+      "sure": true,
+      "note": "Copper; the blue fades. Some bubbles too."
+    },
+    {
+      "a": "magnesium",
+      "b": "copper-sulfate",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 9.4", "9701: 24.2"],
+      "sure": true,
+      "note": "Copper; the blue fades. Some bubbles too."
+    },
+    {
+      "a": "magnesium",
+      "b": "copper-nitrate",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 9.4", "9701: 24.2"],
+      "sure": true,
+      "note": "Copper; the blue fades. Some bubbles too."
+    },
+    {
+      "a": "magnesium",
+      "b": "silver-nitrate",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "magnesium",
+      "b": "magnesium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": false,
+      "note": "No displacement, but a few bubbles from the water may show."
+    },
+    {
+      "a": "zinc",
+      "b": "magnesium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "zinc",
+      "b": "magnesium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "zinc",
+      "b": "magnesium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "zinc",
+      "b": "zinc-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "zinc",
+      "b": "iron-ii-chloride",
+      "result": "reacts",
+      "syllabus": ["0620: 9.4"],
+      "sure": true,
+      "note": "Slow and hard to see: a dark layer."
+    },
+    {
+      "a": "zinc",
+      "b": "iron-ii-sulfate",
+      "result": "reacts",
+      "syllabus": ["0620: 9.4"],
+      "sure": true,
+      "note": "Slow and hard to see: a dark layer."
+    },
+    {
+      "a": "zinc",
+      "b": "copper-chloride",
+      "result": "reacts",
+      "signs": ["coating", "colour"],
+      "syllabus": ["0620: 9.4", "9701: 24.2"],
+      "sure": true,
+      "note": "Red-brown copper, often nearly black at first; the blue fades."
+    },
+    {
+      "a": "zinc",
+      "b": "copper-sulfate",
+      "result": "reacts",
+      "signs": ["coating", "colour"],
+      "syllabus": ["0620: 9.4", "9701: 24.2"],
+      "sure": true,
+      "note": "Red-brown copper, often nearly black at first; the blue fades."
+    },
+    {
+      "a": "zinc",
+      "b": "copper-nitrate",
+      "result": "reacts",
+      "signs": ["coating", "colour"],
+      "syllabus": ["0620: 9.4", "9701: 24.2"],
+      "sure": true,
+      "note": "Red-brown copper, often nearly black at first; the blue fades."
+    },
+    {
+      "a": "zinc",
+      "b": "silver-nitrate",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "iron",
+      "b": "magnesium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "iron",
+      "b": "magnesium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "iron",
+      "b": "magnesium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "iron",
+      "b": "zinc-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "iron",
+      "b": "zinc-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "iron",
+      "b": "zinc-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "iron",
+      "b": "iron-ii-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "iron",
+      "b": "copper-chloride",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 9.4"],
+      "sure": true,
+      "note": "Red-brown copper."
+    },
+    {
+      "a": "iron",
+      "b": "copper-sulfate",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 9.4"],
+      "sure": true,
+      "note": "Red-brown copper."
+    },
+    {
+      "a": "iron",
+      "b": "copper-nitrate",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 9.4"],
+      "sure": true,
+      "note": "Red-brown copper."
+    },
+    {
+      "a": "iron",
+      "b": "silver-nitrate",
+      "result": "reacts",
+      "signs": ["coating"],
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "copper",
+      "b": "magnesium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "copper",
+      "b": "magnesium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "copper",
+      "b": "magnesium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "copper",
+      "b": "zinc-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "copper",
+      "b": "zinc-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "copper",
+      "b": "zinc-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "copper",
+      "b": "iron-ii-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "copper",
+      "b": "iron-ii-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "copper",
+      "b": "copper-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "copper",
+      "b": "silver-nitrate",
+      "result": "reacts",
+      "signs": ["coating", "colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 9.4", "9701: 24.2"],
+      "sure": true,
+      "note": "Blue solution, grey to shiny silver."
+    },
+    {
+      "a": "copper",
+      "b": "iron-iii-chloride",
+      "result": "reacts",
+      "signs": ["dissolves"],
+      "syllabus": ["9701: 24.2", "9701: 28.2"],
+      "sure": true,
+      "note": "No iron forms, only iron(II). Slow."
+    },
+    {
+      "a": "silver",
+      "b": "magnesium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "silver",
+      "b": "magnesium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "silver",
+      "b": "magnesium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "silver",
+      "b": "zinc-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "silver",
+      "b": "zinc-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "silver",
+      "b": "zinc-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "silver",
+      "b": "iron-ii-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "silver",
+      "b": "iron-ii-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "silver",
+      "b": "silver-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "silver",
+      "b": "copper-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "silver",
+      "b": "copper-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "silver",
+      "b": "copper-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": false,
+      "note": "No copper forms, but the chloride can slowly darken silver."
+    },
+    {
+      "a": "aluminium",
+      "b": "magnesium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "aluminium",
+      "b": "magnesium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "aluminium",
+      "b": "magnesium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "aluminium",
+      "b": "zinc-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": false,
+      "note": "Expected from the series, but the oxide layer prevents it."
+    },
+    {
+      "a": "aluminium",
+      "b": "zinc-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": false,
+      "note": "Expected from the series, but the oxide layer prevents it."
+    },
+    {
+      "a": "aluminium",
+      "b": "zinc-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": false,
+      "note": "Expected from the series, but the oxide layer prevents it."
+    },
+    {
+      "a": "aluminium",
+      "b": "iron-ii-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": false,
+      "note": "Expected from the series, but the oxide layer prevents it."
+    },
+    {
+      "a": "aluminium",
+      "b": "iron-ii-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": false,
+      "note": "Expected from the series, but the oxide layer prevents it."
+    },
+    {
+      "a": "aluminium",
+      "b": "copper-chloride",
+      "result": "reacts",
+      "signs": ["bubbles", "warmer", "coating"],
+      "syllabus": ["0620: 9.4"],
+      "sure": true,
+      "note": "The chloride breaks through the oxide layer."
+    },
+    {
+      "a": "aluminium",
+      "b": "copper-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": false,
+      "note": "Expected from the series; the oxide layer prevents it for hours, unless chloride is added."
+    },
+    {
+      "a": "aluminium",
+      "b": "copper-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": false,
+      "note": "Expected from the series; the oxide layer prevents it for hours, unless chloride is added."
+    },
+    {
+      "a": "aluminium",
+      "b": "silver-nitrate",
+      "result": "reacts",
+      "syllabus": ["0620: 9.4"],
+      "sure": false,
+      "note": "Expected from the series; slow because of the oxide layer."
+    },
+    {
+      "a": "gold",
+      "b": "magnesium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "gold",
+      "b": "zinc-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "gold",
+      "b": "iron-ii-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "gold",
+      "b": "copper-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "gold",
+      "b": "silver-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "aluminium",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["bubbles", "warmer"],
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "Starts after a short delay."
+    },
+    {
+      "a": "carbon",
+      "b": "copper-oxide",
+      "result": "reacts",
+      "needs": ["strong heat"],
+      "signs": ["residue"],
+      "syllabus": ["0620: 6.4", "0620: 9.6"],
+      "sure": true,
+      "note": "Pink to red-brown copper."
+    },
+    {
+      "a": "carbon",
+      "b": "lead-oxide",
+      "result": "reacts",
+      "needs": ["strong heat"],
+      "syllabus": ["0620: 6.4", "0620: 9.6"],
+      "sure": true,
+      "note": "Beads of lead."
+    },
+    {
+      "a": "carbon",
+      "b": "zinc-oxide",
+      "result": "reacts",
+      "needs": ["strong heat"],
+      "syllabus": ["0620: 6.4", "0620: 9.6"],
+      "sure": true,
+      "note": "Too hot for a school burner."
+    },
+    {
+      "a": "carbon",
+      "b": "iron-iii-oxide",
+      "result": "reacts",
+      "needs": ["strong heat"],
+      "syllabus": ["0620: 6.4", "0620: 9.6"],
+      "sure": true
+    },
+    {
+      "a": "carbon",
+      "b": "aluminium-oxide",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4", "0620: 9.6"],
+      "sure": true,
+      "note": "Not when heated either: the metal is above carbon."
+    },
+    {
+      "a": "carbon",
+      "b": "magnesium-oxide",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4", "0620: 9.6"],
+      "sure": true,
+      "note": "Not when heated either: the metal is above carbon."
+    },
+    {
+      "a": "carbon",
+      "b": "calcium-oxide",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4", "0620: 9.6"],
+      "sure": true,
+      "note": "Not when heated either: the metal is above carbon."
+    },
+    {
+      "a": "carbon",
+      "b": "carbon-dioxide",
+      "result": "reacts",
+      "needs": ["strong heat"],
+      "syllabus": ["0620: 9.6"],
+      "sure": true
+    },
+    {
+      "a": "hydrogen",
+      "b": "copper-oxide",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["residue"],
+      "syllabus": ["0620: 6.4", "0620: 9.4"],
+      "sure": true,
+      "note": "Pink to red-brown copper."
+    },
+    {
+      "a": "hydrogen",
+      "b": "lead-oxide",
+      "result": "reacts",
+      "needs": ["heat"],
+      "syllabus": ["0620: 6.4", "0620: 9.4"],
+      "sure": true
+    },
+    {
+      "a": "hydrogen",
+      "b": "iron-iii-oxide",
+      "result": "reacts",
+      "needs": ["strong heat"],
+      "syllabus": ["0620: 6.4", "0620: 9.4"],
+      "sure": false,
+      "note": "Works in a stream of gas; iron is above hydrogen, so some teachers say no."
+    },
+    {
+      "a": "hydrogen",
+      "b": "aluminium-oxide",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true,
+      "note": "Not when heated either."
+    },
+    {
+      "a": "hydrogen",
+      "b": "magnesium-oxide",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true,
+      "note": "Not when heated either."
+    },
+    {
+      "a": "hydrogen",
+      "b": "calcium-oxide",
+      "result": "nothing",
+      "syllabus": ["0620: 9.4"],
+      "sure": true,
+      "note": "Not when heated either."
+    },
+    {
+      "a": "iron",
+      "b": "sulfur",
+      "result": "reacts",
+      "needs": ["heat"],
+      "signs": ["glow"],
+      "syllabus": ["0620: 2.1"],
+      "sure": true,
+      "note": "Not named, but the usual example for mixture and compound."
+    },
+    {
+      "a": "hydrogen",
+      "b": "nitrogen",
+      "result": "reacts",
+      "needs": ["heat", "catalyst"],
+      "syllabus": ["0620: 6.3", "9701: 7.1", "9701: 26.2"],
+      "sure": true,
+      "note": "Also high pressure. Reversible."
+    },
+    {
+      "a": "ammonia",
+      "b": "hydrogen-chloride",
+      "result": "reacts",
+      "signs": ["smoke"],
+      "colour": "white",
+      "syllabus": ["0620: 1.2", "9701: 3.4", "9701: 12.1"],
+      "sure": true
+    },
+    {
+      "a": "ammonia",
+      "b": "water",
+      "result": "reacts",
+      "syllabus": ["9701: 7.2", "9701: 12.1"],
+      "sure": true,
+      "note": "Very soluble; only a small part reacts. Alkaline."
+    },
+    {
+      "a": "hydrogen-chloride",
+      "b": "water",
+      "result": "reacts",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": false,
+      "note": "Very soluble and splits into ions; some call it dissolving."
+    },
+    {
+      "a": "sulfur-dioxide",
+      "b": "water",
+      "result": "reacts",
+      "syllabus": ["0620: 10.3", "9701: 9.2"],
+      "sure": true,
+      "note": "Acidic solution."
+    },
+    {
+      "a": "nitrogen-dioxide",
+      "b": "water",
+      "result": "reacts",
+      "syllabus": ["0620: 10.3", "9701: 12.1"],
+      "sure": true,
+      "note": "Acidic solution; the brown gas goes away."
+    },
+    {
+      "a": "carbon-dioxide",
+      "b": "water",
+      "result": "reacts",
+      "syllabus": ["0620: 7.2"],
+      "sure": false,
+      "note": "Dissolves a little and only a small part reacts; weakly acidic."
+    },
+    {
+      "a": "sulfur-dioxide",
+      "b": "nitrogen-dioxide",
+      "result": "reacts",
+      "syllabus": ["9701: 12.1", "9701: 26.2"],
+      "sure": false,
+      "note": "In damp air. Dry and cold it is very slow."
+    },
+    {
+      "a": "nitrogen",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["9701: 12.1"],
+      "sure": true
+    },
+    {
+      "a": "hydrogen",
+      "b": "calcium-hydroxide",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true
+    },
+    {
+      "a": "hydrogen",
+      "b": "litmus",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true
+    },
+    {
+      "a": "oxygen",
+      "b": "calcium-hydroxide",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true
+    },
+    {
+      "a": "oxygen",
+      "b": "litmus",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true
+    },
+    {
+      "a": "nitrogen",
+      "b": "calcium-hydroxide",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true
+    },
+    {
+      "a": "nitrogen",
+      "b": "litmus",
+      "result": "nothing",
+      "syllabus": ["0620: 12.5"],
+      "sure": true
+    },
+    {
+      "a": "copper-sulfate",
+      "b": "water",
+      "result": "reacts",
+      "signs": ["colour", "warmer"],
+      "colour": "blue",
+      "syllabus": ["0620: 6.3", "0620: 10.1"],
+      "sure": true,
+      "note": "The white anhydrous salt. Blue crystals only dissolve."
+    },
+    {
+      "a": "cobalt-chloride",
+      "b": "water",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "pink",
+      "syllabus": ["0620: 6.3", "0620: 10.1"],
+      "sure": true,
+      "note": "The blue anhydrous salt. Pink crystals only dissolve."
+    },
+    {
+      "a": "sodium-chloride",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["9701: 9.2"],
+      "sure": true,
+      "note": "Only dissolves; pH 7."
+    },
+    {
+      "a": "magnesium-chloride",
+      "b": "water",
+      "result": "nothing",
+      "syllabus": ["9701: 9.2"],
+      "sure": false,
+      "note": "Dissolves; a very small part reacts, pH about 6.5."
+    },
+    {
+      "a": "aluminium-chloride",
+      "b": "water",
+      "result": "reacts",
+      "syllabus": ["9701: 9.2"],
+      "sure": false,
+      "note": "Anhydrous: violent, with misty fumes. Crystals only dissolve to an acidic solution, pH about 3."
+    },
+    {
+      "a": "litmus",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "litmus",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "litmus",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "litmus",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "litmus",
+      "b": "phosphoric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "litmus",
+      "b": "citric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "litmus",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "litmus",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "litmus",
+      "b": "calcium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "litmus",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "litmus",
+      "b": "barium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "thymolphthalein",
+      "b": "hydrochloric-acid",
+      "result": "nothing",
+      "colour": "colourless",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true,
+      "note": "Colourless in acid, as before."
+    },
+    {
+      "a": "methyl-orange",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "phenolphthalein",
+      "b": "hydrochloric-acid",
+      "result": "nothing",
+      "colour": "colourless",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Colourless in acid, as before. Not named in the syllabuses."
+    },
+    {
+      "a": "bromothymol-blue",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "yellow",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Not named in the syllabuses."
+    },
+    {
+      "a": "thymolphthalein",
+      "b": "sulfuric-acid",
+      "result": "nothing",
+      "colour": "colourless",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true,
+      "note": "Colourless in acid, as before."
+    },
+    {
+      "a": "methyl-orange",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "phenolphthalein",
+      "b": "sulfuric-acid",
+      "result": "nothing",
+      "colour": "colourless",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Colourless in acid, as before. Not named in the syllabuses."
+    },
+    {
+      "a": "bromothymol-blue",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "yellow",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Not named in the syllabuses."
+    },
+    {
+      "a": "thymolphthalein",
+      "b": "nitric-acid",
+      "result": "nothing",
+      "colour": "colourless",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true,
+      "note": "Colourless in acid, as before."
+    },
+    {
+      "a": "methyl-orange",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "phenolphthalein",
+      "b": "nitric-acid",
+      "result": "nothing",
+      "colour": "colourless",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Colourless in acid, as before. Not named in the syllabuses."
+    },
+    {
+      "a": "bromothymol-blue",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "yellow",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Not named in the syllabuses."
+    },
+    {
+      "a": "thymolphthalein",
+      "b": "ethanoic-acid",
+      "result": "nothing",
+      "colour": "colourless",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true,
+      "note": "Colourless in acid, as before."
+    },
+    {
+      "a": "methyl-orange",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "phenolphthalein",
+      "b": "ethanoic-acid",
+      "result": "nothing",
+      "colour": "colourless",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Colourless in acid, as before. Not named in the syllabuses."
+    },
+    {
+      "a": "bromothymol-blue",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "yellow",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Not named in the syllabuses."
+    },
+    {
+      "a": "thymolphthalein",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "methyl-orange",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "yellow",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true,
+      "note": "Also yellow in pure water."
+    },
+    {
+      "a": "phenolphthalein",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "pink",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Not named in the syllabuses."
+    },
+    {
+      "a": "bromothymol-blue",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Not named in the syllabuses."
+    },
+    {
+      "a": "thymolphthalein",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "methyl-orange",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "yellow",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true,
+      "note": "Also yellow in pure water."
+    },
+    {
+      "a": "phenolphthalein",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "pink",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Not named in the syllabuses."
+    },
+    {
+      "a": "bromothymol-blue",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Not named in the syllabuses."
+    },
+    {
+      "a": "thymolphthalein",
+      "b": "calcium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "methyl-orange",
+      "b": "calcium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "yellow",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true,
+      "note": "Also yellow in pure water."
+    },
+    {
+      "a": "phenolphthalein",
+      "b": "calcium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "pink",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Not named in the syllabuses."
+    },
+    {
+      "a": "bromothymol-blue",
+      "b": "calcium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Not named in the syllabuses."
+    },
+    {
+      "a": "thymolphthalein",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "methyl-orange",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "yellow",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true,
+      "note": "Also yellow in pure water."
+    },
+    {
+      "a": "phenolphthalein",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "pink",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Not named in the syllabuses."
+    },
+    {
+      "a": "bromothymol-blue",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["9701: 7.2"],
+      "sure": true,
+      "note": "Not named in the syllabuses."
+    },
+    {
+      "a": "universal-indicator",
+      "b": "hydrochloric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "universal-indicator",
+      "b": "sulfuric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "universal-indicator",
+      "b": "nitric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "universal-indicator",
+      "b": "ethanoic-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true,
+      "note": "Red to orange, depending on concentration."
+    },
+    {
+      "a": "universal-indicator",
+      "b": "phosphoric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "Red to orange, depending on concentration."
+    },
+    {
+      "a": "universal-indicator",
+      "b": "citric-acid",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "Red to orange, depending on concentration."
+    },
+    {
+      "a": "universal-indicator",
+      "b": "sodium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "purple",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "universal-indicator",
+      "b": "potassium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "purple",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true
+    },
+    {
+      "a": "universal-indicator",
+      "b": "calcium-hydroxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "Blue to purple."
+    },
+    {
+      "a": "universal-indicator",
+      "b": "ammonia-solution",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": true,
+      "note": "Blue to purple."
+    },
+    {
+      "a": "universal-indicator",
+      "b": "water",
+      "result": "nothing",
+      "colour": "green",
+      "syllabus": ["0620: 7.1", "9701: 7.2"],
+      "sure": false,
+      "note": "Green is certain; whether that is a change depends on the bottle or paper."
+    },
+    {
+      "a": "litmus",
+      "b": "water",
+      "result": "nothing",
+      "colour": "purple",
+      "syllabus": ["0620: 7.1"],
+      "sure": false,
+      "note": "Neutral. The solution is purple; tap water with dissolved salts can make it blue."
+    },
+    {
+      "a": "litmus",
+      "b": "sodium-chloride",
+      "result": "nothing",
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "Neutral."
+    },
+    {
+      "a": "litmus",
+      "b": "potassium-nitrate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "Neutral."
+    },
+    {
+      "a": "litmus",
+      "b": "sodium-sulfate",
+      "result": "nothing",
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "Neutral."
+    },
+    {
+      "a": "thymolphthalein",
+      "b": "sodium-chloride",
+      "result": "nothing",
+      "colour": "colourless",
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "Neutral."
+    },
+    {
+      "a": "universal-indicator",
+      "b": "sodium-chloride",
+      "result": "nothing",
+      "colour": "green",
+      "syllabus": ["0620: 7.1", "9701: 9.2"],
+      "sure": false,
+      "note": "Green, as in pure water; whether that is a change depends on the bottle or paper."
+    },
+    {
+      "a": "universal-indicator",
+      "b": "aluminium-chloride",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["9701: 9.2"],
+      "sure": true,
+      "note": "Red to orange, pH about 3."
+    },
+    {
+      "a": "litmus",
+      "b": "aluminium-chloride",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["9701: 9.2"],
+      "sure": true
+    },
+    {
+      "a": "universal-indicator",
+      "b": "magnesium-chloride",
+      "result": "nothing",
+      "syllabus": ["9701: 9.2"],
+      "sure": false,
+      "note": "pH between 6 and 7: green or slightly yellow."
+    },
+    {
+      "a": "universal-indicator",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "Blue to purple, pH about 11."
+    },
+    {
+      "a": "litmus",
+      "b": "sodium-carbonate",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 7.1"],
+      "sure": true
+    },
+    {
+      "a": "universal-indicator",
+      "b": "sodium-hydrogencarbonate",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 7.1"],
+      "sure": false,
+      "note": "Weakly alkaline, pH about 8: blue-green, hard to tell from green."
+    },
+    {
+      "a": "universal-indicator",
+      "b": "ammonium-chloride",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 7.1"],
+      "sure": false,
+      "note": "Weakly acidic, pH about 5: yellow to orange. In many schools it counts as neutral."
+    },
+    {
+      "a": "litmus",
+      "b": "ammonia",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "blue",
+      "syllabus": ["0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Damp red paper."
+    },
+    {
+      "a": "litmus",
+      "b": "hydrogen-chloride",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "Damp blue paper."
+    },
+    {
+      "a": "litmus",
+      "b": "sulfur-dioxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.2"],
+      "sure": true,
+      "note": "Damp blue paper; may bleach later."
+    },
+    {
+      "a": "litmus",
+      "b": "carbon-dioxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 7.2"],
+      "sure": false,
+      "note": "Weakly acidic: more purple than red."
+    },
+    {
+      "a": "universal-indicator",
+      "b": "ammonia",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 7.1"],
+      "sure": true,
+      "note": "Blue to purple."
+    },
+    {
+      "a": "universal-indicator",
+      "b": "sulfur-dioxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "colour": "red",
+      "syllabus": ["0620: 7.2", "9701: 9.2"],
+      "sure": true
+    },
+    {
+      "a": "universal-indicator",
+      "b": "carbon-dioxide",
+      "result": "reacts",
+      "signs": ["colour"],
+      "syllabus": ["0620: 7.2"],
+      "sure": true,
+      "note": "Green to yellow or orange."
+    }
+  ],
+  "alone": [
+    {
+      "chemical": "calcium-carbonate",
+      "makes": ["CaO(s)", "CO2(g)"],
+      "needs": ["strong heat"],
+      "syllabus": ["0620: 9.6", "9701: 10.1", "9701: 27.1"],
+      "sure": true
+    },
+    {
+      "chemical": "magnesium-carbonate",
+      "makes": ["MgO(s)", "CO2(g)"],
+      "needs": ["heat"],
+      "syllabus": ["9701: 10.1", "9701: 27.1"],
+      "sure": true,
+      "note": "Easier than calcium carbonate."
+    },
+    {
+      "chemical": "SrCO3(s)",
+      "makes": ["SrO(s)", "CO2(g)"],
+      "needs": ["strong heat"],
+      "syllabus": ["9701: 10.1", "9701: 27.1"],
+      "sure": true,
+      "note": "Harder than calcium carbonate."
+    },
+    {
+      "chemical": "BaCO3(s)",
+      "makes": ["BaO(s)", "CO2(g)"],
+      "needs": ["strong heat"],
+      "syllabus": ["9701: 10.1", "9701: 27.1"],
+      "sure": true,
+      "note": "Hardest of the group; a school burner is not hot enough."
+    },
+    {
+      "chemical": "magnesium-nitrate",
+      "makes": ["MgO(s)", "NO2(g)", "O2(g)"],
+      "needs": ["heat"],
+      "syllabus": ["9701: 10.1", "9701: 27.1"],
+      "sure": true,
+      "note": "Brown gas. Crystals lose water first."
+    },
+    {
+      "chemical": "calcium-nitrate",
+      "makes": ["CaO(s)", "NO2(g)", "O2(g)"],
+      "needs": ["strong heat"],
+      "syllabus": ["9701: 10.1", "9701: 27.1"],
+      "sure": true,
+      "note": "Brown gas. Crystals lose water first."
+    },
+    {
+      "chemical": "Sr(NO3)2(s)",
+      "makes": ["SrO(s)", "NO2(g)", "O2(g)"],
+      "needs": ["strong heat"],
+      "syllabus": ["9701: 10.1", "9701: 27.1"],
+      "sure": true,
+      "note": "Brown gas."
+    },
+    {
+      "chemical": "barium-nitrate",
+      "makes": ["BaO(s)", "NO2(g)", "O2(g)"],
+      "needs": ["strong heat"],
+      "syllabus": ["9701: 10.1", "9701: 27.1"],
+      "sure": true,
+      "note": "Brown gas. Hardest of the group."
+    },
+    {
+      "chemical": "copper-sulfate",
+      "makes": ["CuSO4(s)", "H2O(g)"],
+      "needs": ["heat"],
+      "syllabus": ["0620: 6.3", "0620: 7.3", "9701: 5"],
+      "sure": true,
+      "note": "Blue crystals to white powder. Reversible."
+    },
+    {
+      "chemical": "cobalt-chloride",
+      "makes": ["CoCl2(s)", "H2O(g)"],
+      "needs": ["heat"],
+      "syllabus": ["0620: 6.3", "0620: 7.3"],
+      "sure": true,
+      "note": "Pink crystals to blue powder. Reversible."
+    },
+    {
+      "chemical": "magnesium-sulfate",
+      "makes": ["MgSO4(s)", "H2O(g)"],
+      "needs": ["heat"],
+      "syllabus": ["9701: 5"],
+      "sure": true,
+      "note": "Loss of mass gives the crystal water."
+    },
+    {
+      "chemical": "barium-chloride",
+      "makes": ["BaCl2(s)", "H2O(g)"],
+      "needs": ["heat"],
+      "syllabus": ["9701: 5"],
+      "sure": true,
+      "note": "Loss of mass gives the crystal water."
+    },
+    {
+      "chemical": "copper-carbonate",
+      "makes": ["CuO(s)", "CO2(g)", "H2O(g)"],
+      "needs": ["heat"],
+      "syllabus": ["9701: 5"],
+      "sure": false,
+      "note": "Green to black. Not named; meant by heating solids and weighing."
+    },
+    {
+      "chemical": "zinc-carbonate",
+      "makes": ["ZnO(s)", "CO2(g)"],
+      "needs": ["heat"],
+      "syllabus": ["9701: 5"],
+      "sure": false,
+      "note": "Yellow while hot, white when cold. Not named; meant by heating solids and weighing."
+    },
+    {
+      "chemical": "sodium-hydrogencarbonate",
+      "makes": ["Na2CO3(s)", "CO2(g)", "H2O(g)"],
+      "needs": ["heat"],
+      "syllabus": ["9701: 5"],
+      "sure": false,
+      "note": "Not named; meant by heating solids and weighing."
+    },
+    {
+      "chemical": "hydrogen-peroxide",
+      "makes": ["H2O(l)", "O2(g)"],
+      "needs": ["catalyst"],
+      "syllabus": ["0620: 6.2", "0620: 8.4", "0620: 12.5"],
+      "sure": true,
+      "note": "Very slow without a catalyst, such as manganese(IV) oxide or an enzyme."
+    },
+    {
+      "chemical": "iodine",
+      "makes": ["I2(g)"],
+      "needs": ["heat"],
+      "syllabus": ["9701: 4.2", "9701: 11.1"],
+      "sure": true,
+      "note": "Purple vapour; no new substance."
+    },
+    {
+      "chemical": "HI(g)",
+      "makes": ["H2(g)", "I2(g)"],
+      "needs": ["heat"],
+      "syllabus": ["9701: 11.2"],
+      "sure": true,
+      "note": "Easiest of the hydrogen halides. A hot wire is enough."
+    },
+    {
+      "chemical": "HBr(g)",
+      "makes": ["H2(g)", "Br2(g)"],
+      "needs": ["strong heat"],
+      "syllabus": ["9701: 11.2"],
+      "sure": true,
+      "note": "Only a little falls apart."
+    },
+    {
+      "chemical": "hydrogen-chloride",
+      "makes": [],
+      "needs": ["strong heat"],
+      "syllabus": ["9701: 11.2"],
+      "sure": true,
+      "note": "Stays as it is at the heat of a school burner."
+    },
+    {
+      "chemical": "lithium-chloride",
+      "makes": [],
+      "needs": ["flame"],
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "Flame test: red."
+    },
+    {
+      "chemical": "sodium-chloride",
+      "makes": [],
+      "needs": ["flame"],
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "Flame test: yellow."
+    },
+    {
+      "chemical": "potassium-chloride",
+      "makes": [],
+      "needs": ["flame"],
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "Flame test: lilac."
+    },
+    {
+      "chemical": "calcium-chloride",
+      "makes": [],
+      "needs": ["flame"],
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "Flame test: orange-red."
+    },
+    {
+      "chemical": "barium-chloride",
+      "makes": [],
+      "needs": ["flame"],
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "Flame test: pale green."
+    },
+    {
+      "chemical": "copper-chloride",
+      "makes": [],
+      "needs": ["flame"],
+      "syllabus": ["0620: 12.5"],
+      "sure": true,
+      "note": "Flame test: blue-green."
+    }
+  ],
+  "others": [
+    {
+      "equation": "4 Fe(s) + 3 O2(g) + 2 H2O(l) = 2 Fe2O3·H2O(s)",
+      "syllabus": ["0620: 9.5"],
+      "sure": true,
+      "note": "Rust. Needs water and oxygen; days. The amount of water varies."
+    },
+    {
+      "equation": "Fe2O3(s) + 3 CO(g) = 2 Fe(l) + 3 CO2(g)",
+      "needs": ["strong heat"],
+      "syllabus": ["0620: 6.4", "0620: 9.6"],
+      "sure": true,
+      "note": "Blast furnace."
+    },
+    {
+      "equation": "2 ZnS(s) + 3 O2(g) = 2 ZnO(s) + 2 SO2(g)",
+      "needs": ["strong heat"],
+      "syllabus": ["0620: 6.3"],
+      "sure": true,
+      "note": "Example of roasting a sulfide ore."
+    },
+    {
+      "equation": "CH4(g) + 2 O2(g) = CO2(g) + 2 H2O(g)",
+      "needs": ["flame"],
+      "syllabus": ["0620: 10.3"],
+      "sure": true
+    },
+    {
+      "equation": "2 CH4(g) + 3 O2(g) = 2 CO(g) + 4 H2O(g)",
+      "needs": ["flame"],
+      "syllabus": ["0620: 10.3"],
+      "sure": true,
+      "note": "With too little air."
+    },
+    {
+      "equation": "6 CO2(g) + 6 H2O(l) = C6H12O6(aq) + 6 O2(g)",
+      "needs": ["light", "catalyst"],
+      "syllabus": ["0620: 10.3"],
+      "sure": true,
+      "note": "Only in green plants."
+    },
+    {
+      "equation": "2 CO(g) + 2 NO(g) = 2 CO2(g) + N2(g)",
+      "needs": ["heat", "catalyst"],
+      "syllabus": ["0620: 10.3", "9701: 12.1", "9701: 26.2"],
+      "sure": true
+    },
+    {
+      "equation": "2 NO(g) + O2(g) = 2 NO2(g)",
+      "syllabus": ["9701: 12.1", "9701: 26.2"],
+      "sure": true,
+      "note": "At once in air; colourless to brown."
+    },
+    {
+      "equation": "4 NO2(g) + 2 H2O(l) + O2(g) = 4 HNO3(aq)",
+      "syllabus": ["0620: 10.3", "9701: 12.1"],
+      "sure": true,
+      "note": "Acid rain."
+    },
+    {
+      "equation": "SO3(g) + H2O(l) = H2SO4(aq)",
+      "syllabus": ["9701: 9.2", "9701: 12.1"],
+      "sure": true,
+      "note": "Violent, very hot."
+    },
+    {
+      "equation": "Na2O(s) + H2O(l) = 2 NaOH(aq)",
+      "syllabus": ["9701: 9.2"],
+      "sure": true,
+      "note": "pH 13 to 14."
+    },
+    {
+      "equation": "Na2O(s) + 2 HCl(aq) = 2 NaCl(aq) + H2O(l)",
+      "syllabus": ["9701: 9.2"],
+      "sure": true
+    },
+    {
+      "equation": "P4O10(s) + 6 H2O(l) = 4 H3PO4(aq)",
+      "syllabus": ["9701: 9.2"],
+      "sure": true,
+      "note": "Violent. pH about 1 to 2."
+    },
+    {
+      "equation": "P4O10(s) + 12 NaOH(aq) = 4 Na3PO4(aq) + 6 H2O(l)",
+      "syllabus": ["9701: 9.2"],
+      "sure": true
+    },
+    {
+      "equation": "SO3(g) + 2 NaOH(aq) = Na2SO4(aq) + H2O(l)",
+      "syllabus": ["9701: 9.2"],
+      "sure": true
+    },
+    {
+      "equation": "P4(s) + 5 O2(g) = P4O10(s)",
+      "syllabus": ["9701: 9.2"],
+      "sure": false,
+      "note": "White phosphorus starts by itself, red phosphorus must be heated."
+    },
+    {
+      "equation": "P4(s) + 10 Cl2(g) = 4 PCl5(s)",
+      "needs": ["heat"],
+      "syllabus": ["9701: 9.2"],
+      "sure": false,
+      "note": "With excess chlorine; otherwise PCl3 too. White phosphorus starts without heat."
+    },
+    {
+      "equation": "Si(s) + 2 Cl2(g) = SiCl4(l)",
+      "needs": ["heat"],
+      "syllabus": ["9701: 9.2"],
+      "sure": true
+    },
+    {
+      "equation": "SiCl4(l) + 2 H2O(l) = SiO2(s) + 4 HCl(g)",
+      "syllabus": ["9701: 9.2"],
+      "sure": true,
+      "note": "Misty fumes, white solid."
+    },
+    {
+      "equation": "PCl5(s) + 4 H2O(l) = H3PO4(aq) + 5 HCl(g)",
+      "syllabus": ["9701: 9.2"],
+      "sure": true,
+      "note": "Violent, misty fumes."
+    },
+    {
+      "equation": "Al(OH)3(s) + 3 H+(aq) = Al+3(aq) + 3 H2O(l)",
+      "syllabus": ["9701: 9.2"],
+      "sure": true
+    },
+    {
+      "equation": "Al(OH)3(s) + OH-(aq) = Al(OH)4-(aq)",
+      "syllabus": ["0620: 12.5", "9701: 5", "9701: 9.2"],
+      "sure": true,
+      "note": "Fresh precipitate in excess alkali."
+    },
+    {
+      "equation": "Ba(s) + 2 H2O(l) = Ba(OH)2(aq) + H2(g)",
+      "syllabus": ["9701: 10.1"],
+      "sure": true,
+      "note": "Fast."
+    },
+    {
+      "equation": "Sr(s) + 2 H2O(l) = Sr(OH)2(aq) + H2(g)",
+      "syllabus": ["9701: 10.1"],
+      "sure": true,
+      "note": "Fast."
+    },
+    {
+      "equation": "2 Ba(s) + O2(g) = 2 BaO(s)",
+      "needs": ["heat"],
+      "syllabus": ["9701: 10.1"],
+      "sure": true,
+      "note": "Some peroxide forms too."
+    },
+    {
+      "equation": "2 Sr(s) + O2(g) = 2 SrO(s)",
+      "needs": ["heat"],
+      "syllabus": ["9701: 10.1"],
+      "sure": true
+    },
+    {
+      "equation": "Ba(s) + 2 HCl(aq) = BaCl2(aq) + H2(g)",
+      "syllabus": ["9701: 10.1"],
+      "sure": true
+    },
+    {
+      "equation": "Sr(s) + 2 HCl(aq) = SrCl2(aq) + H2(g)",
+      "syllabus": ["9701: 10.1"],
+      "sure": true
+    },
+    {
+      "equation": "BaO(s) + H2O(l) = Ba(OH)2(aq)",
+      "syllabus": ["9701: 10.1"],
+      "sure": true,
+      "note": "Hot."
+    },
+    {
+      "equation": "SrO(s) + H2O(l) = Sr(OH)2(aq)",
+      "syllabus": ["9701: 10.1"],
+      "sure": true,
+      "note": "Hot."
+    },
+    {
+      "equation": "BaCO3(s) + 2 HCl(aq) = BaCl2(aq) + CO2(g) + H2O(l)",
+      "syllabus": ["9701: 10.1"],
+      "sure": true
+    },
+    {
+      "equation": "SrCO3(s) + 2 HCl(aq) = SrCl2(aq) + CO2(g) + H2O(l)",
+      "syllabus": ["9701: 10.1"],
+      "sure": true
+    },
+    {
+      "equation": "BaCO3(s) + H2SO4(aq) = BaSO4(s) + CO2(g) + H2O(l)",
+      "syllabus": ["9701: 10.1"],
+      "sure": false,
+      "note": "Lumps stop soon because the sulfate covers them."
+    },
+    {
+      "equation": "H2(g) + Br2(g) = 2 HBr(g)",
+      "needs": ["heat"],
+      "syllabus": ["9701: 11.2"],
+      "sure": true
+    },
+    {
+      "equation": "3 Cl2(g) + 6 OH-(aq) = 5 Cl-(aq) + ClO3-(aq) + 3 H2O(l)",
+      "needs": ["heat"],
+      "syllabus": ["9701: 11.4"],
+      "sure": true,
+      "note": "Hot alkali; cold alkali gives bleach."
+    },
+    {
+      "equation": "AgCl(s) + 2 NH3(aq) = Ag(NH3)2+(aq) + Cl-(aq)",
+      "syllabus": ["9701: 5", "9701: 11.3"],
+      "sure": true,
+      "note": "Dissolves in dilute ammonia."
+    },
+    {
+      "equation": "AgBr(s) + 2 NH3(aq) = Ag(NH3)2+(aq) + Br-(aq)",
+      "needs": ["concentrated"],
+      "syllabus": ["9701: 5", "9701: 11.3"],
+      "sure": true,
+      "note": "Only partly in dilute ammonia. Silver iodide does not dissolve at all."
+    },
+    {
+      "equation": "3 NO3-(aq) + 8 Al(s) + 5 OH-(aq) + 18 H2O(l) = 3 NH3(g) + 8 Al(OH)4-(aq)",
+      "needs": ["heat"],
+      "syllabus": ["0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Test for nitrate."
+    },
+    {
+      "equation": "NO2-(aq) + 2 Al(s) + OH-(aq) + 5 H2O(l) = NH3(g) + 2 Al(OH)4-(aq)",
+      "needs": ["heat"],
+      "syllabus": ["9701: 5"],
+      "sure": true,
+      "note": "Test for nitrite."
+    },
+    {
+      "equation": "5 NO2-(aq) + 2 MnO4-(aq) + 6 H+(aq) = 5 NO3-(aq) + 2 Mn+2(aq) + 3 H2O(l)",
+      "syllabus": ["9701: 5"],
+      "sure": true,
+      "note": "Purple to colourless."
+    },
+    {
+      "equation": "2 MnO4-(aq) + 5 SO3-2(aq) + 6 H+(aq) = 2 Mn+2(aq) + 5 SO4-2(aq) + 3 H2O(l)",
+      "syllabus": ["0620: 6.4", "0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Purple to colourless."
+    },
+    {
+      "equation": "MnO4-(aq) + 5 Fe+2(aq) + 8 H+(aq) = Mn+2(aq) + 5 Fe+3(aq) + 4 H2O(l)",
+      "syllabus": ["0620: 6.4", "9701: 5", "9701: 28.2"],
+      "sure": true,
+      "note": "Purple disappears."
+    },
+    {
+      "equation": "2 MnO4-(aq) + 5 H2O2(aq) + 6 H+(aq) = 2 Mn+2(aq) + 5 O2(g) + 8 H2O(l)",
+      "syllabus": ["9701: 5"],
+      "sure": true,
+      "note": "Purple to colourless, bubbles."
+    },
+    {
+      "equation": "2 MnO4-(aq) + 10 I-(aq) + 16 H+(aq) = 2 Mn+2(aq) + 5 I2(aq) + 8 H2O(l)",
+      "syllabus": ["0620: 6.4"],
+      "sure": true,
+      "note": "Purple to brown."
+    },
+    {
+      "equation": "H2O2(aq) + 2 I-(aq) + 2 H+(aq) = I2(aq) + 2 H2O(l)",
+      "syllabus": ["0620: 6.4", "9701: 5"],
+      "sure": true,
+      "note": "Colourless to brown, seconds to minutes."
+    },
+    {
+      "equation": "2 MnO4-(aq) + 5 C2O4-2(aq) + 16 H+(aq) = 2 Mn+2(aq) + 10 CO2(g) + 8 H2O(l)",
+      "needs": ["heat"],
+      "syllabus": ["9701: 5", "9701: 28.2"],
+      "sure": true,
+      "note": "Slow at first; speeds itself up."
+    },
+    {
+      "equation": "Cr2O7-2(aq) + 6 Fe+2(aq) + 14 H+(aq) = 2 Cr+3(aq) + 6 Fe+3(aq) + 7 H2O(l)",
+      "syllabus": ["9701: 28.2"],
+      "sure": false,
+      "note": "Orange to green. Not named, but the usual other titration."
+    },
+    {
+      "equation": "S2O8-2(aq) + 2 I-(aq) = 2 SO4-2(aq) + I2(aq)",
+      "syllabus": ["9701: 26.2"],
+      "sure": true,
+      "note": "Slow; iron ions speed it up. Turns brown."
+    },
+    {
+      "equation": "BaSO3(s) + 2 H+(aq) = Ba+2(aq) + SO2(g) + H2O(l)",
+      "syllabus": ["9701: 5"],
+      "sure": true,
+      "note": "Tells sulfite from sulfate."
+    },
+    {
+      "equation": "Cr+3(aq) + 3 OH-(aq) = Cr(OH)3(s)",
+      "syllabus": ["0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Grey-green."
+    },
+    {
+      "equation": "Cr(OH)3(s) + 3 OH-(aq) = Cr(OH)6-3(aq)",
+      "syllabus": ["0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Green solution in excess."
+    },
+    {
+      "equation": "Cr+3(aq) + 3 NH3(aq) + 3 H2O(l) = Cr(OH)3(s) + 3 NH4+(aq)",
+      "syllabus": ["0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Grey-green, stays in excess."
+    },
+    {
+      "equation": "Zn(OH)2(s) + 2 OH-(aq) = Zn(OH)4-2(aq)",
+      "syllabus": ["0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Fresh precipitate in excess alkali."
+    },
+    {
+      "equation": "Zn(OH)2(s) + 4 NH3(aq) = Zn(NH3)4+2(aq) + 2 OH-(aq)",
+      "syllabus": ["0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Fresh precipitate in excess ammonia."
+    },
+    {
+      "equation": "Cu(OH)2(s) + 4 NH3(aq) = Cu(NH3)4+2(aq) + 2 OH-(aq)",
+      "syllabus": ["0620: 12.5", "9701: 5", "9701: 28.2"],
+      "sure": true,
+      "note": "Deep blue solution in excess ammonia."
+    },
+    {
+      "equation": "4 Fe(OH)2(s) + O2(g) + 2 H2O(l) = 4 Fe(OH)3(s)",
+      "needs": ["air"],
+      "syllabus": ["0620: 12.5", "9701: 5"],
+      "sure": true,
+      "note": "Green to brown at the surface."
+    },
+    {
+      "equation": "2 Mn(OH)2(s) + O2(g) = 2 MnO2·H2O(s)",
+      "needs": ["air"],
+      "syllabus": ["9701: 5"],
+      "sure": false,
+      "note": "Turns brown for certain; books differ on the formula."
+    }
+  ]
+}

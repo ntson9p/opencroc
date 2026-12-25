@@ -1,0 +1,57 @@
+{
+  "id": "calcium-burning",
+  "equation": "2 Ca(s) + O2(g) = 2 CaO(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 702",
+      "text": "It burns in the air, giving a mixture of the oxide and nitride Ca3N2."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 539",
+      "text": "When heated in the air, it burns, forming a compound both with the oxygen and the nitrogen."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 539",
+          "text": "When heated in the air, it burns, forming a compound both with the oxygen and the nitrogen."
+        }
+      ]
+    },
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 702",
+          "text": "It burns in the air, giving a mixture of the oxide and nitride Ca3N2."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "a red flame",
+        "vi": "ngọn lửa màu đỏ"
+      },
+      "from": [
+        {
+          "source": "chris",
+          "origin": "merck-index",
+          "place": "PubChem CID 5460341, Air and Water Reactions",
+          "text": "burns with crimson flame"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 10.1"],
+  "reviewedBy": []
+}

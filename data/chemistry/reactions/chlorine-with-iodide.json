@@ -1,0 +1,46 @@
+{
+  "id": "chlorine-with-iodide",
+  "equation": "Cl2(aq) + 2 I-(aq) = I2(aq) + 2 Cl-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 276",
+      "text": "Both chlorine and bromine displace iodine from combination with hydrogen and the metals"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 222",
+      "text": "Of the same nature is the action of chlorine upon potassium iodide KI, dry or in solution."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 329",
+      "text": "From hydriodic acid or iodides, iodine is first liberated"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "colourless solution turns brown",
+        "vi": "dung dịch không màu chuyển sang nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 223",
+          "text": "The iodine, when moist, is deep brown in color."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 8.3", "9701: 11.2"],
+  "missing": [
+    {
+      "what": "what much chlorine does",
+      "why": "With much chlorine, the brown colour goes away again because iodate forms (prescott-johnson-1904, p. 356). This record is about a little chlorine."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,69 @@
+{
+  "id": "manganate-vii-with-concentrated-hydrochloric-acid",
+  "equation": "2 MnO4-(aq) + 16 HCl(aq) = 2 Mn+2(aq) + 6 Cl-(aq) + 5 Cl2(g) + 8 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 495",
+      "text": "2KMn04 + 16HC1 -> 8H2O + 2&C1 + 2MnCl2 + 5C12"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 176",
+      "text": "ganese to manganous salts with evolution of the corresponding halogen",
+      "note": "The sentence starts: HCl, HBr, and HI readily reduce the higher compounds of manganese."
+    }
+  ],
+  "needs": [
+    {
+      "what": "concentrated",
+      "detail": "hydrochloric acid",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 627",
+          "text": "tions of the two substances without appreciable action occurring",
+          "note": "Even warm dilute solutions do not react. So the acid must be concentrated."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "yellow-green gas, which is poisonous",
+        "vi": "khí màu vàng lục, độc"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 495",
+          "text": "2KMn04 + 16HC1 -> 8H2O + 2&C1 + 2MnCl2 + 5C12"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 237",
+          "text": "is yellowish-green in colour, and it has the taste and smell of chlorine itself"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "purple colour disappears",
+        "vi": "màu tím biến mất"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 627",
+          "text": "ganate, the red colour disappears so long as reducing substance is still present"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [],
+  "reviewedBy": []
+}

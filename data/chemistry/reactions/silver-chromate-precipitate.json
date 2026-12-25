@@ -1,0 +1,41 @@
+{
+  "id": "silver-chromate-precipitate",
+  "equation": "2 Ag+(aq) + CrO4-2(aq) = Ag2CrO4(s)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 49",
+      "text": "precipitate silver chromate, Ag2CrO4 , dull-red"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 466",
+      "text": "Silver chromate and mercurous chromate are both red salts"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "dull red precipitate",
+        "vi": "kết tủa đỏ gạch"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 49",
+          "text": "precipitate silver chromate, Ag2CrO4 , dull-red"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 860",
+          "text": "Silver chromate Ag2CrO4 is red"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

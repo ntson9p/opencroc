@@ -1,0 +1,46 @@
+{
+  "id": "iron-with-lead-ions",
+  "equation": "Fe(s) + Pb+2(aq) = Fe+2(aq) + Pb(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 485",
+      "text": "will precipitate copper from copper sulphate solutions, lead from lead nitrate, and silver from silver nitrate",
+      "note": "About iron."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 404",
+      "text": "the metals can be set down in an order such that each metal displaces those following it in the list and is displaced by those preceding it."
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "grey crystals of lead that grow like a tree",
+        "vi": "các tinh thể chì màu xám mọc như cành cây"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 794",
+          "text": "when a strip of iron or zinc is suspended in a solution of a lead salt."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 794",
+          "text": "Lead is also deposited as an \" arborescent \" mass of crystals — called a \" lead tree \""
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 5352425, Physical Description",
+          "text": "Soft silver-bluish white to gray metal."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

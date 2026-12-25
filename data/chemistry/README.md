@@ -10,6 +10,9 @@ One JSON file per record. `tools/chemistry/schema.ts` defines every field, and `
 | `indicators` | Indicators and test chemicals, which often have no formula |
 | `mixtures` | Air |
 | `equilibria` | Acids, precipitates, complexes, gases in water: log K at 25 °C and heat of reaction |
+| `reactions` | What happens when chemicals meet, or when one is heated: equation, conditions, signs, speed |
+| `quiet` | Pairs that show no visible change at room temperature |
+| `salts.json` | Whether a salt dissolves, where neither a solubility nor a constant is known |
 | `elements.json` | Atomic masses |
 
 ## Rules for a value
@@ -23,6 +26,22 @@ One JSON file per record. `tools/chemistry/schema.ts` defines every field, and `
 7. If text recognition garbled an old page, read the picture of the page and write "read from the scan" in `note`.
 
 `node tools/verify-chemistry.ts <folder> [record …]` finds every quoted text again in its source, over the network.
+
+## Rules for reactions
+
+A reaction happens in our lab **only if a record or a constant says so**, and "no visible change" is shown only if a record says so. Everything else is "We don't have data for this mixture." So a gap is honest, but a wrong record is a wrong lesson.
+
+- **One record per event, without the ions that only watch.** `Zn(s) + 2 H+(aq) = Zn+2(aq) + H2(g)` serves every dilute acid. Precipitates and acids with bases need no record if `equilibria` has the constant: the program finds them.
+- **States decide where a record applies**: `(s)`, `(l)`, `(g)` or `(aq)`. A record applies if everything on the left is there, in one of the two chemicals or in the water. `HNO3(aq)`, `HCl(aq)` and `H2SO4(l)` stand for the acids where they do more than give H+. With a metal, nitric acid only counts as `HNO3(aq)`, because it usually gives no hydrogen. `H2SO4(l)` always means the concentrated acid.
+- `from` proves that it happens **and** what forms. Two sources of different origin give grade A.
+- `needs` lists what it takes beyond bringing the chemicals together at room temperature. If a source says "slowly in the cold, quickly when heated", nothing is needed, and `speed` says how slow. A piece of metal with a protecting layer of oxide counts as it lies in the cupboard.
+- `except` lists particles that change the result, such as `H2SO4(l)` or `SO4-2(aq)`. If one of them is in either chemical, the record does not apply, and without another record the app says that it has no data. Say in `missing` or in a `note` why.
+- `sees` lists signs that a person notices, in our own words and in both languages, each with its source. Name the colour of what forms.
+- `speed` is a word, for powder and solutions of about 0.1 to 1 mol/L. Leave it out if no source says anything.
+- `quiet` needs a source that says so, or a general rule in a source that clearly covers each pair ("lead, copper and silver do not decompose water"). `*(aq)`, `*(l)` and the like stand for everything in that state. Never conclude from "we found nothing".
+- Only kinds of reactions that occur in school (spec [08](../../docs/spec/08-chemistry.md#safety-limits)). Leave out explosives and anything whose only point is a danger. If two chemicals make a poisonous gas in an ordinary school experiment, or by accident, say in `sees` that it is poisonous.
+
+`node tools/pairs.ts silver-nitrate` shows what the data say about one chemical with all others, and `node tools/pairs.ts --gaps` what is missing most often.
 
 ## Names
 

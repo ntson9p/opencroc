@@ -1,0 +1,67 @@
+{
+  "id": "copper-ii-with-chloride",
+  "equation": "Cu+2(aq) + 4 Cl-(aq) = CuCl4-2(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 105",
+      "text": "in solution is emerald-green when concen- trated, light blue when dilute"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 249",
+      "text": "the green tint is restored if the blue solution be concentrated by evaporation"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 661",
+      "text": "whereas its aqueous solution is blue or green, according to the concentration"
+    }
+  ],
+  "needs": [
+    {
+      "what": "concentrated",
+      "detail": "chloride, such as concentrated hydrochloric acid",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 105",
+          "text": "in solution is emerald-green when concen- trated, light blue when dilute"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "blue solution turns green",
+        "vi": "dung dịch chuyển từ xanh lam sang xanh lục"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 739",
+          "text": "concentrated solutions are green"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 249",
+          "text": "the green tint is restored if the blue solution be concentrated by evaporation"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 28.2"],
+  "missing": [
+    {
+      "what": "the formula of what forms",
+      "why": "The books are older than the idea of this complex ion. They only give the colours. The constants copper-chloride-1 to copper-chloride-4 in equilibria show that the ion CuCl4-2 forms."
+    },
+    {
+      "what": "yellow",
+      "why": "School books describe yellow-green or yellow in concentrated hydrochloric acid. Our sources only say green."
+    }
+  ],
+  "reviewedBy": []
+}

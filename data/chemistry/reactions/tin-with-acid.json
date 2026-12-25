@@ -1,0 +1,47 @@
+{
+  "id": "tin-with-acid",
+  "equation": "Sn(s) + 2 H+(aq) = Sn+2(aq) + H2(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 789",
+      "text": "Tin dissolves slowly in dilute hydrochloric acid, and rapidly in the concentrated acid, forming stannous chloride, SnCl2, and hydrogen"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 83",
+      "text": "Tin dissolves in hydrochloric acid slowly when the acid is dilute and cold, but rapidly when hot and concentrated, stannous chloride and hydrogen being produced",
+      "note": "Dilute sulfuric acid is in the quiet record `tin-with-sulfuric-acid`."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 5352426, Reactivity Profile",
+      "text": "Dissolve slowly in dilute strong acids in the cold."
+    }
+  ],
+  "except": ["CH3COOH(aq)", "C6H8O7(aq)", "H3PO4(aq)", "HSO4-(aq)"],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "a few small bubbles of a colourless gas, slowly",
+        "vi": "sủi ít bọt khí không màu, chậm"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 789",
+          "text": "Tin dissolves slowly in dilute hydrochloric acid, and rapidly in the concentrated acid, forming stannous chloride, SnCl2, and hydrogen"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.1"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "The sources say \"slowly\", but give no time."
+    }
+  ],
+  "reviewedBy": []
+}

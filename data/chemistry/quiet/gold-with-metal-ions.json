@@ -1,0 +1,40 @@
+{
+  "id": "gold-with-metal-ions",
+  "between": ["Au(s)"],
+  "and": [
+    "Cu+2(aq)",
+    "Ag+(aq)",
+    "Fe+2(aq)",
+    "Zn+2(aq)",
+    "Pb+2(aq)",
+    "Ni+2(aq)",
+    "Co+2(aq)",
+    "Mn+2(aq)",
+    "Al+3(aq)",
+    "Mg+2(aq)"
+  ],
+  "why": {
+    "en": "Gold is the least active of these metals. It cannot push them out of their salts.",
+    "vi": "Vàng là kim loại kém hoạt động nhất trong số này nên không đẩy được chúng ra khỏi dung dịch muối."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 760",
+      "text": "Gold is the least active of the familiar metals."
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 488",
+      "text": "Copper will replace silver or gold and silver will replace gold",
+      "note": "So gold does not replace copper or silver. Gold ends the series."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 665",
+      "text": "precipitates all the metals following from their aqueous solutions, but is precipitated by each of the preceding ones",
+      "note": "The rule of the series of metals. Iron(III) is left out: a boiling solution of its chloride attacks gold (Mellor 1918, p. 385)."
+    }
+  ],
+  "reviewedBy": []
+}

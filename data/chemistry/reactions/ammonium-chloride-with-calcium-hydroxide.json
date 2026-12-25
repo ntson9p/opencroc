@@ -1,0 +1,61 @@
+{
+  "id": "ammonium-chloride-with-calcium-hydroxide",
+  "equation": "2 NH4Cl(s) + Ca(OH)2(s) = CaCl2(s) + 2 NH3(g) + 2 H2O(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 517",
+      "text": "A mixture of slaked lime and some salt of ammonium, such as ammonium chloride, either with or without water, is heated"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 517",
+      "text": "Ca(OH)2 + 2NH4C1 *=? CaCl2 + 2NH4OH «=> 2NH3 + 2H2O."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 534",
+      "text": "by heating an intimate mixture of commercial ammonium chloride or ammonium sulphate with twice its weight of quicklime, CaO, or slaked lime"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 534",
+      "text": "2NH4G1 + Ca(OH)3 = CaCl2 + 2H20 + 2NH3."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 517",
+          "text": "A mixture of slaked lime and some salt of ammonium, such as ammonium chloride, either with or without water, is heated"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 534",
+          "text": "by heating an intimate mixture of commercial ammonium chloride or ammonium sulphate with twice its weight of quicklime, CaO, or slaked lime"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smell",
+      "words": {
+        "en": "A sharp smell of ammonia. Do not breathe it in.",
+        "vi": "Có mùi khai đặc trưng của amoniac. Không được hít trực tiếp."
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 517",
+          "text": "Ammonia is a colorless gas with a pungent, characteristic odor familiar in smelling-salts."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "9701: 12.1"],
+  "reviewedBy": []
+}

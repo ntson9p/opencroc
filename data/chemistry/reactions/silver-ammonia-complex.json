@@ -1,0 +1,65 @@
+{
+  "id": "silver-ammonia-complex",
+  "equation": "Ag+(aq) + 2 NH3(aq) = Ag(NH3)2+(aq)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 716",
+      "text": "monia is added to a silver solution a precipitate of silver oxide is first formed"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 716",
+      "text": "dissolves in excess of ammonia, and there is contained in the solution the complex ion Ag(NH3)2'"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 229",
+      "text": "the precipitate redissolves in excess of the reagent"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "with a little ammonia first a brown precipitate",
+        "vi": "lúc đầu, khi có ít amoniac: kết tủa nâu"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 716",
+          "text": "monia is added to a silver solution a precipitate of silver oxide is first formed"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 753",
+          "text": "tion of a salt of silver, a pale-brown precipitate is obtained"
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "with more ammonia it dissolves to a colourless solution",
+        "vi": "khi dư amoniac: kết tủa tan thành dung dịch không màu"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 716",
+          "text": "dissolves in excess of ammonia, and there is contained in the solution the complex ion Ag(NH3)2'"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.3"],
+  "missing": [
+    {
+      "what": "storing the solution",
+      "why": "This solution must not be stored, because it changes into something dangerous (smith-1922, p. 753)."
+    }
+  ],
+  "reviewedBy": []
+}

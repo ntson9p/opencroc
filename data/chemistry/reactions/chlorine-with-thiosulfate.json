@@ -1,0 +1,52 @@
+{
+  "id": "chlorine-with-thiosulfate",
+  "equation": "4 Cl2(aq) + S2O3-2(aq) + 5 H2O(l) = 2 SO4-2(aq) + 8 Cl-(aq) + 10 H+(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 448",
+      "text": "The products are sodium sulphate,, sulphuric acid, and hydrochloric acid"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 455",
+      "text": "Na2S203 + 5H20 + 4C12 = Na2S04 + H2S04 + 8HC1"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 313",
+      "text": "If chlorine or bromine be in excess the tetrathionate is further oxidized to a sulphate"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "yellow-green colour disappears",
+        "vi": "màu vàng lục nhạt biến mất"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 237",
+          "text": "is yellowish-green in colour, and it has the taste and smell of chlorine itself"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 455",
+          "text": "Na2S203 + 5H20 + 4C12 = Na2S04 + H2S04 + 8HC1",
+          "note": "The colour belongs to the halogen, which is used up."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "little chlorine",
+      "why": "With little chlorine, the solution can also turn cloudy with sulfur (ostwald-1914, p. 324). This record is for enough chlorine."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,71 @@
+{
+  "id": "copper-oxide-with-carbon",
+  "equation": "2 CuO(s) + C(s) = 2 Cu(s) + CO2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 570",
+      "text": "When, for example, finely powdered cupric oxide and carbon are heated, copper is obtained."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 570",
+      "text": "The gas given off is either carbon dioxide, or a mixture of this with carbon monoxide"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 570",
+      "text": "2CuO + C -> 2Cu + CO2."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 259",
+      "text": "By the reduction of many metallic oxides upon ignition with charcoal"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 259",
+          "text": "By the reduction of many metallic oxides upon ignition with charcoal"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 570",
+          "text": "When, for example, finely powdered cupric oxide and carbon are heated, copper is obtained."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "Copper remains as a metal",
+        "vi": "Còn lại kim loại đồng"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 570",
+          "text": "When, for example, finely powdered cupric oxide and carbon are heated, copper is obtained."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.4", "0620: 9.6"],
+  "missing": [
+    {
+      "what": "colour",
+      "why": "No quote found that describes the black mixture turning red-brown."
+    },
+    {
+      "what": "gas",
+      "why": "With much carbon some carbon monoxide forms as well, which is poisonous (Smith, pp. 570 and 579)."
+    }
+  ],
+  "reviewedBy": []
+}

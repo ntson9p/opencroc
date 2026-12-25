@@ -1,0 +1,63 @@
+{
+  "id": "hydrogen-bromide-with-concentrated-sulfuric-acid",
+  "equation": "2 HBr(g) + H2SO4(l) = Br2(g) + SO2(g) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 263",
+      "text": "sulphuric acid is reduced by hydrogen bromide forming bromine and sulphur dioxide"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 271",
+      "text": "free bromine is being produced at the same time"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 271",
+      "text": "If we examine the gas still further, we recognize also the presence of sulphur dioxide."
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "A brown gas, bromine. It is poisonous.",
+        "vi": "Khí màu nâu là brom. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 263",
+          "text": "the issuing gas immediately acquires a yellow colour, and then a brown tinge, showing that bromine"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 261",
+          "text": "It is poisonous, and attacks the skin"
+        }
+      ]
+    },
+    {
+      "what": "smell",
+      "words": {
+        "en": "A choking smell like burning sulfur. The gas is poisonous.",
+        "vi": "Khí mùi hắc như lưu huỳnh cháy. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 318",
+          "text": "is a colorless gas of a strong- suffocating- odor of burning sulphur"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 318",
+          "text": "The gas and the free acid, not the salts, are quite poisonous"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.3"],
+  "reviewedBy": []
+}

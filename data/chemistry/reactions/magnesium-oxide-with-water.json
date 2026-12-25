@@ -1,0 +1,54 @@
+{
+  "id": "magnesium-oxide-with-water",
+  "equation": "MgO(s) + H2O(l) = Mg(OH)2(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 766",
+      "text": "It combines slowly with water to form the hydroxide"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 204",
+      "text": "slowly unites with water without sensible production of heat"
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 288",
+      "text": "between 600° and 800° is practically complete in three days"
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "Damp red litmus slowly turns blue. The powder looks the same.",
+        "vi": "Giấy quỳ đỏ ẩm từ từ chuyển sang màu xanh. Bột trông không thay đổi."
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 289",
+          "text": "is not caustic, but it has an alkaline reaction, changing red litmus blue"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 339",
+          "text": "Magnesia is slightly soluble in water to which it gives a slight alkaline reaction"
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "days",
+    "from": [
+      {
+        "source": "mellor-1923",
+        "place": "p. 288",
+        "text": "between 600° and 800° is practically complete in three days"
+      }
+    ]
+  },
+  "syllabus": ["9701: 9.2", "9701: 10.1"],
+  "reviewedBy": []
+}

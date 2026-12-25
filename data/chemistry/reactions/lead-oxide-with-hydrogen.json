@@ -1,0 +1,62 @@
+{
+  "id": "lead-oxide-with-hydrogen",
+  "equation": "PbO(s) + H2(g) = Pb(s) + H2O(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 47",
+      "text": "when hydrogen is passed over hot ferric oxide, lead oxide, nickel oxide, copper, oxide, etc., the hydrogen combines with the oxygen of the oxide"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 47",
+      "text": "combines with the oxygen of the oxide and leaves behind the metal."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 107",
+      "text": "lead oxide are heated in hydrogen, 2-163 grams of metallic lead are obtained."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 47",
+          "text": "when hydrogen is passed over hot ferric oxide, lead oxide, nickel oxide, copper, oxide, etc., the hydrogen combines with the oxygen of the oxide"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 107",
+          "text": "lead oxide are heated in hydrogen, 2-163 grams of metallic lead are obtained."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "Lead remains as a metal",
+        "vi": "Còn lại kim loại chì"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 107",
+          "text": "lead oxide are heated in hydrogen, 2-163 grams of metallic lead are obtained."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.4"],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "Only Mellor names lead oxide with hydrogen."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,28 @@
+{
+  "id": "nickel-with-air",
+  "between": ["Ni(s)"],
+  "and": ["O2(g)", "air(g)"],
+  "why": {
+    "en": "Nickel does not react with cold air.",
+    "vi": "Niken không phản ứng với không khí ở nhiệt độ thường."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 168",
+      "text": "It does not oxidize in dry or moist air at ordinary temperatures."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 647",
+      "text": "keeps well in the air"
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 935, Stability/Shelf Life",
+      "text": "STABLE IN AIR @ ORDINARY TEMP; NOT AFFECTED BY WATER"
+    }
+  ],
+  "reviewedBy": []
+}

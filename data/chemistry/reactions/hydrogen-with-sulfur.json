@@ -1,0 +1,56 @@
+{
+  "id": "hydrogen-with-sulfur",
+  "equation": "H2(g) + S(s) = H2S(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 415",
+      "text": "Hydrogen and sulphur do not unite perceptibly in the cold. At 310° almost complete union occurs"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 404",
+      "text": "Hydrogen and sulphur combine directly when sulphur vapour and hydrogen (or certain hydrocarbons) are passed through a red- hot tube"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "From 310 °C, faster when red-hot",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 415",
+          "text": "At 310° almost complete union occurs, but about 168 hours (7 days) are required for the change."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 404",
+          "text": "when sulphur vapour and hydrogen (or certain hydrocarbons) are passed through a red- hot tube"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smell",
+      "words": {
+        "en": "smell of rotten eggs, poisonous",
+        "vi": "khí mùi trứng thối, độc"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 299",
+          "text": "Hydrogen sulphide has an extremely unpleasant smell of rotten eggs"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 405",
+          "text": "The gas is very poisonous"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

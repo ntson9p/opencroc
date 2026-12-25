@@ -1,0 +1,41 @@
+{
+  "id": "chromium-iii-hydroxide-dissolves-in-alkali",
+  "equation": "Cr(OH)3(s) + OH-(aq) = Cr(OH)4-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 861",
+      "text": "solves in potassium and sodium hydroxides to form green solutions of chromites"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 148",
+      "text": "soluble in excess of the fixed alkalis to chromites"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "with more alkali the solid dissolves to a green solution",
+        "vi": "khi dư kiềm, kết tủa tan thành dung dịch màu xanh lục"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 861",
+          "text": "solves in potassium and sodium hydroxides to form green solutions of chromites"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5"],
+  "missing": [
+    {
+      "what": "formula of the ion",
+      "why": "The old books write chromites such as KCrO2. The ion Cr(OH)4- is in equilibria (chromium-iii-hydrolysis-4)."
+    }
+  ],
+  "reviewedBy": []
+}

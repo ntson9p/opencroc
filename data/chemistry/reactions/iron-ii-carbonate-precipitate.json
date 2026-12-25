@@ -1,0 +1,46 @@
+{
+  "id": "iron-ii-carbonate-precipitate",
+  "equation": "Fe+2(aq) + CO3-2(aq) = FeCO3(s)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 153",
+      "text": "white if pure, but soon changing, in the air, to the reddish-brown ferric hydroxide"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 602",
+      "text": "cipitate it as a greenish-white substance, which readily dissolves in acids"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 142",
+      "text": "the precipitates are normal carbonates; with zinc, cobalt, and nickel salts, they are basic carbonates"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "greenish-white precipitate that soon turns brown in air",
+        "vi": "kết tủa trắng ánh lục, để ngoài không khí nhanh chóng hoá nâu"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 602",
+          "text": "cipitate it as a greenish-white substance, which readily dissolves in acids"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 153",
+          "text": "white if pure, but soon changing, in the air, to the reddish-brown ferric hydroxide"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

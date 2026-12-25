@@ -1,0 +1,73 @@
+{
+  "id": "sodium-chloride-with-concentrated-sulfuric-acid",
+  "equation": "NaCl(s) + H2SO4(l) = NaHSO4(s) + HCl(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 206",
+      "text": "When some concentrated sulphuric acid is poured upon sodium chloride, a vigorous effervescence is noticed."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 206",
+      "text": "only a gentle heat is applied, all that remains in the flask is a white solid, sodium-hydrogen sulphate"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 209",
+      "text": "In the commercial preparation of hydrochloric acid the hydrogen chloride is, of course"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 209",
+      "text": "is obtained by the action of sulphuric acid on common salt"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 331",
+      "text": "For commercial purposes, made by treating NaCl with H2S04 and distilling."
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "Many bubbles at the crystals",
+        "vi": "Sủi bọt mạnh trên bề mặt tinh thể"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 206",
+          "text": "When some concentrated sulphuric acid is poured upon sodium chloride, a vigorous effervescence is noticed."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 206",
+          "text": "This shows that bubbles of a gas are forming upon the salt crystals"
+        }
+      ]
+    },
+    {
+      "what": "smoke",
+      "words": {
+        "en": "A colourless gas that makes white fumes in moist air. It is poisonous.",
+        "vi": "Khí không màu, bốc khói trắng trong không khí ẩm. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 313, Physical Description",
+          "text": "Hydrogen chloride, anhydrous appears as a colorless gas with a sharp, pungent odor. Fumes strongly in moist air."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 313, Health Hazards",
+          "text": "TOXIC and/or CORROSIVE; may be fatal if inhaled, ingested or absorbed through skin."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.3"],
+  "reviewedBy": []
+}

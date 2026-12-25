@@ -1,0 +1,62 @@
+{
+  "id": "iron-oxide-with-carbon-monoxide",
+  "equation": "Fe2O3(s) + 3 CO(g) = 2 Fe(s) + 3 CO2(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 683",
+      "text": "ferric oxide, for instance, is reduced to the metal in the blast furnace"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 683",
+      "text": "Fe203 + 3CO = 2Fe + 3C02."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 886",
+      "text": "the carbon monoxide reduces the oxide of iron to particles of soft iron"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 578",
+      "text": "iron (q.v.) is manufactured by the reduction of the oxide of iron by gaseous carbon monoxide in the blast furnace"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "500 to 900 °C",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 886",
+          "text": "the temperature is higher (500-900°), and the carbon monoxide reduces the oxide of iron"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "Iron remains as a metal. Carbon monoxide is poisonous.",
+        "vi": "Còn lại kim loại sắt. Khí cacbon monoxit độc."
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 886",
+          "text": "the carbon monoxide reduces the oxide of iron to particles of soft iron"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 579",
+          "text": "The gas is an active poison. When inhaled it unites with the haemoglobin of the blood"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.4", "0620: 9.6"],
+  "reviewedBy": []
+}

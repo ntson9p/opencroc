@@ -1,0 +1,41 @@
+{
+  "id": "bromine-with-iron-ii",
+  "equation": "2 Fe+2(aq) + Br2(aq) = 2 Fe+3(aq) + 2 Br-(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 342",
+      "text": "changes ferrous to ferric salts"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "pale green solution turns yellow-brown",
+        "vi": "dung dịch lục nhạt chuyển sang vàng nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 899",
+          "text": "is very pale-green"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 895",
+          "text": "the yellow-brown color of solutions of ferric salts being due to the presence of ferric hydroxide"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "smith-1922, mellor-1918 and ostwald-1914 describe this only for chlorine."
+    }
+  ],
+  "reviewedBy": []
+}

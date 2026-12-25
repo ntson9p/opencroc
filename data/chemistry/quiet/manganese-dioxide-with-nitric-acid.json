@@ -1,0 +1,17 @@
+{
+  "id": "manganese-dioxide-with-nitric-acid",
+  "between": ["MnO2(s)"],
+  "and": ["HNO3(aq)"],
+  "why": {
+    "en": "Manganese dioxide does not dissolve in nitric acid.",
+    "vi": "Mangan đioxit không tan trong axit nitric."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 173",
+      "text": "insoluble in nitric acid, dilute or concentrated: concentrated sulphuric acid with heat decomposes it"
+    }
+  ],
+  "reviewedBy": []
+}

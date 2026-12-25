@@ -1,0 +1,46 @@
+{
+  "id": "hydrogen-peroxide-by-itself",
+  "equation": "2 H2O2(aq) = 2 H2O(l) + O2(g)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 182",
+      "text": "It slowly evolves oxygen, so that it must not be kept in perfectly close vessels"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 181",
+      "text": "2H202 = 2H20 + 02, i.e. the substance decomposes into water and oxygen gas"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 318",
+      "text": "Free alkalies and most salts assist the decomposition"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "a few gas bubbles, very slowly",
+        "vi": "rất chậm, thỉnh thoảng có bọt khí"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 182",
+          "text": "It slowly evolves oxygen, so that it must not be kept in perfectly close vessels"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.2"],
+  "missing": [
+    {
+      "what": "speed as a word",
+      "why": "ostwald-1914 only says slowly."
+    }
+  ],
+  "reviewedBy": []
+}

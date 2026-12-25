@@ -1,0 +1,46 @@
+{
+  "id": "iodine-with-alkali",
+  "equation": "3 I2(aq) + 6 OH-(aq) = 5 I-(aq) + IO3-(aq) + 3 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 351",
+      "text": "Colorless solutions are formed by all the alkali hydroxides with iodine; the rixed alkali hydroxides forming iodides and iodates"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 487",
+      "text": "There is evidence that hypoiodites are formed in cold solutions, but they change quickly to iodates."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "brown solution turns colourless",
+        "vi": "dung dịch chuyển từ nâu sang không màu"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 351",
+          "text": "Colorless solutions are formed by all the alkali hydroxides with iodine; the rixed alkali hydroxides forming iodides and iodates"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 294",
+          "text": "hydroxides, a colourless liquid is obtained which possesses bleaching qualities"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "ammonia",
+      "why": "Ammonia solution is an alkali too, but with iodine it reacts in another and dangerous way. This record is not meant for it."
+    }
+  ],
+  "reviewedBy": []
+}

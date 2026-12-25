@@ -1,0 +1,68 @@
+{
+  "id": "nitrogen-with-oxygen",
+  "equation": "N2(g) + O2(g) = 2 NO(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 532",
+      "text": "Nitrogen and oxygen have no tendency to unite at room temperature to form nitric oxide.",
+      "note": "The next lines say that a high temperature favours it."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 352",
+      "text": "This process does not take place at the ordinary temperature, but does so above 1000°, e.g. in the path of the electric discharge."
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 270",
+      "text": "causing nitrogen to combine with oxygen to form nitric oxide"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "Lightning, electric sparks or a hot engine, above 1000 °C",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 352",
+          "text": "does so above 1000°, e.g. in the path of the electric discharge"
+        },
+        {
+          "source": "brownlee-1926",
+          "place": "p. 239",
+          "text": "combine slowly with oxygen by passing electric sparks through the mixture"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "little by little brown when the gas cools in air, poisonous",
+        "vi": "dần dần có màu nâu khi khí nguội đi trong không khí, độc"
+      },
+      "from": [
+        {
+          "source": "brownlee-1926",
+          "place": "p. 270",
+          "text": "Nitric oxide combines with oxygen from the air to form nitrogen peroxide"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 352",
+          "text": "The brown gas which is immediately formed by the combination of oxygen with nitric oxide"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 10.3", "9701: 12.1"],
+  "reviewedBy": []
+}

@@ -1,0 +1,76 @@
+{
+  "id": "lead-with-nitric-acid-dilute",
+  "equation": "3 Pb(s) + 8 HNO3(aq) = 3 Pb+2(aq) + 6 NO3-(aq) + 2 NO(g) + 4 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 830",
+      "text": "Nitric acid attacks it readily, giving lead nitrate and oxides of nitrogen (p. 535)."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 535",
+      "text": "The reader should note the constant production of nitric oxide with diluted acid"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 30",
+      "text": "Nitric acid is the proper solvent for metallic lead, the lead nitrate formed is readily soluble in water"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 794",
+      "text": "Lead is rapidly dissolved by nitric acid"
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless, poisonous gas that turns brown in air",
+        "vi": "sủi bọt khí không màu, độc, hoá nâu trong không khí"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 830",
+          "text": "Nitric acid attacks it readily, giving lead nitrate and oxides of nitrogen (p. 535)."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 535",
+          "text": "The nitric oxide is liberated as a colorless gas, but forms the brown tetroxide at once on meeting the oxygen of the air",
+          "note": "Said about copper."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas",
+          "note": "\"Nitrogen peroxide\" is nitrogen dioxide."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves",
+        "vi": "kim loại tan dần"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 794",
+          "text": "Lead is rapidly dissolved by nitric acid"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "gas",
+      "why": "No source names nitrogen monoxide for lead alone. Smith sends the reader from lead to his general rule for diluted acid."
+    }
+  ],
+  "reviewedBy": []
+}

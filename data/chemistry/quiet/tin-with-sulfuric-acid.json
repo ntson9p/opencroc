@@ -1,0 +1,23 @@
+{
+  "id": "tin-with-sulfuric-acid",
+  "between": ["Sn(s)"],
+  "and": ["HSO4-(aq)", "H2SO4(l)"],
+  "why": {
+    "en": "Sulfuric acid only attacks tin fast when it is hot and concentrated.",
+    "vi": "Axit sunfuric chỉ tác dụng nhanh với thiếc khi đặc và nóng."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 83",
+      "text": "not at all even in hot acid if more",
+      "note": "The sentence is about acid with more water than H2SO4·6H2O, so about half acid and half water. Dilute acid in schools is much weaker."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 789",
+      "text": "Tin is but slowly attacked by cold sulphuric acid, but the hot concentrated acid dissolves the metal"
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chromate-with-acid",
+  "equation": "2 CrO4-2(aq) + 2 H+(aq) = Cr2O7-2(aq) + H2O(l)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 637",
+      "text": "For if any acid, even a weak one, is added to the solution of potassium chromate, a change of colour from yellow to orange occurs"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 469",
+      "text": "The Cr04 ions are supposed to be unstable in the presence of the H' ions of acids : 2Cr04 + 2H' = Cr2Or + H20"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "yellow solution turns orange",
+        "vi": "dung dịch chuyển từ vàng sang da cam"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 637",
+          "text": "For if any acid, even a weak one, is added to the solution of potassium chromate, a change of colour from yellow to orange occurs"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 7.1"],
+  "missing": [],
+  "reviewedBy": []
+}

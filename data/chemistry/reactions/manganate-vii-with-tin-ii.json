@@ -1,0 +1,46 @@
+{
+  "id": "manganate-vii-with-tin-ii",
+  "equation": "2 MnO4-(aq) + 5 Sn+2(aq) + 16 H+(aq) = 2 Mn+2(aq) + 5 Sn+4(aq) + 8 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 177",
+      "text": "are reduced to the dyad (Mn\") by H2C2O4 , HH2PO2 , H2S , K2S , H2SO3 , H2O2 (in neutral or alkaline solution to Mn IV), HCl , HBr , HI , HCNS , Hg' , Sn\"",
+      "note": "read from the scan"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "purple solution turns colourless",
+        "vi": "dung dịch chuyển từ tím sang không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 320",
+          "text": "The permanganate is deep reddish-purple in color, while the products are colorless"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 627",
+          "text": "ganate, the red colour disappears so long as reducing substance is still present"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "without acid",
+      "why": "The potassium manganate(VII) on our shelf has no acid in it. What is seen then has a record of its own, if a source says it."
+    },
+    {
+      "what": "second source",
+      "why": "smith-1922, mellor-1918 and ostwald-1914 do not describe it for tin(II)."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,46 @@
+{
+  "id": "carbon-dioxide-with-stable-chemicals",
+  "between": ["CO2(g)"],
+  "and": [
+    "SO2(g)",
+    "HCl(g)",
+    "Cl2(g)",
+    "NO2(g)",
+    "SiO2(s)",
+    "Al2O3(s)",
+    "Fe2O3(s)",
+    "MnO2(s)",
+    "S(s)",
+    "Zn(s)",
+    "Fe(s)",
+    "Ni(s)",
+    "Sn(s)",
+    "Pb(s)",
+    "Cu(s)",
+    "Ag(s)",
+    "Au(s)"
+  ],
+  "why": {
+    "en": "Carbon dioxide is stable and hardly reacts with anything but alkalis and very active metals.",
+    "vi": "Cacbon đioxit bền, hầu như chỉ phản ứng với kiềm và kim loại rất hoạt động."
+  },
+  "from": [
+    {
+      "source": "brownlee-1926",
+      "place": "p. 325",
+      "text": "Carbon dioxide is chemically inactive toward most substances."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 574",
+      "text": "Carbon dioxide is a stable compound"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 511",
+      "text": "the nitrogen peroxide can be removed by passing a current of carbon dioxide through the warm acid",
+      "note": "The two gases go off together."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,74 @@
+{
+  "id": "rusting-of-iron",
+  "equation": "4 Fe(s) + 3 O2(g) + 2 H2O(l) = 2 Fe2O3·H2O(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 892",
+      "text": "ordinary iron rusts in moist air or under water."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 91",
+      "text": "rusting in moist air yields a hydrated ferric oxide",
+      "note": "The amount of water in rust varies. We write one H2O for each Fe2O3."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 486",
+      "text": "Dry iron in dry air does not rust, moisture must be present before rusting can occur."
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 23925, Stability/Shelf Life",
+      "text": "Stable in dry air but readily oxidizes in moist air forming \"rust\" (chiefly oxide, hydrated)."
+    }
+  ],
+  "needs": [
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 486",
+          "text": "Dry iron in dry air does not rust, moisture must be present before rusting can occur."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 892",
+          "text": "ordinary iron rusts in moist air or under water."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "a reddish-brown layer of rust",
+        "vi": "lớp gỉ màu nâu đỏ"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 486",
+          "text": "it soon becomes covered with a reddish-brown film which is called rust."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 9",
+          "text": "Inspection now shows some reddish particles, where rusting has taken place."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.5"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "Moist iron powder shows rust \"after an hour or more\" (Smith, p. 9). No source says how long it takes until most of the iron has rusted."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,46 @@
+{
+  "id": "silver-chloride-precipitate",
+  "equation": "Ag+(aq) + Cl-(aq) = AgCl(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 751",
+      "text": "are formed as curdy precipitates when a salt of silver is added"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 14",
+      "text": "With silver nitrate T.S. it yields a white, curdy precipitate, insoluble in nitric acid, but readily soluble in ammonia water"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 708",
+      "text": "a white precipitate which becomes flocculent on being shaken, and turns grey on being exposed to light"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate, slowly grey in light",
+        "vi": "kết tủa trắng, để ngoài ánh sáng dần hoá xám"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 708",
+          "text": "a white precipitate which becomes flocculent on being shaken, and turns grey on being exposed to light"
+        },
+        {
+          "source": "usp-1916",
+          "place": "p. 14",
+          "text": "With silver nitrate T.S. it yields a white, curdy precipitate, insoluble in nitric acid, but readily soluble in ammonia water"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5", "9701: 11.3"],
+  "missing": [],
+  "reviewedBy": []
+}

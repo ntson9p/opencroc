@@ -1,0 +1,49 @@
+{
+  "id": "ammonia-with-hydrogen-chloride",
+  "equation": "NH3(g) + HCl(g) = NH4Cl(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 541",
+      "text": "If ammonia gas be brought in contact with hydrogen chloride, dense white fumes of ammonium chloride are formed"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 212",
+      "text": "Hydrogen chloride unites directly with ammonia gas to form a cloud of solid particles of ammonium chloride"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 334",
+      "text": "is readily detected by the white fumes formed when brought in contact with ammonia vapor"
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "dense white smoke of a fine solid",
+        "vi": "khói trắng dày đặc gồm các hạt rắn nhỏ"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 541",
+          "text": "dense white fumes of ammonium chloride are formed"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 212",
+          "text": "a cloud of solid particles of ammonium chloride"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 334",
+          "text": "white fumes formed when brought in contact with ammonia vapor"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 3.4", "9701: 12.1"],
+  "reviewedBy": []
+}

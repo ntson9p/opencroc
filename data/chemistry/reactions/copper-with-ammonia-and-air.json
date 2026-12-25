@@ -1,0 +1,53 @@
+{
+  "id": "copper-with-ammonia-and-air",
+  "equation": "2 Cu(s) + 8 NH3(aq) + O2(g) + 2 H2O(l) = 2 Cu(NH3)4+2(aq) + 4 OH-(aq)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 378",
+      "text": "Ammonia acts on copper in the presence of air, forming a deep blue solution."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 674",
+      "text": "the formation of a complex compound of dicuprion and ammonia which is characterised by the production of a dark-blue coloration in the mixed solution",
+      "note": "The next sentence names the ion Cu(NH3)4+2."
+    }
+  ],
+  "needs": [
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 378",
+          "text": "Ammonia acts on copper in the presence of air, forming a deep blue solution."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "the solution slowly turns deep blue",
+        "vi": "dung dịch dần chuyển sang màu xanh lam đậm"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 378",
+          "text": "Ammonia acts on copper in the presence of air, forming a deep blue solution."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 28.3"],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "Only Mellor describes the metal with ammonia and air. Ostwald gives the ion that makes the blue colour."
+    }
+  ],
+  "reviewedBy": []
+}

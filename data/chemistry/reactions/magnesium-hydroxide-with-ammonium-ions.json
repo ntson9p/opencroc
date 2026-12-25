@@ -1,0 +1,48 @@
+{
+  "id": "magnesium-hydroxide-with-ammonium-ions",
+  "equation": "Mg(OH)2(s) + 2 NH4+(aq) = Mg+2(aq) + 2 NH3(aq) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 766",
+      "text": "magnesium hydroxide interacts with solutions of ammonium salts and passes into solution"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 339",
+      "text": "is soluble in ammonium salts, and hence the precipitation with ammonia is incomplete",
+      "note": "Magnesium hydroxide."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 599",
+      "text": "magnesium hydroxide is dissolved in ammonium salts"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The powder dissolves",
+        "vi": "Bột tan dần"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 766",
+          "text": "magnesium hydroxide interacts with solutions of ammonium salts and passes into solution"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 766",
+          "text": "all the magnesium hydroxide may thus dissolve",
+          "note": "Only with much more ammonium chloride than hydroxide."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,57 @@
+{
+  "id": "nitric-acid-with-sulfur",
+  "equation": "S(s) + 2 HNO3(aq) = SO4-2(aq) + 2 H+(aq) + 2 NO(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 536",
+      "text": "phur boiled in nitric acid gives sulphuric acid, along with nitric oxide"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 513",
+      "text": "S + 2HN03 = H2S04 + 2NO"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 279",
+      "text": "S becomes H2S04 ."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 536",
+          "text": "phur boiled in nitric acid gives sulphuric acid, along with nitric oxide"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "gas that turns brown in air, which is poisonous",
+        "vi": "khí hoá nâu trong không khí, độc"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 535",
+          "text": "The nitric oxide is liberated as a colorless gas, but forms the brown tetroxide at once on meeting the oxygen of the air"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "concentrated acid",
+      "why": "Then nitrogen dioxide forms instead of nitrogen monoxide (smith-1922, p. 536)."
+    }
+  ],
+  "reviewedBy": []
+}

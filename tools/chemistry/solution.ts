@@ -3,8 +3,9 @@ import type { Equilibrium } from "./schema.ts";
 
 /**
  * A rough picture of a mixture in water at 25 °C: which form acids and bases take, the pH, and
- * which solids would form. It ignores the forces between ions, so it can only say *whether*
- * something happens. The app itself calculates far more exactly (docs/spec/08-chemistry.md).
+ * which solids would form. The forces between ions are only estimated, and ions that stay
+ * together are ignored, so it can only say *whether* something happens. The app itself
+ * calculates far more exactly (docs/spec/08-chemistry.md).
  */
 export interface Constants {
   /** Forms of one acid, from the one with the most protons. log K for losing all protons so far. */
@@ -117,9 +118,33 @@ export interface Balance {
   readonly species: ReadonlyMap<string, number>;
   /** Protons that each family has lost on average, by its first form. */
   readonly lost: ReadonlyMap<string, number>;
+  /** All forms of each family together, by its first form. */
+  readonly totals: ReadonlyMap<string, number>;
+  /** Ionic strength in mol per litre. */
+  readonly strength: number;
 }
 
-export function balance(amounts: Amounts, { families }: Constants): Balance {
+/**
+ * How much less an ion counts because of all others, as a logarithm. This is the equation of
+ * Davies, for water at 25 °C. It holds up to about 0.5 mol/L.
+ */
+function damping(charge: number, strength: number): number {
+  const root = Math.sqrt(Math.min(strength, 0.5));
+  return -0.509 * charge ** 2 * (root / (1 + root) - 0.3 * root ** 2);
+}
+
+export function balance(amounts: Amounts, constants: Constants): Balance {
+  let found = balanceAt(amounts, constants, 0);
+  for (let i = 0; i < 20; i += 1) {
+    const next = balanceAt(amounts, constants, found.strength);
+    const isSteady = Math.abs(next.strength - found.strength) < 1e-3 * found.strength;
+    found = next;
+    if (isSteady) break;
+  }
+  return found;
+}
+
+function balanceAt(amounts: Amounts, { families }: Constants, strength: number): Balance {
   const totals = new Map<readonly Form[], number>();
   const fixed: [string, number][] = [];
   for (const [species, amount] of amounts) {
@@ -133,12 +158,15 @@ export function balance(amounts: Amounts, { families }: Constants): Balance {
   for (const [species, amount] of amounts) added += chargeOf(species) * amount;
   if (Math.abs(added) > 1e-9) throw new Error("A solution has no charge.");
   const sharesAt = (forms: readonly Form[], pH: number) => {
-    const weights = forms.map(({ logK, lost }) => 10 ** (logK + lost * pH));
+    const weights = forms.map(
+      ({ logK, lost, charge }) => 10 ** (logK + lost * pH - damping(charge, strength)),
+    );
     const sum = weights.reduce((a, b) => a + b, 0);
     return weights.map((weight) => weight / sum);
   };
+  const more = 10 ** -damping(1, strength);
   const chargeAt = (pH: number) => {
-    let charge = 10 ** -pH - 10 ** (WATER + pH);
+    let charge = (10 ** -pH - 10 ** (WATER + pH)) * more;
     for (const [species, amount] of fixed) charge += chargeOf(species) * amount;
     for (const [forms, total] of totals) {
       const shares = sharesAt(forms, pH);
@@ -149,7 +177,7 @@ export function balance(amounts: Amounts, { families }: Constants): Balance {
     return charge;
   };
   let [low, high] = [-2, 16];
-  for (let i = 0; i < 60; i += 1) {
+  for (let i = 0; i < 40; i += 1) {
     const middle = (low + high) / 2;
     if (chargeAt(middle) > 0) low = middle;
     else high = middle;
@@ -157,32 +185,34 @@ export function balance(amounts: Amounts, { families }: Constants): Balance {
   const pH = (low + high) / 2;
   const species = new Map<string, number>([
     ...fixed,
-    ["H+", 10 ** -pH],
-    ["OH-", 10 ** (WATER + pH)],
+    ["H+", 10 ** -pH * more],
+    ["OH-", 10 ** (WATER + pH) * more],
   ]);
   const lost = new Map<string, number>();
+  const sums = new Map<string, number>();
   for (const [forms, total] of totals) {
     const shares = sharesAt(forms, pH);
     forms.forEach((form, i) => {
       species.set(form.species, total * (shares[i] ?? 0));
     });
     const [first] = forms;
-    if (first)
-      lost.set(
-        first.species,
-        forms.reduce((sum, f, i) => sum + f.lost * (shares[i] ?? 0), 0),
-      );
+    if (!first) continue;
+    const average = forms.reduce((sum, form, i) => sum + form.lost * (shares[i] ?? 0), 0);
+    lost.set(first.species, average);
+    sums.set(first.species, total);
   }
-  return { pH, species, lost };
+  let ions = 0;
+  for (const [name, amount] of species) ions += (amount * chargeOf(name) ** 2) / 2;
+  return { pH, species, lost, totals: sums, strength: ions };
 }
 
 /** How far a solution is above the limit for a solid: more than 0 means that it forms. */
-export function excess({ species }: Balance, { ions, logK }: Solid): number {
+export function excess({ species, strength }: Balance, { ions, logK }: Solid): number {
   let log = -logK;
   for (const { species: ion, count } of ions) {
     const amount = species.get(ion);
     if (!amount) return Number.NEGATIVE_INFINITY;
-    log += count * Math.log10(amount);
+    log += count * (Math.log10(amount) + damping(chargeOf(ion), strength));
   }
   return log;
 }

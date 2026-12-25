@@ -1,0 +1,47 @@
+{
+  "id": "magnesium-with-ammonium-ions",
+  "equation": "Mg(s) + 2 NH4+(aq) = Mg+2(aq) + 2 NH3(aq) + H2(g)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 214",
+      "text": "Mg + 3NH4Cl = NH4MgCl3 + 2NH3 + H2",
+      "note": "Words read from the scan. The words before: \"Soluble in ammonium salts\". We leave out the ions that only watch."
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 273",
+      "text": "aq. soln. of ammonium chloride or carbonate dissolve magnesium with the evolution of hydrogen"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 338",
+      "text": "Magnesium reacts with aqueous solutions of ammonium salts",
+      "note": "The sentence ends on page 339: \"with the evolution of hydrogen\"."
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless gas",
+        "vi": "sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 273",
+          "text": "aq. soln. of ammonium chloride or carbonate dissolve magnesium with the evolution of hydrogen"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "Mellor (1923, p. 273) calls it \"vigorous\" in ammonium chloride, but gives no time."
+    }
+  ],
+  "reviewedBy": []
+}

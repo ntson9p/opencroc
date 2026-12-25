@@ -1,0 +1,32 @@
+{
+  "id": "least-active-metals-with-powders",
+  "between": ["Cu(s)", "Ag(s)", "Au(s)"],
+  "and": [
+    "CuO(s)",
+    "ZnO(s)",
+    "Fe2O3(s)",
+    "PbO(s)",
+    "MnO2(s)",
+    "ZnCO3(s)",
+    "Cu2(OH)2CO3(s)",
+    "PbBr2(s)"
+  ],
+  "why": {
+    "en": "Dry powders hardly react with metals at room temperature, because their grains only touch.",
+    "vi": "Ở nhiệt độ thường, bột khô hầu như không phản ứng với kim loại, vì các hạt chỉ chạm vào nhau."
+  },
+  "from": [
+    {
+      "source": "remsen-1903",
+      "place": "p. 90",
+      "text": "it is generally necessary to bring them together in solution",
+      "note": "If one solid is to act upon another. The book says that the grains stay apart, however fine the powder is."
+    },
+    {
+      "source": "mendeleeff-1901",
+      "place": "p. 187",
+      "text": "The solid state is characterised by the immobility of its particles"
+    }
+  ],
+  "reviewedBy": []
+}

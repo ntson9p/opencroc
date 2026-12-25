@@ -1,0 +1,89 @@
+{
+  "id": "tin-with-nitric-acid-concentrated",
+  "equation": "Sn(s) + 4 HNO3(aq) = SnO2(s) + 4 NO2(g) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 754",
+      "text": "nitric acid oxidises it to insoluble dioxide."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 824",
+      "text": "With concentrated nitric acid, stannic nitrate is formed, but most of this salt is hydrolyzed by the water",
+      "note": "The next lines give stannic acid, which is tin(IV) oxide with water, and nitrogen dioxide."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 536",
+      "text": "formation of nitrogen tetroxide with concentrated acid.",
+      "note": "The sentence begins on page 535: the author calls this \"invariable\"."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 83",
+      "text": "nitric acid rapidly converts it into metastannic acid, insoluble in acids"
+    }
+  ],
+  "needs": [
+    {
+      "what": "concentrated",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 824",
+          "text": "With concentrated nitric acid, stannic nitrate is formed, but most of this salt is hydrolyzed by the water"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "a brown, poisonous gas (nitrogen dioxide)",
+        "vi": "khí màu nâu, độc (nitơ đioxit)"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 536",
+          "text": "formation of nitrogen tetroxide with concentrated acid.",
+          "note": "The sentence begins on page 535: the author calls this \"invariable\"."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "Nitrogen dioxide appears as a reddish brown gas"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas",
+          "note": "\"Nitrogen peroxide\" is nitrogen dioxide."
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "a white solid stays behind",
+        "vi": "còn lại chất rắn màu trắng"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 754",
+          "text": "nitric acid oxidises it to insoluble dioxide."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 12",
+          "text": "the white powder from tin is oxide of tin."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

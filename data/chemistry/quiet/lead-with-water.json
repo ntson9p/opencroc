@@ -1,0 +1,23 @@
+{
+  "id": "lead-with-water",
+  "between": ["Pb(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "Lead does not react with water.",
+    "vi": "Chì không phản ứng với nước."
+  },
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 794",
+      "text": "Perfectly dry air, and air-free water, have no action on the metal"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 30",
+      "text": "Pure water free from air is without action upon pure lead",
+      "note": "The sentence goes on: water with air and carbon dioxide attacks lead, but \"very slowly\"."
+    }
+  ],
+  "reviewedBy": []
+}

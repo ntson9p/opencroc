@@ -1,0 +1,50 @@
+{
+  "id": "potassium-nitrate-heated",
+  "equation": "2 KNO3(s) = 2 KNO2(s) + O2(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 517",
+      "text": "The nitrates of the alkalies form nitrites and oxygen : 2KN03 = 2KN02 + 02."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 537",
+      "text": "When the nitrates of potassium and sodium are heated, they lose one unit of oxygen, and the nitrites remain"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 341",
+      "text": "When strongly heated, the salt melts without decomposition. At higher temperatures it evolves oxygen and is partly reduced to nitrite."
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 341",
+          "text": "When strongly heated, the salt melts without decomposition. At higher temperatures it evolves oxygen and is partly reduced to nitrite."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "melts",
+      "words": {
+        "en": "The salt melts first, then a gas comes out: oxygen",
+        "vi": "Muối nóng chảy trước, sau đó có khí thoát ra là oxi"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 341",
+          "text": "When strongly heated, the salt melts without decomposition. At higher temperatures it evolves oxygen and is partly reduced to nitrite."
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

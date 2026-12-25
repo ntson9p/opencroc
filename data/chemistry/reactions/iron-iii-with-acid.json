@@ -1,0 +1,47 @@
+{
+  "id": "iron-iii-with-acid",
+  "equation": "FeOH+2(aq) + H+(aq) = Fe+3(aq) + H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 895",
+      "text": "the hydrolysis may be reversed and the color may be almost destroyed, particularly in the case of the nitrate, when excess of the acid is added"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 597",
+      "text": "the solution loses more and more its red-brown colour. This is best seen by acidifying with nitric acid."
+    }
+  ],
+  "except": ["Cl-(aq)", "CH3COOH(aq)", "C6H8O7(aq)", "H3PO4(aq)", "SO2(aq)"],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "the yellow-brown solution becomes much paler",
+        "vi": "dung dịch vàng nâu nhạt màu đi nhiều"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 895",
+          "text": "the hydrolysis may be reversed and the color may be almost destroyed, particularly in the case of the nitrate, when excess of the acid is added"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 597",
+          "text": "the solution loses more and more its red-brown colour. This is best seen by acidifying with nitric acid."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "weak acids",
+      "why": "Ethanoic, citric and phosphoric acid form compounds with iron(III) that have their own colours. No source of ours describes them."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,61 @@
+{
+  "id": "iodate-with-sulfur-dioxide",
+  "equation": "2 IO3-(aq) + 5 SO2(aq) + 4 H2O(l) = I2(aq) + 5 SO4-2(aq) + 8 H+(aq)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 422",
+      "text": "2HI03+ 4H20 + 5S02 = 5H2S04+ I2"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 359",
+      "text": "H2S03 , with excess of HI03 , becomes H2S04 and I"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 446",
+      "text": "the blue color produced by the liberated iodine appears suddenly after the lapse of a minute or more"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "colourless solution suddenly turns brown after a while; with starch, dark blue",
+        "vi": "dung dịch không màu sau một lúc đột ngột chuyển sang nâu; nếu có hồ tinh bột thì xanh đen"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 446",
+          "text": "the blue color produced by the liberated iodine appears suddenly after the lapse of a minute or more"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 223",
+          "text": "The iodine, when moist, is deep brown in color."
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "minutes",
+    "from": [
+      {
+        "source": "smith-1922",
+        "place": "p. 446",
+        "text": "the blue color produced by the liberated iodine appears suddenly after the lapse of a minute or more"
+      }
+    ]
+  },
+  "syllabus": ["9701: 8.1"],
+  "missing": [
+    {
+      "what": "much sulfur dioxide",
+      "why": "Then the iodine turns into colourless iodide again. The colour only stays if there is enough iodate."
+    }
+  ],
+  "reviewedBy": []
+}

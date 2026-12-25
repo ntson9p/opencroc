@@ -1,0 +1,66 @@
+{
+  "id": "tin-with-chlorine",
+  "equation": "Sn(s) + 2 Cl2(g) = SnCl4(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 824",
+      "text": "The dried gas converts the tin into stannic chloride SnCl4",
+      "note": "The gas is chlorine."
+    },
+    {
+      "source": "hsdb",
+      "origin": "other-handbook",
+      "place": "PubChem CID 5352426, Hazardous Reactivities and Incompatibilities",
+      "text": "WHEN HEATED IN CHLORINE, TIN REACTS, PRODUCING LIGHT & MUCH HEAT.",
+      "note": "NFPA, Fire Protection Guide on Hazardous Materials."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "other-handbook",
+          "place": "PubChem CID 5352426, Hazardous Reactivities and Incompatibilities",
+          "text": "WHEN HEATED IN CHLORINE, TIN REACTS, PRODUCING LIGHT & MUCH HEAT."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "glow",
+      "words": {
+        "en": "the hot metal glows",
+        "vi": "kim loại nóng phát sáng"
+      },
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "other-handbook",
+          "place": "PubChem CID 5352426, Hazardous Reactivities and Incompatibilities",
+          "text": "WHEN HEATED IN CHLORINE, TIN REACTS, PRODUCING LIGHT & MUCH HEAT."
+        }
+      ]
+    },
+    {
+      "what": "smoke",
+      "words": {
+        "en": "a colourless liquid that fumes in moist air",
+        "vi": "chất lỏng không màu, bốc khói trong không khí ẩm"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 826",
+          "text": "which fumes very strongly in moist air",
+          "note": "About tin(IV) chloride: \"a colorless liquid\"."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

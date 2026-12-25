@@ -1,0 +1,82 @@
+{
+  "id": "calcium-nitrate-heated",
+  "equation": "2 Ca(NO3)2(s) = 2 CaO(s) + 4 NO2(g) + O2(g)",
+  "from": [
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 24963, Decomposition",
+      "text": "WHEN HEATED TO INCANDESCENCE, CALCIUM NITRATE DECOMP INTO /NITROGEN OXIDE, CALCIUM OXIDE AND OXYGEN/.",
+      "origin": "other-work",
+      "note": "ILO Encyclopaedia of Occupational Health and Safety"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 700",
+      "text": "The nitrates, when heated moderately, give the nitrites, but the latter are broken up by heating and yield the oxide of the metal, and nitrogen tetroxide."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 700",
+      "text": "the oxide of the metal, and nitrogen tetroxide."
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 24963, Decomposition",
+          "text": "WHEN HEATED TO INCANDESCENCE, CALCIUM NITRATE DECOMP INTO /NITROGEN OXIDE, CALCIUM OXIDE AND OXYGEN/.",
+          "origin": "other-work",
+          "note": "ILO Encyclopaedia of Occupational Health and Safety"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "A red-brown gas. It is poisonous.",
+        "vi": "Khí màu nâu đỏ. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "Nitrogen dioxide appears as a reddish brown gas"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas"
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "A solid remains, calcium oxide",
+        "vi": "Còn lại chất rắn là canxi oxit"
+      },
+      "from": [
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 24963, Decomposition",
+          "text": "WHEN HEATED TO INCANDESCENCE, CALCIUM NITRATE DECOMP INTO /NITROGEN OXIDE, CALCIUM OXIDE AND OXYGEN/.",
+          "origin": "other-work",
+          "note": "ILO Encyclopaedia of Occupational Health and Safety"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 10.1", "9701: 27.1"],
+  "missing": [
+    {
+      "what": "first step",
+      "why": "With less heat the nitrite forms first (Smith, p. 700)."
+    }
+  ],
+  "reviewedBy": []
+}

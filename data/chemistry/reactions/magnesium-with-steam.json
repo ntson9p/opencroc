@@ -1,0 +1,83 @@
+{
+  "id": "magnesium-with-steam",
+  "equation": "Mg(s) + H2O(g) = MgO(s) + H2(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 49",
+      "text": "at a red heat, the metal appears to burst into flame, forming magnesium oxide.",
+      "note": "About magnesium ribbon in steam."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 116",
+      "text": "With steam at a red heat, metals like iron, zinc, and magnesium, also red-hot, interact vigorously.",
+      "note": "The next lines: hydrogen is set free and \"the oxides are formed in this case\"."
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 5462224, Fire Potential",
+      "text": "Burns in air; continues to burn in a current of steam."
+    }
+  ],
+  "needs": [
+    {
+      "what": "steam",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 338",
+          "text": "When heated in a current of steam, magnesium takes fire, and continues burning"
+        }
+      ]
+    },
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 116",
+          "text": "With steam at a red heat, metals like iron, zinc, and magnesium, also red-hot, interact vigorously."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "the metal catches fire",
+        "vi": "kim loại bốc cháy"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 338",
+          "text": "When heated in a current of steam, magnesium takes fire, and continues burning"
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "a white solid stays behind",
+        "vi": "còn lại chất rắn màu trắng"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 49",
+          "text": "at a red heat, the metal appears to burst into flame, forming magnesium oxide."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 345",
+          "text": "Magnesium oxide is white"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.4"],
+  "reviewedBy": []
+}

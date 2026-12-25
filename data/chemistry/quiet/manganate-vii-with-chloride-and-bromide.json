@@ -1,0 +1,28 @@
+{
+  "id": "manganate-vii-with-chloride-and-bromide",
+  "between": ["MnO4-(aq)"],
+  "and": ["Cl-(aq)", "Br-(aq)"],
+  "why": {
+    "en": "Without much acid, chloride and bromide ions do not change the purple manganate(VII).",
+    "vi": "Khi không có nhiều axit, ion clorua và bromua không làm đổi màu tím của manganat(VII)."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 355",
+      "text": "(distinction from bromides, which do not decolor permanganates)"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 176",
+      "text": "(distinction from chloride and bromide)"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 627",
+      "text": "If no iron is present, it is possible even to warm dilute solu- tions of the two substances without appreciable action occurring",
+      "note": "The two substances are hydrochloric acid and permanganate."
+    }
+  ],
+  "reviewedBy": []
+}

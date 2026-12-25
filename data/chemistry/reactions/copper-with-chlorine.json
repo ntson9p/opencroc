@@ -1,0 +1,60 @@
+{
+  "id": "copper-with-chlorine",
+  "equation": "Cu(s) + Cl2(g) = CuCl2(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 221",
+      "text": "catches fire when thrust into the gas, giving a fog of solid cupric chloride CuCl2.",
+      "note": "About copper \"in the condition of thin leaf\"."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 238",
+      "text": "Copper, brass foil, Dutch metal, phosphorus, boron, and silicon also ignite spontaneously in chlorine.",
+      "note": "A thicker wire must be hot: \"hot brass wire\"."
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "thin copper catches fire by itself",
+        "vi": "lá đồng mỏng tự bốc cháy"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 221",
+          "text": "catches fire when thrust into the gas, giving a fog of solid cupric chloride CuCl2."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 238",
+          "text": "Copper, brass foil, Dutch metal, phosphorus, boron, and silicon also ignite spontaneously in chlorine."
+        }
+      ]
+    },
+    {
+      "what": "smoke",
+      "words": {
+        "en": "a brown smoke of copper(II) chloride",
+        "vi": "khói màu nâu của đồng(II) clorua"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 221",
+          "text": "catches fire when thrust into the gas, giving a fog of solid cupric chloride CuCl2."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 249",
+          "text": "Cupric chloride, when anhydrous, is a dark brown solid."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

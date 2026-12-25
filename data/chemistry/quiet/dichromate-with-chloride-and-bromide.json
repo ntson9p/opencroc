@@ -1,0 +1,23 @@
+{
+  "id": "dichromate-with-chloride-and-bromide",
+  "between": ["Cr2O7-2(aq)"],
+  "and": ["Cl-(aq)", "Br-(aq)"],
+  "why": {
+    "en": "Dichromate takes no electrons from chloride or bromide ions in dilute solutions.",
+    "vi": "Trong dung dịch loãng, đicromat không oxi hoá được ion clorua và bromua."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 346",
+      "text": "KBr is not decomposed by a boiling concentrated solution of K2Cr207"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 858",
+      "text": "In dilute solutions, unless a body capable of being oxidized is present, no actual decomposition",
+      "note": "Smith says this of dichromate with free acids. Only concentrated hydrochloric acid itself reacts."
+    }
+  ],
+  "reviewedBy": []
+}

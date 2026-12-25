@@ -1,0 +1,66 @@
+{
+  "id": "copper-hydroxide-heated",
+  "equation": "Cu(OH)2(s) = CuO(s) + H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 743",
+      "text": "When the mixture is boiled, the hydroxide loses water and forms a black, hydrated cupric oxide"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 106",
+      "text": "by boiling, to CuO"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 389",
+      "text": "Boiling water converts it into cupric oxide."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 743",
+          "text": "When the mixture is boiled, the hydroxide loses water and forms a black, hydrated cupric oxide"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 389",
+          "text": "Boiling water converts it into cupric oxide."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "The blue solid turns black",
+        "vi": "Chất rắn màu xanh lam chuyển sang màu đen"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 105",
+          "text": "Cupric oxide, black, and hydroxide, blue, are insoluble in water, soluble in dilute acids"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 743",
+          "text": "When the mixture is boiled, the hydroxide loses water and forms a black, hydrated cupric oxide"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "cold",
+      "why": "It also turns black slowly in the cold (Prescott and Johnson, p. 106)."
+    }
+  ],
+  "reviewedBy": []
+}

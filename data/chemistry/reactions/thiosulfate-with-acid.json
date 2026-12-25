@@ -1,0 +1,104 @@
+{
+  "id": "thiosulfate-with-acid",
+  "equation": "S2O3-2(aq) + 2 H+(aq) = S(s) + SO2(g) + H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 448",
+      "text": "By the addition of acids to a solution of sodium thiosulphate, the thiosulphuric acid is set free"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 448",
+      "text": "but the latter instantly decomposes, giving a precipitate of sulphur"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 400",
+      "text": "liberates sulphur dioxide (recognized by its odor"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 400",
+      "text": "a white precipitate of sulphur is also formed"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 313",
+      "text": "The precipitation of sulphur with evolution of sulphurous anhydride, by addition of dilute acids — as hydrochloric or acetic — is characteristic of"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 313",
+      "text": "sulphurous anhydride, by addition of dilute acids — as hydrochloric or acetic — is characteristic of thiosulphates."
+    }
+  ],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "The solution turns cloudy: a white precipitate of sulfur",
+        "vi": "Dung dịch vẩn đục: xuất hiện kết tủa lưu huỳnh màu trắng"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 400",
+          "text": "a white precipitate of sulphur is also formed"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 323",
+          "text": "turbidity occurs after a few moments, owing to the separation of sulphur and formation of sulphurous acid"
+        }
+      ]
+    },
+    {
+      "what": "smell",
+      "words": {
+        "en": "A choking smell like burning sulfur. The gas is poisonous.",
+        "vi": "Khí mùi hắc như lưu huỳnh cháy. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 400",
+          "text": "liberates sulphur dioxide (recognized by its odor"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 318",
+          "text": "is a colorless gas of a strong- suffocating- odor of burning sulphur"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 318",
+          "text": "The gas and the free acid, not the salts, are quite poisonous"
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "seconds",
+    "from": [
+      {
+        "source": "ostwald-1914",
+        "place": "p. 324",
+        "text": "only after half a minute does a turbidity, due to separated sulphur, suddenly appear"
+      },
+      {
+        "source": "ostwald-1914",
+        "place": "p. 323",
+        "text": "turbidity occurs after a few moments, owing to the separation of sulphur and formation of sulphurous acid"
+      }
+    ]
+  },
+  "syllabus": ["0620: 6.2", "9701: 8.1"],
+  "missing": [
+    {
+      "what": "yellow colour",
+      "why": "School books call the precipitate pale yellow. The sources here say white."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,67 @@
+{
+  "id": "sodium-with-chlorine",
+  "equation": "2 Na(s) + Cl2(g) = 2 NaCl(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 221",
+      "text": "Sodium burns brilliantly, giving a cloud of sodium chloride."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 238",
+      "text": "Molten sodium, hot brass wire, and iron wire also burn in chlorine."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 238",
+          "text": "Molten sodium, hot brass wire, and iron wire also burn in chlorine."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "burns with a bright light",
+        "vi": "cháy sáng"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 221",
+          "text": "Sodium burns brilliantly, giving a cloud of sodium chloride."
+        }
+      ]
+    },
+    {
+      "what": "smoke",
+      "words": {
+        "en": "white smoke of sodium chloride",
+        "vi": "khói trắng natri clorua"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 221",
+          "text": "Sodium burns brilliantly, giving a cloud of sodium chloride."
+        },
+        {
+          "source": "hsdb",
+          "origin": "hawley",
+          "place": "PubChem CID 5234, Color/Form",
+          "text": "white, crystalline powder",
+          "note": "About sodium chloride."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 9.2"],
+  "reviewedBy": []
+}

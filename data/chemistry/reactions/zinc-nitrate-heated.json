@@ -1,0 +1,91 @@
+{
+  "id": "zinc-nitrate-heated",
+  "equation": "2 Zn(NO3)2(s) = 2 ZnO(s) + 4 NO2(g) + O2(g)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 178",
+      "text": "Zinc oxide (ZnO) is made by igniting in the air either metallic zinc, its hydroxide, carbonate, nitrate, oxalate"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 531",
+      "text": "This substance is liberated by heating nitrates, other than those of potassium, sodium, or ammonium, such as the nitrates of lead and copper"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 531",
+      "text": "The nitrates of metals above mercury in the E. M. series (p. 404) leave the oxide."
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 24518, Decomposition",
+      "text": "When heated to decomp it emits toxic fumes of /nitrogen oxides and zinc oxide/.",
+      "origin": "sax"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 531",
+          "text": "This substance is liberated by heating nitrates, other than those of potassium, sodium, or ammonium, such as the nitrates of lead and copper"
+        },
+        {
+          "source": "penfield-1898",
+          "place": "p. 100",
+          "text": "for they are so readily decomposed that .NO, gas is given off even on moderate ignition."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "A red-brown gas. It is poisonous.",
+        "vi": "Khí màu nâu đỏ. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "Nitrogen dioxide appears as a reddish brown gas"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas"
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "The powder is yellow while hot and white when cold",
+        "vi": "Bột có màu vàng khi nóng và màu trắng khi nguội"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 770",
+          "text": "It turns yellow when heated, recovering its whiteness when cold"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 653",
+          "text": "Zinc oxide is white in the cold, but appears yellow when hot"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "equation",
+      "why": "The sources give the products of the group of metals. The equation follows the one for copper nitrate."
+    }
+  ],
+  "reviewedBy": []
+}

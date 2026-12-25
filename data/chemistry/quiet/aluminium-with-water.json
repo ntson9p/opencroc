@@ -1,0 +1,23 @@
+{
+  "id": "aluminium-with-water",
+  "between": ["Al(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "A thin film of oxide protects aluminium.",
+    "vi": "Lớp màng oxit mỏng bảo vệ nhôm."
+  },
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 633",
+      "text": "in moist air and in boiling water, a superficial film of oxide seems to protect the metal from further action."
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 5359268, Stability/Shelf Life",
+      "text": "In moist air, oxide film forms which protects metal from corrosion."
+    }
+  ],
+  "reviewedBy": []
+}

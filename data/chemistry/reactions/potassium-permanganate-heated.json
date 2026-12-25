@@ -1,0 +1,73 @@
+{
+  "id": "potassium-permanganate-heated",
+  "equation": "2 KMnO4(s) = K2MnO4(s) + MnO2(s) + O2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 883",
+      "text": "When dry potassium permanganate is heated, it decomposes as follows"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 883",
+      "text": "2KMnO4 -> K2Mn04 + MnO2 + O2."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 342",
+      "text": "at about 240° C. it decomposes, yielding oxygen, potassium manganate, and manganese dioxide."
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 516875, Decomposition",
+      "text": "DECOMP AT ABOUT 240 °C WITH EVOLUTION OF OXYGEN",
+      "origin": "merck-index"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "detail": "240 °C",
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 342",
+          "text": "at about 240° C. it decomposes, yielding oxygen, potassium manganate, and manganese dioxide."
+        },
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 516875, Decomposition",
+          "text": "DECOMP AT ABOUT 240 °C WITH EVOLUTION OF OXYGEN",
+          "origin": "merck-index"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "sound",
+      "words": {
+        "en": "The crystals crackle",
+        "vi": "Tinh thể nổ lách tách"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 342",
+          "text": "When heated, the salt decrepitates"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "colour of the residue",
+      "why": "No source found that describes how it looks."
+    },
+    {
+      "what": "glowing splint",
+      "why": "No source found that describes it for this salt."
+    }
+  ],
+  "reviewedBy": []
+}

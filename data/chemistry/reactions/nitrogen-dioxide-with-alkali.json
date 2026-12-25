@@ -1,0 +1,30 @@
+{
+  "id": "nitrogen-dioxide-with-alkali",
+  "equation": "2 NO2(g) + 2 OH-(aq) = NO2-(aq) + NO3-(aq) + H2O(l)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 529",
+      "text": "and with aqueous solutions of the alkalies, the corresponding salts are obtained",
+      "note": "The sentence before says that nitric and nitrous acid form with cold water."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 3032552, Air and Water Reactions",
+      "text": "reacts with alkalis to form nitrate and nitrites"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 532",
+      "text": "If a base is present, a mixture of the nitrate and nitrite of the metal is produced"
+    }
+  ],
+  "sees": [],
+  "missing": [
+    {
+      "what": "sees",
+      "why": "No source says what it looks like in alkali. The brown gas should disappear, as it does in water."
+    }
+  ],
+  "reviewedBy": []
+}

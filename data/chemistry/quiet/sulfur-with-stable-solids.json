@@ -1,0 +1,36 @@
+{
+  "id": "sulfur-with-stable-solids",
+  "between": ["S(s)"],
+  "and": [
+    "MgO(s)",
+    "CaO(s)",
+    "ZnO(s)",
+    "Fe2O3(s)",
+    "Al2O3(s)",
+    "SiO2(s)",
+    "CaCO3(s)",
+    "MgCO3(s)",
+    "ZnCO3(s)",
+    "Cu2(OH)2CO3(s)",
+    "Mg(OH)2(s)",
+    "PbBr2(s)"
+  ],
+  "why": {
+    "en": "Dry sulfur does not react with these powders unless they are heated.",
+    "vi": "Lưu huỳnh khô không phản ứng với các bột này nếu không đun nóng."
+  },
+  "from": [
+    {
+      "source": "remsen-1903",
+      "place": "p. 90",
+      "text": "it is generally necessary to bring them together in solution",
+      "note": "If one solid is to act upon another. The book says that the grains stay apart, however fine the powder is."
+    },
+    {
+      "source": "mendeleeff-1901",
+      "place": "p. 88",
+      "text": "finely powdered solids which do not react on each other at the ordinary temperature may do so under an increased pressure"
+    }
+  ],
+  "reviewedBy": []
+}

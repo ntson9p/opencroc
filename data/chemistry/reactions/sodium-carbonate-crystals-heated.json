@@ -1,0 +1,63 @@
+{
+  "id": "sodium-carbonate-crystals-heated",
+  "equation": "Na2CO3·10H2O(s) = Na2CO3(s) + 10 H2O(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 688",
+      "text": "The common form of sodium carbonate consists of large monoclinic crystals"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 689",
+      "text": "loses nine of the ten molecules of water which it contains when it is exposed in an open vessel."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 689",
+      "text": "this in turn can be completely dehydrated"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "detail": "melts at 35.2 °C",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 689",
+          "text": "When warmed it melts at 35.2°, giving a solution of sodium carbonate in water."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "melts",
+      "words": {
+        "en": "The crystals first melt in their own water, then a dry solid remains",
+        "vi": "Tinh thể lúc đầu chảy ra trong nước kết tinh, sau đó còn lại chất rắn khô"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 689",
+          "text": "When warmed it melts at 35.2°, giving a solution of sodium carbonate in water."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 689",
+          "text": "this in turn can be completely dehydrated"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 2.3"],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "Only Smith describes the melting and the drying."
+    }
+  ],
+  "reviewedBy": []
+}

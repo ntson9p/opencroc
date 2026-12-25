@@ -1,0 +1,41 @@
+{
+  "id": "nickel-hydroxide-precipitate",
+  "equation": "Ni+2(aq) + 2 OH-(aq) = Ni(OH)2(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 496",
+      "text": "tion of a nickel salt, a pale green precipitate of nickelous hydroxide, Ni(OH)2"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 648",
+      "text": "soluble bases give a pale-green precipitate of nickel hydroxide"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 169",
+      "text": "pale green, not oxidized by exposure to the air"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "pale green precipitate",
+        "vi": "kết tủa xanh lục nhạt"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 496",
+          "text": "tion of a nickel salt, a pale green precipitate of nickelous hydroxide, Ni(OH)2"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

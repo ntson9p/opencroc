@@ -1,0 +1,107 @@
+{
+  "id": "iron-burning",
+  "equation": "3 Fe(s) + 2 O2(g) = Fe3O4(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 893",
+      "text": "Iron burns in oxygen and interacts with superheated steam, in both cases giving Fe304."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 78",
+      "text": "On warming the edge of the heap with a flame the iron begins to glow, and it gradually burns, forming a blackish, coherent, friable mass",
+      "note": "About iron powder in air."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 151",
+      "text": "Finely divided iron burns in the air when ignited"
+    }
+  ],
+  "needs": [
+    {
+      "what": "flame",
+      "detail": "powder in air, wire only in pure oxygen",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 78",
+          "text": "On warming the edge of the heap with a flame the iron begins to glow, and it gradually burns"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 151",
+          "text": "Finely divided iron burns in the air when ignited"
+        }
+      ]
+    },
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 151",
+          "text": "Finely divided iron burns in the air when ignited"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "glow",
+      "words": {
+        "en": "the powder glows",
+        "vi": "bột sắt nóng sáng"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 78",
+          "text": "On warming the edge of the heap with a flame the iron begins to glow, and it gradually burns"
+        }
+      ]
+    },
+    {
+      "what": "flame",
+      "words": {
+        "en": "bright sparks",
+        "vi": "tia lửa sáng"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 78",
+          "text": "Each particle then burns, forming a brilliant, star-shaped spark."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 109",
+          "text": "then the iron begins to burn with scintillations",
+          "note": "A steel spring in pure oxygen."
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "a black solid",
+        "vi": "chất rắn màu đen"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 78",
+          "text": "forming a blackish, coherent, friable mass"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 49",
+          "text": "is converted into a black oxide precisely similar to that produced by the combustion of iron in oxygen gas."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.1"],
+  "reviewedBy": []
+}

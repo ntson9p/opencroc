@@ -1,0 +1,51 @@
+{
+  "id": "cobalt-ii-chloride-with-water",
+  "equation": "CoCl2(s) + 6 H2O(l) = CoCl2·6H2O(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 900",
+      "text": "It forms red prisms, and when partially or completely dehydrated becomes deep- blue"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 900",
+      "text": "comes blue when warmed and afterwards takes up moisture from the air"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 3032536, Record Description",
+      "text": "Pale blue leaflets, turns pink upon exposure to moist air."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "blue solid turns pink",
+        "vi": "chất rắn xanh lam chuyển sang hồng"
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 3032536, Record Description",
+          "text": "Pale blue leaflets, turns pink upon exposure to moist air."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 900",
+          "text": "Most cobaltous compounds are red when hydrated or in solu- tion"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 900",
+          "text": "It forms red prisms, and when partially or completely dehydrated becomes deep- blue"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 10.1", "0620: 6.3"],
+  "missing": [],
+  "reviewedBy": []
+}

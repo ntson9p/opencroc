@@ -1,0 +1,47 @@
+{
+  "id": "manganese-ii-hydroxide-in-air",
+  "equation": "4 Mn(OH)2(s) + O2(g) = 4 MnO(OH)(s) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 174",
+      "text": "white, soon turning brown in the air by oxidation to manganic hydroxide, MnO(OH)"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 878",
+      "text": "The hydroxide quickly darkens when exposed to the air and passes over into hydrated manganic oxide MnO(OH)"
+    }
+  ],
+  "needs": [
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 878",
+          "text": "The hydroxide quickly darkens when exposed to the air and passes over into hydrated manganic oxide MnO(OH)"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "white solid turns brown",
+        "vi": "chất rắn trắng chuyển sang nâu"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 174",
+          "text": "white, soon turning brown in the air by oxidation to manganic hydroxide, MnO(OH)"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [],
+  "reviewedBy": []
+}

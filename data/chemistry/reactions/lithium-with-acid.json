@@ -1,0 +1,42 @@
+{
+  "id": "lithium-with-acid",
+  "equation": "2 Li(s) + 2 H+(aq) = 2 Li+(aq) + H2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 129",
+      "text": "All the metals above hydrogen displace this element from dilute acids (and from water), while those below it do not.",
+      "note": "A list on page 404 shows the order."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 235",
+      "text": "soluble in acids with formation of salts"
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 3028194, Other Experimental Properties",
+      "text": "reacts violently with inorganic acids"
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "dangerous: violent bubbling of a colourless gas",
+        "vi": "nguy hiểm: sủi bọt khí không màu rất mãnh liệt"
+      },
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 3028194, Other Experimental Properties",
+          "text": "reacts violently with inorganic acids"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

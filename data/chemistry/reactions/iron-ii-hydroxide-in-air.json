@@ -1,0 +1,47 @@
+{
+  "id": "iron-ii-hydroxide-in-air",
+  "equation": "4 Fe(OH)2(s) + O2(g) + 2 H2O(l) = 4 Fe(OH)3(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 496",
+      "text": "The white precipitate rapidly absorbs oxygen, and passes into ferric hydroxide, Fe(OH)3"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 894",
+      "text": "comes dirty-green and finally brown, by oxidation"
+    }
+  ],
+  "needs": [
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 496",
+          "text": "The white precipitate rapidly absorbs oxygen, and passes into ferric hydroxide, Fe(OH)3"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "green solid turns brown",
+        "vi": "chất rắn màu lục chuyển sang nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 894",
+          "text": "comes dirty-green and finally brown, by oxidation"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5"],
+  "missing": [],
+  "reviewedBy": []
+}

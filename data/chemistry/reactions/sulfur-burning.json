@@ -1,0 +1,99 @@
+{
+  "id": "sulfur-burning",
+  "equation": "S(s) + O2(g) = SO2(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 135",
+      "text": "Sulphur burns with a lavender-blue flame, forming gaseous sulphur dioxide"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 295",
+      "text": "Heated in the air, sulphur burns with a blue flame, forming an oxygen compound with a choking smell, sulphur dioxide."
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 215",
+      "text": "When sulphur burns in oxygen or in air, sulphur dioxide is formed"
+    }
+  ],
+  "needs": [
+    {
+      "what": "flame",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 295",
+          "text": "Heated in the air, sulphur burns with a blue flame"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 89",
+          "text": "When the sulphur is heated, it burns in the oxygen"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "blue flame, much brighter in oxygen",
+        "vi": "ngọn lửa màu xanh lam, sáng hơn nhiều trong khí oxi"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 108",
+          "text": "Sulphur burns in air with a pale blue flame, scarcely visible in daylight."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 108",
+          "text": "it flares up vigorously and rapidly burns with a bright blue flame"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 135",
+          "text": "Sulphur burns with a lavender-blue flame"
+        }
+      ]
+    },
+    {
+      "what": "smell",
+      "words": {
+        "en": "choking gas, poisonous",
+        "vi": "khí mùi hắc, độc"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 295",
+          "text": "an oxygen compound with a choking smell, sulphur dioxide"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 419",
+          "text": "Sulphur dioxide is an acute blood poison."
+        }
+      ]
+    },
+    {
+      "what": "melts",
+      "words": {
+        "en": "yellow solid melts first",
+        "vi": "chất rắn màu vàng nóng chảy trước"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 92",
+          "text": "melts at 120° C. to a honey-coloured liquid and readily inflames in the air"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.3", "0620: 10.3", "9701: 9.2"],
+  "reviewedBy": []
+}

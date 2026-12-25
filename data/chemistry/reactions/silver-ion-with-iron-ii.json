@@ -1,0 +1,46 @@
+{
+  "id": "silver-ion-with-iron-ii",
+  "equation": "Ag+(aq) + Fe+2(aq) = Ag(s) + Fe+3(aq)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 598",
+      "text": "This occurs, for example, on mixing a ferrous salt with a silver salt"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 26",
+      "text": "silver nitrate and ferrous sulphate (separa- tion of metallic silver)"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 50",
+      "text": "Ferrous sulphate in the cold incompletely reduces silver salts"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "grey solid: silver",
+        "vi": "chất rắn màu xám: bạc"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 26",
+          "text": "silver nitrate and ferrous sulphate (separa- tion of metallic silver)"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "grey colour",
+      "why": "The sources name metallic silver but not how the fine powder looks."
+    }
+  ],
+  "reviewedBy": []
+}

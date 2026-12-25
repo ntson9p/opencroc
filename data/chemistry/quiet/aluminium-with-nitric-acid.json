@@ -1,0 +1,28 @@
+{
+  "id": "aluminium-with-nitric-acid",
+  "between": ["Al(s)"],
+  "and": ["HNO3(aq)"],
+  "why": {
+    "en": "A layer of oxide protects aluminium, so nitric acid hardly reacts with it.",
+    "vi": "Lớp oxit bảo vệ nhôm nên axit nitric hầu như không phản ứng."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 580",
+      "text": "In nitric acid it readily becomes passive, i.e. becomes coated with a layer which is not attacked by the acid, and then remains unchanged."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 634",
+      "text": "Nitric acid, dilute or concentrated, acts so slowly that nitric acid is usually said to have \" no action on aluminium.\""
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 810",
+      "text": "the action is slow in the former case, and almost nil in the latter.",
+      "note": "\"The latter\" is nitric acid."
+    }
+  ],
+  "reviewedBy": []
+}

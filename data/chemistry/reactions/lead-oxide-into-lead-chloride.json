@@ -1,0 +1,40 @@
+{
+  "id": "lead-oxide-into-lead-chloride",
+  "equation": "PbO(s) + 2 H+(aq) + 2 Cl-(aq) = PbCl2(s) + H2O(l)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 252",
+      "text": "It is also made by dissolving lead oxide or carbonate in hot hydrochloric acid. On cooling, the solution deposits crystals of lead chloride"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 30",
+      "text": "are readily dissolved or transposed by acids forming the corresponding salts, i. e., PbO + H,SO, = PbSO4 + H,O"
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "A solid remains, because the lead chloride hardly dissolves in cold acid",
+        "vi": "Vẫn còn chất rắn, vì chì(II) clorua ít tan trong axit nguội"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 252",
+          "text": "It is also made by dissolving lead oxide or carbonate in hot hydrochloric acid. On cooling, the solution deposits crystals of lead chloride"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3"],
+  "missing": [
+    {
+      "what": "colour",
+      "why": "No source found that describes how the powder changes its colour in cold hydrochloric acid."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,47 @@
+{
+  "id": "dichromate-with-iron-ii",
+  "equation": "Cr2O7-2(aq) + 6 Fe+2(aq) + 14 H+(aq) = 2 Cr+3(aq) + 6 Fe+3(aq) + 7 H2O(l)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 467",
+      "text": "6FeS04 + K2Cr20r + 7H2S04 = 3Fe2(S04)3"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 158",
+      "text": "Ferrous salts are rapidly oxidized to ferric salts by solutions of chro- mates, the chromium being reduced to the triad condition"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "orange solution turns green",
+        "vi": "dung dịch chuyển từ da cam sang xanh lục"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 469",
+          "text": "the former are yellow, the latter orange or red"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 861",
+          "text": "The solution is green, as are all solutions of chromic salts after they have been boiled",
+          "note": "Cold and without other ions the solution can also be violet."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "without acid",
+      "why": "The potassium dichromate on our shelf has no acid in it. No source says what happens then."
+    }
+  ],
+  "reviewedBy": []
+}

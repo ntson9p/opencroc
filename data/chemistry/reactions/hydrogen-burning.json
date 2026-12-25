@@ -1,0 +1,95 @@
+{
+  "id": "hydrogen-burning",
+  "equation": "2 H2(g) + O2(g) = 2 H2O(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 126",
+      "text": "Hydrogen, delivered from a jet, burns in air or pure oxygen."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 46",
+      "text": "water is a hydrogen oxide formed when hydrogen burns in air"
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 37",
+      "text": "Hydrogen burns in oxygen or in air, forming water."
+    }
+  ],
+  "needs": [
+    {
+      "what": "flame",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 126",
+          "text": "contact with a body at a bright-red heat"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 43",
+          "text": "Plunge a lighted taper into a jar of the gas held mouth downwards; the gas is combustible"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "pale blue flame that can hardly be seen",
+        "vi": "ngọn lửa màu xanh lam nhạt, khó nhìn thấy"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 126",
+          "text": "almost invisible blue flame"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 43",
+          "text": "it burns with a scarcely visible blue flame at the mouth of the jar"
+        }
+      ]
+    },
+    {
+      "what": "coating",
+      "words": {
+        "en": "drops of water on a cold surface",
+        "vi": "giọt nước đọng trên bề mặt lạnh"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 126",
+          "text": "condenses to droplets of water the steam that is produced"
+        },
+        {
+          "source": "brownlee-1926",
+          "place": "p. 33",
+          "text": "it may be condensed on a cool surface"
+        }
+      ]
+    },
+    {
+      "what": "sound",
+      "words": {
+        "en": "bang if the gases were mixed before",
+        "vi": "tiếng nổ nếu hai khí đã trộn với nhau trước khi cháy"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 149",
+          "text": "it burns with a report like the shot of a gun",
+          "note": "About bubbles of soap-water filled with the mixed gases."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5"],
+  "reviewedBy": []
+}

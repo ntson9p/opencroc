@@ -1,0 +1,89 @@
+{
+  "id": "dichromate-with-concentrated-hydrochloric-acid",
+  "equation": "Cr2O7-2(aq) + 14 HCl(aq) = 2 Cr+3(aq) + 8 Cl-(aq) + 3 Cl2(g) + 7 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 858",
+      "text": "When concentrated hydrochloric acid is used, this acid itself suffers oxidation"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 149",
+      "text": "Hydrochloric acid reduces chromates to chromic chloride on boiling, with evolution of chlorine"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 467",
+      "text": "When heated with hydrochloric acid, chlorine is produced"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 858",
+      "text": "K2Cr207 + 14HC1",
+      "note": "The equation goes on: 2 KCl + 2 CrCl3 + 7 H2O + 3 Cl2."
+    }
+  ],
+  "needs": [
+    {
+      "what": "hot and concentrated",
+      "detail": "hydrochloric acid",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 149",
+          "text": "Hydrochloric acid reduces chromates to chromic chloride on boiling, with evolution of chlorine"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 858",
+          "text": "When concentrated hydrochloric acid is used, this acid itself suffers oxidation"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "yellow-green gas, which is poisonous",
+        "vi": "khí màu vàng lục, độc"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 149",
+          "text": "Hydrochloric acid reduces chromates to chromic chloride on boiling, with evolution of chlorine"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 237",
+          "text": "is yellowish-green in colour, and it has the taste and smell of chlorine itself"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "orange solution turns green",
+        "vi": "dung dịch chuyển từ da cam sang xanh lục"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 469",
+          "text": "the former are yellow, the latter orange or red"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 861",
+          "text": "The solution is green, as are all solutions of chromic salts after they have been boiled",
+          "note": "Cold and without other ions the solution can also be violet."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [],
+  "reviewedBy": []
+}

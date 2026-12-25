@@ -1,0 +1,50 @@
+{
+  "id": "zinc-oxide-with-iron-iii-ions",
+  "equation": "3 ZnO(s) + 2 Fe+3(aq) + 3 H2O(l) = 2 Fe(OH)3(s) + 3 Zn+2(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 158",
+      "text": "precipitates solutions of Fe\"' , Al , Cr'\" and Cu completely",
+      "note": "Zinc oxide. It stays apart from manganese, cobalt and nickel."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "red-brown precipitate",
+        "vi": "kết tủa nâu đỏ"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 254",
+          "text": "a reddish-brown precipitate of ferric hydroxide will be formed"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 896",
+          "text": "Ferric hydroxide Fe(OH)3 appears as a brown precipitate when a base is added to a ferric salt."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "Smith, Mellor and Ostwald do not describe it."
+    },
+    {
+      "what": "exact precipitate",
+      "why": "The source does not name it. The equation shows the hydroxide, but a basic salt can form as well."
+    },
+    {
+      "what": "speed",
+      "why": "The source does not say how long it takes."
+    }
+  ],
+  "reviewedBy": []
+}

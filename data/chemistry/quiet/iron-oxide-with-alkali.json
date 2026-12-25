@@ -1,0 +1,17 @@
+{
+  "id": "iron-oxide-with-alkali",
+  "between": ["Fe2O3(s)"],
+  "and": ["OH-(aq)"],
+  "why": {
+    "en": "Iron(III) oxide is not acidic at all, so alkalis do nothing to it.",
+    "vi": "Sắt(III) oxit không có tính axit nên không phản ứng với kiềm."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 811",
+      "text": "The ferric oxide, having no tendency to form a carbonate or to interact with a base, remains unchanged."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,41 @@
+{
+  "id": "basic-copper-carbonate-precipitate",
+  "equation": "2 Cu+2(aq) + 2 CO3-2(aq) + H2O(l) = Cu2(OH)2CO3(s) + CO2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 744",
+      "text": "2CuS04 + 2Na2C03 + H20 -> Cu2(OH)2C03 + 2Na2S04 + C02"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 106",
+      "text": "precipitate the greenish-blue, basic carbonate"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "blue-green precipitate",
+        "vi": "kết tủa màu lục lam"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 746",
+          "text": "Bases throw down the blue hydroxide, and carbonates precipitate a green basic salt"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 106",
+          "text": "precipitate the greenish-blue, basic carbonate"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

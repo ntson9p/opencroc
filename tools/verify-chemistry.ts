@@ -62,8 +62,9 @@ async function contentOf(source: string, place: string): Promise<string | undefi
 let [found, scans] = [0, 0];
 const lost: string[] = [];
 for (const kind of readdirSync(root, { withFileTypes: true })) {
-  if (!kind.isDirectory()) continue;
-  for (const file of readdirSync(`${root}/${kind.name}`)) {
+  if (["sources.json", "shelf.json"].includes(kind.name) || kind.name.endsWith(".md")) continue;
+  const name = kind.isDirectory() ? `${kind.name}/` : "";
+  for (const file of kind.isDirectory() ? readdirSync(`${root}/${kind.name}`) : [kind.name]) {
     if (only.length > 0 && !only.includes(file.replace(".json", ""))) continue;
     const quotes: { source: string; place: string; text: string; note?: string }[] = [];
     const collect = (value: unknown): void => {
@@ -71,7 +72,7 @@ for (const kind of readdirSync(root, { withFileTypes: true })) {
       if ("source" in value && "text" in value && "place" in value) quotes.push(value as never);
       for (const child of Object.values(value)) collect(child);
     };
-    collect(JSON.parse(readFileSync(`${root}/${kind.name}/${file}`, "utf8")));
+    collect(JSON.parse(readFileSync(`${root}/${name}${file}`, "utf8")));
     for (const { source, place, text, note = "" } of quotes) {
       // Automatic text recognition fails on some old pages. A person or AI read the picture.
       if (note.includes("read from the scan")) {
@@ -81,7 +82,7 @@ for (const kind of readdirSync(root, { withFileTypes: true })) {
       const content = await contentOf(source, place);
       // JSON writes "°" and the like as they are, but quotes with a backslash.
       if (content?.includes(plain(text))) found += 1;
-      else lost.push(`${kind.name}/${file} ${source}, ${place}: "${text}"`);
+      else lost.push(`${name}${file} ${source}, ${place}: "${text}"`);
     }
   }
 }

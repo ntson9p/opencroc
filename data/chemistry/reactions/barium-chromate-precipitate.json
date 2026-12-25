@@ -1,0 +1,36 @@
+{
+  "id": "barium-chromate-precipitate",
+  "equation": "Ba+2(aq) + CrO4-2(aq) = BaCrO4(s)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 638",
+      "text": "This is obtained as a bright-yellow precipitate when the ions Ba\" and Cr04\" come together in solution"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 466",
+      "text": "The precipitation of barium chromate from a solution of a barium salt by adding a soluble chromate"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "yellow precipitate",
+        "vi": "kết tủa vàng"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 638",
+          "text": "This is obtained as a bright-yellow precipitate when the ions Ba\" and Cr04\" come together in solution"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

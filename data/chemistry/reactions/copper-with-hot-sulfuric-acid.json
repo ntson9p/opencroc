@@ -1,0 +1,90 @@
+{
+  "id": "copper-with-hot-sulfuric-acid",
+  "equation": "Cu(s) + 2 H2SO4(l) = Cu+2(aq) + SO4-2(aq) + SO2(g) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 319",
+      "text": "Cu + 2H2S04 = CuS04 + 2H20 + S02.",
+      "note": "Mellor (1918, p. 419) also finds some copper(I) sulfide and copper(I) sulfate."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 419",
+      "text": "+ 2H2S04 = CuS04 + 2H20 + S02.",
+      "note": "The line begins with \"Cu\"."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 105",
+      "text": "also in hot concentrated sulphuric acid, with evolution of sulphurous anhydride",
+      "note": "\"Sulphurous anhydride\" is sulfur dioxide."
+    }
+  ],
+  "needs": [
+    {
+      "what": "hot and concentrated",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 105",
+          "text": "also in hot concentrated sulphuric acid, with evolution of sulphurous anhydride"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 438",
+          "text": "but these metals are attacked by the hot concentrated acid.",
+          "note": "\"These metals\": copper, mercury, antimony, tin, lead and silver, which the cold acid does not attack."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smell",
+      "words": {
+        "en": "a colourless, poisonous gas with a choking smell (sulfur dioxide)",
+        "vi": "khí không màu, độc, mùi hắc (lưu huỳnh đioxit)"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 419",
+          "text": "The gas comes off when the flask is gently warmed."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Sulfur dioxide appears as a colorless gas with a choking or suffocating odor."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Very toxic by inhalation and may irritate the eyes and mucous membranes."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves",
+        "vi": "kim loại tan dần"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 378",
+          "text": "hot sulphuric acid dissolves copper rapidly"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "blue solution",
+      "why": "No source describes the colour in the hot acid. Solutions of copper(II) in water are blue."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,57 @@
+{
+  "id": "magnesium-with-chlorine",
+  "equation": "Mg(s) + Cl2(g) = MgCl2(s)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 214",
+      "text": "It combines directly when heated in contact with N . P . As , S and Cl ."
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 267",
+      "text": "the warm metal burns in chlorine",
+      "note": "The same page: magnesium stays bright for a long time in cold chlorine."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 222",
+      "text": "All the familiar metals, with the exceptions of gold and platinum, combine readily with chlorine."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 214",
+          "text": "It combines directly when heated in contact with N . P . As , S and Cl ."
+        },
+        {
+          "source": "mellor-1923",
+          "place": "p. 267",
+          "text": "the warm metal burns in chlorine"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "the metal burns",
+        "vi": "kim loại cháy"
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 267",
+          "text": "the warm metal burns in chlorine"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 9.2"],
+  "reviewedBy": []
+}

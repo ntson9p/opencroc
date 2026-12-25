@@ -1,0 +1,46 @@
+{
+  "id": "calcium-hydroxide-with-hydrogen-peroxide",
+  "equation": "Ca+2(aq) + H2O2(aq) + 2 OH-(aq) + 6 H2O(l) = CaO2·8H2O(s)",
+  "from": [
+    {
+      "source": "mendeleeff-1901-2",
+      "place": "p. 607",
+      "text": "lime-water be mixed with hydrogen peroxide minute crystals of calcium peroxide",
+      "note": "The text gives the formula CaO2,8H2O."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 731",
+      "text": "peroxides of strontium and calcium may be made in the same way",
+      "note": "From calcium hydroxide and hydrogen peroxide."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 196",
+      "text": "Hydrogen peroxide forms peroxides of the alkalies and alkaline earths when treated with the corresponding hydroxides"
+    }
+  ],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "very small crystals settle out",
+        "vi": "tạo kết tủa dạng tinh thể rất nhỏ"
+      },
+      "from": [
+        {
+          "source": "mendeleeff-1901-2",
+          "place": "p. 607",
+          "text": "lime-water be mixed with hydrogen peroxide minute crystals of calcium peroxide"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "colour",
+      "why": "Smith calls the peroxide without water a white powder. No source names the colour of these crystals."
+    }
+  ],
+  "reviewedBy": []
+}

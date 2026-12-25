@@ -1,0 +1,22 @@
+{
+  "id": "chloride-with-bromine-and-iodine",
+  "between": ["Cl-(aq)"],
+  "and": ["Br2(aq)", "I2(aq)"],
+  "why": {
+    "en": "Bromine and iodine are weaker than chlorine, so they cannot push it out of a chloride.",
+    "vi": "Brom và iot yếu hơn clo nên không đẩy được clo ra khỏi muối clorua."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 285",
+      "text": "The order is, therefore, F, Cl, Br, 0, I, S."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 344",
+      "text": "Br does not act as an oxidizing agent upon the compounds of chlorine"
+    }
+  ],
+  "reviewedBy": []
+}

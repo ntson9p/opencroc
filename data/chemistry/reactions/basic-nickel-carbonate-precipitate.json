@@ -1,0 +1,46 @@
+{
+  "id": "basic-nickel-carbonate-precipitate",
+  "equation": "5 Ni+2(aq) + 2 CO3-2(aq) + 6 OH-(aq) = Ni5(OH)6(CO3)2(s)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 170",
+      "text": "Alkali carbonates precipitate green basic nickelous carbonate, Ni5(OH)6(CO3)2 (composition not constant)",
+      "note": "read from the scan"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "green precipitate",
+        "vi": "kết tủa xanh lục"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 170",
+          "text": "Alkali carbonates precipitate green basic nickelous carbonate, Ni5(OH)6(CO3)2 (composition not constant)",
+          "note": "read from the scan"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [
+    {
+      "what": "where the hydroxide ions come from",
+      "why": "A solution of a carbonate is alkaline, because some carbonate ions take H+ from water."
+    },
+    {
+      "what": "fixed composition",
+      "why": "The basic carbonate has no fixed composition. It changes with temperature and concentration, so the equation shows one example."
+    },
+    {
+      "what": "second source",
+      "why": "smith-1922, mellor-1918 and ostwald-1914 do not describe nickel carbonate."
+    }
+  ],
+  "reviewedBy": []
+}

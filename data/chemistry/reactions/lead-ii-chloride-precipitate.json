@@ -1,0 +1,60 @@
+{
+  "id": "lead-ii-chloride-precipitate",
+  "equation": "Pb+2(aq) + 2 Cl-(aq) = PbCl2(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 830",
+      "text": "Plumbic chloride PbCl2 is precipitated when a soluble chloride is added to a solution of a soluble",
+      "note": "The sentence goes on after a page break: lead salt."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 34",
+      "text": "solutions not too dilute, lead chloride"
+    }
+  ],
+  "needs": [
+    {
+      "what": "concentrated",
+      "detail": "With 0.1 mol/L of both, hardly anything forms",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 34",
+          "text": "solutions not too dilute, lead chloride"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 232",
+          "text": "preciably soluble in cold water, and much more soluble in hot water"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate; hot water dissolves it",
+        "vi": "kết tủa trắng, tan trong nước nóng"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 757",
+          "text": "Mercurous chloride and lead chloride are also white and insoluble"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 232",
+          "text": "preciably soluble in cold water, and much more soluble in hot water"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": [],
+  "except": ["PbBr2(s)"]
+}

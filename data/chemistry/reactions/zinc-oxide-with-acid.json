@@ -1,0 +1,45 @@
+{
+  "id": "zinc-oxide-with-acid",
+  "equation": "ZnO(s) + 2 H+(aq) = Zn+2(aq) + H2O(l)",
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 492",
+      "text": "it dissolves without effervescence in dilute acids, also in ammonia water"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 144",
+      "text": "zinc oxide reacts with sulphuric acid to produce zinc sulphate and water"
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 515",
+      "text": "Zincite is readily soluble in dil. acids—dil. hydrochloric, sulphuric, acetic, and nitric acids."
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The powder dissolves without bubbles",
+        "vi": "Bột tan dần, không sủi bọt khí"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 492",
+          "text": "it dissolves without effervescence in dilute acids, also in ammonia water"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3", "0620: 7.2"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "The sources say \"readily\", but give no time."
+    }
+  ],
+  "reviewedBy": []
+}

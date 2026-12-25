@@ -1,0 +1,28 @@
+{
+  "id": "hydrogen-peroxide-with-sulfite",
+  "between": ["H2O2(aq)"],
+  "and": ["SO3-2(aq)", "HSO3-(aq)", "SO2(aq)"],
+  "why": {
+    "en": "They do react and make sulfate, but everything is colourless and dissolved, so nothing is seen.",
+    "vi": "Chúng có phản ứng tạo thành sunfat, nhưng tất cả đều không màu và tan nên không thấy gì."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 445",
+      "text": "Hydrogen peroxide, potassium permanganate, and other oxidizing agents convert the substance into sulphuric acid likewise"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 196",
+      "text": "used in analytical work for the oxidation of sulphites to sulphates"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 375",
+      "text": "but most of them are colorless",
+      "note": "Smith names potassium, sodium, zinc, chloride, iodide, nitrate and sulfate ions."
+    }
+  ],
+  "reviewedBy": []
+}

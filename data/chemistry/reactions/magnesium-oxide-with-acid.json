@@ -1,0 +1,50 @@
+{
+  "id": "magnesium-oxide-with-acid",
+  "equation": "MgO(s) + 2 H+(aq) = Mg+2(aq) + H2O(l)",
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 264",
+      "text": "Magnesium Oxide is almost insoluble in water; insoluble in alcohol; dissolved by dilute acids."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 235",
+      "text": "regenerate magnesium chloride : MgO + 2HC1 = H20 + MgCl2."
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 282",
+      "text": "prepared crystals by dissolving magnesia in hydrochloric acid"
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The powder dissolves",
+        "vi": "Bột tan dần"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 264",
+          "text": "Magnesium Oxide is almost insoluble in water; insoluble in alcohol; dissolved by dilute acids."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 235",
+          "text": "regenerate magnesium chloride : MgO + 2HC1 = H20 + MgCl2."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 9.2", "9701: 10.1"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "The sources say \"dissolved\" and \"quickly\", but give no time for school acids."
+    }
+  ],
+  "reviewedBy": []
+}

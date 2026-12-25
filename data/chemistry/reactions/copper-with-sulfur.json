@@ -1,0 +1,71 @@
+{
+  "id": "copper-with-sulfur",
+  "equation": "2 Cu(s) + S(s) = Cu2S(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 408",
+      "text": "is produced when copper burns in sulphur vapour ; when an excess of copper filings is heated with sulphur",
+      "note": "About \"cuprous sulphide, Cu2S\"."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 295",
+      "text": "the copper becomes incandescent and combines with the sulphur, also forming a black compound."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 414",
+      "text": "Sulphur, when heated, combines with great vigor with iron (p. 16), copper, and most of the metals."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 408",
+          "text": "when an excess of copper filings is heated with sulphur"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 414",
+          "text": "Sulphur, when heated, combines with great vigor with iron (p. 16), copper, and most of the metals."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "glow",
+      "words": {
+        "en": "the hot copper glows",
+        "vi": "đồng nóng sáng"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 295",
+          "text": "the copper becomes incandescent and combines with the sulphur, also forming a black compound."
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "a black solid",
+        "vi": "chất rắn màu đen"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 295",
+          "text": "the copper becomes incandescent and combines with the sulphur, also forming a black compound."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

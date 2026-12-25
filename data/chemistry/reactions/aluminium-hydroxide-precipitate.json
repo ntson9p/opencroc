@@ -1,0 +1,46 @@
+{
+  "id": "aluminium-hydroxide-precipitate",
+  "equation": "Al+3(aq) + 3 OH-(aq) = Al(OH)3(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 811",
+      "text": "the hydroxide A1(OH)3 is precipitated in gelatinous form"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 581",
+      "text": "is precipitated as a gelatinous, uncoloured precipitate from solutions of aluminium salts, by the addition of a soluble base"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 41",
+      "text": "a white gelatinous precipitate almost insoluble in an excess of ammonia water"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white, jelly-like precipitate",
+        "vi": "kết tủa keo trắng"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 41",
+          "text": "a white gelatinous precipitate almost insoluble in an excess of ammonia water"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 581",
+          "text": "is precipitated as a gelatinous, uncoloured precipitate from solutions of aluminium salts, by the addition of a soluble base"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5"],
+  "missing": [],
+  "reviewedBy": []
+}

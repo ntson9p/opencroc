@@ -1,0 +1,48 @@
+{
+  "id": "silver-ion-with-bromine-water",
+  "equation": "Ag+(aq) + Br2(aq) + H2O(l) = AgBr(s) + HBrO(aq) + H+(aq)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 294",
+      "text": "It is probable that hypobromous acid is first formed: AgN03 + Br2 + H20 = HOBr + AgBr + HN03"
+    }
+  ],
+  "needs": [
+    {
+      "what": "concentrated",
+      "detail": "silver nitrate",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 294",
+          "text": "is formed when bromine water is agitated with a concentrated solution of silver nitrate"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "pale yellow precipitate",
+        "vi": "kết tủa vàng nhạt"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 751",
+          "text": "The second and third are very pale-yellow and yellow respectively"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "smith-1922, ostwald-1914 and prescott-johnson-1904 say nothing about silver nitrate with bromine water."
+    }
+  ],
+  "reviewedBy": []
+}

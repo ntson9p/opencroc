@@ -1,0 +1,69 @@
+{
+  "id": "aluminium-burning",
+  "equation": "4 Al(s) + 3 O2(g) = 2 Al2O3(s)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 580",
+      "text": "the finely divided metal burns with a brilliant light at a red heat."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 633",
+      "text": "at higher temperatures it burns brilliantly with the evolution of much heat.",
+      "note": "The oxide is named two lines above and on page 471: \"the aluminium is oxidized to alumina : … Al2O3\"."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 471",
+      "text": "and the aluminium is oxidized to alumina"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "powder or thin foil",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 580",
+          "text": "the finely divided metal burns with a brilliant light at a red heat."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 633",
+          "text": "Even at 700° to 800° it oxidizes but slowly ; at higher temperatures it burns brilliantly with the evolution of much heat."
+        }
+      ]
+    },
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 633",
+          "text": "at higher temperatures it burns brilliantly with the evolution of much heat.",
+          "note": "The sentence before is about the metal in air."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "a bright light",
+        "vi": "ánh sáng chói"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 580",
+          "text": "the finely divided metal burns with a brilliant light at a red heat."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.1", "9701: 9.2"],
+  "reviewedBy": []
+}

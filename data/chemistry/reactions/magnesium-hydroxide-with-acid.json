@@ -1,0 +1,47 @@
+{
+  "id": "magnesium-hydroxide-with-acid",
+  "equation": "Mg(OH)2(s) + 2 H+(aq) = Mg+2(aq) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 214",
+      "text": "Insoluble in water, soluble in acids."
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 73981, Solubility",
+      "text": "Soluble in dilute acids",
+      "origin": "merck-index"
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The powder dissolves",
+        "vi": "Bột tan dần"
+      },
+      "from": [
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 73981, Solubility",
+          "text": "Soluble in dilute acids",
+          "origin": "merck-index"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 214",
+          "text": "Insoluble in water, soluble in acids."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3", "9701: 9.2", "9701: 10.1"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "No source found that gives a time."
+    }
+  ],
+  "reviewedBy": []
+}

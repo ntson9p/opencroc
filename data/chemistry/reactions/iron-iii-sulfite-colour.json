@@ -1,0 +1,35 @@
+{
+  "id": "iron-iii-sulfite-colour",
+  "equation": "2 Fe+3(aq) + 3 SO3-2(aq) = Fe2(SO3)3(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 319",
+      "text": "Solution of ferric chloride gives a red solution of ferric sulphite"
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "The solution turns red",
+        "vi": "Dung dịch chuyển sang màu đỏ"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 319",
+          "text": "Solution of ferric chloride gives a red solution of ferric sulphite"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "The other books only describe what sulfur dioxide does to iron(III) salts."
+    }
+  ],
+  "reviewedBy": []
+}

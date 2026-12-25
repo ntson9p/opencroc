@@ -1,0 +1,30 @@
+{
+  "id": "oxygen-and-air-with-indicators",
+  "between": ["O2(g)", "air(g)"],
+  "and": [
+    "litmus(aq)",
+    "phenolphthalein(aq)",
+    "methyl-orange(aq)",
+    "bromothymol-blue(aq)",
+    "thymolphthalein(aq)",
+    "universal-indicator(aq)"
+  ],
+  "why": {
+    "en": "Oxygen is neither acidic nor alkaline and does not bleach these dyes in a lesson.",
+    "vi": "Oxi không có tính axit hay tính kiềm và không làm mất màu các chất chỉ thị này trong giờ học."
+  },
+  "from": [
+    {
+      "source": "remsen-1903",
+      "place": "p. 35",
+      "text": "At ordinary temperatures oxygen does not act readily upon most other things"
+    },
+    {
+      "source": "remsen-1903",
+      "place": "p. 264",
+      "text": "exposed to nitrogen or oxygen, or to an artificially prepared mixture of the two gases, no change takes place",
+      "note": "Solutions of alkalis. Nitrogen and oxygen take no acid or alkali away and bring none."
+    }
+  ],
+  "reviewedBy": []
+}

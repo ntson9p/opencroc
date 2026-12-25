@@ -1,0 +1,27 @@
+{
+  "id": "magnesium-with-alkali",
+  "between": ["Mg(s)"],
+  "and": ["OH-(aq)", "NH3(aq)"],
+  "why": {
+    "en": "Magnesium does not react with cold alkalis.",
+    "vi": "Magie không phản ứng với dung dịch kiềm lạnh."
+  },
+  "from": [
+    {
+      "source": "mellor-1923",
+      "place": "p. 273",
+      "text": "cold aq. soln. of the alkali hydroxides do not act on magnesium"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 214",
+      "text": "not acted upon by water or alkalis at ordinary temperature and only slightly at 100"
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 269",
+      "text": "aq. ammonia does not react with magnesium in the cold"
+    }
+  ],
+  "reviewedBy": []
+}

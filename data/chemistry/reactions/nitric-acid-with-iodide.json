@@ -1,0 +1,47 @@
+{
+  "id": "nitric-acid-with-iodide",
+  "equation": "6 I-(aq) + 8 HNO3(aq) = 3 I2(aq) + 6 NO3-(aq) + 2 NO(g) + 4 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 355",
+      "text": "HN03 forms NO and I"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 279",
+      "text": "HI become first 1° ; then as above"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 537",
+      "text": "acid the products are free sulphur, iodine, and sulphuric acid",
+      "note": "The sentence starts on p. 536: hydrogen sulphide, hydrogen iodide and sulphurous acid interact with nitric acid. With diluted nitric acid …"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "colourless solution turns brown",
+        "vi": "dung dịch không màu chuyển sang nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 223",
+          "text": "The iodine, when moist, is deep brown in color."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "how long it takes",
+      "why": "Unless it is warmed, nitric acid works slowly (Prescott and Johnson, p. 278). No source gives a time."
+    }
+  ],
+  "reviewedBy": []
+}

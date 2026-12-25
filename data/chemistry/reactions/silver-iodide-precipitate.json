@@ -1,0 +1,42 @@
+{
+  "id": "silver-iodide-precipitate",
+  "equation": "Ag+(aq) + I-(aq) = AgI(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 751",
+      "text": "are formed as curdy precipitates when a salt of silver is added"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 49",
+      "text": "pale yellow, soluble in excess of the concentrated reagents"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "yellow precipitate",
+        "vi": "kết tủa vàng"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 751",
+          "text": "The second and third are very pale-yellow and yellow respectively",
+          "note": "The second is the bromide, the third the iodide."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 49",
+          "text": "pale yellow, soluble in excess of the concentrated reagents"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5", "9701: 11.3"],
+  "missing": [],
+  "reviewedBy": []
+}

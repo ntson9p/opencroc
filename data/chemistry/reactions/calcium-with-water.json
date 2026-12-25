@@ -1,0 +1,54 @@
+{
+  "id": "calcium-with-water",
+  "equation": "Ca(s) + 2 H2O(l) = Ca(OH)2(s) + H2(g)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 334",
+      "text": "The interaction of water and calcium is rapid, but not violent. Hydrogen and calcium hydroxide are produced"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 115",
+      "text": "Calcium sinks to the bottom, and acts rapidly, but not violently, so that the gas is easily collected"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 211",
+      "text": "it decomposes water, evolving hydrogen and forming Ca(OH)2"
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless gas",
+        "vi": "sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 334",
+          "text": "The interaction of water and calcium is rapid, but not violent. Hydrogen and calcium hydroxide are produced"
+        }
+      ]
+    },
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "the water turns cloudy with a white solid",
+        "vi": "nước vẩn đục do có chất rắn màu trắng"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 115",
+          "text": "The calcium hydroxide (slaked lime) is dissolved only in part, and much of it may be seen after the action, suspended in the water.",
+          "note": "The sentence before calls the hydroxides of potassium, sodium and calcium \"white solids\"."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.4", "9701: 10.1"],
+  "reviewedBy": []
+}

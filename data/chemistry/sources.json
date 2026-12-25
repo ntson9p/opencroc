@@ -348,6 +348,50 @@
       "termsUrl": "https://water.usgs.gov/water-resources/software/PHREEQC/Phreeqc_UserRightsNotice.txt",
       "sha256": "063d44f93713d64798a9b629a91bdd423f57da3783b718b246cda6c403226a03"
     },
+    "brownlee-1926": {
+      "title": "Elementary Principles of Chemistry, revised edition",
+      "authors": "R. B. Brownlee, R. W. Fuller, W. J. Hancock, M. D. Sohon, J. E. Whitsit",
+      "year": 1926,
+      "page": "https://archive.org/details/elementaryprinci00brow",
+      "file": "https://archive.org/download/elementaryprinci00brow/elementaryprinci00brow_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA, where it was printed: more than 95 years old. We copy single sentences, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "5c74566b6967fa312df8ab4911c8dc9251ee1b30f4c046fa7d85df02ac68bdb9"
+    },
+    "remsen-1903": {
+      "title": "A College Text-Book of Chemistry",
+      "authors": "I. Remsen",
+      "year": 1903,
+      "page": "https://archive.org/details/cu31924002971442",
+      "file": "https://archive.org/download/cu31924002971442/cu31924002971442_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA, where it was printed: more than 95 years old. We copy single sentences, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "78ebd1df171fd0aae268be5800240c67a67b8610abe840368791b12b1f349d09"
+    },
+    "mendeleeff-1901": {
+      "title": "The Principles of Chemistry, part one",
+      "authors": "D. Mendeleeff",
+      "year": 1901,
+      "page": "https://archive.org/details/principlesofchem01menduoft",
+      "file": "https://archive.org/download/principlesofchem01menduoft/principlesofchem01menduoft_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA, where it was printed: more than 95 years old. We copy single sentences, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "8f9202bad6697178a9759f2bfa46d0b3ee2403b64bfa78820d7d7550d9bd1a10"
+    },
+    "mendeleeff-1901-2": {
+      "title": "The Principles of Chemistry, part two",
+      "authors": "D. Mendeleeff",
+      "year": 1901,
+      "page": "https://archive.org/details/principlesofchem02menduoft",
+      "file": "https://archive.org/download/principlesofchem02menduoft/principlesofchem02menduoft_djvu.txt",
+      "format": "text",
+      "terms": "Public domain in the USA, where it was printed: more than 95 years old. We copy single sentences, not the book.",
+      "termsUrl": "https://www.copyright.gov/circs/circ15a.pdf",
+      "sha256": "c23943b5418a984765d0e5e378e6ee3d8a18ba4f2951b3d0b33a51a416d80851"
+    },
     "smith-1922": {
       "title": "Introduction to Inorganic Chemistry",
       "authors": "A. Smith",

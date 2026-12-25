@@ -1,0 +1,65 @@
+{
+  "id": "copper-ii-with-iodide",
+  "equation": "2 Cu+2(aq) + 4 I-(aq) = 2 CuI(s) + I2(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 741",
+      "text": "When a soluble iodide is added to a cupric salt, a white precipitate of cuprous iodide Cul and free iodine are obtained"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 672",
+      "text": "2Cu\" + 41' = 2CuI + 12"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 108",
+      "text": "tions of copper salts, cuprous iodide, Cul , white, colored dark brown by the iodine"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate that looks brown from iodine",
+        "vi": "kết tủa trắng, trông có màu nâu vì lẫn iot"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 108",
+          "text": "tions of copper salts, cuprous iodide, Cul , white, colored dark brown by the iodine"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "blue solution turns brown",
+        "vi": "dung dịch chuyển từ xanh lam sang nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 739",
+          "text": "Dilute solutions are blue, the color"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 223",
+          "text": "The iodine, when moist, is deep brown in color."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 28.2"],
+  "missing": [
+    {
+      "what": "speed as a word",
+      "why": "ostwald-1914 (p. 672) says that thin solutions need a time that can be measured."
+    }
+  ],
+  "reviewedBy": []
+}

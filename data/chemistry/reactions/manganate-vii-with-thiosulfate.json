@@ -1,0 +1,47 @@
+{
+  "id": "manganate-vii-with-thiosulfate",
+  "equation": "8 MnO4-(aq) + 3 S2O3-2(aq) + H2O(l) = 8 MnO2(s) + 6 SO4-2(aq) + 2 OH-(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 176",
+      "text": "reduced to the flocculent brown-black manganese dioxide by solutions of sodium sulphite or sodium thiosulphate",
+      "note": "The sentence starts on p. 175: Solutions of manganates or permanganates are immediately …"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 455",
+      "text": "Sodium thiosulphate is readily oxidized by potassium permanganate"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "brown precipitate forms and the purple colour disappears",
+        "vi": "tạo thành kết tủa nâu, màu tím biến mất"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 176",
+          "text": "reduced to the flocculent brown-black manganese dioxide by solutions of sodium sulphite or sodium thiosulphate",
+          "note": "The sentence starts on p. 175: Solutions of manganates or permanganates are immediately …"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "what becomes of the thiosulfate",
+      "why": "The sources name manganese(IV) oxide but not the sulfur product without acid. The equation takes sulfate, which prescott-johnson-1904 (p. 313) names for solutions with acid."
+    },
+    {
+      "what": "with acid",
+      "why": "Sulfate and dithionate form together (prescott-johnson-1904, p. 313), so there is no single equation."
+    }
+  ],
+  "reviewedBy": []
+}

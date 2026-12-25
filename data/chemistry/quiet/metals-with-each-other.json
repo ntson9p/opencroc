@@ -1,0 +1,35 @@
+{
+  "id": "metals-with-each-other",
+  "between": [
+    "Mg(s)",
+    "Al(s)",
+    "Zn(s)",
+    "Fe(s)",
+    "Ni(s)",
+    "Sn(s)",
+    "Pb(s)",
+    "Cu(s)",
+    "Ag(s)",
+    "Au(s)"
+  ],
+  "and": ["Mg(s)", "Al(s)", "Zn(s)", "Fe(s)", "Ni(s)", "Sn(s)", "Pb(s)", "Cu(s)", "Ag(s)", "Au(s)"],
+  "why": {
+    "en": "Pieces and powders of these metals just lie side by side.",
+    "vi": "Mẩu hoặc bột của các kim loại này chỉ nằm cạnh nhau, không phản ứng."
+  },
+  "from": [
+    {
+      "source": "mendeleeff-1901",
+      "place": "p. 88",
+      "text": "finely powdered solids which do not react on each other at the ordinary temperature may do so under an increased pressure",
+      "note": "At 6000 atmospheres powders of many metals form alloys. Potassium, sodium, lithium and calcium are left out."
+    },
+    {
+      "source": "remsen-1903",
+      "place": "p. 90",
+      "text": "it is generally necessary to bring them together in solution",
+      "note": "If one solid is to act upon another. The book says that the grains stay apart, however fine the powder is."
+    }
+  ],
+  "reviewedBy": []
+}

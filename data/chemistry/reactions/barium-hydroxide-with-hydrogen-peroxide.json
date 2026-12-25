@@ -1,0 +1,40 @@
+{
+  "id": "barium-hydroxide-with-hydrogen-peroxide",
+  "equation": "Ba+2(aq) + H2O2(aq) + 2 OH-(aq) + 6 H2O(l) = BaO2·8H2O(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 731",
+      "text": "down as a crystalline precipitate when hydrogen peroxide solution is added to a solution of barium hydroxide",
+      "note": "Hydrated barium peroxide. The text gives the formula BaO2,8H2O."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 196",
+      "text": "Hydrogen peroxide forms peroxides of the alkalies and alkaline earths when treated with the corresponding hydroxides"
+    }
+  ],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "small crystals settle out",
+        "vi": "tạo kết tủa dạng tinh thể nhỏ"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 731",
+          "text": "down as a crystalline precipitate when hydrogen peroxide solution is added to a solution of barium hydroxide"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "colour",
+      "why": "Smith calls the peroxide without water a white powder. No source names the colour of these crystals."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,53 @@
+{
+  "id": "lead-with-sulfur",
+  "equation": "Pb(s) + S(s) = PbS(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 411",
+      "text": "by heating lead in sulphur vapour",
+      "note": "\"Lead sulphide is formed\" in this way."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 414",
+      "text": "Sulphur, when heated, combines with great vigor with iron (p. 16), copper, and most of the metals."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 411",
+          "text": "by heating lead in sulphur vapour"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 414",
+          "text": "Sulphur, when heated, combines with great vigor with iron (p. 16), copper, and most of the metals."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "a black solid",
+        "vi": "chất rắn màu đen"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 319",
+          "text": "is changed by the hydrogen sulphide in the air of cities to black lead sulphide",
+          "note": "About white lead, a paint."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

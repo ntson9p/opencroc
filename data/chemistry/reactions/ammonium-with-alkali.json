@@ -1,0 +1,72 @@
+{
+  "id": "ammonium-with-alkali",
+  "equation": "NH4+(aq) + OH-(aq) = NH3(g) + H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 521",
+      "text": "The test for ammonium salts is to warm them, dry or in solution, with a base, when the odor of ammonia becomes noticeable"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 45",
+      "text": "An aqueous solution of the salt, when heated with potassium hydroxide T.S., evolves ammonia."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 230",
+      "text": "The fixed alkali hydroxides and carbonates liberate ammonia, NH3 , from all ammonium salts"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 230",
+      "text": "liberate ammonia, NH3 , from all ammonium salts, in the cold and more rapidly upon heating."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 521",
+          "text": "The test for ammonium salts is to warm them, dry or in solution, with a base, when the odor of ammonia becomes noticeable"
+        },
+        {
+          "source": "usp-1916",
+          "place": "p. 45",
+          "text": "An aqueous solution of the salt, when heated with potassium hydroxide T.S., evolves ammonia."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smell",
+      "words": {
+        "en": "A sharp smell of ammonia. Do not breathe it in.",
+        "vi": "Có mùi khai đặc trưng của amoniac. Không được hít trực tiếp."
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 521",
+          "text": "The test for ammonium salts is to warm them, dry or in solution, with a base, when the odor of ammonia becomes noticeable"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 517",
+          "text": "Ammonia is a colorless gas with a pungent, characteristic odor familiar in smelling-salts."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 12.5", "9701: 12.1"],
+  "missing": [
+    {
+      "what": "without heating",
+      "why": "Ammonia also escapes in the cold, only more slowly (Prescott and Johnson, p. 230). But the smell is what people notice, and the source says to warm it until then."
+    }
+  ],
+  "reviewedBy": []
+}

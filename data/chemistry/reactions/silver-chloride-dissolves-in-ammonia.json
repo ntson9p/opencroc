@@ -1,0 +1,36 @@
+{
+  "id": "silver-chloride-dissolves-in-ammonia",
+  "equation": "AgCl(s) + 2 NH3(aq) = Ag(NH3)2+(aq) + Cl-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 752",
+      "text": "Silver chloride interacts easily with excess of ammonium hydroxide, giving the complex cation Ag(NH3)2"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 14",
+      "text": "With silver nitrate T.S. it yields a white, curdy precipitate, insoluble in nitric acid, but readily soluble in ammonia water"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the white solid dissolves to a colourless solution",
+        "vi": "chất rắn trắng tan thành dung dịch không màu"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 14",
+          "text": "With silver nitrate T.S. it yields a white, curdy precipitate, insoluble in nitric acid, but readily soluble in ammonia water"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.3"],
+  "missing": [],
+  "reviewedBy": []
+}

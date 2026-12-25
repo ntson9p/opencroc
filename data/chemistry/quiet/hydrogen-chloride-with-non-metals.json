@@ -1,0 +1,22 @@
+{
+  "id": "hydrogen-chloride-with-non-metals",
+  "between": ["HCl(g)"],
+  "and": ["C(s)", "S(s)", "O2(g)", "Cl2(g)"],
+  "why": {
+    "en": "Dry hydrogen chloride leaves non-metals alone.",
+    "vi": "Khí hiđro clorua khô không phản ứng với phi kim."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 212",
+      "text": "Hydrogen chloride (the gas) has no action upon any of the non-metals, such as phosphorus, carbon, sulphur, etc."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 230",
+      "text": "The gas is incombustible, and a non-supporter of combustion."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,72 @@
+{
+  "id": "carbon-with-carbon-dioxide",
+  "equation": "C(s) + CO2(g) = 2 CO(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 577",
+      "text": "The gas is produced by the passage of the carbon dioxide, which is first formed, through the upper layers of heated coal"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 681",
+      "text": "It is also produced when carbon dioxide is heated in the presence of an excess of carbon"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 423",
+      "text": "can be obtained by passing carbon dioxide over strongly heated charcoal"
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 330",
+      "text": "carbon dioxide over carbon heated to redness"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "Red-hot",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 423",
+          "text": "can be obtained by passing carbon dioxide over strongly heated charcoal"
+        },
+        {
+          "source": "brownlee-1926",
+          "place": "p. 330",
+          "text": "carbon dioxide over carbon heated to redness"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "the gas that forms is poisonous and burns with a blue flame",
+        "vi": "khí tạo thành rất độc, cháy với ngọn lửa màu xanh lam"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 577",
+          "text": "We commonly observe the blue flame of burning carbon mon- oxide playing on the surface of a coal fire."
+        },
+        {
+          "source": "brownlee-1926",
+          "place": "p. 333",
+          "text": "It burns v/ith a pale blue flame, forming the dioxide."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 578",
+          "text": "Carbon monoxide is a colorless gas, with a metallic taste and odor (poisonous!)."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.6"],
+  "reviewedBy": []
+}

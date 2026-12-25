@@ -1,0 +1,41 @@
+{
+  "id": "silver-with-sulfur",
+  "equation": "2 Ag(s) + S(s) = Ag2S(s)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 295",
+      "text": "silver combines with sulphur even at ordinary temperatures ; silver coins and other objects of silver rapidly become black",
+      "note": "Prescott (p. 305) says that sulfur does not combine with metals without heat."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 333",
+      "text": "Since in silver sulphide, Ag2S, the ratio of silver to sulphur is the same as in silver sulphate"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 414",
+      "text": "are rubbed together with powdered sulphur, union takes place and sulphides are produced.",
+      "note": "Finely divided metals, except gold and platinum."
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "the silver turns black",
+        "vi": "bề mặt bạc hoá đen"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 295",
+          "text": "silver combines with sulphur even at ordinary temperatures ; silver coins and other objects of silver rapidly become black"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

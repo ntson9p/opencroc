@@ -1,0 +1,51 @@
+{
+  "id": "copper-ii-hydroxide-precipitate",
+  "equation": "Cu+2(aq) + 2 OH-(aq) = Cu(OH)2(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 743",
+      "text": "Cupric hydroxide Cu(OH)2 is precipitated as a gelatinous sub- stance by addition of sodium or potassium hydroxide"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 389",
+      "text": "solution of a cupric salt, pale blue cupric hydroxide, Cu(OH)2, is precipitated"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 746",
+      "text": "Bases throw down the blue hydroxide, and carbonates precipitate a green basic salt"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "light blue, jelly-like precipitate",
+        "vi": "kết tủa keo màu xanh lam nhạt"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 389",
+          "text": "solution of a cupric salt, pale blue cupric hydroxide, Cu(OH)2, is precipitated"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 743",
+          "text": "Cupric hydroxide Cu(OH)2 is precipitated as a gelatinous sub- stance by addition of sodium or potassium hydroxide"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5", "9701: 28.2"],
+  "missing": [
+    {
+      "what": "much alkali",
+      "why": "It stays solid unless the alkali is concentrated (prescott-johnson-1904, p. 106)."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,59 @@
+{
+  "id": "copper-oxide-with-acid",
+  "equation": "CuO(s) + 2 H+(aq) = Cu+2(aq) + H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 105",
+      "text": "Cupric oxide, black, and hydroxide, blue, are insoluble in water, soluble in dilute acids"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 441",
+      "text": "When copper oxide or metallic copper is dissolved in sulphuric acid, blue triclinic crystals of copper sulphate"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 751",
+      "text": "dissolving out the cupric oxide thus formed with dilute sulphuric acid"
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The black powder dissolves",
+        "vi": "Bột màu đen tan dần"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 105",
+          "text": "Cupric oxide, black, and hydroxide, blue, are insoluble in water, soluble in dilute acids"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "The solution turns blue or green",
+        "vi": "Dung dịch chuyển sang màu xanh lam hoặc xanh lục"
+      },
+      "from": [
+        {
+          "source": "penfield-1898",
+          "place": "p. 74",
+          "text": "the solution will be colored blue or green."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3", "0620: 7.2"],
+  "missing": [
+    {
+      "what": "heat",
+      "why": "Schools warm the acid. No source found says whether that is needed or only makes it faster."
+    }
+  ],
+  "reviewedBy": []
+}

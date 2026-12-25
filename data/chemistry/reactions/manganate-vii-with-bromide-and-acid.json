@@ -1,0 +1,52 @@
+{
+  "id": "manganate-vii-with-bromide-and-acid",
+  "equation": "2 MnO4-(aq) + 10 Br-(aq) + 16 H+(aq) = 2 Mn+2(aq) + 5 Br2(aq) + 8 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 333",
+      "text": "KMn04 completely liber- ates the bromine from a bromide in the cold."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 176",
+      "text": "ganese to manganous salts with evolution of the corresponding halogen",
+      "note": "The sentence starts: HCl, HBr, and HI readily reduce the higher compounds of manganese."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "purple colour disappears and the solution turns orange",
+        "vi": "màu tím biến mất và dung dịch chuyển sang da cam"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 627",
+          "text": "ganate, the red colour disappears so long as reducing substance is still present"
+        },
+        {
+          "source": "usp-1916",
+          "place": "p. 353",
+          "text": "orange color is produced, due to the liberation of bromine",
+          "note": "Seen with a bromide in sulfuric acid."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "without acid",
+      "why": "The potassium manganate(VII) on our shelf has no acid in it. What is seen then has a record of its own, if a source says it."
+    },
+    {
+      "what": "second source",
+      "why": "smith-1922, mellor-1918 and ostwald-1914 do not describe it for bromides."
+    }
+  ],
+  "reviewedBy": []
+}

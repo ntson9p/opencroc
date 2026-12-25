@@ -1,0 +1,22 @@
+{
+  "id": "copper-with-water",
+  "between": ["Cu(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "Copper does not react with water.",
+    "vi": "Đồng không phản ứng với nước."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 738",
+      "text": "It does not decompose water at any temperature or displace hydrogen from dilute acids"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 23978, Air and Water Reactions",
+      "text": "Insoluble in water."
+    }
+  ],
+  "reviewedBy": []
+}

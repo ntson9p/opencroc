@@ -1,0 +1,63 @@
+{
+  "id": "lead-oxide-with-alkali",
+  "equation": "PbO(s) + 2 OH-(aq) + H2O(l) = Pb(OH)4-2(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 831",
+      "text": "It dissolves in warm sodium hydroxide solution, giving a plumbite"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 329",
+      "text": "dissolved by acetic or diluted nitric acid, and by warm solutions of the fixed alkali hydroxides."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 30",
+      "text": "They are soluble in the fixed alkalis forming plumbites"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 831",
+          "text": "It dissolves in warm sodium hydroxide solution, giving a plumbite"
+        },
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 14827, Solubility",
+          "text": "Insoluble in water, alcohol; soluble in acetic acid, dilute nitric acid, warm soln of fixed alkali hydroxides",
+          "origin": "merck-index"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The powder dissolves",
+        "vi": "Bột tan dần"
+      },
+      "from": [
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 14827, Solubility",
+          "text": "Insoluble in water, alcohol; soluble in acetic acid, dilute nitric acid, warm soln of fixed alkali hydroxides",
+          "origin": "merck-index"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "concentration",
+      "why": "No source found that says how strong the alkali must be."
+    }
+  ],
+  "reviewedBy": []
+}

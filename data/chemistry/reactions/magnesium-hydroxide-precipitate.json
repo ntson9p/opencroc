@@ -1,0 +1,51 @@
+{
+  "id": "magnesium-hydroxide-precipitate",
+  "equation": "Mg+2(aq) + 2 OH-(aq) = Mg(OH)2(s)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 562",
+      "text": "immediately separates out as a white, somewhat gelatinous precipitate from solutions in which magnesion and hydroxidion come together"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 339",
+      "text": "The hydroxide is precipitated from solutions of magnesium salts by the addition of alkali hydroxides"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate",
+        "vi": "kết tủa trắng"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 562",
+          "text": "immediately separates out as a white, somewhat gelatinous precipitate from solutions in which magnesion and hydroxidion come together"
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "at once",
+    "from": [
+      {
+        "source": "ostwald-1914",
+        "place": "p. 562",
+        "text": "immediately separates out as a white, somewhat gelatinous precipitate from solutions in which magnesion and hydroxidion come together"
+      }
+    ]
+  },
+  "syllabus": ["0620: 7.3", "9701: 27.1"],
+  "missing": [
+    {
+      "what": "with ammonium salts",
+      "why": "Then ammonia gives no precipitate (smith-1922, p. 766)."
+    }
+  ],
+  "reviewedBy": []
+}

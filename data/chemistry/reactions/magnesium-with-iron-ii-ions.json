@@ -1,0 +1,47 @@
+{
+  "id": "magnesium-with-iron-ii-ions",
+  "equation": "Mg(s) + Fe+2(aq) = Mg+2(aq) + Fe(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 404",
+      "text": "the metals can be set down in an order such that each metal displaces those following it in the list and is displaced by those preceding it."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 362",
+      "text": "any metal in the list will usually displace those which follow it, and be displaced by those which precede it"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 216",
+      "text": "From their corresponding salts in neutral solution Mg precipitates Se , Te , As , Sb , Bi , Sn , Zn f , Cd , Pb , Tl , Th , Cu , Ag . Mn f, Fe f. Co , Ni",
+      "note": "\"f\" is a footnote sign in the scan."
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "the pale green solution becomes colourless",
+        "vi": "dung dịch chuyển từ lục nhạt sang không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 899",
+          "text": "which is very pale-green",
+          "note": "About the iron(II) ion."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 562",
+          "text": "This is colourless, and can be detected",
+          "note": "About the magnesium ion."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.4"],
+  "reviewedBy": []
+}

@@ -1,0 +1,65 @@
+{
+  "id": "iron-with-hot-sulfuric-acid",
+  "equation": "2 Fe(s) + 6 H2SO4(l) = 2 Fe+3(aq) + 3 SO4-2(aq) + 3 SO2(g) + 6 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 152",
+      "text": "is evolved and a ferric salt formed",
+      "note": "The sentence: concentrated cold sulfuric acid has no action, \"but if hot\", sulfur dioxide is evolved."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 438",
+      "text": "When heated, these metals give sulphur dioxide and the corresponding sulphates.",
+      "note": "\"These metals\": magnesium, zinc, iron and others, with concentrated acid. It does not say which iron sulfate."
+    }
+  ],
+  "needs": [
+    {
+      "what": "hot and concentrated",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 438",
+          "text": "When heated, these metals give sulphur dioxide and the corresponding sulphates."
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 23925, Other Experimental Properties",
+          "text": "but is attacked by the hot acids.",
+          "note": "Cold concentrated sulfuric acid does not attack iron."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smell",
+      "words": {
+        "en": "a colourless, poisonous gas with a choking smell (sulfur dioxide)",
+        "vi": "khí không màu, độc, mùi hắc (lưu huỳnh đioxit)"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 438",
+          "text": "When heated, these metals give sulphur dioxide and the corresponding sulphates."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Sulfur dioxide appears as a colorless gas with a choking or suffocating odor."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Very toxic by inhalation and may irritate the eyes and mucous membranes."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "carbon-with-acids-and-alkalis",
+  "between": ["C(s)"],
+  "and": ["H+(aq)", "HNO3(aq)", "H2SO4(l)", "OH-(aq)", "NH3(aq)"],
+  "why": {
+    "en": "Carbon reacts with acids and alkalis at most when it is very hot.",
+    "vi": "Cacbon không phản ứng với axit và kiềm ở nhiệt độ thường."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 248",
+      "text": "Insoluble in water or acids."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 248",
+      "text": "Not attacked by acids or alkalis."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 248",
+      "text": "The important reactions of carbon require the aid of high heat"
+    }
+  ],
+  "reviewedBy": []
+}

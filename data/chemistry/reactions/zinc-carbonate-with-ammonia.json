@@ -1,0 +1,51 @@
+{
+  "id": "zinc-carbonate-with-ammonia",
+  "equation": "ZnCO3(s) + 4 NH3(aq) = Zn(NH3)4+2(aq) + CO3-2(aq)",
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 490",
+      "text": "dissolved by diluted acids with copious effervescence; soluble in ammonia water",
+      "note": "Precipitated zinc carbonate."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 179",
+      "text": "All zinc salts are soluble in KOH and NaOH except zinc sulphide",
+      "note": "The sentence goes on: and all in NH4OH except ZnS and Zn2Fe(CN)6."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 653",
+      "text": "On the contrary, we have here to assume the formation of new zincammonium ions",
+      "note": "Zinc hydroxide in ammonia."
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The white powder dissolves",
+        "vi": "Bột màu trắng tan dần"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 490",
+          "text": "dissolved by diluted acids with copious effervescence; soluble in ammonia water"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "another opinion",
+      "why": "A handbook in HSDB (PubChem CID 19005) says \"insoluble in ammonia\", next to pyridine and acetone. It may mean liquid ammonia."
+    },
+    {
+      "what": "speed",
+      "why": "No source found that gives a time."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,58 @@
+{
+  "id": "dissolving-chlorine",
+  "equation": "Cl2(g) = Cl2(aq)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 196",
+      "text": "litre of water absorbs about three litres of chlorine"
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 79",
+      "text": "water will dissolve twice its volume of chlorine, and the solution is commonly known as chlorine"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 24526, Air and Water Reactions",
+      "text": "Water dissolves about twice its volume of chlorine gas, forming a mixture of hydrochloric acid and hypochlorous acids."
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "water turns pale yellow-green",
+        "vi": "nước có màu vàng lục nhạt"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 237",
+          "text": "is yellowish-green in colour, and it has the taste and smell of chlorine itself"
+        }
+      ]
+    },
+    {
+      "what": "smell",
+      "words": {
+        "en": "sharp smell of chlorine, poisonous",
+        "vi": "khí mùi hắc của clo, độc"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 237",
+          "text": "it has the taste and smell of chlorine itself"
+        },
+        {
+          "source": "brownlee-1926",
+          "place": "p. 88",
+          "text": "Chlorine is a greenish yellow, poisonous gas, characterized by a pungent odor"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.4"],
+  "reviewedBy": []
+}

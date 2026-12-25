@@ -1,0 +1,46 @@
+{
+  "id": "dichromate-with-iodide",
+  "equation": "Cr2O7-2(aq) + 6 I-(aq) + 14 H+(aq) = 2 Cr+3(aq) + 3 I2(aq) + 7 H2O(l)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 639",
+      "text": "61' = 2Cr\"' + 7H20 + 3I2"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 355",
+      "text": "with KI slowly gives I and Cr\"' in the cold"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "orange solution turns brown",
+        "vi": "dung dịch chuyển từ da cam sang nâu"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 469",
+          "text": "the former are yellow, the latter orange or red"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 223",
+          "text": "The iodine, when moist, is deep brown in color."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "without acid",
+      "why": "ostwald-1914 (p. 639) says that it only happens with much acid, prescott-johnson-1904 (p. 355) that it is slow in the cold, without naming an acid."
+    }
+  ],
+  "reviewedBy": []
+}

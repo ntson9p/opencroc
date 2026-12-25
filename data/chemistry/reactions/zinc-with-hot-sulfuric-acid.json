@@ -1,0 +1,72 @@
+{
+  "id": "zinc-with-hot-sulfuric-acid",
+  "equation": "Zn(s) + 2 H2SO4(l) = Zn+2(aq) + SO4-2(aq) + SO2(g) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 178",
+      "text": "Hot concentrated sulphuric acid dissolves it with evolution of sulphur dioxide",
+      "note": "Smith (p. 119) and Ostwald (p. 319) say that zinc reduces the acid further, to hydrogen sulfide."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 438",
+      "text": "When heated, these metals give sulphur dioxide and the corresponding sulphates.",
+      "note": "\"These metals\": magnesium, zinc, iron and others, with concentrated acid."
+    }
+  ],
+  "needs": [
+    {
+      "what": "hot and concentrated",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 178",
+          "text": "Hot concentrated sulphuric acid dissolves it with evolution of sulphur dioxide"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smell",
+      "words": {
+        "en": "a colourless, poisonous gas with a choking smell (sulfur dioxide)",
+        "vi": "khí không màu, độc, mùi hắc (lưu huỳnh đioxit)"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 178",
+          "text": "Hot concentrated sulphuric acid dissolves it with evolution of sulphur dioxide"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Sulfur dioxide appears as a colorless gas with a choking or suffocating odor."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Very toxic by inhalation and may irritate the eyes and mucous membranes."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves",
+        "vi": "kim loại tan dần"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 178",
+          "text": "Hot concentrated sulphuric acid dissolves it with evolution of sulphur dioxide"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

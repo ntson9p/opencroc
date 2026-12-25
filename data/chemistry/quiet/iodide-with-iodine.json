@@ -1,0 +1,22 @@
+{
+  "id": "iodide-with-iodine",
+  "between": ["I-(aq)"],
+  "and": ["I2(aq)"],
+  "why": {
+    "en": "Iodine joins with iodide to brown triiodide, so the brown solution stays brown.",
+    "vi": "Iot kết hợp với iotua thành ion triiotua màu nâu, nên dung dịch nâu vẫn có màu nâu."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 263",
+      "text": "to form triiodidion I3', which is coloured brown"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 275",
+      "text": "Iodine is very slightly soluble in water (about 1:6000) and the solution has a scarcely perceptible brown tint"
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,52 @@
+{
+  "id": "oxygen-with-stable-solids",
+  "between": ["O2(g)"],
+  "and": [
+    "MgO(s)",
+    "CaO(s)",
+    "CuO(s)",
+    "ZnO(s)",
+    "Fe2O3(s)",
+    "PbO(s)",
+    "Al2O3(s)",
+    "MnO2(s)",
+    "SiO2(s)",
+    "CaCO3(s)",
+    "MgCO3(s)",
+    "ZnCO3(s)",
+    "Cu2(OH)2CO3(s)",
+    "Mg(OH)2(s)",
+    "PbBr2(s)",
+    "C(s)",
+    "S(s)"
+  ],
+  "why": {
+    "en": "These substances take up no more oxygen at room temperature.",
+    "vi": "Các chất này không phản ứng với oxi ở nhiệt độ thường."
+  },
+  "from": [
+    {
+      "source": "remsen-1903",
+      "place": "p. 35",
+      "text": "At ordinary temperatures oxygen does not act readily upon most other things",
+      "note": "The book has a variety of substances stand in oxygen without heat. Most oxides on the shelf are burnt already."
+    },
+    {
+      "source": "mendeleeff-1901-2",
+      "place": "p. 349",
+      "text": "at ordinary temperatures neither oxygen, sulphur, nor metals act on charcoal in any way"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 977, Air and Water Reactions",
+      "text": "No rapid reaction with air. No rapid reaction with water."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 24261, Air and Water Reactions",
+      "text": "No rapid reaction with air. No rapid reaction with water.",
+      "note": "The same words stand for calcium carbonate, magnesium carbonate, magnesium oxide and lead oxide."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,67 @@
+{
+  "id": "cobalt-chloride-crystals-heated",
+  "equation": "CoCl2·6H2O(s) = CoCl2(s) + 6 H2O(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 900",
+      "text": "It forms red prisms, and when partially or completely dehydrated becomes deep-blue."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 259",
+      "text": "crystallizes from solutions of the oxide or carbonate in hydrochloric acid in the form of ruby-red monoclinic crystals"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 259",
+      "text": "at about 120°, the anhydrous chloride CoCl2."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "detail": "about 120 °C",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 900",
+          "text": "becomes blue when warmed"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 259",
+          "text": "at about 120°, the anhydrous chloride CoCl2."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "The pink or red crystals turn blue",
+        "vi": "Tinh thể màu hồng hoặc đỏ chuyển sang màu xanh lam"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 900",
+          "text": "It forms red prisms, and when partially or completely dehydrated becomes deep-blue."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 164",
+          "text": "The crystallized salts with their water of crystallization are pink; the anhydrous salts are lilac-blue."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 164",
+          "text": "The cobaltous salts show a remarkable variation of color."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.3"],
+  "reviewedBy": []
+}

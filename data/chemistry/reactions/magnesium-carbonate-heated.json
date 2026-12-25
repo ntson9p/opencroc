@@ -1,0 +1,75 @@
+{
+  "id": "magnesium-carbonate-heated",
+  "equation": "MgCO3(s) = MgO(s) + CO2(g)",
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 263",
+      "text": "When strongly heated, it loses water and carbon dioxide, and is converted into magnesium oxide."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 573",
+      "text": "All common carbonates, excepting the normal carbonates of potassium and sodium, decompose in this way, leaving the oxide of the metal"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 573",
+      "text": "He observed its formation when marble or magnesium carbonate was heated"
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 11029, Solubility",
+      "text": "at about 700 °C is converted to MgO",
+      "origin": "merck-index"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "about 700 °C",
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 263",
+          "text": "When strongly heated, it loses water and carbon dioxide, and is converted into magnesium oxide."
+        },
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 11029, Solubility",
+          "text": "at about 700 °C is converted to MgO",
+          "origin": "merck-index"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "A solid remains, magnesium oxide, while carbon dioxide escapes unseen",
+        "vi": "Còn lại chất rắn là magie oxit, khí cacbon đioxit thoát ra không nhìn thấy"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 263",
+          "text": "When strongly heated, it loses water and carbon dioxide, and is converted into magnesium oxide."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 573",
+          "text": "Carbon dioxide is a colorless, odorless gas."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 10.1", "9701: 27.1"],
+  "missing": [
+    {
+      "what": "temperature",
+      "why": "The basic carbonate of the pharmacies also gives water. Mellor (1923) names 300 °C at one place, the Merck Index 700 °C."
+    }
+  ],
+  "reviewedBy": []
+}

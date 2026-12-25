@@ -1,0 +1,68 @@
+{
+  "id": "hydrogen-with-iodine-vapour",
+  "equation": "H2(g) + I2(g) = 2 HI(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 277",
+      "text": "The union is slow, and incomplete. At 445°, only 79 per cent of the elements unite, because the action is reversible."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 267",
+      "text": "or charcoal, some hydrogen iodide, HI, is formed"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 261",
+      "text": "only a portion of the mixture combines to form hydrogen iodide, the other portion remaining uncombined"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "About 445 °C",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 277",
+          "text": "At 445°, only 79 per cent of the elements unite"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 267",
+          "text": "When a mixture of equal volumes of iodine and hydrogen gases is passed through a red-hot tube"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "the gas that forms makes mist in air",
+        "vi": "khí tạo thành bốc khói trong không khí"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 273",
+          "text": "Hydrogen iodide is a colourless gas which fumes strongly in air."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 262",
+          "text": "hydrogen iodide fumes strongly in air"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.2"],
+  "missing": [
+    {
+      "what": "colour",
+      "why": "No source says how much paler the violet vapour gets. A part of the iodine always stays."
+    }
+  ],
+  "reviewedBy": []
+}

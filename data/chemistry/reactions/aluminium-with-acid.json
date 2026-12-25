@@ -1,0 +1,70 @@
+{
+  "id": "aluminium-with-acid",
+  "equation": "2 Al(s) + 6 H+(aq) = 2 Al+3(aq) + 3 H2(g)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 580",
+      "text": "Aluminium dissolves in dilute hydrochloric and sulphuric acids with energetic evolution of hydrogen."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 118",
+      "text": "With aluminium and hydrochloric acid, the product is aluminium chloride"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 143",
+      "text": "Hydrochloric acid, dilute or concentrated, dissolves it readily with evolution of hydrogen"
+    }
+  ],
+  "except": ["CH3COOH(aq)", "C6H8O7(aq)", "H3PO4(aq)"],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless gas; with sulfuric acid only a few",
+        "vi": "sủi bọt khí không màu; với axit sunfuric thì ít"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 580",
+          "text": "Aluminium dissolves in dilute hydrochloric and sulphuric acids with energetic evolution of hydrogen."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 810",
+          "text": "The metal displaces hydrogen from hydrochloric acid very easily."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 634",
+          "text": "Sulphuric acid has very little action in the cold"
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves",
+        "vi": "kim loại tan dần"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 143",
+          "text": "Hydrochloric acid, dilute or concentrated, dissolves it readily with evolution of hydrogen"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.1"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "The sources differ: hydrochloric acid \"very easily\" (Smith), \"slowly in cold dilute\" (Mellor 1918), and sulfuric acid slowly or hardly at all (Smith, Prescott, Mellor), but \"energetic\" (Ostwald)."
+    }
+  ],
+  "reviewedBy": []
+}

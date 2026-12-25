@@ -1,0 +1,57 @@
+{
+  "id": "tin-heated-in-air",
+  "equation": "Sn(s) + O2(g) = SnO2(s)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 754",
+      "text": "At a moderately high temperature tin oxidises fairly quickly and passes into its dioxide."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 788",
+      "text": "The metal takes fire when heated between 1500° and 1600°, burning with a white flame to stannic oxide."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 754",
+          "text": "At a moderately high temperature tin oxidises fairly quickly and passes into its dioxide."
+        }
+      ]
+    },
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 788",
+          "text": "yellowish-white scum which is stannic oxide",
+          "note": "On melted tin in air."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "a white powder",
+        "vi": "bột màu trắng"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 12",
+          "text": "the white powder from tin is oxide of tin."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

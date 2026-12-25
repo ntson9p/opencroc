@@ -45,6 +45,56 @@
       ]
     }
   ],
+  "with": [
+    {
+      "species": "Cl2(aq)",
+      "words": {
+        "en": "Loses its colour: it is bleached",
+        "vi": "Mất màu do bị tẩy trắng"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 327",
+          "text": "Chlorine bleaches litmus, indigo and most other organic coloring matter"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 186",
+          "text": "gen peroxide, chlorine, nitrogen oxide, etc.",
+          "note": "They bleach a litmus solution, as ozone does."
+        }
+      ]
+    },
+    {
+      "species": "Br2(aq)",
+      "words": {
+        "en": "Loses its colour: it is bleached",
+        "vi": "Mất màu do bị tẩy trắng"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 342",
+          "text": "Indigo, litmus and most other organic coloring matters are bleached"
+        }
+      ]
+    },
+    {
+      "species": "H2O2(aq)",
+      "words": {
+        "en": "Loses its colour: it is bleached",
+        "vi": "Mất màu do bị tẩy trắng"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 196",
+          "text": "Hydrogen peroxide bleaches litmus and indigo solutions"
+        }
+      ]
+    }
+  ],
   "hazards": [],
   "missing": [
     {

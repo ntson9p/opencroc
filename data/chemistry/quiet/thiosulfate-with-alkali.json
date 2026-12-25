@@ -1,0 +1,23 @@
+{
+  "id": "thiosulfate-with-alkali",
+  "between": ["S2O3-2(aq)"],
+  "and": ["OH-(aq)"],
+  "why": {
+    "en": "Thiosulfate ions do not react with alkalis. Acids break them up.",
+    "vi": "Ion thiosunfat không phản ứng với kiềm, chỉ bị axit phân huỷ."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 691",
+      "text": "tained by boiling sulphur with caustic soda, and crystallizes from the mixed solution",
+      "note": "About sodium thiosulfate. It forms in hot alkali and stays."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 312",
+      "text": "alkaline earth hydroxides with sulphur also form thiosul"
+    }
+  ],
+  "reviewedBy": []
+}

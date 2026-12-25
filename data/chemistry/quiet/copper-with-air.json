@@ -1,0 +1,23 @@
+{
+  "id": "copper-with-air",
+  "between": ["Cu(s)"],
+  "and": ["O2(g)", "air(g)"],
+  "why": {
+    "en": "Copper does not react with cold dry air.",
+    "vi": "Đồng không phản ứng với không khí khô ở nhiệt độ thường."
+  },
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 378",
+      "text": "Dry air has no action on copper"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 738",
+      "text": "In dry oxygen, copper does not rust.",
+      "note": "In ordinary air a green layer forms, but only \"very slowly\" (CAMEO)."
+    }
+  ],
+  "reviewedBy": []
+}

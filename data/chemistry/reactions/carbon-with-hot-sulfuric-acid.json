@@ -1,0 +1,71 @@
+{
+  "id": "carbon-with-hot-sulfuric-acid",
+  "equation": "C(s) + 2 H2SO4(l) = CO2(g) + 2 SO2(g) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 491",
+      "text": "2H2SO4 + C — > C02 + 2H20 + 2SO2",
+      "note": "The sentence begins: \"when we heat carbon with sulphuric acid\"."
+    },
+    {
+      "source": "mendeleeff-1901-2",
+      "place": "p. 850",
+      "text": "Sulphuric acid is reduced to sulphurous anhydride when heated with carbon.",
+      "note": "\"Sulphurous anhydride\" is sulfur dioxide."
+    }
+  ],
+  "needs": [
+    {
+      "what": "hot and concentrated",
+      "from": [
+        {
+          "source": "mendeleeff-1901-2",
+          "place": "p. 850",
+          "text": "Sulphuric acid is reduced to sulphurous anhydride when heated with carbon.",
+          "note": "\"Sulphurous anhydride\" is sulfur dioxide."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 491",
+          "text": "2H2SO4 + C — > C02 + 2H20 + 2SO2",
+          "note": "The sentence begins: \"when we heat carbon with sulphuric acid\"."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smell",
+      "words": {
+        "en": "a colourless, poisonous gas with a choking smell (sulfur dioxide)",
+        "vi": "khí không màu, độc, mùi hắc (lưu huỳnh đioxit)"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 491",
+          "text": "we perceive at once the odor of the sulphur dioxide"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Sulfur dioxide appears as a colorless gas with a choking or suffocating odor."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Very toxic by inhalation and may irritate the eyes and mucous membranes."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "strength of the acid",
+      "why": "The books only say \"sulphuric acid\". Where they mean the dilute acid, they say so."
+    }
+  ],
+  "reviewedBy": []
+}

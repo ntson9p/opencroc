@@ -1,0 +1,67 @@
+{
+  "id": "calcium-carbonate-heated",
+  "equation": "CaCO3(s) = CaO(s) + CO2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 705",
+      "text": "When heated, calcium carbonate dissociates, giving carbon dioxide and quicklime"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 90",
+      "text": "When heated to full redness, the salt gradually loses carbon dioxide, and a residue of calcium oxide remains."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 10112, Reactivity Profile",
+      "text": "Decomposes at high temperature (825 °C) to give gaseous carbon dioxide and calcium oxide (quicklime)."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 543",
+      "text": "When calcium carbonate is heated, it decomposes into calcium oxide and carbon dioxide."
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "825 °C",
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 90",
+          "text": "When heated to full redness, the salt gradually loses carbon dioxide, and a residue of calcium oxide remains."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 10112, Reactivity Profile",
+          "text": "Decomposes at high temperature (825 °C) to give gaseous carbon dioxide and calcium oxide (quicklime)."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "A solid remains, calcium oxide, while carbon dioxide escapes unseen",
+        "vi": "Còn lại chất rắn là canxi oxit, khí cacbon đioxit thoát ra không nhìn thấy"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 90",
+          "text": "When heated to full redness, the salt gradually loses carbon dioxide, and a residue of calcium oxide remains."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 573",
+          "text": "Carbon dioxide is a colorless, odorless gas."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.6", "9701: 10.1", "9701: 27.1"],
+  "reviewedBy": []
+}

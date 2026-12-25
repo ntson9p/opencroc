@@ -1,0 +1,65 @@
+{
+  "id": "nitrogen-dioxide-with-water",
+  "equation": "3 NO2(g) + H2O(l) = 2 H+(aq) + 2 NO3-(aq) + NO(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 532",
+      "text": "the nitrous acid (q.v.), being unstable, gives nitric oxide and nitric acid, so that the result is",
+      "note": "With cold water, nitrous acid forms instead of nitric oxide. It slowly falls apart into nitric acid and nitric oxide."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 533",
+      "text": "down which water trickles, and nitric acid is formed"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 529",
+      "text": "Nitrogen peroxide is decomposed by water."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 3032552, Air and Water Reactions",
+      "text": "Decomposes in water to form nitric acid and nitric oxide"
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "brown gas disappears",
+        "vi": "khí màu nâu đỏ biến mất"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 351",
+          "text": "This is due to the fact that the compound formed, N02, undergoes chemical reaction with and is dissolved by the water.",
+          "note": "Brown gas that forms over water."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "gas dissolves and makes the water acid",
+        "vi": "khí tan và làm nước có tính axit"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 530",
+          "text": "The blue litmus is coloured red by the acid formed in the globe."
+        },
+        {
+          "source": "brownlee-1926",
+          "place": "p. 259",
+          "text": "It reacts with water, and the solution has an acid reaction."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 10.3", "9701: 12.1"],
+  "reviewedBy": []
+}

@@ -1,0 +1,67 @@
+{
+  "id": "lithium-burning",
+  "equation": "4 Li(s) + O2(g) = 2 Li2O(s)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 235",
+      "text": "by heating the metal in oxygen or dry air",
+      "note": "The sentence: lithium \"forms one oxide\", Li2O."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 692",
+      "text": "It unites directly and vigorously with hydrogen (LiH), nitrogen (Li3N), and oxygen (Li2O), forming stable compounds."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 529",
+          "text": "When heated in the air, it does not ignite until considerably over 200°"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 235",
+          "text": "It does not ignite in the air until heated to 200"
+        }
+      ]
+    },
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 529",
+          "text": "When heated in the air, it does not ignite until considerably over 200°"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "a very bright white flame",
+        "vi": "ngọn lửa trắng rất sáng"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 529",
+          "text": "and it then burns with a white, very bright light, similar to that of magnesium."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 235",
+          "text": "and then burns quietiy with a very intense white light."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 8.2"],
+  "reviewedBy": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "copper-ii-hydroxide-dissolves-in-ammonia",
+  "equation": "Cu(OH)2(s) + 4 NH3(aq) = Cu(NH3)4+2(aq) + 2 OH-(aq)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 389",
+      "text": "The solution of cupric hydroxide, Cu(OH)2, in aqueous ammonia"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 106",
+      "text": "added to supersaturation, the precipitate dis- solves to an intensely deep blue solution"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the light blue solid dissolves",
+        "vi": "chất rắn màu xanh lam nhạt tan ra"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 106",
+          "text": "added to supersaturation, the precipitate dis- solves to an intensely deep blue solution"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "a deep blue solution forms",
+        "vi": "tạo thành dung dịch màu xanh lam đậm"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 106",
+          "text": "added to supersaturation, the precipitate dis- solves to an intensely deep blue solution"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5", "9701: 28.2"],
+  "missing": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,54 @@
+{
+  "id": "calcium-carbonate-with-carbon-dioxide",
+  "equation": "CaCO3(s) + CO2(g) + H2O(l) = Ca+2(aq) + 2 HCO3-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 576",
+      "text": "Excess of carbon dioxide converts calcium carbonate into the more soluble bicarbonate"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 663",
+      "text": "the turbidity may be clarified. This is due to the formation of a soluble calcium bicarbonate"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 545",
+      "text": "it at once proceeds to dissolve the calcium carbonate which is everywhere present"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 545",
+      "text": "This is due to the formation of calcium bicarbonate"
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "Milky limewater turns clear again when more carbon dioxide passes through",
+        "vi": "Nước vôi vẩn đục trở nên trong suốt khi tiếp tục sục khí cacbon đioxit"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 663",
+          "text": "the turbidity may be clarified. This is due to the formation of a soluble calcium bicarbonate"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 663",
+          "text": "If an excess of carbon dioxide be passed through the solution, some of the calcium carbonate redissolves"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "lumps",
+      "why": "No source found says what one sees with a lump of marble in the time of a lesson."
+    }
+  ],
+  "reviewedBy": []
+}

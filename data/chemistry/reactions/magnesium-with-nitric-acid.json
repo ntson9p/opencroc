@@ -1,0 +1,76 @@
+{
+  "id": "magnesium-with-nitric-acid",
+  "equation": "Mg(s) + 2 HNO3(aq) = Mg+2(aq) + 2 NO3-(aq) + H2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 534",
+      "text": "With metals more active than zinc, such as magnesium, a great part of the hydrogen escapes in the free condition.",
+      "note": "From nitric acid. The rest of the hydrogen turns nitric acid into nitrogen oxides and ammonia."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 338",
+      "text": "it is perhaps the only metal which gives a copious",
+      "note": "The sentence goes on: yield of hydrogen when treated with nitric acid."
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 269",
+      "text": "found that nitrous and nitric oxides, nitrogen, ammonia, and hydrogen are developed",
+      "note": "In cold nitric acid."
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 269",
+      "text": "Much hydrogen is formed; the mixture of this gas and nitric oxide liberated by 13 per cent. acid"
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "many bubbles of hydrogen, mixed with nitrogen oxides, which are poisonous",
+        "vi": "sủi mạnh bọt khí hiđro, lẫn các oxit của nitơ là khí độc"
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 269",
+          "text": "Much hydrogen is formed; the mixture of this gas and nitric oxide liberated by 13 per cent. acid"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas",
+          "note": "\"Nitrogen peroxide\" is nitrogen dioxide. Nitric oxide turns into it in air."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves quickly",
+        "vi": "kim loại tan nhanh"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 338",
+          "text": "magnesium is also rapidly dissolved by nitrio acid"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "very dilute acid",
+      "why": "No source found says that hydrogen forms only with very dilute acid. Mellor (1923) names 13 per cent acid."
+    },
+    {
+      "what": "other products",
+      "why": "Nitrogen oxides, nitrogen and ammonia form at the same time (Mellor 1923, p. 269). The equation gives the main gas only."
+    }
+  ],
+  "reviewedBy": []
+}

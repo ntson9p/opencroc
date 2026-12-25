@@ -10,10 +10,11 @@
   "values": [],
   "looks": [],
   "changes": [],
+  "mixes": ["methyl-orange", "bromothymol-blue", "phenolphthalein"],
   "missing": [
     {
       "what": "changes",
-      "why": "A mixture of several indicators that differs from maker to maker, so there is no single scale. Colour charts belong to the makers. Searched: Europe PMC, ict-1, kolthoff-1926, Clark 1922, Prideaux 1917."
+      "why": "A mixture of several indicators that differs from maker to maker, so there is no single scale. Colour charts belong to the makers. Ours is a mixture of three indicators whose steps are published (`mixes`). Searched: Europe PMC, ict-1, kolthoff-1926, Clark 1922, Prideaux 1917."
     },
     {
       "what": "look",

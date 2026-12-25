@@ -1,0 +1,66 @@
+{
+  "id": "zinc-with-steam",
+  "equation": "Zn(s) + H2O(g) = ZnO(s) + H2(g)",
+  "from": [
+    {
+      "source": "mellor-1923",
+      "place": "p. 476",
+      "text": "when water vapour is passed over zinc at a dull red heat, hydrogen gas is liberated, and small crystals of oxide are deposited on the metal"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 49",
+      "text": "zinc reduces steam and forms zinc oxide at a comparatively low temperature"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 116",
+      "text": "With steam at a red heat, metals like iron, zinc, and magnesium, also red-hot, interact vigorously."
+    }
+  ],
+  "needs": [
+    {
+      "what": "steam",
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 476",
+          "text": "when water vapour is passed over zinc at a dull red heat, hydrogen gas is liberated"
+        }
+      ]
+    },
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 116",
+          "text": "With steam at a red heat, metals like iron, zinc, and magnesium, also red-hot, interact vigorously."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "small crystals of zinc oxide on the metal, yellow when hot and white when cold",
+        "vi": "các tinh thể kẽm oxit nhỏ bám trên kim loại, màu vàng khi nóng và màu trắng khi nguội"
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 476",
+          "text": "small crystals of oxide are deposited on the metal"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 345",
+          "text": "zinc oxide is white when cold, yellow when hot"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.1"],
+  "reviewedBy": []
+}

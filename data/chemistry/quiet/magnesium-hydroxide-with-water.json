@@ -1,0 +1,28 @@
+{
+  "id": "magnesium-hydroxide-with-water",
+  "between": ["Mg(OH)2(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "Next to nothing of the magnesium hydroxide dissolves.",
+    "vi": "Magie hiđroxit hầu như không tan trong nước."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 766",
+      "text": "It is very slightly soluble in water"
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 73981, Solubility",
+      "text": "0.0009 G SOL IN 100 CC WATER @ 18 °C",
+      "origin": "crc-handbook"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 214",
+      "text": "Insoluble in water, soluble in acids."
+    }
+  ],
+  "reviewedBy": []
+}

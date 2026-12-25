@@ -1,0 +1,36 @@
+{
+  "id": "silver-thiosulfate-complex",
+  "equation": "Ag+(aq) + 2 S2O3-2(aq) = Ag(S2O3)2-3(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 312",
+      "text": "phates, solutions of lead and silver salts are precipitated as thiosulphates, white, soluble in excess of alkali thiosulphate"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "with much thiosulfate the white precipitate dissolves, no colour",
+        "vi": "khi dư thiosunfat, kết tủa trắng tan, không màu"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 312",
+          "text": "phates, solutions of lead and silver salts are precipitated as thiosulphates, white, soluble in excess of alkali thiosulphate"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 28.5"],
+  "missing": [
+    {
+      "what": "formula of the ion",
+      "why": "prescott-johnson-1904 (p. 312) writes the salts NaAgS2O3. The ion with two thiosulfates is in equilibria (silver-thiosulfate-2)."
+    }
+  ],
+  "reviewedBy": []
+}

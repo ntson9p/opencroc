@@ -1,0 +1,29 @@
+{
+  "id": "sulfur-dioxide-with-nitrogen-dioxide",
+  "equation": "SO2(g) + NO2(g) + H2O(g) = NO(g) + H2SO4(l)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 431",
+      "text": "The nitrogen peroxide then oxidizes the sulphur dioxide, and is at the same time reduced to nitric oxide"
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 222",
+      "text": "The sulphur dioxide is converted into the higher oxide by making use of nitrogen peroxide"
+    }
+  ],
+  "sees": [],
+  "syllabus": ["9701: 12.1", "9701: 26.2"],
+  "missing": [
+    {
+      "what": "sees",
+      "why": "No source says what this step alone looks like. The brown colour should fade."
+    },
+    {
+      "what": "without water",
+      "why": "School books often write SO2 + NO2 = SO3 + NO. Our sources only describe it with steam or water."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,68 @@
+{
+  "id": "iron-with-steam",
+  "equation": "3 Fe(s) + 4 H2O(g) = Fe3O4(s) + 4 H2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 893",
+      "text": "Iron burns in oxygen and interacts with superheated steam, in both cases giving Fe304."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 116",
+      "text": "With steam at a red heat, metals like iron, zinc, and magnesium, also red-hot, interact vigorously."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 49",
+      "text": "is converted into a black oxide precisely similar to that produced by the combustion of iron in oxygen gas.",
+      "note": "About iron in steam."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 92",
+      "text": "3Fe + 4H20 = Fe304 + 4H2"
+    }
+  ],
+  "needs": [
+    {
+      "what": "steam",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 893",
+          "text": "Iron burns in oxygen and interacts with superheated steam, in both cases giving Fe304."
+        }
+      ]
+    },
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 116",
+          "text": "With steam at a red heat, metals like iron, zinc, and magnesium, also red-hot, interact vigorously."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "the grey iron turns into a black solid",
+        "vi": "sắt màu xám chuyển thành chất rắn màu đen"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 49",
+          "text": "is converted into a black oxide precisely similar to that produced by the combustion of iron in oxygen gas.",
+          "note": "About iron in steam."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.1"],
+  "reviewedBy": []
+}

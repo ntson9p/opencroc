@@ -1,0 +1,53 @@
+{
+  "id": "sodium-oxide-with-water",
+  "equation": "Na2O(s) + H2O(l) = 2 Na+(aq) + 2 OH-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 149",
+      "text": "unites violently with water to form sodium hydroxide"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 227",
+      "text": "Sodium and sodium oxide dissolve in water, forming the hydroxide, the former with evolution of hydrogen."
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The solid dissolves violently",
+        "vi": "Chất rắn tan rất mãnh liệt"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 149",
+          "text": "unites violently with water to form sodium hydroxide"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 227",
+          "text": "Sodium and sodium oxide dissolve in water, forming the hydroxide, the former with evolution of hydrogen."
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "The solution turns red litmus blue",
+        "vi": "Dung dịch làm quỳ đỏ chuyển sang màu xanh"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 149",
+          "text": "The aqueous solutions of these two products have a soapy feeling, and turn red litmus blue"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 9.2"],
+  "reviewedBy": []
+}

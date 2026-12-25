@@ -1,0 +1,48 @@
+{
+  "id": "solid-oxides-with-each-other",
+  "between": [
+    "MgO(s)",
+    "CaO(s)",
+    "CuO(s)",
+    "ZnO(s)",
+    "Fe2O3(s)",
+    "PbO(s)",
+    "Al2O3(s)",
+    "MnO2(s)",
+    "SiO2(s)"
+  ],
+  "and": [
+    "MgO(s)",
+    "CaO(s)",
+    "CuO(s)",
+    "ZnO(s)",
+    "Fe2O3(s)",
+    "PbO(s)",
+    "Al2O3(s)",
+    "MnO2(s)",
+    "SiO2(s)"
+  ],
+  "why": {
+    "en": "Solid oxides react with each other only when they are very hot or melted.",
+    "vi": "Các oxit rắn chỉ phản ứng với nhau khi rất nóng hoặc nóng chảy."
+  },
+  "from": [
+    {
+      "source": "mendeleeff-1901",
+      "place": "p. 186",
+      "text": "basic and acid oxides combine together, but rarely react on each other"
+    },
+    {
+      "source": "mendeleeff-1901",
+      "place": "p. 187",
+      "text": "If solid oxides be heated, and especially if they be melted, then reaction proceeds with great ease."
+    },
+    {
+      "source": "remsen-1903",
+      "place": "p. 90",
+      "text": "it is generally necessary to bring them together in solution",
+      "note": "If one solid is to act upon another. The book says that the grains stay apart, however fine the powder is."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -206,6 +206,11 @@ export const indicatorSchema = z.strictObject({
       }),
     )
     .default([]),
+  /**
+   * A mixture that acts like these indicators together. Makers mix different ones, so
+   * there is no single scale; ours follows from the published steps of its parts.
+   */
+  mixes: z.array(idSchema).default([]),
   /** Colours with something else than acids and bases, such as starch with iodine. */
   with: z
     .array(z.strictObject({ species: z.string(), words: wordsSchema, from: evidence }))
@@ -284,6 +289,11 @@ export const reactionSchema = z.strictObject({
   equation: z.string(),
   /** Sources that say that it happens, and what forms. */
   from: evidence,
+  /**
+   * What the sources do not cover, although it would fit, such as "CH3COOH(aq)" for a record
+   * with H+. The record never applies if this is there.
+   */
+  except: z.array(z.string()).default([]),
   needs: z
     .array(
       z.strictObject({
@@ -312,6 +322,8 @@ export const quietSchema = z.strictObject({
   between: z.array(z.string()).min(1),
   /** … with each of these. */
   and: z.array(z.string()).min(1),
+  /** Contain some of `and`, but the sources do not cover them, or say otherwise. */
+  except: z.array(z.string()).default([]),
   why: wordsSchema,
   from: evidence,
   reviewedBy: z.array(z.string()),

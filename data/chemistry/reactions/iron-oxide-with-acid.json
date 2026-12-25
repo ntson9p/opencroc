@@ -1,0 +1,81 @@
+{
+  "id": "iron-oxide-with-acid",
+  "equation": "Fe2O3(s) + 6 H+(aq) = 2 Fe+3(aq) + 3 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 152",
+      "text": "dissolves in acids, quite slowly if the temperature of preparation of the oxide has been high"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 497",
+      "text": "Both ferric oxide and the hydroxide are basic, and give rise to ferric salts when heated with acids."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 604",
+      "text": "Hydrated ferric chloride can be obtained by dissolving ferric oxide in hydrochloric acid"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 497",
+          "text": "Both ferric oxide and the hydroxide are basic, and give rise to ferric salts when heated with acids."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 332",
+          "text": "require very long continued boiling with the HC1 to effect solution"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The powder dissolves slowly",
+        "vi": "Bột tan chậm"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 152",
+          "text": "dissolves in acids, quite slowly if the temperature of preparation of the oxide has been high"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "The solution turns yellow-brown",
+        "vi": "Dung dịch chuyển sang màu vàng nâu"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 153",
+          "text": "Ferric salts in solution have a brownish-yellow color"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 895",
+          "text": "yellow-brown color of solutions of ferric salts"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "It depends on how hot the oxide was made: from \"slowly\" to \"for days\" in hot concentrated acid (Ostwald, p. 602)."
+    }
+  ],
+  "reviewedBy": []
+}

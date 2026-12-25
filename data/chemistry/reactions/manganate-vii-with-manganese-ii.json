@@ -1,0 +1,42 @@
+{
+  "id": "manganate-vii-with-manganese-ii",
+  "equation": "2 MnO4-(aq) + 3 Mn+2(aq) + 2 H2O(l) = 5 MnO2(s) + 4 H+(aq)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 628",
+      "text": "When the two ions meet in feebly acid solution, they undergo double decom- position to manganese peroxide"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 176",
+      "text": "3MnSO4 + 2KMnO4 + 2H2O = 5MnO2 + K2SO4 + 2H2SO4",
+      "note": "read from the scan"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "brown precipitate forms and the purple colour disappears",
+        "vi": "tạo thành kết tủa nâu, màu tím biến mất"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 628",
+          "text": "which is deposited as a brown precipi- tate"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "with much acid",
+      "why": "Then it does not happen (ostwald-1914, p. 628)."
+    }
+  ],
+  "reviewedBy": []
+}

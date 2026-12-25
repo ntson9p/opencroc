@@ -1,0 +1,36 @@
+{
+  "id": "silver-ion-with-sulfite",
+  "equation": "2 Ag+(aq) + SO3-2(aq) = Ag2SO3(s)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 48",
+      "text": "white, readily soluble in excess of alkali sulphite or in dilute nitric acid"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate; more sulfite dissolves it",
+        "vi": "kết tủa trắng, tan trong sunfit dư"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 48",
+          "text": "white, readily soluble in excess of alkali sulphite or in dilute nitric acid"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "smith-1922, mellor-1918 and ostwald-1914 do not describe silver sulfite."
+    }
+  ],
+  "reviewedBy": []
+}

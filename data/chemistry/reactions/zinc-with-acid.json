@@ -1,0 +1,60 @@
+{
+  "id": "zinc-with-acid",
+  "equation": "Zn(s) + 2 H+(aq) = Zn+2(aq) + H2(g)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 651",
+      "text": "Metallic zinc readily dissolves in acids with evolution of hydrogen (p. 129), and is converted into the corresponding zinc salt"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 438",
+      "text": "Dilute sulphuric acid dissolves magnesium, zinc, iron, cobalt, cadmium, manganese in the cold, forming a sulphate of the metal and hydrogen."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 118",
+      "text": "with zinc and dilute sulphuric acid, zinc sulphate ZnS04 is produced"
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless gas",
+        "vi": "sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 18",
+          "text": "When zinc is added to the cold mixture, bubbles of a gas — hydrogen — form on the surface of the zinc",
+          "note": "The mixture is dilute sulfuric acid."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves",
+        "vi": "kim loại tan dần"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 651",
+          "text": "Metallic zinc readily dissolves in acids with evolution of hydrogen"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3", "0620: 9.1", "0620: 9.4"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "It depends on the metal: \"commercial zinc\" gives \"a steady evolution of hydrogen, while extremely pure zinc is almost inactive\" (Smith, p. 119)."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,67 @@
+{
+  "id": "iron-oxide-with-hydrogen",
+  "equation": "Fe2O3(s) + 3 H2(g) = 2 Fe(s) + 3 H2O(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 896",
+      "text": "It is reduced by hydrogen, at about 300° to ferrous oxide"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 896",
+      "text": "at about 300° to ferrous oxide, and at 700-800° to metallic iron."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 47",
+      "text": "when hydrogen is passed over hot ferric oxide, lead oxide, nickel oxide, copper, oxide, etc., the hydrogen combines with the oxygen of the oxide"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 47",
+      "text": "combines with the oxygen of the oxide and leaves behind the metal."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 143",
+      "text": "if hydrogen be conducted over hot iron oxide, a portion of it combines with the oxygen of the latter to form water"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "700 to 800 °C",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 896",
+          "text": "at about 300° to ferrous oxide, and at 700-800° to metallic iron."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "Iron remains as a metal, and steam forms",
+        "vi": "Còn lại kim loại sắt, đồng thời có hơi nước tạo thành"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 896",
+          "text": "at about 300° to ferrous oxide, and at 700-800° to metallic iron."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 143",
+          "text": "if hydrogen be conducted over hot iron oxide, a portion of it combines with the oxygen of the latter to form water"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.4"],
+  "reviewedBy": []
+}

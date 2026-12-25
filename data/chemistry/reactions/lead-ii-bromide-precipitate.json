@@ -1,0 +1,36 @@
+{
+  "id": "lead-ii-bromide-precipitate",
+  "equation": "Pb+2(aq) + 2 Br-(aq) = PbBr2(s)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 35",
+      "text": "Hydrobromic acid and soluble bromides precipitate lead bromide"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 679",
+      "text": "Lead bromide is similar to the chloride, only still less soluble"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate",
+        "vi": "kết tủa trắng"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 35",
+          "text": "white, somewhat less soluble in water than the chloride"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

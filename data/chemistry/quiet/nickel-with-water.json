@@ -1,0 +1,23 @@
+{
+  "id": "nickel-with-water",
+  "between": ["Ni(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "Nickel does not react with water.",
+    "vi": "Niken không phản ứng với nước."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 99",
+      "text": "used for making articles intended to resist heat and moisture"
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 935, Stability/Shelf Life",
+      "text": "STABLE IN AIR @ ORDINARY TEMP; NOT AFFECTED BY WATER"
+    }
+  ],
+  "reviewedBy": []
+}

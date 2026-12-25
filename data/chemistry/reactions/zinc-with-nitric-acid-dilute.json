@@ -1,0 +1,41 @@
+{
+  "id": "zinc-with-nitric-acid-dilute",
+  "equation": "4 Zn(s) + 10 HNO3(aq) = 4 Zn+2(aq) + 9 NO3-(aq) + NH4+(aq) + 3 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 534",
+      "text": "with zinc and very dilute nitric acid, almost the only product, aside from zinc nitrate, is ammonia",
+      "note": "It becomes ammonium nitrate: \"With the excess of nitric acid, ammonium nitrate is formed.\""
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 178",
+      "text": "in very dilute nitric acid, without evolution of gas",
+      "note": "The equation on the same page gives zinc nitrate, ammonium nitrate and water. With stronger acid: nitrous oxide, then nitric oxide."
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 484",
+      "text": "free hydrogen never appears as a product of the reaction between zinc and nitric acid"
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves, almost without any gas",
+        "vi": "kim loại tan dần, hầu như không có khí thoát ra"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 178",
+          "text": "in very dilute nitric acid, without evolution of gas"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

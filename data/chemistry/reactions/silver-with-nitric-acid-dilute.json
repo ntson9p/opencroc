@@ -1,0 +1,72 @@
+{
+  "id": "silver-with-nitric-acid-dilute",
+  "equation": "3 Ag(s) + 4 HNO3(aq) = 3 Ag+(aq) + 3 NO3-(aq) + NO(g) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 706",
+      "text": "Silver is not attacked by dilute acids except nitric acid, which readily dissolves it with evolution of nitric oxide and formation of silver nitrate."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 381",
+      "text": "Nitric acid — hot or cold, dilute or concentrated — readily dissolves the metal, forming silver nitrate."
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 23954, Other Experimental Properties",
+      "text": "READILY REACTS WITH DIL NITRIC ACID"
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless, poisonous gas that turns brown in air",
+        "vi": "sủi bọt khí không màu, độc, hoá nâu trong không khí"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 706",
+          "text": "which readily dissolves it with evolution of nitric oxide and formation of silver nitrate."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 524",
+          "text": "When brought in contact with air, it immediately combines with the oxygen forming brownish-red fumes of nitrogen peroxide.",
+          "note": "\"It\": nitrogen monoxide."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas",
+          "note": "\"Nitrogen peroxide\" is nitrogen dioxide."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves",
+        "vi": "kim loại tan dần"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 381",
+          "text": "Nitric acid — hot or cold, dilute or concentrated — readily dissolves the metal, forming silver nitrate."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "Prescott (p. 46) says that dilute acid without nitrous acid \"has little or no action\". No source gives a time."
+    }
+  ],
+  "reviewedBy": []
+}

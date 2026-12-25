@@ -1,0 +1,28 @@
+{
+  "id": "starch-with-iodide",
+  "between": ["starch(aq)"],
+  "and": ["I-(aq)", "IO3-(aq)"],
+  "why": {
+    "en": "Only free iodine colours starch. Iodide and iodate ions do not.",
+    "vi": "Chỉ iot tự do mới làm hồ tinh bột đổi màu. Ion iotua và iodat thì không."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 223",
+      "text": "Combined iodine, as in potassium iodide, has no effect upon starch"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 350",
+      "text": "Combined iodine does not react with starch"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 422",
+      "text": "Strips of paper dipped in a solution of potassium iodate and starch turn blue in the presence of sulphur dioxide",
+      "note": "So iodate and starch alone are not blue."
+    }
+  ],
+  "reviewedBy": []
+}

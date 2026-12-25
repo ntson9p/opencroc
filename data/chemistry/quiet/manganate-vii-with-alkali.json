@@ -1,0 +1,24 @@
+{
+  "id": "manganate-vii-with-alkali",
+  "between": ["MnO4-(aq)"],
+  "and": ["OH-(aq)"],
+  "why": {
+    "en": "A pure alkali does not change the purple manganate(VII) at room temperature.",
+    "vi": "Kiềm tinh khiết không làm đổi màu tím của manganat(VII) ở nhiệt độ phòng."
+  },
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 480",
+      "text": "Potassium permanganate is not acted upon by pure sodium or potassium hydroxides in aqueous solu- tions",
+      "note": "Impurities, heat or a strong alkali turn it green (also smith-1922, p. 882, without saying how hot or how strong)."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 177",
+      "text": "KMnO4 is reduced to K2MnO4 on boiling with concentrated KOH",
+      "note": "So it needs boiling and a concentrated alkali; read from the scan"
+    }
+  ],
+  "reviewedBy": []
+}

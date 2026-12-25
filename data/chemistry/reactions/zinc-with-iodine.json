@@ -1,0 +1,61 @@
+{
+  "id": "zinc-with-iodine",
+  "equation": "Zn(s) + I2(aq) = Zn+2(aq) + 2 I-(aq)",
+  "from": [
+    {
+      "source": "mellor-1923",
+      "place": "p. 476",
+      "text": "iodine and zinc readily combine with the evolution of a small amount of heat"
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 476",
+      "text": "reactions between an aq. soln. and one of the halogens and zinc",
+      "note": "So this also happens in water. The sentence is about the speeds."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 276",
+      "text": "Iodine unites directly with some non-metals and with the majority of the metals."
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "the brown solution becomes colourless",
+        "vi": "dung dịch màu nâu mất màu"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 257",
+          "text": "sufficiently for the brown colour with which it passes into solution",
+          "note": "About iodine in water."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 651",
+          "text": "Like the latter it is colourless",
+          "note": "About the zinc ion."
+        }
+      ]
+    },
+    {
+      "what": "warmer",
+      "words": {
+        "en": "it gets a little warm",
+        "vi": "hỗn hợp hơi ấm lên"
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 476",
+          "text": "iodine and zinc readily combine with the evolution of a small amount of heat"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

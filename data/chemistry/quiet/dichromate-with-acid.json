@@ -1,0 +1,22 @@
+{
+  "id": "dichromate-with-acid",
+  "between": ["Cr2O7-2(aq)"],
+  "and": ["H+(aq)"],
+  "why": {
+    "en": "In acid, dichromate is the stable form, so the solution stays orange.",
+    "vi": "Trong axit, đicromat là dạng bền nên dung dịch vẫn có màu da cam."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 858",
+      "text": "In dilute solutions, unless a body capable of being oxidized is present, no actual decomposition"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 469",
+      "text": "gives an orange coloured solution with water, it is inferred that dichromic, not chromic acid is formed"
+    }
+  ],
+  "reviewedBy": []
+}

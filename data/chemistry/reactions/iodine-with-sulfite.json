@@ -1,0 +1,41 @@
+{
+  "id": "iodine-with-sulfite",
+  "equation": "I2(aq) + SO3-2(aq) + H2O(l) = SO4-2(aq) + 2 I-(aq) + 2 H+(aq)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 422",
+      "text": "amount of sulphurous acid or of its salts"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 422",
+      "text": "until the iodine solution is no longer decolorized"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 321",
+      "text": "I forms hydriodic and sulphuric acids."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "brown solution turns colourless",
+        "vi": "dung dịch chuyển từ nâu sang không màu"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 422",
+          "text": "until the iodine solution is no longer decolorized"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [],
+  "reviewedBy": []
+}

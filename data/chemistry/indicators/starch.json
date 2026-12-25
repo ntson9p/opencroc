@@ -11,12 +11,43 @@
   "values": [],
   "looks": [],
   "changes": [],
+  "with": [
+    {
+      "species": "I2(aq)",
+      "words": {
+        "en": "Dark blue, almost black",
+        "vi": "Màu xanh lam đậm, gần như đen"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 276",
+          "text": "a deep-blue color is produced"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 260",
+          "text": "becomes of a dark-blue colour with starch solution"
+        }
+      ]
+    },
+    {
+      "species": "Br2(aq)",
+      "words": {
+        "en": "Slightly yellow",
+        "vi": "Màu vàng nhạt"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 342",
+          "text": "A solution of starch is colored slightly yellow"
+        }
+      ]
+    }
+  ],
   "hazards": [],
   "missing": [
-    {
-      "what": "colour with iodine",
-      "why": "Two sources agree on dark blue: \"a deep-blue color is produced\" (smith-1922, page 276) and \"becomes of a dark-blue colour with starch solution\" (ostwald-1914, page 260). The format has no field for a colour with another substance."
-    },
     {
       "what": "changes",
       "why": "Starch shows iodine, not pH."

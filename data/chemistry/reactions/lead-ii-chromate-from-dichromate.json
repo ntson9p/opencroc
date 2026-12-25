@@ -1,0 +1,36 @@
+{
+  "id": "lead-ii-chromate-from-dichromate",
+  "equation": "2 Pb+2(aq) + Cr2O7-2(aq) + H2O(l) = 2 PbCrO4(s) + 2 H+(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 836",
+      "text": "Potassium chromate or dichromate (q.v.) gives a yellow precipitate of lead chromate"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 466",
+      "text": "The chromates are often made by the addition of soluble dichromates to a solution of the salt in question"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "bright yellow precipitate",
+        "vi": "kết tủa vàng tươi"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 836",
+          "text": "Potassium chromate or dichromate (q.v.) gives a yellow precipitate of lead chromate"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

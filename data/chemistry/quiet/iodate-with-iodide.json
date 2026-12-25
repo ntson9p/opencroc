@@ -1,0 +1,17 @@
+{
+  "id": "iodate-with-iodide",
+  "between": ["IO3-(aq)"],
+  "and": ["I-(aq)"],
+  "why": {
+    "en": "Without an acid, iodate and iodide do nothing to each other.",
+    "vi": "Khi không có axit, iodat và iotua không phản ứng với nhau."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 265",
+      "text": "This reaction does not occur on bringing potassium iodide and iodate together, since the hydrion necessary for the formation of water is wanting"
+    }
+  ],
+  "reviewedBy": []
+}

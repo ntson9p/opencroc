@@ -1,0 +1,82 @@
+{
+  "id": "barium-nitrate-heated",
+  "equation": "2 Ba(NO3)2(s) = 2 BaO(s) + 4 NO2(g) + O2(g)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 572",
+      "text": "by the decomposition of the nitrate by heat, nitrogen peroxide and oxygen being evolved and barium oxide remaining behind"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 700",
+      "text": "The nitrates, when heated moderately, give the nitrites, but the latter are broken up by heating and yield the oxide of the metal, and nitrogen tetroxide."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 700",
+      "text": "the oxide of the metal, and nitrogen tetroxide."
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 24798, Decomposition",
+      "text": "The substance decomposes on heating producing nitrogen oxides.",
+      "origin": "other-work",
+      "note": "International Chemical Safety Card of IPCS"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 700",
+          "text": "The nitrates, when heated moderately, give the nitrites, but the latter are broken up by heating and yield the oxide of the metal, and nitrogen tetroxide."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 700",
+          "text": "the oxide of the metal, and nitrogen tetroxide."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "A red-brown gas. It is poisonous.",
+        "vi": "Khí màu nâu đỏ. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "Nitrogen dioxide appears as a reddish brown gas"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas"
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "A white solid remains, barium oxide",
+        "vi": "Còn lại chất rắn màu trắng là bari oxit"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 572",
+          "text": "is obtained most readily as a white, heavy, crystalline mass, by the decomposition of the nitrate by heat"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 10.1", "9701: 27.1"],
+  "reviewedBy": []
+}

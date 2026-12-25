@@ -1,0 +1,52 @@
+{
+  "id": "zinc-with-alkali",
+  "equation": "Zn(s) + 2 OH-(aq) + 2 H2O(l) = Zn(OH)4-2(aq) + H2(g)",
+  "from": [
+    {
+      "source": "mellor-1923",
+      "place": "p. 475",
+      "text": "zinc dissolves slowly in soln. of the alkali hydroxides liberating hydrogen, and forming a soluble alkali zincate"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 341",
+      "text": "zinc dissolves, giving off hydrogen",
+      "note": "In alkaline hydroxides."
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 23994, Other Experimental Properties",
+      "text": "reacts with alkali hydroxides to form \"zincates\", (ZnO2)2-, which are actually hydroxo complexes"
+    }
+  ],
+  "except": ["Ca+2(aq)", "Ba+2(aq)"],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "a few small bubbles of a colourless gas, slowly",
+        "vi": "sủi ít bọt khí không màu, chậm"
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 475",
+          "text": "zinc dissolves slowly in soln. of the alkali hydroxides liberating hydrogen, and forming a soluble alkali zincate"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "The sources say \"slowly\" (Mellor 1923) or speak of boiling alkali (Smith, p. 769), but give no time."
+    },
+    {
+      "what": "limewater",
+      "why": "Alkali as dilute as tenth normal does not even dissolve zinc hydroxide (Prescott and Johnson, p. 179), so perhaps nothing can be seen."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,41 @@
+{
+  "id": "chromium-iii-hydroxide-precipitate",
+  "equation": "Cr+3(aq) + 3 OH-(aq) = Cr(OH)3(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 861",
+      "text": "When ammonium hydroxide is added to a solution of a chromic salt, a hydrated hydroxide of pale-blue color"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 469",
+      "text": "separates as a bluish gelatinous (colloidal) precipitate when ammonia is added to a solution of a chromic"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 148",
+      "text": "gelatinous, gray-green or gray-blue"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "grey-green, jelly-like precipitate",
+        "vi": "kết tủa keo màu lục xám"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 148",
+          "text": "gelatinous, gray-green or gray-blue"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5"],
+  "missing": [],
+  "reviewedBy": []
+}

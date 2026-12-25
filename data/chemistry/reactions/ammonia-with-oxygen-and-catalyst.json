@@ -1,0 +1,97 @@
+{
+  "id": "ammonia-with-oxygen-and-catalyst",
+  "equation": "4 NH3(g) + 5 O2(g) = 4 NO(g) + 6 H2O(g)",
+  "from": [
+    {
+      "source": "brownlee-1926",
+      "place": "p. 254",
+      "text": "ammonia combines with oxygen to form nitric oxide and water"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 370",
+      "text": "heated platinum promotes catalytically the combustion of ammonia"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 537",
+      "text": "the platinum wire will glow red hot, and the beaker will soon be filled with brown fumes of nitrogen peroxide",
+      "note": "The nitric oxide has turned into nitrogen peroxide in the oxygen."
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "About 750 °C",
+      "from": [
+        {
+          "source": "brownlee-1926",
+          "place": "p. 254",
+          "text": "platinum heated to about 750° C."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 370",
+          "text": "If a heated spiral of platinum wire is hung in a mixture of oxygen (or air) and ammonia"
+        }
+      ]
+    },
+    {
+      "what": "catalyst",
+      "detail": "Platinum",
+      "from": [
+        {
+          "source": "brownlee-1926",
+          "place": "p. 254",
+          "text": "In the presence of a suitable catalyst (platinum heated to about 750° C.)"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 537",
+          "text": "Here the platinum acts as a catalytic agent"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "glow",
+      "words": {
+        "en": "the platinum wire keeps glowing",
+        "vi": "dây platin tiếp tục nóng đỏ"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 370",
+          "text": "it continues to glow"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 537",
+          "text": "the platinum wire will glow red hot"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "brown, poisonous gas forms from the product in oxygen",
+        "vi": "sản phẩm gặp oxi tạo khí màu nâu đỏ, độc"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 537",
+          "text": "the beaker will soon be filled with brown fumes of nitrogen peroxide"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

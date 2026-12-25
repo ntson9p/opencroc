@@ -1,0 +1,43 @@
+{
+  "id": "iron-iii-with-hydrochloric-acid",
+  "equation": "FeOH+2(aq) + H+(aq) + Cl-(aq) = FeCl+2(aq) + H2O(l)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 597",
+      "text": "Hydrochloric acid produces a strongly yellow-coloured and not a colourless liquid"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 597",
+      "text": "the amount of which is increased by the addition of chloridion",
+      "note": "Undissociated iron(III) chloride. \"Chloridion\" is the chloride ion."
+    }
+  ],
+  "except": ["CH3COOH(aq)", "C6H8O7(aq)", "H3PO4(aq)", "SO2(aq)"],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "the yellow-brown solution turns bright yellow",
+        "vi": "dung dịch vàng nâu chuyển sang vàng tươi"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 597",
+          "text": "Hydrochloric acid produces a strongly yellow-coloured and not a colourless liquid"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "form of iron chloride",
+      "why": "Ostwald writes of \"undissociated ferric chloride\". Today we know several forms, from FeCl+2 to FeCl4-. The equation shows the first one."
+    }
+  ],
+  "reviewedBy": []
+}

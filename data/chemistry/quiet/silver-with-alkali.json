@@ -1,0 +1,23 @@
+{
+  "id": "silver-with-alkali",
+  "between": ["Ag(s)"],
+  "and": ["OH-(aq)"],
+  "why": {
+    "en": "Silver does not react with alkalis.",
+    "vi": "Bạc không phản ứng với dung dịch kiềm."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 751",
+      "text": "alkalies, whether in solution or fused, have no action upon silver."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 706",
+      "text": "this metal is not attacked to any considerable extent even on fusing these substances.",
+      "note": "\"These substances\": caustic potash and soda."
+    }
+  ],
+  "reviewedBy": []
+}

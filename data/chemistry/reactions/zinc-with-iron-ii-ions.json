@@ -1,0 +1,47 @@
+{
+  "id": "zinc-with-iron-ii-ions",
+  "equation": "Zn(s) + Fe+2(aq) = Zn+2(aq) + Fe(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 362",
+      "text": "Zinc in turn will precipitate iron from iron salts"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 404",
+      "text": "the metals can be set down in an order such that each metal displaces those following it in the list and is displaced by those preceding it."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 181",
+      "text": "Metallic zinc precipitates the free metal from solutions of Cd , Sn , Pb , Cu , Bi , Hg , Ag , Pt , An , As , Sb , Te , In , Fe",
+      "note": "\"An\" is Au in the scan."
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "the pale green solution becomes colourless",
+        "vi": "dung dịch chuyển từ lục nhạt sang không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 899",
+          "text": "which is very pale-green",
+          "note": "About the iron(II) ion."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 651",
+          "text": "Like the latter it is colourless",
+          "note": "About the zinc ion."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.4"],
+  "reviewedBy": []
+}

@@ -1,0 +1,68 @@
+{
+  "id": "potassium-chloride-with-concentrated-sulfuric-acid",
+  "equation": "KCl(s) + H2SO4(l) = KHSO4(s) + HCl(g)",
+  "from": [
+    {
+      "source": "remsen-1903",
+      "place": "p. 147",
+      "text": "sium chloride undergoes the same change when treated with sulphuric acid",
+      "note": "\"Potassium chloride\", after sodium chloride."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 263",
+      "text": "the preparation of hydrogen chloride by the action of sulphuric acid upon potassium chloride"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 4873, Reactivity Profile",
+      "text": "Reacts with concentrated sulfuric acid to generate fumes of hydrogen chloride."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 674",
+      "text": "the action of sulphuric acid upon potassium sulphate: K2S04",
+      "note": "It gives potassium hydrogensulfate, KHSO4."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 440",
+      "text": "Both sodium and potassium form acid sulphates",
+      "note": "Heated with sulfuric acid. The text names KHSO4 and NaHSO4."
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "A colourless gas that makes white fumes in moist air. It is poisonous.",
+        "vi": "Khí không màu, bốc khói trắng trong không khí ẩm. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 4873, Reactivity Profile",
+          "text": "Reacts with concentrated sulfuric acid to generate fumes of hydrogen chloride."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 313, Physical Description",
+          "text": "Hydrogen chloride, anhydrous appears as a colorless gas with a sharp, pungent odor. Fumes strongly in moist air."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 313, Health Hazards",
+          "text": "TOXIC and/or CORROSIVE; may be fatal if inhaled, ingested or absorbed through skin."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.3"],
+  "missing": [
+    {
+      "what": "salt that forms",
+      "why": "Remsen (p. 147) writes K2SO4. With more sulfuric acid K2SO4 becomes KHSO4 (Smith, p. 674), as with potassium bromide. No source has the whole equation with KHSO4."
+    }
+  ],
+  "reviewedBy": []
+}

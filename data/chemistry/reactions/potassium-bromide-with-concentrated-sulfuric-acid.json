@@ -1,0 +1,63 @@
+{
+  "id": "potassium-bromide-with-concentrated-sulfuric-acid",
+  "equation": "KBr(s) + H2SO4(l) = KHSO4(s) + HBr(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 271",
+      "text": "namely, by the action of concentrated sulphuric acid upon some common bromide such as potassium bromide"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 271",
+      "text": "(KBr + H2SO4^ HBr + KHSO4)"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 253877, Reactivity Profile",
+      "text": "Reacts with concentrated sulfuric acid to generate fumes of hydrogen bromide."
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "At first a colourless gas that makes fumes in the air. It is poisonous.",
+        "vi": "Lúc đầu có khí không màu, bốc khói trong không khí. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 271",
+          "text": "at first a colorless gas is given off, which fumes strongly in the air"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 260, Health Hazards",
+          "text": "TOXIC and/or CORROSIVE; inhalation, ingestion or skin contact with material may cause severe injury or death."
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "Soon the gas turns yellow and brown, because bromine forms",
+        "vi": "Sau đó khí chuyển sang màu vàng rồi nâu do tạo thành brom"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 271",
+          "text": "the gas acquires a yellow and then a brown tinge"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 271",
+          "text": "free bromine is being produced at the same time"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.3"],
+  "reviewedBy": []
+}

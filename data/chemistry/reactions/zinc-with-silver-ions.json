@@ -1,0 +1,41 @@
+{
+  "id": "zinc-with-silver-ions",
+  "equation": "Zn(s) + 2 Ag+(aq) = Zn+2(aq) + 2 Ag(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 758",
+      "text": "Zinc displaces silver from all forms of combination."
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 490",
+      "text": "zinc or cadmium precipitates the metals from most of the ordinary salts of copper, silver, gold"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 181",
+      "text": "Metallic zinc precipitates the free metal from solutions of Cd , Sn , Pb , Cu , Bi , Hg , Ag , Pt , An , As , Sb , Te , In , Fe",
+      "note": "\"An\" is Au in the scan."
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "grey silver on the metal",
+        "vi": "lớp bạc màu xám bám trên kim loại"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 713",
+          "text": "on contact with the less noble metals which are to be silvered ; it is then obtained in the form of a grey powder",
+          "note": "About silver, which is \"at once precipitated by chemical displacement\"."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.4"],
+  "reviewedBy": []
+}

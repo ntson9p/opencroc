@@ -1,0 +1,46 @@
+{
+  "id": "manganese-ii-carbonate-precipitate",
+  "equation": "Mn+2(aq) + CO3-2(aq) = MnCO3(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 478",
+      "text": "If sodium carbonate be added to a solution of a manganous salt, manganous carbonate, MnC03, is precipitated"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 878",
+      "text": "Manganous carbonate MnCO3 is a white powder formed by pre- cipitation"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 174",
+      "text": "white, oxidized in the air to the brown manganic hydroxide"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate, slowly brown in air",
+        "vi": "kết tủa trắng, để ngoài không khí dần hoá nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 878",
+          "text": "Manganous carbonate MnCO3 is a white powder formed by pre- cipitation"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 174",
+          "text": "white, oxidized in the air to the brown manganic hydroxide"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

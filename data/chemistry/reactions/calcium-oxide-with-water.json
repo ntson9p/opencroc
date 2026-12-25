@@ -1,0 +1,97 @@
+{
+  "id": "calcium-oxide-with-water",
+  "equation": "CaO(s) + H2O(l) = Ca(OH)2(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 709",
+      "text": "the product is a fine powder occupying a larger volume than the original materials. Much heat is evolved, and part of the water is driven off as steam."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 95",
+      "text": "When moistened with water, Calcium Oxide becomes heated, and is gradually converted into a white powder (calcium hydroxide or slaked lime)."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 14778, Air and Water Reactions",
+      "text": "Reacts with water to form corrosive calcium hydroxide, with evolution of much heat."
+    }
+  ],
+  "sees": [
+    {
+      "what": "warmer",
+      "words": {
+        "en": "The mixture gets very hot",
+        "vi": "Hỗn hợp nóng lên rất mạnh"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 709",
+          "text": "the product is a fine powder occupying a larger volume than the original materials. Much heat is evolved, and part of the water is driven off as steam."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 14778, Air and Water Reactions",
+          "text": "Reacts with water to form corrosive calcium hydroxide, with evolution of much heat."
+        }
+      ]
+    },
+    {
+      "what": "smoke",
+      "words": {
+        "en": "Clouds of steam rise",
+        "vi": "Hơi nước bốc lên thành đám"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 331",
+          "text": "a hissing noise is produced, and clouds of steam arise. Much heat is developed"
+        }
+      ]
+    },
+    {
+      "what": "sound",
+      "words": {
+        "en": "It hisses",
+        "vi": "Có tiếng xèo xèo"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 331",
+          "text": "a hissing noise is produced, and clouds of steam arise. Much heat is developed"
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "The lumps fall apart into a white powder that takes up more space",
+        "vi": "Cục vôi vỡ vụn thành bột màu trắng, thể tích tăng lên"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 95",
+          "text": "When moistened with water, Calcium Oxide becomes heated, and is gradually converted into a white powder (calcium hydroxide or slaked lime)."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 709",
+          "text": "the product is a fine powder occupying a larger volume than the original materials. Much heat is evolved, and part of the water is driven off as steam."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 10.1"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "Smith says that it starts slowly, Prescott that it is rapid. No source gives a time."
+    }
+  ],
+  "reviewedBy": []
+}

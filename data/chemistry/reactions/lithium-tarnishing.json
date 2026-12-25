@@ -1,0 +1,57 @@
+{
+  "id": "lithium-tarnishing",
+  "equation": "4 Li(s) + O2(g) + 2 H2O(g) = 4 LiOH(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 661",
+      "text": "A freshly cut surface of any of these metals tarnishes by oxidation as soon as it is exposed to the air.",
+      "note": "\"These metals\": the alkali metals."
+    },
+    {
+      "source": "hsdb",
+      "origin": "kirk-othmer",
+      "place": "PubChem CID 3028194, Other Experimental Properties",
+      "text": "but in moist air, its surface becomes coated with a mixture of LiOH, LiOH.H2O, Li2CO3, Li3N",
+      "note": "We write the reaction for the first of them."
+    }
+  ],
+  "needs": [
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 3028194, Other Experimental Properties",
+          "text": "but in moist air, its surface becomes coated with a mixture of LiOH, LiOH.H2O, Li2CO3, Li3N"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "the shiny cut surface turns dull",
+        "vi": "bề mặt mới cắt sáng bóng bị xỉn đi"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 661",
+          "text": "A freshly cut surface of any of these metals tarnishes by oxidation as soon as it is exposed to the air.",
+          "note": "\"These metals\": the alkali metals."
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 3028194, Other Experimental Properties",
+          "text": "but in moist air, its surface becomes coated with a mixture of LiOH, LiOH.H2O, Li2CO3, Li3N"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 8.2"],
+  "reviewedBy": []
+}

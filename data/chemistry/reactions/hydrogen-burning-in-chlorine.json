@@ -1,0 +1,94 @@
+{
+  "id": "hydrogen-burning-in-chlorine",
+  "equation": "H2(g) + Cl2(g) = 2 HCl(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 222",
+      "text": "A jet of hydrogen burns vigorously in chlorine, producing hydrogen chloride."
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 80",
+      "text": "in the jar we shall find a colorless gas, hydrogen chloride, which fumes strongly in moist air"
+    }
+  ],
+  "needs": [
+    {
+      "what": "flame",
+      "from": [
+        {
+          "source": "brownlee-1926",
+          "place": "p. 80",
+          "text": "If a jet of hydrogen is ignited in the air and lowered into a jar of chlorine"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "pale, nearly white flame",
+        "vi": "ngọn lửa nhạt, gần như trắng"
+      },
+      "from": [
+        {
+          "source": "brownlee-1926",
+          "place": "p. 80",
+          "text": "a pale, nearly white flame will be produced"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "yellow-green colour of chlorine disappears",
+        "vi": "màu vàng lục của khí clo mất đi"
+      },
+      "from": [
+        {
+          "source": "brownlee-1926",
+          "place": "p. 80",
+          "text": "the color of the chlorine will disappear"
+        }
+      ]
+    },
+    {
+      "what": "smoke",
+      "words": {
+        "en": "white mist in moist air",
+        "vi": "sương mù trắng trong không khí ẩm"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 222",
+          "text": "hydrogen chloride (q.v.)' produces a dense fog",
+          "note": "With moist breath."
+        },
+        {
+          "source": "brownlee-1926",
+          "place": "p. 80",
+          "text": "hydrogen chloride, which fumes strongly in moist air"
+        }
+      ]
+    },
+    {
+      "what": "warmer",
+      "words": {
+        "en": "gets very hot",
+        "vi": "toả nhiều nhiệt"
+      },
+      "from": [
+        {
+          "source": "brownlee-1926",
+          "place": "p. 80",
+          "text": "Much heat is given off in the union of chlorine with hydrogen"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.2"],
+  "reviewedBy": []
+}

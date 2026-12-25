@@ -1,0 +1,52 @@
+{
+  "id": "carbonates-with-water",
+  "between": ["CaCO3(s)", "MgCO3(s)", "ZnCO3(s)", "Cu2(OH)2CO3(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "These carbonates hardly dissolve in water.",
+    "vi": "Các muối cacbonat này hầu như không tan trong nước."
+  },
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 90",
+      "text": "Precipitated Calcium Carbonate is nearly insoluble in water"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 10112, Air and Water Reactions",
+      "text": "No rapid reaction with water."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 262",
+      "text": "Magnesium Carbonate is practically insoluble in water"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 11029, Air and Water Reactions",
+      "text": "No rapid reaction with water."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 490",
+      "text": "Precipitated Zine Carbonate is insoluble in water or in alcohol"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 19005, Air and Water Reactions",
+      "text": "Insoluble in water."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 105",
+      "text": "Cupric basic carbonate, oxalatc, phosphate, borate, arsenite, sulphide"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 105",
+      "text": "cyanide, ferrocyanide, ferricyanide, and tartrate are insoluble in water."
+    }
+  ],
+  "reviewedBy": []
+}

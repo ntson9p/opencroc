@@ -1,0 +1,66 @@
+{
+  "id": "zinc-carbonate-heated",
+  "equation": "ZnCO3(s) = ZnO(s) + CO2(g)",
+  "from": [
+    {
+      "source": "mellor-1923",
+      "place": "p. 644",
+      "text": "some carbon dioxide is given off when commercial zinc carbonate is heated to 90°; the decomposition is faster as the temp. rises"
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 644",
+      "text": "at 300°, the decomposition is complete in an hour"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 490",
+      "text": "When strongly heated, the salt loses water and carbon dioxide, and leaves a residue, which is yellow while hot"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 490",
+      "text": "loses water and carbon dioxide, and leaves a residue, which is yellow while hot, but becomes white on cooling."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "detail": "300 °C",
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 644",
+          "text": "some carbon dioxide is given off when commercial zinc carbonate is heated to 90°; the decomposition is faster as the temp. rises"
+        },
+        {
+          "source": "mellor-1923",
+          "place": "p. 644",
+          "text": "at 300°, the decomposition is complete in an hour"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "The powder is yellow while hot and white when cold",
+        "vi": "Bột có màu vàng khi nóng và màu trắng khi nguội"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 490",
+          "text": "loses water and carbon dioxide, and leaves a residue, which is yellow while hot, but becomes white on cooling."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 770",
+          "text": "It turns yellow when heated, recovering its whiteness when cold"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

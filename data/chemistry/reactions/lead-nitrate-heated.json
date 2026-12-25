@@ -1,0 +1,85 @@
+{
+  "id": "lead-nitrate-heated",
+  "equation": "2 Pb(NO3)2(s) = 2 PbO(s) + 4 NO2(g) + O2(g)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 679",
+      "text": "On being heated, lead nitrate decomposes into lead oxide, oxygen, and nitrogen peroxide"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 517",
+      "text": "Lead nitrate, and the nitrates of the heavy metals generally form an oxide of the metal and give off a mixture of oxygen and nitrogen oxides"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 517",
+      "text": "2Cu(N03)2 = 2CuO + 4N02 + 02 ; 2Pb(N03)2 = 2PbO + 02 + 4N02."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 531",
+      "text": "This substance is liberated by heating nitrates, other than those of potassium, sodium, or ammonium, such as the nitrates of lead and copper"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 679",
+          "text": "On being heated, lead nitrate decomposes into lead oxide, oxygen, and nitrogen peroxide"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "A red-brown gas. It is poisonous.",
+        "vi": "Khí màu nâu đỏ. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "Nitrogen dioxide appears as a reddish brown gas"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas"
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "A yellow to orange powder remains, lead oxide",
+        "vi": "Còn lại bột màu vàng đến cam là chì(II) oxit"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 831",
+          "text": "mass of yellowish-red color is sold as litharge."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 831",
+          "text": "The yellow, powdery form is called massicot, and may be obtained by heating the nitrate or carbonate."
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "temperature",
+      "why": "The World Health Organization names 470 °C in HSDB."
+    }
+  ],
+  "reviewedBy": []
+}

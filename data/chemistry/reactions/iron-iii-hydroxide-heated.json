@@ -1,0 +1,45 @@
+{
+  "id": "iron-iii-hydroxide-heated",
+  "equation": "2 Fe(OH)3(s) = Fe2O3(s) + 3 H2O(g)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 602",
+      "text": "On being heated to a red heat it loses water and is converted into ferric oxide, Fe203"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 497",
+      "text": "Ferric oxide is a reddish-brown powder formed when ferrous sulphate, or carbonate, or hydroxide"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 602",
+          "text": "On being heated to a red heat it loses water and is converted into ferric oxide, Fe203"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "A red-brown powder remains",
+        "vi": "Còn lại bột màu nâu đỏ"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 497",
+          "text": "Ferric oxide is a reddish-brown powder formed when ferrous sulphate, or carbonate, or hydroxide"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

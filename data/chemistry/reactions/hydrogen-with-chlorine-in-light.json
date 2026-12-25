@@ -1,0 +1,80 @@
+{
+  "id": "hydrogen-with-chlorine-in-light",
+  "equation": "H2(g) + Cl2(g) = 2 HCl(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 222",
+      "text": "On exposure to diffused light, however, they unite slowly, while a sudden flash of sunlight"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 239",
+      "text": "in diffused daylight, the two slowly combine to form hydrogen chloride"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 203",
+      "text": "light, also, has the property of bringing about this combination"
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 80",
+      "text": "in diffused daylight they combine slowly, and explode when exposed to direct sunlight or other bright light"
+    }
+  ],
+  "needs": [
+    {
+      "what": "light",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 222",
+          "text": "The union of the gases, when a mixture of them is kept cold and in the dark, is too slow to be perceived."
+        },
+        {
+          "source": "brownlee-1926",
+          "place": "p. 80",
+          "text": "Chlorine and hydrogen will not combine in the dark"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "yellow-green colour of chlorine disappears",
+        "vi": "màu vàng lục của khí clo mất đi"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 204",
+          "text": "the green colour of the chlorine disappears and the contents of the bottle appear colourless"
+        }
+      ]
+    },
+    {
+      "what": "sound",
+      "words": {
+        "en": "violent bang in sunlight",
+        "vi": "nổ mạnh khi có ánh nắng chiếu vào"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 238",
+          "text": "In sunlight, equal volumes of hydrogen and chlorine combine with explosion."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 203",
+          "text": "produces such rapid action that a violent explosion takes place"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.2"],
+  "reviewedBy": []
+}

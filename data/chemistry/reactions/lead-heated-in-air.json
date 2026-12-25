@@ -1,0 +1,57 @@
+{
+  "id": "lead-heated-in-air",
+  "equation": "2 Pb(s) + O2(g) = 2 PbO(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 830",
+      "text": "When heated in the air, lead gives the monoxide PbO or minium Pb3O4, the latter at lower temperatures."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 141",
+      "text": "by heating metallic lead in air, the lead thereby combining with the oxygen contained in the air",
+      "note": "About litharge, which is lead(II) oxide."
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 830",
+          "text": "When heated in the air, lead gives the monoxide PbO or minium Pb3O4, the latter at lower temperatures."
+        }
+      ]
+    },
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 830",
+          "text": "When heated in the air, lead gives the monoxide PbO or minium Pb3O4, the latter at lower temperatures."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "a yellow powder",
+        "vi": "bột màu vàng"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 12",
+          "text": "The yellowish powder from lead is lead oxide or oxide of lead"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

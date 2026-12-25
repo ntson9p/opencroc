@@ -1,0 +1,36 @@
+{
+  "id": "iron-with-silver-ions",
+  "equation": "Fe(s) + 2 Ag+(aq) = Fe+2(aq) + 2 Ag(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 485",
+      "text": "will precipitate copper from copper sulphate solutions, lead from lead nitrate, and silver from silver nitrate",
+      "note": "About iron."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 159",
+      "text": "Metallic iron precipitates the free metals from solutions of Au , Pt , Ag , Hg , Bi , and Cu"
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "grey silver on the metal",
+        "vi": "lớp bạc màu xám bám trên kim loại"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 713",
+          "text": "on contact with the less noble metals which are to be silvered ; it is then obtained in the form of a grey powder",
+          "note": "About silver, which is \"at once precipitated by chemical displacement\"."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.4"],
+  "reviewedBy": []
+}

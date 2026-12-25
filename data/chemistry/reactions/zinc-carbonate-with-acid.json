@@ -1,0 +1,59 @@
+{
+  "id": "zinc-carbonate-with-acid",
+  "equation": "ZnCO3(s) + 2 H+(aq) = Zn+2(aq) + CO2(g) + H2O(l)",
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 490",
+      "text": "completely dissolved by diluted acids with copious effervescence"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 19005, Reactivity Profile",
+      "text": "ZINC CARBONATE reacts with acids to generate carbon dioxide and a zinc-containing solution."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 260",
+      "text": "Carbonic acid is completely displaced by strong acids, for example, from all carbonates, by HC1"
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "Bubbles of a colourless gas",
+        "vi": "Sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 490",
+          "text": "completely dissolved by diluted acids with copious effervescence"
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The powder dissolves completely",
+        "vi": "Bột tan hết"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 490",
+          "text": "completely dissolved by diluted acids with copious effervescence"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "No source found that gives a time."
+    }
+  ],
+  "reviewedBy": []
+}

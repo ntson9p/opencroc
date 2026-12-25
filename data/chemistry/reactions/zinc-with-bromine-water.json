@@ -1,0 +1,46 @@
+{
+  "id": "zinc-with-bromine-water",
+  "equation": "Zn(s) + Br2(aq) = Zn+2(aq) + 2 Br-(aq)",
+  "from": [
+    {
+      "source": "mellor-1923",
+      "place": "p. 476",
+      "text": "zinc readily dissolves in bromine water"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 271",
+      "text": "with most of the metals, which catch fire when thrown into the vapor",
+      "note": "Bromine unites with them. So it takes the metal to its bromide."
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "the brown solution becomes colourless",
+        "vi": "dung dịch màu nâu mất màu"
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 476",
+          "text": "zinc readily dissolves in bromine water"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24408, Physical Description",
+          "text": "Bromine, solution appears as a reddish-brown aqueous solution."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 255",
+          "text": "bromidion is not coloured",
+          "note": "\"Bromidion\" is the bromide ion."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,29 @@
+{
+  "id": "hydrogen-with-indicators",
+  "between": ["H2(g)"],
+  "and": [
+    "litmus(aq)",
+    "phenolphthalein(aq)",
+    "methyl-orange(aq)",
+    "bromothymol-blue(aq)",
+    "thymolphthalein(aq)",
+    "universal-indicator(aq)"
+  ],
+  "why": {
+    "en": "Hydrogen is neither acidic nor alkaline, and it is inactive at room temperature.",
+    "vi": "Hiđro không có tính axit hay tính kiềm và không hoạt động ở nhiệt độ thường."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 243",
+      "text": "Hydrogen gas is a very indifferent body at ordinary temperature, combining with no other element"
+    },
+    {
+      "source": "remsen-1903",
+      "place": "p. 121",
+      "text": "hydrogen at ordinary temperatures is an inactive element"
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,49 @@
+{
+  "id": "oxygen-and-air-with-gases-and-liquids",
+  "between": ["O2(g)", "air(g)"],
+  "and": ["H2O(l)", "H2SO4(l)", "CO2(g)", "Cl2(g)", "N2(g)", "O2(g)", "air(g)"],
+  "why": {
+    "en": "These gases and liquids do not combine with oxygen when they are just mixed with it.",
+    "vi": "Các chất khí và chất lỏng này không phản ứng với oxi khi chỉ trộn với nhau."
+  },
+  "from": [
+    {
+      "source": "remsen-1903",
+      "place": "p. 35",
+      "text": "At ordinary temperatures oxygen does not act readily upon most other things"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 977, Air and Water Reactions",
+      "text": "No rapid reaction with air. No rapid reaction with water."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 962, Air and Water Reactions",
+      "text": "No rapid reaction with air. No rapid reaction with water."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 21",
+      "text": "there is no sign of chemical action",
+      "note": "When nitrogen and oxygen are mixed."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 238",
+      "text": "Chlorine does not combine with oxygen directly"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 576",
+      "text": "Since carbon dioxide is already fully oxidized, it does not burn"
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 226",
+      "text": "in the laboratory, gases are dried by being made to bubble through it",
+      "note": "Concentrated sulfuric acid."
+    }
+  ],
+  "reviewedBy": []
+}

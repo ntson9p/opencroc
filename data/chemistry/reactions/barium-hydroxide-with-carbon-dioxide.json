@@ -1,0 +1,38 @@
+{
+  "id": "barium-hydroxide-with-carbon-dioxide",
+  "equation": "Ba+2(aq) + 2 OH-(aq) + CO2(g) = BaCO3(s) + H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 576",
+      "text": "The aqueous solution of carbon dioxide interacts with solutions of barium and calcium hydroxides in a similar manner"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 576",
+      "text": "These precipitations are used as tests for carbon dioxide"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 261",
+      "text": "a white precipitate or turbidity of insoluble carbonate is obtained"
+    }
+  ],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "The clear solution turns milky: a white precipitate",
+        "vi": "Dung dịch trong suốt vẩn đục: xuất hiện kết tủa trắng"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 261",
+          "text": "a white precipitate or turbidity of insoluble carbonate is obtained"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

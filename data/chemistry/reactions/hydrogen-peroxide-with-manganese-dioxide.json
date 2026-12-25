@@ -1,0 +1,58 @@
+{
+  "id": "hydrogen-peroxide-with-manganese-dioxide",
+  "equation": "2 H2O2(aq) = 2 H2O(l) + O2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 318",
+      "text": "Addition of powdered metals, of manganese dioxide, and of charcoal causes effervescence even in dilute solutions, and oxygen escapes"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 196",
+      "text": "ganese dioxide, etc., remain at the end of the action unchanged"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 286",
+      "text": "without changing the substance employed, e. g., gold, silver, platinum, manganese dioxide, charcoal, etc."
+    }
+  ],
+  "needs": [
+    {
+      "what": "catalyst",
+      "detail": "MnO2(s), Ag(s), Au(s) or C(s)",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 286",
+          "text": "without changing the substance employed, e. g., gold, silver, platinum, manganese dioxide, charcoal, etc."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 318",
+          "text": "Addition of powdered metals, of manganese dioxide, and of charcoal causes effervescence even in dilute solutions, and oxygen escapes"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "colourless gas bubbles",
+        "vi": "sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 318",
+          "text": "Addition of powdered metals, of manganese dioxide, and of charcoal causes effervescence even in dilute solutions, and oxygen escapes"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.2", "9701: 8.3"],
+  "missing": [],
+  "reviewedBy": []
+}

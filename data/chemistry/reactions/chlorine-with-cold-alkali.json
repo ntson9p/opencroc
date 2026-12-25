@@ -1,0 +1,52 @@
+{
+  "id": "chlorine-with-cold-alkali",
+  "equation": "Cl2(aq) + 2 OH-(aq) = Cl-(aq) + ClO-(aq) + H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 474",
+      "text": "sodium or potassium hypochlorite is prepared by the action of sodium or potassium hydroxide on chlorine-water"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 284",
+      "text": "eau de Javelles is a mixture of potassium chloride and hypochlorite"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 327",
+      "text": "Chlorine when passed into a solution of KOH produces, if cold, KC1 and KC1O , if hot, KC1 and KC103"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "yellow-green colour disappears",
+        "vi": "màu vàng lục nhạt biến mất"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 237",
+          "text": "is yellowish-green in colour, and it has the taste and smell of chlorine itself"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 283",
+          "text": "The net result of the reaction is represented : Cl2 + 2K0H ^ KC1 + KOCl + H20.",
+          "note": "The colour belongs to the halogen, which is used up."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.4"],
+  "missing": [
+    {
+      "what": "what the mixture does with acid",
+      "why": "With an acid, this solution gives poisonous chlorine again. That is a reaction of its own."
+    }
+  ],
+  "reviewedBy": []
+}

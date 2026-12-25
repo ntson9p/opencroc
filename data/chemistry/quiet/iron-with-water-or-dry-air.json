@@ -1,0 +1,34 @@
+{
+  "id": "iron-with-water-or-dry-air",
+  "between": ["Fe(s)"],
+  "and": ["H2O(l)", "O2(g)", "air(g)"],
+  "why": {
+    "en": "Iron needs both water and oxygen to rust.",
+    "vi": "Sắt chỉ gỉ khi có cả nước và oxi."
+  },
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 486",
+      "text": "Dry iron in dry air does not rust, moisture must be present before rusting can occur."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 892",
+      "text": "Although the purest iron does not rust in cold water",
+      "note": "Without air. With air, see the reaction \"rusting-of-iron\"."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 98",
+      "text": "remains unchanged in perfectly dry air"
+    },
+    {
+      "source": "hsdb",
+      "origin": "crc-handbook",
+      "place": "PubChem CID 23925, Solubility",
+      "text": "INSOL IN HOT & COLD WATER, ALKALI, ALC, ETHER; SOL IN ACIDS"
+    }
+  ],
+  "reviewedBy": []
+}

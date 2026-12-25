@@ -1,0 +1,74 @@
+{
+  "id": "barium-chloride-crystals-heated",
+  "equation": "BaCl2·2H2O(s) = BaCl2(s) + 2 H2O(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 730",
+      "text": "capable of dehydration by heat without the formation of any",
+      "note": "The text goes on: hydrogen chloride. It is about BaCl2·2H2O."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 574",
+      "text": "which become anhydrous only at a fairly high temperature",
+      "note": "Crystals with 2 H2O."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "detail": "About 120 °C",
+      "from": [
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 25204, Other Experimental Properties",
+          "text": "MP: approximately 120 °C (decomposes)",
+          "note": "The dihydrate."
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 5284346, Melting Point",
+          "text": "113 °C",
+          "note": "The dihydrate."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 574",
+          "text": "which become anhydrous only at a fairly high temperature"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "The crystals lose their water. A white solid stays.",
+        "vi": "Tinh thể mất nước, còn lại chất rắn màu trắng."
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 574",
+          "text": "which become anhydrous only at a fairly high temperature"
+        },
+        {
+          "source": "chris",
+          "origin": "ntp",
+          "place": "PubChem CID 25204, Physical Description",
+          "text": "Barium chloride appears as white crystals."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 2.3"],
+  "missing": [
+    {
+      "what": "exact temperature",
+      "why": "The sources give 113 °C, about 120 °C and \"a fairly high temperature\"."
+    }
+  ],
+  "reviewedBy": []
+}

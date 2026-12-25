@@ -1,0 +1,43 @@
+{
+  "id": "bromine-with-sulfur-dioxide",
+  "equation": "Br2(aq) + SO2(aq) + 2 H2O(l) = SO4-2(aq) + 2 Br-(aq) + 4 H+(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 445",
+      "text": "when free halogens are added to the solution, sulphuric acid and the hydrogen halide are formed"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 321",
+      "text": "Br forms hydrobromic and sulphuric acids."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "orange-yellow colour of the bromine disappears",
+        "vi": "màu vàng cam của brom biến mất"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 353",
+          "text": "orange color is produced, due to the liberation of bromine",
+          "note": "Seen with a bromide in sulfuric acid."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 445",
+          "text": "when free halogens are added to the solution, sulphuric acid and the hydrogen halide are formed",
+          "note": "The colour belongs to the halogen, which is used up."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [],
+  "reviewedBy": []
+}

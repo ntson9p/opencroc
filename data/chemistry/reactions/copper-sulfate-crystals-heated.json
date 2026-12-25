@@ -1,0 +1,77 @@
+{
+  "id": "copper-sulfate-crystals-heated",
+  "equation": "CuSO4·5H2O(s) = CuSO4(s) + 5 H2O(g)",
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 128",
+      "text": "finally at 200° C. a white, anhydrous powder remains"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 442",
+      "text": "At 230° white anhydrous copper sulphate"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 24463, Reactivity Profile",
+      "text": "COPPER SULFATE PENTAHYDRATE can be dehydrated by heating."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 151",
+      "text": "When heated, the hydrates, as a rule, lose none of the constituents of the original compound"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 151",
+      "text": "but only those of the water in the form of water vapor."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "detail": "200 to 230 °C",
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 24463, Reactivity Profile",
+          "text": "COPPER SULFATE PENTAHYDRATE can be dehydrated by heating."
+        },
+        {
+          "source": "usp-1916",
+          "place": "p. 128",
+          "text": "finally at 200° C. a white, anhydrous powder remains"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "The blue crystals turn into a white powder",
+        "vi": "Tinh thể màu xanh lam chuyển thành bột màu trắng"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 150",
+          "text": "The pentahydrate (blue-stone or blue vitriol) is blue in color"
+        },
+        {
+          "source": "usp-1916",
+          "place": "p. 128",
+          "text": "finally at 200° C. a white, anhydrous powder remains"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 442",
+          "text": "At 230° white anhydrous copper sulphate"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.3", "9701: 2.3"],
+  "reviewedBy": []
+}

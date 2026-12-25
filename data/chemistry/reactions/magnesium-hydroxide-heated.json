@@ -1,0 +1,50 @@
+{
+  "id": "magnesium-hydroxide-heated",
+  "equation": "Mg(OH)2(s) = MgO(s) + H2O(g)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 563",
+      "text": "Magnesium hydroxide, on being heated, very readily loses water and passes into the anhydride, magnesium oxide or magnesia, MgO."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 214",
+      "text": "by action of heat upon the hydroxide, carbonate, nitrate, sulphate, oxalate and other magnesium salts"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 214",
+      "text": "Formed by burning the metal in the air, and by action of heat upon the hydroxide, carbonate, nitrate, sulphate, oxalate"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 563",
+          "text": "Magnesium hydroxide, on being heated, very readily loses water and passes into the anhydride, magnesium oxide or magnesia, MgO."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "A solid remains, magnesium oxide, while steam escapes",
+        "vi": "Còn lại chất rắn là magie oxit, hơi nước thoát ra"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 563",
+          "text": "Magnesium hydroxide, on being heated, very readily loses water and passes into the anhydride, magnesium oxide or magnesia, MgO."
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

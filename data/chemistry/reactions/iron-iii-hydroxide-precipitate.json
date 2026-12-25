@@ -1,0 +1,51 @@
+{
+  "id": "iron-iii-hydroxide-precipitate",
+  "equation": "Fe+3(aq) + 3 OH-(aq) = Fe(OH)3(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 896",
+      "text": "Ferric hydroxide Fe(OH)3 appears as a brown precipitate when a base is added to a ferric salt."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 254",
+      "text": "a reddish-brown precipitate of ferric hydroxide will be formed"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 153",
+      "text": "brown insoluble in excess of the reagents"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "red-brown precipitate",
+        "vi": "kết tủa nâu đỏ"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 254",
+          "text": "a reddish-brown precipitate of ferric hydroxide will be formed"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 896",
+          "text": "Ferric hydroxide Fe(OH)3 appears as a brown precipitate when a base is added to a ferric salt."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5"],
+  "missing": [
+    {
+      "what": "much alkali",
+      "why": "It does not dissolve in more alkali (smith-1922, p. 896)."
+    }
+  ],
+  "reviewedBy": []
+}

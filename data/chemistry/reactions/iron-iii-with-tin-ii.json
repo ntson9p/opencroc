@@ -1,0 +1,41 @@
+{
+  "id": "iron-iii-with-tin-ii",
+  "equation": "2 Fe+3(aq) + Sn+2(aq) = 2 Fe+2(aq) + Sn+4(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 895",
+      "text": "The same reduction is effected by hydrogen sulphide and by stannous chloride"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 769",
+      "text": "when a solution of ferric chloride is reduced to ferrous chloride by treatment with stannous chloride"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "yellow-brown solution turns nearly colourless",
+        "vi": "dung dịch vàng nâu gần như mất màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 895",
+          "text": "the yellow-brown color of solutions of ferric salts being due to the presence of ferric hydroxide"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 899",
+          "text": "is very pale-green"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [],
+  "reviewedBy": []
+}

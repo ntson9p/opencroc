@@ -1,0 +1,36 @@
+{
+  "id": "magnesium-with-silver-ions",
+  "equation": "Mg(s) + 2 Ag+(aq) = Mg+2(aq) + 2 Ag(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 404",
+      "text": "the metals can be set down in an order such that each metal displaces those following it in the list and is displaced by those preceding it."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 216",
+      "text": "From their corresponding salts in neutral solution Mg precipitates Se , Te , As , Sb , Bi , Sn , Zn f , Cd , Pb , Tl , Th , Cu , Ag . Mn f, Fe f. Co , Ni",
+      "note": "\"f\" is a footnote sign in the scan."
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "grey silver on the metal",
+        "vi": "lớp bạc màu xám bám trên kim loại"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 713",
+          "text": "on contact with the less noble metals which are to be silvered ; it is then obtained in the form of a grey powder",
+          "note": "About silver, which is \"at once precipitated by chemical displacement\"."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.4"],
+  "reviewedBy": []
+}

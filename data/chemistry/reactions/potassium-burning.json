@@ -1,0 +1,78 @@
+{
+  "id": "potassium-burning",
+  "equation": "K(s) + O2(g) = KO2(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 668",
+      "text": "When exposed to the air it unites spontaneously with oxygen, and a yellow peroxide K2O4 is formed.",
+      "note": "K2O4 is the old formula of KO2. The next sentence: the same yellow solid forms when the metal burns in oxygen. School books often give K2O. Mellor (1918, p. 352) says \"a mixture of oxides\"."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 353",
+      "text": "when metallic potassium is melted in an atmosphere of nitrogen, and the nitrogen is gradually displaced by air or oxygen.",
+      "note": "About \"potassium tetroxide, K2O4\"."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 353",
+          "text": "when metallic potassium is melted in an atmosphere of nitrogen, and the nitrogen is gradually displaced by air or oxygen."
+        }
+      ]
+    },
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 352",
+          "text": "in air, sodium and potassium burn, each metal forming a mixture of oxides."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "a violet flame",
+        "vi": "ngọn lửa màu tím"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 352",
+          "text": "potassium, lavender-blue ; sodium, daffodil-yellow",
+          "note": "The colours that the vapours give to a flame."
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "a yellow solid",
+        "vi": "chất rắn màu vàng"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 668",
+          "text": "When exposed to the air it unites spontaneously with oxygen, and a yellow peroxide K2O4 is formed."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 353",
+          "text": "This oxide is formed as a chrome-yellow powder"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 8.2"],
+  "reviewedBy": []
+}

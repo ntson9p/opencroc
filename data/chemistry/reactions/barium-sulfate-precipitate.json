@@ -1,0 +1,36 @@
+{
+  "id": "barium-sulfate-precipitate",
+  "equation": "Ba+2(aq) + SO4-2(aq) = BaSO4(s)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 318",
+      "text": "cipitate of barium sulphate (BaS04) separates out"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 25",
+      "text": "With barium chloride T.S. it yields a white precipitate insoluble in hydro- chloric acid"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate; acid does not dissolve it",
+        "vi": "kết tủa trắng, không tan trong axit"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 25",
+          "text": "With barium chloride T.S. it yields a white precipitate insoluble in hydro- chloric acid"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5"],
+  "missing": [],
+  "reviewedBy": []
+}

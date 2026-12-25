@@ -1,0 +1,96 @@
+{
+  "id": "magnesium-nitrate-heated",
+  "equation": "2 Mg(NO3)2(s) = 2 MgO(s) + 4 NO2(g) + O2(g)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 214",
+      "text": "by action of heat upon the hydroxide, carbonate, nitrate, sulphate, oxalate and other magnesium salts"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 214",
+      "text": "Formed by burning the metal in the air, and by action of heat upon the hydroxide, carbonate, nitrate, sulphate, oxalate"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 339",
+      "text": "by calcining the nitrates, carbonates, and sulphates"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 531",
+      "text": "This substance is liberated by heating nitrates, other than those of potassium, sodium, or ammonium, such as the nitrates of lead and copper"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 531",
+      "text": "The nitrates of metals above mercury in the E. M. series (p. 404) leave the oxide."
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 25212, Decomposition",
+      "text": "Decomposes at 626 °F, releasing toxic nitric acid fumes and sometimes nitrogen tetroxide.",
+      "origin": "other-handbook",
+      "note": "NFPA fire protection guide"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "626 °F (330 °C)",
+      "from": [
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 25212, Decomposition",
+          "text": "Decomposes at 626 °F, releasing toxic nitric acid fumes and sometimes nitrogen tetroxide.",
+          "origin": "other-handbook",
+          "note": "NFPA fire protection guide"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "A red-brown gas. It is poisonous.",
+        "vi": "Khí màu nâu đỏ. Khí này độc."
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "Nitrogen dioxide appears as a reddish brown gas"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas"
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "A solid remains, magnesium oxide",
+        "vi": "Còn lại chất rắn là magie oxit"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 339",
+          "text": "by calcining the nitrates, carbonates, and sulphates"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 10.1", "9701: 27.1"],
+  "missing": [
+    {
+      "what": "crystals",
+      "why": "The crystals contain water. They then also give fumes of nitric acid (NFPA in HSDB)."
+    }
+  ],
+  "reviewedBy": []
+}

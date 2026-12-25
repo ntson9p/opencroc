@@ -1,0 +1,60 @@
+{
+  "id": "nickel-ammonia-complex",
+  "equation": "Ni+2(aq) + 6 NH3(aq) = Ni(NH3)6+2(aq)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 648",
+      "text": "therefore, have the formulae Ni(NH3)4\" and Ni(NH3)6\". They are both blue."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 648",
+      "text": "As the liquid thereby becomes of an azure-blue colour, it must be concluded that a new ion is formed"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 169",
+      "text": "soluble in ammonium hydroxide or ammonium salts, forming a greenish-blue to violet-blue solution"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "with a little ammonia first a pale green precipitate",
+        "vi": "lúc đầu, khi có ít amoniac: kết tủa xanh lục nhạt"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 648",
+          "text": "soluble bases give a pale-green precipitate of nickel hydroxide"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "with more ammonia a blue solution",
+        "vi": "khi dư amoniac: dung dịch màu xanh lam"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 648",
+          "text": "As the liquid thereby becomes of an azure-blue colour, it must be concluded that a new ion is formed"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 28.2"],
+  "missing": [
+    {
+      "what": "which ion",
+      "why": "ostwald-1914 names one ion with four and one with six ammonia. With much ammonia it is the one with six (equilibria, nickel-ammonia-6)."
+    }
+  ],
+  "reviewedBy": []
+}

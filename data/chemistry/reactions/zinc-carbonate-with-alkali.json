@@ -1,0 +1,74 @@
+{
+  "id": "zinc-carbonate-with-alkali",
+  "equation": "ZnCO3(s) + 4 OH-(aq) = Zn(OH)4-2(aq) + CO3-2(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 179",
+      "text": "All zinc salts are soluble in KOH and NaOH except zinc sulphide"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 179",
+      "text": "soluble in ammonium carbonate, readily in alkali hydroxides",
+      "note": "The basic carbonate."
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 19005, Solubility",
+      "text": "SOL IN DIL ACIDS, ALKALIES & SOLN OF AMMONIUM SALTS"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 19005, Reactivity Profile",
+      "text": "Dissolves in bases and in solutions of ammonium salts."
+    }
+  ],
+  "needs": [
+    {
+      "what": "concentrated",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 179",
+          "text": "An alkali solution as dilute as tenth Normal does not dissolve zinc hydroxide, no matter how great an excess be added",
+          "note": "So a dilute alkali leaves white zinc hydroxide."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The white powder dissolves",
+        "vi": "Bột màu trắng tan dần"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 179",
+          "text": "soluble in ammonium carbonate, readily in alkali hydroxides"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 19005, Solubility",
+          "text": "SOL IN DIL ACIDS, ALKALIES & SOLN OF AMMONIUM SALTS"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "formula of the ion",
+      "why": "Prescott and Johnson write the zincate K2ZnO2. The ion Zn(OH)4-2 is in equilibria (zinc-hydrolysis-4)."
+    },
+    {
+      "what": "speed",
+      "why": "No source found that gives a time."
+    }
+  ],
+  "reviewedBy": []
+}

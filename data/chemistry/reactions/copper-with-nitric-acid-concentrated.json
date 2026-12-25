@@ -1,0 +1,72 @@
+{
+  "id": "copper-with-nitric-acid-concentrated",
+  "equation": "Cu(s) + 4 HNO3(aq) = Cu+2(aq) + 2 NO3-(aq) + 2 NO2(g) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 535",
+      "text": "When concentrated nitric acid is used with copper, almost pure nitrogen tetroxide is obtained",
+      "note": "\"Nitrogen tetroxide\" is the old name of nitrogen dioxide."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 513",
+      "text": "with concentrated nitric acid, nitrogen peroxide is the main gaseous product of the reaction : Cu + 4HN03 = Cu(N03)2 + 2H20+2N02"
+    }
+  ],
+  "needs": [
+    {
+      "what": "concentrated",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 535",
+          "text": "When concentrated nitric acid is used with copper, almost pure nitrogen tetroxide is obtained"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "a brown, poisonous gas (nitrogen dioxide)",
+        "vi": "khí màu nâu, độc (nitơ đioxit)"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 513",
+          "text": "with concentrated nitric acid, nitrogen peroxide is the main gaseous product of the reaction"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 3032552, Physical Description",
+          "text": "Nitrogen dioxide appears as a reddish brown gas"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 529",
+          "text": "Nitrogen peroxide is a poisonous gas",
+          "note": "\"Nitrogen peroxide\" is nitrogen dioxide."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves quickly",
+        "vi": "kim loại tan nhanh"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 378",
+          "text": "Nitric acid — hot or cold, dilute or concentrated — dissolves the metal rapidly"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "zinc-oxide-with-copper-ii-ions",
+  "equation": "ZnO(s) + Cu+2(aq) + H2O(l) = Cu(OH)2(s) + Zn+2(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 158",
+      "text": "precipitates solutions of Fe\"' , Al , Cr'\" and Cu completely",
+      "note": "Zinc oxide. It stays apart from manganese, cobalt and nickel."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "light blue, jelly-like precipitate",
+        "vi": "kết tủa keo màu xanh lam nhạt"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 389",
+          "text": "solution of a cupric salt, pale blue cupric hydroxide, Cu(OH)2, is precipitated"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 743",
+          "text": "Cupric hydroxide Cu(OH)2 is precipitated as a gelatinous sub- stance by addition of sodium or potassium hydroxide"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "Smith, Mellor and Ostwald do not describe it."
+    },
+    {
+      "what": "exact precipitate",
+      "why": "The source does not name it. The equation shows the hydroxide, but a basic salt can form as well."
+    },
+    {
+      "what": "speed",
+      "why": "The source does not say how long it takes."
+    }
+  ],
+  "reviewedBy": []
+}

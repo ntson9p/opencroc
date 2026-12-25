@@ -1,0 +1,23 @@
+{
+  "id": "gold-with-water",
+  "between": ["Au(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "Gold does not react with water.",
+    "vi": "Vàng không phản ứng với nước."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 774",
+      "text": "In the air, it remains unchanged at all temperatures ; moisture also has no influence on its lustre."
+    },
+    {
+      "source": "hsdb",
+      "origin": "crc-handbook",
+      "place": "PubChem CID 23985, Solubility",
+      "text": "INSOL IN WATER, ACID"
+    }
+  ],
+  "reviewedBy": []
+}

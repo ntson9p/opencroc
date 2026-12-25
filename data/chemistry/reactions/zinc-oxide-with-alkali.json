@@ -1,0 +1,81 @@
+{
+  "id": "zinc-oxide-with-alkali",
+  "equation": "ZnO(s) + 2 OH-(aq) + H2O(l) = Zn(OH)4-2(aq)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 410",
+      "text": "The fact that zinc oxide dissolves in alkalies while zinc sulphide does not"
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 518",
+      "text": "100 c.c. of a 20 per cent. soln. of sodium hydroxide dissolves in a few hours"
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 518",
+      "text": "calcined zinc oxide eq. to 2°97 grms. of zinc ; precipitated zinc oxide is more rapidly dissolved"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 770",
+      "text": "It also interacts with excess of the alkali employed to precipitate it, giving a soluble zincate"
+    }
+  ],
+  "needs": [
+    {
+      "what": "concentrated",
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 518",
+          "text": "100 c.c. of a 20 per cent. soln. of sodium hydroxide dissolves in a few hours"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 179",
+          "text": "An alkali solution as dilute as tenth Normal does not dissolve zinc hydroxide, no matter how great an excess be added"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The powder dissolves",
+        "vi": "Bột tan dần"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 410",
+          "text": "The fact that zinc oxide dissolves in alkalies while zinc sulphide does not"
+        },
+        {
+          "source": "mellor-1923",
+          "place": "p. 518",
+          "text": "calcined zinc oxide eq. to 2°97 grms. of zinc ; precipitated zinc oxide is more rapidly dissolved"
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "hours",
+    "from": [
+      {
+        "source": "mellor-1923",
+        "place": "p. 518",
+        "text": "100 c.c. of a 20 per cent. soln. of sodium hydroxide dissolves in a few hours"
+      },
+      {
+        "source": "mellor-1923",
+        "place": "p. 518",
+        "text": "calcined zinc oxide eq. to 2°97 grms. of zinc ; precipitated zinc oxide is more rapidly dissolved"
+      }
+    ]
+  },
+  "syllabus": ["0620: 7.2"],
+  "reviewedBy": []
+}

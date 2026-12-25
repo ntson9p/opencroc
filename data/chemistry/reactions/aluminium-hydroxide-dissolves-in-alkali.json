@@ -1,0 +1,42 @@
+{
+  "id": "aluminium-hydroxide-dissolves-in-alkali",
+  "equation": "Al(OH)3(s) + OH-(aq) = Al(OH)4-(aq)",
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 42",
+      "text": "a white gelatinous precipitate, dissolved by an excess of the reagent",
+      "note": "The reagent is potassium hydroxide solution."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 144",
+      "text": "soluble in excess of the fixed alkali hydroxides"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "with more alkali the white solid dissolves to a colourless solution",
+        "vi": "khi dư kiềm, kết tủa trắng tan thành dung dịch không màu"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 42",
+          "text": "a white gelatinous precipitate, dissolved by an excess of the reagent"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5"],
+  "missing": [
+    {
+      "what": "formula of the ion",
+      "why": "The old books write aluminates such as KAlO2. The ion Al(OH)4- is in equilibria (aluminium-hydrolysis-4)."
+    }
+  ],
+  "reviewedBy": []
+}

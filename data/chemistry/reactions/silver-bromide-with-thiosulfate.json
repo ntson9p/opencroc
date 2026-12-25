@@ -1,0 +1,41 @@
+{
+  "id": "silver-bromide-with-thiosulfate",
+  "equation": "AgBr(s) + 2 S2O3-2(aq) = Ag(S2O3)2-3(aq) + Br-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 752",
+      "text": "All three of the insoluble halides dissolve in solutions of potassium cyanide and of sodium thiosulphate"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 455",
+      "text": "the aqueous solution readily dissolves silver chloride, bromide, or iodide"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the solid dissolves to a colourless solution",
+        "vi": "chất rắn tan thành dung dịch không màu"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 455",
+          "text": "the aqueous solution readily dissolves silver chloride, bromide, or iodide"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 28.5"],
+  "missing": [
+    {
+      "what": "formula of the ion",
+      "why": "The ion with two thiosulfates is in equilibria (silver-thiosulfate-2). The books only say that the solid dissolves."
+    }
+  ],
+  "reviewedBy": []
+}

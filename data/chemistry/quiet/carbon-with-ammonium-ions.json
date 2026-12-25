@@ -1,0 +1,22 @@
+{
+  "id": "carbon-with-ammonium-ions",
+  "between": ["C(s)"],
+  "and": ["NH4+(aq)"],
+  "why": {
+    "en": "Carbon does not dissolve in any liquid at room temperature.",
+    "vi": "Cacbon không tan trong chất lỏng nào ở nhiệt độ thường."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 568",
+      "text": "All forms of carbon are insoluble in all liquids at room temperature."
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 319",
+      "text": "Carbon is an inert element at ordinary temperatures"
+    }
+  ],
+  "reviewedBy": []
+}

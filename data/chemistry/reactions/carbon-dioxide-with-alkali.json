@@ -1,0 +1,45 @@
+{
+  "id": "carbon-dioxide-with-alkali",
+  "equation": "CO2(g) + 2 OH-(aq) = CO3-2(aq) + H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 260",
+      "text": "It is rapidly absorbed by hydroxides of the alkalis and of the alkaline earths, forming normal or acid carbonates"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 661",
+      "text": "sodium hydroxide: 2NaOH + C02 = Na2C03"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 661",
+      "text": "The great avidity of sodium hydroxide for carbon dioxide"
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The gas disappears quickly into the solution, and nothing else is seen",
+        "vi": "Khí nhanh chóng bị dung dịch hấp thụ, ngoài ra không thấy hiện tượng gì khác"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 260",
+          "text": "It is rapidly absorbed by hydroxides of the alkalis and of the alkaline earths, forming normal or acid carbonates"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.2"],
+  "missing": [
+    {
+      "what": "second step",
+      "why": "With more carbon dioxide the hydrogencarbonate forms (Smith, p. 575). Nothing is seen of that either."
+    }
+  ],
+  "reviewedBy": []
+}

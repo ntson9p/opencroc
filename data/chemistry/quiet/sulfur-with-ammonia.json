@@ -1,0 +1,29 @@
+{
+  "id": "sulfur-with-ammonia",
+  "between": ["S(s)"],
+  "and": ["NH3(aq)"],
+  "why": {
+    "en": "Ammonia solution does not change sulfur at room temperature.",
+    "vi": "Dung dịch amoniac không tác dụng với lưu huỳnh ở nhiệt độ thường."
+  },
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 419",
+      "text": "add the ammonia water and set the mix",
+      "note": "Sulfur is washed with dilute ammonia water for three days and stays a fine yellow powder."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 419",
+      "text": "Washed Sulphur is a fine, yellow powder, without odor or taste."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 305",
+      "text": "Sulphur boiled with hydroxides of K , Na , NH4",
+      "note": "It reacts only when boiled. It then forms sulfides and thiosulfates."
+    }
+  ],
+  "reviewedBy": []
+}

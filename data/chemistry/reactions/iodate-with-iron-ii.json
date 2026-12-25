@@ -1,0 +1,45 @@
+{
+  "id": "iodate-with-iron-ii",
+  "equation": "2 IO3-(aq) + 10 Fe+2(aq) + 12 H+(aq) = I2(aq) + 10 Fe+3(aq) + 6 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 358",
+      "text": "Fe\" becomes Fe'\" with liberation of iodine"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "pale green solution turns brown",
+        "vi": "dung dịch lục nhạt chuyển sang nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 899",
+          "text": "is very pale-green"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 223",
+          "text": "The iodine, when moist, is deep brown in color."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "smith-1922, mellor-1918 and ostwald-1914 do not describe iodates with iron(II)."
+    },
+    {
+      "what": "without acid",
+      "why": "The iron(II) sulfate on our shelf has no acid in it. No source says what happens then."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,55 @@
+{
+  "id": "aluminium-hydroxide-heated",
+  "equation": "2 Al(OH)3(s) = Al2O3(s) + 3 H2O(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 812",
+      "text": "The oxide (alumina) is made by heating the pure hydroxide"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 143",
+      "text": "is formed by heating the hydroxide, nitrate, acetate"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 42",
+      "text": "When heated to redness it loses about 34 per cent. of its weight."
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 42",
+          "text": "When heated to redness it loses about 34 per cent. of its weight."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "A solid remains, aluminium oxide, while steam escapes",
+        "vi": "Còn lại chất rắn là nhôm oxit, hơi nước thoát ra"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 812",
+          "text": "The oxide (alumina) is made by heating the pure hydroxide"
+        },
+        {
+          "source": "usp-1916",
+          "place": "p. 42",
+          "text": "When heated to redness it loses about 34 per cent. of its weight."
+        }
+      ]
+    }
+  ],
+  "reviewedBy": []
+}

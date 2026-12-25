@@ -1,0 +1,22 @@
+{
+  "id": "zinc-with-air",
+  "between": ["Zn(s)"],
+  "and": ["O2(g)", "air(g)"],
+  "why": {
+    "en": "Zinc does not react with cold dry air.",
+    "vi": "Kẽm không phản ứng với không khí khô ở nhiệt độ thường."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 769",
+      "text": "When cold it is not affected by dry air"
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 472",
+      "text": "zinc or cadmium remains bright in dry oxygen, or in dry air at ordinary temp."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,28 @@
+{
+  "id": "manganese-ii-with-halogens",
+  "between": ["Mn+2(aq)"],
+  "and": ["Cl2(aq)", "Br2(aq)", "I2(aq)"],
+  "why": {
+    "en": "Halogens turn manganese(II) into brown manganese(IV) oxide only when an alkali is there.",
+    "vi": "Halogen chỉ oxi hoá mangan(II) thành mangan(IV) oxit màu nâu khi có mặt kiềm."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 329",
+      "text": "becomes Mn02 and a chloride with alkalis only"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 344",
+      "text": "becomes MnIV in alkaline mixture only",
+      "note": "About bromine."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 352",
+      "text": "becomes MnIV in presence of alkalis only"
+    }
+  ],
+  "reviewedBy": []
+}

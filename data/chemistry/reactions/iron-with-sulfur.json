@@ -1,0 +1,75 @@
+{
+  "id": "iron-with-sulfur",
+  "equation": "Fe(s) + S(s) = FeS(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 894",
+      "text": "Ferrous sulphide FeS may be formed as a black, metallic-looking mass by heating together the free elements."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 295",
+      "text": "becomes incandescent on being slightly heated, the sulphur combining with the iron to form a black, slag-like mass of iron sulphide."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 404",
+      "text": "is made by fusing iron and sulphur -together"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 295",
+          "text": "becomes incandescent on being slightly heated, the sulphur combining with the iron to form a black, slag-like mass of iron sulphide."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 264",
+          "text": "Putting pieces of iron and sulphur side by side causes absolutely no change in the properties of either."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "glow",
+      "words": {
+        "en": "the mixture glows by itself once it has started",
+        "vi": "hỗn hợp tự nóng sáng khi phản ứng đã bắt đầu"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 19",
+          "text": "the contents of the tube begin to glow and a kind of combustion spreads throughout the whole mass"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 16",
+          "text": "we soon notice a rather violent development of heat taking place, the contents begin to glow"
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "a black solid",
+        "vi": "chất rắn màu đen"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 894",
+          "text": "Ferrous sulphide FeS may be formed as a black, metallic-looking mass by heating together the free elements."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

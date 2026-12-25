@@ -1,0 +1,61 @@
+{
+  "id": "silver-ion-with-thiosulfate",
+  "equation": "2 Ag+(aq) + S2O3-2(aq) + H2O(l) = Ag2S(s) + SO4-2(aq) + 2 H+(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 48",
+      "text": "Silver thiosulphate turns black on standing or heating: Ag,S,O., + H,O = Ag,S + H.SO,"
+    },
+    {
+      "source": "hsdb",
+      "origin": "other-handbook",
+      "place": "PubChem CID 24477, General Manufacturing Information",
+      "text": "LEAD, SILVER & MERCUROUS SALTS PPT AS THIOSULFATES",
+      "note": "Remington, Pharmaceutical Sciences."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 312",
+      "text": "phates, solutions of lead and silver salts are precipitated as thiosulphates, white, soluble in excess of alkali thiosulphate"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate that turns black after a while",
+        "vi": "kết tủa trắng, để một lúc chuyển sang đen"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 48",
+          "text": "Silver thiosulphate turns black on standing or heating: Ag,S,O., + H,O = Ag,S + H.SO,"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 312",
+          "text": "phates, solutions of lead and silver salts are precipitated as thiosulphates, white, soluble in excess of alkali thiosulphate"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "yellow and brown in between",
+      "why": "School books describe these colours. The sources only say white, then black."
+    },
+    {
+      "what": "much thiosulfate",
+      "why": "Then the white solid dissolves again and nothing turns black. See silver-thiosulfate-complex."
+    },
+    {
+      "what": "second source for the black colour",
+      "why": "Remington (hsdb) only says that a precipitate forms. smith-1922 and mellor-1918 do not describe silver thiosulfate."
+    }
+  ],
+  "reviewedBy": []
+}

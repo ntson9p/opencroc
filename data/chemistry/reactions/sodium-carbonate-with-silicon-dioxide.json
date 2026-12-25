@@ -1,0 +1,64 @@
+{
+  "id": "sodium-carbonate-with-silicon-dioxide",
+  "equation": "Na2CO3(s) + SiO2(s) = Na2SiO3(s) + CO2(g)",
+  "from": [
+    {
+      "source": "remsen-1903",
+      "place": "p. 451",
+      "text": "Silicates can be made by heating together, at a high temperature, silicon dioxide, in the form of sand, and basic oxides or carbonates"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 634",
+      "text": "The silicates of potassium and sodium may also be obtained by boiling sand with the carbonates o",
+      "note": "The sentence goes on: \"of these metals, or, more rapidly, … by fusing the mixture\"."
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "until the mixture melts",
+      "from": [
+        {
+          "source": "remsen-1903",
+          "place": "p. 451",
+          "text": "Silicates can be made by heating together, at a high temperature, silicon dioxide, in the form of sand, and basic oxides or carbonates"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 634",
+          "text": "fusing the mixture"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "melts",
+      "words": {
+        "en": "melts together into a kind of glass that dissolves in water",
+        "vi": "nóng chảy thành một loại thuỷ tinh tan được trong nước"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 634",
+          "text": "Water glass or soluble glass, being a salt of a feeble acid"
+        },
+        {
+          "source": "remsen-1903",
+          "place": "p. 451",
+          "text": "Only the silicates of the members of the potassium group are soluble in water."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "boiling",
+      "why": "Smith (p. 634) says that boiling sand with a solution of the carbonate also works, but not how long it takes."
+    }
+  ],
+  "reviewedBy": []
+}

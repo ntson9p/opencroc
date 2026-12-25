@@ -1,0 +1,36 @@
+{
+  "id": "bromine-with-iodide",
+  "equation": "Br2(aq) + 2 I-(aq) = I2(aq) + 2 Br-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 276",
+      "text": "Both chlorine and bromine displace iodine from combination with hydrogen and the metals"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 344",
+      "text": "HI and iodides form I and HBr"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "orange-yellow solution turns brown",
+        "vi": "dung dịch vàng cam chuyển sang nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 223",
+          "text": "The iodine, when moist, is deep brown in color."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 8.3", "9701: 11.2"],
+  "missing": [],
+  "reviewedBy": []
+}

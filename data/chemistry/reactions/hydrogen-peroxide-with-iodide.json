@@ -1,0 +1,45 @@
+{
+  "id": "hydrogen-peroxide-with-iodide",
+  "equation": "H2O2(aq) + 2 I-(aq) = I2(aq) + 2 OH-(aq)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 196",
+      "text": "It liberates iodine from solutions of potassium iodide"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 196",
+      "text": "The reaction is accelerated by acetic and mineral acids, and particularly by ferrous sulphate"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "colourless solution slowly turns yellow, then brown",
+        "vi": "dung dịch không màu chuyển dần sang vàng rồi nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 223",
+          "text": "The iodine, when moist, is deep brown in color."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "agreement of the sources",
+      "why": "prescott-johnson-1904 (p. 287) names a study in which potassium iodide only makes pure hydrogen peroxide give oxygen, and iodine comes only with the kind that is sold. That kind contains a little acid."
+    },
+    {
+      "what": "bubbles of oxygen",
+      "why": "The same page says that oxygen forms with iodides, but not how much can be seen."
+    }
+  ],
+  "reviewedBy": []
+}

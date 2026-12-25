@@ -1,0 +1,18 @@
+{
+  "id": "colourless-indicators-with-acid-gases",
+  "between": ["phenolphthalein(aq)", "thymolphthalein(aq)"],
+  "and": ["CO2(g)", "SO2(g)", "HCl(g)"],
+  "why": {
+    "en": "These indicators are colourless in water and stay so in acid.",
+    "vi": "Các chất chỉ thị này không màu trong nước và vẫn không màu trong axit."
+  },
+  "from": [
+    {
+      "source": "mendeleeff-1901",
+      "place": "p. 186",
+      "text": "are colourless in an acid, and red in an alkaline, solution",
+      "note": "Rosolic acid and phenolphthalein. For thymolphthalein see its own record."
+    }
+  ],
+  "reviewedBy": []
+}

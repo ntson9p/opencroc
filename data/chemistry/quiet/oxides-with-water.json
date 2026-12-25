@@ -1,0 +1,59 @@
+{
+  "id": "oxides-with-water",
+  "between": ["CuO(s)", "Fe2O3(s)", "Al2O3(s)", "MnO2(s)", "ZnO(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "These oxides neither dissolve in water nor react with it.",
+    "vi": "Các oxit này không tan và không phản ứng với nước."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 743",
+      "text": "Cupric oxide CuO (black) is"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 743",
+      "text": "or by igniting the nitrate, carbonate, or hydroxide. Although not soluble in water"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 105",
+      "text": "Cupric oxide, black, and hydroxide, blue, are insoluble in water, soluble in dilute acids"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 173",
+      "text": "All oxides and hydroxides of manganese are insoluble in water."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 266",
+      "text": "It is insoluble in water or alcohol"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 492",
+      "text": "Zine Oxide is insoluble in water or in alcohol"
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 518",
+      "text": "ignited zinc oxide does not unite directly with water to form the hydroxide"
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 518696, Solubility",
+      "text": "Soluble in acids; insoluble in water, alcohol, ether",
+      "origin": "hawley"
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 9989226, Solubility",
+      "text": "Insoluble in water",
+      "origin": "merck-index"
+    }
+  ],
+  "reviewedBy": []
+}

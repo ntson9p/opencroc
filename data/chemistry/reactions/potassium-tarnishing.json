@@ -1,0 +1,79 @@
+{
+  "id": "potassium-tarnishing",
+  "equation": "4 K(s) + O2(g) = 2 K2O(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 352",
+      "text": "tarnish at once when exposed to the air owing to the formation of a film of oxide",
+      "note": "About sodium and potassium. Ostwald (p. 466) says that the layer is hydroxide, from the water vapour in the air. Perfectly dry air does nothing (Mellor 1918, p. 352)."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 661",
+      "text": "A freshly cut surface of any of these metals tarnishes by oxidation as soon as it is exposed to the air.",
+      "note": "\"These metals\": the alkali metals."
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 5462222, Stability/Shelf Life",
+      "text": "Tarnishes on exposure to air"
+    }
+  ],
+  "needs": [
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 352",
+          "text": "tarnish at once when exposed to the air owing to the formation of a film of oxide",
+          "note": "About sodium and potassium."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 661",
+          "text": "A freshly cut surface of any of these metals tarnishes by oxidation as soon as it is exposed to the air.",
+          "note": "\"These metals\": the alkali metals."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "the shiny cut surface turns dull",
+        "vi": "bề mặt mới cắt sáng bóng bị xỉn đi"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 352",
+          "text": "tarnish at once when exposed to the air owing to the formation of a film of oxide",
+          "note": "About sodium and potassium."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 661",
+          "text": "A freshly cut surface of any of these metals tarnishes by oxidation as soon as it is exposed to the air.",
+          "note": "\"These metals\": the alkali metals."
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "at once",
+    "from": [
+      {
+        "source": "mellor-1918",
+        "place": "p. 352",
+        "text": "tarnish at once when exposed to the air owing to the formation of a film of oxide",
+        "note": "About sodium and potassium."
+      }
+    ]
+  },
+  "syllabus": ["0620: 8.2"],
+  "reviewedBy": []
+}

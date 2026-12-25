@@ -1,0 +1,56 @@
+{
+  "id": "manganate-vii-with-iodide",
+  "equation": "2 MnO4-(aq) + I-(aq) + H2O(l) = 2 MnO2(s) + IO3-(aq) + 2 OH-(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 176",
+      "text": "Potassium iodide instantly reduces a solution of potassium permanganate, forming manganese dioxide and an iodato"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 357",
+      "text": "KI + 2KMnO4 + H2O = KIO3 + 2KOH + 2MnO2"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "brown precipitate forms and the purple colour disappears",
+        "vi": "tạo thành kết tủa nâu, màu tím biến mất"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 176",
+          "text": "reduced to the flocculent brown-black manganese dioxide by solutions of sodium sulphite or sodium thiosulphate",
+          "note": "The sentence starts on p. 175: Solutions of manganates or permanganates are immediately …"
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "at once",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 176",
+        "text": "Potassium iodide instantly reduces a solution of potassium permanganate, forming manganese dioxide and an iodato"
+      }
+    ]
+  },
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "smith-1922, mellor-1918 and ostwald-1914 do not describe it for solutions without acid."
+    },
+    {
+      "what": "iodine as a product",
+      "why": "School books often show brown iodine here. The source that we have gives iodate."
+    }
+  ],
+  "reviewedBy": []
+}

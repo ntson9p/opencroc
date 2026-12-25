@@ -1,0 +1,36 @@
+{
+  "id": "lead-ii-sulfate-precipitate",
+  "equation": "Pb+2(aq) + SO4-2(aq) = PbSO4(s)",
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 328",
+      "text": "a yellow precipitate with potassium iodide T.S., and a white precipitate with diluted sulphurie acid"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 834",
+      "text": "Being insoluble in water, it is easily obtained by precipitation"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate",
+        "vi": "kết tủa trắng"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 328",
+          "text": "a yellow precipitate with potassium iodide T.S., and a white precipitate with diluted sulphurie acid"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

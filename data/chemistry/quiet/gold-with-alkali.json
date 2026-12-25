@@ -1,0 +1,24 @@
+{
+  "id": "gold-with-alkali",
+  "between": ["Au(s)"],
+  "and": ["OH-(aq)", "NH3(aq)"],
+  "why": {
+    "en": "Gold does not react with alkalis.",
+    "vi": "Vàng không phản ứng với dung dịch kiềm."
+  },
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 385",
+      "text": "Gold is not appreciably attacked by solutions of the alkalies."
+    },
+    {
+      "source": "hsdb",
+      "origin": "other-handbook",
+      "place": "PubChem CID 23985, Stability/Shelf Life",
+      "text": "Stable in basic media.",
+      "note": "Patty's Industrial Hygiene and Toxicology."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,87 @@
+{
+  "id": "hydrogen-at-room-temperature",
+  "between": ["H2(g)"],
+  "and": [
+    "*(l)",
+    "HNO3(aq)",
+    "O2(g)",
+    "CO2(g)",
+    "SO2(g)",
+    "NH3(g)",
+    "HCl(g)",
+    "Li(s)",
+    "Na(s)",
+    "K(s)",
+    "Ca(s)",
+    "Mg(s)",
+    "Al(s)",
+    "Zn(s)",
+    "Fe(s)",
+    "Ni(s)",
+    "Sn(s)",
+    "Pb(s)",
+    "Cu(s)",
+    "Ag(s)",
+    "Au(s)",
+    "MgO(s)",
+    "CaO(s)",
+    "CuO(s)",
+    "ZnO(s)",
+    "Fe2O3(s)",
+    "PbO(s)",
+    "Al2O3(s)",
+    "MnO2(s)",
+    "SiO2(s)",
+    "CaCO3(s)",
+    "MgCO3(s)",
+    "ZnCO3(s)",
+    "Cu2(OH)2CO3(s)",
+    "Mg(OH)2(s)",
+    "PbBr2(s)",
+    "C(s)",
+    "S(s)"
+  ],
+  "why": {
+    "en": "Hydrogen needs heat, a flame, light or a catalyst before it reacts.",
+    "vi": "Hiđro cần nhiệt, ngọn lửa, ánh sáng hoặc chất xúc tác mới phản ứng."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 243",
+      "text": "Hydrogen gas is a very indifferent body at ordinary temperature, combining with no other element",
+      "note": "Except in palladium, platinum, iron and nickel, which take it up, and in sunlight with chlorine and bromine. Solutions of silver, copper and permanganate are attacked very slowly: they are left out."
+    },
+    {
+      "source": "remsen-1903",
+      "place": "p. 121",
+      "text": "hydrogen at ordinary temperatures is an inactive element"
+    },
+    {
+      "source": "remsen-1903",
+      "place": "p. 73",
+      "text": "When hydrogen and oxygen are mixed at ordinary temperatures no chemical change takes place"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 415",
+      "text": "Hydrogen and sulphur do not unite perceptibly in the cold"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 416",
+      "text": "substances, such as sulphur dioxide, which are not affected by free hydrogen"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 543",
+      "text": "When hydrogen gas is led through cold nitric acid, little or no action occurs."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 262",
+      "text": "The hydrogen is dried by passage through concentrated sulphuric acid"
+    }
+  ],
+  "reviewedBy": []
+}

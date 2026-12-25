@@ -1,0 +1,33 @@
+{
+  "id": "carbon-and-sulfur-with-water",
+  "between": ["C(s)", "S(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "Carbon and sulfur do not dissolve in water and do not react with it.",
+    "vi": "Cacbon và lưu huỳnh không tan và không phản ứng với nước."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 248",
+      "text": "Insoluble in water or acids."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 5462310, Air and Water Reactions",
+      "text": "Insoluble in water."
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 5362487, Solubility",
+      "text": "Insoluble in water. Sparingly soluble in alcohol, in ether",
+      "origin": "merck-index"
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 420",
+      "text": "Sublimed Sulphur is practically insoluble in water"
+    }
+  ],
+  "reviewedBy": []
+}

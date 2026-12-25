@@ -1,0 +1,70 @@
+{
+  "id": "aluminium-with-hot-sulfuric-acid",
+  "equation": "2 Al(s) + 6 H2SO4(l) = 2 Al+3(aq) + 3 SO4-2(aq) + 3 SO2(g) + 6 H2O(l)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 634",
+      "text": "the hot concentrated acid converts it into aluminium sulphate with the evolution of sulphur dioxide."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 143",
+      "text": "the hot concentrated acid dissolves it readily with evolution of SO"
+    }
+  ],
+  "needs": [
+    {
+      "what": "hot and concentrated",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 634",
+          "text": "the hot concentrated acid converts it into aluminium sulphate with the evolution of sulphur dioxide."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smell",
+      "words": {
+        "en": "a colourless, poisonous gas with a choking smell (sulfur dioxide)",
+        "vi": "khí không màu, độc, mùi hắc (lưu huỳnh đioxit)"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 634",
+          "text": "the hot concentrated acid converts it into aluminium sulphate with the evolution of sulphur dioxide."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Sulfur dioxide appears as a colorless gas with a choking or suffocating odor."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Very toxic by inhalation and may irritate the eyes and mucous membranes."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves",
+        "vi": "kim loại tan dần"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 143",
+          "text": "the hot concentrated acid dissolves it readily with evolution of SO"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

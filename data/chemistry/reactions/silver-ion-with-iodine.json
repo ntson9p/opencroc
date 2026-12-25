@@ -1,0 +1,47 @@
+{
+  "id": "silver-ion-with-iodine",
+  "equation": "5 Ag+(aq) + 3 I2(aq) + 3 H2O(l) = 5 AgI(s) + IO3-(aq) + 6 H+(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 357",
+      "text": "By the action of I upon AgN03: 5AgNO3 + 31, + 3H.O"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "yellow precipitate, and the brown colour fades",
+        "vi": "kết tủa vàng, màu nâu nhạt dần"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 751",
+          "text": "The second and third are very pale-yellow and yellow respectively",
+          "note": "The second is the bromide, the third the iodide."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 357",
+          "text": "By the action of I upon AgN03: 5AgNO3 + 31, + 3H.O",
+          "note": "The brown colour belongs to the iodine, which is used up."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "smith-1922, mellor-1918 and ostwald-1914 do not describe silver nitrate with iodine."
+    },
+    {
+      "what": "speed and conditions",
+      "why": "The source gives only the equation."
+    }
+  ],
+  "reviewedBy": []
+}

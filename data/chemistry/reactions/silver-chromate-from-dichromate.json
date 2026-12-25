@@ -1,0 +1,41 @@
+{
+  "id": "silver-chromate-from-dichromate",
+  "equation": "4 Ag+(aq) + Cr2O7-2(aq) + H2O(l) = 2 Ag2CrO4(s) + 2 H+(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 49",
+      "text": "Chromates and dichromates, as"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 49",
+      "text": "precipitate silver chromate, Ag2CrO4 , dull-red"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 466",
+      "text": "The chromates are often made by the addition of soluble dichromates to a solution of the salt in question"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "dull red precipitate",
+        "vi": "kết tủa đỏ gạch"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 49",
+          "text": "precipitate silver chromate, Ag2CrO4 , dull-red"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [],
+  "reviewedBy": []
+}

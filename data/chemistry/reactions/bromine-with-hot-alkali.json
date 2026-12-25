@@ -1,0 +1,53 @@
+{
+  "id": "bromine-with-hot-alkali",
+  "equation": "3 Br2(aq) + 6 OH-(aq) = 5 Br-(aq) + BrO3-(aq) + 3 H2O(l)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 510",
+      "text": "obtained from bromine and caustic soda (6NaOH + 3Br2 = NaBr03 + 5NaBr + 3H20)"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 294",
+      "text": "6KOH + 3Br2 = 5KBr + KBr03 + 3H20"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 344",
+      "text": "alkaline mixture hypobromites by boiling are oxidized to bromates with formation of a bromide"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "detail": "the alkali must be hot",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 344",
+          "text": "alkaline mixture hypobromites by boiling are oxidized to bromates with formation of a bromide"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "orange-yellow colour of the bromine disappears",
+        "vi": "màu vàng cam của brom biến mất"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 294",
+          "text": "hydroxides, a colourless liquid is obtained which possesses bleaching qualities"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [],
+  "reviewedBy": []
+}

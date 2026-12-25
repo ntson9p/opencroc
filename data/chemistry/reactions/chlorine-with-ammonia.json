@@ -1,0 +1,56 @@
+{
+  "id": "chlorine-with-ammonia",
+  "equation": "3 Cl2(aq) + 8 NH3(aq) = N2(g) + 6 NH4+(aq) + 6 Cl-(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 327",
+      "text": "Passed into an excess of NH4OH , NH4C1 and N are formed : 8NH4OH + 3C1, = 6NH4C1 + N2 + 8H,0"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 538",
+      "text": "Chlorine decomposes ammonia gas forming nitrogen (q.v.), and hydrogen chloride."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 538",
+      "text": "The latter unites with the remaining ammonia forming ammonium chloride"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "yellow-green colour disappears",
+        "vi": "màu vàng lục nhạt biến mất"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 237",
+          "text": "is yellowish-green in colour, and it has the taste and smell of chlorine itself"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 327",
+          "text": "Passed into an excess of NH4OH , NH4C1 and N are formed : 8NH4OH + 3C1, = 6NH4C1 + N2 + 8H,0",
+          "note": "The colour belongs to the halogen, which is used up."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "bubbles of nitrogen",
+      "why": "No source says that they can be seen in solutions as thin as ours."
+    },
+    {
+      "what": "more chlorine than ammonia",
+      "why": "Left out on purpose. Other, dangerous substances form then. This record is only for much ammonia and little chlorine."
+    }
+  ],
+  "reviewedBy": []
+}

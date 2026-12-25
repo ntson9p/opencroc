@@ -1,0 +1,60 @@
+{
+  "id": "iron-with-copper-ions",
+  "equation": "Fe(s) + Cu+2(aq) = Fe+2(aq) + Cu(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 702",
+      "text": "metallic iron with copper sulphate forms metallic copper and ferrous sulphate"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 109",
+      "text": "A bright strip of iron in solution of cupric salts acidulated with hydrochloric acid, receives a bright copper coating"
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "red-brown copper on the metal",
+        "vi": "lớp đồng màu nâu đỏ bám trên kim loại"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 893",
+          "text": "If dipped in cupric sulphate solution, it does not receive the usual red coating of metallic copper.",
+          "note": "About iron that nitric acid has made passive. So ordinary iron does get the red coating."
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 109",
+          "text": "A bright strip of iron in solution of cupric salts acidulated with hydrochloric acid, receives a bright copper coating"
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "the blue solution turns pale green",
+        "vi": "dung dịch chuyển từ xanh lam sang lục nhạt"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 735",
+          "text": "cupric ion Cu++ is blue"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 899",
+          "text": "which is very pale-green",
+          "note": "About the iron(II) ion."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.4", "9701: 24.2"],
+  "reviewedBy": []
+}

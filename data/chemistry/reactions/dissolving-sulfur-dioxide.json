@@ -1,0 +1,63 @@
+{
+  "id": "dissolving-sulfur-dioxide",
+  "equation": "SO2(g) = SO2(aq)",
+  "from": [
+    {
+      "source": "brownlee-1926",
+      "place": "p. 216",
+      "text": "Sulphur dioxide is very solu- ble in water ; one volume of water dissolves about 50 vol- umes of the gas at room tem- perature."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 135",
+      "text": "sulphur dioxide is soluble in water forming sulphurous acid"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 1119, Air and Water Reactions",
+      "text": "Dissolves in water to form sulfurous acid, a corrosive liquid."
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "gas dissolves, the solution is acid",
+        "vi": "khí tan nhiều, dung dịch có tính axit"
+      },
+      "from": [
+        {
+          "source": "brownlee-1926",
+          "place": "p. 216",
+          "text": "one volume of water dissolves about 50 vol- umes of the gas at room tem- perature"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 135",
+          "text": "which reddens blue litmus solution"
+        }
+      ]
+    },
+    {
+      "what": "smell",
+      "words": {
+        "en": "choking smell, poisonous",
+        "vi": "khí mùi hắc, độc"
+      },
+      "from": [
+        {
+          "source": "brownlee-1926",
+          "place": "p. 216",
+          "text": "Pure sulphur dioxide is a colorless gas with a suffocating odor"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 419",
+          "text": "Sulphur dioxide is an acute blood poison."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.2", "0620: 10.3", "9701: 9.2"],
+  "reviewedBy": []
+}

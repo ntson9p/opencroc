@@ -1,0 +1,29 @@
+{
+  "id": "silver-with-acid",
+  "between": ["Ag(s)"],
+  "and": ["H+(aq)", "H2SO4(l)"],
+  "why": {
+    "en": "Silver does not set hydrogen free from acids.",
+    "vi": "Bạc không đẩy được hiđro ra khỏi axit."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 706",
+      "text": "Silver is not attacked by dilute acids except nitric acid"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 119",
+      "text": "When treated with dilute acids, none of these metals are able to displace and liberate the hydrogen",
+      "note": "\"These metals\": silver, gold, platinum, copper and mercury."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 438",
+      "text": "The cold concentrated acid does not perceptibly attack copper, mercury, antimony, tin, lead, and silver",
+      "note": "About sulfuric acid."
+    }
+  ],
+  "reviewedBy": []
+}

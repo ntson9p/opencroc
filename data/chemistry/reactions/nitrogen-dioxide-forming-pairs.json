@@ -1,0 +1,50 @@
+{
+  "id": "nitrogen-dioxide-forming-pairs",
+  "equation": "2 NO2(g) = N2O4(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 532",
+      "text": "the deep-brown gas is N02, and that as this is cooled it combines to form the colorless N2O4"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 353",
+      "text": "The former is dark coloured, and is formed at a high temperature and under a small pressure"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 353",
+      "text": "the vapour of nitrogen peroxide is a mixture of the two forms"
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "brown gas gets paler when it cools and darker when it is warmed",
+        "vi": "khí màu nâu đỏ nhạt dần khi làm lạnh và đậm dần khi đun nóng"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 532",
+          "text": "when hot, it is deep brown in color, and when cold, pale yellow"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 353",
+          "text": "the heated one soon acquires a pronounced dark colour"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 7.1"],
+  "missing": [
+    {
+      "what": "how much",
+      "why": "At room temperature the gas is always a mixture of both. The share changes with temperature and pressure."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,62 @@
+{
+  "id": "magnesium-carbonate-with-iron-iii-ions",
+  "equation": "3 MgCO3(s) + 2 Fe+3(aq) + 3 H2O(l) = 2 Fe(OH)3(s) + 3 Mg+2(aq) + 3 CO2(g)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 154",
+      "text": "carbonates of Ca , Mg , Mn . Zn , and Cu react similar to the barium carbonate"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 154",
+      "text": "2FeCl3 -(- 3BaC03 -|3H20 = 2Fe(OH)8 + 3BaCl2 + 3C02",
+      "note": "Read from the scan: 2FeCl3 + 3BaCO3 + 3H2O = 2Fe(OH)3 + 3BaCl2 + 3CO2."
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "red-brown precipitate",
+        "vi": "kết tủa nâu đỏ"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 153",
+          "text": "carbonate completely precipitates ferric salts in the cold as ferric",
+          "note": "The sentence goes on on p. 154: \"hydroxide\"."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 254",
+          "text": "a reddish-brown precipitate of ferric hydroxide will be formed"
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "hours",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 154",
+        "text": "The mixture should be allowed to stand several hours"
+      }
+    ]
+  },
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "second source",
+      "why": "Smith, Mellor and Ostwald do not describe it."
+    },
+    {
+      "what": "old powder",
+      "why": "The source speaks of freshly precipitated carbonates. Older powders and lumps are slower."
+    }
+  ],
+  "reviewedBy": []
+}

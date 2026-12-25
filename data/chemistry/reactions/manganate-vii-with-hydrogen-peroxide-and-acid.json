@@ -1,0 +1,61 @@
+{
+  "id": "manganate-vii-with-hydrogen-peroxide-and-acid",
+  "equation": "2 MnO4-(aq) + 5 H2O2(aq) + 6 H+(aq) = 2 Mn+2(aq) + 5 O2(g) + 8 H2O(l)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 198",
+      "text": "5H202 + 2KMn04 + 3H2S04 = K2S04 + 2MnS04 + 8H20 + 502"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 320",
+      "text": "2HMnO4 + 2H2SO4 + 5H2O2 -> 2MnSO4 + 8H20"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "purple solution turns colourless",
+        "vi": "dung dịch chuyển từ tím sang không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 320",
+          "text": "The permanganate is deep reddish-purple in color, while the products are colorless"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 198",
+          "text": "until the pink colour of the permanganate is no longer discharged"
+        }
+      ]
+    },
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "colourless gas bubbles",
+        "vi": "sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 198",
+          "text": "5H202 + 2KMn04 + 3H2S04 = K2S04 + 2MnS04 + 8H20 + 502",
+          "note": "The equation shows that oxygen forms."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 6.4", "9701: 6.1"],
+  "missing": [
+    {
+      "what": "without acid",
+      "why": "The potassium manganate(VII) on our shelf has no acid in it. What is seen then has a record of its own, if a source says it."
+    }
+  ],
+  "reviewedBy": []
+}

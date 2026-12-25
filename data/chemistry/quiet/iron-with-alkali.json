@@ -1,0 +1,23 @@
+{
+  "id": "iron-with-alkali",
+  "between": ["Fe(s)"],
+  "and": ["OH-(aq)"],
+  "why": {
+    "en": "Iron does not react with alkalis.",
+    "vi": "Sắt không phản ứng với dung dịch kiềm."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 893",
+      "text": "Iron has little action upon alkalies."
+    },
+    {
+      "source": "hsdb",
+      "origin": "crc-handbook",
+      "place": "PubChem CID 23925, Solubility",
+      "text": "INSOL IN HOT & COLD WATER, ALKALI, ALC, ETHER; SOL IN ACIDS"
+    }
+  ],
+  "reviewedBy": []
+}

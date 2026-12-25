@@ -1,0 +1,53 @@
+{
+  "id": "manganate-vii-with-sulfite-and-acid",
+  "equation": "2 MnO4-(aq) + 5 SO3-2(aq) + 6 H+(aq) = 2 Mn+2(aq) + 5 SO4-2(aq) + 3 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 176",
+      "text": "if acids be present, the reduction is complete to manganous salts",
+      "note": "The sentence starts on p. 175: Solutions of manganates or permanganates are immediately …"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 882",
+      "text": "2KMnO4 + 3H2SO4+ 5H2SO3^K2S04 + 2MnSO4 + 3H2O + 5H2SO4",
+      "note": "With acid, a sulfite is sulfurous acid."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 421",
+      "text": "It reduces permanganates to manganous salts"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "purple solution turns colourless",
+        "vi": "dung dịch chuyển từ tím sang không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 320",
+          "text": "The permanganate is deep reddish-purple in color, while the products are colorless"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 627",
+          "text": "ganate, the red colour disappears so long as reducing substance is still present"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5", "9701: 6.1"],
+  "missing": [
+    {
+      "what": "without acid",
+      "why": "The potassium manganate(VII) on our shelf has no acid in it. What is seen then has a record of its own, if a source says it."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,28 @@
+{
+  "id": "sulfur-with-dilute-acid",
+  "between": ["S(s)"],
+  "and": ["H+(aq)"],
+  "why": {
+    "en": "Sulfur does not dissolve in acids. It even separates from some solutions when acid is added.",
+    "vi": "Lưu huỳnh không tan trong axit. Khi thêm axit vào một số dung dịch, lưu huỳnh còn tách ra."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 305",
+      "text": "readily decomposed by acids with separation of sulphur",
+      "note": "Solutions of polysulfides. This is how precipitated sulfur is made."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 194",
+      "text": "So is sulphur, set free from dilute sodium thiosulphate solution by the action of an acid."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 212",
+      "text": "Hydrogen chloride (the gas) has no action upon any of the non-metals, such as phosphorus, carbon, sulphur, etc."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,71 @@
+{
+  "id": "copper-heated-in-air",
+  "equation": "2 Cu(s) + O2(g) = 2 CuO(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 389",
+      "text": "Cupric oxide, CuO, is formed as a black hygroscopic powder when copper is heated in air or in oxygen"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 659",
+      "text": "At a red heat copper combines fairly rapidly with oxygen to form a black, brittle oxide, which readily breaks off in scales"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 23978, Air and Water Reactions",
+      "text": "Solid pieces become covered by a black oxide when heated in air."
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 659",
+          "text": "At a red heat copper combines fairly rapidly with oxygen to form a black, brittle oxide"
+        }
+      ]
+    },
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 23978, Air and Water Reactions",
+          "text": "Solid pieces become covered by a black oxide when heated in air."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 389",
+          "text": "when copper is heated in air or in oxygen"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "a black layer on the metal, without a flame",
+        "vi": "lớp màu đen trên kim loại, không có ngọn lửa"
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 23978, Air and Water Reactions",
+          "text": "Solid pieces become covered by a black oxide when heated in air."
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 659",
+          "text": "to form a black, brittle oxide, which readily breaks off in scales"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.1"],
+  "reviewedBy": []
+}

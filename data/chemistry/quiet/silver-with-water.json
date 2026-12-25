@@ -1,0 +1,23 @@
+{
+  "id": "silver-with-water",
+  "between": ["Ag(s)"],
+  "and": ["H2O(l)"],
+  "why": {
+    "en": "Silver does not react with water.",
+    "vi": "Bạc không phản ứng với nước."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 46",
+      "text": "Silver is not oxidized by water or air at any temperature"
+    },
+    {
+      "source": "hsdb",
+      "origin": "crc-handbook",
+      "place": "PubChem CID 23954, Solubility",
+      "text": "INSOL IN HOT OR COLD WATER, ALKALI; SOL IN NITRIC ACID; HOT SULFURIC ACID"
+    }
+  ],
+  "reviewedBy": []
+}

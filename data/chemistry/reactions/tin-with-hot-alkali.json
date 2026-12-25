@@ -1,0 +1,100 @@
+{
+  "id": "tin-with-hot-alkali",
+  "equation": "Sn(s) + 2 OH-(aq) + H2O(l) = SnO3-2(aq) + 2 H2(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 825",
+      "text": "Tin also displaces hydrogen from caustic alkalies, giving metastan"
+    },
+    {
+      "source": "remsen-1903",
+      "place": "p. 578",
+      "text": "dissolved by a hot solution of potassium hydroxide which forms potassium stannate"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 83",
+      "text": "or, at high temperatures, with evolution of hydrogen",
+      "note": "Tin and potassium hydroxide."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 5352426, Reactivity Profile",
+      "text": "Dissolves in hot aqueous KOH and other strongly basic solutions."
+    }
+  ],
+  "except": ["Ca+2(aq)", "Ba+2(aq)"],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 83",
+          "text": "or, at high temperatures, with evolution of hydrogen"
+        },
+        {
+          "source": "remsen-1903",
+          "place": "p. 578",
+          "text": "dissolved by a hot solution of potassium hydroxide which forms potassium stannate"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 5352426, Reactivity Profile",
+          "text": "Dissolves in hot aqueous KOH and other strongly basic solutions."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "bubbles of a colourless gas",
+        "vi": "sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 83",
+          "text": "or, at high temperatures, with evolution of hydrogen"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 825",
+          "text": "Tin also displaces hydrogen from caustic alkalies, giving metastan"
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves",
+        "vi": "kim loại tan dần"
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 5352426, Reactivity Profile",
+          "text": "Dissolves in hot aqueous KOH and other strongly basic solutions."
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "what forms",
+      "why": "Smith and Remsen name a stannate, with tin(IV). Prescott and Johnson (p. 83) write the stannite K2SnO2, with tin(II) and half as much hydrogen."
+    },
+    {
+      "what": "cold alkali",
+      "why": "At room temperature it only dissolves very slowly, with oxygen from the air (Prescott and Johnson, p. 83)."
+    },
+    {
+      "what": "limewater and baryta water",
+      "why": "The sources speak of caustic alkalis such as potassium hydroxide."
+    }
+  ],
+  "reviewedBy": []
+}

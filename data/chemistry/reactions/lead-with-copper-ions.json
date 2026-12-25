@@ -1,0 +1,54 @@
+{
+  "id": "lead-with-copper-ions",
+  "equation": "Pb(s) + Cu+2(aq) = Pb+2(aq) + Cu(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 404",
+      "text": "Lead, in turn, will displace copper and silver, but not zinc."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 37",
+      "text": "Metallic lead precipitates the free metals from solutions of Hg . Ag , Au , Pt , Bi , and Cu ."
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "red-brown copper on the metal",
+        "vi": "lớp đồng màu nâu đỏ bám trên kim loại"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 404",
+          "text": "Here the copper appears as a red precipitate."
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "the blue solution becomes colourless",
+        "vi": "dung dịch chuyển từ xanh lam sang không màu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 735",
+          "text": "cupric ion Cu++ is blue"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 678",
+          "text": "Plumbion, Pb\", is colourless",
+          "note": "\"Plumbion\" is the lead ion."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 24.2"],
+  "reviewedBy": []
+}

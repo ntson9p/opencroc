@@ -1,0 +1,60 @@
+{
+  "id": "copper-with-silver-ions",
+  "equation": "Cu(s) + 2 Ag+(aq) = Cu+2(aq) + 2 Ag(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 404",
+      "text": "Copper will displace silver."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 362",
+      "text": "copper will precipitate silver from silver salts"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 110",
+      "text": "Metallic copper is oxidized to Cu",
+      "note": "By solutions of silver and other metals: \"these salts being reduced to the metallic state\"."
+    }
+  ],
+  "sees": [
+    {
+      "what": "coating",
+      "words": {
+        "en": "grey silver on the metal",
+        "vi": "lớp bạc màu xám bám trên kim loại"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 713",
+          "text": "on contact with the less noble metals which are to be silvered ; it is then obtained in the form of a grey powder",
+          "note": "About silver, which is \"at once precipitated by chemical displacement\"."
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "the colourless solution turns blue",
+        "vi": "dung dịch chuyển từ không màu sang xanh lam"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 757",
+          "text": "Argentic-ion Ag+ is colorless"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 735",
+          "text": "cupric ion Cu++ is blue"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.4", "9701: 24.2"],
+  "reviewedBy": []
+}

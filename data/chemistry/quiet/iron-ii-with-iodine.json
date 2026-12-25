@@ -1,0 +1,29 @@
+{
+  "id": "iron-ii-with-iodine",
+  "between": ["Fe+2(aq)"],
+  "and": ["I2(aq)"],
+  "why": {
+    "en": "Iodine is too weak to turn iron(II) into iron(III), so its colour stays.",
+    "vi": "Iot quá yếu, không oxi hoá được sắt(II) thành sắt(III), nên màu của iot vẫn còn."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 895",
+      "text": "ferrous iodide does not unite with iodine to",
+      "note": "The sentence goes on after a page break: form this compound (ferric iodide)."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 352",
+      "text": "becomes Fe'\" in presence of alkalis only"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 605",
+      "text": "still exhibits the reactions of free iodine",
+      "note": "Ostwald (p. 598) writes that very little iodine with very much iron(II) does react, so there is an equilibrium."
+    }
+  ],
+  "reviewedBy": []
+}

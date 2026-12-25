@@ -1,0 +1,18 @@
+{
+  "id": "manganate-vii-with-ethanoic-acid",
+  "between": ["MnO4-(aq)"],
+  "and": ["CH3COOH(aq)", "CH3COO-(aq)"],
+  "why": {
+    "en": "Ethanoic acid does not give electrons to manganate(VII), so the purple colour stays.",
+    "vi": "Axit etanoic không khử được manganat(VII), nên màu tím vẫn còn."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 250",
+      "text": "It does not reduce permanganates even in boiling solution",
+      "note": "read from the scan"
+    }
+  ],
+  "reviewedBy": []
+}

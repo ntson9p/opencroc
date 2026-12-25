@@ -1,0 +1,18 @@
+{
+  "id": "iodate-with-chloride",
+  "between": ["IO3-(aq)"],
+  "and": ["Cl-(aq)"],
+  "why": {
+    "en": "Iodate takes no electrons from chloride in dilute solutions.",
+    "vi": "Trong dung dịch loãng, iodat không oxi hoá được ion clorua."
+  },
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 334",
+      "text": "and Cl are formed, no action in dilute solutions",
+      "note": "About iodic acid with hydrochloric acid."
+    }
+  ],
+  "reviewedBy": []
+}

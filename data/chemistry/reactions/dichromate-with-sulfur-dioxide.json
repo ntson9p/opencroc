@@ -1,0 +1,48 @@
+{
+  "id": "dichromate-with-sulfur-dioxide",
+  "equation": "Cr2O7-2(aq) + 3 SO2(aq) + 2 H+(aq) = 2 Cr+3(aq) + 3 SO4-2(aq) + H2O(l)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 467",
+      "text": "one molecule of potassium dichromate can oxidize three molecules of sulphurous acid, H2S03, to sulphuric acid"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 858",
+      "text": "must be present, if the dichromate is to be reduced",
+      "note": "Smith names hydrogen sulphide, sulphurous acid or alcohol."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 149",
+      "text": "Soluble sulphites and thiosulphates reduce chromates in acid solution"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "orange solution turns green",
+        "vi": "dung dịch chuyển từ da cam sang xanh lục"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 469",
+          "text": "the former are yellow, the latter orange or red"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 861",
+          "text": "The solution is green, as are all solutions of chromic salts after they have been boiled",
+          "note": "Cold and without other ions the solution can also be violet."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [],
+  "reviewedBy": []
+}

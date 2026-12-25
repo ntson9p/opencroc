@@ -1,0 +1,50 @@
+{
+  "id": "chlorine-gas-with-ammonia-gas",
+  "equation": "3 Cl2(g) + 8 NH3(g) = N2(g) + 6 NH4Cl(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 538",
+      "text": "Chlorine decomposes ammonia gas forming nitrogen (q.v.), and hydrogen chloride. The latter unites with the remaining ammonia forming ammonium chloride."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 519",
+      "text": "Chlorine and bromine (vapor) combine with the hydrogen and liberate nitrogen"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 233",
+      "text": "Gaseous ammonia, and ammonium hydroxide, with chlorine gas, generate free nitrogen"
+    }
+  ],
+  "sees": [
+    {
+      "what": "smoke",
+      "words": {
+        "en": "white smoke of a fine solid",
+        "vi": "khói trắng gồm các hạt rắn nhỏ"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 538",
+          "text": "The latter unites with the remaining ammonia forming ammonium chloride."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 212",
+          "text": "a cloud of solid particles of ammonium chloride",
+          "note": "From hydrogen chloride and ammonia."
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "more chlorine than ammonia",
+      "why": "Left out on purpose. Other, dangerous substances form then. This record is only for much ammonia and little chlorine."
+    }
+  ],
+  "reviewedBy": []
+}

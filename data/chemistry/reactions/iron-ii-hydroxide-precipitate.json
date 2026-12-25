@@ -1,0 +1,56 @@
+{
+  "id": "iron-ii-hydroxide-precipitate",
+  "equation": "Fe+2(aq) + 2 OH-(aq) = Fe(OH)2(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 496",
+      "text": "White ferrous hydroxide, Fe(OH)2, is precipitated when an alkaline hydroxide or ammonia is added to a solution of a ferrous salt"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 893",
+      "text": "Ferrous hydroxide Fe(OH)2 is thrown down as a white precipitate"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 599",
+      "text": "a dark green and not a white precipitate is obtained"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "green precipitate, brown on top after a while in air",
+        "vi": "kết tủa màu lục, để ngoài không khí một lúc thì bề mặt hoá nâu"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 496",
+          "text": "but if the solutions have dissolved air, the precipitate will have a greenish colour"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 599",
+          "text": "a dark green and not a white precipitate is obtained"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 894",
+          "text": "comes dirty-green and finally brown, by oxidation"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 12.5"],
+  "missing": [
+    {
+      "what": "white",
+      "why": "Without any air, the pure solid is white. In an ordinary test tube it is green at once."
+    }
+  ],
+  "reviewedBy": []
+}

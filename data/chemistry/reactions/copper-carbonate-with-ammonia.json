@@ -1,0 +1,59 @@
+{
+  "id": "copper-carbonate-with-ammonia",
+  "equation": "Cu2(OH)2CO3(s) + 8 NH3(aq) = 2 Cu(NH3)4+2(aq) + CO3-2(aq) + 2 OH-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 742",
+      "text": "ammonium hydroxide interacts with all the insoluble cupric compounds save only cupric sulphide"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 105",
+      "text": "All salts of copper, except the sulphides,",
+      "note": "The sentence goes on: are soluble in ammonium hydroxide."
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The green powder dissolves",
+        "vi": "Bột màu xanh lục tan dần"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 105",
+          "text": "All salts of copper, except the sulphides,",
+          "note": "The sentence goes on: are soluble in ammonium hydroxide."
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "The solution turns deep blue",
+        "vi": "Dung dịch chuyển sang màu xanh lam đậm"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 742",
+          "text": "The deep-blue colored ion Cu(NH3)4++ given by cupric chloride and other cupric salts"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "the carbonate by name",
+      "why": "Both sources speak of all copper salts except the sulfide."
+    },
+    {
+      "what": "speed",
+      "why": "No source found that gives a time."
+    }
+  ],
+  "reviewedBy": []
+}

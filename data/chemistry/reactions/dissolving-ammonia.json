@@ -1,0 +1,82 @@
+{
+  "id": "dissolving-ammonia",
+  "equation": "NH3(g) = NH3(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 517",
+      "text": "The gas is very soluble in water, one volume of the latter dissolving 1300 volumes of the gas at 0°"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 366",
+      "text": "Ammonia is absorbed in large amount by water, viz., about 800 volumes"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 222, Air and Water Reactions",
+      "text": "Soluble in water with evolution of heat. The amount of heat generated may be large."
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "so much gas dissolves that water rushes up like a fountain",
+        "vi": "khí tan nhiều đến mức nước phun lên như vòi phun"
+      },
+      "from": [
+        {
+          "source": "brownlee-1926",
+          "place": "p. 253",
+          "text": "the gas rapidly dissolves and water rushes in, forming a fountain"
+        }
+      ]
+    },
+    {
+      "what": "warmer",
+      "words": {
+        "en": "gets warm",
+        "vi": "nóng lên"
+      },
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 222, Air and Water Reactions",
+          "text": "Soluble in water with evolution of heat."
+        }
+      ]
+    },
+    {
+      "what": "smell",
+      "words": {
+        "en": "sharp smell",
+        "vi": "khí mùi khai"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 517",
+          "text": "Ammonia is a colorless gas with a pun- gent, characteristic odor familiar in smelling-salts."
+        },
+        {
+          "source": "brownlee-1926",
+          "place": "p. 253",
+          "text": "a colorless gas possessing a characteristic, pungent, overpowering odor"
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "at once",
+    "from": [
+      {
+        "source": "brownlee-1926",
+        "place": "p. 253",
+        "text": "As soon as the ammonia comes in contact with the water, the gas rapidly dissolves"
+      }
+    ]
+  },
+  "syllabus": ["9701: 7.2", "9701: 12.1"],
+  "reviewedBy": []
+}

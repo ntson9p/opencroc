@@ -1,0 +1,29 @@
+{
+  "id": "manganese-dioxide-with-alkali",
+  "between": ["MnO2(s)"],
+  "and": ["OH-(aq)"],
+  "why": {
+    "en": "Manganese(IV) oxide does not react with alkali solutions. It takes melted alkali.",
+    "vi": "Mangan(IV) oxit không phản ứng với dung dịch kiềm, chỉ phản ứng với kiềm nóng chảy."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 882",
+      "text": "the reduction proceeds further and manganese dioxide is precipitated",
+      "note": "In alkaline solution. So it stays solid there."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 287",
+      "text": "in alkaline mixture becomes MnO",
+      "note": "Mn2+ with hydrogen peroxide. The text says MnO2."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 879",
+      "text": "Although manganese dioxide interacts when fused with potassium hydroxide"
+    }
+  ],
+  "reviewedBy": []
+}

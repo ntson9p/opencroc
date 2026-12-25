@@ -1,0 +1,27 @@
+{
+  "id": "gold-with-acid",
+  "between": ["Au(s)"],
+  "and": ["H+(aq)", "HNO3(aq)", "H2SO4(l)"],
+  "why": {
+    "en": "Gold does not react with acids.",
+    "vi": "Vàng không phản ứng với axit."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 759",
+      "text": "It does not displace hydrogen from dilute acids, nor does it interact with nitric or sulphuric acids"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 775",
+      "text": "Gold is not attacked by dilute or concentrated acids"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 384",
+      "text": "Gold is scarcely affected by nitric, sulphuric, and hydrochloric acids"
+    }
+  ],
+  "reviewedBy": []
+}

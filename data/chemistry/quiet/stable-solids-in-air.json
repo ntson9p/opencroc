@@ -1,0 +1,60 @@
+{
+  "id": "stable-solids-in-air",
+  "between": ["air(g)"],
+  "and": ["SiO2(s)", "CaCO3(s)", "MgCO3(s)", "MgO(s)", "PbO(s)", "MnO2(s)", "ZnCO3(s)", "ZnO(s)"],
+  "why": {
+    "en": "Air changes nothing that can be seen in a lesson.",
+    "vi": "Không khí không làm các chất này biến đổi nhìn thấy được trong giờ học."
+  },
+  "from": [
+    {
+      "source": "chris",
+      "place": "PubChem CID 24261, Air and Water Reactions",
+      "text": "No rapid reaction with air. No rapid reaction with water."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 10112, Air and Water Reactions",
+      "text": "No rapid reaction with air. No rapid reaction with water."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 11029, Air and Water Reactions",
+      "text": "No rapid reaction with air. No rapid reaction with water."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 14792, Air and Water Reactions",
+      "text": "No rapid reaction with air. No rapid reaction with water."
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 14827, Air and Water Reactions",
+      "text": "No rapid reaction with air. No rapid reaction with water."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 90",
+      "text": "white, micro-crystalline powder, without odor or taste, and permanent in the air",
+      "note": "Calcium carbonate."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 266",
+      "text": "Precipitated Manganese Dioxide is a heavy, very fine, black powder, without odor or taste; permanent in the air."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 490",
+      "text": "It is permanent in the air.",
+      "note": "Zinc carbonate."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 492",
+      "text": "it gradually absorbs carbon dioxide from the air",
+      "note": "Zinc oxide. It stays a white powder."
+    }
+  ],
+  "reviewedBy": []
+}

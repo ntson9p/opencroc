@@ -1,0 +1,75 @@
+{
+  "id": "dichromate-with-hydrogen-peroxide",
+  "equation": "Cr2O7-2(aq) + 3 H2O2(aq) + 8 H+(aq) = 2 Cr+3(aq) + 3 O2(g) + 7 H2O(l)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 641",
+      "text": "The solution at once becomes blue ; the coloration, however, is not stable"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 641",
+      "text": "for in a short time oxygen is evolved and a chromic salt is left in the solution"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 468",
+      "text": "A deep blue solution is obtained by treating dilute solutions of chromic acid, or acidified chromates with hydrogen peroxide"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "orange solution turns deep blue, and soon after green",
+        "vi": "dung dịch da cam chuyển sang xanh lam đậm, rồi nhanh chóng sang xanh lục"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 197",
+          "text": "forms a blue solution which begins to decompose immediately"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 287",
+          "text": "soon changing to green by reduction to Cr"
+        }
+      ]
+    },
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "colourless gas bubbles",
+        "vi": "sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 641",
+          "text": "for in a short time oxygen is evolved and a chromic salt is left in the solution"
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "word": "at once",
+    "from": [
+      {
+        "source": "ostwald-1914",
+        "place": "p. 641",
+        "text": "The solution at once becomes blue ; the coloration, however, is not stable"
+      }
+    ]
+  },
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "without acid",
+      "why": "The potassium dichromate on our shelf has no acid in it. No source says what happens then."
+    }
+  ],
+  "reviewedBy": []
+}

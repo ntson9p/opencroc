@@ -1,0 +1,41 @@
+{
+  "id": "lead-ii-hydroxide-dissolves-in-alkali",
+  "equation": "Pb(OH)2(s) + 2 OH-(aq) = Pb(OH)4-2(aq)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 679",
+      "text": "which does not dissolve in excess of ammonia, but is soluble in excess of alkali"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 832",
+      "text": "interacts also with potassium and sodium hydroxides to form the soluble plumbites"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "with more alkali the white solid dissolves to a colourless solution",
+        "vi": "khi dư kiềm, kết tủa trắng tan thành dung dịch không màu"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 679",
+          "text": "which does not dissolve in excess of ammonia, but is soluble in excess of alkali"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "formula of the ion",
+      "why": "The old books write plumbites with PbO2-2. The ion Pb(OH)4-2 is in equilibria (lead-ii-hydrolysis-4)."
+    }
+  ],
+  "reviewedBy": []
+}

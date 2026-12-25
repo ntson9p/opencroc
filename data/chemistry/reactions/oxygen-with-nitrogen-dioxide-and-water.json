@@ -1,0 +1,67 @@
+{
+  "id": "oxygen-with-nitrogen-dioxide-and-water",
+  "equation": "4 NO2(g) + O2(g) + 2 H2O(l) = 4 H+(aq) + 4 NO3-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 533",
+      "text": "down which water trickles, and nitric acid is formed"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 533",
+      "text": "The NO liberated combines with more atmos-",
+      "note": "The page goes on: pheric oxygen to form NO2, which interacts again with the water."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 351",
+      "text": "by careful addition of oxygen, all the gas can be made to disappear",
+      "note": "Nitric oxide over water."
+    }
+  ],
+  "needs": [
+    {
+      "what": "air",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 533",
+          "text": "and practically no nitric oxide is lost"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "brown gas disappears",
+        "vi": "khí màu nâu đỏ biến mất"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 351",
+          "text": "This is due to the fact that the compound formed, N02, undergoes chemical reaction with and is dissolved by the water."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "gas dissolves and makes the water acid",
+        "vi": "khí tan và làm nước có tính axit"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 530",
+          "text": "The blue litmus is coloured red by the acid formed in the globe."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 10.3", "9701: 12.1"],
+  "reviewedBy": []
+}

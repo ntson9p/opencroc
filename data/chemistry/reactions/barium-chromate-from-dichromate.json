@@ -1,0 +1,41 @@
+{
+  "id": "barium-chromate-from-dichromate",
+  "equation": "2 Ba+2(aq) + Cr2O7-2(aq) + H2O(l) = 2 BaCrO4(s) + 2 H+(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 858",
+      "text": "2Ba(N03)2 + K2Cr2O7 + H2O"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 638",
+      "text": "are brought together in solution, barium chromate and not the corresponding salt is formed, and the solution becomes acid"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "yellow precipitate",
+        "vi": "kết tủa vàng"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 638",
+          "text": "This is obtained as a bright-yellow precipitate when the ions Ba\" and Cr04\" come together in solution"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [
+    {
+      "what": "all of the barium",
+      "why": "About a third of it stays dissolved (ostwald-1914, p. 639)."
+    }
+  ],
+  "reviewedBy": []
+}

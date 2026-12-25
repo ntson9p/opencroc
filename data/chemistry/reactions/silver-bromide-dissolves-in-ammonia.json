@@ -1,0 +1,48 @@
+{
+  "id": "silver-bromide-dissolves-in-ammonia",
+  "equation": "AgBr(s) + 2 NH3(aq) = Ag(NH3)2+(aq) + Br-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 752",
+      "text": "The bromide, which interacts less readily, gives the same complex ion"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 346",
+      "text": "soluble in concentrated aqueous ammonia"
+    }
+  ],
+  "needs": [
+    {
+      "what": "concentrated",
+      "detail": "ammonia solution",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 346",
+          "text": "soluble in concentrated aqueous ammonia"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the cream-coloured solid dissolves",
+        "vi": "chất rắn màu vàng nhạt tan ra"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 346",
+          "text": "soluble in concentrated aqueous ammonia"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 11.3"],
+  "missing": [],
+  "reviewedBy": []
+}

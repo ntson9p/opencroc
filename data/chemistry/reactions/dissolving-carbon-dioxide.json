@@ -1,0 +1,44 @@
+{
+  "id": "dissolving-carbon-dioxide",
+  "equation": "CO2(g) = CO2(aq)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 660",
+      "text": "There is little doubt that a small part of the carbon dioxide which dissolves in the"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 417",
+      "text": "The solution of carbon dioxide reacts feebly acid to litmus"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 280, Air and Water Reactions",
+      "text": "Water soluble. Forms carbonic acid, a mild acid in water."
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "some gas dissolves, the solution is weakly acid",
+        "vi": "khí tan ít, dung dịch có tính axit yếu"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 417",
+          "text": "The solution of carbon dioxide reacts feebly acid to litmus, the colouring substance being rendered not bright red but only wine red."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 280, Air and Water Reactions",
+          "text": "Forms carbonic acid, a mild acid in water."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.2"],
+  "reviewedBy": []
+}

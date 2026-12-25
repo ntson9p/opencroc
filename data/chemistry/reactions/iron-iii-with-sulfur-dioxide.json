@@ -1,0 +1,64 @@
+{
+  "id": "iron-iii-with-sulfur-dioxide",
+  "equation": "2 Fe+3(aq) + SO2(aq) + 2 H2O(l) = 2 Fe+2(aq) + SO4-2(aq) + 4 H+(aq)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 421",
+      "text": "ferric to ferrous salts, etc.",
+      "note": "The sentence starts: It (sulphur dioxide) reduces permanganates to manganous salts."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 71",
+      "text": "ferric chloride is reduced to ferrous chloride by the action of sulphur dioxide"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 320",
+      "text": "The red solution is decolored on boiling",
+      "note": "The sentence goes on: the acid radical reducing the basic radical, and forming ferrous sulphate."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 320",
+          "text": "The red solution is decolored on boiling"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "yellow-brown solution turns red, then nearly colourless when heated",
+        "vi": "dung dịch vàng nâu chuyển sang đỏ, khi đun nóng thì gần như mất màu"
+      },
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 319",
+          "text": "Solution of ferric chloride gives a red solution of ferric sulphite"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 320",
+          "text": "The red solution is decolored on boiling"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "what happens in the cold",
+      "why": "mellor-1918 does not say whether heat is needed. The red colour is described for sulfites."
+    }
+  ],
+  "reviewedBy": []
+}

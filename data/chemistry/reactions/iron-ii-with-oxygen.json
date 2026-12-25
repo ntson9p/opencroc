@@ -1,0 +1,69 @@
+{
+  "id": "iron-ii-with-oxygen",
+  "equation": "4 Fe+2(aq) + O2(g) + 2 H2O(l) = 4 FeOH+2(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 893",
+      "text": "In solution the salt is oxidized by the air to a basic ferric chloride : 4Fe++ + O2 + 2H2O"
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 598",
+      "text": "Even on standing in the air, ferrous salts change into ferric salts"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 153",
+      "text": "Solutions of all ferrous salts are unstable"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "pale green solution slowly turns yellow-brown",
+        "vi": "dung dịch lục nhạt dần chuyển sang vàng nâu"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 899",
+          "text": "is very pale-green"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 895",
+          "text": "the yellow-brown color of solutions of ferric salts being due to the presence of ferric hydroxide"
+        }
+      ]
+    },
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "later cloudy, with a brown solid",
+        "vi": "sau đó vẩn đục, có chất rắn màu nâu"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 599",
+          "text": "neutral ferrous salts on standing in the air become turbid, and deposit brown precipitates"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "speed as a word",
+      "why": "The sources only say on standing or gradually."
+    },
+    {
+      "what": "with acid",
+      "why": "The solution stays clear, but still turns into iron(III) (ostwald-1914, p. 599)."
+    }
+  ],
+  "reviewedBy": []
+}

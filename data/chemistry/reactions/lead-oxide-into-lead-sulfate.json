@@ -1,0 +1,40 @@
+{
+  "id": "lead-oxide-into-lead-sulfate",
+  "equation": "PbO(s) + 2 H+(aq) + SO4-2(aq) = PbSO4(s) + H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 30",
+      "text": "are readily dissolved or transposed by acids forming the corresponding salts, i. e., PbO + H,SO, = PbSO4 + H,O"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 797",
+      "text": "the litharge on the plates is converted into lead sulphate"
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "The powder turns into insoluble lead sulfate",
+        "vi": "Bột chuyển thành chì(II) sunfat không tan"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 797",
+          "text": "the litharge on the plates is converted into lead sulphate"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3"],
+  "missing": [
+    {
+      "what": "how far it goes",
+      "why": "No source found that says whether a coating of lead sulfate stops the reaction."
+    }
+  ],
+  "reviewedBy": []
+}

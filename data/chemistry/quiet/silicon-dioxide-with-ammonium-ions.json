@@ -1,0 +1,22 @@
+{
+  "id": "silicon-dioxide-with-ammonium-ions",
+  "between": ["SiO2(s)"],
+  "and": ["NH4+(aq)", "NH3(aq)"],
+  "why": {
+    "en": "Sand and quartz do not dissolve in ordinary reagents.",
+    "vi": "Cát và thạch anh không tan trong các thuốc thử thông thường."
+  },
+  "from": [
+    {
+      "source": "brownlee-1926",
+      "place": "p. 367",
+      "text": "it is insoluble in ordinary reagents"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 24261, Reactivity Profile",
+      "text": "Generally unreactive chemically."
+    }
+  ],
+  "reviewedBy": []
+}

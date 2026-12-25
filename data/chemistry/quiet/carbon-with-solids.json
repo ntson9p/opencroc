@@ -1,0 +1,58 @@
+{
+  "id": "carbon-with-solids",
+  "between": ["C(s)"],
+  "and": [
+    "Li(s)",
+    "Na(s)",
+    "K(s)",
+    "Ca(s)",
+    "Mg(s)",
+    "Al(s)",
+    "Zn(s)",
+    "Fe(s)",
+    "Ni(s)",
+    "Sn(s)",
+    "Pb(s)",
+    "Cu(s)",
+    "Ag(s)",
+    "Au(s)",
+    "S(s)",
+    "MgO(s)",
+    "CaO(s)",
+    "CuO(s)",
+    "ZnO(s)",
+    "Fe2O3(s)",
+    "PbO(s)",
+    "Al2O3(s)",
+    "MnO2(s)",
+    "SiO2(s)",
+    "CaCO3(s)",
+    "MgCO3(s)",
+    "ZnCO3(s)",
+    "Cu2(OH)2CO3(s)",
+    "Mg(OH)2(s)",
+    "PbBr2(s)"
+  ],
+  "why": {
+    "en": "Carbon needs strong heat before it reacts.",
+    "vi": "Cacbon chỉ phản ứng ở nhiệt độ cao."
+  },
+  "from": [
+    {
+      "source": "mendeleeff-1901-2",
+      "place": "p. 349",
+      "text": "at ordinary temperatures neither oxygen, sulphur, nor metals act on charcoal in any way"
+    },
+    {
+      "source": "mendeleeff-1901-2",
+      "place": "p. 349",
+      "text": "it is an inactive substance, like nitrogen"
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 319",
+      "text": "Carbon is an inert element at ordinary temperatures"
+    }
+  ],
+  "reviewedBy": []
+}

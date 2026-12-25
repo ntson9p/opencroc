@@ -1,0 +1,22 @@
+{
+  "id": "silver-with-air",
+  "between": ["Ag(s)"],
+  "and": ["O2(g)", "air(g)"],
+  "why": {
+    "en": "Silver does not react with oxygen.",
+    "vi": "Bạc không phản ứng với oxi."
+  },
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 751",
+      "text": "Silver, when cold, is oxidized by ozone, but not by oxygen"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 46",
+      "text": "Silver is not oxidized by water or air at any temperature"
+    }
+  ],
+  "reviewedBy": []
+}

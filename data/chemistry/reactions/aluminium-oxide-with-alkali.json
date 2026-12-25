@@ -1,0 +1,73 @@
+{
+  "id": "aluminium-oxide-with-alkali",
+  "equation": "Al2O3(s) + 2 OH-(aq) + 3 H2O(l) = 2 Al(OH)4-(aq)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 143",
+      "text": "when not too strongly ignited dissolves readily in dilute acids and in fixed alkalis."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 811",
+      "text": "Commercially, the hydroxide is made by heating bauxite with dry sodium carbonate, or with concentrated sodium hydroxide solution at 150-170°."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 811",
+      "text": "or with concentrated sodium hydroxide solution at 150-170°."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 811",
+      "text": "The sodium aluminate which is formed is extracted with water"
+    }
+  ],
+  "needs": [
+    {
+      "what": "hot and concentrated",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 811",
+          "text": "Commercially, the hydroxide is made by heating bauxite with dry sodium carbonate, or with concentrated sodium hydroxide solution at 150-170°."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 811",
+          "text": "or with concentrated sodium hydroxide solution at 150-170°."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The powder dissolves slowly",
+        "vi": "Bột tan chậm"
+      },
+      "from": [
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 9989226, Solubility",
+          "text": "Difficult solubility in mineral acids and strong alkali",
+          "origin": "hawley"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 143",
+          "text": "when not too strongly ignited dissolves readily in dilute acids and in fixed alkalis."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.2", "9701: 9.2"],
+  "missing": [
+    {
+      "what": "strongly heated oxide",
+      "why": "The sources agree that it dissolves with difficulty, but none says how well in a school experiment."
+    }
+  ],
+  "reviewedBy": []
+}

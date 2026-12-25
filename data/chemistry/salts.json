@@ -1,1 +1,1438 @@
-[]
+[
+  {
+    "cation": "K+",
+    "anion": "*",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 223",
+        "text": "KOH . which reacts with all acids forming soluble salts",
+        "note": "Exceptions such as the perchlorate and the hydrogentartrate have their own entries or are not on the shelf."
+      },
+      {
+        "source": "ostwald-1914",
+        "place": "p. 471",
+        "text": "The number of sparingly soluble potassium salts is limited, so that there are not many precipitation reactions for kalion"
+      }
+    ]
+  },
+  {
+    "cation": "Na+",
+    "anion": "*",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 227",
+        "text": "In acids the corresponding sodium salts are formed, all soluble in water except sodium pyroantimonate"
+      },
+      {
+        "source": "ostwald-1914",
+        "place": "p. 500",
+        "text": "This also is a univalent ion, which is colourless, and forms, almost exclusively, readily soluble salts"
+      }
+    ]
+  },
+  {
+    "cation": "NH4+",
+    "anion": "*",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 229",
+        "text": "Ammonia, NH3 , and all ammonium salts are soluble in water"
+      },
+      {
+        "source": "mellor-1918",
+        "place": "p. 540",
+        "text": "The ammonium salts are usually very soluble in water"
+      },
+      {
+        "source": "smith-1922",
+        "place": "p. 681",
+        "text": "It unites with negative ions, giving salts, which, in the majority of cases, are soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Li+",
+    "anion": "CO3-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 235",
+        "text": "The most of the lithium salts are soluble in water",
+        "note": "The carbonate dissolves less than the others, but more than the 0.4 g in 100 mL that two dilute solutions can form."
+      },
+      {
+        "source": "seidell-1919",
+        "place": "p. 368",
+        "text": "20 i-33 1.31 60 i.oi i -oo",
+        "note": "At 20 °C, 1.33 g in 100 g of water; the right half of the row is for 60 °C."
+      }
+    ]
+  },
+  {
+    "cation": "Li+",
+    "anion": "HCO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "seidell-1919",
+        "place": "p. 369",
+        "text": "gms. H2O dissolve 5.501 gms. LiHCOs at 13°"
+      }
+    ]
+  },
+  {
+    "cation": "Li+",
+    "anion": "SO3-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 319",
+        "text": "The sulphites of the metals of the alkalis are freely soluble in water"
+      }
+    ]
+  },
+  {
+    "cation": "Li+",
+    "anion": "HSO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 319",
+        "text": "The sulphites of the metals of the alkalis are freely soluble in water"
+      }
+    ]
+  },
+  {
+    "cation": "Li+",
+    "anion": "H2PO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 235",
+        "text": "The most of the lithium salts are soluble in water"
+      }
+    ]
+  },
+  {
+    "cation": "Li+",
+    "anion": "CH3COO-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 250",
+        "text": "The salts of acetic acid, acetates, are all soluble in water, silver and mercurous acetates sparingly soluble"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 235",
+        "text": "The most of the lithium salts are soluble in water"
+      }
+    ]
+  },
+  {
+    "cation": "Li+",
+    "anion": "I-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "mellor-1918",
+        "place": "p. 391",
+        "text": "the haloids of the alkalies are all soluble in water"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 235",
+        "text": "The most of the lithium salts are soluble in water"
+      }
+    ]
+  },
+  {
+    "cation": "Li+",
+    "anion": "S2O3-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 312",
+        "text": "The larger number of the thiosulphates are soluble in water; those of barium, lead and silver being only very sparingly soluble"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 235",
+        "text": "The most of the lithium salts are soluble in water"
+      }
+    ]
+  },
+  {
+    "cation": "Li+",
+    "anion": "MnO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "seidell-1919",
+        "place": "p. 377",
+        "text": "100 gms. water dissolve 71.4 gms. permanganate at 16°"
+      }
+    ]
+  },
+  {
+    "cation": "Li+",
+    "anion": "Cr2O7-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "seidell-1919",
+        "place": "p. 372",
+        "text": "or 100 grams H2O dissolve 130.4 grams"
+      }
+    ]
+  },
+  {
+    "cation": "Li+",
+    "anion": "IO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "seidell-1919",
+        "place": "p. 374",
+        "text": "100 gms. H2O dissolve 80.3 gms. LilOa at 18°"
+      }
+    ]
+  },
+  {
+    "cation": "Ca+2",
+    "anion": "CH3COO-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 250",
+        "text": "The salts of acetic acid, acetates, are all soluble in water, silver and mercurous acetates sparingly soluble"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 393",
+        "text": "All nitrates, chlorates and acetates are soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Ba+2",
+    "anion": "CH3COO-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 250",
+        "text": "The salts of acetic acid, acetates, are all soluble in water, silver and mercurous acetates sparingly soluble"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 393",
+        "text": "All nitrates, chlorates and acetates are soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Mg+2",
+    "anion": "CH3COO-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 250",
+        "text": "The salts of acetic acid, acetates, are all soluble in water, silver and mercurous acetates sparingly soluble"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 393",
+        "text": "All nitrates, chlorates and acetates are soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Cu+2",
+    "anion": "CH3COO-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 250",
+        "text": "The salts of acetic acid, acetates, are all soluble in water, silver and mercurous acetates sparingly soluble"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 393",
+        "text": "All nitrates, chlorates and acetates are soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Zn+2",
+    "anion": "CH3COO-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 250",
+        "text": "The salts of acetic acid, acetates, are all soluble in water, silver and mercurous acetates sparingly soluble"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 393",
+        "text": "All nitrates, chlorates and acetates are soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Fe+2",
+    "anion": "CH3COO-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 250",
+        "text": "The salts of acetic acid, acetates, are all soluble in water, silver and mercurous acetates sparingly soluble"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 393",
+        "text": "All nitrates, chlorates and acetates are soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Co+2",
+    "anion": "CH3COO-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 250",
+        "text": "The salts of acetic acid, acetates, are all soluble in water, silver and mercurous acetates sparingly soluble"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 393",
+        "text": "All nitrates, chlorates and acetates are soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Al+3",
+    "anion": "CH3COO-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 250",
+        "text": "The salts of acetic acid, acetates, are all soluble in water, silver and mercurous acetates sparingly soluble"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 393",
+        "text": "All nitrates, chlorates and acetates are soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Pb+2",
+    "anion": "CH3COO-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 250",
+        "text": "The salts of acetic acid, acetates, are all soluble in water, silver and mercurous acetates sparingly soluble"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 393",
+        "text": "All nitrates, chlorates and acetates are soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Ni+2",
+    "anion": "CH3COO-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 250",
+        "text": "The salts of acetic acid, acetates, are all soluble in water, silver and mercurous acetates sparingly soluble"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 393",
+        "text": "All nitrates, chlorates and acetates are soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Mn+2",
+    "anion": "CH3COO-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 250",
+        "text": "The salts of acetic acid, acetates, are all soluble in water, silver and mercurous acetates sparingly soluble"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 393",
+        "text": "All nitrates, chlorates and acetates are soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Ca+2",
+    "anion": "I-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 353",
+        "text": "Iodides of other ordinary * metals are soluble",
+        "note": "The others are lead, silver, mercury and copper."
+      }
+    ]
+  },
+  {
+    "cation": "Ba+2",
+    "anion": "I-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 353",
+        "text": "Iodides of other ordinary * metals are soluble",
+        "note": "The others are lead, silver, mercury and copper."
+      }
+    ]
+  },
+  {
+    "cation": "Mg+2",
+    "anion": "I-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 353",
+        "text": "Iodides of other ordinary * metals are soluble",
+        "note": "The others are lead, silver, mercury and copper."
+      }
+    ]
+  },
+  {
+    "cation": "Zn+2",
+    "anion": "I-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 353",
+        "text": "Iodides of other ordinary * metals are soluble",
+        "note": "The others are lead, silver, mercury and copper."
+      }
+    ]
+  },
+  {
+    "cation": "Fe+2",
+    "anion": "I-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 353",
+        "text": "Iodides of other ordinary * metals are soluble",
+        "note": "The others are lead, silver, mercury and copper."
+      }
+    ]
+  },
+  {
+    "cation": "Co+2",
+    "anion": "I-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 353",
+        "text": "Iodides of other ordinary * metals are soluble",
+        "note": "The others are lead, silver, mercury and copper."
+      }
+    ]
+  },
+  {
+    "cation": "Al+3",
+    "anion": "I-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 353",
+        "text": "Iodides of other ordinary * metals are soluble",
+        "note": "The others are lead, silver, mercury and copper."
+      }
+    ]
+  },
+  {
+    "cation": "Ni+2",
+    "anion": "I-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 353",
+        "text": "Iodides of other ordinary * metals are soluble",
+        "note": "The others are lead, silver, mercury and copper."
+      }
+    ]
+  },
+  {
+    "cation": "Mn+2",
+    "anion": "I-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 353",
+        "text": "Iodides of other ordinary * metals are soluble",
+        "note": "The others are lead, silver, mercury and copper."
+      }
+    ]
+  },
+  {
+    "cation": "Ca+2",
+    "anion": "H2PO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 300",
+        "text": "A number of non-alkali primary orthophosphates are soluble in water",
+        "note": "A solution of phosphoric acid only gives primary phosphates."
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 395",
+        "text": "All are soluble in phosphoric acid except those of lead, tin, mercury and bismuth"
+      }
+    ]
+  },
+  {
+    "cation": "Ba+2",
+    "anion": "H2PO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 300",
+        "text": "A number of non-alkali primary orthophosphates are soluble in water",
+        "note": "A solution of phosphoric acid only gives primary phosphates."
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 395",
+        "text": "All are soluble in phosphoric acid except those of lead, tin, mercury and bismuth"
+      }
+    ]
+  },
+  {
+    "cation": "Mg+2",
+    "anion": "H2PO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 300",
+        "text": "A number of non-alkali primary orthophosphates are soluble in water",
+        "note": "A solution of phosphoric acid only gives primary phosphates."
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 395",
+        "text": "All are soluble in phosphoric acid except those of lead, tin, mercury and bismuth"
+      }
+    ]
+  },
+  {
+    "cation": "Cu+2",
+    "anion": "H2PO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 300",
+        "text": "A number of non-alkali primary orthophosphates are soluble in water",
+        "note": "A solution of phosphoric acid only gives primary phosphates."
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 395",
+        "text": "All are soluble in phosphoric acid except those of lead, tin, mercury and bismuth"
+      }
+    ]
+  },
+  {
+    "cation": "Zn+2",
+    "anion": "H2PO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 300",
+        "text": "A number of non-alkali primary orthophosphates are soluble in water",
+        "note": "A solution of phosphoric acid only gives primary phosphates."
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 395",
+        "text": "All are soluble in phosphoric acid except those of lead, tin, mercury and bismuth"
+      }
+    ]
+  },
+  {
+    "cation": "Fe+2",
+    "anion": "H2PO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 300",
+        "text": "A number of non-alkali primary orthophosphates are soluble in water",
+        "note": "A solution of phosphoric acid only gives primary phosphates."
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 395",
+        "text": "All are soluble in phosphoric acid except those of lead, tin, mercury and bismuth"
+      }
+    ]
+  },
+  {
+    "cation": "Co+2",
+    "anion": "H2PO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 300",
+        "text": "A number of non-alkali primary orthophosphates are soluble in water",
+        "note": "A solution of phosphoric acid only gives primary phosphates."
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 395",
+        "text": "All are soluble in phosphoric acid except those of lead, tin, mercury and bismuth"
+      }
+    ]
+  },
+  {
+    "cation": "Al+3",
+    "anion": "H2PO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 300",
+        "text": "A number of non-alkali primary orthophosphates are soluble in water",
+        "note": "A solution of phosphoric acid only gives primary phosphates."
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 395",
+        "text": "All are soluble in phosphoric acid except those of lead, tin, mercury and bismuth"
+      }
+    ]
+  },
+  {
+    "cation": "Ni+2",
+    "anion": "H2PO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 300",
+        "text": "A number of non-alkali primary orthophosphates are soluble in water",
+        "note": "A solution of phosphoric acid only gives primary phosphates."
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 395",
+        "text": "All are soluble in phosphoric acid except those of lead, tin, mercury and bismuth"
+      }
+    ]
+  },
+  {
+    "cation": "Mn+2",
+    "anion": "H2PO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 300",
+        "text": "A number of non-alkali primary orthophosphates are soluble in water",
+        "note": "A solution of phosphoric acid only gives primary phosphates."
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 395",
+        "text": "All are soluble in phosphoric acid except those of lead, tin, mercury and bismuth"
+      }
+    ]
+  },
+  {
+    "cation": "Ag+",
+    "anion": "H2PO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 300",
+        "text": "A number of non-alkali primary orthophosphates are soluble in water",
+        "note": "A solution of phosphoric acid only gives primary phosphates."
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 395",
+        "text": "All are soluble in phosphoric acid except those of lead, tin, mercury and bismuth"
+      }
+    ]
+  },
+  {
+    "cation": "Ca+2",
+    "anion": "HSO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 319",
+        "text": "solutions of other metallic salts are not precipitated owing to the solubility of the sulphites in acids",
+        "note": "Free sulfurous acid with metals outside of the first and second groups."
+      }
+    ]
+  },
+  {
+    "cation": "Mg+2",
+    "anion": "HSO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 319",
+        "text": "solutions of other metallic salts are not precipitated owing to the solubility of the sulphites in acids",
+        "note": "Free sulfurous acid with metals outside of the first and second groups."
+      }
+    ]
+  },
+  {
+    "cation": "Zn+2",
+    "anion": "HSO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 319",
+        "text": "solutions of other metallic salts are not precipitated owing to the solubility of the sulphites in acids",
+        "note": "Free sulfurous acid with metals outside of the first and second groups."
+      }
+    ]
+  },
+  {
+    "cation": "Fe+2",
+    "anion": "HSO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 319",
+        "text": "solutions of other metallic salts are not precipitated owing to the solubility of the sulphites in acids",
+        "note": "Free sulfurous acid with metals outside of the first and second groups."
+      }
+    ]
+  },
+  {
+    "cation": "Co+2",
+    "anion": "HSO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 319",
+        "text": "solutions of other metallic salts are not precipitated owing to the solubility of the sulphites in acids",
+        "note": "Free sulfurous acid with metals outside of the first and second groups."
+      }
+    ]
+  },
+  {
+    "cation": "Al+3",
+    "anion": "HSO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 319",
+        "text": "solutions of other metallic salts are not precipitated owing to the solubility of the sulphites in acids",
+        "note": "Free sulfurous acid with metals outside of the first and second groups."
+      }
+    ]
+  },
+  {
+    "cation": "Ni+2",
+    "anion": "HSO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 319",
+        "text": "solutions of other metallic salts are not precipitated owing to the solubility of the sulphites in acids",
+        "note": "Free sulfurous acid with metals outside of the first and second groups."
+      }
+    ]
+  },
+  {
+    "cation": "Mn+2",
+    "anion": "HSO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 319",
+        "text": "solutions of other metallic salts are not precipitated owing to the solubility of the sulphites in acids",
+        "note": "Free sulfurous acid with metals outside of the first and second groups."
+      }
+    ]
+  },
+  {
+    "cation": "Cu+2",
+    "anion": "HSO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 319",
+        "text": "Free sulphurous acid precipitates solutions of first and second group metals except those of copper and cadmium"
+      }
+    ]
+  },
+  {
+    "cation": "Ca+2",
+    "anion": "HCO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 24",
+        "text": "familiar fact that the alkaline earths are not precipitated by carbonic acid"
+      },
+      {
+        "source": "smith-1922",
+        "place": "p. 576",
+        "text": "Excess of carbon dioxide converts calcium carbonate into the more soluble bicarbonate"
+      }
+    ]
+  },
+  {
+    "cation": "Ba+2",
+    "anion": "HCO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 24",
+        "text": "familiar fact that the alkaline earths are not precipitated by carbonic acid"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 260",
+        "text": "Many of the carbonates are soluble in water saturated with C02 ; forming acid carbonates"
+      }
+    ]
+  },
+  {
+    "cation": "Mg+2",
+    "anion": "HCO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 215",
+        "text": "do not precipitate magnesium salts in the cold",
+        "note": "About sodium and potassium hydrogencarbonate."
+      },
+      {
+        "source": "smith-1922",
+        "place": "p. 576",
+        "text": "magnesium, and zinc are dissolved as bicarbonates in water containing free carbonic acid"
+      }
+    ]
+  },
+  {
+    "cation": "Zn+2",
+    "anion": "HCO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "smith-1922",
+        "place": "p. 576",
+        "text": "magnesium, and zinc are dissolved as bicarbonates in water containing free carbonic acid"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 260",
+        "text": "Many of the carbonates are soluble in water saturated with C02 ; forming acid carbonates"
+      }
+    ]
+  },
+  {
+    "cation": "Fe+2",
+    "anion": "HCO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "smith-1922",
+        "place": "p. 576",
+        "text": "magnesium, and zinc are dissolved as bicarbonates in water containing free carbonic acid",
+        "note": "The sentence begins: \"the carbonates of iron FeCO3 (chalybeate water)\"."
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 260",
+        "text": "Many of the carbonates are soluble in water saturated with C02 ; forming acid carbonates"
+      }
+    ]
+  },
+  {
+    "cation": "Ca+2",
+    "anion": "Cr2O7-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 213",
+        "text": "The precipitate is readily soluble in acids and is not formed with acid chromates",
+        "note": "The precipitate is calcium chromate; acid chromates are dichromates."
+      }
+    ]
+  },
+  {
+    "cation": "Cu+2",
+    "anion": "Cr2O7-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 108",
+        "text": "Potassium bichromate does not precipitate solutions of cupric sul"
+      }
+    ]
+  },
+  {
+    "cation": "Al+3",
+    "anion": "Cr2O7-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 146",
+        "text": "bichromate gives no precipitate with aluminum salts"
+      }
+    ]
+  },
+  {
+    "cation": "Co+2",
+    "anion": "Cr2O7-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 167",
+        "text": "No precipitate is formed with potassium dichromate"
+      }
+    ]
+  },
+  {
+    "cation": "Ni+2",
+    "anion": "Cr2O7-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 171",
+        "text": "K,Cr2O7 forms no precipitate"
+      }
+    ]
+  },
+  {
+    "cation": "Mn+2",
+    "anion": "Cr2O7-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 176",
+        "text": "no precipitate is formed with potassium dichromate"
+      }
+    ]
+  },
+  {
+    "cation": "Zn+2",
+    "anion": "Cr2O7-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 180",
+        "text": "Xo precipitate is formed with X2Cr,O7",
+        "note": "The text recognition reads \"Xo\" for \"No\" and \"X\" for \"K\"."
+      }
+    ]
+  },
+  {
+    "cation": "Ba+2",
+    "anion": "Cr2O7-2",
+    "kind": "insoluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 207",
+        "text": "precipitate solutions of barium salts (better from the acetate) as the normal chromate",
+        "note": "About dichromates. What falls is barium chromate."
+      },
+      {
+        "source": "smith-1922",
+        "place": "p. 858",
+        "text": "of a salt of a metal whose chromate is insoluble, the chromate, not the dichromate, is precipitated"
+      }
+    ]
+  },
+  {
+    "cation": "Pb+2",
+    "anion": "Cr2O7-2",
+    "kind": "insoluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 35",
+        "text": "Chromic acid and soluble chromates — both K2Cr04 and K2Cr207 — precipitate lead",
+        "note": "What falls is yellow lead chromate."
+      },
+      {
+        "source": "smith-1922",
+        "place": "p. 858",
+        "text": "of a salt of a metal whose chromate is insoluble, the chromate, not the dichromate, is precipitated"
+      }
+    ]
+  },
+  {
+    "cation": "Ag+",
+    "anion": "Cr2O7-2",
+    "kind": "insoluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 49",
+        "text": "Chromates and dichromates, as K2CrO4 and K2Cr2OT , precipitate silver chromate, Ag2CrO4 , dull-red"
+      },
+      {
+        "source": "seidell-1919",
+        "place": "p. 613",
+        "text": "One liter of aqueous solution contains 0.00019",
+        "note": "Mol of silver dichromate, which is 0.083 g."
+      }
+    ]
+  },
+  {
+    "cation": "Ba+2",
+    "anion": "MnO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "smith-1922",
+        "place": "p. 376",
+        "text": "in solutions of the different permanganates, KMnO4, NaMnO4, Ba(MnO4)2"
+      }
+    ]
+  },
+  {
+    "cation": "Al+3",
+    "anion": "MnO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "smith-1922",
+        "place": "p. 881",
+        "text": "Aluminium permanganate in solution is sold"
+      }
+    ]
+  },
+  {
+    "cation": "Ca+2",
+    "anion": "S2O3-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 313",
+        "text": "Calcium chloride forms no precipitate (distinction from a sulphite)"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 312",
+        "text": "The larger number of the thiosulphates are soluble in water; those of barium, lead and silver being only very sparingly soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Mg+2",
+    "anion": "S2O3-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 312",
+        "text": "The larger number of the thiosulphates are soluble in water; those of barium, lead and silver being only very sparingly soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Zn+2",
+    "anion": "S2O3-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 312",
+        "text": "The larger number of the thiosulphates are soluble in water; those of barium, lead and silver being only very sparingly soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Fe+2",
+    "anion": "S2O3-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 312",
+        "text": "The larger number of the thiosulphates are soluble in water; those of barium, lead and silver being only very sparingly soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Co+2",
+    "anion": "S2O3-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 312",
+        "text": "The larger number of the thiosulphates are soluble in water; those of barium, lead and silver being only very sparingly soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Ni+2",
+    "anion": "S2O3-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 312",
+        "text": "The larger number of the thiosulphates are soluble in water; those of barium, lead and silver being only very sparingly soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Mn+2",
+    "anion": "S2O3-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 312",
+        "text": "The larger number of the thiosulphates are soluble in water; those of barium, lead and silver being only very sparingly soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Ba+2",
+    "anion": "S2O3-2",
+    "kind": "insoluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 313",
+        "text": "Barium chloride forms a white precipitate of barium thiosulphate"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 312",
+        "text": "The larger number of the thiosulphates are soluble in water; those of barium, lead and silver being only very sparingly soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Pb+2",
+    "anion": "S2O3-2",
+    "kind": "insoluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 312",
+        "text": "The larger number of the thiosulphates are soluble in water; those of barium, lead and silver being only very sparingly soluble"
+      }
+    ]
+  },
+  {
+    "cation": "Mg+2",
+    "anion": "SO3-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 214",
+        "text": "the sulphite, oxalate. and chromate soluble",
+        "note": "Solubility of magnesium salts in water."
+      },
+      {
+        "source": "seidell-1919",
+        "place": "p. 397",
+        "text": "gms. H2O dissolve I gm. sulfite at 15°"
+      }
+    ]
+  },
+  {
+    "cation": "Al+3",
+    "anion": "SO3-2",
+    "kind": "none",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 145",
+        "text": "Sodium sulphite also precipitates aluminum hydroxide, with liberation of sulphur dioxide"
+      }
+    ]
+  },
+  {
+    "cation": "Fe+3",
+    "anion": "SO3-2",
+    "kind": "none",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 319",
+        "text": "The sulphites of silver, mercury, copper and ferricum (known only in solution) are unstable"
+      }
+    ]
+  },
+  {
+    "cation": "Ag+",
+    "anion": "IO3-",
+    "kind": "insoluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 357",
+        "text": "AgI03 is soluble in 27,700 parts of water at 25°"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 357",
+        "text": "require at 15° more than 500 parts of water for their solution",
+        "note": "The iodates of Ag, Ba, Pb, Hg, Sn, Bi, Cd, Fe and Cr."
+      }
+    ]
+  },
+  {
+    "cation": "Ba+2",
+    "anion": "IO3-",
+    "kind": "insoluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 357",
+        "text": "Ba(I03)2 is soluble in about 3000 parts water at ordinary temperature"
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 357",
+        "text": "require at 15° more than 500 parts of water for their solution",
+        "note": "The iodates of Ag, Ba, Pb, Hg, Sn, Bi, Cd, Fe and Cr."
+      }
+    ]
+  },
+  {
+    "cation": "Pb+2",
+    "anion": "IO3-",
+    "kind": "insoluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 357",
+        "text": "require at 15° more than 500 parts of water for their solution",
+        "note": "The iodates of Ag, Ba, Pb, Hg, Sn, Bi, Cd, Fe and Cr."
+      }
+    ]
+  },
+  {
+    "cation": "Fe+3",
+    "anion": "IO3-",
+    "kind": "insoluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 357",
+        "text": "require at 15° more than 500 parts of water for their solution",
+        "note": "The iodates of Ag, Ba, Pb, Hg, Sn, Bi, Cd, Fe and Cr."
+      }
+    ]
+  },
+  {
+    "cation": "Mg+2",
+    "anion": "IO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "seidell-1919",
+        "place": "p. 390",
+        "text": "30 17.4 i -oi 18 7.6 0.40",
+        "note": "Grams in 100 g of solution: 17.4 g of the salt with 10 water at 30 °C, 7.6 g of the salt with 4 water at 18 °C."
+      }
+    ]
+  },
+  {
+    "cation": "*",
+    "anion": "NO3-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 278",
+        "text": "All normal nitrates are soluble"
+      },
+      {
+        "source": "smith-1922",
+        "place": "p. 656",
+        "text": "The normal nitrates are all at least fairly soluble in water"
+      },
+      {
+        "source": "mellor-1918",
+        "place": "p. 517",
+        "text": "The nitrates are usually readily soluble in water"
+      }
+    ]
+  },
+  {
+    "cation": "*",
+    "anion": "SO4-2",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "smith-1922",
+        "place": "p. 656",
+        "text": "They are all soluble in water, with the exception of those of lead, barium, and strontium. Calcium sulphate is meagerly soluble",
+        "note": "The exceptions have constants, which come first."
+      },
+      {
+        "source": "mellor-1918",
+        "place": "p. 440",
+        "text": "The sulphates are usually fairly soluble in water"
+      }
+    ]
+  },
+  {
+    "cation": "*",
+    "anion": "HSO4-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 323",
+        "text": "Sulphuric acid and soluble sulphates precipitate solutions of the salts of Pb , Hg', Ba , Sr , and Ca",
+        "note": "Not the other metals. The precipitates of these five are sulfates, which have constants."
+      }
+    ]
+  },
+  {
+    "cation": "*",
+    "anion": "Cl-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "smith-1922",
+        "place": "p. 655",
+        "text": "The chlorides are for the most part soluble in water. Silver chloride, mercurous chloride, and cuprous chloride are almost insoluble",
+        "note": "Silver and lead chloride have constants, which come first."
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 393",
+        "text": "The chlorides of the first group are insoluble, lead chloride slightly soluble",
+        "note": "The first group is lead, silver and mercury(I)."
+      }
+    ]
+  },
+  {
+    "cation": "*",
+    "anion": "Br-",
+    "kind": "soluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 345",
+        "text": "lead bromide i& sparingly soluble; all other bromides are soluble",
+        "note": "Silver and lead bromide have constants, which come first."
+      }
+    ]
+  },
+  {
+    "cation": "*",
+    "anion": "CO3-2",
+    "kind": "insoluble",
+    "from": [
+      {
+        "source": "smith-1922",
+        "place": "p. 656",
+        "text": "They are all insoluble in water, with the exception of those of sodium and potassium",
+        "note": "The rule for potassium, sodium and ammonium comes first."
+      },
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 260",
+        "text": "other carbonates are insoluble in water or only sparingly soluble"
+      }
+    ]
+  },
+  {
+    "cation": "*",
+    "anion": "SO3-2",
+    "kind": "insoluble",
+    "from": [
+      {
+        "source": "prescott-johnson-1904",
+        "place": "p. 319",
+        "text": "normal sulphites of all other metals are insoluble, or but very slightly soluble in water",
+        "note": "Other than the alkali metals."
+      },
+      {
+        "source": "mellor-1918",
+        "place": "p. 421",
+        "text": "With the exception of the alkaline salts, most of the sulphites are sparingly soluble in water"
+      }
+    ]
+  }
+]

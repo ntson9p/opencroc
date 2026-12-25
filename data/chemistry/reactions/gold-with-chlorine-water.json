@@ -1,0 +1,54 @@
+{
+  "id": "gold-with-chlorine-water",
+  "equation": "2 Au(s) + 3 Cl2(aq) = 2 AuCl3(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 760",
+      "text": "rine-water (C12,H+,C1-,C1O-) dissolves it also, for the same reason.",
+      "note": "About gold and chlorine water. The reason is the \"exceedingly stable\" ion AuCl4-, named in the same sentence."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 385",
+      "text": "containing the halogens chlorine, bromine, or iodine in solution",
+      "note": "Gold \"is dissolved by aqua regia; by water\" that contains them."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 91",
+      "text": "but it is rapidly attacked by chlorine (as gas or in water solution)",
+      "note": "Words read from the scan. About gold."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 386",
+      "text": "The gold forms auric chloride, AuCl3",
+      "note": "With chlorine and water."
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "thin gold dissolves",
+        "vi": "lá vàng mỏng tan ra"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 760",
+          "text": "rine-water (C12,H+,C1-,C1O-) dissolves it also, for the same reason."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "missing": [
+    {
+      "what": "form in the solution",
+      "why": "With chloride ions, gold(III) chloride forms the ion AuCl4- (Smith, p. 760)."
+    }
+  ],
+  "reviewedBy": []
+}

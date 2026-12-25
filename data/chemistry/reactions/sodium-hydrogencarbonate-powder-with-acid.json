@@ -1,0 +1,50 @@
+{
+  "id": "sodium-hydrogencarbonate-powder-with-acid",
+  "equation": "NaHCO3(s) + H+(aq) = Na+(aq) + CO2(g) + H2O(l)",
+  "from": [
+    {
+      "source": "chris",
+      "place": "PubChem CID 516892, Reactivity Profile",
+      "text": "SODIUM BICARBONATE reacts exothermically with acids to generate non-toxic carbon dioxide gas."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 384",
+      "text": "An aqueous solution of the salt effervesces strongly with acids."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 577",
+      "text": "2NaHC03 + H2SO4 ^ Na*S04 + 2H2C03 *± 2H2O + 2CO2."
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "Bubbles of a colourless gas",
+        "vi": "Sủi bọt khí không màu"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 384",
+          "text": "An aqueous solution of the salt effervesces strongly with acids."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 573",
+          "text": "Carbon dioxide is a colorless, odorless gas."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.1", "0620: 7.3"],
+  "missing": [
+    {
+      "what": "temperature",
+      "why": "CAMEO says that it gives off heat, but no source found describes that the mixture feels warmer."
+    }
+  ],
+  "reviewedBy": []
+}

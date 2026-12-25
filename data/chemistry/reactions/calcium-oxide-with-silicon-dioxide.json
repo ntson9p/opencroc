@@ -1,0 +1,64 @@
+{
+  "id": "calcium-oxide-with-silicon-dioxide",
+  "equation": "CaO(s) + SiO2(s) = CaSiO3(s)",
+  "from": [
+    {
+      "source": "brownlee-1926",
+      "place": "p. 413",
+      "text": "The basic oxide, CaO, combines with the acidic oxide",
+      "note": "The sentence ends: SiO2, and forms calcium silicate. In the blast furnace."
+    },
+    {
+      "source": "remsen-1903",
+      "place": "p. 451",
+      "text": "Silicates can be made by heating together, at a high temperature, silicon dioxide, in the form of sand, and basic oxides or carbonates"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 549",
+      "text": "calcium oxide has united with the"
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "As hot as in a blast furnace",
+      "from": [
+        {
+          "source": "brownlee-1926",
+          "place": "p. 369",
+          "text": "combines directly with basic oxides, like calcium oxide",
+          "note": "Silicon dioxide, at high temperatures."
+        },
+        {
+          "source": "remsen-1903",
+          "place": "p. 451",
+          "text": "heating together, at a high temperature, silicon dioxide, in the form of sand, and basic oxides"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "melts",
+      "words": {
+        "en": "melts together into slag",
+        "vi": "nóng chảy thành xỉ"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 548",
+          "text": "The calcium silicate which is formed fuses to a slag"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 705",
+          "text": "minerals rich in silica are brought into fusible form by the production of calcium silicate"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.6"],
+  "reviewedBy": []
+}

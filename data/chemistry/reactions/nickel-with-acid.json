@@ -1,0 +1,69 @@
+{
+  "id": "nickel-with-acid",
+  "equation": "Ni(s) + 2 H+(aq) = Ni+2(aq) + H2(g)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 648",
+      "text": "in the case of nickel, the decomposition of aqueous acid solutions with evolution of hydrogen takes place only very feebly and slowly."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 500",
+      "text": "Dilute hydrochloric and sulphuric acids dissolve cobalt and nickel slowly, whereas iron is rapidly dissolved by these acids."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 169",
+      "text": "Hydrochloric or sulphuric acid, dilute or concentrated, attacks nickel but slowly"
+    }
+  ],
+  "except": ["CH3COOH(aq)", "C6H8O7(aq)", "H3PO4(aq)"],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "a few small bubbles of a colourless gas, slowly",
+        "vi": "sủi ít bọt khí không màu, chậm"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 648",
+          "text": "in the case of nickel, the decomposition of aqueous acid solutions with evolution of hydrogen takes place only very feebly and slowly."
+        }
+      ]
+    },
+    {
+      "what": "colour",
+      "words": {
+        "en": "the solution slowly turns green",
+        "vi": "dung dịch dần chuyển sang màu lục"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 500",
+          "text": "Dilute hydrochloric and sulphuric acids dissolve cobalt and nickel slowly"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 169",
+          "text": "The salts of nickel have a delicate green color in crystals and in solution"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 9.1"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "The sources say \"slowly\", but give no time."
+    },
+    {
+      "what": "weak acids",
+      "why": "The sources only name hydrochloric and sulfuric acid."
+    }
+  ],
+  "reviewedBy": []
+}

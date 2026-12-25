@@ -1,0 +1,67 @@
+{
+  "id": "nitrogen-with-most-chemicals",
+  "between": ["N2(g)"],
+  "and": [
+    "*(aq)",
+    "*(l)",
+    "H2(g)",
+    "O2(g)",
+    "air(g)",
+    "CO2(g)",
+    "SO2(g)",
+    "Cl2(g)",
+    "NH3(g)",
+    "HCl(g)",
+    "NO2(g)",
+    "MgO(s)",
+    "CaO(s)",
+    "CuO(s)",
+    "ZnO(s)",
+    "Fe2O3(s)",
+    "PbO(s)",
+    "Al2O3(s)",
+    "MnO2(s)",
+    "SiO2(s)",
+    "CaCO3(s)",
+    "MgCO3(s)",
+    "ZnCO3(s)",
+    "Cu2(OH)2CO3(s)",
+    "Mg(OH)2(s)",
+    "PbBr2(s)",
+    "C(s)",
+    "S(s)"
+  ],
+  "why": {
+    "en": "Nitrogen hardly reacts at room temperature.",
+    "vi": "Nitơ hầu như không phản ứng ở nhiệt độ thường."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 376",
+      "text": "free nitrogen is indifferent and no substance is known which interacts with it at ordinary temperature",
+      "note": "Lithium is left out, because its surface takes up nitrogen in moist air (HSDB)."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 274",
+      "text": "At ordinary temperatures nitrogen is not acted upon by other compounds."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 514",
+      "text": "At ordinary temperatures it is almost absolutely indifferent."
+    },
+    {
+      "source": "brownlee-1926",
+      "place": "p. 239",
+      "text": "It unites directly with few elements and with these only at high temperatures"
+    },
+    {
+      "source": "chris",
+      "place": "PubChem CID 947, Reactivity Profile",
+      "text": "These substances undergo no chemical reactions under any known circumstances except those under extreme conditions"
+    }
+  ],
+  "reviewedBy": []
+}

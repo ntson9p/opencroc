@@ -1,0 +1,67 @@
+{
+  "id": "silicon-dioxide-with-alkali",
+  "equation": "SiO2(s) + 2 OH-(aq) = SiO3-2(aq) + H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 634",
+      "text": "when boiled with sodium hydroxide solution it forms sodium metasilicate"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 634",
+      "text": "Si02 + 2NaOH -> Na^SiOs + H20."
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 24261, Solubility",
+      "text": "Soluble in hot potassium hydroxide and hot sodium hydroxide solutions.",
+      "origin": "pesticide-manual",
+      "note": "The Agrochemicals Handbook"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 634",
+          "text": "when boiled with sodium hydroxide solution it forms sodium metasilicate"
+        },
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 24261, Solubility",
+          "text": "Soluble in hot potassium hydroxide and hot sodium hydroxide solutions.",
+          "origin": "pesticide-manual",
+          "note": "The Agrochemicals Handbook"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The powder dissolves",
+        "vi": "Bột tan dần"
+      },
+      "from": [
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 24261, Solubility",
+          "text": "Soluble in hot potassium hydroxide and hot sodium hydroxide solutions.",
+          "origin": "pesticide-manual",
+          "note": "The Agrochemicals Handbook"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "concentration and speed",
+      "why": "School books say \"hot and concentrated\". The sources only say \"boiled\" and \"hot\", and nothing about the size of the grains."
+    }
+  ],
+  "reviewedBy": []
+}

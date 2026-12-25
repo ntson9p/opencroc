@@ -1,0 +1,67 @@
+{
+  "id": "magnesium-with-carbon-dioxide",
+  "equation": "2 Mg(s) + CO2(g) = 2 MgO(s) + C(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 574",
+      "text": "burn brilliantly when ignited in a hollow lump of solid carbon dioxide, producing the oxide of the metal and free carbon.",
+      "note": "The subject: \"the more active metals, like magnesium\"."
+    },
+    {
+      "source": "mellor-1923",
+      "place": "p. 270",
+      "text": "on raising the temp. to a full red heat, the metal inflames, forming magnesia and carbon.",
+      "note": "In carbon dioxide. Magnesia is magnesium oxide."
+    }
+  ],
+  "needs": [
+    {
+      "what": "flame",
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 574",
+          "text": "burn brilliantly when ignited in a hollow lump of solid carbon dioxide, producing the oxide of the metal and free carbon."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "keeps burning with a bright light",
+        "vi": "tiếp tục cháy sáng"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 574",
+          "text": "burn brilliantly when ignited in a hollow lump of solid carbon dioxide, producing the oxide of the metal and free carbon."
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "white powder with black specks of carbon",
+        "vi": "bột trắng lẫn các hạt cacbon màu đen"
+      },
+      "from": [
+        {
+          "source": "mellor-1923",
+          "place": "p. 271",
+          "text": "leaves a residue of black, flocculent carbon."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 345",
+          "text": "Magnesium oxide is white"
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

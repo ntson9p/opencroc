@@ -1,0 +1,22 @@
+{
+  "id": "tin-with-air",
+  "between": ["Sn(s)"],
+  "and": ["O2(g)", "air(g)"],
+  "why": {
+    "en": "Tin does not react with cold air.",
+    "vi": "Thiếc không phản ứng với không khí ở nhiệt độ thường."
+  },
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 753",
+      "text": "is very stable towards air and water at the ordinary temperature"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 788",
+      "text": "The metal retains its lustre unimpaired by exposure to air."
+    }
+  ],
+  "reviewedBy": []
+}

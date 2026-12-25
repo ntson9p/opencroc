@@ -1,0 +1,81 @@
+{
+  "id": "silver-with-hot-sulfuric-acid",
+  "equation": "2 Ag(s) + 2 H2SO4(l) = Ag2SO4(s) + SO2(g) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 706",
+      "text": "It dissolves to the sulphate, also, in concentrated boiling sulphuric acid, whereby sulphur dioxide escapes."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 46",
+      "text": "with the hot concentrated acid, sulphur dioxide is evolved",
+      "note": "The words before: \"a sulphate is formed\"."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 381",
+      "text": "Hot concentrated sulphuric acid gives silver sulphate, but the metal is not perceptibly attacked by dilute acid."
+    }
+  ],
+  "needs": [
+    {
+      "what": "hot and concentrated",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 706",
+          "text": "It dissolves to the sulphate, also, in concentrated boiling sulphuric acid, whereby sulphur dioxide escapes."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 381",
+          "text": "Hot concentrated sulphuric acid gives silver sulphate, but the metal is not perceptibly attacked by dilute acid."
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "smell",
+      "words": {
+        "en": "a colourless, poisonous gas with a choking smell (sulfur dioxide)",
+        "vi": "khí không màu, độc, mùi hắc (lưu huỳnh đioxit)"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 706",
+          "text": "in concentrated boiling sulphuric acid, whereby sulphur dioxide escapes."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Sulfur dioxide appears as a colorless gas with a choking or suffocating odor."
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 1119, Physical Description",
+          "text": "Very toxic by inhalation and may irritate the eyes and mucous membranes."
+        }
+      ]
+    },
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "the metal dissolves",
+        "vi": "kim loại tan dần"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 706",
+          "text": "It dissolves to the sulphate, also, in concentrated boiling sulphuric acid, whereby sulphur dioxide escapes."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ammonia-burning-in-oxygen",
+  "equation": "4 NH3(g) + 3 O2(g) = 2 N2(g) + 6 H2O(g)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 519",
+      "text": "Ammonia burns in pure oxygen (not in air) to give steam and nitrogen."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 538",
+      "text": "4NH3 + 302 = 2N2 + 6H20"
+    }
+  ],
+  "needs": [
+    {
+      "what": "flame",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 537",
+          "text": "the ammonia can be ignited, and it will burn with a yellowish flame"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 519",
+          "text": "Ammonia burns in pure oxygen (not in air)"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "yellowish flame, only in oxygen, not in air",
+        "vi": "ngọn lửa màu vàng nhạt, chỉ cháy trong oxi, không cháy trong không khí"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 537",
+          "text": "the ammonia can be ignited, and it will burn with a yellowish flame"
+        },
+        {
+          "source": "brownlee-1926",
+          "place": "p. 254",
+          "text": "it is not readily combustible in air, but can be burned in oxygen"
+        }
+      ]
+    }
+  ],
+  "reviewedBy": [],
+  "except": ["air(g)"]
+}

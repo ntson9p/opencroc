@@ -1,0 +1,59 @@
+{
+  "id": "nitric-acid-with-carbon",
+  "equation": "C(s) + 4 HNO3(aq) = CO2(g) + 4 NO2(g) + 2 H2O(l)",
+  "from": [
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 279",
+      "text": "graphite) becomes C02 if the nitric acid be hot and concentrated"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 536",
+      "text": "formation of nitrogen tetroxide with concentrated acid",
+      "note": "The sentence starts on p. 535: The reader should note the constant production of nitric oxide with diluted acid, and the invariable …"
+    }
+  ],
+  "needs": [
+    {
+      "what": "hot and concentrated",
+      "detail": "nitric acid",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 279",
+          "text": "graphite) becomes C02 if the nitric acid be hot and concentrated"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "brown gas, which is poisonous",
+        "vi": "khí màu nâu đỏ, độc"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 535",
+          "text": "The nitric oxide is liberated as a colorless gas, but forms the brown tetroxide at once on meeting the oxygen of the air",
+          "note": "It shows the colour of nitrogen dioxide."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 6.1"],
+  "missing": [
+    {
+      "what": "graphite",
+      "why": "It does not react (prescott-johnson-1904, p. 279). The record is for charcoal."
+    },
+    {
+      "what": "agreement of the sources",
+      "why": "prescott-johnson-1904 (p. 278) says that hot concentrated acid mostly gives nitrogen monoxide, which turns brown in air. smith-1922 says nitrogen dioxide."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,63 @@
+{
+  "id": "aluminium-oxide-with-acid",
+  "equation": "Al2O3(s) + 6 H+(aq) = 2 Al+3(aq) + 3 H2O(l)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 813",
+      "text": "after being strongly heated it resembles natural alumina in being very slowly affected by them."
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 143",
+      "text": "when not too strongly ignited dissolves readily in dilute acids and in fixed alkalis."
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 9989226, Solubility",
+      "text": "Difficult solubility in mineral acids and strong alkali",
+      "origin": "hawley"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 332",
+          "text": "require very long continued boiling with the HC1 to effect solution"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "dissolves",
+      "words": {
+        "en": "The powder dissolves only very slowly",
+        "vi": "Bột tan rất chậm"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 813",
+          "text": "after being strongly heated it resembles natural alumina in being very slowly affected by them."
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 637",
+          "text": "it then becomes almost insoluble in acids"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.2", "9701: 9.2"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "It depends on how the oxide was made. After gentle heating it dissolves easily, after strong heating hardly at all."
+    }
+  ],
+  "reviewedBy": []
+}

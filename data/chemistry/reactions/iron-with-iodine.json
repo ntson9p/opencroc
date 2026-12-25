@@ -1,0 +1,42 @@
+{
+  "id": "iron-with-iodine",
+  "equation": "Fe(s) + I2(aq) = Fe+2(aq) + 2 I-(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 664",
+      "text": "rubbing together iodine and iron filings under water. The soluble ferrous iodide",
+      "note": "The words after: \"thus formed\"."
+    },
+    {
+      "source": "ostwald-1914",
+      "place": "p. 479",
+      "text": "iodide of iron by means of water and iron",
+      "note": "Made from iodine."
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "the brown colour of iodine fades to yellow",
+        "vi": "màu nâu của iot nhạt dần thành màu vàng"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 274",
+          "text": "until the iodine has formed a yellow solution of ferrous iodide"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "p. 257",
+          "text": "sufficiently for the brown colour with which it passes into solution",
+          "note": "About iodine in water."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

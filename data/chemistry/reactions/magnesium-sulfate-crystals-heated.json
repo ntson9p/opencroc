@@ -1,0 +1,69 @@
+{
+  "id": "magnesium-sulfate-crystals-heated",
+  "equation": "MgSO4·7H2O(s) = MgSO4(s) + 7 H2O(g)",
+  "from": [
+    {
+      "source": "usp-1916",
+      "place": "p. 265",
+      "text": "the salt loses some of its water of crystallization and is converted into a white powder."
+    },
+    {
+      "source": "usp-1916",
+      "place": "p. 265",
+      "text": "and at a temperature somewhat above 200° C., it is rendered anhydrous."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 767",
+      "text": "The heptahydrate is efflorescent, and loses its water by stages"
+    },
+    {
+      "source": "hsdb",
+      "place": "PubChem CID 24083, Stability/Shelf Life",
+      "text": "AT 120 °C LOSES 6 H2O, RAPIDLY REABSORBING WATER WHEN EXPOSED TO MOIST AIR; LOSES THE LAST MOL OF WATER AT ABOUT 250 °C",
+      "origin": "merck-index"
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "detail": "200 to 250 °C",
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 265",
+          "text": "and at a temperature somewhat above 200° C., it is rendered anhydrous."
+        },
+        {
+          "source": "hsdb",
+          "place": "PubChem CID 24083, Stability/Shelf Life",
+          "text": "AT 120 °C LOSES 6 H2O, RAPIDLY REABSORBING WATER WHEN EXPOSED TO MOIST AIR; LOSES THE LAST MOL OF WATER AT ABOUT 250 °C",
+          "origin": "merck-index"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "The colourless crystals turn into a white powder",
+        "vi": "Tinh thể không màu chuyển thành bột màu trắng"
+      },
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "p. 265",
+          "text": "Magnesium Sulphate occurs as small, colorless, prismatic needles or rhombic prisms"
+        },
+        {
+          "source": "usp-1916",
+          "place": "p. 265",
+          "text": "the salt loses some of its water of crystallization and is converted into a white powder."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 2.3"],
+  "reviewedBy": []
+}

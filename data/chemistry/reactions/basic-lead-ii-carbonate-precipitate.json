@@ -1,0 +1,49 @@
+{
+  "id": "basic-lead-ii-carbonate-precipitate",
+  "equation": "3 Pb+2(aq) + 2 CO3-2(aq) + 2 OH-(aq) = Pb3(OH)2(CO3)2(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 833",
+      "text": "With normal sodium carbonate, a basic carbonate Pb3(OH)2(CO3)2 is deposited"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 664",
+      "text": "a basic carbonate is precipitated if normal alkaline carbonate is used"
+    }
+  ],
+  "needs": [],
+  "sees": [
+    {
+      "what": "precipitate",
+      "words": {
+        "en": "white precipitate",
+        "vi": "kết tủa trắng"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 833",
+          "text": "This basic salt is identical with white lead"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["0620: 7.3"],
+  "missing": [
+    {
+      "what": "where the hydroxide ions come from",
+      "why": "A solution of a carbonate is alkaline, because some carbonate ions take H+ from water."
+    },
+    {
+      "what": "hydrogencarbonates",
+      "why": "With a hydrogencarbonate, the normal carbonate forms instead (smith-1922, p. 771 and p. 833, and mellor-1918, p. 664)."
+    },
+    {
+      "what": "fixed composition",
+      "why": "The basic carbonate has no fixed composition. It changes with temperature and concentration, so the equation shows one example."
+    }
+  ],
+  "reviewedBy": []
+}

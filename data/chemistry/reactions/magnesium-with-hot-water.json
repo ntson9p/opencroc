@@ -1,0 +1,70 @@
+{
+  "id": "magnesium-with-hot-water",
+  "equation": "Mg(s) + 2 H2O(l) = Mg(OH)2(s) + H2(g)",
+  "from": [
+    {
+      "source": "ostwald-1914",
+      "place": "p. 561",
+      "text": "it is scarcely attacked by cold water, but in boiling water it slowly evolves hydrogen."
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 765",
+      "text": "It displaces hydrogen slowly from boiling water, and does so rapidly if some ammonium chloride is added to interact with the layer of the hydroxide",
+      "note": "So the other product is magnesium hydroxide."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 338",
+      "text": "Magnesium very slowly decomposes boiling water."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 127",
+          "text": "on heating, however, till the water boils, a gas is slowly evolved",
+          "note": "About magnesium powder in water."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 765",
+          "text": "It displaces hydrogen slowly from boiling water"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "bubbles",
+      "words": {
+        "en": "a few small bubbles of a colourless gas, slowly",
+        "vi": "sủi ít bọt khí không màu, chậm"
+      },
+      "from": [
+        {
+          "source": "ostwald-1914",
+          "place": "p. 127",
+          "text": "on heating, however, till the water boils, a gas is slowly evolved",
+          "note": "About magnesium powder in water."
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 765",
+          "text": "It displaces hydrogen slowly from boiling water"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 9.2", "9701: 10.1"],
+  "missing": [
+    {
+      "what": "speed",
+      "why": "The sources say \"slowly\" and \"very slowly\", but give no time."
+    }
+  ],
+  "reviewedBy": []
+}

@@ -1,0 +1,49 @@
+{
+  "id": "aluminium-with-chlorine",
+  "equation": "2 Al(s) + 3 Cl2(g) = 2 AlCl3(s)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 811",
+      "text": "It is made by passing dry chlorine over aluminium.",
+      "note": "\"It\": aluminium chloride without water."
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 633",
+      "text": "Aluminium, when heated with the halogens and with nitrogen, forms",
+      "note": "Continued on page 634: \"halides and nitride respectively\"."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 633",
+          "text": "Aluminium, when heated with the halogens and with nitrogen, forms"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "residue",
+      "words": {
+        "en": "a white solid that collects on cold surfaces",
+        "vi": "chất rắn màu trắng đọng lại ở chỗ lạnh"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 811",
+          "text": "and sublimes, as a white crystalline solid, without melting.",
+          "note": "About aluminium chloride."
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 9.2"],
+  "reviewedBy": []
+}

@@ -1,0 +1,73 @@
+{
+  "id": "cobalt-ii-with-chloride",
+  "equation": "Co+2(aq) + 4 Cl-(aq) = CoCl4-2(aq)",
+  "from": [
+    {
+      "source": "smith-1922",
+      "place": "p. 900",
+      "text": "The blue color assumed by a strong solution of cobaltous chloride, when it is warmed, or when hydrochloric acid is added to it"
+    },
+    {
+      "source": "mellor-1918",
+      "place": "p. 469",
+      "text": "If concentrated hydrochloric acid be added, the solution becomes blue"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 900",
+      "text": "due to the formation of the complex anion of the salt Co"
+    },
+    {
+      "source": "hsdb",
+      "origin": "merck-index",
+      "place": "PubChem CID 3032536, Other Experimental Properties",
+      "text": "the aqueous solution is pink to red, but turns blue when heated or when HCl or H2SO4 is added"
+    }
+  ],
+  "needs": [
+    {
+      "what": "concentrated",
+      "detail": "chloride, such as concentrated hydrochloric acid",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 469",
+          "text": "If concentrated hydrochloric acid be added, the solution becomes blue"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "colour",
+      "words": {
+        "en": "pink solution turns blue",
+        "vi": "dung dịch chuyển từ hồng sang xanh lam"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 469",
+          "text": "Since cobaltous chloride gives a pink colour in dilute solutions"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "p. 469",
+          "text": "If concentrated hydrochloric acid be added, the solution becomes blue"
+        }
+      ]
+    }
+  ],
+  "syllabus": ["9701: 28.2"],
+  "missing": [
+    {
+      "what": "heat",
+      "why": "A strong solution also turns blue when it is warmed, and pink again when it cools (mellor-1918, p. 469)."
+    },
+    {
+      "what": "agreement of the sources",
+      "why": "The books still discuss two explanations for the blue colour. Today it is the ion CoCl4-2 (equilibria, cobalt-chloride-4)."
+    }
+  ],
+  "reviewedBy": []
+}

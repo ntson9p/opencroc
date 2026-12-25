@@ -1,0 +1,65 @@
+{
+  "id": "iron-with-chlorine",
+  "equation": "2 Fe(s) + 3 Cl2(g) = 2 FeCl3(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 253",
+      "text": "the iron and chlorine will react with brilliant sparks. The ferric chloride which is formed can be sublimed"
+    },
+    {
+      "source": "smith-1922",
+      "place": "p. 895",
+      "text": "When chlorine is passed over heated iron, anhydrous ferric chloride sublimes in dark green scales, which are red by transmitted light."
+    }
+  ],
+  "needs": [
+    {
+      "what": "heat",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 253",
+          "text": "gently warm the tube with a flame"
+        },
+        {
+          "source": "smith-1922",
+          "place": "p. 895",
+          "text": "When chlorine is passed over heated iron, anhydrous ferric chloride sublimes"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "flame",
+      "words": {
+        "en": "glows with bright sparks",
+        "vi": "nóng sáng và toé tia lửa"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 253",
+          "text": "the iron and chlorine will react with brilliant sparks."
+        }
+      ]
+    },
+    {
+      "what": "residue",
+      "words": {
+        "en": "dark crystals that collect on cold surfaces",
+        "vi": "tinh thể sẫm màu đọng lại ở chỗ lạnh"
+      },
+      "from": [
+        {
+          "source": "smith-1922",
+          "place": "p. 895",
+          "text": "When chlorine is passed over heated iron, anhydrous ferric chloride sublimes in dark green scales, which are red by transmitted light."
+        }
+      ]
+    }
+  ],
+  "syllabus": [],
+  "reviewedBy": []
+}

@@ -1,0 +1,57 @@
+{
+  "id": "calcium-oxide-with-carbon-dioxide",
+  "equation": "CaO(s) + CO2(g) = CaCO3(s)",
+  "from": [
+    {
+      "source": "mellor-1918",
+      "place": "p. 330",
+      "text": "If a current of carbon dioxide be passed over calcium oxide, calcium carbonate, symbolized CaCQ3, is formed"
+    },
+    {
+      "source": "prescott-johnson-1904",
+      "place": "p. 212",
+      "text": "it absorbs C02 from the air becoming CaCO."
+    }
+  ],
+  "needs": [
+    {
+      "what": "strong heat",
+      "detail": "From 350 °C if both are dry",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 212",
+          "text": "Dry CaO does not absorb dry CO2 or SO2 below 350"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "p. 260",
+          "text": "Dry carbon dioxide does not unite with dry calcium oxide at ordinary temperature"
+        }
+      ]
+    }
+  ],
+  "sees": [
+    {
+      "what": "warmer",
+      "words": {
+        "en": "gets hot",
+        "vi": "toả nhiệt"
+      },
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "p. 330",
+          "text": "A certain amount of heat is developed during this latter reaction."
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "change of the solid",
+      "why": "Both solids are white. No source describes a change that can be seen while it is hot."
+    }
+  ],
+  "reviewedBy": []
+}
