@@ -1,4 +1,4 @@
-import type { EngineScene } from "@lab/model";
+import type { EngineScene, LabError } from "@lab/model";
 import { EngineFailure } from "./errors.ts";
 import type { EngineLink } from "./protocol.ts";
 
@@ -18,7 +18,8 @@ export interface RunnerState {
   /** Values of `quantities`, in the same order. */
   readonly quantities: readonly string[];
   readonly values: Float64Array;
-  readonly error: EngineFailure | undefined;
+  /** Why nothing can run now. */
+  readonly error: EngineFailure | LabError | undefined;
 }
 
 /**
@@ -82,7 +83,7 @@ export class Runner {
   }
 
   /** Reports a problem found before the engine was asked. */
-  fail(error: EngineFailure): void {
+  fail(error: LabError): void {
     this.#scene += 1;
     this.#update({ running: false, quantities: [], values: new Float64Array(), error });
   }

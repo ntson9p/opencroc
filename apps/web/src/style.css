@@ -1,0 +1,540 @@
+/* Canvases read --ink, --soft, --paper and --accent too. See theme.ts. */
+:root {
+  color-scheme: light;
+  --ink: #1f2a2e;
+  --soft: #57656a;
+  --paper: #ffffff;
+  --accent: #0b6b61;
+  --on-accent: #ffffff;
+  --surface: #fbfaf6;
+  --bench: #eef1ea;
+  --grid: #c3ccc0;
+  --line: #d8d9d0;
+  --warn-ink: #7a2e0b;
+  --warn: #fdeadd;
+  font-family: system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font-size: 100%;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ink: #e8ede9;
+    --soft: #9dabab;
+    --paper: #26302f;
+    --accent: #5fd0bf;
+    --on-accent: #0c2521;
+    --surface: #1a2121;
+    --bench: #141a1a;
+    --grid: #35403e;
+    --line: #323c3b;
+    --warn-ink: #ffd2b8;
+    --warn: #4a2513;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --ink: CanvasText;
+    --soft: GrayText;
+    --paper: Canvas;
+    --accent: Highlight;
+    --on-accent: HighlightText;
+    --surface: Canvas;
+    --bench: Canvas;
+    --grid: GrayText;
+    --line: CanvasText;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.app {
+  display: grid;
+  grid-template: auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  height: 100vh;
+}
+
+/* ---- Controls ---- */
+
+.button,
+.tab,
+select,
+input {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.25rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled),
+.tab:hover {
+  background: var(--bench);
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.button.main {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.button.main:hover:not(:disabled) {
+  background: var(--accent);
+  filter: brightness(1.1);
+}
+
+select,
+input {
+  border-color: var(--line);
+  background: var(--paper);
+}
+
+.icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Unlike vh, dvh leaves room for the address bar of phones. */
+@supports (height: 100dvh) {
+  .app {
+    height: 100dvh;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.row.end {
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* ---- Top ---- */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.4rem 0.9rem;
+  border-block-end: 1px solid var(--line);
+}
+
+h1 {
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
+.title {
+  flex: 0 1 20rem;
+  min-width: 8rem;
+  border-color: transparent;
+  background: none;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.title:hover {
+  border-color: var(--line);
+}
+
+.unsaved {
+  margin-inline-start: -0.75rem;
+  color: var(--accent);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.language {
+  margin-inline-start: auto;
+  max-width: 17rem;
+}
+
+.toolbar {
+  grid-row: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.9rem;
+}
+
+.gap {
+  width: 0.75rem;
+}
+
+/* "Run" and "Pause" take the same space, so nothing jumps. */
+.toolbar .main {
+  min-width: 6.75rem;
+}
+
+.speed {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-inline: 0.75rem;
+}
+
+.clock {
+  font-variant-numeric: tabular-nums;
+}
+
+.behind {
+  margin-inline-start: 0.75rem;
+  color: var(--warn-ink);
+}
+
+.problem {
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--warn);
+  color: var(--warn-ink);
+}
+
+.problem p {
+  padding: 0.6rem 0.9rem;
+}
+
+/* ---- Middle ---- */
+
+main {
+  position: relative;
+  grid-row: 4;
+  display: grid;
+  grid-template: minmax(0, 1fr) / 12rem minmax(0, 1fr) 17rem;
+  min-height: 0;
+  border-block: 1px solid var(--line);
+}
+
+h2 {
+  font-size: 0.95rem;
+}
+
+h3 {
+  margin-block-start: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.library,
+.side {
+  padding: 0.9rem;
+  overflow-y: auto;
+  background: var(--surface);
+}
+
+.library ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  gap: 0.5rem;
+  margin-block-start: 0.6rem;
+}
+
+.library-part {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  font-size: 0.85rem;
+  cursor: grab;
+  touch-action: none;
+}
+
+.library-part:hover {
+  border-color: var(--accent);
+}
+
+.library-part canvas {
+  width: 3rem;
+  height: 3rem;
+}
+
+.bench {
+  position: relative;
+  overflow: hidden;
+}
+
+.bench > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, var(--grid) 1.2px, transparent 1.6px) var(--bench);
+  touch-action: none;
+}
+
+.hint {
+  position: absolute;
+  inset: auto 0 30%;
+  padding-inline: 1rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.zoom {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline-end: 0.75rem;
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.properties {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.part-name span {
+  color: var(--soft);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.2rem;
+}
+
+.with-unit {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.with-unit input {
+  flex: 1;
+  min-width: 0;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--warn-ink);
+}
+
+.field-problem {
+  color: var(--warn-ink);
+  font-size: 0.875rem;
+}
+
+dl {
+  display: grid;
+  gap: 0.25rem;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+}
+
+dd {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Bottom ---- */
+
+.scenes {
+  grid-row: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.9rem;
+  overflow-x: auto;
+}
+
+.tab {
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab[aria-current="true"] {
+  border-color: var(--line);
+  background: var(--paper);
+  font-weight: 600;
+}
+
+/* ---- Windows ---- */
+
+dialog {
+  width: min(32rem, calc(100vw - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: rgb(10 20 20 / 45%);
+}
+
+dialog h2 {
+  font-size: 1.15rem;
+}
+
+dialog p {
+  margin-block: 0.6rem;
+}
+
+dialog input {
+  width: 100%;
+  margin-block: 0.4rem 0.2rem;
+}
+
+/* ---- Narrow screens: the sides become drawers ---- */
+
+.drawer-buttons {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .drawer-buttons {
+    display: flex;
+    gap: 0.25rem;
+    margin-inline-start: auto;
+  }
+
+  .drawer-buttons .button {
+    border-color: var(--line);
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .library,
+  .side {
+    position: absolute;
+    inset-block: 0;
+    z-index: 1;
+    width: min(18rem, 85vw);
+    visibility: hidden;
+  }
+
+  .library {
+    inset-inline-start: 0;
+    border-inline-end: 1px solid var(--line);
+  }
+
+  .side {
+    inset-inline-end: 0;
+    border-inline-start: 1px solid var(--line);
+  }
+
+  [data-drawer="library"] .library,
+  [data-drawer="properties"] .side {
+    visibility: visible;
+  }
+
+  header .button span {
+    display: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .title {
+    flex: 1;
+  }
+
+  .language {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .gap,
+  .speed span {
+    display: none;
+  }
+
+  .speed {
+    margin-inline: 0;
+  }
+
+  .toolbar .main {
+    min-width: 6rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .button,
+  .tab,
+  select,
+  input {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -233,7 +233,7 @@ describe("preparing a scene for an engine", () => {
       value: 2,
     }).lab;
     const input = toEngineScene(lab, scene(lab), standardParts);
-    expect(input.parts[0]?.props).toEqual({ amplitude: 0.02, frequency: 2 });
+    expect(input.parts[0]?.props).toEqual({ amplitude: 0.01, frequency: 2 });
   });
 
   test("a scene with an unknown part cannot run", () => {

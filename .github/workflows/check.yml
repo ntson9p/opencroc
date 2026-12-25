@@ -1,0 +1,74 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  engines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: npm run test:rust
+
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+        env:
+          # Only pull requests have a starting point to compare with.
+          BASE: ${{ github.event.pull_request.base.sha }}
+      - run: npm test
+
+  browsers:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { browsers: "chromium,phone", install: chromium, os: ubuntu-latest }
+          - { browsers: firefox, install: firefox, os: ubuntu-latest }
+          # Safari's engine on a real Mac, which also tests ARM processors.
+          - { browsers: webkit, install: webkit, os: macos-latest }
+    name: browsers (${{ matrix.browsers }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps ${{ matrix.install }}
+      - run: npm run test:browser
+        env:
+          BROWSERS: ${{ matrix.browsers }}
+      - run: npm run test:speed
+        if: matrix.install == 'chromium'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: report-${{ matrix.install }}
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7

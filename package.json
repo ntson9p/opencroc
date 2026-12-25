@@ -13,8 +13,8 @@
     "build:wasm": "node tools/build-wasm.ts",
     "build:schema": "node tools/build-schema.ts && biome format --write packages/model/schema",
     "build:web": "npm run build -w @lab/web",
-    "check": "npm run check:types && npm run check:style && npm run check:repo",
-    "check:types": "tsc -b",
+    "check": "node tools/run-all.ts 'npm run check:types' 'npm run check:style' 'npm run check:repo' 'npm run check:size'",
+    "check:types": "node tools/run-all.ts 'tsc -p packages/model' 'tsc -p packages/model/test' 'tsc -p packages/engine-client' 'tsc -p packages/engine-client/test' 'tsc -p packages/render' 'tsc -p apps/web' 'tsc -p tests'",
     "check:style": "biome ci .",
     "check:repo": "node tools/check-repo.ts",
     "check:size": "node tools/check-size.ts",
@@ -34,6 +34,7 @@
     "@vitejs/plugin-react": "6.4.0",
     "ajv": "8.20.0",
     "fast-check": "5.0.1",
+    "playwright-core": "1.63.0",
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vitest": "5.1.2"

@@ -13,7 +13,7 @@
       "unit": "m",
       "min": 0,
       "max": 0.1,
-      "default": 0.02
+      "default": 0.01
     },
     "frequency": {
       "kind": "number",
