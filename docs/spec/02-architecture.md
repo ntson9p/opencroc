@@ -1,0 +1,146 @@
+# 02 · Architecture
+
+## Overview
+
+```
+ Browser tab                                        AI agent
+┌───────────────────────────────┐                ┌──────────────┐
+│ App (TypeScript, React)       │                │ MCP server   │
+│  workbench · graphs · lessons │                │ (TypeScript, │
+│              │                │                │  Node.js)    │
+│   Lab model + commands  ◄─────┼── same code ───┼──►           │
+│              │ messages       │                │              │
+│ ┌────────────▼─────────────┐  │                │              │
+│ │ Web Worker               │  │                │              │
+│ │  engines (Rust → WASM) ◄─┼──┼── same file ───┼──►           │
+│ └──────────────────────────┘  │                └──────────────┘
+│ Browser storage · offline copy│
+└───────────────────────────────┘
+        ▲ static files only
+```
+
+The server only hands out files. No lab data leaves the device unless the user shares it.
+
+## Languages
+
+| Layer | Choice | Reason |
+|---|---|---|
+| Engines | Rust → WebAssembly | One source for web and MCP, repeatable numbers, strict compiler. Speed alone is not the reason (see below) |
+| App, lab model, MCP server | TypeScript (strict) | Best browser, accessibility and text-input support |
+| Interface | React + Vite | Widely known by contributors and AI agents |
+| Data and lessons | JSON and Markdown, checked by schemas | Readable, easy to review |
+
+Measured on one cloud machine, Rust compared with JavaScript for the same calculation:
+
+| Test | Speed-up |
+|---|---|
+| Circuit, 10 nodes | 1.0× |
+| Circuit, 30 nodes | 1.4× |
+| Circuit, 100 nodes | 1.5× |
+| Waves, 512 × 512 grid | 1.2×; 5.3× with SIMD |
+
+## Repository layout
+
+| Folder | Contents | Licence |
+|---|---|---|
+| `crates/num` | Repeatable maths, sparse solver, units | Apache-2.0 |
+| `crates/circuit`, `optics`, `mechanics`, `waves`, `chemistry` | One engine each | Apache-2.0 |
+| `crates/wasm` | The only crate that talks to JavaScript | Apache-2.0 |
+| `packages/model` | Lab file schema, commands, undo, validation | Apache-2.0 |
+| `packages/engine-client` | Starts engines, passes messages | Apache-2.0 |
+| `packages/mcp-server` | MCP tools | Apache-2.0 |
+| `packages/render` | Draws parts and scenes | AGPL-3.0 |
+| `apps/web` | The application | AGPL-3.0 |
+| `data/` | Part definitions, chemistry data with sources | Apache-2.0 |
+| `lessons/` | Example labs and activities | CC BY-SA 4.0 |
+| `i18n/` | Translations | AGPL-3.0 |
+| `tests/reference/` | Trusted values and how each was obtained | Apache-2.0 |
+
+Apache folders must never import from AGPL folders. An automated check enforces this.
+
+## Engine interface
+
+Every engine offers the same six operations:
+
+| Operation | Purpose |
+|---|---|
+| `load(scene)` | Build the internal model; return errors and warnings |
+| `apply(change)` | Change a value or part while running |
+| `advance(seconds)` | Move simulated time forward |
+| `read(quantities)` | Return values for display and graphs |
+| `snapshot()` / `restore()` | Save and reload the exact state |
+| `explain(quantity)` | Return grade, tolerance, method and sources |
+
+Rules:
+
+1. An engine never reads the clock, the network or the browser.
+2. An engine chooses its own internal step size. Callers only ask for a length of time.
+3. If an engine cannot answer, it returns a named error. It never returns a guess, zero or `NaN`.
+4. All values cross the boundary in SI units.
+5. One message per frame crosses the JavaScript–Rust boundary, not one per part.
+
+Some experiments need two engines, such as a motor lifting a load. A **link** passes agreed quantities between engines at fixed times. Each link is specified in the subject document that owns it. R1 has none.
+
+## Repeatable results
+
+The same lab and the same actions must give the same numbers on every device. This makes shared labs, tests and MCP results trustworthy.
+
+- 64-bit numbers in every engine except the wave grid (32-bit).
+- Functions such as sine and exponential come from our Rust code, not the browser's, because browsers may differ.
+- No multithreading inside an engine and no "relaxed" SIMD.
+- Random numbers use a seed saved in the lab file.
+- User actions are applied at recorded simulation times.
+
+## Time
+
+- The app asks for enough simulated time to fill the next frame, multiplied by the chosen speed.
+- If the device is too slow, **simulated time slows down and the app shows it** ("running at 0.4×"). Accuracy never drops silently.
+
+## Drawing
+
+- Part artwork is stored as SVG and drawn on a Canvas 2D surface.
+- Wave fields use WebGL2, with a Canvas fallback.
+- A hidden, structured copy of the scene is kept for screen readers and keyboard use.
+- M0 must prove that 200 moving parts draw at 60 frames per second on the reference laptop. If they do not, the drawing layer moves to WebGL behind the same interface.
+
+## Supported browsers
+
+| Browser | Oldest version | Note |
+|---|---|---|
+| Chrome, Edge | 109 | Last Chrome version for Windows 7 and 8.1 |
+| Firefox | 115 ESR | |
+| Safari (Mac, iPad, iPhone) | 16.4 | First Safari version with WebAssembly SIMD |
+
+`SharedArrayBuffer` must not be required: it needs special server headers that some free hosts and school platforms cannot set.
+
+## Performance budgets
+
+Reference laptop: 2-core Intel Celeron N4020 class, 4 GB memory, 1366 × 768 screen.
+
+| Measure | Budget |
+|---|---|
+| First download (app + circuits), compressed | ≤ 1.5 MB |
+| Each further lab, loaded when opened | ≤ 0.8 MB |
+| Ready to use on a 10 Mbit/s connection | ≤ 5 s first time, ≤ 2 s later |
+| Drag and wiring response | ≤ 50 ms |
+| Frame rate, 100 parts | ≥ 30 per second; 60 on a typical laptop |
+| Memory | ≤ 300 MB |
+| 50-node circuit on 50 Hz mains | Real time, using ≤ 50% of one core |
+
+The last line needs a **sparse** solver. Our dense prototype took 10.6 µs per step at 30 nodes and 98 µs at 100 nodes on a fast machine. At 10,000 steps per second, 100 nodes would already use a whole core there, and a cheap laptop is several times slower.
+
+Automated tests run budgets with slowed-down browser settings. A release also needs one manual run on a real low-end device.
+
+## Storage and offline use
+
+- Labs save automatically in the browser (IndexedDB). Users can save and open files at any time.
+- A service worker keeps the app and every opened lab available offline. Updates install on the next start, never during use.
+- The app warns that clearing browser data deletes saved labs, and offers a "download all" button.
+
+## Security and privacy
+
+- No accounts, cookies, analytics, ads or third-party requests.
+- A strict content security policy blocks unknown scripts and connections.
+- Lab files are untrusted input: check the schema, limit sizes, escape text, and accept only PNG, JPEG and WebP images. SVG import is not allowed.
+- Lab files contain no executable code.
+- Each release publishes its dependency list and licences.
