@@ -359,6 +359,7 @@ test("WB-63: a window for showing keeps the graphs of the lab", async ({ page })
   await page.getByRole("button", { name: "Run", exact: true }).click();
   const panel = page.getByRole("region", { name: "Graphs and tables" });
   await expect(panel.locator(".plot")).toBeVisible();
+  await expect(page.locator(".clock")).toHaveText(/[1-9]/);
   // It could not be opened again.
   await expect(panel.getByRole("button", { name: /^Close/ })).toHaveCount(0);
 });

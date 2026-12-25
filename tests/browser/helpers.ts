@@ -7,7 +7,9 @@ export const test = base.extend<{ clean: undefined; expectTrouble: boolean }>({
   /** For the few tests that cause messages on the console on purpose. */
   expectTrouble: [false, { option: true }],
   clean: [
-    async ({ context, baseURL, expectTrouble }, use) => {
+    // This needs `page` so that it ends before the page is closed. What was still loading then
+    // is cancelled, and Safari calls that an error.
+    async ({ context, page: _page, baseURL, expectTrouble }, use) => {
       const problems: string[] = [];
       context.on("request", (request) => {
         const url = new URL(request.url());
