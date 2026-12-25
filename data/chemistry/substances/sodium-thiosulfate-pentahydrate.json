@@ -4,15 +4,8 @@
     "iupac": "sodium thiosulfate pentahydrate",
     "en": "Sodium thiosulfate pentahydrate",
     "vi": "Natri thiosunfat ngậm 5 nước",
-    "alsoEn": [
-      "sodium thiosulphate",
-      "hypo"
-    ],
-    "alsoVi": [
-      "hypo",
-      "Natri thiosunfat",
-      "Natri thiosunfat pentahiđrat"
-    ]
+    "alsoEn": ["sodium thiosulphate", "hypo"],
+    "alsoVi": ["Natri thiosunfat", "Natri thiosunfat pentahiđrat"]
   },
   "formula": "Na2S2O3·5H2O",
   "cas": "10102-17-7",
@@ -116,34 +109,13 @@
           "unit": "mol/kg water",
           "counts": "dry",
           "points": [
-            [
-              0,
-              3.2
-            ],
-            [
-              10,
-              3.77
-            ],
-            [
-              20,
-              4.43
-            ],
-            [
-              30,
-              5.24
-            ],
-            [
-              40,
-              6.5
-            ],
-            [
-              45,
-              7.7
-            ],
-            [
-              48.2,
-              10.1
-            ]
+            [0, 3.2],
+            [10, 3.77],
+            [20, 4.43],
+            [30, 5.24],
+            [40, 6.5],
+            [45, 7.7],
+            [48.2, 10.1]
           ]
         },
         {
@@ -153,32 +125,7 @@
           "note": "read from the scan",
           "unit": "g/100 g water",
           "counts": "dry",
-          "points": [
-            [
-              0,
-              50.15
-            ],
-            [
-              10,
-              59.66
-            ],
-            [
-              20,
-              70.07
-            ],
-            [
-              25,
-              75.9
-            ],
-            [
-              35,
-              91.24
-            ],
-            [
-              45,
-              123.87
-            ]
-          ]
+          "points": [[0, 50.15], [10, 59.66], [20, 70.07], [25, 75.9], [35, 91.24], [45, 123.87]]
         },
         {
           "source": "icsc",
@@ -187,12 +134,7 @@
           "note": "It contradicts both tables, which have about 70. Probably a mistake on the card",
           "unit": "g/100 cm3 water",
           "counts": "dry",
-          "points": [
-            [
-              20,
-              20.9
-            ]
-          ]
+          "points": [[20, 20.9]]
         }
       ]
     },
@@ -206,24 +148,7 @@
           "note": "read from the scan",
           "unit": "mol/kg water",
           "counts": "dry",
-          "points": [
-            [
-              48.2,
-              10.1
-            ],
-            [
-              50,
-              10.39
-            ],
-            [
-              60,
-              12.14
-            ],
-            [
-              65,
-              13.45
-            ]
-          ]
+          "points": [[48.2, 10.1], [50, 10.39], [60, 12.14], [65, 13.45]]
         },
         {
           "source": "seidell-1919",
@@ -232,16 +157,7 @@
           "note": "read from the scan",
           "unit": "g/100 g water",
           "counts": "dry",
-          "points": [
-            [
-              50,
-              165.11
-            ],
-            [
-              60,
-              191.3
-            ]
-          ]
+          "points": [[50, 165.11], [60, 191.3]]
         }
       ]
     },
@@ -255,16 +171,7 @@
           "note": "read from the scan",
           "unit": "mol/kg water",
           "counts": "dry",
-          "points": [
-            [
-              70,
-              14.12
-            ],
-            [
-              80,
-              14.6
-            ]
-          ]
+          "points": [[70, 14.12], [80, 14.6]]
         }
       ]
     }

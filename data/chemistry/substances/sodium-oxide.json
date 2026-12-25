@@ -1,0 +1,150 @@
+{
+  "id": "sodium-oxide",
+  "names": {
+    "iupac": "sodium oxide",
+    "en": "Sodium oxide",
+    "vi": "Natri oxit",
+    "alsoEn": [],
+    "alsoVi": ["đinatri oxit"]
+  },
+  "formula": "Na2O",
+  "cas": "1313-59-3",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, disodium monoxide, volume",
+          "text": "25.88",
+          "value": 25.88,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 150, no. 2665, Na2O",
+          "text": "2.27",
+          "note": "read from the scan",
+          "value": 2.27,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 73971, Density",
+          "text": "2.3 g/cm³",
+          "value": 2.3,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 193, row 39",
+          "text": "2.27",
+          "note": "read from the scan",
+          "value": 2.27,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 206, disodium monoxide",
+          "text": "Melting T 1193 K",
+          "note": "Other sources say that it does not melt but sublimes or decomposes",
+          "value": 1193,
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "property": "sublimation",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 73971, Melting Point",
+          "text": "1275 °C (sublimes)",
+          "value": 1275,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 73971, Decomposition",
+          "text": ">400 °C. This produces sodium peroxide and sodium",
+          "value": 400,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, disodium monoxide",
+          "text": "-414.8",
+          "value": -414.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 23, table 99, Na2O",
+          "text": "-99.00",
+          "note": "read from the scan",
+          "value": -99,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Na2O, line 13991",
+          "text": "Enthalpy of formation: -99.14 kcal/mol",
+          "value": -99.14,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 73971, Physical Description",
+          "text": "WHITE LUMPS OR POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 192, row 39",
+          "text": "gray",
+          "note": "read from the scan",
+          "colour": "grey"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "It reacts with water to sodium hydroxide (ICSC in PubChem CID 73971 says \"reaction\"). The solubility belongs to the record sodium-hydroxide."
+    }
+  ],
+  "reviewedBy": []
+}

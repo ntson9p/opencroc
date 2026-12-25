@@ -4,13 +4,8 @@
     "iupac": "zinc carbonate",
     "en": "Zinc carbonate",
     "vi": "Kẽm cacbonat",
-    "alsoEn": [
-      "smithsonite",
-      "calamine (mineral)"
-    ],
-    "alsoVi": [
-      "quặng smithsonit"
-    ]
+    "alsoEn": ["smithsonite", "calamine (mineral)"],
+    "alsoVi": ["quặng smithsonit"]
   },
   "formula": "ZnCO3",
   "cas": "3486-35-9",
@@ -118,12 +113,7 @@
           "note": "read from the scan. Ageno and Valla",
           "unit": "g/L solution",
           "counts": "dry",
-          "points": [
-            [
-              25,
-              0.206
-            ]
-          ]
+          "points": [[25, 0.206]]
         },
         {
           "source": "hsdb",
@@ -133,12 +123,7 @@
           "note": "Twenty times less than the value of Seidell 1919. The source does not say how it was measured",
           "unit": "g/100 g water",
           "counts": "dry",
-          "points": [
-            [
-              15,
-              0.001
-            ]
-          ]
+          "points": [[15, 0.001]]
         }
       ]
     }

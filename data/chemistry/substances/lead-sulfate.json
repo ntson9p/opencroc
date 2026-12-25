@@ -1,0 +1,237 @@
+{
+  "id": "lead-sulfate",
+  "names": {
+    "iupac": "lead(II) sulfate",
+    "en": "Lead(II) sulfate",
+    "vi": "Chì(II) sunfat",
+    "alsoEn": ["anglesite"],
+    "alsoVi": ["chì sunfat"]
+  },
+  "formula": "PbSO4",
+  "cas": "7446-14-2",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, anglesite, volume",
+          "text": "47.95",
+          "value": 47.95,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 115, no. 553, PbSO4",
+          "text": "6.2",
+          "note": "read from the scan",
+          "value": 6.2,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24008, Density",
+          "text": "6.2 at 68 °F",
+          "note": "At 20 °C",
+          "value": 6.2,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24008, Density",
+          "text": "6.2 g/cu cm",
+          "value": 6.2,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 151, row 34",
+          "text": "6.23",
+          "note": "read from the scan",
+          "value": 6.23,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 654, table 27-2, PbSO4",
+          "text": "1087",
+          "note": "read from the scan",
+          "value": 1087,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 115, no. 553, PbSO4",
+          "text": "1170",
+          "note": "read from the scan",
+          "value": 1170,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24008, Melting Point",
+          "text": "2138 °F",
+          "value": 2138,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24008, Melting Point",
+          "text": "1170 °C",
+          "note": "The CRC Handbook of 1926 says above 1100 °C",
+          "value": 1170,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, anglesite",
+          "text": "-920.0",
+          "value": -920,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 190, table 27(4), PbSO4",
+          "text": "-219.87",
+          "note": "read from the scan",
+          "value": -219.87,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "origin": "nbs",
+          "place": "PHASES, Anglesite, line 10098",
+          "text": "Enthalpy of formation: -219.87 kcal/mol",
+          "note": "The same number as in the NBS tables",
+          "value": -219.87,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "PbSO4",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 363, lead sulfate",
+          "text": "25: 0.045",
+          "note": "read from the scan. Mitchell 1926 (PubChem CID 24008) has a little less, 32 mg/L at 15 °C",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [
+            [0, 0.028],
+            [5, 0.031],
+            [10, 0.035],
+            [15, 0.038],
+            [18, 0.04],
+            [20, 0.041],
+            [25, 0.045],
+            [30, 0.049],
+            [35, 0.052],
+            [40, 0.056]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24008, Solubility",
+          "text": "In water, 0.0404 g/100 mL at 25 °C",
+          "note": "Almost ten times more than all others. Probably a misprint for 0.00404",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[25, 0.0404]]
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 151, row 34",
+          "text": "0.0042 at 20",
+          "note": "read from the scan. Per 100 parts of water",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[20, 0.0042]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 34",
+          "text": "lead sulphate. PbS04 , white",
+          "note": "Precipitate",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24008, Color/Form",
+          "text": "White, heavy crystal powder",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24008, Color/Form",
+          "text": "White monoclinic or rhombic crystals",
+          "colour": "white"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 150, row 34",
+          "text": "rhombic wh.",
+          "note": "read from the scan",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07", "GHS08", "GHS09"],
+      "statements": ["H360Df", "H332", "H302", "H373", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 082-001-00-6",
+          "text": "lead compounds with the",
+          "note": "Group entry for lead compounds. Limits for mixtures: H373 from 0.5%, H361f from 2.5%"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "boiling",
+      "why": "No number in NBS Circular 500, ICT 1 and USGS 2131. PubChem CID 24008 only says that heat decomposes it (Sax), without a temperature."
+    }
+  ],
+  "reviewedBy": []
+}

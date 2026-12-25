@@ -4,14 +4,8 @@
     "iupac": "calcium oxide",
     "en": "Calcium oxide",
     "vi": "Canxi oxit",
-    "alsoEn": [
-      "quicklime",
-      "burnt lime",
-      "lime"
-    ],
-    "alsoVi": [
-      "vôi sống"
-    ]
+    "alsoEn": ["quicklime", "burnt lime", "lime"],
+    "alsoVi": ["vôi sống"]
   },
   "formula": "CaO",
   "cas": "1305-78-8",

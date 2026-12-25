@@ -4,14 +4,8 @@
     "iupac": "manganese(IV) oxide",
     "en": "Manganese(IV) oxide",
     "vi": "Mangan đioxit",
-    "alsoEn": [
-      "manganese dioxide",
-      "pyrolusite"
-    ],
-    "alsoVi": [
-      "Mangan(IV) oxit",
-      "quặng piroluzit"
-    ]
+    "alsoEn": ["manganese dioxide", "pyrolusite"],
+    "alsoVi": ["Mangan(IV) oxit", "quặng piroluzit"]
   },
   "formula": "MnO2",
   "cas": "1313-13-9",
@@ -140,13 +134,8 @@
   "hazards": [
     {
       "applies": "solid",
-      "pictograms": [
-        "GHS07"
-      ],
-      "statements": [
-        "H332",
-        "H302"
-      ],
+      "pictograms": ["GHS07"],
+      "statements": ["H332", "H302"],
       "from": [
         {
           "source": "clp",

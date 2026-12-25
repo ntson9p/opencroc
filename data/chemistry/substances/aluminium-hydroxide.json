@@ -1,0 +1,139 @@
+{
+  "id": "aluminium-hydroxide",
+  "names": {
+    "iupac": "aluminium hydroxide",
+    "en": "Aluminium hydroxide",
+    "vi": "Nhôm hiđroxit",
+    "alsoEn": ["gibbsite", "aluminum hydroxide"],
+    "alsoVi": []
+  },
+  "formula": "Al(OH)3",
+  "cas": "21645-51-2",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, gibbsite, volume",
+          "text": "31.96",
+          "value": 31.96,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 136, no. 1860, Al(OH)3, gibbsite",
+          "text": "2.423",
+          "note": "read from the scan",
+          "value": 2.423,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10176082, Density",
+          "text": "2.42 g/cm³",
+          "value": 2.42,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10176082, Density",
+          "text": "2.42 g/cu cm",
+          "value": 2.42,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10176082, Melting Point",
+          "text": "300 °C",
+          "note": "The card calls it a melting point",
+          "value": 300,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 136, no. 1860, Al(OH)3, gibbsite",
+          "text": "d. 200",
+          "note": "read from the scan",
+          "value": 200,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 10176082, Other Experimental Properties",
+          "text": "Begins to decompose at 230 °C",
+          "value": 230,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, gibbsite",
+          "text": "-1293.1",
+          "note": "For the crystals. NBS Technical Note 270-3 has -305 kcal/mol for the fresh precipitate",
+          "value": -1293.1,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Gibbsite, line 12586",
+          "text": "Enthalpy of formation: -309.065 kcal/mol",
+          "value": -309.065,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10176082, Physical Description",
+          "text": "ODOURLESS WHITE SOLID IN VARIOUS FORMS.",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10176082, Color/Form",
+          "text": "White, amorphous powder",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 10176082, Color/Form",
+          "text": "Usually obtained in white, bulky, amorphous powder",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Practically insoluble (PubChem CID 10176082). No measured value in ICT 4 and Seidell 1919. The log K is in the equilibrium aluminium-hydroxide-dissolving."
+    }
+  ],
+  "reviewedBy": []
+}

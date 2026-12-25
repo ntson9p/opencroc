@@ -1,0 +1,85 @@
+{
+  "id": "iron-iii-hydroxide",
+  "names": {
+    "iupac": "iron(III) hydroxide",
+    "en": "Iron(III) hydroxide",
+    "vi": "Sắt(III) hiđroxit",
+    "alsoEn": ["ferric hydroxide"],
+    "alsoVi": []
+  },
+  "formula": "Fe(OH)3",
+  "cas": "1309-33-7",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 75, table 41(2), Fe(OH)3, precipitated",
+          "text": "-196.7",
+          "note": "read from the scan",
+          "value": -196.7,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "origin": "nbs",
+          "place": "PHASES, Fe(OH)3, line 12354",
+          "text": "Enthalpy of formation: -823.013 kJ/mol",
+          "note": "The same number as in the NBS tables",
+          "value": -823.013,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 153",
+          "text": "reddish-brown insoluble in excess of the reagents",
+          "note": "Fresh precipitate",
+          "colour": "red-brown"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 497",
+          "text": "voluminous reddish-brown precipitate of ferric hydroxide",
+          "colour": "red-brown"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 138, row 39",
+          "text": "red-br.",
+          "note": "read from the scan",
+          "colour": "red-brown"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "density",
+      "why": "Only the CRC Handbook of 1926 has it: 3.4 to 3.9. A commercial handbook may not be the only source. Not in ICT 1 and USGS 2131."
+    },
+    {
+      "what": "decomposition",
+      "why": "Only the CRC Handbook of 1926 has it: the water is gone at 500 °C. A commercial handbook may not be the only source. Not in ICT 1 and NBS Circular 500."
+    },
+    {
+      "what": "solubility",
+      "why": "Practically insoluble. No measured value in ICT 4 and Seidell 1919. The log K is in the equilibrium iron-iii-hydroxide-dissolving."
+    }
+  ],
+  "reviewedBy": []
+}

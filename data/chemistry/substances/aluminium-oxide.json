@@ -4,15 +4,8 @@
     "iupac": "aluminium oxide",
     "en": "Aluminium oxide",
     "vi": "Nhôm oxit",
-    "alsoEn": [
-      "alumina",
-      "corundum",
-      "aluminum oxide"
-    ],
-    "alsoVi": [
-      "alumina",
-      "corundum"
-    ]
+    "alsoEn": ["alumina", "corundum", "aluminum oxide"],
+    "alsoVi": ["alumina", "corundum"]
   },
   "formula": "Al2O3",
   "cas": "1344-28-1",

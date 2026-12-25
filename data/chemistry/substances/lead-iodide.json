@@ -1,0 +1,265 @@
+{
+  "id": "lead-iodide",
+  "names": {
+    "iupac": "lead(II) iodide",
+    "en": "Lead(II) iodide",
+    "vi": "Chì(II) iotua",
+    "alsoEn": [],
+    "alsoVi": ["Chì(II) iođua", "chì iotua"]
+  },
+  "formula": "PbI2",
+  "cas": "10101-63-0",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 115, no. 548, PbI2",
+          "text": "6.16",
+          "note": "read from the scan",
+          "value": 6.16,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24931, Density",
+          "text": "6.16 at 68 °F",
+          "note": "At 20 °C",
+          "value": 6.16,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24931, Density",
+          "text": "6.16 g/cu cm",
+          "value": 6.16,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 151, row 12",
+          "text": "6.12",
+          "note": "read from the scan",
+          "value": 6.12,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 653, table 27-1, PbI2",
+          "text": "412",
+          "note": "read from the scan",
+          "value": 412,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 115, no. 548, PbI2",
+          "text": "402",
+          "note": "read from the scan",
+          "value": 402,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24931, Melting Point",
+          "text": "410 °C",
+          "value": 410,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 151, row 12",
+          "text": "358",
+          "note": "read from the scan. Much lower than in all newer sources",
+          "value": 358,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 653, table 27-1, PbI2",
+          "text": "872",
+          "note": "read from the scan",
+          "value": 872,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24931, Boiling Point",
+          "text": "872 °C (decomposes)",
+          "value": 872,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 190, table 27(4), PbI2",
+          "text": "-41.94",
+          "note": "read from the scan",
+          "value": -41.94,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, PbI2, line 14705",
+          "text": "Enthalpy of formation: -175.456 kJ/mol",
+          "value": -175.456,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "PbI2",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 358, lead iodide",
+          "text": "25: 0.0764",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 0.0442],
+            [15, 0.0613],
+            [25, 0.0764],
+            [35, 0.1042],
+            [45, 0.1453],
+            [55, 0.1755],
+            [65, 0.2183],
+            [80, 0.3023],
+            [95, 0.396],
+            [100, 0.436]
+          ]
+        },
+        {
+          "source": "ict-4",
+          "place": "page 220, PbI2",
+          "text": "M ± 3%, 20: 0.00139",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 0.00092],
+            [10, 0.0011],
+            [20, 0.00139],
+            [30, 0.0019],
+            [40, 0.00261],
+            [60, 0.00441],
+            [80, 0.0067],
+            [100, 0.00927]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24931, Solubility",
+          "text": "Water (g/100 cu cm) 0.076 at 20 °C",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[20, 0.076]]
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 151, row 12",
+          "text": "0.044 at 0, 0.436 at 100",
+          "note": "read from the scan. Per 100 parts of water",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 0.044]]
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 151, row 12",
+          "text": "0.044 at 0, 0.436 at 100",
+          "note": "read from the scan. Per 100 parts of water",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[100, 0.436]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 35",
+          "text": "bright yellow and crystalline",
+          "colour": "yellow"
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 24931, Color/Form",
+          "text": "Yellow hexagonal crystals",
+          "colour": "yellow"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24931, Color/Form",
+          "text": "Bright yellow powder",
+          "colour": "yellow"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 150, row 12",
+          "text": "hex. yel.",
+          "note": "read from the scan",
+          "colour": "yellow"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07", "GHS08", "GHS09"],
+      "statements": ["H360Df", "H332", "H302", "H373", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 082-001-00-6",
+          "text": "lead compounds with the",
+          "note": "Group entry for lead compounds. Limits for mixtures: H373 from 0.5%, H361f from 2.5%"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

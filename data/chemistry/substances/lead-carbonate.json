@@ -1,0 +1,181 @@
+{
+  "id": "lead-carbonate",
+  "names": {
+    "iupac": "lead(II) carbonate",
+    "en": "Lead(II) carbonate",
+    "vi": "Chì(II) cacbonat",
+    "alsoEn": ["cerussite"],
+    "alsoVi": ["chì cacbonat"]
+  },
+  "formula": "PbCO3",
+  "cas": "598-63-0",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, cerussite, volume",
+          "text": "40.59",
+          "value": 40.59,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 116, no. 617, PbCO3",
+          "text": "6.6",
+          "note": "read from the scan",
+          "value": 6.6,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 11727, Density",
+          "text": "6.6 g/cm³",
+          "value": 6.6,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 11727, Density",
+          "text": "6.582 g/cu cm",
+          "value": 6.582,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 11727, Decomposition",
+          "text": "315 °C",
+          "value": 315,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 116, no. 617, PbCO3",
+          "text": "d. 315",
+          "note": "read from the scan",
+          "value": 315,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-handbook",
+          "place": "PubChem CID 11727, Decomposition",
+          "text": "Lead carbonate decomposes at 315 °C.",
+          "note": "World Health Organization, Environmental Health Criteria 165",
+          "value": 315,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 11727, Melting Point",
+          "text": "315 °C, decomposes",
+          "value": 315,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, cerussite",
+          "text": "-699.2",
+          "value": -699.2,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 193, table 27(7), PbCO3",
+          "text": "-167.1",
+          "note": "read from the scan",
+          "value": -167.1,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Cerussite, line 11187",
+          "text": "Enthalpy of formation: -168 kcal/mol",
+          "value": -168,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "PbCO3",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 352, lead carbonate",
+          "text": "0.0011-0.0017 gm. PbCO3 at 20°",
+          "note": "read from the scan. Two authors: 0.0011 (Kohlrausch and Rose) and 0.0017 (Böttger). Pleissner has 1.75 mg/L at 18 °C",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [[20, 0.0017]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 11727, Solubility",
+          "text": "In water, 0.00011 g/100 mL at 20 °C",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[20, 0.00011]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 11727, Physical Description",
+          "text": "COLOURLESS CRYSTALS.",
+          "colour": "colourless"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 11727, Color/Form",
+          "text": "Colorless, rhombic crystals",
+          "colour": "colourless"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07", "GHS08", "GHS09"],
+      "statements": ["H360Df", "H332", "H302", "H373", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 082-001-00-6",
+          "text": "lead compounds with the",
+          "note": "Group entry for lead compounds. Limits for mixtures: H373 from 0.5%, H361f from 2.5%"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

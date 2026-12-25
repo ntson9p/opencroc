@@ -4,18 +4,8 @@
     "iupac": "calcium carbonate",
     "en": "Calcium carbonate",
     "vi": "Canxi cacbonat",
-    "alsoEn": [
-      "calcite",
-      "chalk",
-      "limestone",
-      "marble"
-    ],
-    "alsoVi": [
-      "đá vôi",
-      "đá phấn",
-      "cẩm thạch",
-      "canxit"
-    ]
+    "alsoEn": ["calcite", "chalk", "limestone", "marble"],
+    "alsoVi": ["đá vôi", "đá phấn", "cẩm thạch", "canxit"]
   },
   "formula": "CaCO3",
   "cas": "471-34-1",
@@ -133,34 +123,13 @@
           "unit": "g/L solution",
           "counts": "dry",
           "points": [
-            [
-              0,
-              0.081
-            ],
-            [
-              10,
-              0.07
-            ],
-            [
-              20,
-              0.065
-            ],
-            [
-              25,
-              0.056
-            ],
-            [
-              30,
-              0.052
-            ],
-            [
-              40,
-              0.044
-            ],
-            [
-              50,
-              0.038
-            ]
+            [0, 0.081],
+            [10, 0.07],
+            [20, 0.065],
+            [25, 0.056],
+            [30, 0.052],
+            [40, 0.044],
+            [50, 0.038]
           ]
         },
         {
@@ -171,12 +140,7 @@
           "note": "For calcite",
           "unit": "g/100 g water",
           "counts": "dry",
-          "points": [
-            [
-              20,
-              0.00066
-            ]
-          ]
+          "points": [[20, 0.00066]]
         }
       ]
     }

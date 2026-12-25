@@ -4,14 +4,8 @@
     "iupac": "potassium manganate(VII)",
     "en": "Potassium manganate(VII)",
     "vi": "Kali pemanganat",
-    "alsoEn": [
-      "potassium permanganate",
-      "Condy's crystals"
-    ],
-    "alsoVi": [
-      "thuốc tím",
-      "Kali manganat(VII)"
-    ]
+    "alsoEn": ["potassium permanganate", "Condy's crystals"],
+    "alsoVi": ["thuốc tím", "Kali manganat(VII)"]
   },
   "formula": "KMnO4",
   "cas": "7722-64-7",
@@ -127,38 +121,14 @@
           "unit": "mol/kg water",
           "counts": "dry",
           "points": [
-            [
-              0,
-              0.18
-            ],
-            [
-              10,
-              0.272
-            ],
-            [
-              20,
-              0.405
-            ],
-            [
-              25,
-              0.484
-            ],
-            [
-              30,
-              0.569
-            ],
-            [
-              40,
-              0.793
-            ],
-            [
-              50,
-              1.065
-            ],
-            [
-              65,
-              1.584
-            ]
+            [0, 0.18],
+            [10, 0.272],
+            [20, 0.405],
+            [25, 0.484],
+            [30, 0.569],
+            [40, 0.793],
+            [50, 1.065],
+            [65, 1.584]
           ]
         },
         {
@@ -169,50 +139,17 @@
           "unit": "g/100 g water",
           "counts": "dry",
           "points": [
-            [
-              0,
-              2.83
-            ],
-            [
-              9.8,
-              4.31
-            ],
-            [
-              19.8,
-              6.34
-            ],
-            [
-              24.8,
-              7.59
-            ],
-            [
-              29.8,
-              9.03
-            ],
-            [
-              34.8,
-              10.67
-            ],
-            [
-              40,
-              12.56
-            ],
-            [
-              45,
-              14.58
-            ],
-            [
-              50,
-              16.89
-            ],
-            [
-              55,
-              19.33
-            ],
-            [
-              65,
-              25.03
-            ]
+            [0, 2.83],
+            [9.8, 4.31],
+            [19.8, 6.34],
+            [24.8, 7.59],
+            [29.8, 9.03],
+            [34.8, 10.67],
+            [40, 12.56],
+            [45, 14.58],
+            [50, 16.89],
+            [55, 19.33],
+            [65, 25.03]
           ]
         },
         {
@@ -221,12 +158,7 @@
           "text": "Solubility in water, g/100ml at 20 °C: 6.4",
           "unit": "g/100 cm3 water",
           "counts": "dry",
-          "points": [
-            [
-              20,
-              6.4
-            ]
-          ]
+          "points": [[20, 6.4]]
         },
         {
           "source": "hsdb",
@@ -235,12 +167,7 @@
           "text": "25 g/100 @ 65 °C water",
           "unit": "g/100 cm3 water",
           "counts": "dry",
-          "points": [
-            [
-              65,
-              25
-            ]
-          ]
+          "points": [[65, 25]]
         }
       ]
     }
@@ -253,7 +180,7 @@
           "source": "icsc",
           "place": "PubChem CID 516875, Physical Description",
           "text": "DARK PURPLE CRYSTALS.",
-          "note": "The crystals are so dark that they look almost black",
+          "note": "Almost opaque (Merck Index in the same entry of PubChem)",
           "colour": "purple"
         },
         {
@@ -282,18 +209,8 @@
   "hazards": [
     {
       "applies": "solid",
-      "pictograms": [
-        "GHS03",
-        "GHS08",
-        "GHS07",
-        "GHS09"
-      ],
-      "statements": [
-        "H272",
-        "H361d",
-        "H302",
-        "H410"
-      ],
+      "pictograms": ["GHS03", "GHS08", "GHS07", "GHS09"],
+      "statements": ["H272", "H361d", "H302", "H410"],
       "from": [
         {
           "source": "clp",

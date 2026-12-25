@@ -1,0 +1,188 @@
+{
+  "id": "silver-bromide",
+  "names": {
+    "iupac": "silver bromide",
+    "en": "Silver bromide",
+    "vi": "Bạc bromua",
+    "alsoEn": ["bromargyrite"],
+    "alsoVi": []
+  },
+  "formula": "AgBr",
+  "cas": "7785-23-1",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, bromargyrite, volume",
+          "text": "28.99",
+          "value": 28.99,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 123, no. 1062, AgBr",
+          "text": "6.474",
+          "note": "read from the scan",
+          "value": 6.474,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 187, row 33",
+          "text": "6.473",
+          "note": "read from the scan",
+          "value": 6.473,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 677, table 35-1, AgBr",
+          "text": "430",
+          "note": "read from the scan",
+          "value": 430,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 123, no. 1062, AgBr",
+          "text": "434",
+          "note": "read from the scan",
+          "value": 434,
+          "unit": "°C"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "page 245, bromargyrite",
+          "text": "Melting T 703 K",
+          "value": 703,
+          "unit": "K"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 187, row 33",
+          "text": "427",
+          "note": "read from the scan",
+          "value": 427,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 677, table 35-1, AgBr",
+          "text": "1533",
+          "note": "read from the scan. The CRC Handbook of 1926 says that it decomposes at 700 °C",
+          "value": 1533,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, bromargyrite",
+          "text": "-100.4",
+          "value": -100.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 31, table 37(3), AgBr",
+          "text": "-23.99",
+          "note": "read from the scan",
+          "value": -23.99,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "AgBr",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 601, silver bromide",
+          "text": "20: 0.000084",
+          "note": "read from the scan",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [[20, 8.4e-5], [25, 0.000137], [100, 0.0037]]
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 187, row 33",
+          "text": "0.000026 at 25, 0.00014 at 100",
+          "note": "read from the scan. Per 100 parts of water",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[25, 2.6e-5]]
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 187, row 33",
+          "text": "0.000026 at 25, 0.00014 at 100",
+          "note": "read from the scan. Per 100 parts of water",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[100, 0.00014]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 49",
+          "text": "white, with a slight yellowish tint",
+          "note": "Fresh precipitate",
+          "colour": "cream"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 274",
+          "text": "Silver bromide, AgBr, is a pale yellow",
+          "colour": "pale yellow"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 186, row 33",
+          "text": "reg. pa. yel.",
+          "note": "read from the scan",
+          "colour": "pale yellow"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

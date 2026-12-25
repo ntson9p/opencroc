@@ -4,14 +4,8 @@
     "iupac": "potassium dichromate",
     "en": "Potassium dichromate(VI)",
     "vi": "Kali đicromat",
-    "alsoEn": [
-      "potassium dichromate",
-      "potassium bichromate"
-    ],
-    "alsoVi": [
-      "Kali bicromat",
-      "Kali đicromat(VI)"
-    ]
+    "alsoEn": ["potassium dichromate", "potassium bichromate"],
+    "alsoVi": ["Kali bicromat", "Kali đicromat(VI)"]
   },
   "formula": "K2Cr2O7",
   "cas": "7778-50-9",
@@ -174,69 +168,43 @@
           "unit": "mol/kg water",
           "counts": "dry",
           "points": [
-            [
-              0,
-              0.158
-            ],
-            [
-              10,
-              0.24
-            ],
-            [
-              20,
-              0.39
-            ],
-            [
-              30,
-              0.616
-            ],
-            [
-              40,
-              0.9
-            ],
-            [
-              50,
-              1.21
-            ],
-            [
-              60,
-              1.54
-            ],
-            [
-              80,
-              2.31
-            ],
-            [
-              100,
-              3.3
-            ]
+            [0, 0.158],
+            [10, 0.24],
+            [20, 0.39],
+            [30, 0.616],
+            [40, 0.9],
+            [50, 1.21],
+            [60, 1.54],
+            [80, 2.31],
+            [100, 3.3]
           ]
         },
         {
           "source": "seidell-1919",
           "place": "page 528, potassium dichromate",
           "text": "30: 18.13",
-          "note": "read from the scan",
+          "note": "read from the scan. It ends with 108.2 at 104.8 °C, the boiling point of the solution",
           "unit": "g/100 g water",
           "counts": "dry",
-          "points": [
-            [
-              0,
-              4.65
-            ],
-            [
-              30,
-              18.13
-            ],
-            [
-              60,
-              45.44
-            ],
-            [
-              104.8,
-              108.2
-            ]
-          ]
+          "points": [[0, 4.65]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 528, potassium dichromate",
+          "text": "30: 18.13",
+          "note": "read from the scan. It ends with 108.2 at 104.8 °C, the boiling point of the solution",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[30, 18.13]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 528, potassium dichromate",
+          "text": "30: 18.13",
+          "note": "read from the scan. It ends with 108.2 at 104.8 °C, the boiling point of the solution",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[60, 45.44]]
         },
         {
           "source": "icsc",
@@ -244,12 +212,7 @@
           "text": "Solubility in water, g/100ml at 20 °C: 12",
           "unit": "g/100 cm3 water",
           "counts": "dry",
-          "points": [
-            [
-              20,
-              12
-            ]
-          ]
+          "points": [[20, 12]]
         },
         {
           "source": "hsdb",
@@ -258,24 +221,34 @@
           "text": "4.3% at 0 °C; 11.7% at 20 °C; 20.9% at 40 °C; 50.2% at 100 °C",
           "unit": "g/100 g solution",
           "counts": "dry",
-          "points": [
-            [
-              0,
-              4.3
-            ],
-            [
-              20,
-              11.7
-            ],
-            [
-              40,
-              20.9
-            ],
-            [
-              100,
-              50.2
-            ]
-          ]
+          "points": [[0, 4.3]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24502, Solubility",
+          "text": "4.3% at 0 °C; 11.7% at 20 °C; 20.9% at 40 °C; 50.2% at 100 °C",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[20, 11.7]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24502, Solubility",
+          "text": "4.3% at 0 °C; 11.7% at 20 °C; 20.9% at 40 °C; 50.2% at 100 °C",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[40, 20.9]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24502, Solubility",
+          "text": "4.3% at 0 °C; 11.7% at 20 °C; 20.9% at 40 °C; 50.2% at 100 °C",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[100, 50.2]]
         },
         {
           "source": "hsdb",
@@ -284,16 +257,16 @@
           "text": "4.9 g/100 cc at 0 °C; 102 g/100 cc at 100 °C",
           "unit": "g/100 cm3 water",
           "counts": "dry",
-          "points": [
-            [
-              0,
-              4.9
-            ],
-            [
-              100,
-              102
-            ]
-          ]
+          "points": [[0, 4.9]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24502, Solubility",
+          "text": "4.9 g/100 cc at 0 °C; 102 g/100 cc at 100 °C",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[100, 102]]
         }
       ]
     }
@@ -336,13 +309,7 @@
   "hazards": [
     {
       "applies": "solid",
-      "pictograms": [
-        "GHS03",
-        "GHS06",
-        "GHS08",
-        "GHS05",
-        "GHS09"
-      ],
+      "pictograms": ["GHS03", "GHS06", "GHS08", "GHS05", "GHS09"],
       "statements": [
         "H272",
         "H350",
@@ -362,7 +329,7 @@
           "source": "clp",
           "place": "Annex VI, table 3, index no. 024-002-00-6",
           "text": "potassium dichromate",
-          "note": "Mixtures with at least 5% also have H335. It can cause cancer: school rules often forbid it or allow it to teachers only"
+          "note": "Mixtures with at least 5% also have H335"
         }
       ]
     }

@@ -1,0 +1,213 @@
+{
+  "id": "calcium-sulfate",
+  "names": {
+    "iupac": "calcium sulfate",
+    "en": "Calcium sulfate",
+    "vi": "Canxi sunfat",
+    "alsoEn": ["anhydrite", "anhydrous calcium sulfate"],
+    "alsoVi": ["thạch cao khan"]
+  },
+  "formula": "CaSO4",
+  "cas": "7778-18-9",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, anhydrite, volume",
+          "text": "46.01",
+          "value": 46.01,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 143, no. 2248, CaSO4, anhydrite",
+          "text": "2.96",
+          "note": "read from the scan",
+          "value": 2.96,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 24497, Density",
+          "text": "2.96",
+          "value": 2.96,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24497, Density",
+          "text": "2.9 g/cm³",
+          "value": 2.9,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24497, Density",
+          "text": "2.960",
+          "value": 2.96,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 127, row 27",
+          "text": "2.96",
+          "note": "read from the scan",
+          "value": 2.96,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "page 285, anhydrite",
+          "text": "Melting T 1723 K",
+          "value": 1723,
+          "unit": "K"
+        },
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 779, table 87-2, CaSO4",
+          "text": "1400",
+          "note": "read from the scan",
+          "value": 1400,
+          "unit": "°C"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 143, no. 2248, CaSO4, anhydrite",
+          "text": "1450",
+          "note": "read from the scan",
+          "value": 1450,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24497, Melting Point",
+          "text": "1450 °C",
+          "value": 1450,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 127, row 27",
+          "text": "1360",
+          "note": "read from the scan",
+          "value": 1360,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24497, Decomposition",
+          "text": "1450 °C",
+          "value": 1450,
+          "unit": "°C"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 24497, Melting Point",
+          "text": "2840 °F (Decomposes)",
+          "note": "1560 °C",
+          "value": 2840,
+          "unit": "°F"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, anhydrite",
+          "text": "-1434.4",
+          "value": -1434.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Anhydrite, line 10106",
+          "text": "Enthalpy of formation: -342.76 kcal/mol",
+          "value": -342.76,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "CaSO4",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 229, CaSO4",
+          "text": "100: 0.00625",
+          "note": "read from the scan. Anhydrite. Below 63.5 °C it slowly becomes gypsum in water: see the record calcium-sulfate-dihydrate",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[100, 0.00625], [125, 0.00389]]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 214, calcium sulfate",
+          "text": "0.626 at 100",
+          "note": "read from the scan. Melcher, for anhydrite. The soluble form that comes from heated gypsum gives 1.552 g/L",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [[100, 0.626]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24497, Solubility",
+          "text": "0.209 G/100 CC & 0.1619 G/100 CC WATER AT 30 & 100 °C",
+          "note": "This fits the soluble form or gypsum, not anhydrite",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[100, 0.1619]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24497, Physical Description",
+          "text": "WHITE HYGROSCOPIC POWDER OR CRYSTALLINE POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "niosh",
+          "place": "PubChem CID 24497, Physical Description",
+          "text": "Odorless, white powder or colorless, crystalline solid.",
+          "note": "Natural crystals can be bluish, grey or reddish",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

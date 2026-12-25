@@ -4,13 +4,8 @@
     "iupac": "zinc oxide",
     "en": "Zinc oxide",
     "vi": "Kẽm oxit",
-    "alsoEn": [
-      "zinc white",
-      "zincite"
-    ],
-    "alsoVi": [
-      "bột kẽm oxit"
-    ]
+    "alsoEn": ["zinc white", "zincite"],
+    "alsoVi": ["bột kẽm oxit"]
   },
   "formula": "ZnO",
   "cas": "1314-13-2",
@@ -131,12 +126,8 @@
   "hazards": [
     {
       "applies": "solid",
-      "pictograms": [
-        "GHS09"
-      ],
-      "statements": [
-        "H410"
-      ],
+      "pictograms": ["GHS09"],
+      "statements": ["H410"],
       "from": [
         {
           "source": "clp",

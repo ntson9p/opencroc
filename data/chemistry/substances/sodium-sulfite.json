@@ -4,9 +4,7 @@
     "iupac": "sodium sulfite",
     "en": "Sodium sulfite",
     "vi": "Natri sunfit",
-    "alsoEn": [
-      "sodium sulphite"
-    ],
+    "alsoEn": ["sodium sulphite"],
     "alsoVi": []
   },
   "formula": "Na2SO3",
@@ -102,28 +100,7 @@
           "note": "read from the scan. The last point is the change into Na2SO3",
           "unit": "mol/kg water",
           "counts": "dry",
-          "points": [
-            [
-              0,
-              1.09
-            ],
-            [
-              10,
-              1.52
-            ],
-            [
-              20,
-              2.08
-            ],
-            [
-              30,
-              2.8
-            ],
-            [
-              33.4,
-              3.09
-            ]
-          ]
+          "points": [[0, 1.09], [10, 1.52], [20, 2.08], [30, 2.8], [33.4, 3.09]]
         },
         {
           "source": "seidell-1919",
@@ -132,24 +109,7 @@
           "note": "read from the scan",
           "unit": "g/100 g water",
           "counts": "dry",
-          "points": [
-            [
-              2,
-              14.82
-            ],
-            [
-              5.9,
-              17.61
-            ],
-            [
-              10.6,
-              20.01
-            ],
-            [
-              18.2,
-              25.31
-            ]
-          ]
+          "points": [[2, 14.82], [5.9, 17.61], [10.6, 20.01], [18.2, 25.31]]
         },
         {
           "source": "icsc",
@@ -157,12 +117,7 @@
           "text": "Solubility in water, g/100ml at 20 °C: 22",
           "unit": "g/100 cm3 water",
           "counts": "dry",
-          "points": [
-            [
-              20,
-              22
-            ]
-          ]
+          "points": [[20, 22]]
         },
         {
           "source": "hsdb",
@@ -171,12 +126,7 @@
           "text": "In water, 30.7 g/100 g water at 25 °C",
           "unit": "g/100 g water",
           "counts": "dry",
-          "points": [
-            [
-              25,
-              30.7
-            ]
-          ]
+          "points": [[25, 30.7]]
         }
       ]
     },
@@ -191,69 +141,24 @@
           "unit": "mol/kg water",
           "counts": "dry",
           "points": [
-            [
-              33.4,
-              3.09
-            ],
-            [
-              40,
-              2.95
-            ],
-            [
-              50,
-              2.76
-            ],
-            [
-              60,
-              2.59
-            ],
-            [
-              70,
-              2.43
-            ],
-            [
-              80,
-              2.3
-            ],
-            [
-              90,
-              2.2
-            ],
-            [
-              100,
-              2.14
-            ]
+            [33.4, 3.09],
+            [40, 2.95],
+            [50, 2.76],
+            [60, 2.59],
+            [70, 2.43],
+            [80, 2.3],
+            [90, 2.2],
+            [100, 2.14]
           ]
         },
         {
           "source": "seidell-1919",
           "place": "page 673, sodium sulfite",
           "text": "47: 28.13",
-          "note": "read from the scan. Much less than in ICT 4 at 40 °C, and nearly the same at all temperatures",
+          "note": "read from the scan. Less than in ICT 4 below 60 °C, and nearly the same at all temperatures",
           "unit": "g/100 g water",
           "counts": "dry",
-          "points": [
-            [
-              37,
-              28.04
-            ],
-            [
-              47,
-              28.13
-            ],
-            [
-              55.6,
-              28.21
-            ],
-            [
-              59.8,
-              28.76
-            ],
-            [
-              84,
-              28.26
-            ]
-          ]
+          "points": [[37, 28.04], [47, 28.13], [55.6, 28.21], [59.8, 28.76], [84, 28.26]]
         }
       ]
     }

@@ -1,0 +1,168 @@
+{
+  "id": "copper-i-oxide",
+  "names": {
+    "iupac": "copper(I) oxide",
+    "en": "Copper(I) oxide",
+    "vi": "Đồng(I) oxit",
+    "alsoEn": ["cuprous oxide", "cuprite"],
+    "alsoVi": ["đồng oxit đỏ"]
+  },
+  "formula": "Cu2O",
+  "cas": "1317-39-1",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, cuprite, volume",
+          "text": "23.44",
+          "value": 23.44,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 121, no. 936, Cu2O",
+          "text": "6.0",
+          "note": "read from the scan",
+          "value": 6,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 139, row 7",
+          "text": "5.88",
+          "note": "read from the scan",
+          "value": 5.88,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 674, table 34-1, Cu2O",
+          "text": "1229",
+          "note": "read from the scan",
+          "value": 1229,
+          "unit": "°C"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "page 189, cuprite",
+          "text": "1509 K",
+          "value": 1509,
+          "unit": "K"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 121, no. 936, Cu2O",
+          "text": "1235",
+          "note": "read from the scan",
+          "value": 1235,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 139, row 7",
+          "text": "1210",
+          "note": "read from the scan",
+          "value": 1210,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, cuprite",
+          "text": "-170.6",
+          "value": -170.6,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 13, table 36(1), Cu2O",
+          "text": "-40.3",
+          "note": "read from the scan",
+          "value": -40.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Cuprite, line 11912",
+          "text": "Enthalpy of formation: -40.83 kcal/mol",
+          "value": -40.83,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 104",
+          "text": "red, is found native",
+          "colour": "red"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 614",
+          "text": "red cuprous oxide",
+          "note": "Precipitate",
+          "colour": "red"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 138, row 7",
+          "text": "reg. red",
+          "note": "read from the scan",
+          "colour": "red"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07", "GHS05", "GHS09"],
+      "statements": ["H332", "H302", "H318", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 029-002-00-X",
+          "text": "copper (I) oxide"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Practically insoluble. No measured value in ICT 4 and Seidell 1919, and PubChem has no entry for it that we may use."
+    },
+    {
+      "what": "boiling",
+      "why": "No number in NBS Circular 500, ICT 1 and USGS 2131, and PubChem has no entry for it that we may use."
+    }
+  ],
+  "reviewedBy": []
+}

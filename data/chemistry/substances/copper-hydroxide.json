@@ -1,0 +1,104 @@
+{
+  "id": "copper-hydroxide",
+  "names": {
+    "iupac": "copper(II) hydroxide",
+    "en": "Copper(II) hydroxide",
+    "vi": "Đồng(II) hiđroxit",
+    "alsoEn": ["cupric hydroxide"],
+    "alsoVi": ["đồng hiđroxit"]
+  },
+  "formula": "Cu(OH)2",
+  "cas": "20427-59-2",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 13, table 36(1), Cu(OH)2",
+          "text": "-107.5",
+          "note": "read from the scan",
+          "value": -107.5,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "page 389",
+          "text": "pale blue cupric hydroxide",
+          "note": "Fresh precipitate",
+          "colour": "pale blue"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 106",
+          "text": "deep blue, insoluble in excess",
+          "note": "Fresh precipitate. If it is boiled, it becomes black copper(II) oxide",
+          "colour": "blue"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 164826, Color/Form",
+          "text": "Blue to blue green gel or light blue crystalline powder",
+          "colour": "blue"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 164826, Color/Form",
+          "text": "Blue-green powder",
+          "colour": "blue-green"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 136, row 14",
+          "text": "blue cryst.",
+          "note": "read from the scan",
+          "colour": "blue"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS06", "GHS05", "GHS09"],
+      "statements": ["H330", "H302", "H318", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 029-021-00-3",
+          "text": "copper(II) hydroxide"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "what": "density",
+      "why": "Only commercial handbooks have it: 3.37 (Merck Index, PubChem CID 164826) and 3.368 (CRC Handbook of 1926). They may only confirm other sources. Not in ICT 1 and USGS 2131."
+    },
+    {
+      "what": "decomposition",
+      "why": "The CRC Handbook (PubChem CID 164826) only says that it loses water when heated, without a temperature. Not in ICT 1 and NBS Circular 500."
+    },
+    {
+      "what": "solubility",
+      "why": "Practically insoluble. No measured value in pure water in ICT 4 and PubChem CID 164826. Seidell 1919 has only ammonia solutions. The log K is in the equilibrium copper-ii-hydroxide-dissolving."
+    }
+  ],
+  "reviewedBy": []
+}

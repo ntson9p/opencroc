@@ -4,15 +4,8 @@
     "iupac": "copper(II) oxide",
     "en": "Copper(II) oxide",
     "vi": "Đồng(II) oxit",
-    "alsoEn": [
-      "cupric oxide",
-      "black copper oxide",
-      "tenorite"
-    ],
-    "alsoVi": [
-      "đồng oxit",
-      "bột đồng oxit đen"
-    ]
+    "alsoEn": ["cupric oxide", "black copper oxide", "tenorite"],
+    "alsoVi": ["đồng oxit", "bột đồng oxit đen"]
   },
   "formula": "CuO",
   "cas": "1317-38-0",
@@ -133,12 +126,8 @@
   "hazards": [
     {
       "applies": "solid",
-      "pictograms": [
-        "GHS09"
-      ],
-      "statements": [
-        "H410"
-      ],
+      "pictograms": ["GHS09"],
+      "statements": ["H410"],
       "from": [
         {
           "source": "clp",

@@ -4,16 +4,8 @@
     "iupac": "sodium carbonate decahydrate",
     "en": "Sodium carbonate decahydrate",
     "vi": "Natri cacbonat ngậm 10 nước",
-    "alsoEn": [
-      "washing soda",
-      "hydrated sodium carbonate",
-      "soda crystals",
-      "natron"
-    ],
-    "alsoVi": [
-      "sô-đa tinh thể",
-      "xô-đa kết tinh"
-    ]
+    "alsoEn": ["washing soda", "hydrated sodium carbonate", "soda crystals", "natron"],
+    "alsoVi": ["sô-đa tinh thể", "xô-đa kết tinh"]
   },
   "formula": "Na2CO3·10H2O",
   "cas": "6132-02-1",
@@ -163,12 +155,8 @@
   "hazards": [
     {
       "applies": "solid",
-      "pictograms": [
-        "GHS07"
-      ],
-      "statements": [
-        "H319"
-      ],
+      "pictograms": ["GHS07"],
+      "statements": ["H319"],
       "from": [
         {
           "source": "clp",

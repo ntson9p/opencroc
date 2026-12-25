@@ -4,13 +4,8 @@
     "iupac": "hydrogen peroxide",
     "en": "Hydrogen peroxide",
     "vi": "Hiđro peoxit",
-    "alsoEn": [
-      "perhydrol (30% solution)"
-    ],
-    "alsoVi": [
-      "nước oxi già (dung dịch 3%)",
-      "oxi già"
-    ]
+    "alsoEn": [],
+    "alsoVi": ["nước oxi già", "oxi già"]
   },
   "formula": "H2O2",
   "cas": "7722-84-1",
@@ -25,7 +20,7 @@
           "source": "ict-1",
           "place": "page 106, no. 2, H2O2",
           "text": "1.442",
-          "note": "read from the scan. The pure liquid at 20 °C. Solutions are lighter: about 1.11 with 30% (NTP and Merck in PubChem CID 784)",
+          "note": "read from the scan. The pure liquid at 20 °C. Solutions are lighter: about 1.11 with 30% (Merck Index in PubChem CID 784)",
           "value": 1.442,
           "unit": "g/cm3"
         },
@@ -161,18 +156,8 @@
   "hazards": [
     {
       "applies": "solution of at least 70%",
-      "pictograms": [
-        "GHS03",
-        "GHS05",
-        "GHS07"
-      ],
-      "statements": [
-        "H271",
-        "H332",
-        "H302",
-        "H314",
-        "H335"
-      ],
+      "pictograms": ["GHS03", "GHS05", "GHS07"],
+      "statements": ["H271", "H332", "H302", "H314", "H335"],
       "from": [
         {
           "source": "clp",
@@ -184,16 +169,8 @@
     },
     {
       "applies": "solution from 50% to below 70%",
-      "pictograms": [
-        "GHS03",
-        "GHS05",
-        "GHS07"
-      ],
-      "statements": [
-        "H272",
-        "H314",
-        "H335"
-      ],
+      "pictograms": ["GHS03", "GHS05", "GHS07"],
+      "statements": ["H272", "H314", "H335"],
       "from": [
         {
           "source": "clp",
@@ -205,15 +182,8 @@
     },
     {
       "applies": "solution from 35% to below 50%",
-      "pictograms": [
-        "GHS05",
-        "GHS07"
-      ],
-      "statements": [
-        "H315",
-        "H318",
-        "H335"
-      ],
+      "pictograms": ["GHS05", "GHS07"],
+      "statements": ["H315", "H318", "H335"],
       "from": [
         {
           "source": "clp",
@@ -225,12 +195,8 @@
     },
     {
       "applies": "solution from 8% to below 35%",
-      "pictograms": [
-        "GHS05"
-      ],
-      "statements": [
-        "H318"
-      ],
+      "pictograms": ["GHS05"],
+      "statements": ["H318"],
       "from": [
         {
           "source": "clp",
@@ -242,12 +208,8 @@
     },
     {
       "applies": "solution from 5% to below 8%",
-      "pictograms": [
-        "GHS07"
-      ],
-      "statements": [
-        "H319"
-      ],
+      "pictograms": ["GHS07"],
+      "statements": ["H319"],
       "from": [
         {
           "source": "clp",

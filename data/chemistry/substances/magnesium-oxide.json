@@ -4,13 +4,8 @@
     "iupac": "magnesium oxide",
     "en": "Magnesium oxide",
     "vi": "Magie oxit",
-    "alsoEn": [
-      "magnesia",
-      "periclase"
-    ],
-    "alsoVi": [
-      "magnesia"
-    ]
+    "alsoEn": ["magnesia", "periclase"],
+    "alsoVi": ["magnesia"]
   },
   "formula": "MgO",
   "cas": "1309-48-4",

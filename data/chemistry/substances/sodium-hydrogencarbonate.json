@@ -4,17 +4,8 @@
     "iupac": "sodium hydrogencarbonate",
     "en": "Sodium hydrogencarbonate",
     "vi": "Natri hiđrocacbonat",
-    "alsoEn": [
-      "sodium bicarbonate",
-      "baking soda",
-      "bicarbonate of soda"
-    ],
-    "alsoVi": [
-      "Natri bicacbonat",
-      "thuốc muối",
-      "muối nở",
-      "baking soda"
-    ]
+    "alsoEn": ["sodium bicarbonate", "baking soda", "bicarbonate of soda"],
+    "alsoVi": ["Natri bicacbonat", "thuốc muối", "muối nở", "baking soda"]
   },
   "formula": "NaHCO3",
   "cas": "144-55-8",
@@ -158,38 +149,14 @@
           "unit": "g/100 g water",
           "counts": "dry",
           "points": [
-            [
-              0,
-              6.9
-            ],
-            [
-              10,
-              8.15
-            ],
-            [
-              20,
-              9.6
-            ],
-            [
-              25,
-              10.35
-            ],
-            [
-              30,
-              11.1
-            ],
-            [
-              40,
-              12.7
-            ],
-            [
-              50,
-              14.45
-            ],
-            [
-              60,
-              16.4
-            ]
+            [0, 6.9],
+            [10, 8.15],
+            [20, 9.6],
+            [25, 10.35],
+            [30, 11.1],
+            [40, 12.7],
+            [50, 14.45],
+            [60, 16.4]
           ]
         },
         {
@@ -200,34 +167,13 @@
           "unit": "mol/kg water",
           "counts": "dry",
           "points": [
-            [
-              0,
-              0.82
-            ],
-            [
-              15,
-              1.05
-            ],
-            [
-              25,
-              1.22
-            ],
-            [
-              30,
-              1.31
-            ],
-            [
-              35,
-              1.41
-            ],
-            [
-              45,
-              1.62
-            ],
-            [
-              60,
-              1.96
-            ]
+            [0, 0.82],
+            [15, 1.05],
+            [25, 1.22],
+            [30, 1.31],
+            [35, 1.41],
+            [45, 1.62],
+            [60, 1.96]
           ]
         },
         {
@@ -239,42 +185,15 @@
           "unit": "g/100 g water",
           "counts": "dry",
           "points": [
-            [
-              0,
-              6.9
-            ],
-            [
-              10,
-              8.2
-            ],
-            [
-              20,
-              9.6
-            ],
-            [
-              30,
-              11.1
-            ],
-            [
-              40,
-              12.7
-            ],
-            [
-              50,
-              14.5
-            ],
-            [
-              60,
-              16.5
-            ],
-            [
-              80,
-              19.7
-            ],
-            [
-              100,
-              23.6
-            ]
+            [0, 6.9],
+            [10, 8.2],
+            [20, 9.6],
+            [30, 11.1],
+            [40, 12.7],
+            [50, 14.5],
+            [60, 16.5],
+            [80, 19.7],
+            [100, 23.6]
           ]
         },
         {
@@ -283,12 +202,7 @@
           "text": "Solubility in water, g/100ml at 20 °C: 9.3",
           "unit": "g/100 cm3 water",
           "counts": "dry",
-          "points": [
-            [
-              20,
-              9.3
-            ]
-          ]
+          "points": [[20, 9.3]]
         },
         {
           "source": "hsdb",
@@ -297,12 +211,7 @@
           "text": "In water, 10.3 g/100 g water at 25 °C",
           "unit": "g/100 g water",
           "counts": "dry",
-          "points": [
-            [
-              25,
-              10.3
-            ]
-          ]
+          "points": [[25, 10.3]]
         }
       ]
     }

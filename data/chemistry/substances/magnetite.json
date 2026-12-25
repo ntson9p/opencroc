@@ -1,0 +1,149 @@
+{
+  "id": "magnetite",
+  "names": {
+    "iupac": "iron(II,III) oxide",
+    "en": "Iron(II,III) oxide",
+    "vi": "Oxit sắt từ",
+    "alsoEn": ["magnetite", "magnetic iron oxide", "triiron tetraoxide"],
+    "alsoVi": ["Sắt từ oxit", "Sắt(II,III) oxit", "quặng manhetit"]
+  },
+  "formula": "Fe3O4",
+  "cas": "1317-61-9",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, magnetite, volume",
+          "text": "44.52",
+          "value": 44.52,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 128, no. 1337, Fe3O4",
+          "text": "5.2",
+          "note": "read from the scan",
+          "value": 5.2,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 141, row 14",
+          "text": "4.96-5.40",
+          "note": "read from the scan. The book gives the range 4.96 to 5.40",
+          "value": 4.96,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 694, table 47-1, Fe3O4",
+          "text": "1594",
+          "note": "read from the scan",
+          "value": 1594,
+          "unit": "°C"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "page 193, magnetite",
+          "text": "1870",
+          "value": 1870,
+          "unit": "K"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 141, row 14",
+          "text": "1538",
+          "note": "read from the scan",
+          "value": 1538,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 128, no. 1337, Fe3O4",
+          "text": "1538 d.",
+          "note": "read from the scan",
+          "value": 1538,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, magnetite",
+          "text": "-1115.7",
+          "value": -1115.7,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 74, table 41(1), Fe3O4",
+          "text": "-267.3",
+          "note": "read from the scan",
+          "value": -267.3,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Magnetite, line 13452",
+          "text": "Enthalpy of formation: -267.25 kcal/mol",
+          "value": -267.25,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 152",
+          "text": "The black color and magnetic",
+          "colour": "black"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 140, row 14",
+          "text": "blk., octahdr.",
+          "note": "read from the scan",
+          "colour": "black"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [
+    {
+      "what": "solubility",
+      "why": "Practically insoluble. No measured value in ICT 4 and Seidell 1919, and PubChem has no entry for it that we may use."
+    }
+  ],
+  "reviewedBy": []
+}

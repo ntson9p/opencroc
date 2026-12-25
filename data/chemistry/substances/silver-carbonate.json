@@ -1,0 +1,152 @@
+{
+  "id": "silver-carbonate",
+  "names": {
+    "iupac": "silver carbonate",
+    "en": "Silver carbonate",
+    "vi": "Bạc cacbonat",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Ag2CO3",
+  "cas": "534-16-7",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 124, no. 1105, Ag2CO3",
+          "text": "6.077",
+          "note": "read from the scan",
+          "value": 6.077,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 92796, Density",
+          "text": "6.1 at 68 °F",
+          "note": "At 20 °C",
+          "value": 6.1,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 187, row 34",
+          "text": "6.0",
+          "note": "read from the scan. At 17.5 °C",
+          "value": 6,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 124, no. 1105, Ag2CO3",
+          "text": "218 d.",
+          "note": "read from the scan",
+          "value": 218,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 187, row 34",
+          "text": "d. 200",
+          "note": "read from the scan",
+          "value": 200,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 36, table 37(8), Ag2CO3",
+          "text": "-120.9",
+          "note": "read from the scan",
+          "value": -120.9,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Ag2CO3",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 605, silver carbonate",
+          "text": "25: 0.033",
+          "note": "read from the scan",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [[15, 0.031], [25, 0.033], [100, 0.5]]
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 187, row 34",
+          "text": "0.0031 at 15, 0.05 at 100",
+          "note": "read from the scan. Per 100 parts of water",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[15, 0.0031]]
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 187, row 34",
+          "text": "0.0031 at 15, 0.05 at 100",
+          "note": "read from the scan. Per 100 parts of water",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[100, 0.05]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "chris",
+          "place": "PubChem CID 92796, Physical Description",
+          "text": "Silver carbonate is an odorless yellow to brown solid.",
+          "colour": "yellow"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 47",
+          "text": "white or yellowish white",
+          "note": "Fresh precipitate",
+          "colour": "white"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 186, row 34",
+          "text": "yel. powd.",
+          "note": "read from the scan",
+          "colour": "yellow"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

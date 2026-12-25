@@ -5,9 +5,7 @@
     "en": "Potassium iodate",
     "vi": "Kali iotat",
     "alsoEn": [],
-    "alsoVi": [
-      "Kali iođat"
-    ]
+    "alsoVi": ["Kali iođat"]
   },
   "formula": "KIO3",
   "cas": "7758-05-6",
@@ -113,32 +111,7 @@
           "note": "read from the scan",
           "unit": "mol/kg water",
           "counts": "dry",
-          "points": [
-            [
-              0,
-              0.22
-            ],
-            [
-              20,
-              0.38
-            ],
-            [
-              30,
-              0.491
-            ],
-            [
-              40,
-              0.604
-            ],
-            [
-              60,
-              0.87
-            ],
-            [
-              80,
-              1.16
-            ]
-          ]
+          "points": [[0, 0.22], [20, 0.38], [30, 0.491], [40, 0.604], [60, 0.87], [80, 1.16]]
         },
         {
           "source": "seidell-1919",
@@ -148,34 +121,13 @@
           "unit": "g/100 g water",
           "counts": "dry",
           "points": [
-            [
-              0,
-              4.73
-            ],
-            [
-              20,
-              8.13
-            ],
-            [
-              30,
-              11.73
-            ],
-            [
-              40,
-              12.8
-            ],
-            [
-              60,
-              18.5
-            ],
-            [
-              80,
-              24.8
-            ],
-            [
-              100,
-              32.2
-            ]
+            [0, 4.73],
+            [20, 8.13],
+            [30, 11.73],
+            [40, 12.8],
+            [60, 18.5],
+            [80, 24.8],
+            [100, 32.2]
           ]
         },
         {
@@ -186,16 +138,17 @@
           "note": "Patty's Industrial Hygiene and Toxicology",
           "unit": "g/100 cm3 water",
           "counts": "dry",
-          "points": [
-            [
-              0,
-              4.74
-            ],
-            [
-              100,
-              32.3
-            ]
-          ]
+          "points": [[0, 4.74]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-handbook",
+          "place": "PubChem CID 23665710, Solubility",
+          "text": "4.74 g/100 cc water @ 0 °C; 32.3 g/100 cc @ 100 °C",
+          "note": "Patty's Industrial Hygiene and Toxicology",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[100, 32.3]]
         },
         {
           "source": "hsdb",
@@ -204,12 +157,7 @@
           "text": "9.16 g/100 g H20 at 25 °C",
           "unit": "g/100 g water",
           "counts": "dry",
-          "points": [
-            [
-              25,
-              9.16
-            ]
-          ]
+          "points": [[25, 9.16]]
         }
       ]
     }

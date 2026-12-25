@@ -1,0 +1,210 @@
+{
+  "id": "silver-iodide",
+  "names": {
+    "iupac": "silver iodide",
+    "en": "Silver iodide",
+    "vi": "Bạc iotua",
+    "alsoEn": ["iodargyrite"],
+    "alsoVi": ["Bạc iođua"]
+  },
+  "formula": "AgI",
+  "cas": "7783-96-2",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, iodargyrite, volume",
+          "text": "41.30",
+          "value": 41.3,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 124, no. 1064, AgI",
+          "text": "5.67",
+          "note": "read from the scan",
+          "value": 5.67,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24563, Density",
+          "text": "5.67",
+          "value": 5.67,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 189, row 12",
+          "text": "5.675",
+          "note": "read from the scan",
+          "value": 5.675,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 677, table 35-1, AgI",
+          "text": "558",
+          "note": "read from the scan",
+          "value": 558,
+          "unit": "°C"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "page 264, iodargyrite",
+          "text": "831",
+          "value": 831,
+          "unit": "K"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 124, no. 1064, AgI",
+          "text": "d. 552",
+          "note": "read from the scan",
+          "value": 552,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24563, Melting Point",
+          "text": "552 °C",
+          "note": "The CRC Handbook of 1926 has the range 526 to 556",
+          "value": 552,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 677, table 35-1, AgI",
+          "text": "1504",
+          "note": "read from the scan",
+          "value": 1504,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24563, Boiling Point",
+          "text": "1506 °C",
+          "value": 1506,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, iodargyrite",
+          "text": "-61.8",
+          "value": -61.8,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-4",
+          "origin": "nbs",
+          "place": "page 31, table 37(3), AgI",
+          "text": "-14.78",
+          "note": "read from the scan",
+          "value": -14.78,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "AgI",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 615, silver iodide",
+          "text": "0.0000028 gm. AgI at 20°-25°",
+          "note": "read from the scan. The first value is for 20 to 25 °C",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [[25, 2.8e-6], [60, 2.53e-5]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "other-handbook",
+          "place": "PubChem CID 24563, Solubility",
+          "text": "In water, 28X10-7 g/l @ 25 °C; 25X10-6 g/l at 60 °C",
+          "note": "Patty's Industrial Hygiene and Toxicology",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [[25, 2.8e-6], [60, 2.5e-5]]
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 189, row 12",
+          "text": "0.000035 at 21",
+          "note": "read from the scan. Per 100 parts of water. About a hundred times more than the others",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[21, 3.5e-5]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "mellor-1918",
+          "place": "page 274",
+          "text": "Silver iodide is a yellow crystalline solid",
+          "colour": "yellow"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 49",
+          "text": "Agl , pale yellow",
+          "colour": "pale yellow"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24563, Color/Form",
+          "text": "Light yellow, powder",
+          "colour": "pale yellow"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 188, row 12",
+          "text": "hex. or reg. yel.",
+          "note": "read from the scan",
+          "colour": "yellow"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

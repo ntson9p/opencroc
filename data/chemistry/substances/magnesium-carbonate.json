@@ -4,13 +4,8 @@
     "iupac": "magnesium carbonate",
     "en": "Magnesium carbonate",
     "vi": "Magie cacbonat",
-    "alsoEn": [
-      "magnesite",
-      "magnesia alba"
-    ],
-    "alsoVi": [
-      "quặng magiezit"
-    ]
+    "alsoEn": ["magnesite", "magnesia alba"],
+    "alsoVi": ["quặng magiezit"]
   },
   "formula": "MgCO3",
   "cas": "546-93-0",
@@ -118,15 +113,10 @@
           "source": "icsc",
           "place": "PubChem CID 11029, Solubility",
           "text": "Solubility in water, g/100ml at 20 °C: 0.01",
-          "note": "The CRC Handbook in the same entry of PubChem has 0.0106 g in 100 cm3 of cold water",
+          "note": "The CRC Handbook in the same entry of PubChem has 0.0106 g in 100 cm3 of cold water, the Merck Index 1 g in about 3300 g of water without carbon dioxide",
           "unit": "g/100 cm3 water",
           "counts": "dry",
-          "points": [
-            [
-              20,
-              0.01
-            ]
-          ]
+          "points": [[20, 0.01]]
         }
       ]
     }

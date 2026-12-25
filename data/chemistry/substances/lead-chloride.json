@@ -1,0 +1,280 @@
+{
+  "id": "lead-chloride",
+  "names": {
+    "iupac": "lead(II) chloride",
+    "en": "Lead(II) chloride",
+    "vi": "Chì(II) clorua",
+    "alsoEn": ["cotunnite"],
+    "alsoVi": ["chì clorua"]
+  },
+  "formula": "PbCl2",
+  "cas": "7758-95-4",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, cotunnite, volume",
+          "text": "47.09",
+          "value": 47.09,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 115, no. 529, PbCl2",
+          "text": "5.85",
+          "note": "read from the scan",
+          "value": 5.85,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24459, Density",
+          "text": "5.85 at 68 °F",
+          "note": "At 20 °C",
+          "value": 5.85,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24459, Density",
+          "text": "5.85 g/cu cm",
+          "value": 5.85,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "melting",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 653, table 27-1, PbCl2",
+          "text": "498",
+          "note": "read from the scan",
+          "value": 498,
+          "unit": "°C"
+        },
+        {
+          "source": "usgs-2131",
+          "place": "page 257, cotunnite",
+          "text": "Melting T 768 K",
+          "value": 768,
+          "unit": "K"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 115, no. 529, PbCl2",
+          "text": "501",
+          "note": "read from the scan",
+          "value": 501,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24459, Melting Point",
+          "text": "933.8 °F",
+          "value": 933.8,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24459, Melting Point",
+          "text": "501 °C",
+          "value": 501,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "boiling",
+      "from": [
+        {
+          "source": "nbs-circular-500",
+          "origin": "nbs",
+          "place": "page 653, table 27-1, PbCl2",
+          "text": "954",
+          "note": "read from the scan",
+          "value": 954,
+          "unit": "°C"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 24459, Boiling Point",
+          "text": "1742 °F at 760 mmHg",
+          "value": 1742,
+          "unit": "°F"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24459, Boiling Point",
+          "text": "950 °C",
+          "value": 950,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, cotunnite",
+          "text": "-359.4",
+          "value": -359.4,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 188, table 27(2), PbCl2",
+          "text": "-85.90",
+          "note": "read from the scan",
+          "value": -85.9,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Cotunnite, line 11700",
+          "text": "Enthalpy of formation: -359.383 kJ/mol",
+          "value": -359.383,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "PbCl2",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 353, lead chloride",
+          "text": "25: 1.0842",
+          "note": "read from the scan",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [
+            [0, 0.6728],
+            [15, 0.909],
+            [25, 1.0842],
+            [35, 1.3244],
+            [45, 1.5673],
+            [55, 1.8263],
+            [65, 2.1265],
+            [80, 2.6224],
+            [95, 3.1654],
+            [100, 3.342]
+          ]
+        },
+        {
+          "source": "ict-4",
+          "place": "page 219, PbCl2",
+          "text": "M ± 2%, 25: 0.0390",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 0.0242],
+            [10, 0.0297],
+            [20, 0.0357],
+            [25, 0.039],
+            [30, 0.0427],
+            [40, 0.0505],
+            [60, 0.0697],
+            [80, 0.0932],
+            [100, 0.1199]
+          ]
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 24459, Solubility",
+          "text": "0.673 g/100 mL water at 0 °C; 0.99 g/100 mL water at 20 °C; 3.34 g/100 mL water at 100 °C",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[0, 0.673]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 24459, Solubility",
+          "text": "0.673 g/100 mL water at 0 °C; 0.99 g/100 mL water at 20 °C; 3.34 g/100 mL water at 100 °C",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[20, 0.99]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "kirk-othmer",
+          "place": "PubChem CID 24459, Solubility",
+          "text": "0.673 g/100 mL water at 0 °C; 0.99 g/100 mL water at 20 °C; 3.34 g/100 mL water at 100 °C",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[100, 3.34]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 34",
+          "text": "white. This reaction constitutes lead",
+          "note": "Lead chloride precipitate",
+          "colour": "white"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 252",
+          "text": "separates as a white curdy precipitate",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 24459, Color/Form",
+          "text": "White crystalline powder",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "ullmann",
+          "place": "PubChem CID 24459, Color/Form",
+          "text": "White orthorhombic needles",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07", "GHS08", "GHS09"],
+      "statements": ["H360Df", "H332", "H302", "H373", "H410"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 082-001-00-6",
+          "text": "lead compounds with the",
+          "note": "Group entry for lead compounds. Limits for mixtures: H373 from 0.5%, H361f from 2.5%"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

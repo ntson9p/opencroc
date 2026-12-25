@@ -4,14 +4,8 @@
     "iupac": "lead(II) oxide",
     "en": "Lead(II) oxide",
     "vi": "Chì(II) oxit",
-    "alsoEn": [
-      "litharge",
-      "lead monoxide",
-      "massicot (yellow form)"
-    ],
-    "alsoVi": [
-      "chì oxit"
-    ]
+    "alsoEn": ["litharge", "lead monoxide", "massicot (yellow form)"],
+    "alsoVi": ["chì oxit"]
   },
   "formula": "PbO",
   "cas": "1317-36-8",
@@ -190,12 +184,7 @@
           "note": "read from the scan. Pleissner 1907. Ruer finds 0.012 g/L for the red and 0.023 g/L for the yellow form, without a temperature",
           "unit": "g/L solution",
           "counts": "dry",
-          "points": [
-            [
-              18,
-              0.068
-            ]
-          ]
+          "points": [[18, 0.068]]
         },
         {
           "source": "hsdb",
@@ -205,12 +194,7 @@
           "note": "The alpha form is the red one",
           "unit": "g/L solution",
           "counts": "dry",
-          "points": [
-            [
-              25,
-              0.0504
-            ]
-          ]
+          "points": [[25, 0.0504]]
         },
         {
           "source": "hsdb",
@@ -220,12 +204,7 @@
           "note": "IARC Monographs. They do not say which form",
           "unit": "g/L solution",
           "counts": "dry",
-          "points": [
-            [
-              20,
-              0.017
-            ]
-          ]
+          "points": [[20, 0.017]]
         }
       ]
     }
@@ -275,18 +254,8 @@
   "hazards": [
     {
       "applies": "solid",
-      "pictograms": [
-        "GHS07",
-        "GHS08",
-        "GHS09"
-      ],
-      "statements": [
-        "H360Df",
-        "H332",
-        "H302",
-        "H373",
-        "H410"
-      ],
+      "pictograms": ["GHS07", "GHS08", "GHS09"],
+      "statements": ["H360Df", "H332", "H302", "H373", "H410"],
       "from": [
         {
           "source": "clp",

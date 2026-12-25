@@ -1,0 +1,195 @@
+{
+  "id": "barium-carbonate",
+  "names": {
+    "iupac": "barium carbonate",
+    "en": "Barium carbonate",
+    "vi": "Bari cacbonat",
+    "alsoEn": ["witherite"],
+    "alsoVi": []
+  },
+  "formula": "BaCO3",
+  "cas": "513-77-9",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, witherite, volume",
+          "text": "45.81",
+          "value": 45.81,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 148, no. 2542, BaCO3, witherite",
+          "text": "4.43",
+          "note": "read from the scan",
+          "value": 4.43,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "chris",
+          "place": "PubChem CID 10563, Density",
+          "text": "4.3 at 68 °F",
+          "note": "At 20 °C",
+          "value": 4.3,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10563, Density",
+          "text": "4.43 g/cm³",
+          "value": 4.43,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10563, Density",
+          "text": "4.308 g/cu cm",
+          "value": 4.308,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10563, Melting Point",
+          "text": "No melting point; decomposes at >1300 °C",
+          "note": "ICT 1 has a melting point of 1740 °C, but only for a carbon dioxide pressure of 90 atm",
+          "value": 1300,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 10563, Other Experimental Properties",
+          "text": "At about 1300 °C, decomposes into barium oxide and carbon dioxide",
+          "value": 1300,
+          "unit": "°C"
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10563, Melting Point",
+          "text": "1380 °C (decomposes)",
+          "value": 1380,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, witherite",
+          "text": "-1210.9",
+          "value": -1210.9,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "nbs-270-6",
+          "origin": "nbs",
+          "place": "page 93, table 96(16), BaCO3, witherite",
+          "text": "-290.7",
+          "note": "read from the scan",
+          "value": -290.7,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Witherite, line 17645",
+          "text": "Enthalpy of formation: -297.5 kcal/mol",
+          "value": -297.5,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "BaCO3",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 107, barium carbonate",
+          "text": "18: 0.022",
+          "note": "read from the scan",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [[8.8, 0.016], [18, 0.022], [24.2, 0.024]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 10563, Solubility",
+          "text": "In water, 0.0014 g/100 g at 20 °C",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[20, 0.0014]]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10563, Solubility",
+          "text": "Solubility in water, g/100ml at 20 °C: 0.002",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[20, 0.002]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 10563, Physical Description",
+          "text": "WHITE CRYSTALLINE POWDER.",
+          "colour": "white"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 206",
+          "text": "carbonate, BaCO , white",
+          "note": "Precipitate",
+          "colour": "white"
+        },
+        {
+          "source": "hsdb",
+          "origin": "merck-index",
+          "place": "PubChem CID 10563, Color/Form",
+          "text": "White, heavy powder",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "applies": "solid",
+      "pictograms": ["GHS07"],
+      "statements": ["H302"],
+      "from": [
+        {
+          "source": "clp",
+          "place": "Annex VI, table 3, index no. 056-003-00-2",
+          "text": "barium carbonate"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "reviewedBy": []
+}

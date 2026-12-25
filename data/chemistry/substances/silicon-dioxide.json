@@ -4,17 +4,8 @@
     "iupac": "silicon dioxide",
     "en": "Silicon dioxide",
     "vi": "Silic đioxit",
-    "alsoEn": [
-      "silica",
-      "quartz",
-      "sand"
-    ],
-    "alsoVi": [
-      "thạch anh",
-      "cát trắng",
-      "silica",
-      "Silic(IV) oxit"
-    ]
+    "alsoEn": ["silica", "quartz", "sand"],
+    "alsoVi": ["thạch anh", "cát trắng", "silica", "Silic(IV) oxit"]
   },
   "formula": "SiO2",
   "cas": "14808-60-7",
@@ -168,7 +159,7 @@
   "missing": [
     {
       "what": "solubility",
-      "why": "Practically insoluble in water. No measured value for quartz in ICT 4 and Seidell 1919, and none in PubChem CID 24261."
+      "why": "Practically insoluble in water. No measured value for quartz in ICT 4 and PubChem CID 24261. Seidell 1919 (page 597) has only silica gel, which is not quartz: 0.0080 g in 50 cm3 at 25 °C."
     }
   ],
   "reviewedBy": []

@@ -1,0 +1,195 @@
+{
+  "id": "calcium-sulfate-dihydrate",
+  "names": {
+    "iupac": "calcium sulfate dihydrate",
+    "en": "Calcium sulfate dihydrate",
+    "vi": "Canxi sunfat ngậm 2 nước",
+    "alsoEn": ["gypsum"],
+    "alsoVi": ["thạch cao sống", "Canxi sunfat đihiđrat"]
+  },
+  "formula": "CaSO4·2H2O",
+  "cas": "10101-41-4",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, gypsum, volume",
+          "text": "74.69",
+          "value": 74.69,
+          "unit": "cm3/mol"
+        },
+        {
+          "source": "nbs-monograph-25-17",
+          "place": "page 16, gypsum",
+          "text": "(calculated) 2.308 g/cm",
+          "value": 2.308,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "ict-1",
+          "place": "page 143, no. 2249, CaSO4·2H2O",
+          "text": "2.32",
+          "note": "read from the scan",
+          "value": 2.32,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24928, Density",
+          "text": "2.32 g/cm³",
+          "value": 2.32,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 127, row 28",
+          "text": "2.32",
+          "note": "read from the scan",
+          "value": 2.32,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24928, Melting Point",
+          "text": "100-150 °C",
+          "note": "The card calls it a melting point. The crystals lose their water between 100 and 150 °C",
+          "value": 100,
+          "unit": "°C"
+        },
+        {
+          "source": "ostwald-1914",
+          "place": "page 551",
+          "text": "On being heated to 120°, gypsum loses",
+          "note": "It loses three quarters of its water and becomes plaster of Paris",
+          "value": 120,
+          "unit": "°C"
+        },
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 213",
+          "text": "loses its water of crystallization at 80°",
+          "note": "The book says that it loses all of its water",
+          "value": 80,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "usgs-2131",
+          "place": "table 1, gypsum",
+          "text": "-2023.0",
+          "value": -2023,
+          "unit": "kJ/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "place": "PHASES, Gypsum, line 12630",
+          "text": "Enthalpy of formation: -2022.69 kJ/mol",
+          "value": -2022.69,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "CaSO4·2H2O",
+      "from": [
+        {
+          "source": "ict-4",
+          "place": "page 229, CaSO4",
+          "text": "25: 0.01537",
+          "note": "read from the scan. Above 63.5 °C anhydrite (CaSO4) dissolves less and is the stable solid: see the record calcium-sulfate",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [
+            [0, 0.01292],
+            [10, 0.01418],
+            [20, 0.0151],
+            [25, 0.01537],
+            [30, 0.01548],
+            [35, 0.01554],
+            [40, 0.01553],
+            [60, 0.01477]
+          ]
+        },
+        {
+          "source": "seidell-1919",
+          "place": "page 214, calcium sulfate",
+          "text": "0.2085 at 25",
+          "note": "read from the scan. Marden",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[25, 0.2085]]
+        },
+        {
+          "source": "icsc",
+          "place": "PubChem CID 24928, Solubility",
+          "text": "Solubility in water, g/100ml at 20 °C: 0.2",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[20, 0.2]]
+        },
+        {
+          "source": "hsdb",
+          "origin": "crc-handbook",
+          "place": "PubChem CID 24497, Solubility",
+          "text": "0.209 G/100 CC & 0.1619 G/100 CC WATER AT 30 & 100 °C",
+          "note": "Printed for CaSO4. It fits gypsum",
+          "unit": "g/100 cm3 water",
+          "counts": "dry",
+          "points": [[30, 0.209]]
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 127, row 28",
+          "text": "0.241 at 0",
+          "note": "read from the scan. Per 100 parts of water, counted as crystals",
+          "unit": "g/100 g water",
+          "counts": "crystals",
+          "points": [[0, 0.241]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "nbs-monograph-25-17",
+          "place": "page 16, gypsum",
+          "text": "Color Colorless",
+          "note": "read from the scan",
+          "colour": "colourless"
+        },
+        {
+          "source": "mellor-1918",
+          "place": "page 444",
+          "text": "occurs in nature in white masses as gypsum",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

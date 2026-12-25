@@ -4,16 +4,8 @@
     "iupac": "iron(III) oxide",
     "en": "Iron(III) oxide",
     "vi": "Sắt(III) oxit",
-    "alsoEn": [
-      "ferric oxide",
-      "hematite",
-      "haematite",
-      "red iron oxide"
-    ],
-    "alsoVi": [
-      "sắt oxit đỏ",
-      "quặng hematit"
-    ]
+    "alsoEn": ["ferric oxide", "hematite", "haematite", "red iron oxide"],
+    "alsoVi": ["sắt oxit đỏ", "quặng hematit"]
   },
   "formula": "Fe2O3",
   "cas": "1309-37-1",

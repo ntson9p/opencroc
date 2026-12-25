@@ -1,0 +1,120 @@
+{
+  "id": "zinc-hydroxide",
+  "names": {
+    "iupac": "zinc hydroxide",
+    "en": "Zinc hydroxide",
+    "vi": "Kẽm hiđroxit",
+    "alsoEn": [],
+    "alsoVi": []
+  },
+  "formula": "Zn(OH)2",
+  "cas": "20427-58-1",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 118, no. 746, Zn(OH)2",
+          "text": "3.053",
+          "note": "read from the scan",
+          "value": 3.053,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 213, row 6",
+          "text": "3.053",
+          "note": "read from the scan",
+          "value": 3.053,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 118, no. 746, Zn(OH)2",
+          "text": "d. 125",
+          "note": "read from the scan. It becomes zinc oxide",
+          "value": 125,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-3",
+          "origin": "nbs",
+          "place": "page 233, table 33(1), Zn(OH)2, epsilon",
+          "text": "-153.74",
+          "note": "read from the scan. One of several crystal forms. The fresh precipitate has -153.5",
+          "value": -153.74,
+          "unit": "kcal/mol"
+        },
+        {
+          "source": "phreeqc-llnl",
+          "origin": "nbs",
+          "place": "PHASES, Zn(OH)2(epsilon), line 17797",
+          "text": "Enthalpy of formation: -643.281 kJ/mol",
+          "note": "Calculated from the NBS tables",
+          "value": -643.281,
+          "unit": "kJ/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "Zn(OH)2",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 752, zinc hydroxide",
+          "text": "0.01 gm. at 25°",
+          "note": "read from the scan. Bodländer 1898",
+          "unit": "g/L solution",
+          "counts": "dry",
+          "points": [[25, 0.01]]
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 213, row 6",
+          "text": "0.00042 at 18",
+          "note": "read from the scan. Per 100 parts of water. Seidell 1919 has the same number for 1 L, counted as ZnO",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[18, 0.00042]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "prescott-johnson-1904",
+          "place": "page 179",
+          "text": "Zn(OH)2 , white, soluble in excess",
+          "note": "Fresh precipitate",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}

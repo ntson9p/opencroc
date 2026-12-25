@@ -1,0 +1,138 @@
+{
+  "id": "potassium-hydrogencarbonate",
+  "names": {
+    "iupac": "potassium hydrogencarbonate",
+    "en": "Potassium hydrogencarbonate",
+    "vi": "Kali hiđrocacbonat",
+    "alsoEn": ["potassium bicarbonate"],
+    "alsoVi": ["Kali bicacbonat"]
+  },
+  "formula": "KHCO3",
+  "cas": "298-14-6",
+  "roomState": "solid",
+  "values": [
+    {
+      "property": "density",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 155, no. 2978, KHCO3",
+          "text": "2.17",
+          "note": "read from the scan",
+          "value": 2.17,
+          "unit": "g/cm3"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 175, row 38",
+          "text": "2.17",
+          "note": "read from the scan",
+          "value": 2.17,
+          "unit": "g/cm3"
+        }
+      ]
+    },
+    {
+      "property": "decomposition",
+      "from": [
+        {
+          "source": "ict-1",
+          "place": "page 155, no. 2978, KHCO3",
+          "text": "d. <200",
+          "note": "read from the scan. The source says below 200 °C",
+          "value": 200,
+          "unit": "°C"
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 175, row 38",
+          "text": "d. 100-200",
+          "note": "read from the scan. The book gives the range 100 to 200 °C",
+          "value": 200,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "property": "formationEnthalpy",
+      "state": "solid",
+      "celsius": 25,
+      "from": [
+        {
+          "source": "nbs-270-8",
+          "origin": "nbs",
+          "place": "page 67, table 100, KHCO3",
+          "text": "-230.2",
+          "note": "read from the scan. The older NBS Circular 500 has -229.3",
+          "value": -230.2,
+          "unit": "kcal/mol"
+        }
+      ]
+    }
+  ],
+  "solubility": [
+    {
+      "solid": "KHCO3",
+      "from": [
+        {
+          "source": "seidell-1919",
+          "place": "page 508, potassium bicarbonate",
+          "text": "20: 24.9",
+          "note": "read from the scan. Dibbits",
+          "unit": "g/100 g solution",
+          "counts": "dry",
+          "points": [[0, 18.3], [10, 21.7], [20, 24.9], [30, 28.1], [40, 31.2], [60, 37.5]]
+        },
+        {
+          "source": "ict-4",
+          "place": "page 240, KHCO3",
+          "text": "M ± 10%, 20: 3.32",
+          "note": "read from the scan",
+          "unit": "mol/kg water",
+          "counts": "dry",
+          "points": [[0, 2.24], [10, 2.77], [20, 3.32], [30, 3.89], [60, 6.0]]
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 175, row 38",
+          "text": "22.4 at 0, 60 at 60",
+          "note": "read from the scan. Per 100 parts of water",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[0, 22.4]]
+        },
+        {
+          "source": "crc-1926",
+          "origin": "crc-handbook",
+          "place": "page 175, row 38",
+          "text": "22.4 at 0, 60 at 60",
+          "note": "read from the scan. Per 100 parts of water",
+          "unit": "g/100 g water",
+          "counts": "dry",
+          "points": [[60, 60]]
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "state": "solid",
+      "from": [
+        {
+          "source": "usp-1916",
+          "place": "page 331",
+          "text": "colorless, transparent, monoclinic prisms or as a white, granular powder",
+          "colour": "white"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "missing": [],
+  "reviewedBy": []
+}
