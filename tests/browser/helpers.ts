@@ -59,6 +59,12 @@ export const reading = (page: Page, name: string) =>
     .locator(".readings dt", { hasText: new RegExp(`^${name}$`) })
     .locator("xpath=following-sibling::dd[1]");
 
+/** On a Mac, Safari only stops at buttons if somebody also holds this key. */
+export async function pressTab(page: Page): Promise<void> {
+  const isSafari = page.context().browser()?.browserType().name() === "webkit";
+  await page.keyboard.press(isSafari && process.platform === "darwin" ? "Alt+Tab" : "Tab");
+}
+
 /** Chooses something from the menu of the app. */
 export async function choose(page: Page, name: string): Promise<void> {
   await page.getByRole("button", { name: "Menu", exact: true }).click();

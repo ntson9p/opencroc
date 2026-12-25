@@ -45,3 +45,13 @@ Parts that lie on top of something that moves are painted each time, so the orde
 | Circuit of 100 parts with coloured wires, dots and a graph | 43 ms | 23 ms |
 
 The second row also contains three smaller changes: rows of dots are copied as a whole, all wires of one colour are one line, and the graph is drawn at every third picture. While something is dragged, everything is painted each time.
+
+## Addition in M2: dragging in a large circuit
+
+The first test of dragging measured nothing: at a small zoom it missed the part. Measured properly, a circuit of 100 parts with everything switched on followed the mouse after 57 ms at the speed of the reference laptop, 7 ms more than allowed. Three changes brought that to about 41 ms:
+
+- The search for the way of a wire takes a sixth of the time. It estimates the way that is left, and looks up lines instead of comparing with every part. The ways are the same as before, or equally good.
+- While something is dragged, only the wires that it touches look for a new way. This also keeps the rest of the bench still.
+- Rows of moving dots are copied as a whole at smaller zoom levels too.
+
+The test now checks at the end that the parts were really moved.

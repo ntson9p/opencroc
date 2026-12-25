@@ -10,14 +10,11 @@ const placesIn = async (page: Page) => (await sceneIn(page)).parts.map(({ at }) 
 test("WB-01, WB-70: parts can be added, moved, set and removed with the keyboard alone", async ({
   page,
   isMobile,
-  browserName,
 }) => {
   test.skip(isMobile, "phones have no Tab key");
-  // Safari on a Mac moves to buttons with Option+Tab, unless its settings say otherwise.
-  const tab = browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab";
   const add = page.getByRole("button", { name: "Add Battery", exact: true });
   for (let i = 0; i < 40 && !(await add.evaluate((node) => node === document.activeElement)); ) {
-    await page.keyboard.press(tab);
+    await pressTab(page);
     i += 1;
   }
   await expect(add).toBeFocused();

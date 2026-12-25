@@ -10,6 +10,7 @@ import {
   part,
   partsOn,
   pixelsAt,
+  pressTab,
   sceneIn,
   showArea,
   test,
@@ -165,7 +166,7 @@ test("WB-70: the bench can be reached at once, and left again", async ({ page })
   await way.focus();
   expect((await way.boundingBox())?.height).toBeGreaterThan(30);
   await page.keyboard.press("Enter");
-  await page.keyboard.press("Tab");
+  await pressTab(page);
   await expect(partsOn(page, /^Battery/)).toBeFocused();
   // To the properties of a part and back.
   await page.keyboard.press("Enter");

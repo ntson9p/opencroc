@@ -9,8 +9,9 @@ export function leaveField(): void {
     active.blur();
 }
 
+/** Without the button that leads to the bench: it would appear on top of others. */
 const CAN_HAVE_FOCUS =
-  "button:enabled, input:enabled, select:enabled, textarea:enabled, a[href], summary, [tabindex='0']";
+  "button:enabled:not(.skip), input:enabled, select:enabled, textarea:enabled, a[href], summary, [tabindex='0']";
 
 /**
  * Other browsers give the focus to a button that is clicked, but Safari does not. Without

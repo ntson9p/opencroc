@@ -13,6 +13,7 @@ import {
   openLabIn,
   part,
   partsOn,
+  pressTab,
   sceneIn,
   showArea,
   test,
@@ -313,13 +314,13 @@ test("WB-70: a circuit can be wired with the keyboard, and screen readers hear i
     await page.keyboard.press("w");
     await expect(page.locator(".connections :focus")).toHaveCount(1);
     const list = page.getByRole("combobox", { name: `Connection point ${point}` });
-    for (let i = 0; i < 5 && !(await isFocused(list)); i += 1) await page.keyboard.press("Tab");
+    for (let i = 0; i < 5 && !(await isFocused(list)); i += 1) await pressTab(page);
     await page.keyboard.type(to);
     await expect(list.locator("option:checked")).toHaveText(to);
     // Nothing has happened yet, however many lines were passed on the way.
     const before = (await sceneIn(page)).connections.length;
     await list.focus();
-    await page.keyboard.press("Tab");
+    await pressTab(page);
     await page.keyboard.press("Enter");
     // The list is ready for the next wire.
     await expect(list).toBeFocused();
