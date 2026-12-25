@@ -38,6 +38,11 @@ export class History {
     this.#group = group;
   }
 
+  /** The next change is undone on its own, whatever its group. */
+  endGroup(): void {
+    this.#group = undefined;
+  }
+
   undo(): Lab {
     const lab = this.#past.pop();
     if (lab) {

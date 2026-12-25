@@ -14,6 +14,13 @@ export const LIMITS = {
   position: 1_000_000,
 } as const;
 
+/** These names have a special meaning in JavaScript and never occur in a real lab. */
+export const FORBIDDEN_KEYS: ReadonlySet<string> = new Set([
+  "__proto__",
+  "constructor",
+  "prototype",
+]);
+
 /** Names of things inside a lab. Letters, digits, "-" and "_"; no dots. */
 export const idSchema = z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,63}$/);
 export const typeSchema = z
@@ -21,7 +28,10 @@ export const typeSchema = z
   .regex(/^[a-z][A-Za-z0-9]*(\.[A-Za-z0-9]+)+$/)
   .max(100);
 export const subjectSchema = z.string().regex(/^[a-z][A-Za-z0-9]{0,63}$/);
-const propNameSchema = z.string().regex(/^[a-z][A-Za-z0-9]{0,63}$/);
+const propNameSchema = z
+  .string()
+  .regex(/^[a-z][A-Za-z0-9]{0,63}$/)
+  .refine((name) => !FORBIDDEN_KEYS.has(name), "this name is not allowed");
 
 /** "part.port" in connections, "part.quantity" in displays. */
 export const endSchema = z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,63}\.[a-z][A-Za-z0-9]{0,63}$/);

@@ -1,9 +1,7 @@
 import { LabError } from "./errors.ts";
-import { describeIssue, type Lab, labSchema } from "./schema.ts";
+import { describeIssue, FORBIDDEN_KEYS, type Lab, labSchema } from "./schema.ts";
 
 const MAX_DEPTH = 16;
-/** These names have a special meaning in JavaScript and never occur in a real lab. */
-const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
 function checkPlainData(value: unknown, depth = 0): void {
   if (depth > MAX_DEPTH) throw new LabError("file.invalid", "The data is nested too deeply.");

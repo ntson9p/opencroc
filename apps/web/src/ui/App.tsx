@@ -2,6 +2,7 @@ import { hashToLab, type LabFile, labToHash } from "@lab/model";
 import { useCallback, useEffect, useRef, useState } from "react";
 import brand from "../../../../brand.json" with { type: "json" };
 import { chooseFile, saveFile } from "../files.ts";
+import { leaveField } from "../focus.ts";
 import { useRun, useTools, useWorkbench } from "../hooks.ts";
 import { LANGUAGES, type Language, useTranslator } from "../i18n.ts";
 import { emptyLab } from "../workbench.ts";
@@ -63,16 +64,30 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
   }, [workbench, propose]);
 
   useEffect(() => {
-    if (!unsaved) return;
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    const warn = (event: BeforeUnloadEvent) => {
+      leaveField();
+      if (!workbench.getState().unsaved) return;
+      event.preventDefault();
+      // Chrome and Edge before 119 need this instead.
+      event.returnValue = "unsaved";
+    };
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
-  }, [unsaved]);
+  }, [workbench]);
+
+  useEffect(() => {
+    // Before any button does its work.
+    const onClick = (event: MouseEvent) => {
+      const active = document.activeElement;
+      if (!(event.target instanceof Node && active?.contains(event.target))) leaveField();
+    };
+    document.addEventListener("click", onClick, { capture: true });
+    return () => document.removeEventListener("click", onClick, { capture: true });
+  }, []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      // Text fields have their own undo.
-      if (event.target instanceof HTMLInputElement || !(event.ctrlKey || event.metaKey)) return;
+      if (!(event.ctrlKey || event.metaKey) || document.querySelector("dialog[open]")) return;
       const key = event.key.toLowerCase();
       if (key === "y" || (key === "z" && event.shiftKey)) workbench.redo();
       else if (key === "z") workbench.undo();

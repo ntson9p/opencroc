@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useRun, useTools, useWorkbench } from "../hooks.ts";
+import { useReadings, useRun, useTools, useWorkbench } from "../hooks.ts";
 import { useTranslator } from "../i18n.ts";
 import { Button } from "./controls.tsx";
 
@@ -53,21 +53,21 @@ export function Toolbar({ children }: { children: ReactNode }) {
 
 function Clock() {
   const translator = useTranslator();
-  const tenths = useRun((run) => Math.floor(run.time / 1e8));
-  const speed = useRun((run) => run.speed);
+  const { time, speed, running, achieved } = useReadings();
+  // In slow motion, more decimals show that time is moving.
+  const decimals = Math.min(Math.max(1 - Math.floor(Math.log10(speed)), 1), 4);
+  const shown = Math.floor((time / 1e9) * 10 ** decimals) / 10 ** decimals;
   // Small dips are normal. Only a lasting slowdown is worth a message.
-  const behind = useRun((run) =>
-    run.running && run.achieved < 0.9 ? Number((run.achieved * run.speed).toPrecision(1)) : 0,
-  );
+  const behind = running && achieved < 0.9 ? achieved * speed : 0;
   return (
     <>
       <span className="clock">
-        {translator.text("run.time", { time: translator.fixed(tenths / 10, 1) })}
+        {translator.text("run.time", { time: translator.fixed(shown, decimals) })}
       </span>
       <span className="behind" role="status">
         {behind > 0 &&
           translator.text("run.behind", {
-            speed: translator.number(behind),
+            speed: translator.number(behind, 2),
             wanted: translator.number(speed),
           })}
       </span>

@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { type TextKey, useTranslator } from "../i18n.ts";
 import { Icon, type IconName } from "./icons.tsx";
 
@@ -71,7 +71,9 @@ export function useDraft(value: string, commit: (text: string) => boolean) {
       value: draft ?? value,
       onChange: (event: { target: { value: string } }) => setDraft(event.target.value),
       onBlur: finish,
-      onKeyDown: (event: { key: string }) => {
+      onKeyDown: (event: KeyboardEvent) => {
+        // While typing, undo belongs to the field. Otherwise it belongs to the lab.
+        if (draft !== undefined && (event.ctrlKey || event.metaKey)) event.stopPropagation();
         if (event.key === "Enter") finish();
         if (event.key === "Escape") {
           setDraft(undefined);

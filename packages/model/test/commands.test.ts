@@ -9,6 +9,7 @@ import {
   type Lab,
   LabError,
   LIMITS,
+  Registry,
   standardParts,
   toEngineScene,
 } from "../src/index.ts";
@@ -43,6 +44,14 @@ describe("commands", () => {
   test("parts get the next free name", () => {
     const result = run(emptyLab, add(), add("placeholder2"), add());
     expect(result.created).toEqual(["placeholder1", "placeholder2", "placeholder3"]);
+  });
+
+  test("names are valid even if the type is a number, like a chip", () => {
+    const [chip] = standardParts.all.map((part) => ({ ...part, type: "bench.4017" }));
+    const add4017 = { ...add(), type: "bench.4017" } as Command;
+    const { lab, created } = applyCommands(emptyLab, [add4017, add4017], new Registry([chip]));
+    expect(created).toEqual(["part4017_1", "part4017_2"]);
+    expect(() => checkLab(lab)).not.toThrow();
   });
 
   test("removing a part also removes its wires and graph lines", () => {
@@ -113,6 +122,7 @@ describe("commands", () => {
       ["command.lastScene", { command: "removeScene", ...at }],
       ["command.invalid", { command: "explode" } as unknown as Command],
       ["command.invalid", { ...add(), at: [Number.NaN, 0] } as Command],
+      ["command.invalid", { command: "setScene", ...at, settings: { constructor: true } }],
     ];
     for (const [code, command] of cases) expectError(code, () => run(pair, command));
   });
@@ -159,6 +169,12 @@ describe("undo", () => {
     expect(history.redo()).toBe(lab);
     history.push(run(lab, add()).lab, "move a");
     expect(history.undo()).toBe(lab);
+    // Something else happened in between, such as saving.
+    const more = run(lab, add()).lab;
+    history.push(more, "move a");
+    history.endGroup();
+    history.push(run(more, add()).lab, "move a");
+    expect(history.undo()).toBe(more);
   });
 });
 

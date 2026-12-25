@@ -16,6 +16,8 @@ use lab_num::{cos, sin};
 use std::f64::consts::TAU;
 
 const STEP: u64 = 1_000_000;
+/// Nanoseconds in an hour.
+const HOUR: f64 = 3.6e12;
 const SNAPSHOT_VERSION: u8 = 1;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -217,7 +219,8 @@ impl Engine for PlaceholderEngine {
         };
         Ok(Explanation {
             grade: Grade::Checked,
-            tolerance: Some(size * 1e-9),
+            // Rounding adds up: measured at most 0.12e-9 per simulated hour.
+            tolerance: Some(size * 1e-9 * (1.0 + self.time.0 as f64 / HOUR)),
             unit,
             method: "Exact rotation in steps of 1 ms",
             sources: vec!["Compared with amplitude × cos(2π × frequency × time)"],
@@ -265,12 +268,13 @@ mod tests {
     }
 
     #[test]
-    fn matches_the_exact_answer_for_an_hour() {
+    fn matches_the_exact_answer_for_a_day() {
         let mut engine = PlaceholderEngine::load(&scene(&[("a", 0.05, 0.7)])).unwrap();
-        for minute in 1..=60u64 {
-            engine.advance(Nanos(60_000_000_123)).unwrap();
+        for step in 1..=96u64 {
+            let quarter = 900_000_000_123;
+            engine.advance(Nanos(quarter)).unwrap();
             // Whole turns are removed first, so the reference itself stays exact.
-            let turns = 7 * minute * 60_000_000_123 % 10_000_000_000;
+            let turns = 7 * step * quarter % 10_000_000_000;
             let phase = TAU * turns as f64 / 1e10;
             let tolerance = engine.explain("a.displacement").unwrap().tolerance.unwrap();
             assert!((value(&engine, "a.displacement") - 0.05 * cos(phase)).abs() <= tolerance);

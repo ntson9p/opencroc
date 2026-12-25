@@ -143,6 +143,22 @@ describe("running a scene", () => {
     expect(runner.state.values[0]).toBe(0.05);
   });
 
+  test("nothing is shown about an old scene after moving to another", async () => {
+    const runner = new Runner(directLink());
+    await runner.reset(scene, names);
+    const again = runner.reset(scene, names);
+    // The same scene: values stay until the new ones arrive.
+    expect(runner.state.values).toHaveLength(1);
+    await again;
+    runner.clear();
+    expect(runner.state).toMatchObject({ quantities: [], time: 0, running: false });
+    expect(runner.state.values).toHaveLength(0);
+    await runner.reset(sceneWith(9), names);
+    expect(runner.state.values).toHaveLength(0);
+    await runner.reset(scene, names);
+    expect(runner.state).toMatchObject({ error: undefined, quantities: names });
+  });
+
   test("an error stops the clock, and the next good edit starts again", async () => {
     const runner = new Runner(directLink());
     await runner.reset(scene, names);
@@ -152,6 +168,7 @@ describe("running a scene", () => {
     await runner.apply(sceneWith(9), names);
     expect(runner.state.running).toBe(false);
     expect(runner.state.error).toMatchObject({ code: "engine.badValue", part: "a" });
+    expect(runner.state.values).toHaveLength(0);
     runner.play();
     expect(runner.state.running).toBe(false);
     await runner.apply(scene, names);

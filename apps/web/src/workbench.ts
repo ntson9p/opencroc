@@ -58,6 +58,9 @@ export class Workbench {
   readonly parts: Registry;
   readonly changes = new Listeners();
   readonly runs = new Listeners();
+  /** Like `runs`, but at most ten times per second while running. */
+  readonly readings = new Listeners();
+  #lastReading = 0;
   #history: History;
   #assets: LabFile["assets"] = new Map();
   #saved: Lab;
@@ -67,7 +70,13 @@ export class Workbench {
 
   constructor(lab: Lab, parts: Registry, link: EngineLink) {
     this.parts = parts;
-    this.runner = new Runner(link, () => this.runs.notify());
+    this.runner = new Runner(link, () => {
+      this.runs.notify();
+      const now = performance.now();
+      if (this.runner.state.running && now - this.#lastReading < 100) return;
+      this.#lastReading = now;
+      this.readings.notify();
+    });
     this.#history = new History(lab);
     this.#saved = lab;
     this.#state = this.#describe(undefined, undefined, 0);
@@ -86,6 +95,7 @@ export class Workbench {
     try {
       const { lab, created } = applyCommands(this.#history.current, commands, this.parts);
       this.#history.push(lab, group);
+      this.#setProblem(undefined);
       const added = created.at(-1);
       if (added === undefined) this.#update();
       else if (lab.scenes.some((scene) => scene.id === added)) this.#update({ scene: added });
@@ -99,11 +109,13 @@ export class Workbench {
 
   undo(): void {
     this.#history.undo();
+    this.#setProblem(undefined);
     this.#update();
   }
 
   redo(): void {
     this.#history.redo();
+    this.#setProblem(undefined);
     this.#update();
   }
 
@@ -114,19 +126,25 @@ export class Workbench {
     this.#saved = lab;
     this.#state = this.#describe(undefined, undefined, this.#state.opened + 1);
     this.changes.notify();
+    this.runner.clear();
     void this.#startScene();
   }
 
   markSaved(): void {
     this.#saved = this.#history.current;
+    // One undo must not go past the saved state.
+    this.#history.endGroup();
     this.#update();
   }
 
   select(id: string | undefined): void {
-    if (id !== this.#state.selection?.id) this.#update({ selection: id });
+    if (id === this.#state.selection?.id) return;
+    this.#history.endGroup();
+    this.#update({ selection: id });
   }
 
   showScene(id: string): void {
+    this.#history.endGroup();
     this.#update({ scene: id });
   }
 
@@ -170,11 +188,16 @@ export class Workbench {
 
   #update(change: { scene?: string; selection?: string | undefined } = {}): void {
     const old = this.#state;
+    const { problem } = old;
     const selection = "selection" in change ? change.selection : old.selection?.id;
-    this.#state = this.#describe(change.scene ?? old.scene.id, selection, old.opened);
+    // Errors stay until the user has read them or has made another edit.
+    const next = this.#describe(change.scene ?? old.scene.id, selection, old.opened);
+    this.#state = { ...next, problem };
     this.changes.notify();
-    if (this.#state.scene.id !== old.scene.id) void this.#startScene();
-    else if (this.#state.scene !== old.scene || this.#state.lab.seed !== old.lab.seed) {
+    if (this.#state.scene.id !== old.scene.id) {
+      this.runner.clear();
+      void this.#startScene();
+    } else if (this.#state.scene !== old.scene || this.#state.lab.seed !== old.lab.seed) {
       void this.#changeScene();
     }
   }

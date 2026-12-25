@@ -1,6 +1,7 @@
 // Checks rules of this project that no other tool knows. CONTRIBUTING.md explains them.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path/posix";
 import { LAB_ERROR_CODES, type LocalText, standardParts } from "../packages/model/src/index.ts";
 
 const problems: string[] = [];
@@ -13,11 +14,27 @@ const files = git("ls-files", "--cached", "--others", "--exclude-standard").filt
 
 /** Apache folders may be reused by anyone, so they must not depend on AGPL folders. */
 function checkLicences(): void {
-  const apache = /^(crates|data|packages\/(model|engine-client|mcp-server))\//;
-  const agpl = /(@lab\/(render|web)|\/(packages\/render|apps|i18n)\/)/;
+  const apache =
+    /^(crates|data|packages\/(model|engine-client|mcp-server)|tests\/(reference|files))\//;
+  const ours = new Map(
+    files
+      .filter((file) => /^(packages|apps)\/[^/]+\/package\.json$/.test(file))
+      .map((file) => [json(file).name as string, dirname(file)]),
+  );
+  /** Where a quoted text leads, if it is the address of something in this project. */
+  const target = (from: string, text: string) => {
+    if (/^\.\.?\//.test(text)) return join(dirname(from), text);
+    const name = text.split("/").slice(0, 2).join("/");
+    return ours.has(name) ? `${ours.get(name)}/` : undefined;
+  };
   for (const path of files.filter((file) => apache.test(file))) {
-    if (/\.(ts|tsx|js|rs|toml|json)$/.test(path) && agpl.test(read(path))) {
-      problems.push(`${path} is Apache-2.0 and must not use an AGPL folder.`);
+    // Type settings are shared, but are not part of the result.
+    if (!/\.(ts|tsx|js|rs|toml|json)$/.test(path) || path.endsWith("tsconfig.json")) continue;
+    for (const [, text = ""] of read(path).matchAll(/["'`]([^"'`\n]+)["'`]/g)) {
+      const used = target(path, text);
+      if (used !== undefined && !apache.test(`${used}/`)) {
+        problems.push(`${path} is Apache-2.0 and must not use "${text}".`);
+      }
     }
   }
   for (const path of files.filter((file) => /^(packages|apps)\/[^/]+\/package\.json$/.test(file))) {
@@ -126,8 +143,13 @@ function checkTranslations(): void {
  * reference files may come together with the engine they test.
  */
 function checkReferences(base: string): void {
-  const changed = git("diff", "--name-only", "--diff-filter=MDR", `${base}...HEAD`);
-  const engines = changed.filter((path) => /^crates\/[^/]+\/src\//.test(path));
+  // Without this option, a moved file would only appear under its new name.
+  const compare = ["diff", "--name-only", "--no-renames"];
+  const changed = git(...compare, "--diff-filter=MD", `${base}...HEAD`);
+  // The compiler and the libraries decide about results as much as our code.
+  const engines = git(...compare, `${base}...HEAD`).filter((path) =>
+    /^(crates\/|\.cargo\/|Cargo\.(toml|lock)$|rust-toolchain\.toml$)/.test(path),
+  );
   const trusted = changed.filter((path) => path.startsWith("tests/reference/"));
   if (engines.length > 0 && trusted.length > 0) {
     problems.push(`Change engines and reference values separately: ${[...engines, ...trusted]}`);

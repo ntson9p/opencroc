@@ -3,10 +3,12 @@ import type { LabFile } from "./container.ts";
 import { LabError } from "./errors.ts";
 import { parseLab } from "./parse.ts";
 import type { Lab } from "./schema.ts";
-import { inflate } from "./zip.ts";
+import { crc32, inflate } from "./zip.ts";
 
 export const MAX_LINK_CHARS = 8000;
 const PREFIX = "#lab=1.";
+/** Links are copied by hand and cut by chat programs, so they carry a checksum. */
+const CHECKSUM_BYTES = 4;
 
 const damaged = () => new LabError("link.damaged", "The link is incomplete or damaged.");
 
@@ -35,7 +37,11 @@ export function labToHash({ lab, assets }: LabFile): string {
     throw new LabError("link.hasImages", "A lab with images cannot be a link. Send the file.");
   }
   const json = new TextEncoder().encode(JSON.stringify(lab));
-  const hash = PREFIX + toBase64Url(deflateSync(json, { level: 9 }));
+  const packed = deflateSync(json, { level: 9 });
+  const data = new Uint8Array(packed.length + CHECKSUM_BYTES);
+  data.set(packed);
+  new DataView(data.buffer).setUint32(packed.length, crc32(packed));
+  const hash = PREFIX + toBase64Url(data);
   if (hash.length > MAX_LINK_CHARS) {
     throw new LabError("link.tooLong", "This lab is too large for a link. Send the file.");
   }
@@ -50,9 +56,12 @@ export function hashToLab(hash: string): Lab | undefined {
   }
   if (hash.length > MAX_LINK_CHARS) throw damaged();
   const data = fromBase64Url(hash.slice(PREFIX.length));
+  const end = data.length - CHECKSUM_BYTES;
+  const packed = data.subarray(0, Math.max(end, 0));
+  if (end < 0 || new DataView(data.buffer).getUint32(end) !== crc32(packed)) throw damaged();
   let text: string;
   try {
-    text = new TextDecoder("utf-8", { fatal: true }).decode(inflate(data, 8 * 1024 * 1024));
+    text = new TextDecoder("utf-8", { fatal: true }).decode(inflate(packed, 8 * 1024 * 1024));
   } catch {
     throw damaged();
   }

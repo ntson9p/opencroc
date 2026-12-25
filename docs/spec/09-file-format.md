@@ -8,7 +8,7 @@ One open format is used for saving, sharing, lessons and MCP. The schema and its
 |---|---|
 | `.lab` | ZIP file with `lab.json` and an `assets/` folder |
 | `.lab.json` | The JSON alone, when there are no images |
-| Link | The JSON, compressed and placed after `#` in the address |
+| Link | The JSON, compressed, with a checksum, placed after `#` in the address. A damaged link is refused and never opens a different lab |
 
 Limits: 20 MB per file, 500 parts per scene, 20 scenes. Links hold up to 8,000 characters.
 

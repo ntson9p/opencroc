@@ -8,7 +8,7 @@ No dates are given, because we have no measured speed yet. After M1 there will b
 |---|---|---|
 | **M0 Foundations** | Repository, build, licences, lab file format, commands, empty workbench, test tools | A lab with one placeholder part can be saved, opened, undone and shared by link. The drawing test in [02](02-architecture.md#drawing) passes. Identical numbers in Chrome, Firefox, Safari and Node.js |
 | **M1 Circuit engine** | R1 parts and solver, no polished interface | All 60 reference circuits meet their tolerances. 10,000 random circuits solve or give a named error |
-| **M2 Workbench** | Building, running, graphs, properties, both languages, accessibility | Every R1 `WB` requirement has a passing test |
+| **M2 Workbench** | Building, running, graphs, properties, both languages, accessibility, automatic saving in the browser, offline use | Every R1 `WB` requirement has a passing test |
 | **M3 MCP** | Tools in [10](10-mcp.md) | The agent acceptance test passes |
 | **R1 Circuits** | M0–M3, 24 activities, accuracy page | [Release checklist](#release-checklist) complete |
 | **R1.x** | Remaining circuit parts, 4000 and 7400 chips | 150 or more part types |

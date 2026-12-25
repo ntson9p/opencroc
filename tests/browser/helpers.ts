@@ -3,9 +3,11 @@ import { test as base, expect, type Page } from "@playwright/test";
 import { type LabFile, openLab } from "../../packages/model/src/index.ts";
 
 /** Every test also checks that nothing is loaded from elsewhere and nothing goes wrong quietly. */
-export const test = base.extend<{ clean: undefined }>({
+export const test = base.extend<{ clean: undefined; expectTrouble: boolean }>({
+  /** For the few tests that cause messages on the console on purpose. */
+  expectTrouble: [false, { option: true }],
   clean: [
-    async ({ context, baseURL }, use) => {
+    async ({ context, baseURL, expectTrouble }, use) => {
       const problems: string[] = [];
       context.on("request", (request) => {
         const url = new URL(request.url());
@@ -13,9 +15,7 @@ export const test = base.extend<{ clean: undefined }>({
       });
       context.on("weberror", (error) => problems.push(error.error().message));
       context.on("console", (message) => {
-        // One test provokes this on purpose and checks the result.
-        const blocked = message.text().includes("Content Security Policy");
-        if (message.type() === "error" && !blocked) problems.push(message.text());
+        if (message.type() === "error" && !expectTrouble) problems.push(message.text());
       });
       await use(undefined);
       expect(problems).toEqual([]);

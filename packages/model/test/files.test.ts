@@ -44,6 +44,13 @@ describe("saving and opening", () => {
     expect(packLab(opened)).toEqual(file);
   });
 
+  test("a file made with an ordinary ZIP program opens", () => {
+    const entries = { "lab.json": strToU8(formatLab(sample)), "assets/": new Uint8Array() };
+    const opened = openLab(zipSync({ ...entries, "assets/photo.png": png }));
+    expect(opened.lab).toEqual(sample);
+    expect([...opened.assets.keys()]).toEqual(["assets/photo.png"]);
+  });
+
   test("plain JSON opens too", () => {
     expect(openLab(strToU8(formatLab(sample))).lab).toEqual(sample);
   });
@@ -76,6 +83,23 @@ describe("share links", () => {
     }
     expectError("link.damaged", () => hashToLab(`${hash.slice(0, -4)}%%%%`));
     expectError("file.newer", () => hashToLab("#lab=2.abc"));
+  });
+
+  test("no single wrong character can open a different lab", () => {
+    const hash = labToHash({ lab: sample, assets: none });
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    for (let at = 7; at < hash.length; at += 1) {
+      for (const letter of letters) {
+        let lab: Lab | undefined;
+        try {
+          lab = hashToLab(hash.slice(0, at) + letter + hash.slice(at + 1));
+        } catch (error) {
+          expect(error).toBeInstanceOf(LabError);
+        }
+        // The last character has bits that mean nothing.
+        if (lab && formatLab(lab) !== formatLab(sample)) throw new Error(`${at} ${letter}`);
+      }
+    }
   });
 
   test("labs that do not fit are refused", () => {

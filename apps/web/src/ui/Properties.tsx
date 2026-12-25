@@ -1,6 +1,6 @@
-import type { Part, PartDefinition, PropDefinition } from "@lab/model";
+import { type Part, type PartDefinition, type PropDefinition, problemWith } from "@lab/model";
 import { useId } from "react";
-import { useRun, useTools, useWorkbench } from "../hooks.ts";
+import { useReadings, useTools, useWorkbench } from "../hooks.ts";
 import { parseNumber, useTranslator } from "../i18n.ts";
 import { Button, useDraft } from "./controls.tsx";
 
@@ -77,14 +77,17 @@ function NumberField({
   const { workbench } = useTools();
   const { scene } = useWorkbench();
   const id = useId();
-  const value = Number(part.props[name] ?? prop.default);
-  const { refused, input } = useDraft(translator.number(value, 15), (text) => {
+  // A file from elsewhere can hold anything. It is shown as it is, and marked.
+  const stored = part.props[name] ?? prop.default;
+  const shown = typeof stored === "number" ? translator.number(stored, 15) : String(stored);
+  const { refused: refusedDraft, input } = useDraft(shown, (text) => {
     const next = parseNumber(text);
-    if (next === undefined || next < prop.min || next > prop.max) return false;
+    if (next === undefined || problemWith(prop, next)) return false;
     return workbench.run([
       { command: "setProp", scene: scene.id, part: part.id, name, value: next },
     ]);
   });
+  const refused = refusedDraft || problemWith(prop, stored) !== undefined;
   return (
     <div className="field">
       <label htmlFor={id}>{translator.local(prop.name)}</label>
@@ -113,10 +116,7 @@ function NumberField({
 
 function Readings({ part, definition }: { part: Part; definition: PartDefinition }) {
   const translator = useTranslator();
-  const { workbench } = useTools();
-  // While running, ten updates per second are easier to read than sixty.
-  useRun(({ running, time, values }) => (running ? Math.floor(time / 1e8) : values));
-  const { quantities, values } = workbench.getRun();
+  const { quantities, values } = useReadings();
   return (
     <>
       <h3>{translator.text("properties.readings")}</h3>

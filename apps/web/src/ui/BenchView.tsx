@@ -72,7 +72,7 @@ function PartList({ onEdit }: { onEdit: () => void }) {
     if (event.ctrlKey || event.metaKey) return;
     if (arrow) {
       const at = [part.at[0] + arrow[0], part.at[1] + arrow[1]] as const;
-      edit({ command: "movePart", ...target, at }, `move ${part.id}`);
+      edit({ command: "movePart", ...target, at }, `move ${scene.id} ${part.id}`);
     } else if (event.key === "Delete" || event.key === "Backspace") {
       edit({ command: "removePart", ...target });
       list.current?.focus();

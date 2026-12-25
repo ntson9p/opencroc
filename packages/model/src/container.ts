@@ -59,6 +59,10 @@ export function openLab(file: Uint8Array): LabFile {
   const json = assets.get(LAB_NAME);
   if (!json) throw new LabError("file.notALab", "This is not a lab file.");
   assets.delete(LAB_NAME);
-  for (const [name, data] of assets) checkAsset(name, data);
+  for (const [name, data] of assets) {
+    // Ordinary ZIP programs also store the folder itself.
+    if (name.endsWith("/") && data.length === 0) assets.delete(name);
+    else checkAsset(name, data);
+  }
   return { lab: parseLab(decode(json)), assets };
 }

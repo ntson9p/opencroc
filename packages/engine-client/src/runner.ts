@@ -2,6 +2,8 @@ import type { EngineScene, LabError } from "@lab/model";
 import { EngineFailure } from "./errors.ts";
 import type { EngineLink } from "./protocol.ts";
 
+/** Nothing has been measured. */
+const NOTHING = { quantities: [], values: new Float64Array() } as const;
 /** Longest real time that one frame may catch up, in milliseconds. */
 const MAX_FRAME = 100;
 /** Work allowed per frame. Leaves time for messages and drawing. */
@@ -37,8 +39,7 @@ export class Runner {
     time: 0,
     speed: 1,
     achieved: 1,
-    quantities: [],
-    values: new Float64Array(),
+    ...NOTHING,
     error: undefined,
   };
   /** Replies to older scenes are ignored. */
@@ -55,10 +56,19 @@ export class Runner {
     return this.#state;
   }
 
-  /** Starts again from time zero with this scene. */
+  /**
+   * Starts again from time zero with this scene. The old values stay until the
+   * new ones arrive, so nothing flickers. For another scene, call `clear` first.
+   */
   async reset(scene: EngineScene, quantities: readonly string[]): Promise<void> {
-    this.#update({ running: false, time: 0, achieved: 1, error: undefined });
+    this.#update({ running: false, achieved: 1 });
     await this.#replace("open", scene, quantities);
+  }
+
+  /** Forgets everything about the old scene. */
+  clear(): void {
+    this.#scene += 1;
+    this.#update({ running: false, time: 0, achieved: 1, error: undefined, ...NOTHING });
   }
 
   /** Changes the scene without going back to time zero. */
@@ -85,7 +95,7 @@ export class Runner {
   /** Reports a problem found before the engine was asked. */
   fail(error: LabError): void {
     this.#scene += 1;
-    this.#update({ running: false, quantities: [], values: new Float64Array(), error });
+    this.#update({ running: false, error, ...NOTHING });
   }
 
   /** Call once per screen frame with the current time in milliseconds. */
@@ -119,7 +129,7 @@ export class Runner {
     this.#scene += 1;
     await this.#ask(async () => {
       const { time, values } = await this.#link.request(name, { scene, quantities });
-      return { time, values, quantities };
+      return { time, values, quantities, error: undefined };
     });
   }
 
@@ -132,8 +142,10 @@ export class Runner {
       if (scene === this.#scene) this.#update(update);
     } catch (error) {
       if (scene === this.#scene) {
+        // Without an answer there is nothing to show. Old values would mislead.
         this.#update({
           running: false,
+          ...NOTHING,
           error:
             error instanceof EngineFailure
               ? error

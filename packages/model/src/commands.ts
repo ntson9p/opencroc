@@ -98,7 +98,10 @@ function fail(code: LabErrorCode, message: string, params?: Record<string, strin
   throw new LabError(code, message, params);
 }
 
-function nextId(base: string, taken: ReadonlySet<string>): string {
+/** "circuit.lamp" gives "lamp1", and "circuit.4017" gives "part4017_1". */
+function nextId(type: string, taken: ReadonlySet<string>): string {
+  const last = (type.split(".").at(-1) ?? "").slice(0, 40);
+  const base = /^[A-Za-z]/.test(last) ? last : `part${last}_`;
   let number = 1;
   while (taken.has(`${base}${number}`)) number += 1;
   return `${base}${number}`;
@@ -174,7 +177,7 @@ function editScene(scene: Scene, command: SceneCommand, parts: Registry, created
         });
       }
       for (const [name, value] of Object.entries(props)) checkProp(definition, name, value);
-      const id = chooseId(command.id, definition.type.split(".").at(-1) ?? "part", names());
+      const id = chooseId(command.id, definition.type, names());
       created.push(id);
       const part: Part = {
         id,

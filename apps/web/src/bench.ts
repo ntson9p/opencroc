@@ -15,6 +15,7 @@ import {
   type View,
   zoom,
 } from "@lab/render";
+import { leaveField } from "./focus.ts";
 import { onThemeChange, readTheme } from "./theme.ts";
 import type { Workbench } from "./workbench.ts";
 
@@ -29,6 +30,9 @@ export const partButtonId = (part: string) => `part-${part}`;
 type Gesture =
   | { readonly kind: "part"; readonly part: Part; readonly grab: Point; readonly start: Point }
   | { readonly kind: "pan"; readonly start: Point; moved: boolean };
+
+/** Travel is measured on the screen, because the canvas may move under the pointer. */
+const onScreen = (event: MouseEvent): Point => [event.clientX, event.clientY];
 
 function snap([x, y]: Point, free: boolean): Point {
   // Dividing by a whole number keeps files tidy: 0.3, not 0.30000000000000004.
@@ -157,8 +161,7 @@ export class Bench {
   #down(event: PointerEvent): void {
     if (event.button > 1) return;
     // Leaving a field stores what was typed, before another part is selected.
-    const focused = document.activeElement;
-    if (focused instanceof HTMLElement && focused.matches("input, select")) focused.blur();
+    leaveField();
     const point = this.#pointOf(event);
     this.#canvas.setPointerCapture(event.pointerId);
     this.#pointers.set(event.pointerId, point);
@@ -176,9 +179,9 @@ export class Bench {
       this.#workbench.select(part.id);
       document.getElementById(partButtonId(part.id))?.focus({ preventScroll: true });
       const grab: Point = [part.at[0] - at[0], part.at[1] - at[1]];
-      this.#gesture = { kind: "part", part, grab, start: point };
+      this.#gesture = { kind: "part", part, grab, start: onScreen(event) };
     } else {
-      this.#gesture = { kind: "pan", start: point, moved: false };
+      this.#gesture = { kind: "pan", start: onScreen(event), moved: false };
     }
   }
 
@@ -193,12 +196,14 @@ export class Bench {
     }
     const gesture = this.#gesture;
     if (!gesture) return;
-    const travel = Math.hypot(point[0] - gesture.start[0], point[1] - gesture.start[1]);
+    const [x0, y0] = onScreen(event);
+    const [dx, dy] = [x0 - gesture.start[0], y0 - gesture.start[1]];
+    const travel = Math.hypot(dx, dy);
     if (gesture.kind === "pan") {
       if (!gesture.moved && travel < DRAG_START) return;
-      const from = gesture.moved ? before : gesture.start;
+      const step: Point = gesture.moved ? [point[0] - before[0], point[1] - before[1]] : [dx, dy];
       gesture.moved = true;
-      this.#setView(pan(this.#view, point[0] - from[0], point[1] - from[1]));
+      this.#setView(pan(this.#view, ...step));
     } else if (this.#preview || travel >= DRAG_START) {
       const [x, y] = toBench(this.#view, point);
       const at = snap([x + gesture.grab[0], y + gesture.grab[1]], event.altKey);
@@ -227,6 +232,9 @@ export class Bench {
       this.#workbench.run([{ command: "movePart", scene: scene.id, part, at }]);
     } else if (gesture?.kind === "pan" && !gesture.moved) {
       this.#workbench.select(undefined);
+      // Otherwise the keyboard would still act on the part.
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && active.id.startsWith(partButtonId(""))) active.blur();
     }
   }
 

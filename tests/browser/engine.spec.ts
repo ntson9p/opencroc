@@ -68,19 +68,23 @@ test("a running scene gives the same bits here and in Node.js", async ({ page })
   expect(refused?.error?.code).toBe("engine.unknownSubject");
 });
 
-test("scripts from a page or a lab cannot run", async ({ page }) => {
-  // The refusal is reported on the console, which this page is allowed to do.
-  await page.goto("/");
-  const ran = await page.evaluate(() => {
-    const script = document.createElement("script");
-    script.textContent = "window.attacked = true";
-    const seen = new Promise((resolve) =>
-      document.addEventListener("securitypolicyviolation", (event) =>
-        resolve(event.effectiveDirective),
-      ),
-    );
-    document.body.append(script);
-    return seen.then((directive) => [directive, "attacked" in window]);
+test.describe("the security policy", () => {
+  // The browser reports the refusal on the console.
+  test.use({ expectTrouble: true });
+
+  test("scripts from a page or a lab cannot run", async ({ page }) => {
+    await page.goto("/");
+    const ran = await page.evaluate(() => {
+      const script = document.createElement("script");
+      script.textContent = "window.attacked = true";
+      const seen = new Promise((resolve) =>
+        document.addEventListener("securitypolicyviolation", (event) =>
+          resolve(event.effectiveDirective),
+        ),
+      );
+      document.body.append(script);
+      return seen.then((directive) => [directive, "attacked" in window]);
+    });
+    expect(ran).toEqual(["script-src-elem", false]);
   });
-  expect(ran).toEqual(["script-src-elem", false]);
 });

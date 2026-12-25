@@ -18,6 +18,8 @@ Chromium 159 on a 2.1 GHz Xeon **without a graphics card**, 200 placeholder part
 
 At 6×, the chosen method reaches 51 frames per second.
 
+The automatic test (`npm run test:speed`) slows the browser down four times and asks for 60 frames per second. Computers in data centres share their processors, so identical code needed between 7 and 12 ms per frame there. The test therefore measures four short periods and judges the best one. It guards against our own code getting slower. It does not certify any particular laptop.
+
 The difference comes from blending. A copy that starts on a whole pixel took about 2 µs. A copy that starts between pixels took about 17 µs, because the browser mixes neighbouring pixels.
 
 ## Decision
