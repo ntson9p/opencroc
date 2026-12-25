@@ -11,6 +11,35 @@ export const test = base.extend<{ clean: undefined; expectTrouble: boolean }>({
     // is cancelled, and Safari calls that an error.
     async ({ context, page: _page, baseURL, expectTrouble }, use) => {
       const problems: string[] = [];
+      const start = performance.now();
+      const lines: string[] = [];
+      const short = (url: string) => url.replace(/#.*/, "#…").replace("http://localhost:4173", "");
+      const log = (text: string) => lines.push(`${(performance.now() - start).toFixed(0)} ${text}`);
+      const pages = new Map<unknown, number>();
+      const number = (page: unknown) => {
+        if (!pages.has(page)) pages.set(page, pages.size);
+        return pages.get(page);
+      };
+      const look = (page: Page) => {
+        log(`page ${number(page)}`);
+        page.on("worker", (worker) => {
+          log(`worker begins ${short(worker.url())}`);
+          worker.on("close", () => log("worker ends"));
+        });
+        page.on("framenavigated", (frame) => log(`navigated ${short(frame.url())}`));
+      };
+      for (const page of context.pages()) look(page);
+      context.on("page", look);
+      context.on("console", (m) => {
+        if (m.type() === "error")
+          log(`CONSOLE ${m.text().slice(0, 140)} | ${JSON.stringify(m.location())} | page ${number(m.page())}`);
+      });
+      for (const name of ["request", "requestfinished", "requestfailed"] as const) {
+        context.on(name as "request", (r) => {
+          const where = r.serviceWorker() ? "service worker" : "page";
+          log(`${name} ${short(r.url())} ${where} ${r.failure()?.errorText ?? ""}`);
+        });
+      }
       context.on("request", (request) => {
         const url = new URL(request.url());
         // Both names stand for this computer. The second one plays the part of another site.
@@ -22,6 +51,8 @@ export const test = base.extend<{ clean: undefined; expectTrouble: boolean }>({
         if (message.type() === "error" && !expectTrouble) problems.push(message.text());
       });
       await use(undefined);
+      log("test ends");
+      if (problems.length > 0) console.log(`== problems\n${lines.join("\n")}`);
       // Playwright itself runs inside Firefox, and complains if a page is closed early.
       expect(problems.filter((text) => !text.includes("chrome://juggler/"))).toEqual([]);
     },

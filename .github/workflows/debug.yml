@@ -17,6 +17,11 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install webkit
-      - run: npx playwright test zz-debug.spec.ts --workers 1
+      - run: npx playwright test presenting.spec.ts --workers 1 --repeat-each 40 -g "only decorate|window for showing"
+        if: always()
+        env:
+          BROWSERS: webkit
+      - run: npx playwright test presenting.spec.ts --workers 1 --repeat-each 6
+        if: always()
         env:
           BROWSERS: webkit
