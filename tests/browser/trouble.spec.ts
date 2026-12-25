@@ -124,16 +124,16 @@ test.describe("when the engine cannot be loaded", () => {
   test.use({ expectTrouble: true });
 
   test("reset tries again, and the lab is still there", async ({ page }) => {
-    let failures = 0;
+    let isGone = true;
     await page.route(/\/worker-[^/]+\.js$/, async (route) => {
-      failures += 1;
       // As after an update of the app, when the old file is gone.
-      if (failures === 1) await route.fulfill({ status: 404, body: "" });
+      if (isGone) await route.fulfill({ status: 404, body: "" });
       else await route.continue();
     });
     await page.goto("/");
     await expect(page.getByRole("alert").getByText(/stopped unexpectedly/)).toBeVisible();
     await expect(page.getByRole("button", { name: "Run" })).toBeDisabled();
+    isGone = false;
     await page.getByRole("button", { name: "Reset" }).click();
     await expect(page.getByRole("alert").getByText(/stopped unexpectedly/)).toBeHidden();
     await addPart(page);
