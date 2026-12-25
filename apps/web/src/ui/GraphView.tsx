@@ -14,9 +14,9 @@ import { tableOf, toCsv, withAcross, withLine, withoutLine } from "../logic/disp
 import { MOMENTS, speedForGraphs } from "../logic/scope.ts";
 import { SeriesSource } from "../logic/series.ts";
 import { Plot, type PlotShowing, STRIP_HEIGHT } from "../plot.ts";
-import { Button, Choice, Field, useDraft } from "./controls.tsx";
+import { Button, Choice, ChooseAndDo, Field, useDraft } from "./controls.tsx";
 import { displayName } from "./Panel.tsx";
-import { ReferenceChoice } from "./PropInput.tsx";
+import { ReferenceChoice, References } from "./PropInput.tsx";
 import { SPEEDS } from "./Toolbar.tsx";
 
 export function GraphView({ display }: { display: Display }) {
@@ -325,15 +325,19 @@ function GraphSettings({ display, onDone }: { display: Display; onDone: () => vo
           ))}
         </ul>
       </div>
-      {y.length < 8 && (
-        <ReferenceChoice
-          label={translator.text("graph.addLine")}
-          kind="quantity"
-          value=""
-          extra={[{ value: "", text: "…" }, ...tables]}
-          disabled={!editable}
-          onChange={(name) => set(withLine(scene, display, name))}
-        />
+      {y.length < 8 && editable && (
+        <Field label={translator.text("graph.addLine")}>
+          {(id) => (
+            <ChooseAndDo
+              id={id}
+              icon="add"
+              action="graph.addThis"
+              onDo={(name) => set(withLine(scene, display, name))}
+            >
+              <References kind="quantity" extra={[{ value: "", text: "…" }, ...tables]} />
+            </ChooseAndDo>
+          )}
+        </Field>
       )}
       <Choice
         label={translator.text("graph.fit")}

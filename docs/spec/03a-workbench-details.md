@@ -36,11 +36,12 @@ Graphs and tables are not on the bench but in a panel below it, which opens when
 | Grid | 5 mm. Holding Alt switches all snapping off |
 | Connection points | If a free connection point of a moved part comes within 6 mm of a point of another part, the part jumps so that both meet. On release they are connected |
 | Dropping on a wire | A part is inserted if its centre is within 6 mm of the wire. A part with two connection points turns to the direction of the wire. Any other part is inserted only if exactly two of its points lie on the wire |
-| Dropping on a part | If the centres are within 8 mm and the new part fits, the app asks whether to replace the old one. It fits if every connected point has a partner: the point of the same name, or, if both parts have two points, the one in the same place of the order. The new part keeps its own name |
+| Dropping on a part | If the centres are within 8 mm and the new part fits, the app asks whether to replace the old one. It fits if every connected point has a partner: the point of the same name, or, if both parts have two points, the one in the same place of the order. The new part keeps its own name, and what shows or controls it. A new part never asks about an equal one: somebody who puts a second one there has another reason |
 | Several parts | Shift + click adds or removes one. Shift + drag on the empty bench draws a frame. On touch screens, "Select several" does both |
 | Align | Left, centre, right, top, middle, bottom. Needs two or more parts |
-| Paste | Copies keep their wires to each other. They appear 10 mm to the right and below, or at the pointer. There are buttons for people without a keyboard |
-| Deleting | Removes a part together with its wires, up to the next part or branch |
+| Paste | Copies keep their wires to each other. With the keyboard, they appear at the mouse if it is over an empty place. Otherwise, and with the button for people without a keyboard, they appear 10 mm to the right of the last ones and below them |
+| Deleting | Removes a part together with its wires, up to the next part or branch. A branch is removed in the same way. Without a corner that only bends it, a wire is straight there |
+| Undo and redo | Show the scene in which something changes |
 
 ### Wires
 
@@ -57,7 +58,9 @@ Graphs and tables are not on the bench but in a panel below it, which opens when
 | Part | It cannot be moved, turned, changed or removed. Wires can still be joined to it, so a teacher can set out parts for students to connect |
 | Scene | The same for all its parts. Nothing can be added, no wire changed, and the scene cannot be removed |
 
-In both cases, a property can still be changed if a slider or button in the scene controls it: with that control or on the part itself. Graphs, tables and the way a scene is shown are never locked, so students can always measure. Locks protect against accidents. Anyone can open them. They count for every command, wherever it comes from.
+What belongs to something goes with it, even if it is locked itself: displays and controls with their part, corners with their wire. Whoever wants to keep them locks the part too.
+
+In both cases, a property can still be changed if a slider or button in the scene controls it: with that control, by using the part, or in its properties. Graphs, tables and the way a scene is shown are never locked, so students can always measure. Locks protect against accidents. Anyone can open them. They count for every command, wherever it comes from.
 
 ## Values
 
@@ -201,10 +204,13 @@ An activity states its author, licence and syllabus sections. Its level is that 
 | Topic | Rule |
 |---|---|
 | Automatic saving | Half a second after each change, and at once when the page is hidden. Every lab has its own entry under "My labs" |
-| Opening another lab | The present one stays under "My labs". Only if saving in the browser is impossible does the app ask first |
+| When saving fails | For example because the storage is full. The app says so until something could be stored again, and tries with every change. It asks before the page is closed |
+| Opening another lab | The present one stays under "My labs". Only if it could not be stored does the app ask first |
 | Shared links and files | Become an entry of their own with the first change. They never replace another one |
-| Two tabs | A lab that is open in another tab is opened as a copy |
-| Clearing | "My labs" says that clearing the browser's data deletes them, and offers to download all in one ZIP file |
+| Two tabs | A lab that is open in another tab is opened as a copy. Browsers only allow this over https. Without it, the tab that stores last wins |
+| Deleting | A lab that is open, in this tab or another one, stays on the screen. It becomes a new entry with the next change. The same holds when the browser's data is deleted |
+| Clearing | "My labs" says that clearing the browser's data deletes them, and offers to download all in one ZIP file. Labs that are damaged or too large are named |
+| Images | Only images that the lab shows are stored, saved and shared. All of them together must fit into a file of 20 MB |
 | Offline | After the first visit everything works without a network. A new version is loaded in the background and used from the next start, when all tabs of the app were closed |
 | Embedding | `?embed=view` shows the bench, run controls, displays and controls, and allows nothing else to change. `?embed=full` is the whole app. Neither saves automatically |
 
@@ -219,7 +225,7 @@ Tab moves between the parts in the list of the bench. The part with the focus ha
 | Enter | Go to the properties |
 | Shift + Enter | Add to the selection or remove from it |
 | R, F | Turn by 90°, flip |
-| W | Go to the connections of the part. Each point has a list of everything it can be connected to |
+| W | Go to the connections of the part. Each point has a list of everything it can be connected to. Choosing there does nothing yet, the button next to it connects |
 | Delete, Backspace | Remove what is selected, parts or a wire |
 | Ctrl + A, C, X, V, D | Select all, copy, cut, paste, duplicate |
 | Ctrl + Z, Y | Undo, redo. Work everywhere |

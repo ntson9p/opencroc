@@ -68,12 +68,17 @@ export const commandSchema = z.discriminatedUnion("command", [
     text: localTextSchema.nullable().optional(),
     locked: z.boolean().optional(),
   }),
-  /** Puts another part in the same place and keeps the wires. */
+  /**
+   * Puts another part in the same place and keeps the wires: either a new one of
+   * the given type, or `with` a part of the scene that has no wires.
+   */
   z.strictObject({
     command: z.literal("replacePart"),
     ...onPart,
-    type: typeSchema,
+    type: typeSchema.optional(),
+    /** For a new part. Chosen automatically if left out. */
     id: idSchema.optional(),
+    with: idSchema.optional(),
   }),
   z.strictObject({
     command: z.literal("setProp"),
@@ -306,7 +311,8 @@ function redirect(
     const { x, y, columns } = display;
     const across = x === undefined || x === "time" ? x : next(x, "quantities");
     if (x !== undefined && across === undefined) return [];
-    const lines = y?.flatMap((end) => next(end, "quantities") ?? []);
+    // Two lines can become the same one.
+    const lines = y && [...new Set(y.flatMap((end) => next(end, "quantities") ?? []))];
     if (lines?.length === 0) return [];
     // The numbers of a table stay, even if nothing measures them any more.
     const kept = columns?.map((column) => {
@@ -376,6 +382,17 @@ export function partnersFor(
   return partners;
 }
 
+/** The part that takes the place of another one. */
+function looseFor(scene: Scene, old: Part, id: string): Part {
+  const part = findPart(scene, id);
+  checkLocks(scene, part);
+  if (part === old || scene.connections.flat().some((end) => splitEnd(end)[0] === id)) {
+    const detail = `"${id}" has wires, or is the part itself`;
+    fail("command.invalid", `This command is not valid: ${detail}`, { detail });
+  }
+  return part;
+}
+
 function unknownDisplay(id: string): never {
   fail("command.unknownDisplay", `There is no display "${id}".`, { id });
 }
@@ -429,26 +446,45 @@ function editScene(scene: Scene, command: SceneCommand, parts: Registry, created
     case "replacePart": {
       const old = findPart(scene, command.part);
       checkLocks(scene, old);
-      const definition = definitionFor(scene, command.type, parts);
-      const partners = partnersFor(scene, old, definition, parts);
-      if (!partners) {
-        fail("command.doesNotFit", `"${command.type}" lacks a connection point that is in use.`);
+      const loose = command.with === undefined ? undefined : looseFor(scene, old, command.with);
+      const type = loose?.type ?? command.type;
+      if (type === undefined || (loose && (command.type ?? command.id) !== undefined)) {
+        const detail = 'it needs either "type" or "with"';
+        fail("command.invalid", `This command is not valid: ${detail}`, { detail });
       }
-      const names = namesIn(scene);
-      names.delete(old.id);
-      const others = { ...scene, parts: scene.parts.filter((part) => part !== old) };
-      const id = chooseId(command.id, definition.type, names, numbersOf(others, definition, parts));
-      created.push(id);
+      const definition = definitionFor(scene, type, parts);
+      const partners = partnersFor(scene, old, definition, parts);
+      if (!partners)
+        fail("command.doesNotFit", `"${type}" lacks a connection point that is in use.`);
+      const others = {
+        ...scene,
+        parts: scene.parts.filter((part) => part !== old && part !== loose),
+      };
+      const id =
+        loose?.id ??
+        chooseId(
+          command.id,
+          definition.type,
+          namesIn(others),
+          numbersOf(others, definition, parts),
+        );
+      if (!loose) created.push(id);
+      const {
+        rotation: _,
+        flipped: __,
+        ...rest
+      } = loose ?? { id, type: definition.type, props: {} };
       const { rotation, flipped } = old;
       const next: Part = {
-        id,
-        type: definition.type,
+        ...rest,
         at: old.at,
         ...(rotation === undefined ? {} : { rotation }),
         ...(flipped === undefined ? {} : { flipped }),
-        props: {},
       };
-      const swapped = { ...scene, parts: scene.parts.map((part) => (part === old ? next : part)) };
+      const swapped = {
+        ...scene,
+        parts: scene.parts.flatMap((part) => (part === old ? next : part === loose ? [] : part)),
+      };
       const rename = (name: string, kind: "ports" | "quantities" | "props") => {
         if (kind === "ports") return `${id}.${partners.get(name)}`;
         return Object.hasOwn(definition[kind], name) ? `${id}.${name}` : undefined;

@@ -66,6 +66,28 @@ describe("commands", () => {
     expect(scene(both.lab).displays).toEqual([]);
   });
 
+  test("a loose part can take the place of another one, and keeps its name", () => {
+    const { lab, created } = run(
+      pair,
+      add("c"),
+      { command: "setProp", scene: "s1", part: "c", name: "amplitude", value: 0.02 },
+      { command: "movePart", scene: "s1", part: "a", at: [40, 50], rotation: 90, flipped: true },
+      { command: "movePart", scene: "s1", part: "c", at: [900, 0], rotation: 45 },
+      { command: "replacePart", scene: "s1", part: "a", with: "c" },
+    );
+    const { parts, connections } = scene(lab);
+    expect(parts.map(({ id }) => id)).toEqual(["c", "b"]);
+    const place = { at: [40, 50], rotation: 90, flipped: true };
+    expect(parts[0]).toMatchObject({ ...place, props: { amplitude: 0.02 } });
+    expect(connections.flat().filter((end) => end.startsWith("c."))).toHaveLength(
+      scene(pair).connections.length,
+    );
+    expect(created).toEqual(["c"]);
+    const locked: Command = { command: "setPart", scene: "s1", part: "c", locked: true };
+    const swap: Command = { command: "replacePart", scene: "s1", part: "a", with: "c" };
+    expectError("command.partLocked", () => run(pair, add("c"), locked, swap));
+  });
+
   test("a value can be set and returned to its default", () => {
     const set: Command = {
       command: "setProp",
@@ -121,6 +143,10 @@ describe("commands", () => {
       ["command.unknownDisplay", { command: "removeDisplay", ...at, display: "g9" }],
       ["command.lastScene", { command: "removeScene", ...at }],
       ["command.invalid", { command: "explode" } as unknown as Command],
+      ["command.invalid", { command: "replacePart", ...part }],
+      ["command.invalid", { command: "replacePart", ...part, with: "a" }],
+      // It has wires of its own.
+      ["command.invalid", { command: "replacePart", ...part, with: "b" }],
       ["command.invalid", { ...add(), at: [Number.NaN, 0] } as Command],
       ["command.invalid", { command: "setScene", ...at, settings: { constructor: true } }],
     ];
@@ -245,6 +271,7 @@ const anyCommand = fc.oneof(
     part: id,
     type: fc.constantFrom("bench.placeholder", "common.text"),
   }),
+  fc.record({ command: fc.constant("replacePart"), scene: sceneId, part: id, with: id }),
   fc.record({ command: fc.constant("setPart"), scene: sceneId, part: id, locked: maybe }),
   fc.record({ command: fc.constant("setScene"), scene: sceneId, locked: maybe }),
   fc.record({ command: fc.constant("removeDisplay"), scene: sceneId, display: fc.constant("t") }),

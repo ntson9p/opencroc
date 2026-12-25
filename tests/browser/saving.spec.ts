@@ -1,6 +1,7 @@
 // Automatic saving, links, embedding and offline use:
 // docs/spec/03a-workbench-details.md, "Saving and sharing".
 import type { Page } from "@playwright/test";
+import { openLab } from "../../packages/model/src/index.ts";
 import {
   addPart,
   choose,
@@ -158,6 +159,10 @@ test("WB-62: a lab that is too large for a link says so and offers the file", as
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("alert")).toContainText(/file/i);
   await expect(dialog.getByLabel("Link", { exact: true })).toHaveCount(0);
+  const file = await downloaded(page, () =>
+    dialog.getByRole("button", { name: "Save as a file" }).click(),
+  );
+  expect(openLab(new Uint8Array(file.bytes)).lab.scenes[0]?.parts).toHaveLength(60);
 });
 
 test("WB-61: the lab in a link is never sent to a server", async ({ page }) => {

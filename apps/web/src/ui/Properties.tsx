@@ -17,8 +17,9 @@ import brand from "../../../../brand.json" with { type: "json" };
 import { useNumbers, useTools, useWords, useWorkbench } from "../hooks.ts";
 import { type TextKey, useTranslator } from "../i18n.ts";
 import { graphOf } from "../logic/displays.ts";
+import { mayChange } from "../logic/operating.ts";
 import { reachedFrom, removeWire } from "../logic/wiring.ts";
-import { Button, Check, Choice, TextField } from "./controls.tsx";
+import { Button, Check, Choice, ChooseAndDo, TextField } from "./controls.tsx";
 import { Icon } from "./icons.tsx";
 import { NumberInput, PropInput } from "./PropInput.tsx";
 
@@ -73,7 +74,13 @@ function Selected({ part }: { part: Part }) {
         }}
       />
       {Object.entries(definition.props).map(([name, prop]) => (
-        <PropInput key={name} part={part} name={name} prop={prop} disabled={disabled} />
+        <PropInput
+          key={name}
+          part={part}
+          name={name}
+          prop={prop}
+          disabled={!mayChange(scene, part, name, workbench.parts, workbench.access === "full")}
+        />
       ))}
       <Readings part={part} definition={definition} />
       <Connections part={part} definition={definition} />
@@ -216,19 +223,21 @@ function Connections({ part, definition }: { part: Part; definition: PartDefinit
                       icon="delete"
                       label="properties.disconnect"
                       name={translator.text("properties.disconnectFrom", { end: words.end(to) })}
-                      onClick={() => run(disconnect(end, to))}
+                      onClick={() => {
+                        run(disconnect(end, to));
+                        document.getElementById(`connect-${name}`)?.focus();
+                      }}
                     />
                   )}
                 </li>
               ))}
             </ul>
             {workbench.editable && (
-              <select
+              <ChooseAndDo
                 id={`connect-${name}`}
-                value=""
-                onChange={(event) =>
-                  run([{ command: "connect", scene: scene.id, from: end, to: event.target.value }])
-                }
+                icon="wire"
+                action="properties.connectNow"
+                onDo={(to) => run([{ command: "connect", scene: scene.id, from: end, to }])}
               >
                 <option value="">{translator.text("properties.connectTo")}</option>
                 {others
@@ -238,7 +247,7 @@ function Connections({ part, definition }: { part: Part; definition: PartDefinit
                       {words.end(to)}
                     </option>
                   ))}
-              </select>
+              </ChooseAndDo>
             )}
           </div>
         );

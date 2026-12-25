@@ -319,6 +319,11 @@ export class Bench {
     this.#fitted = this.#view;
   }
 
+  /** The place where the mouse is, if nothing lies there. */
+  get emptyPlace(): Point | undefined {
+    return this.#pointers.emptyPlace;
+  }
+
   /** Gives up whatever the pointer has begun. Returns whether there was anything. */
   cancel(): boolean {
     return this.#pointers.cancel();

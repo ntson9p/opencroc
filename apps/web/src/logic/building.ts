@@ -188,11 +188,14 @@ function planReplace(bench: Bench, part: Part, isNew: boolean): Plan | undefined
     ...(rotation === undefined ? {} : { rotation }),
     ...(flipped === undefined ? {} : { flipped }),
   };
-  const { id, text } = part;
+  const { id } = part;
+  // What shows or controls a loose part stays with it.
+  if (!isNew) {
+    const commands: Command[] = [{ command: "replacePart", ...target, with: id }];
+    return { parts: [shown], commands, replaces: old.id };
+  }
   const commands: Command[] = [
-    ...(isNew ? [] : [{ command: "removePart", scene: scene.id, part: id } as const]),
     { command: "replacePart", ...target, type: part.type, id },
-    ...(text ? [{ command: "setPart", scene: scene.id, part: id, text } as const] : []),
     ...Object.entries(part.props).map(
       ([name, value]): Command => ({
         command: "setProp",
@@ -343,12 +346,26 @@ export interface Clip {
 
 export function copy(scene: Scene, ids: ReadonlySet<string>): Clip | undefined {
   const all = new Set([...ids, ...cornersBetween(scene, ids)]);
-  const parts = scene.parts.filter(({ id }) => all.has(id));
-  if (parts.every(({ type }) => type === JUNCTION)) return undefined;
   const connections = scene.connections.filter((ends) =>
     ends.every((end) => all.has(splitEnd(end)[0])),
   );
+  // A corner without a wire would only be a dot.
+  const wired = new Set(connections.flat().map((end) => splitEnd(end)[0]));
+  const parts = scene.parts.filter(
+    ({ id, type }) => all.has(id) && (type !== JUNCTION || wired.has(id)),
+  );
+  if (parts.every(({ type }) => type === JUNCTION)) return undefined;
   return { subject: scene.subject, parts, connections };
+}
+
+/** How far copies have to be moved, so that their middle is at a place. */
+export function wayTo({ parts }: Clip, at: Point): Point {
+  const solid = parts.filter(({ type }) => type !== JUNCTION);
+  const middle = (axis: 0 | 1) => {
+    const values = solid.map((part) => part.at[axis]);
+    return (Math.min(...values) + Math.max(...values)) / 2;
+  };
+  return snap([at[0] - middle(0), at[1] - middle(1)], false);
 }
 
 /** Commands that add the copied parts under new names, and those names. */
@@ -366,8 +383,14 @@ export function paste(
     names.set(part.id, id);
     target = { ...target, parts: [...target.parts, { ...part, id }] };
   }
-  const known = new Set(scene.parts.map(({ id }) => id));
   const later: Command[] = [];
+  /** Whether a part that is already there has such a value. In another scene, it may be another kind. */
+  const has = (id: string, key: string, kind: "quantity" | "property") => {
+    const part = scene.parts.find((one) => one.id === id);
+    const definition = part && parts.find(part.type);
+    const table = kind === "quantity" ? definition?.quantities : definition?.props;
+    return table !== undefined && Object.hasOwn(table, key);
+  };
   for (const part of clip.parts) {
     const id = names.get(part.id) ?? part.id;
     const definition = parts.find(part.type);
@@ -381,7 +404,7 @@ export function paste(
       // Copies belong to the copies of their parts, if there are any.
       const [about, key] = splitEnd(value);
       const next = names.get(about);
-      if (next === undefined && !known.has(about)) continue;
+      if (next === undefined && !has(about, key, kind)) continue;
       // The other part may not exist yet.
       const reference = `${next ?? about}.${key}`;
       later.push({ command: "setProp", scene: scene.id, part: id, name, value: reference });

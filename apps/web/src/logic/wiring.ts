@@ -92,45 +92,46 @@ export function removeWire(scene: Scene, wire: Wire): Command[] {
   }));
 }
 
-/** Removes parts together with the wires that lead to them. */
+/**
+ * Removes parts and branches together with the wires that lead to them. Without a
+ * corner that only bends it, a wire is straight there.
+ */
 export function removeParts(scene: Scene, ids: readonly string[]): Command[] {
   const gone = new Set(ids);
   const corners = cornersOf(scene);
   const commands: Command[] = [];
   const removed = new Set<Wire>();
-  const joins: Command[] = [];
+  const ways = new Map<string, number>();
+  for (const id of scene.connections.flat().map((end) => splitEnd(end)[0])) {
+    ways.set(id, (ways.get(id) ?? 0) + 1);
+  }
+  const bends = (id: string) => corners.has(id) && (ways.get(id) ?? 0) < 3;
   for (const wire of scene.connections) {
     const parts = wire.map((end) => splitEnd(end)[0]);
-    if (!parts.some((id) => gone.has(id) && !corners.has(id))) continue;
+    if (!parts.some((id) => gone.has(id) && !bends(id))) continue;
     for (const piece of wholeWire(scene, wire)) {
       if (removed.has(piece)) continue;
       removed.add(piece);
       commands.push({ command: "disconnect", scene: scene.id, from: piece[0], to: piece[1] });
     }
   }
-  const left = scene.connections.filter((wire) => !removed.has(wire));
-  const stays = new Set(left.flat().map((end) => splitEnd(end)[0]));
+  const old = scene.connections.filter((wire) => !removed.has(wire));
+  let left: readonly Wire[] = old;
   for (const id of gone) {
-    if (corners.has(id)) {
-      // The corner disappears by itself with its last wire.
-      if (!stays.has(id)) continue;
-      // Without its corner, a wire is straight again.
-      const ends = left
-        .filter((wire) => wire.includes(`${id}.point`))
-        .map(([from, to]) => (from === `${id}.point` ? to : from));
-      const [from, to] = ends;
-      if (ends.length === 2 && from !== undefined && to !== undefined && from !== to) {
-        joins.push({ command: "connect", scene: scene.id, from, to });
-      }
-    }
+    const point = `${id}.point`;
+    const here = corners.has(id) ? left.filter((wire) => wire.includes(point)) : [];
+    // A corner disappears by itself with its last wire.
+    if (corners.has(id) && here.length === 0 && ways.has(id)) continue;
     commands.push({ command: "removePart", scene: scene.id, part: id });
+    const [from, to] = here.map((wire) => (wire[0] === point ? wire[1] : wire[0]));
+    left = left.filter((wire) => !here.includes(wire));
+    if (from !== undefined && to !== undefined && from !== to) left = [...left, [from, to]];
   }
-  return [...commands, ...joins.filter((one) => endsExist(one, gone))];
+  const joins = left
+    .filter((wire) => !old.includes(wire))
+    .map(([from, to]): Command => ({ command: "connect", scene: scene.id, from, to }));
+  return [...commands, ...joins];
 }
-
-const endsExist = (command: Command, gone: ReadonlySet<string>): boolean =>
-  command.command === "connect" &&
-  [command.from, command.to].every((end) => !gone.has(splitEnd(end)[0]));
 
 /** Collects commands that also need new corners with free names. */
 export class Wiring {

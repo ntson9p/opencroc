@@ -17,7 +17,7 @@ import {
 import { type Bench, type Hover, partButtonId } from "./bench.ts";
 import { leaveField } from "./focus.ts";
 import { type Plan, planDrop, snap } from "./logic/building.ts";
-import { mayOperate, operationOf, type Slide, slideTo } from "./logic/operating.ts";
+import { mayChange, mayOperate, operationOf, type Slide, slideTo } from "./logic/operating.ts";
 import {
   addWire,
   cornersBetween,
@@ -72,6 +72,8 @@ export class Pointers {
   #reach: Reach = REACH.mouse;
   /** Where the mouse is while a part is being placed or a wire is being drawn. */
   #last: Point | undefined;
+  /** Where the mouse is on the canvas, in pixels. */
+  #mouse: Point | undefined;
 
   constructor(bench: Bench, signal: AbortSignal) {
     this.#bench = bench;
@@ -137,6 +139,13 @@ export class Pointers {
     return this.#bench.shown.wires
       .filter(({ from, to }) => pieces.some((piece) => isSameWire(piece, [from, to])))
       .map(({ points }) => points);
+  }
+
+  /** The place on the bench where the mouse is, if nothing lies there. */
+  get emptyPlace(): Point | undefined {
+    const { view, drawing } = this.#bench;
+    const at = this.#mouse && toBench(view, this.#mouse);
+    return at && partAt(drawing, at, 0) === undefined ? at : undefined;
   }
 
   // ---- Events ----
@@ -212,7 +221,7 @@ export class Pointers {
         return { kind: "wire", fresh: true };
       }
     }
-    const label = editable && !adding ? labelAt(drawing, at) : undefined;
+    const label = adding ? undefined : this.#labelAt(at);
     const id = label?.part ?? partAt(drawing, at, this.#reach.part / bench.view.scale);
     const part = scene.parts.find((item) => item.id === id);
     if (part) return this.#beginOn(part, adding, label?.label.prop);
@@ -279,6 +288,17 @@ export class Pointers {
       ? scene.parts.filter(({ id, locked }) => id !== part.id && ids.has(id) && locked !== true)
       : [];
     return { kind: "move", parts: [part, ...others], click };
+  }
+
+  /** A value that is written on the bench and may be changed there. */
+  #labelAt(at: Point): ReturnType<typeof labelAt> {
+    const { workbench, drawing } = this.#bench;
+    const { scene } = workbench.getState();
+    const found = workbench.access === "full" ? labelAt(drawing, at) : undefined;
+    const part = scene.parts.find(({ id }) => id === found?.part);
+    const prop = found?.label.prop;
+    if (!part || prop === undefined) return undefined;
+    return mayChange(scene, part, prop, workbench.parts, true) ? found : undefined;
   }
 
   #choose(part: Part): void {
@@ -420,6 +440,7 @@ export class Pointers {
   #left(): void {
     if (this.#pointers.size > 0) return;
     this.#last = undefined;
+    this.#mouse = undefined;
     this.#bench.setHover(undefined);
     if (this.#bench.workbench.getState().tool.kind !== "select") this.#show(undefined, {});
   }
@@ -642,6 +663,7 @@ export class Pointers {
   /** The mouse moves without a button. */
   #over(at: Point, event: PointerEvent): void {
     if (event.pointerType === "touch") return;
+    this.#mouse = this.#pointOf(event);
     const bench = this.#bench;
     const { workbench } = bench;
     const { tool, scene } = workbench.getState();
@@ -670,7 +692,7 @@ export class Pointers {
     const id = partAt(drawing, at, this.#reach.part / bench.view.scale);
     const part = scene.parts.find((one) => one.id === id);
     if (part && part.type !== JUNCTION) {
-      const label = workbench.editable && labelAt(drawing, at);
+      const label = this.#labelAt(at);
       const operation = operationOf(scene, part, workbench.parts);
       this.#cursor(label ? "text" : operation && operation.kind !== "slide" ? "pointer" : "move");
       this.#hoverOn({ kind: "part", part: part.id, at });

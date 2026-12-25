@@ -30,6 +30,17 @@ const png = Uint8Array.of(0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, 1, 2, 3);
 // biome-ignore lint/suspicious/noExplicitAny: tests change files in ways the types forbid
 const copy = (lab: Lab): any => structuredClone(lab);
 
+const showing = (lab: Lab, image: string): Lab => {
+  const changed = copy(lab);
+  changed.scenes[0].parts.push({
+    id: "image1",
+    type: "common.image",
+    at: [0, 0],
+    props: { image },
+  });
+  return checkLab(changed);
+};
+
 describe("saving and opening", () => {
   test.each(samples)("%s from an earlier version still opens", (name) => {
     const lab = parseLab(readFileSync(new URL(name, folder), "utf8"));
@@ -37,11 +48,26 @@ describe("saving and opening", () => {
   });
 
   test("saving, opening and saving again gives an identical file", () => {
-    const file = packLab({ lab: sample, assets: new Map([["assets/photo.png", png]]) });
+    const lab = showing(sample, "assets/photo.png");
+    const file = packLab({ lab, assets: new Map([["assets/photo.png", png]]) });
     const opened = openLab(file);
-    expect(opened.lab).toEqual(sample);
+    expect(opened.lab).toEqual(lab);
     expect(opened.assets.get("assets/photo.png")).toEqual(png);
     expect(packLab(opened)).toEqual(file);
+  });
+
+  test("only images that the lab shows are saved, wherever they are used", () => {
+    const names = ["part", "step", "newer", "removed"].map((name) => `assets/${name}.png`);
+    const assets = new Map(names.map((name) => [name, png]));
+    const newer = copy(showing(sample, "assets/part.png"));
+    newer.activity = { steps: [{ text: { en: "Look." }, image: "assets/step.png" }] };
+    newer.scenes[0].background = { photo: "assets/newer.png" };
+    const lab = checkLab(newer);
+    const kept = [...openLab(packLab({ lab, assets })).assets.keys()];
+    expect(kept.sort()).toEqual(["assets/newer.png", "assets/part.png", "assets/step.png"]);
+    // A removed photo is not sent along.
+    expect(packLab({ lab: sample, assets })).toEqual(packLab({ lab: sample, assets: none }));
+    expect(hashToLab(labToHash({ lab: sample, assets }))).toEqual(sample);
   });
 
   test("a file made with an ordinary ZIP program opens", () => {
@@ -104,7 +130,9 @@ describe("share links", () => {
 
   test("labs that do not fit are refused", () => {
     const image = new Map([["assets/photo.png", png]]);
-    expectError("link.hasImages", () => labToHash({ lab: sample, assets: image }));
+    expectError("link.hasImages", () =>
+      labToHash({ lab: showing(sample, "assets/photo.png"), assets: image }),
+    );
     let state = 1;
     const noise = () => {
       state = (state * 48_271) % 2_147_483_647;

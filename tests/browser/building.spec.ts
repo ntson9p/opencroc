@@ -1,9 +1,10 @@
 // Building circuits: docs/spec/03a-workbench-details.md, "Building" and "Values".
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import {
   addPart,
   choose,
   clickAt,
+  closeAreas,
   drag,
   expect,
   LOOP,
@@ -19,6 +20,7 @@ import {
 
 test.beforeEach(({ page }) => page.goto("/"));
 
+const isFocused = (what: Locator) => what.evaluate((element) => element === document.activeElement);
 const summary = async (page: Page) => {
   const { parts, connections } = await sceneIn(page);
   return {
@@ -164,6 +166,7 @@ test.describe("with a mouse", () => {
     await drag(page, [-80, -80], [90, 80]);
     await page.keyboard.up("Shift");
     await expect(page.locator(".bench-bar-name")).toHaveText("3 parts");
+    await page.mouse.move(...(await onScreen(page, [40, -40])));
     await page.keyboard.press("ControlOrMeta+C");
     await page.keyboard.press("ControlOrMeta+V");
     let now = await summary(page);
@@ -190,6 +193,36 @@ test.describe("with a mouse", () => {
       .click();
     ({ parts } = await summary(page));
     expect(parts[0]?.at[0]).toBe(parts[2]?.at[0]);
+  });
+
+  test("copies are pasted where the mouse is, if nothing lies there", async ({ page }) => {
+    await openLabIn(page, labOf(LOOP.parts, LOOP.connections));
+    const places = async () => (await summary(page)).parts.slice(3).map(({ at }) => at);
+    await clickAt(page, [40, -20]);
+    await page.keyboard.press("ControlOrMeta+C");
+    // Over the part itself: beside it.
+    await page.keyboard.press("ControlOrMeta+V");
+    expect(await places()).toEqual([[50, -10]]);
+    await page.mouse.move(...(await onScreen(page, [-41, 88])));
+    await page.keyboard.press("ControlOrMeta+V");
+    // The second time at the same place, the first copy must not be covered.
+    await page.keyboard.press("ControlOrMeta+V");
+    expect(await places()).toEqual([
+      [50, -10],
+      [-40, 90],
+      [-30, 100],
+    ]);
+  });
+
+  test("a question about a part goes when something else is done", async ({ page }) => {
+    await openLabIn(page, labOf([...LOOP.parts, part("led1", [0, 120])], LOOP.connections));
+    const question = page.getByRole("alertdialog");
+    await drag(page, [0, 120], [40, -20]);
+    await expect(question).toBeVisible();
+    await page.getByRole("button", { name: "Add scene" }).click();
+    await expect(question).toHaveCount(0);
+    await addPart(page, "Battery");
+    await expect(page.locator(".bench-bar-name")).toHaveText("Battery 1");
   });
 
   test("WB-08: a value on the bench is edited where it stands", async ({ page }) => {
@@ -251,29 +284,56 @@ test("WB-05: every change can be undone and done again, however many there are",
   expect((await sceneIn(page)).parts[0]?.props).toEqual({ resistance: 60 });
 });
 
+test("WB-05: undo shows the scene in which it changes something", async ({ page }) => {
+  await addPart(page, "Battery");
+  await page.getByRole("button", { name: "Add scene" }).click();
+  await expect(partsOn(page)).toHaveCount(0);
+  await addPart(page, "Resistor");
+  await page.getByRole("button", { name: "Scene 1" }).click();
+  await expect(partsOn(page, /^Battery/)).toHaveCount(1);
+  await page.getByRole("button", { name: "Undo" }).click();
+  // The resistor has gone from the second scene.
+  await expect(page.getByRole("button", { name: "Scene 2" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(partsOn(page)).toHaveCount(0);
+  await page.getByRole("button", { name: "Redo" }).click();
+  await expect(partsOn(page, /^Resistor/)).toHaveCount(1);
+});
+
 test("WB-70: a circuit can be wired with the keyboard, and screen readers hear it", async ({
   page,
 }) => {
   await openLabIn(page, labOf(LOOP.parts));
   await expect(partsOn(page, /^Filament/)).toHaveText("Filament lamp 1, not connected");
-  await partsOn(page, /^Battery/).focus();
-  await page.keyboard.press("w");
-  const plus = page.getByRole("combobox", { name: "Connection point +" });
-  await expect(page.locator(".connections :focus")).toHaveCount(1);
-  await plus.selectOption({ label: "Switch 1 a" });
-  await page
-    .getByRole("combobox", { name: "Connection point −" })
-    .selectOption({ label: "Filament lamp 1 b" });
-  await partsOn(page, /^Switch/).focus();
-  await page.keyboard.press("w");
-  await page
-    .getByRole("combobox", { name: "Connection point b" })
-    .selectOption({ label: "Filament lamp 1 a" });
+  /** Letters choose from a list in every browser, whether it is open or not. */
+  const connect = async (from: RegExp, point: string, to: string) => {
+    await partsOn(page, from).focus();
+    await page.keyboard.press("w");
+    await expect(page.locator(".connections :focus")).toHaveCount(1);
+    const list = page.getByRole("combobox", { name: `Connection point ${point}` });
+    for (let i = 0; i < 5 && !(await isFocused(list)); i += 1) await page.keyboard.press("Tab");
+    await page.keyboard.type(to);
+    await expect(list.locator("option:checked")).toHaveText(to);
+    // Nothing has happened yet, however many lines were passed on the way.
+    const before = (await sceneIn(page)).connections.length;
+    await list.focus();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    // The list is ready for the next wire.
+    await expect(list).toBeFocused();
+    expect((await sceneIn(page)).connections).toHaveLength(before + 1);
+  };
+  await connect(/^Battery/, "+", "Switch 1 a");
+  await connect(/^Battery/, "−", "Filament lamp 1 b");
+  await connect(/^Switch/, "b", "Filament lamp 1 a");
   await expect(partsOn(page, /^Filament/)).toHaveText(
     "Filament lamp 1 connects Switch 1 b to Battery 1 −",
   );
   expect((await sceneIn(page)).connections).toHaveLength(3);
-  await page.getByRole("button", { name: "Disconnect from Filament lamp 1 a" }).click();
+  await page.getByRole("button", { name: "Disconnect from Filament lamp 1 a" }).press("Enter");
+  await expect(page.locator(".connections :focus")).toHaveCount(1);
   await expect(partsOn(page, /^Switch/)).not.toContainText("Filament");
 });
 
@@ -294,6 +354,15 @@ test("WB-10: locked parts and scenes cannot be changed, but controls still work"
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Delete");
   expect((await summary(page)).parts[0]).toMatchObject({ id: "battery1", at: [0, 40] });
+  // What the slider controls can be typed at the battery too, and nothing else.
+  await partsOn(page, /^Battery/).focus();
+  await showArea(page, "Properties");
+  await expect(page.getByLabel("Internal resistance")).toBeDisabled();
+  const voltage = page.getByRole("textbox", { name: "Voltage", exact: true });
+  await voltage.fill("4.5");
+  await voltage.press("Enter");
+  expect((await sceneIn(page)).parts[0]?.props).toEqual({ voltage: 4.5 });
+  await closeAreas(page);
   await page.getByRole("button", { name: "Edit this scene" }).click();
   await page.getByLabel("Lock this scene: only sliders and buttons work").check();
   await page.getByRole("button", { name: "Done", exact: true }).click();

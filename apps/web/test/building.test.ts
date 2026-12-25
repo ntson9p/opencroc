@@ -172,6 +172,32 @@ describe("WB-07 dropping a part on another", () => {
     expect(sceneOf(lab).parts[0]?.props).toEqual({ resistance: 47 });
   });
 
+  test("a loose part also keeps what shows and controls it, and gets that of the old part", () => {
+    const graph = (id: string, ...y: string[]): Command => ({
+      command: "addDisplay",
+      scene: "scene1",
+      display: { id, type: "graph", x: "time", y },
+    });
+    const loose = run(
+      circuit,
+      add("m", "resistor", [200, 0]),
+      add("s", "common.slider", [300, 0], { target: "m.resistance" }),
+      add("n", "common.number", [300, 50], { quantity: "l.current" }),
+      add("t", "common.number", [300, 90], { quantity: "l.brightness" }),
+      graph("g", "m.current"),
+      graph("h", "l.current", "m.current"),
+    );
+    const scene = sceneOf(drop(loose, "m", [3, 0]).lab);
+    expect(partOf({ ...loose, scenes: [scene] }, "s").props).toEqual({ target: "m.resistance" });
+    expect(partOf({ ...loose, scenes: [scene] }, "n").props).toEqual({ quantity: "m.current" });
+    // A resistor has no brightness.
+    expect(scene.parts.map(({ id }) => id)).toEqual(["m", "b", "s", "n"]);
+    expect(scene.displays.map(({ id, y }) => [id, y])).toEqual([
+      ["g", ["m.current"]],
+      ["h", ["m.current"]],
+    ]);
+  });
+
   test("notes never replace anything", () => {
     expect(drop(circuit, "l", [0, 60], {}).plan.replaces).toBeUndefined();
     const scene = sceneOf(circuit);
@@ -282,6 +308,44 @@ describe("wires", () => {
     expect(sceneOf(all)).toMatchObject({ parts: [], connections: [] });
   });
 
+  test("a corner can be removed wherever it is", () => {
+    const point = (id: string) => `${id}.point`;
+    const bent = run(
+      two,
+      add("r", "resistor", [100, 60]),
+      add("c1", "junction", [60, 0]),
+      add("c2", "junction", [60, 60]),
+      join("l.a", point("c1")),
+      join(point("c1"), point("c2")),
+      join(point("c2"), "r.a"),
+    );
+    const without = (lab: Lab, ...ids: string[]) => {
+      const scene = sceneOf(run(lab, ...removeParts(sceneOf(lab), ids)));
+      return [netlist(scene), scene.parts.map(({ id }) => id)];
+    };
+    // Two corners of one wire: it stays, and is straight.
+    const straight = [
+      ["l.a r.a", "l.b m.a"],
+      ["l", "m", "r"],
+    ];
+    expect(without(bent, "c1", "c2")).toEqual(straight);
+    expect(without(bent, "c2", "c1")).toEqual(straight);
+
+    // A branch goes with its wires, up to the next part or branch. No stub is left.
+    const branched = run(bent, add("c3", "junction", [80, 0]), join(point("c1"), point("c3")));
+    const arms = run(branched, join(point("c3"), "m.b"));
+    expect(without(arms, "c1")).toEqual([["l.b m.a"], ["l", "m", "r"]]);
+    expect(without(arms, "c1", "c2", "c3")).toEqual([["l.b m.a"], ["l", "m", "r"]]);
+    // Only one of its arms is bent.
+    expect(without(arms, "c3")[0]).toEqual(["l.a m.b r.a", "l.b m.a"]);
+
+    // The loose end of a wire, and a corner without any wire.
+    const loose = run(two, add("c1", "junction", [60, 60]), join("l.a", point("c1")));
+    expect(without(loose, "c1")).toEqual([["l.b m.a"], ["l", "m"]]);
+    const alone = run(two, add("c1", "junction", [60, 60]));
+    expect(without(alone, "c1")).toEqual([["l.b m.a"], ["l", "m"]]);
+  });
+
   test("connections are told past all corners", () => {
     const bent = run(
       two,
@@ -350,6 +414,30 @@ describe("WB-03 several parts", () => {
     expect(partOf(pasted, "number1").props).toEqual({});
     // Bends alone are nothing that could be copied.
     expect(copy(scene, new Set(["c"]))).toBeUndefined();
+  });
+
+  test("a corner is only copied together with a wire", () => {
+    const lab = run(circuit, add("c9", "junction", [300, 300]), join("c9.point", "l.a"));
+    const names = [...sceneOf(lab).parts.map(({ id }) => id)].filter((id) => id !== "l");
+    const clip = copy(sceneOf(lab), new Set(names));
+    expect(clip?.parts.map(({ id }) => id)).not.toContain("c9");
+    expect(copy(sceneOf(lab), new Set(["c9"]))).toBeUndefined();
+  });
+
+  test("copies forget what does not exist in another scene", () => {
+    const clip = {
+      subject: "circuit",
+      connections: [],
+      parts: [
+        { id: "n", type: "common.number", at: [0, 0], props: { quantity: "x.brightness" } },
+        { id: "o", type: "common.number", at: [0, 0], props: { quantity: "x.current" } },
+        { id: "p", type: "common.number", at: [0, 0], props: { quantity: "gone.current" } },
+      ],
+    } as const;
+    const lab = labOf(add("x", "resistor", [0, 0]));
+    const { commands, ids } = paste(sceneOf(lab), standardParts, clip, [10, 10]);
+    const pasted = run(lab, ...commands);
+    expect(ids.map((id) => partOf(pasted, id).props)).toEqual([{}, { quantity: "x.current" }, {}]);
   });
 
   test("are turned and mirrored as a group, and keep their connections", () => {

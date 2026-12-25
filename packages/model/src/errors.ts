@@ -1,6 +1,7 @@
 /** Every way a lab file or command can be refused. The app translates each one. */
 export const LAB_ERROR_CODES = [
   "file.damaged",
+  "file.imagesTooLarge",
   "file.invalid",
   "file.newer",
   "file.notALab",

@@ -1,6 +1,7 @@
 import { hashToLab, type LabFile } from "@lab/model";
 import { useCallback, useEffect, useRef, useState } from "react";
 import brand from "../../../../brand.json" with { type: "json" };
+import { forgetLink } from "../address.ts";
 import { PART_LIST } from "../bench.ts";
 import { printScene, toPng, toSvg } from "../export.ts";
 import { chooseFile, download, fileNameFor, saveFile } from "../files.ts";
@@ -38,7 +39,7 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
   const [drawer, setDrawer] = useState<Drawer>();
   const side = useRef<HTMLDivElement>(null);
   const panel = usePanel(`${opened} ${scene.id}`, scene.displays.length);
-  const { waiting, propose, answer } = useOpening();
+  const { waiting, propose, openEntry, answer } = useOpening();
   const { presenting, present } = useFullScreen();
   usePageKeys();
   useSound();
@@ -76,8 +77,16 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
     else download(toSvg(view, pictures, title), fileNameFor(title, "svg"), "image/svg+xml");
   };
 
+  const saveAsFile = () =>
+    void attempt(() => {
+      // What comes now is a new step, so undo leads back to the file.
+      workbench.endGroup();
+      saveFile(workbench.file, translator.local(lab.title));
+      workbench.markSaved();
+    });
+
   const toggle = (wanted: Drawer) => setDrawer(drawer === wanted ? undefined : wanted);
-  const closeWindow = () => setOpen(undefined);
+  const closeWindow = useCallback(() => setOpen(undefined), []);
 
   const guided = lab.activity !== undefined;
   if (workbench.access === "view" || presenting) {
@@ -122,14 +131,7 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
             if (file) propose(file);
           })
         }
-        onSaveFile={() =>
-          void attempt(() => {
-            // What comes now is a new step, so undo leads back to the file.
-            workbench.endGroup();
-            saveFile(workbench.file, translator.local(lab.title));
-            workbench.markSaved();
-          })
-        }
+        onSaveFile={saveAsFile}
         onExport={(kind) => void attempt(() => exportScene(kind))}
       />
       <Problem />
@@ -185,10 +187,10 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
           </form>
         </Dialog>
       )}
-      {open === "labs" && <LabsDialog onClose={closeWindow} />}
+      {open === "labs" && <LabsDialog onOpen={openEntry} onClose={closeWindow} />}
       {open === "examples" && <ExamplesDialog onOpen={propose} onClose={closeWindow} />}
       {open === "activity" && <ActivityEditor onClose={closeWindow} />}
-      {open === "share" && <ShareDialog onClose={closeWindow} />}
+      {open === "share" && <ShareDialog onSaveFile={saveAsFile} onClose={closeWindow} />}
       {open === "settings" && <SettingsDialog onClose={closeWindow} onLanguage={onLanguage} />}
     </div>
   );
@@ -223,22 +225,30 @@ function useOpening() {
    * Browsers report a closed window a moment later, so the number keeps that
    * from closing the next question.
    */
-  const [waiting, setWaiting] = useState<{ id: number; file: LabFile }>();
-  const open = useCallback(
-    (file: LabFile) => {
-      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-      workbench.open(file);
-    },
-    [workbench],
-  );
-  const propose = useCallback(
-    async (file: LabFile) => {
+  const [waiting, setWaiting] = useState<{ id: number; open: () => void }>();
+  const ask = useCallback(
+    async (action: () => void | Promise<void>) => {
       leaveField();
       await shelf.flush();
-      if (workbench.getState().unsaved) setWaiting((old) => ({ id: (old?.id ?? 0) + 1, file }));
-      else open(file);
+      const open = async () => {
+        try {
+          await action();
+        } catch (error) {
+          workbench.report(error);
+        }
+      };
+      if (!workbench.getState().unsaved) await open();
+      else setWaiting((old) => ({ id: (old?.id ?? 0) + 1, open: () => void open() }));
     },
-    [workbench, shelf, open],
+    [workbench, shelf],
+  );
+  const propose = useCallback(
+    (file: LabFile) =>
+      ask(() => {
+        forgetLink();
+        workbench.open(file);
+      }),
+    [ask, workbench],
   );
   useEffect(() => {
     const onHash = () => {
@@ -255,10 +265,15 @@ function useOpening() {
     return () => window.removeEventListener("hashchange", onHash);
   }, [workbench, propose, mute]);
   const answer = (id: number, yes: boolean) => {
-    if (yes && waiting) open(waiting.file);
+    if (yes) waiting?.open();
     setWaiting((now) => (now?.id === id ? undefined : now));
   };
-  return { waiting, propose: (file: LabFile) => void propose(file), answer };
+  return {
+    waiting,
+    propose: (file: LabFile) => void propose(file),
+    openEntry: (id: string) => ask(() => shelf.open(id)),
+    answer,
+  };
 }
 
 /** Large and without distraction. Where browsers have no such mode, the app fills the window. */
@@ -288,12 +303,26 @@ function usePageKeys() {
       (event) => {
         leaveField();
         void shelf.flush();
+        // Whether this last change can be stored is not known yet, if one before could not.
         const { available, saving } = shelf.getState();
         const safe = embedded || (available && saving !== "failed");
         if (safe || !workbench.getState().unsaved) return;
         event.preventDefault();
         // Chrome and Edge before 119 need this instead.
         event.returnValue = "unsaved";
+      },
+      { signal },
+    );
+    // Phones may close the app any time after it was hidden, without a word.
+    const store = () => {
+      leaveField();
+      void shelf.flush();
+    };
+    window.addEventListener("pagehide", store, { signal });
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+        if (document.visibilityState === "hidden") store();
       },
       { signal },
     );
@@ -338,7 +367,7 @@ function usePageKeys() {
         else if (key === "c") workbench.copy();
         else if (key === "x") {
           if (workbench.copy()) remove();
-        } else if (key === "v") workbench.paste();
+        } else if (key === "v") workbench.paste(bench.current?.emptyPlace);
         else if (key === "d") workbench.duplicate();
         else return;
         event.preventDefault();

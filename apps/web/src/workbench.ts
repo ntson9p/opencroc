@@ -21,14 +21,17 @@ import {
   type Lab,
   LabError,
   type LabFile,
+  MAX_FILE_BYTES,
   type Part,
+  type Point,
   type Registry,
   type Scene,
   splitEnd,
   toEngineScene,
+  withUsedImages,
 } from "@lab/model";
 import { artFor } from "@lab/render";
-import { type Clip, copy, type Plan, paste } from "./logic/building.ts";
+import { type Clip, copy, type Plan, paste, wayTo } from "./logic/building.ts";
 import { NoticeBoard } from "./logic/notices.ts";
 import { mayOperate, operationOf } from "./logic/operating.ts";
 import { type Measurement, Readings } from "./logic/readings.ts";
@@ -104,7 +107,9 @@ const SELECT: Tool = { kind: "select" };
 const NOTHING: ReadonlySet<string> = new Set();
 /** While running, the accuracy is asked for this often, in milliseconds. */
 const EXPLAIN = 1000;
-/** Pasted parts appear beside the originals, in millimetres. */
+/** Part of the largest file that images must leave free, in bytes. */
+const ROOM_FOR_LAB = 1024 * 1024;
+/** Pasted parts appear so far to the right of the last ones and below them, in millimetres. */
 const PASTE = 10;
 
 /** The open lab, everything that can be done to it, and the running simulation. */
@@ -147,7 +152,8 @@ export class Workbench {
   #engineScene = "";
   #recorded = "";
   #clip: Clip | undefined;
-  #pastes = 0;
+  /** How far the last copies are from the originals, and the place of the mouse then. */
+  #pasted: { readonly by: Point; readonly at?: Point } = { by: [0, 0] };
 
   constructor(lab: Lab, parts: Registry, link: EngineLink, access: Access = "full") {
     this.parts = parts;
@@ -229,14 +235,28 @@ export class Workbench {
 
   undo(): void {
     if (this.access === "view") return;
+    const before = this.#history.current;
     this.#history.undo();
-    this.#update({ problem: undefined, tool: SELECT });
+    this.#showChanges(before);
   }
 
   redo(): void {
     if (this.access === "view") return;
+    const before = this.#history.current;
     this.#history.redo();
-    this.#update({ problem: undefined, tool: SELECT });
+    this.#showChanges(before);
+  }
+
+  /** Nobody should wonder what "Undo" has done in a scene that is not shown. */
+  #showChanges(before: Lab): void {
+    const changed = this.#history.current.scenes.filter((scene) => !before.scenes.includes(scene));
+    const { id } = this.#state.scene;
+    const other = changed.some((scene) => scene.id === id) ? undefined : changed[0];
+    this.#update({
+      problem: undefined,
+      tool: SELECT,
+      ...(other ? { scene: other.id, selection: NOTHING, wire: undefined } : {}),
+    });
   }
 
   /** Uses a part: switches a switch, presses a button. Returns whether that is possible. */
@@ -294,7 +314,7 @@ export class Workbench {
   copy(): boolean {
     const clip = copy(this.#state.scene, this.#state.selection);
     if (!clip) return false;
-    [this.#clip, this.#pastes] = [clip, 0];
+    [this.#clip, this.#pasted] = [clip, { by: [0, 0] }];
     this.#update({});
     return true;
   }
@@ -303,25 +323,38 @@ export class Workbench {
     return this.#clip !== undefined;
   }
 
-  /** Adds the copied parts beside the last ones. */
-  paste(): boolean {
-    if (!this.#clip) return false;
-    this.#pastes += 1;
-    return this.#paste(this.#clip, PASTE * this.#pastes);
+  /**
+   * Adds the copied parts at an empty place, for example where the mouse is. The
+   * second time there, or without a place, they appear beside the last ones.
+   */
+  paste(at?: Point): boolean {
+    const clip = this.#clip;
+    if (!clip) return false;
+    const last = this.#pasted;
+    const again = !at || (last.at?.[0] === at[0] && last.at[1] === at[1]);
+    const by: Point = again ? [last.by[0] + PASTE, last.by[1] + PASTE] : wayTo(clip, at);
+    if (!this.#paste(clip, by)) return false;
+    this.#pasted = at ? { by, at } : { by };
+    return true;
   }
 
   duplicate(): boolean {
     const clip = copy(this.#state.scene, this.#state.selection);
-    return clip !== undefined && this.#paste(clip, PASTE);
+    return clip !== undefined && this.#paste(clip, [PASTE, PASTE]);
   }
 
-  #paste(clip: Clip, by: number): boolean {
+  #paste(clip: Clip, by: Point): boolean {
     const { scene } = this.#state;
-    return this.run(paste(scene, this.parts, clip, [by, by]).commands);
+    return this.run(paste(scene, this.parts, clip, by).commands);
   }
 
-  /** Gives an image a name in the lab. It is part of the file from then on. */
+  /** Gives an image a name in the lab. It is part of the file as long as something shows it. */
   addImage(data: Uint8Array, kind: "png" | "jpg" | "webp"): string {
+    const used = [...withUsedImages(this.file).assets.values(), data];
+    // Such a lab could never be saved as a file. Some room is left for the lab itself.
+    if (used.reduce((sum, { length }) => sum + length, 0) > MAX_FILE_BYTES - ROOM_FOR_LAB) {
+      throw new LabError("file.imagesTooLarge", "The images would be too large together.");
+    }
     let number = this.#assets.size + 1;
     while ([...this.#assets.keys()].some((name) => name.startsWith(`assets/image${number}.`))) {
       number += 1;
@@ -603,7 +636,9 @@ export class Workbench {
   #update(change: Partial<Omit<WorkbenchState, "scene">> & { readonly scene?: string }): void {
     const old = this.#state;
     // An error stays until the user has read it or has made another edit.
-    this.#state = this.#describe({ ...old, ...change, lab: this.#present() });
+    const next = this.#describe({ ...old, ...change, lab: this.#present() });
+    // A question is about the scene as it was when it was asked.
+    this.#state = next.scene === old.scene ? next : { ...next, question: undefined };
     const { scene, lab } = this.#state;
     if (scene.id !== old.scene.id) {
       this.#clear();

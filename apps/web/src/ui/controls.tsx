@@ -193,6 +193,48 @@ export function Choice<Value extends string>({
   );
 }
 
+/**
+ * Something is chosen from a list first, and done with the button next to it. A list
+ * that acts at once would do so with everything that the arrow keys pass.
+ */
+export function ChooseAndDo({
+  id,
+  icon,
+  action,
+  onDo,
+  children,
+}: {
+  id: string;
+  icon: IconName;
+  action: TextKey;
+  onDo: (value: string) => void;
+  /** Options. The first one has no value. */
+  children: ReactNode;
+}) {
+  const list = useRef<HTMLSelectElement>(null);
+  const [chosen, setChosen] = useState("");
+  return (
+    <div className="with-unit">
+      <select ref={list} id={id} value={chosen} onChange={(event) => setChosen(event.target.value)}>
+        {children}
+      </select>
+      <Button
+        icon={icon}
+        label={action}
+        wide
+        disabled={chosen === ""}
+        onClick={() => {
+          // What was chosen may have disappeared from the list since.
+          const value = list.current?.value ?? "";
+          list.current?.focus();
+          setChosen("");
+          if (value !== "") onDo(value);
+        }}
+      />
+    </div>
+  );
+}
+
 export function Check({
   label,
   checked,

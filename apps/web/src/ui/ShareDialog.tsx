@@ -5,7 +5,13 @@ import { type TextKey, useTranslator } from "../i18n.ts";
 import { Button, Dialog } from "./controls.tsx";
 
 /** A link that holds the whole lab, and the text that shows it inside another page. */
-export function ShareDialog({ onClose }: { onClose: () => void }) {
+export function ShareDialog({
+  onSaveFile,
+  onClose,
+}: {
+  onSaveFile: () => void;
+  onClose: () => void;
+}) {
   const translator = useTranslator();
   const { workbench } = useTools();
   const { lab } = useWorkbench();
@@ -25,7 +31,12 @@ export function ShareDialog({ onClose }: { onClose: () => void }) {
   return (
     <Dialog title={translator.text("share.title")} onClose={onClose}>
       {link.hash === undefined ? (
-        <p role="alert">{translator.error(link.problem)}</p>
+        <>
+          <p role="alert">{translator.error(link.problem)}</p>
+          <div>
+            <Button icon="save" label="file.save" wide main onClick={onSaveFile} />
+          </div>
+        </>
       ) : (
         <>
           <p>{translator.text("share.message")}</p>

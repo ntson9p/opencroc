@@ -9,7 +9,7 @@ export {
   numberOf,
   partnersFor,
 } from "./commands.ts";
-export { type LabFile, MAX_FILE_BYTES, openLab, packLab } from "./container.ts";
+export { type LabFile, MAX_FILE_BYTES, openLab, packLab, withUsedImages } from "./container.ts";
 export { LAB_ERROR_CODES, LabError, type LabErrorCode } from "./errors.ts";
 export { type Formula, parseFormula } from "./formula.ts";
 export { History } from "./history.ts";

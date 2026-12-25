@@ -12,6 +12,18 @@ export interface LabFile {
   readonly assets: ReadonlyMap<string, Uint8Array>;
 }
 
+/**
+ * The lab with only those images that it shows. Images stay in memory as long as
+ * their removal can be undone, but nobody expects a removed photo to be sent along.
+ */
+export function withUsedImages(file: LabFile): LabFile {
+  if (file.assets.size === 0) return file;
+  // Newer versions of the app may use images in places that this one does not know.
+  const text = JSON.stringify(file.lab);
+  const kept = [...file.assets].filter(([name]) => text.includes(JSON.stringify(name)));
+  return { lab: file.lab, assets: new Map(kept) };
+}
+
 const startsWith = (data: Uint8Array, bytes: readonly number[], at = 0) =>
   bytes.every((byte, i) => data[at + i] === byte);
 
@@ -40,7 +52,8 @@ function decode(data: Uint8Array): string {
 }
 
 /** Makes a `.lab` file. */
-export function packLab({ lab, assets }: LabFile): Uint8Array {
+export function packLab(content: LabFile): Uint8Array {
+  const { lab, assets } = withUsedImages(content);
   for (const [name, data] of assets) checkAsset(name, data);
   const file = zip(new Map([...assets, [LAB_NAME, new TextEncoder().encode(formatLab(lab))]]));
   if (file.length > MAX_FILE_BYTES) {

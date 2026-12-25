@@ -76,13 +76,6 @@ export function ReferenceChoice({
   disabled?: boolean;
   onChange: (value: string) => void;
 }) {
-  const { workbench } = useTools();
-  const present = useWorkbench().scene;
-  const scene = wanted ?? present;
-  const words = useWords(scene);
-  const all = referencesIn(scene, workbench.parts, words, kind);
-  const groups = new Map<string, typeof all>();
-  for (const one of all) groups.set(one.group, [...(groups.get(one.group) ?? []), one]);
   return (
     <Field label={label}>
       {(id) => (
@@ -92,23 +85,47 @@ export function ReferenceChoice({
           disabled={disabled}
           onChange={(event) => onChange(event.target.value)}
         >
-          {extra.map((one) => (
+          <References kind={kind} extra={extra} scene={wanted} />
+        </select>
+      )}
+    </Field>
+  );
+}
+
+/** The options of a list with everything that can be measured or set. */
+export function References({
+  kind,
+  extra = [],
+  scene: wanted,
+}: {
+  kind: "quantity" | "property";
+  extra?: readonly { readonly value: string; readonly text: string }[];
+  scene?: Scene | undefined;
+}) {
+  const { workbench } = useTools();
+  const present = useWorkbench().scene;
+  const scene = wanted ?? present;
+  const words = useWords(scene);
+  const all = referencesIn(scene, workbench.parts, words, kind);
+  const groups = new Map<string, typeof all>();
+  for (const one of all) groups.set(one.group, [...(groups.get(one.group) ?? []), one]);
+  return (
+    <>
+      {extra.map((one) => (
+        <option key={one.value} value={one.value}>
+          {one.text}
+        </option>
+      ))}
+      {[...groups].map(([group, list]) => (
+        <optgroup key={group} label={group}>
+          {list.map((one) => (
             <option key={one.value} value={one.value}>
               {one.text}
             </option>
           ))}
-          {[...groups].map(([group, list]) => (
-            <optgroup key={group} label={group}>
-              {list.map((one) => (
-                <option key={one.value} value={one.value}>
-                  {one.text}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
-      )}
-    </Field>
+        </optgroup>
+      ))}
+    </>
   );
 }
 

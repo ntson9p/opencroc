@@ -101,6 +101,22 @@ export function slideTo(scene: Scene, { part, name, min, max }: Slide, fraction:
   return { command: "setProp", scene: scene.id, part: part.id, name, value };
 }
 
+/**
+ * Whether a property may be changed on the part itself. In a locked part or scene,
+ * that is so if a slider or button of the scene controls it. `editable` is false
+ * in labs that can only be viewed.
+ */
+export function mayChange(
+  scene: Scene,
+  part: Part,
+  name: string,
+  parts: Registry,
+  editable: boolean,
+): boolean {
+  if (editable && scene.locked !== true && part.locked !== true) return true;
+  return isControlled(scene, `${part.id}.${name}`, parts);
+}
+
 /** Whether somebody may use this part although it is locked or can only be viewed. */
 export function mayOperate(
   scene: Scene,
@@ -112,7 +128,6 @@ export function mayOperate(
   return commands.every((command) => {
     if (command.command !== "setProp") return false;
     const target = scene.parts.find(({ id }) => id === command.part);
-    if (editable && scene.locked !== true && target?.locked !== true) return true;
-    return isControlled(scene, `${command.part}.${command.name}`, parts);
+    return target !== undefined && mayChange(scene, target, command.name, parts, editable);
   });
 }

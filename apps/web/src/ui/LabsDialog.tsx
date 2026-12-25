@@ -5,12 +5,21 @@ import type { Entry } from "../shelf.ts";
 import { Button, Dialog } from "./controls.tsx";
 
 /** All labs that are stored in this browser. */
-export function LabsDialog({ onClose }: { onClose: () => void }) {
+export function LabsDialog({
+  onOpen,
+  onClose,
+}: {
+  /** Asks first if the open lab could not be stored. */
+  onOpen: (id: string) => Promise<void>;
+  onClose: () => void;
+}) {
   const translator = useTranslator();
   const { workbench, shelf } = useTools();
   const { available, id: opened } = useShelf();
   const [entries, setEntries] = useState<readonly Entry[]>();
   const [asked, setAsked] = useState<string>();
+  /** Labs that did not fit into the last ZIP file. */
+  const [missing, setMissing] = useState<readonly string[]>([]);
   const load = useCallback(async () => {
     await shelf.flush();
     setEntries(await shelf.list());
@@ -24,8 +33,11 @@ export function LabsDialog({ onClose }: { onClose: () => void }) {
     }
   };
   useEffect(() => {
-    load().catch(() => setEntries([]));
-  }, [load]);
+    load().catch((error) => {
+      onClose();
+      workbench.report(error);
+    });
+  }, [load, onClose, workbench]);
   return (
     <Dialog title={translator.text("labs.title")} onClose={onClose} large>
       {available ? (
@@ -66,7 +78,7 @@ export function LabsDialog({ onClose }: { onClose: () => void }) {
                         aria-current={id === opened}
                         onClick={() =>
                           void attempt(async () => {
-                            if (id !== opened) await shelf.open(id);
+                            if (id !== opened) await onOpen(id);
                             onClose();
                           })
                         }
@@ -94,13 +106,19 @@ export function LabsDialog({ onClose }: { onClose: () => void }) {
       ) : (
         <p>{translator.text("labs.unavailable")}</p>
       )}
+      <p role="alert">
+        {missing.length > 0 &&
+          translator.text("labs.missing", { names: missing.map((name) => `“${name}”`).join(", ") })}
+      </p>
       <form method="dialog" className="row end">
         {entries !== undefined && entries.length > 0 && (
           <Button
             icon="save"
             label="labs.downloadAll"
             wide
-            onClick={() => void attempt(() => shelf.downloadAll(translator))}
+            onClick={() =>
+              void attempt(async () => setMissing(await shelf.downloadAll(translator)))
+            }
           />
         )}
         <button type="submit" className="button">

@@ -1,5 +1,5 @@
 import { deflateSync } from "fflate";
-import type { LabFile } from "./container.ts";
+import { type LabFile, withUsedImages } from "./container.ts";
 import { LabError } from "./errors.ts";
 import { parseLab } from "./parse.ts";
 import type { Lab } from "./schema.ts";
@@ -32,7 +32,8 @@ function fromBase64Url(text: string): Uint8Array {
  * The part of an address after "#". Browsers never send it to a server, so a
  * shared lab stays between the people who have the link.
  */
-export function labToHash({ lab, assets }: LabFile): string {
+export function labToHash(file: LabFile): string {
+  const { lab, assets } = withUsedImages(file);
   if (assets.size > 0) {
     throw new LabError("link.hasImages", "A lab with images cannot be a link. Send the file.");
   }

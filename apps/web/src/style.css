@@ -834,7 +834,8 @@ main.guided {
   gap: 0.5rem;
 }
 
-.with-unit input {
+.with-unit input,
+.with-unit select {
   flex: 1;
   min-width: 0;
 }
