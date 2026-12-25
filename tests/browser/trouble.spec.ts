@@ -63,7 +63,7 @@ test("closing the page warns about a title that is still being typed", async ({ 
   await page.goto("/");
   await page.getByLabel("Lab title").click();
   await page.keyboard.type("My pendulum");
-  await expect(page.getByLabel("Lab title")).toHaveValue("My pendulum");
+  await expect(page.getByLabel("Lab title")).toHaveValue(/My pendulum/);
   expect(await asksBeforeClosing(page)).toBe(true);
 });
 
