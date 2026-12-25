@@ -64,6 +64,7 @@ test("each lab has its own entry, which can be opened, deleted and downloaded", 
   await page.goto("/");
   for (const name of ["One", "Two"]) {
     if (name === "Two") await choose(page, "New lab");
+    await expect(partsOn(page)).toHaveCount(0);
     await addPart(page, name === "One" ? "Battery" : "Resistor");
     await title(page).fill(name);
     await title(page).press("Enter");

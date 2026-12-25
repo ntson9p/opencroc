@@ -40,6 +40,12 @@ const withPicture = (bytes = 0) => {
   return Buffer.from(packLab({ lab, assets } as LabFile));
 };
 
+/** Opens that lab. What is done before it is on the screen would belong to the lab before it. */
+const openPhoto = async (page: Page, bytes?: number) => {
+  await openFile(page, "photo.lab", withPicture(bytes));
+  await expect(partsOn(page)).toHaveCount(2);
+};
+
 const state = (page: Page) => page.locator(".saved");
 const saved = (page: Page) => expect(state(page)).toHaveText("Saved in this browser");
 const failed = (page: Page) => expect(state(page)).toContainText("Could not be saved");
@@ -57,6 +63,7 @@ const twoLabs = async (page: Page) => {
   await rename(page, "Old");
   await saved(page);
   await choose(page, "New lab");
+  await expect(partsOn(page)).toHaveCount(0);
   await addPart(page, "Resistor");
   await rename(page, "Work");
   await saved(page);
@@ -146,8 +153,7 @@ test("the app asks before it is closed if the last change could not be stored", 
 test("images are stored again if they could not be stored at first", async ({ page }) => {
   await page.goto("/");
   await fill(page);
-  await openFile(page, "photo.lab", withPicture());
-  await expect(partsOn(page)).toHaveCount(2);
+  await openPhoto(page);
   await addPart(page);
   await failed(page);
   await fill(page, false);
@@ -161,8 +167,7 @@ test("images are stored again if they could not be stored at first", async ({ pa
 test("a really full storage is noticed too", async ({ page, context, browserName }) => {
   test.skip(browserName !== "chromium", "only here can the test set the size of the storage");
   await page.goto("/");
-  await openFile(page, "photo.lab", withPicture(3_000_000));
-  await expect(partsOn(page)).toHaveCount(2);
+  await openPhoto(page, 3_000_000);
   const { usage = 0 } = await page.evaluate(() => navigator.storage.estimate());
   const devtools = await context.newCDPSession(page);
   const { origin } = new URL(page.url());
@@ -178,7 +183,7 @@ test("a really full storage is noticed too", async ({ page, context, browserName
 
 test("a closed database is opened again, and nothing is missing in it", async ({ page }) => {
   await page.goto("/");
-  await openFile(page, "photo.lab", withPicture());
+  await openPhoto(page);
   await addPart(page);
   await saved(page);
   await page.evaluate(
@@ -194,6 +199,31 @@ test("a closed database is opened again, and nothing is missing in it", async ({
   expect([...(await saveLab(page)).file.assets.keys()]).toEqual(["assets/image1.png"]);
 });
 
+test("what is changed while a file is still being read is not lost", async ({ page }) => {
+  await page.addInitScript(() => {
+    const { arrayBuffer } = Blob.prototype;
+    Blob.prototype.arrayBuffer = async function () {
+      if (this instanceof File) await new Promise((go) => Object.assign(window, { go }));
+      return arrayBuffer.call(this);
+    };
+  });
+  await page.goto("/");
+  await addPart(page, "Battery");
+  await rename(page, "Old");
+  await saved(page);
+  await openFile(page, "photo.lab", withPicture());
+  await page.waitForFunction(() => "go" in window);
+  await addPart(page, "Resistor");
+  await expect(partsOn(page)).toHaveCount(2);
+  // At once, so the change has not been stored yet.
+  await page.evaluate(() => (window as unknown as { go: () => void }).go());
+  await expect(title(page)).toHaveValue("From a file");
+  await choose(page, "My labs");
+  await dialog(page, "My labs").getByRole("button", { name: "Old" }).first().click();
+  await expect(title(page)).toHaveValue("Old");
+  await expect(partsOn(page, /^Resistor/)).toHaveCount(1);
+});
+
 test("a lab stays on the screen when the browser's data is deleted", async ({
   page,
   context,
@@ -201,7 +231,7 @@ test("a lab stays on the screen when the browser's data is deleted", async ({
 }) => {
   test.skip(browserName !== "chromium", "only here can the test delete the data of a page");
   await page.goto("/");
-  await openFile(page, "photo.lab", withPicture());
+  await openPhoto(page);
   await addPart(page);
   await saved(page);
   const devtools = await context.newCDPSession(page);
@@ -222,7 +252,7 @@ test("a lab that is deleted in another tab stays on the screen, with its images"
   context,
 }) => {
   await page.goto("/");
-  await openFile(page, "photo.lab", withPicture());
+  await openPhoto(page);
   await addPart(page);
   await saved(page);
   const second = await context.newPage();
@@ -255,8 +285,7 @@ test("labs are saved without https too", async ({ page }) => {
 
 test("a removed image is not sent along", async ({ page }) => {
   await page.goto("/");
-  await openFile(page, "photo.lab", withPicture());
-  await expect(partsOn(page)).toHaveCount(2);
+  await openPhoto(page);
   await partsOn(page, /^Image/).focus();
   await page.keyboard.press("Delete");
   await expect(partsOn(page)).toHaveCount(1);
