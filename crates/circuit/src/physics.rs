@@ -36,6 +36,11 @@ pub fn limit_junction(new: f64, old: f64, saturation: f64, thermal: f64) -> f64 
     if (new - old).abs() <= 2.0 * thermal {
         return new;
     }
+    // Then the voltage below which nothing is limited is above 0. Most diodes that
+    // block need no logarithm.
+    if new <= 0.0 && saturation < 0.5 * thermal {
+        return new;
+    }
     let critical = thermal * ln(thermal / (std::f64::consts::SQRT_2 * saturation));
     if new <= critical {
         new
@@ -103,6 +108,18 @@ const ROOM: f64 = 300.0;
 const FILAMENT: f64 = 2700.0;
 const LAMP_EXPONENT: f64 = 1.2;
 
+/// Relative difference of two temperatures for which `POWER_SERIES` is exact.
+const NEARBY: f64 = 1e-3;
+/// Coefficients of (1 + x) to the power of 1.2, from x to x⁴.
+const POWER_SERIES: [f64; 4] = [1.2, 0.12, -0.032, 0.0144];
+
+/// A temperature of a filament and the resistance that belongs to it.
+#[derive(Clone, Copy, Debug)]
+pub struct Warmth {
+    pub temperature: f64,
+    pub resistance: f64,
+}
+
 /// A filament that heats up and cools down.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Filament {
@@ -128,6 +145,20 @@ impl Filament {
         self.hot_resistance * exp(LAMP_EXPONENT * ln(temperature / FILAMENT))
     }
 
+    /// The same, if the resistance at a temperature nearby is known. Most of the
+    /// time it is, and then no logarithm is needed.
+    fn resistance_near(&self, temperature: f64, known: Option<Warmth>) -> f64 {
+        if let Some(known) = known {
+            let part = (temperature - known.temperature) / known.temperature;
+            if part.abs() <= NEARBY {
+                // (1 + part) to the power of 1.2, exact apart from rounding.
+                let [a, b, c, d] = POWER_SERIES;
+                return known.resistance * (1.0 + part * (a + part * (b + part * (c + part * d))));
+            }
+        }
+        self.resistance(temperature)
+    }
+
     /// Change of temperature per second.
     pub fn heating(&self, v: f64, temperature: f64) -> f64 {
         let radiated = self.radiation * (fourth(temperature) - fourth(ROOM));
@@ -135,12 +166,19 @@ impl Filament {
     }
 
     /// Solves `T = base + dt × heating(v, T)`. The left side minus the right
-    /// side always rises with T, so there is one answer. Also returns the
-    /// resistance at this temperature.
-    pub fn settle(&self, v: f64, base: f64, dt: f64, guess: f64) -> (f64, f64) {
+    /// side always rises with T, so there is one answer. `known` is the result of
+    /// an earlier calculation, if there is one.
+    pub fn settle(
+        &self,
+        v: f64,
+        base: f64,
+        dt: f64,
+        guess: f64,
+        mut known: Option<Warmth>,
+    ) -> Warmth {
         let share = dt / self.heat_capacity;
         let mut t = guess.max(1.0);
-        let mut resistance = self.resistance(t);
+        let mut resistance = self.resistance_near(t, known);
         for _ in 0..60 {
             let electric = v * v / resistance;
             let cube = self.radiation * t * t * t;
@@ -149,21 +187,31 @@ impl Filament {
             let error = t - base - share * gained;
             let next = (t - error / (1.0 + share * slope)).clamp(t / 3.0, t * 3.0);
             let change = (next - t) / t;
+            known = Some(Warmth {
+                temperature: t,
+                resistance,
+            });
             t = next;
+            resistance = self.resistance_near(t, known);
             // The next correction would be about the square of this one, times
             // how much heating depends on the temperature.
             if change * change * (share * slope).min(1.0) <= 1e-13 && change.abs() <= 1e-5 {
-                resistance *= 1.0 + LAMP_EXPONENT * change;
                 break;
             }
-            resistance = self.resistance(t);
         }
-        (t, resistance)
+        Warmth {
+            temperature: t,
+            resistance,
+        }
     }
 
-    /// Current and slope of the current at a voltage, with the temperature that
-    /// belongs to it and the resistance (see `settle`).
-    pub fn current(&self, v: f64, temperature: f64, resistance: f64, dt: f64) -> (f64, f64) {
+    /// Current and slope of the current at a voltage, with the result of `settle`
+    /// that belongs to it.
+    pub fn current(&self, v: f64, warmth: Warmth, dt: f64) -> (f64, f64) {
+        let Warmth {
+            temperature,
+            resistance,
+        } = warmth;
         let current = v / resistance;
         let slope = LAMP_EXPONENT * v * current / temperature
             + 4.0 * self.radiation * temperature * temperature * temperature;
@@ -237,15 +285,32 @@ mod tests {
             (9.0, 2700.0, 10.0),
         ] {
             let at = |v: f64| {
-                let (t, resistance) = lamp.settle(v, base, dt, base);
-                assert!((resistance / lamp.resistance(t) - 1.0).abs() < 1e-14);
+                let warmth = lamp.settle(v, base, dt, base, None);
+                let t = warmth.temperature;
+                assert!((warmth.resistance / lamp.resistance(t) - 1.0).abs() < 1e-14);
                 assert!((t - base - dt * lamp.heating(v, t)).abs() < 1e-6 * t);
-                lamp.current(v, t, resistance, dt)
+                lamp.current(v, warmth, dt)
             };
             check_slope(|v| at(v).0, v, at(v).1);
         }
         for w in [-3.0, 0.0, 0.7] {
             check_slope(|w| motor_load(2.0, w).0, w, motor_load(2.0, w).1);
+        }
+    }
+
+    #[test]
+    fn a_known_resistance_nearby_gives_the_same_as_the_formula() {
+        let lamp = Filament::new(6.0, 1.2, 0.2);
+        for start in [280.0, 300.0, 1234.5, 2700.0, 4000.0] {
+            for part in [-1e-3, -2e-5, 0.0, 3e-7, 0.9e-3, 0.5] {
+                let known = Warmth {
+                    temperature: start,
+                    resistance: lamp.resistance(start),
+                };
+                let t = start * (1.0 + part);
+                let found = lamp.resistance_near(t, Some(known));
+                assert!((found / lamp.resistance(t) - 1.0).abs() < 1e-14);
+            }
         }
     }
 

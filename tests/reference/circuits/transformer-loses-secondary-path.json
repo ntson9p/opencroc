@@ -1,0 +1,154 @@
+{
+  "about": "A switch opens the secondary winding of a transformer. The primary current changes at once, so that the flux stays.",
+  "topic": "transformer",
+  "origin": {
+    "kind": "exact",
+    "how": "Two linear equations, solved with the matrix exponential. The flux L_1 I_1 + M I_2 through the primary winding stays when the secondary current stops, so I_1 jumps by 0.9 x 1.75 x I_2: from 0.5695 A to 0.2237 A as I_2 = -0.2196 A stops and from 0.3103 A to 0.5282 A as I_2 = 0.1384 A stops. The open secondary winding shows M dI_1/dt. When it is closed again, its current starts at 0. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 7.5,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 5.6
+        }
+      },
+      {
+        "id": "t1",
+        "type": "circuit.transformer",
+        "props": {
+          "primaryTurns": 240,
+          "secondaryTurns": 420,
+          "primaryInductance": 0.25,
+          "coupling": 0.9,
+          "primaryResistance": 1.4
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch",
+        "props": {
+          "closed": true
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 22
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "r1.a"],
+      ["r1.b", "t1.primaryA"],
+      ["t1.primaryB", "s1.minus"],
+      ["t1.secondaryA", "sw1.a"],
+      ["sw1.b", "r2.a"],
+      ["r2.b", "t1.secondaryB"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 12000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    },
+    {
+      "at": 30000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 50000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0
+    },
+    {
+      "at": 65000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "t1.primaryCurrent",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 3000000, 7000000, 11500000, 12500000, 15000000, 20000000, 29000000, 31000000,
+        36000000, 45000000, 49000000, 51000000, 54000000, 60000000, 64000000, 66000000, 70000000,
+        80000000, 95000000
+      ],
+      "values": [
+        0, 0.1369308755, 0.3171259408, 0.4857254805, 0.5635954283, 0.2354579024, 0.291974686,
+        0.393803917, 0.5447483744, 0.6247431737, 0.7779344627, 0.8459204817, 0.8614644714,
+        0.7314999562, 0.5020312083, 0.3527167579, 0.316905347, 0.5136479742, 0.4592240217,
+        0.3470740493, 0.2280439003
+      ],
+      "peak": 0.8649965444
+    },
+    {
+      "quantity": "t1.secondaryCurrent",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 3000000, 7000000, 11500000, 12500000, 15000000, 20000000, 29000000, 31000000,
+        36000000, 45000000, 49000000, 51000000, 54000000, 60000000, 64000000, 66000000, 70000000,
+        80000000, 95000000
+      ],
+      "values": [
+        0, -0.06916874919, -0.15385348, -0.2142278616, -0.2203120136, 0, 0, 0, 0, -0.03306232897,
+        -0.09890184539, -0.1017093882, -0.0961113833, -0.02402533599, 0.08964465778, 0.1407061863,
+        0.1397506858, 0, 0, 0, 0
+      ],
+      "peak": 0.2213893075
+    },
+    {
+      "quantity": "t1.primaryVoltage",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 3000000, 7000000, 11500000, 12500000, 15000000, 20000000, 29000000, 31000000,
+        36000000, 45000000, 49000000, 51000000, 54000000, 60000000, 64000000, 66000000, 70000000,
+        80000000, 95000000
+      ],
+      "values": [
+        7.5, 6.733187097, 5.724094731, 4.779937309, 4.343865601, 6.181435747, 5.864941759,
+        5.294698065, 4.449409104, 4.001438227, 3.143567009, 2.762845302, 2.67579896, -4.096399755,
+        -2.811374767, -1.975213844, -1.774669943, -2.876428655, -2.571654522, -1.943614676,
+        -1.277045842
+      ],
+      "peak": 7.5
+    },
+    {
+      "quantity": "t1.secondaryVoltage",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 3000000, 7000000, 11500000, 12500000, 15000000, 20000000, 29000000, 31000000,
+        36000000, 45000000, 49000000, 51000000, 54000000, 60000000, 64000000, 66000000, 70000000,
+        80000000, 95000000
+      ],
+      "values": [
+        0, 1.521781651, 3.384930413, 4.713227182, 4.847084612, 9.216576627, 8.593479087,
+        7.470811815, 5.806649173, 0.7274042996, 2.1759395, 2.237708249, 2.114546544, 0.5285814172,
+        -1.972272116, -3.095676805, -3.074654837, -5.662968915, -5.062944839, -3.826491393,
+        -2.514184001
+      ],
+      "peak": 9.346516154
+    }
+  ]
+}

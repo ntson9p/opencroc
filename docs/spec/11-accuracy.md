@@ -29,8 +29,8 @@ Automatic tests catch wrong numbers. They are weaker at catching a misleading ex
 | Trusted program | Circuit against ngspice; pH against PHREEQC | Every change |
 | Conservation | Energy, charge, atoms, momentum | Every change, and while users run labs |
 | Relationships | Doubling voltage doubles current in a resistor | Every change |
-| Random labs | 10,000 generated circuits must solve or give a named error | Every night |
-| Repeatability | Same lab gives identical numbers in Chrome, Firefox, Safari and Node.js | Every change |
+| Random labs | 10,000 generated circuits must solve or give a named error. Every tenth is also compared with a calculation that allows a hundredth of the error per step | Every night; a smaller number on every change |
+| Repeatability | Same lab gives identical numbers in Chrome, Firefox, Safari and Node.js. They are recorded in `tests/recorded/`, so that a change of the last digit is noticed too | Every change |
 | Data | Balanced equations, sources present, constants agree with each other | Every data change |
 | Speed | Budgets in [02](02-architecture.md#performance-budgets) | Every change |
 

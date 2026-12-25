@@ -1,0 +1,93 @@
+{
+  "about": "A relaxation oscillator with an ideal op-amp and uneven rails, switched on without any voltage. Its output begins at the negative rail.",
+  "topic": "op-amp with positive feedback",
+  "origin": {
+    "kind": "exact",
+    "how": "Exponentials with RC = 22.44 ms towards -6 V or 9 V. At the start 0 V is the unstable state, and the output counts as being at the negative rail, so it stays there. It changes when the capacitor reaches 12/45 of the rail in force, -1.6 V or 2.4 V: after 6.96, 17.59, 32.10, 42.73, 57.24, 67.88 ms. Repeated with ngspice and a switch with hysteresis."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "u1",
+        "type": "circuit.opAmpIdeal",
+        "props": {
+          "positiveRail": 9,
+          "negativeRail": -6
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 68000
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 3.3e-7
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 33000
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 12000
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["u1.out", "r1.a"],
+      ["u1.out", "r2.a"],
+      ["r1.b", "c1.a"],
+      ["r1.b", "u1.inMinus"],
+      ["r2.b", "r3.a"],
+      ["r2.b", "u1.inPlus"],
+      ["c1.b", "r3.b"],
+      ["c1.b", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "c1.voltage",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 3000000, 5500000, 8500000, 12000000, 14500000, 17000000, 20000000, 23000000,
+        26000000, 29000000, 33000000, 37000000, 41000000, 44000000, 48000000, 52000000, 56000000,
+        60000000, 65000000, 70000000
+      ],
+      "values": [
+        0, -0.2615095418, -0.7508317806, -1.304233162, -0.8968947927, 0.5323792067, 1.425090747,
+        2.223686843, 1.545153141, 0.6009630135, -0.2250724554, -0.9477389772, -1.18414614,
+        0.4786132498, 1.869894918, 1.939086272, 0.6428764507, -0.4417019757, -1.349201937,
+        -0.3748931269, 1.497631485, 1.641274665
+      ],
+      "peak": 2.4
+    },
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [
+        0, 1000000, 3000000, 5500000, 8500000, 12000000, 14500000, 17000000, 20000000, 23000000,
+        26000000, 29000000, 33000000, 37000000, 41000000, 44000000, 48000000, 52000000, 56000000,
+        60000000, 65000000, 70000000
+      ],
+      "values": [-6, -6, -6, -6, 9, 9, 9, 9, -6, -6, -6, -6, 9, 9, 9, -6, -6, -6, -6, 9, 9, -6]
+    }
+  ]
+}

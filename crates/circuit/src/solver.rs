@@ -3,11 +3,14 @@
 use crate::equations::{
     flows, write, write_leakage, Guess, NoMatrix, NoSizes, Places, Rows, Stage, Values,
 };
-use crate::network::{Digital, Kind, Network, LEAK};
+use crate::network::{Digital, Kind, Network, Ties, LEAK};
 use lab_num::sparse::{Lu, Order, Pattern};
 use std::rc::Rc;
 
-const ROUNDS: usize = 60;
+/// Most corrections, if there is no easier way to the solution.
+pub const ROUNDS: usize = 60;
+/// The same if there is one, such as a shorter step.
+pub const FEW_ROUNDS: usize = 20;
 /// Kirchhoff's current law must hold to this many amperes, or to this part of
 /// the largest current. The specification allows twice as much.
 const KIRCHHOFF: (f64, f64) = (5e-10, 5e-7);
@@ -68,12 +71,10 @@ pub struct Solver {
     constants: Vec<f64>,
     /// Counts how often `straight_values` changed.
     version: u64,
-    /// Coefficients and columns of leakage and straight elements without the
-    /// resistors, row by row, and the slots of the coefficients.
-    straight_terms: Vec<(f64, u32)>,
+    /// Coefficients of leakage and straight elements without the resistors, with
+    /// their rows and columns, and their slots.
+    straight_terms: Vec<(u32, u32, f64)>,
     straight_places: Vec<u32>,
-    /// Rows, and how many of these terms they have.
-    straight_rows: Vec<(u32, u32)>,
     /// Straight elements with constant terms.
     fixed: Vec<usize>,
     /// Whether curved elements write into this slot.
@@ -115,6 +116,7 @@ impl Solver {
         let base = vec![1.0; net.states.len()];
         let stage = Stage {
             dt: 1.0,
+            coil_dt: 1.0,
             base: &base,
             nanos: 0.0,
             frozen: false,
@@ -122,9 +124,11 @@ impl Solver {
             start: None,
             slopes: &base,
             rest: REST,
+            rounds: ROUNDS,
             strength: 1.0,
             leak: LEAK,
-            pins: &vec![0.0; size],
+            ties: &Ties::none(net),
+            hold: (0.0, &[]),
         };
         let all = 0..net.elements.len();
         let (curved, mut straight): (Vec<usize>, Vec<usize>) =
@@ -194,18 +198,12 @@ impl Solver {
             .collect();
         let mut straight_places = Vec::new();
         let mut straight_terms = Vec::new();
-        let mut straight_rows: Vec<(u32, u32)> = Vec::new();
         for (slot, (row, column)) in (1u32..).zip(pattern.places()) {
             if !is_term[slot as usize] {
                 continue;
             }
             straight_places.push(slot);
-            straight_terms.push((0.0, *column as u32 + 1));
-            let row = *row as u32 + 1;
-            match straight_rows.last_mut() {
-                Some((last, count)) if *last == row => *count += 1,
-                _ => straight_rows.push((row, 1)),
-            }
+            straight_terms.push((*row as u32 + 1, *column as u32 + 1, 0.0));
         }
         let has_constants = |index: &usize| {
             !matches!(
@@ -227,7 +225,6 @@ impl Solver {
             version: 0,
             straight_terms,
             straight_places,
-            straight_rows,
             often,
             bends,
             nothing,
@@ -281,14 +278,15 @@ impl Solver {
         write_leakage(net, stage, x, &mut rows);
         write(net, others, digital, stage, x, &mut guess, &mut rows);
         for (term, slot) in self.straight_terms.iter_mut().zip(&self.straight_places) {
-            term.0 = rows.matrix.values[*slot as usize];
+            term.2 = rows.matrix.values[*slot as usize];
         }
         write(net, resistors, digital, stage, x, &mut guess, &mut rows);
         self.resistors.clear();
         self.resistors.extend(resistors.iter().filter_map(|index| {
             let element = &net.elements[*index];
             match element.kind {
-                Kind::Resistor { conductance, .. } if digital.broken[element.part] == 0 => {
+                Kind::Resistor { conductance } if digital.broken[element.part] == 0 => {
+                    let conductance = stage.ties.resistor(*index, conductance);
                     Some((element.at[0] as u32, element.at[1] as u32, conductance))
                 }
                 _ => None,
@@ -345,13 +343,8 @@ impl Solver {
     ) -> bool {
         self.values.copy_from_slice(&self.straight_values);
         self.errors.copy_from_slice(&self.constants);
-        let mut terms = self.straight_terms.iter();
-        for (row, count) in &self.straight_rows {
-            let mut sum = self.errors[*row as usize];
-            for (factor, column) in terms.by_ref().take(*count as usize) {
-                sum += factor * x[*column as usize];
-            }
-            self.errors[*row as usize] = sum;
+        for (row, column, factor) in &self.straight_terms {
+            self.errors[*row as usize] += factor * x[*column as usize];
         }
         for (a, b, conductance) in &self.resistors {
             let amps = conductance * (x[*a as usize] - x[*b as usize]);
@@ -487,7 +480,7 @@ impl Solver {
         let mut useful = stage.follows && curved;
         let mut is_new;
         let mut last = QUICK_START;
-        for round in 0..ROUNDS {
+        for round in 0..stage.rounds {
             let moved = self.write(net, digital, stage, x, round == 0);
             if round == ROUNDS / 3 {
                 // Perhaps rounding errors spoil the old order of elimination.
@@ -515,15 +508,16 @@ impl Solver {
             if let Some(lu) = &mut self.factors[self.last].lu {
                 lu.solve(&self.errors[1..], &mut self.change[1..]);
             }
-            let (mut small, mut largest, mut highest) = (true, 0.0f64, 0.0f64);
+            let (mut largest, mut highest) = (0.0f64, 0.0f64);
             let mut sensible = true;
-            for (x, change) in x.iter_mut().zip(&self.change).skip(1) {
+            for (x, change) in x[1..].iter_mut().zip(&self.change[1..]) {
                 *x += change;
-                small &= change.abs() <= SMALL.0 + SMALL.1 * x.abs();
-                largest = largest.max(change.abs());
-                highest = highest.max(x.abs());
+                let (change, size) = (change.abs(), x.abs());
+                // Faster than `max`, which has to think of numbers that are none.
+                largest = if change > largest { change } else { largest };
+                highest = if size > highest { size } else { highest };
                 // This is also false for a guess that is not a number.
-                sensible &= x.abs() < ABSURD;
+                sensible &= size < ABSURD;
             }
             if !sensible {
                 return Err(Failure::NoAnswer);
@@ -536,7 +530,7 @@ impl Solver {
             // correction is about the same part of the one before.
             let shrinks = (largest / last).min(1.0);
             let rest = largest * if is_new { largest / BEND } else { shrinks };
-            if !moved && (rest <= stage.rest || (is_new && small)) {
+            if !moved && (rest <= stage.rest || (is_new && is_small(&self.change, x))) {
                 return Ok(());
             }
             let next = if is_new {
@@ -548,6 +542,27 @@ impl Solver {
             last = largest;
         }
         Err(Failure::NoAnswer)
+    }
+
+    /// Prepares `response` for a guess instead of a solution.
+    pub fn examine(
+        &mut self,
+        net: &Network,
+        digital: &Digital,
+        stage: &Stage,
+        x: &[f64],
+        orders: &mut Orders,
+    ) -> Result<(), Failure> {
+        self.prepare(net, digital, stage);
+        self.last = usize::from(!stage.frozen);
+        self.write(net, digital, stage, x, true);
+        self.factor(&mut orders[self.last])
+    }
+
+    /// Changes if the equations at the last solved moment become unstable or
+    /// stable. Almost no work, but it can also change without any reason.
+    pub fn signs(&self) -> u64 {
+        self.factors[self.last].lu.as_ref().map_or(0, Lu::signs)
     }
 
     /// How much the solution changes if some equations are disturbed, at the last
@@ -574,7 +589,7 @@ impl Solver {
         &mut self,
         net: &Network,
         digital: &Digital,
-        leakage: (f64, &[f64]),
+        leakage: (f64, &Ties),
         x: &[f64],
         z: &[f64],
         out: &mut [f64],
@@ -589,13 +604,20 @@ impl Solver {
         net: &Network,
         elements: &[usize],
         digital: &Digital,
-        x: &[f64],
-        z: &[f64],
+        ties: &Ties,
+        (x, z): (&[f64], &[f64]),
         out: &mut [f64],
     ) {
         let some = elements.iter().copied();
-        let leakage = (0.0, self.nothing.as_slice());
-        flows(net, some, digital, leakage, (x, z), out, &mut self.left);
+        flows(
+            net,
+            some,
+            digital,
+            (LEAK, ties),
+            (x, z),
+            out,
+            &mut self.left,
+        );
     }
 
     /// Checks Kirchhoff's current law for the currents calculated last.
@@ -615,6 +637,12 @@ impl Solver {
             Err(Failure::NoAnswer)
         }
     }
+}
+
+/// Whether a correction is so small that the solution `x` is final.
+fn is_small(change: &[f64], x: &[f64]) -> bool {
+    let mut both = change.iter().zip(x).skip(1);
+    both.all(|(change, x)| change.abs() <= SMALL.0 + SMALL.1 * x.abs())
 }
 
 fn same_bits(a: &[f64], b: &[f64]) -> bool {

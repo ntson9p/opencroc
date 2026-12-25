@@ -1,0 +1,290 @@
+{
+  "about": "Seven pieces of circuit without a ground. Each measures potentials from the minus point of its own first supply, or from its first point if it has none. Later a switch joins two of them.",
+  "topic": "ground",
+  "origin": {
+    "kind": "exact",
+    "how": "Ohm's law in each piece. The minus points of b1, b2, b3, b5 and ac1 are at 0 V. b3 comes before b4, so the point between these two is at 0 V. The capacitor and the secondary winding have no supply, so their first points are at 0 V and the second ones below or above. While the switch is closed, b5 belongs to the piece of b1 and stands on its 9 V."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "rl1",
+        "type": "circuit.relaySpdt",
+        "props": {
+          "ratedVoltage": 8,
+          "coilResistance": 160
+        }
+      },
+      {
+        "id": "b2",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 4.2
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 68
+        }
+      },
+      {
+        "id": "b3",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "b4",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 3
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 400
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 6.8e-5,
+          "initialVoltage": 6.5
+        }
+      },
+      {
+        "id": "r4",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1200
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch"
+      },
+      {
+        "id": "b5",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 7
+        }
+      },
+      {
+        "id": "r5",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 350
+        }
+      },
+      {
+        "id": "ac1",
+        "type": "circuit.acSupply",
+        "props": {
+          "rmsVoltage": 10,
+          "frequency": 40,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "t1",
+        "type": "circuit.transformer",
+        "props": {
+          "secondaryTurns": 300,
+          "ideal": true
+        }
+      },
+      {
+        "id": "r6",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 150
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "rl1.coilA"],
+      ["b1.plus", "sw1.a"],
+      ["rl1.coilB", "b1.minus"],
+      ["b2.plus", "rl1.common"],
+      ["rl1.a", "r2.a"],
+      ["r2.b", "b2.minus"],
+      ["b3.plus", "r3.a"],
+      ["b3.minus", "b4.plus"],
+      ["r3.b", "b4.minus"],
+      ["c1.a", "r4.a"],
+      ["c1.b", "r4.b"],
+      ["sw1.b", "b5.minus"],
+      ["sw1.b", "r5.b"],
+      ["b5.plus", "r5.a"],
+      ["ac1.plus", "t1.primaryA"],
+      ["ac1.minus", "t1.primaryB"],
+      ["t1.secondaryA", "r6.a"],
+      ["t1.secondaryB", "r6.b"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 50000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 80000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "b1.plusPotential",
+      "kind": "steady",
+      "times": [30000000, 65000000, 95000000],
+      "values": [8.999437535, 8.999437535, 8.999437535]
+    },
+    {
+      "quantity": "b2.plusPotential",
+      "kind": "steady",
+      "times": [30000000, 65000000, 95000000],
+      "values": [4.199382453, 4.199382453, 4.199382453]
+    },
+    {
+      "quantity": "r2.aPotential",
+      "kind": "steady",
+      "times": [30000000, 65000000, 95000000],
+      "values": [4.199320698, 4.199320698, 4.199320698]
+    },
+    {
+      "quantity": "b2.minusPotential",
+      "kind": "steady",
+      "times": [30000000, 65000000, 95000000],
+      "values": [0, 0, 0],
+      "scale": 4
+    },
+    {
+      "quantity": "b3.plusPotential",
+      "kind": "steady",
+      "times": [30000000, 65000000, 95000000],
+      "values": [4.99980001, 4.99980001, 4.99980001]
+    },
+    {
+      "quantity": "b4.minusPotential",
+      "kind": "steady",
+      "times": [30000000, 65000000, 95000000],
+      "values": [-2.99980001, -2.99980001, -2.99980001]
+    },
+    {
+      "quantity": "b4.plusPotential",
+      "kind": "steady",
+      "times": [30000000, 65000000, 95000000],
+      "values": [0, 0, 0],
+      "scale": 3
+    },
+    {
+      "quantity": "b5.minusPotential",
+      "kind": "steady",
+      "times": [65000000],
+      "values": [8.999437535]
+    },
+    {
+      "quantity": "b5.minusPotential",
+      "kind": "steady",
+      "times": [30000000, 95000000],
+      "values": [0, 0],
+      "scale": 7
+    },
+    {
+      "quantity": "b5.plusPotential",
+      "kind": "steady",
+      "times": [30000000, 65000000, 95000000],
+      "values": [6.999800006, 15.99923754, 6.999800006]
+    },
+    {
+      "quantity": "sw1.current",
+      "kind": "steady",
+      "times": [30000000, 65000000, 95000000],
+      "values": [0, 0, 0],
+      "scale": 0.02
+    },
+    {
+      "quantity": "c1.bPotential",
+      "kind": "changing",
+      "times": [
+        1000000, 4000000, 9000000, 16000000, 22000000, 30000000, 41000000, 48000000, 52000000,
+        60000000, 70000000, 79000000, 83000000, 95000000
+      ],
+      "values": [
+        -6.420829243, -6.189055988, -5.821209507, -5.342660477, -4.963912964, -4.500349759,
+        -3.932798254, -3.609491425, -3.436822233, -3.115868917, -2.756492504, -2.468633903,
+        -2.350540529, -2.029088121
+      ],
+      "peak": 6.5
+    },
+    {
+      "quantity": "c1.aPotential",
+      "kind": "steady",
+      "times": [10000000, 60000000],
+      "values": [0, 0],
+      "scale": 6.5
+    },
+    {
+      "quantity": "t1.primaryAPotential",
+      "kind": "changing",
+      "times": [
+        1000000, 4000000, 9000000, 16000000, 22000000, 30000000, 41000000, 48000000, 52000000,
+        60000000, 70000000, 79000000, 83000000, 95000000
+      ],
+      "values": [
+        3.517006113, 11.94060003, 10.89670278, -10.89670278, -9.680958013, 13.44997024,
+        -10.89670278, -6.813025796, 6.813025796, 8.312538756, -13.44997024, 11.94060003,
+        12.79618689, -13.44997024
+      ],
+      "peak": 14.14213562
+    },
+    {
+      "quantity": "t1.secondaryBPotential",
+      "kind": "changing",
+      "times": [
+        1000000, 4000000, 9000000, 16000000, 22000000, 30000000, 41000000, 48000000, 52000000,
+        60000000, 70000000, 79000000, 83000000, 95000000
+      ],
+      "values": [
+        -1.055101834, -3.58218001, -3.269010834, 3.269010834, 2.904287404, -4.034991072,
+        3.269010834, 2.043907739, -2.043907739, -2.493761627, 4.034991072, -3.58218001,
+        -3.838856068, 4.034991072
+      ],
+      "peak": 4.242640687
+    },
+    {
+      "quantity": "t1.secondaryVoltage",
+      "kind": "changing",
+      "times": [
+        1000000, 4000000, 9000000, 16000000, 22000000, 30000000, 41000000, 48000000, 52000000,
+        60000000, 70000000, 79000000, 83000000, 95000000
+      ],
+      "values": [
+        1.055101834, 3.58218001, 3.269010834, -3.269010834, -2.904287404, 4.034991072, -3.269010834,
+        -2.043907739, 2.043907739, 2.493761627, -4.034991072, 3.58218001, 3.838856068, -4.034991072
+      ],
+      "peak": 4.242640687
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "about": "Six changes are taken back at the same moment. A tripped breaker, a coil, a used cell, a counter and the periods of a meter must not notice.",
+  "topic": "changes while running",
+  "origin": {
+    "kind": "exact",
+    "how": "The breaker trips at time 0, because 6 V / 4.7 ohm is more than 1.2 A, and only switching off and on with 5 ms in between resets it. 40 V for no time does not trip it again. The coil goes on as 9 V / 30.001 ohm x (1 - exp(-t R / L)), the cell has lost 0.7 A x t, and the counter counts only the change that lasts. The voltmeter shows the r.m.s. value of a falling exponential over the last whole period of 20 ms from time 0 on."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "cb1",
+        "type": "circuit.circuitBreaker",
+        "props": {
+          "tripCurrent": 1.2
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 4.7,
+          "maxPower": 20
+        }
+      },
+      {
+        "id": "s2",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 9,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch",
+        "props": {
+          "closed": true
+        }
+      },
+      {
+        "id": "l1",
+        "type": "circuit.inductor",
+        "props": {
+          "inductance": 0.8,
+          "resistance": 6
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 24
+        }
+      },
+      {
+        "id": "b1",
+        "type": "circuit.cell",
+        "props": {
+          "voltage": 1.4,
+          "internalResistance": 0.5,
+          "limitedCharge": true,
+          "charge": 0.12
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1.5
+        }
+      },
+      {
+        "id": "i1",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "ct1",
+        "type": "circuit.binaryCounter"
+      },
+      {
+        "id": "ac1",
+        "type": "circuit.acSupply",
+        "props": {
+          "rmsVoltage": 5
+        }
+      },
+      {
+        "id": "r4",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 4.7e-5,
+          "initialVoltage": 10
+        }
+      },
+      {
+        "id": "r5",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 820
+        }
+      },
+      {
+        "id": "vm1",
+        "type": "circuit.voltmeter"
+      }
+    ],
+    "connections": [
+      ["s1.plus", "cb1.a"],
+      ["cb1.b", "r1.a"],
+      ["r1.b", "s1.minus"],
+      ["s2.plus", "sw1.a"],
+      ["sw1.b", "l1.a"],
+      ["l1.b", "r2.a"],
+      ["r2.b", "s2.minus"],
+      ["b1.plus", "r3.a"],
+      ["r3.b", "b1.minus"],
+      ["i1.out", "ct1.clock"],
+      ["ac1.plus", "r4.a"],
+      ["r4.b", "ac1.minus"],
+      ["c1.a", "r5.a"],
+      ["c1.a", "vm1.a"],
+      ["c1.b", "r5.b"],
+      ["c1.b", "vm1.b"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 7000000,
+      "part": "cb1",
+      "prop": "closed",
+      "value": false
+    },
+    {
+      "at": 7000000,
+      "part": "cb1",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 15000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    },
+    {
+      "at": 15000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 22000000,
+      "part": "b1",
+      "prop": "charge",
+      "value": 7
+    },
+    {
+      "at": 22000000,
+      "part": "b1",
+      "prop": "charge",
+      "value": 0.12
+    },
+    {
+      "at": 26000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 26000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 30000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 33000000,
+      "part": "ac1",
+      "prop": "frequency",
+      "value": 70
+    },
+    {
+      "at": 33000000,
+      "part": "ac1",
+      "prop": "frequency",
+      "value": 50
+    },
+    {
+      "at": 52000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 8.2
+    },
+    {
+      "at": 55000000,
+      "part": "cb1",
+      "prop": "closed",
+      "value": false
+    },
+    {
+      "at": 60000000,
+      "part": "cb1",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 65000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 40
+    },
+    {
+      "at": 65000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 6
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [62500000, 69000000],
+      "values": [0.7316180954, 0.7316180954]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [
+        3000000, 11000000, 18000000, 24000000, 28000000, 36000000, 43000000, 50000000, 57500000
+      ],
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "scale": 1.2
+    },
+    {
+      "quantity": "cb1.tripped",
+      "kind": "logic",
+      "times": [
+        3000000, 11000000, 18000000, 24000000, 28000000, 36000000, 43000000, 50000000, 62500000,
+        69000000
+      ],
+      "values": [1, 1, 1, 1, 1, 1, 1, 1, 0, 0]
+    },
+    {
+      "quantity": "l1.current",
+      "kind": "changing",
+      "times": [
+        3000000, 11000000, 18000000, 24000000, 28000000, 36000000, 43000000, 50000000, 57500000,
+        62500000, 69000000
+      ],
+      "values": [
+        0.03192073714, 0.1014013916, 0.1472516022, 0.1780268269, 0.195015849, 0.222224014,
+        0.2401786533, 0.253987919, 0.2652661331, 0.2712030832, 0.2774303508
+      ],
+      "peak": 0.2999900003
+    },
+    {
+      "quantity": "b1.chargeLeft",
+      "kind": "changing",
+      "times": [
+        3000000, 11000000, 18000000, 24000000, 28000000, 36000000, 43000000, 50000000, 57500000,
+        62500000, 69000000
+      ],
+      "values": [
+        0.1179, 0.1123, 0.1074, 0.1032, 0.1004, 0.0948, 0.0899, 0.085, 0.07975, 0.07625, 0.0717
+      ],
+      "peak": 0.12
+    },
+    {
+      "quantity": "ct1.count",
+      "kind": "logic",
+      "times": [
+        3000000, 11000000, 18000000, 24000000, 28000000, 36000000, 43000000, 50000000, 57500000,
+        62500000, 69000000
+      ],
+      "values": [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "quantity": "vm1.rmsVoltage",
+      "kind": "steady",
+      "times": [
+        24000000, 31000000, 36000000, 39000000, 43000000, 50000000, 57500000, 62500000, 69000000
+      ],
+      "values": [
+        7.888121465, 7.888121465, 7.888121465, 7.888121465, 4.694617578, 4.694617578, 4.694617578,
+        2.794002894, 2.794002894
+      ]
+    }
+  ]
+}

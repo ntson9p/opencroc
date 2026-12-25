@@ -1,0 +1,197 @@
+{
+  "about": "Three real op-amps with positive feedback begin at or near the balance of 0 V. The first one rests there exactly and is pushed down, the second one already moves up, the third one is too far away to be pushed.",
+  "topic": "real op-amp",
+  "origin": {
+    "kind": "exact",
+    "how": "dy/dt = 23350/s x (y - balance) until y reaches a rail. The balances lie at 0, -0.401 and 8.012 mV. The first op-amp rests exactly there, so it begins 1 mV lower. The second one is less than 0.5 mV above its balance and moves up. Only its end at the positive rail is checked. The third one starts at 0 V without a push. A quarter of the output returns to the plus input, so the first op-amp changes over only beyond 2.75 V and -2.25 V. Repeated with ngspice, which starts at -1, 1 and 0 mV."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "v1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 0
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.opAmp",
+        "props": {
+          "positiveRail": 11,
+          "negativeRail": -9,
+          "gainBandwidth": 15000,
+          "slewRate": 800000,
+          "openLoopGain": 100000,
+          "inputResistance": 1000000.0,
+          "outputResistance": 60
+        }
+      },
+      {
+        "id": "ra1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 30000
+        }
+      },
+      {
+        "id": "rb1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "v2",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": -0.0001
+        }
+      },
+      {
+        "id": "u2",
+        "type": "circuit.opAmp",
+        "props": {
+          "positiveRail": 11,
+          "negativeRail": -9,
+          "gainBandwidth": 15000,
+          "slewRate": 800000,
+          "openLoopGain": 100000,
+          "inputResistance": 1000000.0,
+          "outputResistance": 60
+        }
+      },
+      {
+        "id": "ra2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 30000
+        }
+      },
+      {
+        "id": "rb2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "v3",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 0.002
+        }
+      },
+      {
+        "id": "u3",
+        "type": "circuit.opAmp",
+        "props": {
+          "positiveRail": 11,
+          "negativeRail": -9,
+          "gainBandwidth": 15000,
+          "slewRate": 800000,
+          "openLoopGain": 100000,
+          "inputResistance": 1000000.0,
+          "outputResistance": 60
+        }
+      },
+      {
+        "id": "ra3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 30000
+        }
+      },
+      {
+        "id": "rb3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      }
+    ],
+    "connections": [
+      ["v1.out", "u1.inMinus"],
+      ["u1.out", "ra1.a"],
+      ["ra1.b", "rb1.a"],
+      ["ra1.b", "u1.inPlus"],
+      ["rb1.b", "gnd1.point"],
+      ["v2.out", "u2.inMinus"],
+      ["u2.out", "ra2.a"],
+      ["ra2.b", "rb2.a"],
+      ["ra2.b", "u2.inPlus"],
+      ["rb2.b", "gnd1.point"],
+      ["v3.out", "u3.inMinus"],
+      ["u3.out", "ra3.a"],
+      ["ra3.b", "rb3.a"],
+      ["ra3.b", "u3.inPlus"],
+      ["rb3.b", "gnd1.point"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 2000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": -3.5
+    },
+    {
+      "at": 3000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 0
+    },
+    {
+      "at": 4000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 4.1
+    },
+    {
+      "at": 5000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 0
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "changing",
+      "times": [
+        100000, 200000, 250000, 300000, 330000, 360000, 500000, 1000000, 1900000, 2050000, 2100000,
+        2150000, 2400000, 2900000, 3500000, 4050000, 4100000, 4150000, 4400000, 5500000
+      ],
+      "values": [
+        -0.01031445501, -0.1065479602, -0.3424479469, -1.100636709, -2.217551169, -4.467898577,
+        -8.986486821, -8.986486821, -8.986486821, 2.114699116, 10.98348389, 10.98348389,
+        10.98348389, 10.98348389, 10.98348389, -1.010155852, -8.986486821, -8.986486821,
+        -8.986486821, -8.986486821
+      ],
+      "peak": 10.98348389
+    },
+    {
+      "quantity": "u2.outputVoltage",
+      "kind": "steady",
+      "times": [1000000, 3500000, 5500000],
+      "values": [10.98348389, 10.98348389, 10.98348389]
+    },
+    {
+      "quantity": "u3.outputVoltage",
+      "kind": "changing",
+      "times": [100000, 150000, 200000, 220000, 240000, 260000, 500000, 1000000, 3500000],
+      "values": [
+        -0.07464245593, -0.2576156763, -0.8456964198, -1.353831221, -2.164416497, -3.457475914,
+        -8.986486821, -8.986486821, -8.986486821
+      ],
+      "peak": 8.986486821
+    }
+  ]
+}

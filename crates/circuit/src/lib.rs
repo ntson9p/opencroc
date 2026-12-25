@@ -8,6 +8,7 @@
 //! | `physics`, `equations` | Formulas, and the system of equations |
 //! | `solver` | One moment: Newton's method |
 //! | `method`, `simulation` | Time: steps, events, logic |
+//! | `tipping` | Circuits that switch over by themselves |
 //! | `state` | Everything that changes, and how it is saved |
 //! | `notices` | Hints such as "short circuit" |
 
@@ -22,6 +23,7 @@ mod physics;
 mod simulation;
 mod solver;
 mod state;
+mod tipping;
 
 use lab_engine::{
     Engine, EngineError, ErrorCode, Explanation, Grade, Load, Nanos, Notice, QuantityId, SceneInput,
@@ -249,14 +251,14 @@ impl Engine for CircuitEngine {
         let mut simulation = Simulation::new(load::build(scene)?);
         let mut state = simulation.blank();
         let from = self.before.as_deref().unwrap_or(self);
-        load::carry_over(
+        let added = load::carry_over(
             &from.simulation.net,
             &from.shown,
             &simulation.net,
             &mut state,
         );
         simulation
-            .resume(&mut state)
+            .resume(&mut state, added)
             .map_err(|trouble| explain_trouble(&simulation.net, trouble))?;
         let edited = Self {
             scene: scene.clone(),

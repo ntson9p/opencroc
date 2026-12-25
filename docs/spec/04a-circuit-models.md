@@ -16,14 +16,17 @@ Where this page calls a value *typical*, it is an editable default that we chose
 | Any connection point *p* | `<p>Potential` is its potential; `<p>Current` is the current into the part there. If the data file lists a quantity with the same name, that one counts: the `baseCurrent` of a `pnp` is positive in normal use |
 | Yes/no quantities | 1 means yes, 0 means no. A quantity with the name of a logic output, such as `out` or `q0`, says whether it is high |
 | Wires | No resistance. All points joined by wires form one node |
-| Zero of potential | `ground` and `rail` parts define 0 V. A separate piece of circuit without them uses the minus point of its first supply (in the order of the file), otherwise its first connection point. Pieces are separate if no part that can conduct joins them. Open switches and the voltage paths of meters do not join. Nor do the two windings of a transformer, or the coil and the contacts of a relay |
-| Leakage | Every node has a 10⁻¹² S path to 0 V. Where that is too little for a solution, up to 10⁻⁹ S, as long as no current changes by more than [Kirchhoff's current law](04-circuits.md#accuracy-targets) allows |
+| Zero of potential | `ground` and `rail` parts define 0 V. A separate piece of circuit without them uses the minus point of its first supply (in the order of the file), otherwise its first connection point. Pieces are separate if no part that can conduct joins them. Capacitors and voltmeters join. Open switches, blown fuses, tripped breakers and broken parts do not. Nor do the two windings of a transformer, or the coil and the contacts of a relay |
+| Leakage | Every node has a 10⁻¹² S path to 0 V. If only resistances above 1 MΩ, such as voltmeters, join a piece of circuit to the rest, its leakage is a million times smaller. So a voltmeter with one free lead, or between two separate circuits, shows 0. Where the leakage is too small for a solution, it is up to 10⁻⁹ S larger, as long as no current changes by more than [Kirchhoff's current law](04-circuits.md#accuracy-targets) allows |
 | Unconnected points | Carry no current apart from leakage. They are allowed |
 | Start | Capacitors hold their `initialVoltage`, inductors their `initialCurrent`, everything else is at rest. Values at time 0 are those just after switching on |
 | Unstable balance | See [Unstable balance](#unstable-balance) |
 | Coils without a path | If the only path for the current of a coil is cut, the current is 0 at once. Its energy is lost, in reality as a spark. The voltage of the spark is not calculated |
+| Coils that suddenly share one path | Their common flux stays. Two coils in series then carry (L₁i₁ + L₂i₂)/(L₁ + L₂), both currents counted in the same direction |
+| A path of a transformer is cut | The flux stays, so the other winding takes over: i₂ rises by `coupling` × i₁/n if the primary is cut, and i₁ rises by `coupling` × n × i₂ if the secondary is cut. It does not matter whether an edit, a relay, a fuse or a broken part cuts it. If both are cut, the current is lost as in any coil |
 | Edits | See [Edits](#edits) |
 | Semiconductors | 27 °C (300.15 K), so V_T = kT/q = 25.8649 mV. No stored charge |
+| Room temperature | Each formula uses the temperature that is usual for it: 27 °C for semiconductors, 300 K for lamps, 25 °C for thermistors, 20 °C for heaters |
 | Exact constants | k = 1.380649 × 10⁻²³ J/K, q = 1.602176634 × 10⁻¹⁹ C |
 
 Scene settings: `protectParts` (default no), `logicVoltage` (default 5 V), `wiredLogicSupply` (default no).
@@ -35,26 +38,37 @@ A lab can be changed while it runs. The scene after the edit goes on from the st
 | Topic | Rule |
 |---|---|
 | Several edits at the same moment | Act together: only the last scene counts. An edit that is taken back at the same moment leaves no trace. An edit at time 0 is a new start |
-| What stays | Charge, coil current, temperature, heat θ, motor speed, the memory of logic, and which parts are broken |
+| What stays | Charge, coil current, temperature, heat θ, motor speed, y of an `opAmp`, the memory and outputs of logic and comparators with changes that are already on their way, the position of a relay, and which parts are broken, blown or tripped |
 | `initialVoltage`, `initialCurrent` | Only count at the next start |
 | Another `capacitance` | The charge stays, so the voltage changes |
 | Another inductance | The current stays. This is a simplification: a real coil keeps its flux |
-| A path of a transformer is cut | The flux stays, so the other winding takes over: i₂ rises by `coupling` × i₁/n if the primary is cut. If both are cut, the current is lost as in any coil |
 | Another `charge` of a cell or battery | A new, full one |
 | Another frequency or phase | A supply or `clock` goes on from the phase it has reached. A change of `phase` is added to it |
-| `rmsCurrent`, `rmsVoltage`, `averagePower` | If an edit adds, removes or retunes a supply or such a meter, the periods start again at this moment |
+| `limitedCharge` | While it is off, a cell or battery is full. It starts full when switched on |
+| A new logic part | Begins as at time 0: with empty memory, and inputs that are high have not just risen |
+| `rmsCurrent`, `rmsVoltage`, `averagePower` | The periods start again at this moment if an edit adds or removes an `acSupply`, a `signalGenerator` or a meter with such a value, or changes a `frequency` or `phase` |
 
 ## Unstable balance
 
 A flasher or flip-flop made of two equal transistors could, in theory, rest in an exact balance with both half on. No real circuit can: the smallest noise tips it over. So the engine leaves such a balance at once, by rules that give the same result on every device.
 
+Such circuits also switch over later, when the state they are in ceases to exist or becomes unstable: a flasher, a Schmitt trigger, a thyristor made of two transistors. The engine finds this moment like any other switching moment. It checks after each step whether a small disturbance would grow, with charge of capacitors and current of coils unchanged.
+
+**Falling.** From an unstable state, the circuit moves to the first stable one that it reaches if every node has the same small capacitance to 0 V. This takes no time.
+
+**Exact balance.** If nothing decides in which direction it falls, as in a flasher with equal halves, these rules do:
+
 | Part | Balance is unstable if | What happens |
 |---|---|---|
-| `npn`, `pnp`, `darlington`, `nmos`, `pmos` | The loop gain around the transistor is above 1, with charge of capacitors and current of coils unchanged | One of these transistors switches off: the one with less current just before. At time 0, or if these are equal, the one with more current in the balance; it is the one that the circuit pushes off. If these are equal too, the last one in the file. Then the circuit is solved again |
+| `npn`, `pnp`, `darlington`, `nmos`, `pmos` | The loop gain around the transistor, or around several that share an input or an output, is above 1 | Of the transistors that influence each other in a circle, one switches off: the one with less current just before. At time 0, or if these are equal, the one with more current in the balance; it is the one that the circuit pushes off. If these are equal too, the last one in the file. The circuit falls without this transistor, and from there with it |
 | `opAmpIdeal` | Positive feedback is stronger than negative | The output goes to a rail, see [Analogue chips](#analogue-chips) |
-| `opAmp` | The same, with charge of capacitors and current of coils unchanged | If y is within 0.5 mV of the balance, it is disturbed by 1 mV: in the direction in which it already moves, or down if it rests. The rest follows from its equation |
+| `opAmp` | The same | If y is within 0.5 mV of the balance, it is changed by 1 mV: in the direction in which it already moves, or down if it rests. The rest follows from its equation |
 
-This is checked at the start, after every edit and after every sudden change. An oscillation that must grow slowly out of nothing, as in a Wien bridge oscillator, does not start by itself. It needs a small `initialVoltage` at a capacitor.
+Two currents are equal if they differ by less than 1 nA or by less than a millionth. The rule for `opAmp` counts at the start, after every edit and after every sudden change.
+
+These rules are a choice, not physics: which half of a real flasher starts depends on tiny differences between its parts. With unequal halves, the calculation may find a stable state without passing the balance; then this state counts.
+
+An oscillation that must grow slowly out of nothing, as in a Wien bridge oscillator, does not start by itself. It needs a small `initialVoltage` at a capacitor.
 
 ## Supplies
 
@@ -62,7 +76,7 @@ In all supplies, `r` is `internalResistance` and `V = E − r × current`. Its d
 
 | Part | E |
 |---|---|
-| `cell`, `battery` | `voltage`. If `limitedCharge` is on, E is multiplied by min(1, 20 × q/`charge`), where q is the charge left; at q = 0 it stays 0, even if a stronger supply pushes current back. Before that, such a current adds to q, up to `charge`; what comes after that is lost. Grade B while limited. Without `limitedCharge`, `chargeLeft` stays at `charge` |
+| `cell`, `battery` | `voltage`. If `limitedCharge` is on, E is multiplied by min(1, 20 × q/`charge`), where q is the charge left; at q = 0 it stays 0, even if a stronger supply pushes current back. Before that, such a current adds to q, up to `charge`; what comes after that is lost. While E falls, all results are grade B. Without `limitedCharge`, `chargeLeft` stays at `charge` |
 | `dcSupply` | `voltage` |
 | `acSupply` | √2 × `rmsVoltage` × sin(2π`frequency`t + `phase` in degrees) |
 | `signalGenerator` | `offset` + `amplitude` × w(x), with x = the fraction of the period that has passed. Sine: sin 2πx. Square: 1 for x < 0.5, else −1. Triangle: 4x for x < 0.25, 2 − 4x for x < 0.75, else 4x − 4. Pulse: 1 for x < `duty`, else 0 |
@@ -75,7 +89,7 @@ In all supplies, `r` is `internalResistance` and `V = E − r × current`. Its d
 | `currentSource` | Delivers `current` while the voltage across it is below `maxVoltage`. Above, delivered current = `current` − (V − `maxVoltage`)/0.01 Ω |
 | `solarCell` | Single-diode model without resistances. Delivered current = I_L − I₀ (exp(V/V_T) − 1), with I_L = `shortCircuitCurrent` × `irradiance`/1000 and I₀ = `shortCircuitCurrent`/(exp(`openCircuitVoltage`/V_T) − 1) |
 
-`energy` is the energy delivered since the start.
+`energy` is the energy delivered since the start. Charge that moves at once counts too: an ideal supply of 6 V that charges 1 mF delivers 36 mJ.
 
 ## Switches
 
@@ -145,7 +159,7 @@ A junction with saturation current I_S and ideality n carries I_S (exp(v/(nV_T))
 | `darlington` | Two NPN transistors, each with gain √(1 + `gain`) − 1 |
 | `nmos`, `pmos` | Square law without channel-length modulation, body tied to source. Let u = v_GS − `threshold`. Off for u ≤ 0. For 0 ≤ v_DS < u: i_D = K(u v_DS − v_DS²/2). For v_DS ≥ u: i_D = K u²/2. For v_DS < 0, drain and source swap roles. K = `transconductance`. Plus a body diode from source to drain with I_S = 10⁻¹⁴ A, n = 1. PMOS: all signs reversed, `threshold` given as a positive number |
 
-`current` is the anode, collector or drain current (positive in normal use, also for PNP and PMOS); `baseCurrent` and `gateVoltage` likewise. `voltage` is anode–cathode, |collector–emitter| or |drain–source| with the same sign rule. `power` is the total taken by the part. For the bridge rectifier, `voltage` is plus–minus and `current` flows out of plus. Its rating applies to each diode; the part has one heat θ, with the load of its busiest diode.
+`current` is the anode, collector or drain current (positive in normal use, also for PNP and PMOS); `baseCurrent` and `gateVoltage` likewise. `voltage` is anode–cathode, collector–emitter or drain–source, also with the sign that makes it positive in normal use. `power` is the total taken by the part. For the bridge rectifier, `voltage` is plus–minus and `current` flows out of plus. Its rating applies to each diode; the part has one heat θ, with the load of the diode that is busiest at each moment.
 
 ## Analogue chips
 
@@ -155,7 +169,7 @@ Supply pins of op-amps and comparators are not drawn: they are powered between `
 |---|---|
 | `opAmpIdeal` | Output = 10⁶ × (v₊ − v₋), limited to the rails. No input current, no output resistance. If feedback makes the middle state unstable, the output goes to a rail and stays there until the input leaves the range that holds it. Which rail: the positive one if the output just before was above the unstable state, the negative one if it was below or equal. At the start the output counts as being at the negative rail |
 | `opAmp` | dy/dt = 2πf_T (v₊ − v₋) − (2πf_T/A) y, limited to ±`slewRate`, and y stops at the rails; f_T = `gainBandwidth`, A = `openLoopGain`. Output = y behind `outputResistance`; `inputResistance` between the inputs |
-| `comparator` | Inputs without current. Output `positiveRail` if v₊ − v₋ last rose above `hysteresis`/2, `negativeRail` if it last fell below −`hysteresis`/2, `delay` later, behind 50 Ω. At the start: the sign of v₊ − v₋, and low for 0 |
+| `comparator` | Inputs without current. Output `positiveRail` if v₊ − v₋ last rose above `hysteresis`/2, `negativeRail` if it last fell below −`hysteresis`/2, `delay` later, behind 50 Ω. A pulse shorter than the delay disappears. At the start: the sign of v₊ − v₋, and low for 0 |
 | `timer555` | Three 5 kΩ resistors from `vcc` over `control` and an inner node to `gnd`. Let V_c be the potential of `control` above `gnd`. `trigger` below V_c/2 sets the output; otherwise `threshold` above V_c resets it; `reset` below 0.7 V always resets. Output: `vcc` or `gnd` behind 10 Ω. `discharge` joins `gnd` over 10 Ω while the output is low. `trigger` and `threshold` take no current. Reaction time 100 ns. 100 kΩ from `reset` to `vcc`. Starts low |
 | `voltageRegulator` | Let V_t = min(`outputVoltage`, v_in − `dropout`). Output current = 100 S × (V_t − v_out), limited to 0…`maxCurrent`. Input current = output current + 5 mA × min(1, v_in/1 V) for v_in > 0. `voltage` is output–gnd and `current` is delivered at the output; `power` is the heat in the regulator |
 
@@ -163,11 +177,11 @@ Supply pins of op-amps and comparators are not drawn: they are powered between `
 
 | Topic | Rule |
 |---|---|
-| Supply | 0 V and `logicVoltage`, supplied automatically. With `wiredLogicSupply`, from the points `vcc` and `gnd` of each part, which then also supply the current of its outputs. Inside, 1 MΩ joins them. Inputs are then measured from its `gnd`. A part starts to work at 1.5 V and stops below 1 V; then all outputs are at `gnd` and its memory is lost. When it works again, it begins as at time 0: with empty memory, and inputs that are high have not just risen |
+| Supply | 0 V and `logicVoltage`, supplied automatically. With `wiredLogicSupply`, from the points `vcc` and `gnd` of each part, which then also supply the current of its outputs. Inside, 1 MΩ joins them. Inputs are then measured from its `gnd`. A part starts to work at 1.5 V and stops below 1 V; then all outputs are at `gnd` and its memory is lost. When it works again, it begins as at time 0: with empty memory, and inputs that are high have not just risen. Its outputs begin low and rise 10 ns later. A `clock` keeps its rhythm meanwhile |
 | Inputs | No current. High above half the supply, low below; exactly half keeps the last value, and counts as low at the start. Unconnected inputs are low |
 | Outputs | Supply or 0 V behind 50 Ω, changing 10 ns after the cause. A pulse shorter than this delay disappears. The outputs of `logicInput` and `clock` have no cause inside the circuit and change without delay |
 | `schmittInverter` | Becomes "high" above `upperThreshold` × supply and "low" below `lowerThreshold` × supply. `lowerThreshold` must not exceed `upperThreshold` |
-| Start | Logic settles at time 0 without delay: all outputs begin low, memory cells hold 0, and the parts respond one after another in the order of the file until nothing changes. What rises on the way has not just risen, whatever its source, so nothing counts it as an edge. A `schmittInverter` whose input lies between its thresholds starts as "low". If it cannot settle, as in a ring of three inverters, all outputs start low and change with the normal delay |
+| Start | Logic settles at time 0 without delay: all outputs begin low, memory cells hold 0, and the parts respond one after another in the order of the file until nothing changes. `logicInput` and `clock` have their value from the beginning, wherever they are in the file. What rises on the way has not just risen, whatever its source, so nothing counts it as an edge. A `schmittInverter` whose input lies between its thresholds starts as "low". If it cannot settle, as in a ring of three inverters, all outputs start low and change with the normal delay. Even then, an input that is high at time 0 has not just risen |
 
 | Part | Behaviour |
 |---|---|
@@ -187,12 +201,12 @@ Data inputs are read as they were just before the clock edge.
 | Part | Model |
 |---|---|
 | `ammeter`, `galvanometer` | Resistor `internalResistance` (default 1 mΩ and 100 Ω). `deflection` = current/`fullScale`, limited to ±1 |
-| `voltmeter` | Resistor `internalResistance` (default 10¹² Ω) |
+| `voltmeter` | Resistor `internalResistance` (default 10¹² Ω). Two weak ones in series therefore share the voltage, as in reality |
 | `ohmmeter` | A 1 V supply behind 1 kΩ, `a` positive. `resistance` = \|voltage/current\|, limited to 10⁹ Ω; `overRange` says if it was limited. Only correct if the circuit has no other supply |
 | `wattmeter`, `joulemeter` | Current path `in`–`out` of 1 mΩ; voltage path `plus`–`minus` of 10¹² Ω. `power` is their product; `energy` its sum over time |
 | `oscilloscope` | `channel1` and `channel2`, measured from `gnd`, 1 MΩ each |
 
-`rmsCurrent` and `rmsVoltage` are root-mean-square values over the last complete period of the slowest periodic supply in the scene, or over 0.1 s if there is none. The periods follow each other from time 0, whatever the phase; a value changes when a period ends. Before the first period is complete, they cover the time since the periods began. A `clock` is not a supply in this sense. The average power of wattmeters, `averagePower`, uses the same periods.
+`rmsCurrent` and `rmsVoltage` are root-mean-square values over the last complete period of the slowest periodic supply in the scene, or over 0.1 s if there is none. The periods follow each other from time 0, whatever the phase; a value changes when a period ends. Before the first period is complete, they cover the time since the periods began. Charge that moves at once counts for power, but not for `rmsCurrent`, which would have no limit. A `clock` is not a supply in this sense. The average power of wattmeters, `averagePower`, uses the same periods.
 
 ## Breaking
 
@@ -210,8 +224,8 @@ A steady load *x* > 1 therefore breaks a part after τ ln(x/(x − 1)). This tim
 | Lamp | power, up to `maxOverload` × `ratedPower` |
 | Capacitors | `maxVoltage`; electrolytic also 1 V in reverse |
 | LED | `maxCurrent`, `maxReverseVoltage` |
-| Motor, buzzer, heater, coils | `maxCurrent` |
-| Supplies, switches, meters, chips, logic | None. Short circuits give a notice |
+| Motor, buzzer, heater, bell, loudspeaker, electromagnet, solenoid | `maxCurrent` |
+| Supplies, switches, meters, chips, logic, inductors, transformers | None. Short circuits give a notice |
 
 ## Errors and notices
 
@@ -223,11 +237,11 @@ Errors stop the scene. Notices do not.
 | `circuit.unsolved` | The solver found no answer that meets its own checks |
 | `circuit.badConnection` | A wire leads to a point that does not exist |
 | `circuit.tooFast` | The circuit changes faster than one nanosecond can resolve |
-| Notice `circuit.shortCircuit` | A supply with less than 1 Ω inside delivers more than half of voltage/resistance. An ideal one counts as 0.01 Ω here |
+| Notice `circuit.shortCircuit` | A supply with less than 1 Ω inside loses more than half of its voltage there, or delivers more than 100 A. An ideal one counts as 0.01 Ω here. With alternating voltage the notice disappears for a moment at each zero; the app keeps a notice for a second |
 | Notice `circuit.broken` | A part broke; says which rating was exceeded |
-| Notice `circuit.overloaded` | As above, but protected |
-| Notice `circuit.incomplete` | A supply has nothing connected between its points, so no current flows |
-| Notice `circuit.noGround` | A part measured from 0 V (logic, op-amp, rail) shares no ground with a supply |
+| Notice `circuit.overloaded` | As above, but protected. A fuse is never protected |
+| Notice `circuit.incomplete` | Nothing joins the points of a supply or measures its voltage, so no current flows |
+| Notice `circuit.noGround` | A part that works from 0 V (logic, op-amp, rail) is in a circuit with a supply but without a ground or rail. Or its current has no way back to 0 V |
 
 ## Accuracy
 

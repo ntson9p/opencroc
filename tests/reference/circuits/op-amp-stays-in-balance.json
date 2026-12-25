@@ -1,0 +1,157 @@
+{
+  "about": "A slow op-amp with negative feedback rests at 0 V and must not be disturbed. A second one has both kinds of feedback: it rests as long as the negative feedback is the stronger one.",
+  "topic": "real op-amp",
+  "origin": {
+    "kind": "exact",
+    "how": "The voltage inside the first op-amp returns to its balance at 1096/s, so it stays at exactly 0 V until its input gets 20 mV. A push of 1 mV would last for a millisecond and be ten times the tolerance. The second op-amp gets back 1/3 of its output at the minus input and 1/4 at the plus input: -518/s, a rest. With 20 kilohm at r6 it is 0.4 at the plus input: 413/s. Now it must leave the balance, and as it rests exactly there, it begins at -1 mV and grows to the negative rail. With the old resistor it returns to 0 V. Repeated with ngspice, which gets the push from a short pulse of current."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "v1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 0
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.opAmp",
+        "props": {
+          "gainBandwidth": 1000
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 47000
+        }
+      },
+      {
+        "id": "u2",
+        "type": "circuit.opAmp",
+        "props": {
+          "gainBandwidth": 1000
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 20000
+        }
+      },
+      {
+        "id": "r4",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "r5",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 30000
+        }
+      },
+      {
+        "id": "r6",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      }
+    ],
+    "connections": [
+      ["v1.out", "r1.a"],
+      ["r1.b", "r2.a"],
+      ["r1.b", "u1.inMinus"],
+      ["u1.out", "r2.b"],
+      ["u1.inPlus", "gnd1.point"],
+      ["u2.out", "r3.a"],
+      ["u2.out", "r5.a"],
+      ["r3.b", "r4.a"],
+      ["r3.b", "u2.inMinus"],
+      ["r5.b", "r6.a"],
+      ["r5.b", "u2.inPlus"],
+      ["r4.b", "r6.b"],
+      ["r4.b", "gnd1.point"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 2000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 0.02
+    },
+    {
+      "at": 2000000,
+      "part": "r6",
+      "prop": "resistance",
+      "value": 20000
+    },
+    {
+      "at": 30000000,
+      "part": "r6",
+      "prop": "resistance",
+      "value": 10000
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [20000, 100000, 300000, 800000, 1900000],
+      "values": [0, 0, 0, 0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "u2.outputVoltage",
+      "kind": "steady",
+      "times": [20000, 100000, 300000, 800000, 1900000],
+      "values": [0, 0, 0, 0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "changing",
+      "times": [2020000, 2200000, 2500000, 3000000, 3700000, 4500000, 6000000, 9000000, 27000000],
+      "values": [
+        -0.002013086256, -0.01848696399, -0.03965204642, -0.06258590919, -0.07941642392,
+        -0.08793178948, -0.09282599806, -0.09395354143, -0.09399721174
+      ],
+      "peak": 0.09399721174
+    },
+    {
+      "quantity": "u2.outputVoltage",
+      "kind": "changing",
+      "times": [
+        4000000, 10000000, 16000000, 19000000, 20000000, 21000000, 22000000, 29000000, 31000000,
+        33000000, 36000000, 40000000, 45000000, 60000000
+      ],
+      "values": [
+        -0.002276523043, -0.0271825099, -0.3245690163, -1.121542696, -1.695581732, -2.563431084,
+        -3.875471645, -14.94023659, -8.899560478, -3.160204373, -0.6687057944, -0.08431955552,
+        -0.006335703375, -2.687784341e-6
+      ],
+      "peak": 14.94023659
+    }
+  ]
+}

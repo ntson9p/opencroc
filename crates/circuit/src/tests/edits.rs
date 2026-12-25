@@ -494,3 +494,62 @@ fn a_chip_that_loses_its_supply_forgets() {
     assert!(!is_on(&engine, "f.q") && is_on(&engine, "f.notQ"));
     close(value(&engine, "n.count") + 1.0, 1.0, 1e-9);
 }
+
+#[test]
+fn a_battery_without_limited_charge_is_full() {
+    let mut scene = short(
+        json!([
+            ["b", "battery", {"voltage": 6, "charge": 10, "limitedCharge": true}],
+            ["r", "resistor", {"resistance": 1, "maxPower": 100}]
+        ]),
+        &["b.plus r.a", "r.b b.minus"],
+    );
+    let mut engine = load(&scene);
+    run(&mut engine, 1.0);
+    let left = value(&engine, "b.chargeLeft");
+    assert!((4.0..4.1).contains(&left), "{left}");
+    for limited in [false, true] {
+        edit(&mut scene, "b", "limitedCharge", Value::Flag(limited));
+        engine.apply(&scene).unwrap();
+        close(value(&engine, "b.chargeLeft"), 10.0, 1e-12);
+        run(&mut engine, if limited { 1.0 } else { 0.5 });
+    }
+    // The second one lost as much as the first.
+    close(value(&engine, "b.chargeLeft"), left, 1e-6);
+}
+
+#[test]
+fn averages_start_again_only_if_a_period_or_a_meter_changes() {
+    // The slow supply decides the period of 0.5 s.
+    let parts = |frequency: f64, more: &[Json]| {
+        let mut parts = vec![
+            json!(["slow", "acSupply", {"frequency": 2, "rmsVoltage": 10}]),
+            json!(["fast", "acSupply", {"frequency": frequency, "rmsVoltage": 10}]),
+            json!(["r", "resistor", {"resistance": 100}]),
+            json!(["v", "voltmeter"]),
+        ];
+        parts.extend_from_slice(more);
+        short(
+            parts.into(),
+            &["slow.plus r.a v.a", "r.b v.b slow.minus fast.minus"],
+        )
+    };
+    let after = |scene: &SceneInput| {
+        let mut engine = load(&parts(50.0, &[]));
+        run(&mut engine, 0.6);
+        engine.apply(scene).unwrap();
+        let reading = value(&engine, "v.rmsVoltage");
+        close(value(&engine, "slow.voltage"), 10.0, 1.0);
+        reading
+    };
+    // At 0.6 s, sin(2π · 1.2) = 0.951.
+    let now = 0.951_056_516 * 10.0 * 2.0f64.sqrt();
+    close(after(&parts(50.0, &[json!(["b", "battery"])])), 10.0, 1e-3);
+    close(after(&parts(60.0, &[])), now, 1e-3);
+    close(
+        after(&parts(50.0, &[json!(["i", "signalGenerator"])])),
+        now,
+        1e-3,
+    );
+    close(after(&parts(50.0, &[json!(["w", "voltmeter"])])), now, 1e-3);
+}

@@ -1,0 +1,287 @@
+{
+  "about": "Two NOR gates and two NAND gates in a ring have two possible states. At the start the gate that comes first in the file becomes high. Nothing that rises then counts as a clock edge.",
+  "topic": "logic start",
+  "origin": {
+    "kind": "logic",
+    "how": "All outputs begin low and the parts respond in the order of the file. So nor1 finds two low inputs and becomes high, and nor2 stays low. nand2 comes before nand1 and finds one low input, so it becomes high and nand1 stays low. nor3 rises and falls again before the start is over. No counter counts any of this. Afterwards the state tables of the two latches hold, and each later rise counts once."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "ir",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "is",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "il",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "ia",
+        "type": "circuit.logicInput",
+        "props": {
+          "high": true
+        }
+      },
+      {
+        "id": "ib",
+        "type": "circuit.logicInput",
+        "props": {
+          "high": true
+        }
+      },
+      {
+        "id": "ih",
+        "type": "circuit.logicInput",
+        "props": {
+          "high": true
+        }
+      },
+      {
+        "id": "nor1",
+        "type": "circuit.nor"
+      },
+      {
+        "id": "nor2",
+        "type": "circuit.nor"
+      },
+      {
+        "id": "nand2",
+        "type": "circuit.nand"
+      },
+      {
+        "id": "nand1",
+        "type": "circuit.nand"
+      },
+      {
+        "id": "nor3",
+        "type": "circuit.nor"
+      },
+      {
+        "id": "not3",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not2",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not1",
+        "type": "circuit.not"
+      },
+      {
+        "id": "ct1",
+        "type": "circuit.binaryCounter"
+      },
+      {
+        "id": "ct2",
+        "type": "circuit.binaryCounter"
+      },
+      {
+        "id": "ct3",
+        "type": "circuit.binaryCounter"
+      },
+      {
+        "id": "ct4",
+        "type": "circuit.binaryCounter"
+      }
+    ],
+    "connections": [
+      ["ir.out", "nor1.in1"],
+      ["is.out", "nor2.in1"],
+      ["nor1.out", "nor2.in2"],
+      ["nor1.out", "ct1.clock"],
+      ["nor2.out", "nor1.in2"],
+      ["ia.out", "nand2.in1"],
+      ["ib.out", "nand1.in1"],
+      ["nand2.out", "nand1.in2"],
+      ["nand2.out", "ct2.clock"],
+      ["nand1.out", "nand2.in2"],
+      ["il.out", "not1.in1"],
+      ["il.out", "nor3.in2"],
+      ["not1.out", "ct3.clock"],
+      ["ih.out", "not2.in1"],
+      ["not2.out", "not3.in1"],
+      ["not3.out", "nor3.in1"],
+      ["nor3.out", "ct4.clock"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "ir",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 1000000,
+      "part": "il",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 1000000,
+      "part": "ib",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 2000000,
+      "part": "ir",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 2000000,
+      "part": "il",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 2000000,
+      "part": "ib",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 3000000,
+      "part": "is",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 3000000,
+      "part": "ia",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 3000000,
+      "part": "ih",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 4000000,
+      "part": "is",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 4000000,
+      "part": "ia",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 4000000,
+      "part": "ih",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 5000000,
+      "part": "ir",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 5000000,
+      "part": "ib",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 6000000,
+      "part": "ir",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 6000000,
+      "part": "is",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 6000000,
+      "part": "ia",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 6000000,
+      "part": "ib",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 6000000,
+      "part": "ih",
+      "prop": "high",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "nor1.out",
+      "kind": "logic",
+      "times": [0, 500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000],
+      "values": [1, 1, 0, 0, 1, 1, 0, 1]
+    },
+    {
+      "quantity": "nor2.out",
+      "kind": "logic",
+      "times": [0, 500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000],
+      "values": [0, 0, 1, 1, 0, 0, 1, 0]
+    },
+    {
+      "quantity": "nand2.out",
+      "kind": "logic",
+      "times": [0, 500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000],
+      "values": [1, 1, 0, 0, 1, 1, 0, 1]
+    },
+    {
+      "quantity": "nand1.out",
+      "kind": "logic",
+      "times": [0, 500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000],
+      "values": [0, 0, 1, 1, 0, 0, 1, 0]
+    },
+    {
+      "quantity": "nor3.out",
+      "kind": "logic",
+      "times": [0, 500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000],
+      "values": [0, 0, 0, 0, 1, 0, 0, 1]
+    },
+    {
+      "quantity": "ct1.count",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000],
+      "values": [0, 0, 0, 1, 1, 1, 2]
+    },
+    {
+      "quantity": "ct2.count",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000],
+      "values": [0, 0, 0, 1, 1, 1, 2]
+    },
+    {
+      "quantity": "ct3.count",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000],
+      "values": [0, 0, 1, 1, 1, 1, 1]
+    },
+    {
+      "quantity": "ct4.count",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000],
+      "values": [0, 0, 0, 1, 1, 1, 2]
+    }
+  ]
+}

@@ -44,7 +44,7 @@ The correction is added to the charges and currents with which the *next* step b
 
 | Free oscillation, step chosen by the engine | Without | With |
 |---|---|---|
-| Energy lost in 200 cycles | 1.2% | 0.0005% |
+| Energy lost in 200 cycles | 1.2% | none (0.0005% gained) |
 | Cycles until it is off by 0.5% of the peak | about 170 | about 6,000 |
 
 ## Why it is fast enough
@@ -55,13 +55,22 @@ Three solutions per step are expensive, so the engine avoids work that does not 
 - It keeps the factors of the matrix while the conductances hardly change. If the conductance at a node has changed by more than four times, they are not used. If the currents do not balance at the end of a step, the last solution is repeated with fresh factors.
 - It uses two orders of elimination: one for steps, one for sudden changes. A capacitor is like a resistor in a step, but like an ideal supply at a single moment.
 - The heat of a part that is far from breaking is calculated once per step instead of three times.
+- It stores the steps of the elimination as one flat list and replays it.
 - It calculates the current of a resistor once, from the difference of the potentials, and adds it to one node and takes it from the other. This costs less, and the rounding errors cancel exactly.
+
+## Circuits that switch over
+
+An implicit method with long steps has a dangerous side: it also rests in states in which a real circuit cannot rest. A flasher would stop with both transistors half on. This happens exactly when a disturbance grows faster than the step can follow, and then the determinant of the step's matrix changes its sign.
+
+- After each step, the engine compares the signs of the pivots with those of the last stable step. This costs almost nothing. Only if they differ does it calculate the loop gains.
+- An unstable step is shortened, down to 1 ns. Then the circuit falls: each node gets the same small capacitance, which shrinks in controlled parts until it has no effect any more.
+- A solution far from what the last steps suggest is a jump to another state. Its moment is found in the same way.
 
 ## Result
 
-- All 203 reference circuits are within 40% of their tolerance, nearly all within a tenth.
-- 10,000 random circuits were compared with a calculation that allows a hundredth of the error per step. NUMBERS
-- LIMITS
+- All 232 reference circuits are within 40% of their tolerance, nearly all within a tenth.
+- 9,036 of 10,000 random circuits could be compared with a calculation that allows a hundredth of the error per step. In 18 of them (0.2%) a value is off by more than 0.5% of its peak, in 43 by more than 0.1%, in 108 by more than 0.01%.
+- The large differences have few causes: an input that creeps towards exactly the value at which something switches, or more than 500 A through a semiconductor next to a point that only leakage holds.
 
 ## Limits
 

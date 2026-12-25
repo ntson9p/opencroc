@@ -1,0 +1,184 @@
+{
+  "about": "Two equal NPN transistors switch each other off in turn. The start is an exact balance, and the last one in the file goes off first.",
+  "topic": "multivibrator",
+  "origin": {
+    "kind": "numeric",
+    "how": "Two node equations with the Ebers-Moll model give the state for each pair of capacitor voltages, and the currents into the capacitors move it on. At time 0 both could conduct 3.258 mA, but the loop gain is above 1. Both are equal, so q2 goes off, the last one in the file. A flip comes when the state ceases to exist, after 6.82, 48.95, 91.75 ms. The capacitors then keep their voltages and the equations have only the opposite solution. Repeated with ngspice, with 50 pF and 60 pF at the bases so that a flip takes a little time."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 4.5
+        }
+      },
+      {
+        "id": "rc1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1200
+        }
+      },
+      {
+        "id": "rb1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 39000
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 1.5e-6
+        }
+      },
+      {
+        "id": "rc2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1200
+        }
+      },
+      {
+        "id": "rb2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 39000
+        }
+      },
+      {
+        "id": "c2",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 1.5e-6
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.npn",
+        "props": {
+          "gain": 180
+        }
+      },
+      {
+        "id": "q2",
+        "type": "circuit.npn",
+        "props": {
+          "gain": 180
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["b1.plus", "rc1.a"],
+      ["b1.plus", "rc2.a"],
+      ["b1.plus", "rb1.a"],
+      ["b1.plus", "rb2.a"],
+      ["b1.minus", "q1.emitter"],
+      ["b1.minus", "q2.emitter"],
+      ["b1.minus", "gnd1.point"],
+      ["rc1.b", "q1.collector"],
+      ["rc1.b", "c1.a"],
+      ["rc2.b", "q2.collector"],
+      ["rc2.b", "c2.a"],
+      ["rb1.b", "q1.base"],
+      ["rb1.b", "c2.b"],
+      ["rb2.b", "q2.base"],
+      ["rb2.b", "c1.b"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "q1.voltage",
+      "kind": "changing",
+      "times": [
+        100000, 1000000, 3000000, 6000000, 8000000, 15000000, 30000000, 45000000, 52000000,
+        60000000, 75000000, 88000000, 95000000, 110000000
+      ],
+      "values": [
+        0.03063260677, 0.03617606838, 0.05274808123, 0.08028658464, 2.274808933, 4.452739772,
+        4.49991995, 4.499938943, 0.05179574814, 0.1001286716, 0.1022761919, 0.102054195,
+        3.795150291, 4.499743502
+      ],
+      "peak": 4.499938943
+    },
+    {
+      "quantity": "q2.voltage",
+      "kind": "changing",
+      "times": [
+        100000, 1000000, 3000000, 6000000, 8000000, 15000000, 30000000, 45000000, 52000000,
+        60000000, 75000000, 88000000, 95000000, 110000000
+      ],
+      "values": [
+        0.9189376306, 2.322566034, 3.77754989, 4.360460719, 0.0362203411, 0.09247795663,
+        0.1023162301, 0.102057136, 3.714146036, 4.490255203, 4.499930975, 4.499938938,
+        0.05363777549, 0.1023858576
+      ],
+      "peak": 4.499938938
+    },
+    {
+      "quantity": "q1.basePotential",
+      "kind": "changing",
+      "times": [
+        100000, 1000000, 3000000, 6000000, 8000000, 15000000, 30000000, 45000000, 52000000,
+        60000000, 75000000, 88000000, 95000000, 110000000
+      ],
+      "values": [
+        0.7143917893, 0.7074793127, 0.6975409348, 0.6919789625, -3.510411284, -2.554209801,
+        -0.9508691983, 0.2817480119, 0.698509464, 0.6910230907, 0.6906547441, 0.6904816869,
+        -3.303726948, -1.498900433
+      ],
+      "peak": 3.77446251
+    },
+    {
+      "quantity": "q2.basePotential",
+      "kind": "changing",
+      "times": [
+        100000, 1000000, 3000000, 6000000, 8000000, 15000000, 30000000, 45000000, 52000000,
+        60000000, 75000000, 88000000, 95000000, 110000000
+      ],
+      "values": [
+        0.03826622376, 0.1118849484, 0.2756742791, 0.5136705807, 0.7080553186, 0.6915020728,
+        0.6906879689, 0.6904840497, -3.331953539, -2.286602072, -0.7499564271, 0.2959574039,
+        0.6978451886, 0.6907801648
+      ],
+      "peak": 3.774462514
+    },
+    {
+      "quantity": "c1.voltage",
+      "kind": "changing",
+      "times": [
+        100000, 1000000, 3000000, 6000000, 8000000, 15000000, 30000000, 45000000, 52000000,
+        60000000, 75000000, 88000000, 95000000, 110000000
+      ],
+      "values": [
+        -0.007633616994, -0.07570888002, -0.2229261979, -0.4333839961, 1.566753614, 3.761237699,
+        3.809231981, 3.809454894, 3.383749287, 2.386730744, 0.852232619, -0.1939032089, 3.097305102,
+        3.808963337
+      ],
+      "peak": 3.809466179
+    },
+    {
+      "quantity": "c2.voltage",
+      "kind": "changing",
+      "times": [
+        100000, 1000000, 3000000, 6000000, 8000000, 15000000, 30000000, 45000000, 52000000,
+        60000000, 75000000, 88000000, 95000000, 110000000
+      ],
+      "values": [
+        0.2045458413, 1.615086722, 3.080008956, 3.668481757, 3.546631625, 2.646687757, 1.053185428,
+        -0.1796908759, 3.015636572, 3.799232112, 3.809276231, 3.809457251, 3.357364724, 1.601286291
+      ],
+      "peak": 3.809465884
+    }
+  ]
+}

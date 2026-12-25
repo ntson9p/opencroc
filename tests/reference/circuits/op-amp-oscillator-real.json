@@ -1,0 +1,99 @@
+{
+  "about": "A relaxation oscillator with a real op-amp, switched on without any voltage. It leaves the balance of 0 V downwards, and its slew rate stretches every half period.",
+  "topic": "real op-amp",
+  "origin": {
+    "kind": "numeric",
+    "how": "Two linear equations for the inner voltage y and the capacitor, with dy/dt limited to 0.4 V/us and y to 13 V and -8 V, solved with a Runge-Kutta method of eighth order. While the capacitor keeps its charge, the feedback is positive, so y = 0 is no rest: it begins at -1 mV. The output leaves a rail after 58.3, 159.7, 294.9, 396.4, 531.6, 633.1, 768.3, 869.7, 1004.9, 1106.4, 1241.6 us and needs about 53 us to the other one. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "u1",
+        "type": "circuit.opAmp",
+        "props": {
+          "positiveRail": 13,
+          "negativeRail": -8,
+          "gainBandwidth": 800000,
+          "slewRate": 400000,
+          "inputResistance": 1500000.0,
+          "outputResistance": 90
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 22000
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 4.7e-9
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 27000
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 15000
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["u1.out", "r1.a"],
+      ["u1.out", "r2.a"],
+      ["r1.b", "c1.a"],
+      ["r1.b", "u1.inMinus"],
+      ["r2.b", "r3.a"],
+      ["r2.b", "u1.inPlus"],
+      ["c1.b", "r3.b"],
+      ["c1.b", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "c1.voltage",
+      "kind": "changing",
+      "times": [
+        15000, 40000, 75000, 100000, 135000, 175000, 205000, 250000, 280000, 320000, 372000, 420000,
+        490000, 560000, 609000, 660000, 727000, 845000, 964000, 1082000, 1200000
+      ],
+      "values": [
+        -0.289084462, -1.852731906, -3.122614086, -1.651982452, 2.369319294, 5.350854182,
+        4.176591945, -0.05028636723, -2.047229422, -2.863377131, 2.40411636, 5.34526103,
+        -0.3026696585, -2.691769312, 2.438797918, 5.269579139, -0.327918437, 2.371442027,
+        -0.3530834035, 2.406232047, -0.3042099154
+      ],
+      "peak": 5.381674337
+    },
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "changing",
+      "times": [
+        40000, 85000, 135000, 186000, 250000, 372000, 490000, 609000, 727000, 845000, 964000,
+        1082000, 1200000
+      ],
+      "values": [
+        -7.95795029, 2.4740178, 12.92904814, 2.636144209, -7.950584246, 12.92919034, -7.95161566,
+        12.92933208, -7.951718844, 12.92905681, -7.951821685, 12.92919899, -7.951621954
+      ],
+      "peak": 12.938249
+    }
+  ]
+}

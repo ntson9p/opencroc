@@ -89,7 +89,7 @@ def check_file(path, covered):
     for edit in edits:
         prop = kinds.get(edit["part"], {"props": {}})["props"].get(edit["prop"])
         wrong = "does not exist" if prop is None else value_problem(prop, edit["value"])
-        if wrong or not isinstance(edit["at"], int) or edit["at"] <= 0:
+        if wrong or not isinstance(edit["at"], int) or edit["at"] < 0:
             problems.append(f"the edit of {edit['part']}.{edit['prop']} is wrong: {wrong}")
 
     moments = sorted({edit["at"] for edit in edits})

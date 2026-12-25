@@ -1,0 +1,330 @@
+{
+  "about": "Two groups of chips, with their ground 3 V above and 4 V below 0 V. The same input voltage is low for one and high for the other, because each chip measures from its own ground.",
+  "topic": "logic supply",
+  "origin": {
+    "kind": "exact",
+    "how": "High is above (vcc + gnd) / 2: 5.8 V for the first group and -0.8 V for the second one, seen from 0 V. The Schmitt triggers change at 6.36 V and 5.24 V, and at -0.16 V and -1.44 V. An output is at vcc or gnd of its chip behind 50 ohm, so r1 and r2 get 1000/1050 of these."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {
+      "wiredLogicSupply": true
+    },
+    "parts": [
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "v1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 0.5
+        }
+      },
+      {
+        "id": "vl1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 3
+        }
+      },
+      {
+        "id": "vh1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 8.6
+        }
+      },
+      {
+        "id": "n1",
+        "type": "circuit.not"
+      },
+      {
+        "id": "a1",
+        "type": "circuit.and"
+      },
+      {
+        "id": "st1",
+        "type": "circuit.schmittInverter"
+      },
+      {
+        "id": "li1",
+        "type": "circuit.logicIndicator"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "vl2",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": -4
+        }
+      },
+      {
+        "id": "vh2",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 2.4
+        }
+      },
+      {
+        "id": "n2",
+        "type": "circuit.not"
+      },
+      {
+        "id": "a2",
+        "type": "circuit.and"
+      },
+      {
+        "id": "st2",
+        "type": "circuit.schmittInverter"
+      },
+      {
+        "id": "li2",
+        "type": "circuit.logicIndicator"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      }
+    ],
+    "connections": [
+      ["vh1.out", "n1.vcc"],
+      ["vh1.out", "a1.vcc"],
+      ["vh1.out", "st1.vcc"],
+      ["vh1.out", "li1.vcc"],
+      ["vl1.out", "n1.gnd"],
+      ["vl1.out", "a1.gnd"],
+      ["vl1.out", "st1.gnd"],
+      ["vl1.out", "li1.gnd"],
+      ["v1.out", "n1.in1"],
+      ["v1.out", "a1.in1"],
+      ["v1.out", "a1.in2"],
+      ["v1.out", "st1.in1"],
+      ["v1.out", "li1.in1"],
+      ["a1.out", "r1.a"],
+      ["r1.b", "gnd1.point"],
+      ["vh2.out", "n2.vcc"],
+      ["vh2.out", "a2.vcc"],
+      ["vh2.out", "st2.vcc"],
+      ["vh2.out", "li2.vcc"],
+      ["vl2.out", "n2.gnd"],
+      ["vl2.out", "a2.gnd"],
+      ["vl2.out", "st2.gnd"],
+      ["vl2.out", "li2.gnd"],
+      ["v1.out", "n2.in1"],
+      ["v1.out", "a2.in1"],
+      ["v1.out", "a2.in2"],
+      ["v1.out", "st2.in1"],
+      ["v1.out", "li2.in1"],
+      ["a2.out", "r2.a"],
+      ["r2.b", "gnd1.point"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 3.4
+    },
+    {
+      "at": 2000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 5.6
+    },
+    {
+      "at": 3000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 6
+    },
+    {
+      "at": 4000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 7
+    },
+    {
+      "at": 5000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 5.5
+    },
+    {
+      "at": 6000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 5
+    },
+    {
+      "at": 7000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 2
+    },
+    {
+      "at": 8000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": -0.5
+    },
+    {
+      "at": 9000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": -1
+    },
+    {
+      "at": 10000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": -2
+    },
+    {
+      "at": 11000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": -1.2
+    },
+    {
+      "at": 12000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": -0.6
+    },
+    {
+      "at": 13000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 0.2
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "n1.out",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000
+      ],
+      "values": [1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "quantity": "a1.out",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000
+      ],
+      "values": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "quantity": "st1.out",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000
+      ],
+      "values": [1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "quantity": "li1.lit",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000
+      ],
+      "values": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000
+      ],
+      "values": [
+        2.857115647, 2.857115647, 2.857115647, 8.190398187, 8.190398187, 2.857115647, 2.857115647,
+        2.857115647, 2.857115647, 2.857115647, 2.857115647, 2.857115647, 2.857115647, 2.857115647
+      ]
+    },
+    {
+      "quantity": "n1.outPotential",
+      "kind": "steady",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000
+      ],
+      "values": [8.6, 8.6, 8.6, 3, 3, 8.6, 8.6, 8.6, 8.6, 8.6, 8.6, 8.6, 8.6, 8.6]
+    },
+    {
+      "quantity": "n2.out",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000
+      ],
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0]
+    },
+    {
+      "quantity": "a2.out",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000
+      ],
+      "values": [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1]
+    },
+    {
+      "quantity": "st2.out",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000
+      ],
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0]
+    },
+    {
+      "quantity": "li2.lit",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000
+      ],
+      "values": [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1]
+    },
+    {
+      "quantity": "r2.voltage",
+      "kind": "steady",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000
+      ],
+      "values": [
+        2.285692517, 2.285692517, 2.285692517, 2.285692517, 2.285692517, 2.285692517, 2.285692517,
+        2.285692517, 2.285692517, -3.809487529, -3.809487529, -3.809487529, 2.285692517, 2.285692517
+      ]
+    },
+    {
+      "quantity": "n2.outPotential",
+      "kind": "steady",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000
+      ],
+      "values": [-4, -4, -4, -4, -4, -4, -4, -4, -4, 2.4, 2.4, 2.4, -4, -4]
+    }
+  ]
+}

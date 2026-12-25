@@ -1,0 +1,311 @@
+{
+  "about": "A broken part no longer conducts, but it still shows the voltage between its points. New properties do not repair it, and heat stays when a rating changes.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "Load x = power or voltage / rating. A part breaks after 1 s x ln(x / (x - 1)): r1 after 1.1242 s, r7 after 1.0045 s, d1 after 0.5390 s, r9 after 1.1643 s. The rating of r9 is lowered after 0.8 s. By then its heat is 0.4806, from which it goes on, so it breaks after another ln((x - 0.4806) / (x - 1)) with x = 2.182. Afterwards r1 has the whole 12 V, r7 the difference of two dividers without a load, 5.4593 V, and the LED keeps its 12 V in reverse. After 1.7 s, better ratings change nothing."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 12,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 220,
+          "maxPower": 0.3
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 47
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "r4",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 2200
+        }
+      },
+      {
+        "id": "r5",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 3300
+        }
+      },
+      {
+        "id": "r6",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "r7",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 150,
+          "maxPower": 0.0011
+        }
+      },
+      {
+        "id": "r8",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1500
+        }
+      },
+      {
+        "id": "r9",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 330,
+          "maxPower": 0.5
+        }
+      },
+      {
+        "id": "d1",
+        "type": "circuit.led"
+      }
+    ],
+    "connections": [
+      ["s1.plus", "r1.a"],
+      ["s1.plus", "r3.a"],
+      ["s1.plus", "r5.a"],
+      ["s1.plus", "r8.a"],
+      ["s1.plus", "r9.a"],
+      ["s1.minus", "r2.b"],
+      ["s1.minus", "r4.b"],
+      ["s1.minus", "r6.b"],
+      ["s1.minus", "d1.anode"],
+      ["s1.minus", "r9.b"],
+      ["r1.b", "r2.a"],
+      ["r3.b", "r4.a"],
+      ["r3.b", "r7.a"],
+      ["r5.b", "r6.a"],
+      ["r5.b", "r7.b"],
+      ["r8.b", "d1.cathode"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 800000000,
+      "part": "r9",
+      "prop": "maxPower",
+      "value": 0.2
+    },
+    {
+      "at": 1700000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 100
+    },
+    {
+      "at": 1700000000,
+      "part": "r1",
+      "prop": "maxPower",
+      "value": 5
+    },
+    {
+      "at": 1700000000,
+      "part": "d1",
+      "prop": "maxReverseVoltage",
+      "value": 50
+    },
+    {
+      "at": 1700000000,
+      "part": "r9",
+      "prop": "maxPower",
+      "value": 5
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "r1.broken",
+      "kind": "logic",
+      "times": [100000000, 1101700000, 1146700000, 1600000000, 1800000000],
+      "values": [0, 0, 1, 1, 1]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [100000000, 1101700000, 1146700000, 1600000000, 1800000000],
+      "values": [9.887640449, 9.887640449, 12, 12, 12]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [100000000, 1101700000],
+      "values": [0.04494382022, 0.04494382022]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [1146700000, 1600000000, 1800000000],
+      "values": [0, 0, 0],
+      "scale": 0.04494382022
+    },
+    {
+      "quantity": "r1.power",
+      "kind": "steady",
+      "times": [100000000, 1101700000],
+      "values": [0.4443883348, 0.4443883348]
+    },
+    {
+      "quantity": "r1.power",
+      "kind": "steady",
+      "times": [1146700000, 1600000000, 1800000000],
+      "values": [0, 0, 0],
+      "scale": 0.4443883348
+    },
+    {
+      "quantity": "r7.broken",
+      "kind": "logic",
+      "times": [100000000, 984500000, 1024600000, 1600000000, 1800000000],
+      "values": [0, 0, 1, 1, 1]
+    },
+    {
+      "quantity": "r7.voltage",
+      "kind": "steady",
+      "times": [100000000, 984500000, 1024600000, 1600000000, 1800000000],
+      "values": [0.5102336533, 0.5102336533, 5.459302326, 5.459302326, 5.459302326]
+    },
+    {
+      "quantity": "r7.current",
+      "kind": "steady",
+      "times": [100000000, 984500000],
+      "values": [0.003401557689, 0.003401557689]
+    },
+    {
+      "quantity": "r7.current",
+      "kind": "steady",
+      "times": [1024600000, 1600000000, 1800000000],
+      "values": [0, 0, 0],
+      "scale": 0.003401557689
+    },
+    {
+      "quantity": "r7.power",
+      "kind": "steady",
+      "times": [100000000, 984500000],
+      "values": [0.001735589207, 0.001735589207]
+    },
+    {
+      "quantity": "r7.power",
+      "kind": "steady",
+      "times": [1024600000, 1600000000, 1800000000],
+      "values": [0, 0, 0],
+      "scale": 0.001735589207
+    },
+    {
+      "quantity": "d1.broken",
+      "kind": "logic",
+      "times": [100000000, 528200000, 549800000, 1600000000, 1800000000],
+      "values": [0, 0, 1, 1, 1]
+    },
+    {
+      "quantity": "d1.voltage",
+      "kind": "steady",
+      "times": [100000000, 528200000, 549800000, 1600000000, 1800000000],
+      "values": [-12, -12, -12, -12, -12]
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [100000000, 528200000, 549800000, 1600000000, 1800000000],
+      "values": [0, 0, 0, 0, 0],
+      "scale": 0.008
+    },
+    {
+      "quantity": "d1.power",
+      "kind": "steady",
+      "times": [100000000, 528200000, 549800000, 1600000000, 1800000000],
+      "values": [0, 0, 0, 0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "r9.broken",
+      "kind": "logic",
+      "times": [100000000, 1141000000, 1187600000, 1600000000, 1800000000],
+      "values": [0, 0, 1, 1, 1]
+    },
+    {
+      "quantity": "r9.voltage",
+      "kind": "steady",
+      "times": [100000000, 1141000000, 1187600000, 1600000000, 1800000000],
+      "values": [12, 12, 12, 12, 12]
+    },
+    {
+      "quantity": "r9.current",
+      "kind": "steady",
+      "times": [100000000, 1141000000],
+      "values": [0.03636363636, 0.03636363636]
+    },
+    {
+      "quantity": "r9.current",
+      "kind": "steady",
+      "times": [1187600000, 1600000000, 1800000000],
+      "values": [0, 0, 0],
+      "scale": 0.03636363636
+    },
+    {
+      "quantity": "r9.power",
+      "kind": "steady",
+      "times": [100000000, 1141000000],
+      "values": [0.4363636364, 0.4363636364]
+    },
+    {
+      "quantity": "r9.power",
+      "kind": "steady",
+      "times": [1187600000, 1600000000, 1800000000],
+      "values": [0, 0, 0],
+      "scale": 0.4363636364
+    },
+    {
+      "quantity": "r2.voltage",
+      "kind": "steady",
+      "times": [100000000],
+      "values": [2.112359551]
+    },
+    {
+      "quantity": "r2.voltage",
+      "kind": "steady",
+      "times": [1600000000, 1800000000],
+      "values": [0, 0],
+      "scale": 12
+    },
+    {
+      "quantity": "r4.voltage",
+      "kind": "steady",
+      "times": [100000000, 1600000000, 1800000000],
+      "values": [5.911429089, 8.25, 8.25]
+    },
+    {
+      "quantity": "r8.voltage",
+      "kind": "steady",
+      "times": [100000000, 1600000000, 1800000000],
+      "values": [0, 0, 0],
+      "scale": 12
+    }
+  ]
+}

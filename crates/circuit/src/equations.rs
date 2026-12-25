@@ -4,9 +4,9 @@
 //! For quantities that need time to change, every step of the time method has
 //! the same form: `z = base + dt × dz/dt`.
 
-use crate::network::{amplifier, Digital, Element, Kind, Level, Network, Target, ZERO};
+use crate::network::{amplifier, Digital, Element, Kind, Level, Network, Target, Ties, ZERO};
 use crate::physics::{
-    bipolar, breakdown, junction, limit_junction, mosfet, motor_load, THERMAL,
+    bipolar, breakdown, junction, limit_junction, mosfet, motor_load, Warmth, THERMAL,
     TRANSISTOR_SATURATION, ZENER_CURRENT,
 };
 
@@ -136,6 +136,8 @@ impl<C: Coefficients, S: Sizes> Rows<'_, C, S> {
 pub struct Stage<'a> {
     /// See the top of this file.
     pub dt: f64,
+    /// The same for the currents of coils. Only `settle_leaks` needs another one.
+    pub coil_dt: f64,
     pub base: &'a [f64],
     pub nanos: f64,
     /// Solves a single moment: lamps keep their temperature.
@@ -149,12 +151,17 @@ pub struct Stage<'a> {
     pub start: Option<&'a [f64]>,
     /// The solution is final when its error should be smaller than this.
     pub rest: f64,
+    /// Gives up after so many corrections.
+    pub rounds: usize,
     /// Below 1, all supplies are weaker. A way to reach difficult solutions.
     pub strength: f64,
     /// Conductance from every node to 0 V.
     pub leak: f64,
     /// Further conductance from each node to 0 V, for separate pieces.
-    pub pins: &'a [f64],
+    pub ties: &'a Ties,
+    /// Conductance that holds every node where it was, and its old potential.
+    /// Stands for a small capacitance.
+    pub hold: (f64, &'a [f64]),
 }
 
 fn source_volts(net: &Network, digital: &Digital, level: Level, nanos: f64) -> f64 {
@@ -336,7 +343,11 @@ pub fn write_leakage<C: Coefficients, S: Sizes>(
 ) {
     for node in 1..x.len() {
         if net.is_node[node] {
-            rows.linear(node, node, stage.leak + stage.pins[node], x);
+            let (hold, old) = stage.hold;
+            rows.linear(node, node, stage.ties.to_zero(node, stage.leak) + hold, x);
+            if hold > 0.0 {
+                rows.term(node, -hold * old[node]);
+            }
         }
     }
 }
@@ -357,7 +368,8 @@ pub fn write<C: Coefficients, S: Sizes>(
         let [a, b, c, d] = element.at;
         match &element.kind {
             Kind::Resistor { conductance, .. } => {
-                let g = if alive { *conductance } else { 0.0 };
+                let conductance = stage.ties.resistor(*index, *conductance);
+                let g = if alive { conductance } else { 0.0 };
                 rows.slope(a, b, g * (x[a] - x[b]), g);
             }
             Kind::Source {
@@ -437,7 +449,11 @@ pub fn write<C: Coefficients, S: Sizes>(
                 resistance,
             } => {
                 let i = *current;
-                let part = if alive { stage.dt / inductance } else { 0.0 };
+                let part = if alive {
+                    stage.coil_dt / inductance
+                } else {
+                    0.0
+                };
                 rows.linear(i, a, -part, x);
                 rows.linear(i, b, part, x);
                 rows.linear(i, i, 1.0 + part * resistance, x);
@@ -453,7 +469,7 @@ pub fn write<C: Coefficients, S: Sizes>(
                 coupling,
                 resistance,
             } => {
-                let (i, j, n, dt) = (*i, *j, *ratio, stage.dt);
+                let (i, j, n, dt) = (*i, *j, *ratio, stage.coil_dt);
                 // v₁ = R₁ i₁ + d(flux)/dt with flux = L₁ (i₁ + k n i₂).
                 rows.linear(i, a, -dt, x);
                 rows.linear(i, b, dt, x);
@@ -595,15 +611,19 @@ pub fn write<C: Coefficients, S: Sizes>(
                 let (mut amps, mut slope) = (0.0, 0.0);
                 if alive {
                     let base = stage.base[*state];
+                    let known = warmth(guess.memory, *slot);
                     let start = if guess.first {
                         base + stage.dt * stage.slopes[*state]
                     } else {
-                        guess.memory[*slot]
+                        known.temperature
                     };
+                    // What is left from before this step must not matter.
+                    let known = (!guess.first || stage.follows).then_some(known);
                     let dt = if stage.frozen { 0.0 } else { stage.dt };
-                    let (t, resistance) = filament.settle(v, base, dt, start);
-                    guess.memory[*slot] = t;
-                    (amps, slope) = filament.current(v, t, resistance, dt);
+                    let found = filament.settle(v, base, dt, start, known);
+                    guess.memory[*slot] = found.temperature;
+                    guess.memory[slot + 1] = found.resistance;
+                    (amps, slope) = filament.current(v, found, dt);
                 }
                 rows.slope(a, b, amps, slope);
             }
@@ -619,7 +639,11 @@ pub fn write<C: Coefficients, S: Sizes>(
                 load,
             } => {
                 let (i, w) = (*current, *speed);
-                let part = if alive { stage.dt / inductance } else { 0.0 };
+                let part = if alive {
+                    stage.coil_dt / inductance
+                } else {
+                    0.0
+                };
                 rows.linear(i, a, -part, x);
                 rows.linear(i, b, part, x);
                 rows.linear(i, w, part * constant, x);
@@ -843,14 +867,18 @@ pub fn flows(
     net: &Network,
     elements: impl Iterator<Item = usize>,
     digital: &Digital,
-    (leak, pins): (f64, &[f64]),
+    (leak, ties): (f64, &Ties),
     (x, z): (&[f64], &[f64]),
     flows: &mut [f64],
     left: &mut [f64],
 ) {
     flows.fill(0.0);
-    for (((node, left), x), pin) in net.is_node.iter().zip(left.iter_mut()).zip(x).zip(pins) {
-        *left = if *node { (leak + pin) * x } else { 0.0 };
+    for (node, (left, x)) in left.iter_mut().zip(x).enumerate() {
+        *left = if net.is_node[node] {
+            ties.to_zero(node, leak) * x
+        } else {
+            0.0
+        };
     }
     for index in elements {
         let element = &net.elements[index];
@@ -893,7 +921,7 @@ pub fn flows(
                 ..
             } => [0.0, 0.0, conductance * (x[c] - x[*output]), 0.0],
             _ if !alive => [0.0; 4],
-            Kind::Resistor { conductance, .. } => through(conductance * v),
+            Kind::Resistor { conductance } => through(ties.resistor(index, *conductance) * v),
             Kind::Contact { current, .. }
             | Kind::Capacitor { current, .. }
             | Kind::Coil { current, .. }
@@ -942,6 +970,14 @@ fn through(amps: f64) -> [f64; 4] {
     [amps, -amps, 0.0, 0.0]
 }
 
+/// Where a lamp was examined last.
+fn warmth(memory: &[f64], slot: usize) -> Warmth {
+    Warmth {
+        temperature: memory[slot],
+        resistance: memory[slot + 1],
+    }
+}
+
 /// Temperatures of all lamps after a solution.
 pub fn temperatures(
     net: &Network,
@@ -967,8 +1003,9 @@ pub fn temperatures(
                 0.0
             };
             let base = stage.base[*state];
-            let guess = if alive { memory[*slot] } else { base };
-            let (t, _) = filament.settle(v, base, stage.dt, guess);
+            let known = alive.then(|| warmth(memory, *slot));
+            let guess = known.map_or(base, |known| known.temperature);
+            let t = filament.settle(v, base, stage.dt, guess, known).temperature;
             z[*state] = t;
             slopes[*state] = (t - base) / stage.dt;
         }

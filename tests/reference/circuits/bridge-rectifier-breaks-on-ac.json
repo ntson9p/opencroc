@@ -1,0 +1,84 @@
+{
+  "about": "A bridge rectifier gets too much current on a.c. Its four diodes work in turn, but the part has one heat, so it breaks although each diode alone would not.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "numeric",
+    "how": "The current goes through two diodes and 22 ohm, by Lambert's W function. Load = |I| / 0.27 A, as one pair or the other always carries it; the reverse voltage of up to 15 V counts less. Its mean is 1.3922, and the heat, integrated in steps of 12.5 us, reaches 1 after 1.2583 s. One diode alone would have a mean of 0.6961 and never break. Afterwards no current flows. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "ac1",
+        "type": "circuit.acSupply",
+        "props": {
+          "rmsVoltage": 11,
+          "frequency": 40,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "br1",
+        "type": "circuit.bridgeRectifier",
+        "props": {
+          "forwardVoltage": 0.75,
+          "maxCurrent": 0.27
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 22,
+          "maxPower": 50
+        }
+      }
+    ],
+    "connections": [
+      ["ac1.plus", "br1.ac1"],
+      ["ac1.minus", "br1.ac2"],
+      ["br1.plus", "r1.a"],
+      ["r1.b", "br1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "br1.broken",
+      "kind": "logic",
+      "times": [100000000, 1233200000, 1283500000, 1800000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "br1.current",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 3000000, 5000000, 6250000, 8000000, 11000000, 12500000, 14000000, 16500000,
+        19000000, 22000000, 24500000, 1003000000, 1006000000, 1015500000, 1283500000, 1800000000,
+        1803000000, 1806000000
+      ],
+      "values": [
+        0, 0.1022030489, 0.4071505479, 0.5947102506, 0.6291860146, 0.5621534633, 0.1852575577, 0,
+        0.1852575577, 0.5195593925, 0.6277959017, 0.4071505479, 0.01894032977, 0.4071505479,
+        0.6277959017, 0.4071505479, 0, 0, 0, 0
+      ],
+      "peak": 0.6291860146
+    },
+    {
+      "quantity": "br1.voltage",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 3000000, 5000000, 6250000, 8000000, 11000000, 12500000, 14000000, 16500000,
+        19000000, 22000000, 24500000, 1003000000, 1006000000, 1015500000, 1283500000, 1800000000,
+        1803000000, 1806000000
+      ],
+      "values": [
+        0, 2.248467077, 8.957312054, 13.08362551, 13.84209232, 12.36737619, 4.07566627, 0,
+        4.07566627, 11.43030664, 13.81150984, 8.957312054, 0.4166872549, 8.957312054, 13.81150984,
+        8.957312054, 0, 0, 0, 0
+      ],
+      "peak": 13.84209232
+    }
+  ]
+}

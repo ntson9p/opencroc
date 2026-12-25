@@ -140,7 +140,7 @@ fn wrong(engine: &CircuitEngine, state: &State, definitions: &BTreeMap<String, J
         .fold(0.0f64, |most, amps| most.max(amps.abs()));
     for (node, sum) in sums.iter().enumerate().skip(1) {
         // Leakage and the pins of separate pieces also carry currents.
-        let hidden = (view.x[node] * (state.leak + state.pins[node])).abs();
+        let hidden = (view.x[node] * state.ties.to_zero(node, state.leak)).abs();
         let extra = (view.x[node] * (state.leak - LEAK)).abs();
         if extra > 1e-9f64.max(1e-6 * largest) {
             wrong += &format!(" {extra:e} A leak at node {node}.");

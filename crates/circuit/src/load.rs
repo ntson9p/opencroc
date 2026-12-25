@@ -65,7 +65,7 @@ pub fn build(scene: &SceneInput) -> Result<Network, EngineError> {
             numbers[point] = numbers[group];
         }
     }
-    let mut net = Network::new(nodes, settings.protect);
+    let mut net = Network::new(nodes);
     // Entry 0 of all lists of flows is not used.
     let mut connected = vec![false];
     connected.extend(joined);
@@ -91,7 +91,7 @@ pub fn build(scene: &SceneInput) -> Result<Network, EngineError> {
             quantities: Vec::new(),
             supply: None,
             strength: None,
-            measured_from_zero: Vec::new(),
+            senses: Vec::new(),
             overheating: None,
             owns: Owns::default(),
         });
@@ -118,8 +118,9 @@ fn copy<T: Clone>(old: &[T], from: Range<usize>, new: &mut [T], to: Range<usize>
 }
 
 /// Parts that still exist keep their state. `fresh` is the new network's state
-/// before its start; it takes over the values of `state`.
-pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State) {
+/// before its start; it takes over the values of `state`. Returns the chips that
+/// are new.
+pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State) -> Vec<usize> {
     let now = state.time;
     fresh.time = now;
     fresh.next_step = fresh.next_step.min(state.next_step);
@@ -143,18 +144,17 @@ pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State
         .enumerate()
         .map(|(index, part)| (part.id.as_str(), index))
         .collect();
-    let mut same_averages = old.averages.len() == new.averages.len()
-        && old.period().to_bits() == new.period().to_bits();
+    let mut same_averages = rhythms(old) == rhythms(new);
+    let mut same_meters = 0;
+    let mut added = Vec::new();
     for (index, part) in new.parts.iter().enumerate() {
-        let Some(old_index) = old_parts.get(part.id.as_str()).copied() else {
-            same_averages &= part.owns.from.averages == part.owns.to.averages;
+        let known_part = old_parts.get(part.id.as_str()).copied();
+        let same_part = known_part.filter(|index| old.parts[*index].kind == part.kind);
+        let Some(old_index) = same_part else {
+            added.extend(part.owns.from.units..part.owns.to.units);
             continue;
         };
         let before = &old.parts[old_index];
-        if before.kind != part.kind {
-            same_averages &= part.owns.from.averages == part.owns.to.averages;
-            continue;
-        }
         for ((_, was), (_, is)) in before.points.iter().zip(&part.points) {
             if !std::mem::replace(&mut known[is.node], true) {
                 fresh.x[is.node] = state.x[was.node];
@@ -163,7 +163,8 @@ pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State
         // Parts of the same type own the same number of everything.
         let (a, z) = (before.owns.from, before.owns.to);
         let (c, d) = (part.owns.from, part.owns.to);
-        same_averages &= a.averages == c.averages && z.averages == d.averages;
+        same_averages &= a.averages == c.averages;
+        same_meters += d.averages - c.averages;
         copy(
             &state.x,
             a.unknowns..z.unknowns,
@@ -216,7 +217,14 @@ pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State
             Kind::Source {
                 charge: Some(charge),
                 ..
-            } if fresh.z[charge.state] > 0.0 => digital.modes[charge.empty] = 0,
+            } => {
+                if !charge.limited {
+                    fresh.z[charge.state] = charge.capacity;
+                }
+                if fresh.z[charge.state] > 0.0 {
+                    digital.modes[charge.empty] = 0;
+                }
+            }
             Kind::Capacitor {
                 state, capacitance, ..
             } if earlier[*state] > 0.0 => {
@@ -241,14 +249,12 @@ pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State
             _ => {}
         }
     }
-    if new.protect {
-        for heating in &new.heatings {
-            fresh.z[heating.state] = 0.0;
-        }
+    for heating in new.heatings.iter().filter(|heating| heating.protected) {
+        fresh.z[heating.state] = 0.0;
     }
     // New parts begin with a new wave now, not at the start of the lab.
     let averaging = Rc::make_mut(&mut fresh.averaging);
-    if same_averages {
+    if same_averages && [old.averages.len(), new.averages.len()] == [same_meters; 2] {
         averaging.clone_from(&state.averaging);
     } else {
         averaging.origin = now;
@@ -256,6 +262,22 @@ pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State
             fresh.z[*z] = 0.0;
         }
     }
+    added
+}
+
+/// Frequency and phase of all supplies that have a period.
+fn rhythms(net: &Network) -> Vec<(&str, u64, u64)> {
+    let mut found = Vec::new();
+    for part in &net.parts {
+        for wave in &net.waves[part.owns.from.waves..part.owns.to.waves] {
+            if wave.supply {
+                let (frequency, phase) = (wave.frequency.to_bits(), wave.phase.to_bits());
+                found.push((part.id.as_str(), frequency, phase));
+            }
+        }
+    }
+    found.sort_unstable();
+    found
 }
 
 /// Phase and next break of a supply after an edit. A new frequency starts from

@@ -1,0 +1,209 @@
+{
+  "about": "Changes at time 0 make a new start: initial values count, and an input that becomes high is no edge. Later the same initial values have no effect.",
+  "topic": "changes while running",
+  "origin": {
+    "kind": "exact",
+    "how": "Three exponentials: 7 V with 10.34 ms, -0.25 A with 12.5 ms, and 5 V with 6.8 ms. Of the two voltages given at time 0 only the last one counts. The input is high from the start, so the counter waits for the next rise."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 2.2e-5,
+          "initialVoltage": 2
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 470
+        }
+      },
+      {
+        "id": "l1",
+        "type": "circuit.inductor",
+        "props": {
+          "inductance": 0.6,
+          "resistance": 15,
+          "initialCurrent": 0.1
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 33
+        }
+      },
+      {
+        "id": "i1",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "ct1",
+        "type": "circuit.binaryCounter"
+      },
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 3,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch"
+      },
+      {
+        "id": "c2",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 1e-5
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 680
+        }
+      }
+    ],
+    "connections": [
+      ["c1.a", "r1.a"],
+      ["c1.b", "r1.b"],
+      ["l1.a", "r2.a"],
+      ["l1.b", "r2.b"],
+      ["i1.out", "ct1.clock"],
+      ["s1.plus", "sw1.a"],
+      ["sw1.b", "r3.a"],
+      ["r3.b", "c2.a"],
+      ["c2.b", "s1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 0,
+      "part": "c1",
+      "prop": "initialVoltage",
+      "value": 50
+    },
+    {
+      "at": 0,
+      "part": "c1",
+      "prop": "initialVoltage",
+      "value": 7
+    },
+    {
+      "at": 0,
+      "part": "l1",
+      "prop": "initialCurrent",
+      "value": -0.25
+    },
+    {
+      "at": 0,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 0,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 5
+    },
+    {
+      "at": 0,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 12000000,
+      "part": "c1",
+      "prop": "initialVoltage",
+      "value": -4
+    },
+    {
+      "at": 12000000,
+      "part": "l1",
+      "prop": "initialCurrent",
+      "value": 1
+    },
+    {
+      "at": 12000000,
+      "part": "c2",
+      "prop": "initialVoltage",
+      "value": 3
+    },
+    {
+      "at": 18000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 21000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "c1.voltage",
+      "kind": "changing",
+      "times": [
+        10000, 1000000, 3000000, 6000000, 9000000, 11900000, 12100000, 14000000, 17000000, 20000000,
+        25000000
+      ],
+      "values": [
+        6.993233447, 6.354723218, 5.237135835, 3.918227394, 2.93146987, 2.214529007, 2.172106389,
+        1.807500525, 1.352303681, 1.011742581, 0.6238253598
+      ],
+      "peak": 7
+    },
+    {
+      "quantity": "l1.current",
+      "kind": "changing",
+      "times": [
+        10000, 1000000, 3000000, 6000000, 9000000, 11900000, 12100000, 14000000, 17000000, 20000000,
+        25000000
+      ],
+      "values": [
+        -0.24980008, -0.2307790866, -0.1966569653, -0.154695848, -0.121688064, -0.09649207859,
+        -0.09496049071, -0.08156994866, -0.06416519424, -0.0504741295, -0.03383382081
+      ],
+      "peak": 0.25
+    },
+    {
+      "quantity": "c2.voltage",
+      "kind": "changing",
+      "times": [
+        10000, 1000000, 3000000, 6000000, 9000000, 11900000, 12100000, 14000000, 17000000, 20000000,
+        25000000
+      ],
+      "values": [
+        0.007347526454, 0.683783082, 1.78360203, 2.930956819, 3.669026743, 4.131128047, 4.156310915,
+        4.361978048, 4.589573498, 4.735981006, 4.873438544
+      ],
+      "peak": 5
+    },
+    {
+      "quantity": "ct1.count",
+      "kind": "logic",
+      "times": [
+        10000, 1000000, 3000000, 6000000, 9000000, 11900000, 12100000, 14000000, 17000000, 20000000,
+        25000000
+      ],
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+    }
+  ]
+}

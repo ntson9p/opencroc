@@ -58,7 +58,9 @@ pub struct Explanation {
 
 pub trait Engine {
     /// Replaces the scene while running. Parts that still exist keep their
-    /// state. Applying an unchanged scene changes nothing.
+    /// state. Applying an unchanged scene changes nothing. Edits at the same
+    /// moment act together: only the last scene counts. If it cannot be applied,
+    /// the engine stays as it was.
     fn apply(&mut self, scene: &SceneInput) -> Result<(), EngineError>;
 
     /// Moves simulated time forward. See the promises above.

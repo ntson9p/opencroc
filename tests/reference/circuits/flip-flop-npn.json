@@ -1,0 +1,217 @@
+{
+  "about": "Two equal NPN transistors hold each other on or off. Two push buttons set and reset them. At the start, and after both buttons are let go at once, the last one in the file goes off.",
+  "topic": "flip-flop",
+  "origin": {
+    "kind": "numeric",
+    "how": "Four node equations with the Ebers-Moll model, solved with Newton's method. A button holds a base at 0 V, so its transistor goes off and the other one on, and this state stays. Without a button, a balance with both half on also solves the equations, but one of its roots grows. At the start and when both buttons are let go at once, the two are equal, so q2 goes off, the last one in the file. Repeated with ngspice, with 50 pF and 60 pF at the bases."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 5.5
+        }
+      },
+      {
+        "id": "rc1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 560
+        }
+      },
+      {
+        "id": "rb1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 12000
+        }
+      },
+      {
+        "id": "pm1",
+        "type": "circuit.pushToMake"
+      },
+      {
+        "id": "q1",
+        "type": "circuit.npn",
+        "props": {
+          "gain": 120
+        }
+      },
+      {
+        "id": "rc2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 560
+        }
+      },
+      {
+        "id": "rb2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 12000
+        }
+      },
+      {
+        "id": "pm2",
+        "type": "circuit.pushToMake"
+      },
+      {
+        "id": "q2",
+        "type": "circuit.npn",
+        "props": {
+          "gain": 120
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "rc1.a"],
+      ["s1.plus", "rc2.a"],
+      ["rc1.b", "q1.collector"],
+      ["rc1.b", "rb2.a"],
+      ["rc2.b", "q2.collector"],
+      ["rc2.b", "rb1.a"],
+      ["rb1.b", "q1.base"],
+      ["rb1.b", "pm1.a"],
+      ["rb2.b", "q2.base"],
+      ["rb2.b", "pm2.a"],
+      ["q1.emitter", "q2.emitter"],
+      ["q1.emitter", "pm1.b"],
+      ["q1.emitter", "pm2.b"],
+      ["q1.emitter", "s1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "pm2",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 20000000,
+      "part": "pm2",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 30000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 40000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 50000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 50000000,
+      "part": "pm2",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 60000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 60000000,
+      "part": "pm2",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 70000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 80000000,
+      "part": "pm2",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 90000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 100000000,
+      "part": "pm2",
+      "prop": "pressed",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "q1.voltage",
+      "kind": "steady",
+      "times": [
+        5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000, 75000000, 85000000,
+        95000000, 105000000
+      ],
+      "values": [
+        0.0917197419, 0.09169530317, 0.0917197419, 5.286573091, 5.286573932, 5.254768722,
+        0.0917197419, 5.286573091, 5.254768722, 0.09169530317, 0.0917197419
+      ]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 65000000, 95000000, 105000000],
+      "values": [
+        0.009657464061, 0.009649866426, 0.009657464061, 0.009657464061, 0.009649866426,
+        0.009657464061
+      ]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [35000000, 45000000, 55000000, 75000000, 85000000],
+      "values": [0, 0, 0, 0, 0],
+      "scale": 0.0098
+    },
+    {
+      "quantity": "q2.voltage",
+      "kind": "steady",
+      "times": [
+        5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000, 75000000, 85000000,
+        95000000, 105000000
+      ],
+      "values": [
+        5.286573932, 5.286573091, 5.286573932, 0.09169530317, 0.0917197419, 5.254768722,
+        5.286573932, 0.09169530317, 5.254768722, 5.286573091, 5.286573932
+      ]
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [35000000, 45000000, 75000000],
+      "values": [0.009649866426, 0.009657464061, 0.009649866426]
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 55000000, 65000000, 85000000, 95000000, 105000000],
+      "values": [0, 0, 0, 0, 0, 0, 0, 0],
+      "scale": 0.0098
+    }
+  ]
+}

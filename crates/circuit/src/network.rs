@@ -4,6 +4,7 @@
 use crate::physics::{motor_load, Filament};
 use lab_engine::Grade;
 use lab_num::sin;
+use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::TAU;
 
 /// Index of 0 V in every list of unknowns.
@@ -21,6 +22,45 @@ pub const LARGEST_LEAK: f64 = 1e-9;
 /// Conductance that holds a separate piece of circuit at 0 V. No current flows
 /// through it, except what leaks away from other nodes.
 const PIN: f64 = 1.0;
+/// Less than this conductance, such as that of a voltmeter, only just joins two
+/// pieces of circuit.
+const FEEBLE: f64 = 1e-6;
+/// The leakage of a piece that only hangs on such parts is smaller by this
+/// factor. Otherwise it would cause a noticeable voltage across them.
+const HANGING: f64 = 1e-6;
+
+/// How separate pieces of circuit are held. Depends on the contacts.
+pub struct Ties {
+    /// Part of the usual leakage at each node, and further conductance to 0 V.
+    nodes: Vec<(f64, f64)>,
+    /// Resistors through which no current can flow, because nothing leads back.
+    /// Their conductance does not matter, but a large one is easy to solve.
+    idle: Vec<usize>,
+}
+
+impl Ties {
+    pub fn none(net: &Network) -> Self {
+        Self {
+            nodes: vec![(1.0, 0.0); net.is_node.len()],
+            idle: Vec::new(),
+        }
+    }
+
+    pub fn to_zero(&self, node: usize, leak: f64) -> f64 {
+        let (share, more) = self.nodes[node];
+        // What a difficult solution needs in addition is needed everywhere.
+        LEAK * share + (leak - LEAK) + more
+    }
+
+    /// Conductance of the resistor with this number.
+    pub fn resistor(&self, index: usize, conductance: f64) -> f64 {
+        if self.idle.contains(&index) {
+            PIN
+        } else {
+            conductance
+        }
+    }
+}
 
 /// A connection point of a part.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -184,8 +224,9 @@ pub enum Target {
 /// `at` in `Element` lists the nodes in the order given here.
 #[derive(Clone, Debug)]
 pub enum Kind {
-    /// `joins` is false for voltmeters: they do not make one circuit of two.
-    Resistor { conductance: f64, joins: bool },
+    Resistor {
+        conductance: f64,
+    },
     /// plus, minus. `current` flows out of plus.
     Source {
         current: usize,
@@ -200,7 +241,10 @@ pub enum Kind {
         mode: usize,
     },
     /// Several ground symbols at one node share the current equally.
-    Ground { current: usize, first: usize },
+    Ground {
+        current: usize,
+        first: usize,
+    },
     Capacitor {
         current: usize,
         state: usize,
@@ -230,7 +274,11 @@ pub enum Kind {
         memory: usize,
     },
     /// Collector, base, emitter. `sign` is −1 for PNP.
-    Bipolar { sign: f64, gain: f64, memory: usize },
+    Bipolar {
+        sign: f64,
+        gain: f64,
+        memory: usize,
+    },
     /// Drain, gate, source. `sign` is −1 for P-channel.
     Mosfet {
         sign: f64,
@@ -239,7 +287,9 @@ pub enum Kind {
         memory: usize,
     },
     /// From the first point through the element to the second.
-    FixedCurrent { amps: f64 },
+    FixedCurrent {
+        amps: f64,
+    },
     /// plus, minus.
     CurrentSource {
         current: usize,
@@ -387,6 +437,9 @@ pub struct Observer {
     pub state: usize,
     pub rate: Reading,
     pub decay: f64,
+    /// Whether charge that moves at once counts. It has an energy, but the square
+    /// of its current has no limit.
+    pub counts_impulses: bool,
 }
 
 /// How a part heats up when it is overloaded: `dz/dt = decay × (load − z)`. It
@@ -498,8 +551,8 @@ pub struct Part {
     pub supply: Option<Reference>,
     /// Largest voltage and the resistance of a supply.
     pub strength: Option<(f64, f64)>,
-    /// Points whose potential is compared with 0 V.
-    pub measured_from_zero: Vec<usize>,
+    /// Pairs of points whose voltage is measured without a current.
+    pub senses: Vec<[usize; 2]>,
     /// State that rises to 1 when the part is about to break.
     pub overheating: Option<usize>,
     /// First and last + 1 of everything this part owns.
@@ -573,7 +626,6 @@ pub struct Network {
     pub initial_currents: Vec<(usize, f64)>,
     pub initial_modes: Vec<u32>,
     pub effects: Vec<Effect>,
-    pub protect: bool,
     /// Modes that follow a property when a lab is edited.
     pub follows: Vec<usize>,
     /// Contact and "tripped" flag of each circuit breaker.
@@ -582,7 +634,7 @@ pub struct Network {
 
 impl Network {
     /// `nodes` is the number of nodes that the user can see.
-    pub fn new(nodes: usize, protect: bool) -> Self {
+    pub fn new(nodes: usize) -> Self {
         let mut is_node = vec![true; nodes + 1];
         is_node[ZERO] = false;
         Self {
@@ -607,7 +659,6 @@ impl Network {
             initial_currents: Vec::new(),
             initial_modes: vec![1],
             effects: vec![Effect::None],
-            protect,
             follows: Vec::new(),
             breakers: Vec::new(),
         }
@@ -651,6 +702,18 @@ impl Network {
             }
         }
         list
+    }
+
+    /// States that belong to the same magnetic field: one of each coil and two of
+    /// each transformer.
+    pub fn fields(&self) -> Vec<Vec<usize>> {
+        let states = self.elements.iter().map(|element| match &element.kind {
+            Kind::Coil { state, .. } => vec![*state],
+            Kind::Motor { states, .. } => vec![states[0]],
+            Kind::Windings { states, .. } => states.to_vec(),
+            _ => Vec::new(),
+        });
+        states.filter(|states| !states.is_empty()).collect()
     }
 
     /// Length of the averaging period in nanoseconds: one period of the slowest
@@ -719,68 +782,95 @@ impl Groups {
 }
 
 impl Network {
-    /// Nodes that can exchange current. `without` leaves out one part.
-    pub fn groups(&self, digital: &Digital, without: Option<usize>) -> Groups {
+    /// Pairs of nodes between which an element lets a current flow.
+    pub fn ways(&self, element: &Element, digital: &Digital) -> Vec<(usize, usize)> {
+        let [a, b, c, d] = element.at;
+        if digital.broken[element.part] > 0 {
+            return Vec::new();
+        }
+        match &element.kind {
+            Kind::Contact { mode, .. } if digital.modes[*mode] == 0 => vec![],
+            Kind::Resistor { .. }
+            | Kind::Source { .. }
+            | Kind::Contact { .. }
+            | Kind::Ground { .. }
+            | Kind::Capacitor { .. }
+            | Kind::Coil { .. }
+            | Kind::Junction { .. }
+            | Kind::FixedCurrent { .. }
+            | Kind::CurrentSource { .. }
+            | Kind::Lamp { .. }
+            | Kind::Motor { .. } => vec![(a, b)],
+            Kind::Windings { .. } => vec![(a, b), (c, d)],
+            Kind::Bipolar { .. } | Kind::Regulator { .. } => vec![(a, b), (b, c)],
+            Kind::Mosfet { .. } => vec![(a, c)],
+            Kind::IdealAmplifier { .. } | Kind::Amplifier { .. } => vec![(c, ZERO)],
+            Kind::Drive { target, .. } => match target {
+                Target::Fixed { .. } => vec![(a, ZERO)],
+                Target::Wired => vec![(a, b), (a, c)],
+            },
+        }
+    }
+
+    /// Whether an element hardly conducts at all.
+    pub fn is_feeble(element: &Element) -> bool {
+        matches!(element.kind, Kind::Resistor { conductance } if conductance < FEEBLE)
+    }
+
+    /// Nodes that can exchange current through the elements that are `asked` for.
+    pub fn groups(&self, digital: &Digital, asked: impl Fn(&Element) -> bool) -> Groups {
         let mut groups = Groups::new(self.is_node.len());
-        for element in &self.elements {
-            if digital.broken[element.part] > 0 || Some(element.part) == without {
-                continue;
-            }
-            let [a, b, c, d] = element.at;
-            let joined: &[(usize, usize)] = match &element.kind {
-                Kind::Resistor { joins: false, .. } => &[],
-                Kind::Contact { mode, .. } if digital.modes[*mode] == 0 => &[],
-                Kind::Resistor { .. }
-                | Kind::Source { .. }
-                | Kind::Contact { .. }
-                | Kind::Ground { .. }
-                | Kind::Capacitor { .. }
-                | Kind::Coil { .. }
-                | Kind::Junction { .. }
-                | Kind::FixedCurrent { .. }
-                | Kind::CurrentSource { .. }
-                | Kind::Lamp { .. }
-                | Kind::Motor { .. } => &[(a, b)],
-                Kind::Windings { .. } => &[(a, b), (c, d)],
-                Kind::Bipolar { .. } | Kind::Regulator { .. } => &[(a, b), (b, c)],
-                Kind::Mosfet { .. } => &[(a, c)],
-                Kind::IdealAmplifier { .. } | Kind::Amplifier { .. } => &[(c, ZERO)],
-                Kind::Drive { target, .. } => match target {
-                    Target::Fixed { .. } => &[(a, ZERO)],
-                    Target::Wired => &[(a, b), (a, c)],
-                },
-            };
-            for (one, other) in joined {
-                groups.join(*one, *other);
+        for element in self.elements.iter().filter(|element| asked(element)) {
+            for (one, other) in self.ways(element, digital) {
+                groups.join(one, other);
             }
         }
         groups
     }
 
-    /// Nodes that hold a separate piece of circuit at 0 V: the minus point of
+    /// Holds one node of each separate piece of circuit at 0 V: the minus point of
     /// its first supply, otherwise its first point.
-    pub fn pins(&self, digital: &Digital) -> Vec<f64> {
-        let mut groups = self.groups(digital, None);
-        let mut fixed = vec![false; self.is_node.len()];
-        fixed[ZERO] = true;
-        let mut pins = vec![0.0; self.is_node.len()];
-        for part in &self.parts {
-            if let Some(Reference::Floating { minus, .. }) = part.supply {
-                let group = groups.find(minus);
-                if !std::mem::replace(&mut fixed[group], true) {
-                    pins[minus] = PIN;
-                }
-            }
+    pub fn ties(&self, digital: &Digital) -> Ties {
+        let mut groups = self.groups(digital, |_| true);
+        let mut firm = self.groups(digital, |element| !Self::is_feeble(element));
+        let feeble = (0..self.elements.len()).filter(|k| Self::is_feeble(&self.elements[*k]));
+        let feeble: Vec<usize> = feeble.collect();
+        // Without an idle resistor, its ends belong to different pieces.
+        let is_idle = |k: &usize| {
+            let mut others = self.groups(digital, |element| {
+                !std::ptr::eq(element, &raw const self.elements[*k])
+            });
+            let [a, b, ..] = self.elements[*k].at;
+            others.find(a) != others.find(b)
+        };
+        let idle: Vec<usize> = feeble.into_iter().filter(is_idle).collect();
+        for k in &idle {
+            let [a, b, ..] = self.elements[*k].at;
+            firm.join(a, b);
         }
-        for (node, pin) in pins.iter_mut().enumerate() {
-            if self.is_node[node] {
-                let group = groups.find(node);
-                if !std::mem::replace(&mut fixed[group], true) {
-                    *pin = PIN;
-                }
-            }
+        // The node of each piece that defines its zero.
+        let mut zeros: Vec<Option<usize>> = vec![None; self.is_node.len()];
+        zeros[groups.find(ZERO)] = Some(ZERO);
+        let supplies = self.parts.iter().filter_map(|part| match part.supply {
+            Some(Reference::Floating { minus, .. }) => Some(minus),
+            _ => None,
+        });
+        let nodes = (0..self.is_node.len()).filter(|node| self.is_node[*node]);
+        for node in supplies.chain(nodes) {
+            zeros[groups.find(node)].get_or_insert(node);
         }
-        pins
+        let nodes = zeros.iter().enumerate().map(|(node, _)| {
+            let zero = zeros[groups.find(node)].unwrap_or(node);
+            let hangs = firm.find(node) != firm.find(zero);
+            (
+                if hangs { HANGING } else { 1.0 },
+                if node == zero { PIN } else { 0.0 },
+            )
+        });
+        Ties {
+            nodes: nodes.collect(),
+            idle,
+        }
     }
 
     /// Finds a loop of supplies, meters and grounds without any resistance.
@@ -848,6 +938,21 @@ impl Network {
     pub fn load(&self, part: usize, view: &View) -> f64 {
         let ratings = self.parts[part].ratings.iter();
         ratings.fold(0.0, |most, rating| most.max((rating.load)(view)))
+    }
+
+    /// Transistors with the same input, and those with the same output. They act
+    /// together, such as both MOSFETs of an inverter.
+    pub fn amplifiers(&self) -> BTreeSet<Vec<usize>> {
+        let mut groups: BTreeMap<(bool, usize), Vec<usize>> = BTreeMap::new();
+        for (k, element) in self.elements.iter().enumerate() {
+            if let Kind::Bipolar { .. } | Kind::Mosfet { .. } = element.kind {
+                let [output, input, ..] = element.at;
+                for side in [(false, input), (true, output)] {
+                    groups.entry(side).or_default().push(k);
+                }
+            }
+        }
+        groups.into_values().collect()
     }
 
     /// Lamps, whose temperature is part of every solution.

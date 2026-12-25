@@ -193,7 +193,8 @@ describe("files from strangers", () => {
     const packed = deflateSync(new Uint8Array(10_000));
     expect(inflate(packed, 10_000)).toHaveLength(10_000);
     expectError("file.tooLarge", () => inflate(packed, 9_999));
-  });
+    // Two seconds alone, more if other tests need the processor.
+  }, 30_000);
 
   test("only real images with safe names are accepted", () => {
     const json = strToU8(formatLab(sample));

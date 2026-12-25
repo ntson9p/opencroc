@@ -1,0 +1,297 @@
+{
+  "about": "Two memory cells, each of two CMOS inverters in a ring. Both start in an exact balance and must leave it. Buttons then write into one cell without changing the other.",
+  "topic": "flip-flop",
+  "origin": {
+    "kind": "exact",
+    "how": "In the balance all MOSFETs of a cell would conduct 9.883 mA at 2.1941 V. Saturated MOSFETs without channel-length modulation have an endless loop gain, so nothing can rest there. All currents in a cell are equal, so the last MOSFET in the file goes off: p4 in the second cell and p2 in the first one. The nodes with these MOSFETs become low and the other ones 5 V. From then on, a button pulls its node to 0 V, which lifts the other node of this cell to 5 V. No current flows at rest. Repeated with ngspice, with 20 pF and 24 pF at the nodes."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "n1",
+        "type": "circuit.nmos",
+        "props": {
+          "threshold": 1.2,
+          "transconductance": 0.02
+        }
+      },
+      {
+        "id": "p1",
+        "type": "circuit.pmos",
+        "props": {
+          "threshold": 1.4,
+          "transconductance": 0.01
+        }
+      },
+      {
+        "id": "pm1",
+        "type": "circuit.pushToMake"
+      },
+      {
+        "id": "n2",
+        "type": "circuit.nmos",
+        "props": {
+          "threshold": 1.2,
+          "transconductance": 0.02
+        }
+      },
+      {
+        "id": "p2",
+        "type": "circuit.pmos",
+        "props": {
+          "threshold": 1.4,
+          "transconductance": 0.01
+        }
+      },
+      {
+        "id": "pm2",
+        "type": "circuit.pushToMake"
+      },
+      {
+        "id": "n3",
+        "type": "circuit.nmos",
+        "props": {
+          "threshold": 1.2,
+          "transconductance": 0.02
+        }
+      },
+      {
+        "id": "p3",
+        "type": "circuit.pmos",
+        "props": {
+          "threshold": 1.4,
+          "transconductance": 0.01
+        }
+      },
+      {
+        "id": "pm3",
+        "type": "circuit.pushToMake"
+      },
+      {
+        "id": "n4",
+        "type": "circuit.nmos",
+        "props": {
+          "threshold": 1.2,
+          "transconductance": 0.02
+        }
+      },
+      {
+        "id": "p4",
+        "type": "circuit.pmos",
+        "props": {
+          "threshold": 1.4,
+          "transconductance": 0.01
+        }
+      },
+      {
+        "id": "pm4",
+        "type": "circuit.pushToMake"
+      }
+    ],
+    "connections": [
+      ["s1.minus", "n1.source"],
+      ["s1.minus", "pm1.b"],
+      ["s1.minus", "n2.source"],
+      ["s1.minus", "pm2.b"],
+      ["s1.minus", "n3.source"],
+      ["s1.minus", "pm3.b"],
+      ["s1.minus", "n4.source"],
+      ["s1.minus", "pm4.b"],
+      ["s1.plus", "p1.source"],
+      ["s1.plus", "p2.source"],
+      ["s1.plus", "p3.source"],
+      ["s1.plus", "p4.source"],
+      ["n1.drain", "p1.drain"],
+      ["n1.drain", "n2.gate"],
+      ["n1.drain", "p2.gate"],
+      ["n1.drain", "pm1.a"],
+      ["n2.drain", "p2.drain"],
+      ["n2.drain", "n1.gate"],
+      ["n2.drain", "p1.gate"],
+      ["n2.drain", "pm2.a"],
+      ["n3.drain", "p3.drain"],
+      ["n3.drain", "n4.gate"],
+      ["n3.drain", "p4.gate"],
+      ["n3.drain", "pm3.a"],
+      ["n4.drain", "p4.drain"],
+      ["n4.drain", "n3.gate"],
+      ["n4.drain", "p3.gate"],
+      ["n4.drain", "pm4.a"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 20000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 30000000,
+      "part": "pm3",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 40000000,
+      "part": "pm3",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 50000000,
+      "part": "pm2",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 60000000,
+      "part": "pm2",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 70000000,
+      "part": "pm4",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 80000000,
+      "part": "pm4",
+      "prop": "pressed",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "n1.voltage",
+      "kind": "steady",
+      "times": [5000000, 55000000, 65000000, 75000000, 85000000],
+      "values": [5, 5, 5, 5, 5]
+    },
+    {
+      "quantity": "n1.voltage",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000, 45000000],
+      "values": [0, 0, 0, 0],
+      "scale": 5
+    },
+    {
+      "quantity": "p1.voltage",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000, 45000000],
+      "values": [5, 5, 5, 5]
+    },
+    {
+      "quantity": "p1.voltage",
+      "kind": "steady",
+      "times": [5000000, 55000000, 65000000, 75000000, 85000000],
+      "values": [0, 0, 0, 0, 0],
+      "scale": 5
+    },
+    {
+      "quantity": "n2.voltage",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000, 45000000],
+      "values": [5, 5, 5, 5]
+    },
+    {
+      "quantity": "n2.voltage",
+      "kind": "steady",
+      "times": [5000000, 55000000, 65000000, 75000000, 85000000],
+      "values": [0, 0, 0, 0, 0],
+      "scale": 5
+    },
+    {
+      "quantity": "p2.voltage",
+      "kind": "steady",
+      "times": [5000000, 55000000, 65000000, 75000000, 85000000],
+      "values": [5, 5, 5, 5, 5]
+    },
+    {
+      "quantity": "p2.voltage",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000, 45000000],
+      "values": [0, 0, 0, 0],
+      "scale": 5
+    },
+    {
+      "quantity": "n3.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 75000000, 85000000],
+      "values": [5, 5, 5, 5, 5]
+    },
+    {
+      "quantity": "n3.voltage",
+      "kind": "steady",
+      "times": [35000000, 45000000, 55000000, 65000000],
+      "values": [0, 0, 0, 0],
+      "scale": 5
+    },
+    {
+      "quantity": "p3.voltage",
+      "kind": "steady",
+      "times": [35000000, 45000000, 55000000, 65000000],
+      "values": [5, 5, 5, 5]
+    },
+    {
+      "quantity": "p3.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 75000000, 85000000],
+      "values": [0, 0, 0, 0, 0],
+      "scale": 5
+    },
+    {
+      "quantity": "n4.voltage",
+      "kind": "steady",
+      "times": [35000000, 45000000, 55000000, 65000000],
+      "values": [5, 5, 5, 5]
+    },
+    {
+      "quantity": "n4.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 75000000, 85000000],
+      "values": [0, 0, 0, 0, 0],
+      "scale": 5
+    },
+    {
+      "quantity": "p4.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 75000000, 85000000],
+      "values": [5, 5, 5, 5, 5]
+    },
+    {
+      "quantity": "p4.voltage",
+      "kind": "steady",
+      "times": [35000000, 45000000, 55000000, 65000000],
+      "values": [0, 0, 0, 0],
+      "scale": 5
+    },
+    {
+      "quantity": "s1.current",
+      "kind": "steady",
+      "times": [
+        5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000, 75000000, 85000000
+      ],
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "scale": 0.015
+    }
+  ]
+}

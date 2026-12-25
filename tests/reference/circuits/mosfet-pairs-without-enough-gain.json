@@ -1,0 +1,239 @@
+{
+  "about": "Two pairs of N-channel MOSFETs in a balance. With small resistors the loop gain is below 1 and they rest half on. With larger ones, one of each pair must go off: the one with less current just before, or the last one in the file if both are equal.",
+  "topic": "flip-flop",
+  "origin": {
+    "kind": "numeric",
+    "how": "Roots of (5 V - V) / R = I for both MOSFETs of a pair, with the square law. The loop gains are 0.665 and 0.173 with the small resistors, where the balance is the only solution, 6.01 and 7.22 with the larger ones, and 7.63 and 7.43 at the end. Then q2 goes off, because it is equal to q1 and the last one in the file, and q3, because it had less current than q4 just before: 14.25 mA and 18.88 mA. The other one of each pair is then in its resistive region with 5 V at its gate. Repeated with ngspice, with 20 pF at each drain and 24 pF at that of q2."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 5,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 82
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.nmos",
+        "props": {
+          "threshold": 1.5,
+          "transconductance": 0.004
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 82
+        }
+      },
+      {
+        "id": "q2",
+        "type": "circuit.nmos",
+        "props": {
+          "threshold": 1.5,
+          "transconductance": 0.004
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 30
+        }
+      },
+      {
+        "id": "q3",
+        "type": "circuit.nmos",
+        "props": {
+          "threshold": 1.5,
+          "transconductance": 0.004
+        }
+      },
+      {
+        "id": "r4",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 44
+        }
+      },
+      {
+        "id": "q4",
+        "type": "circuit.nmos",
+        "props": {
+          "threshold": 1.5,
+          "transconductance": 0.004
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "r1.a"],
+      ["r1.b", "q1.drain"],
+      ["r1.b", "q2.gate"],
+      ["q1.source", "s1.minus"],
+      ["s1.plus", "r2.a"],
+      ["r2.b", "q2.drain"],
+      ["r2.b", "q1.gate"],
+      ["q2.source", "s1.minus"],
+      ["s1.plus", "r3.a"],
+      ["r3.b", "q3.drain"],
+      ["r3.b", "q4.gate"],
+      ["q3.source", "s1.minus"],
+      ["s1.plus", "r4.a"],
+      ["r4.b", "q4.drain"],
+      ["r4.b", "q3.gate"],
+      ["q4.source", "s1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 390
+    },
+    {
+      "at": 10000000,
+      "part": "r2",
+      "prop": "resistance",
+      "value": 390
+    },
+    {
+      "at": 10000000,
+      "part": "r3",
+      "prop": "resistance",
+      "value": 450
+    },
+    {
+      "at": 10000000,
+      "part": "r4",
+      "prop": "resistance",
+      "value": 450
+    },
+    {
+      "at": 20000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 82
+    },
+    {
+      "at": 20000000,
+      "part": "r2",
+      "prop": "resistance",
+      "value": 82
+    },
+    {
+      "at": 20000000,
+      "part": "r3",
+      "prop": "resistance",
+      "value": 30
+    },
+    {
+      "at": 20000000,
+      "part": "r4",
+      "prop": "resistance",
+      "value": 44
+    },
+    {
+      "at": 30000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 470
+    },
+    {
+      "at": 30000000,
+      "part": "r2",
+      "prop": "resistance",
+      "value": 470
+    },
+    {
+      "at": 30000000,
+      "part": "r3",
+      "prop": "resistance",
+      "value": 520
+    },
+    {
+      "at": 30000000,
+      "part": "r4",
+      "prop": "resistance",
+      "value": 410
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "q1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [3.986246692, 0.8641617517, 3.986246692, 0.7247728082]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [0.01236284522, 0.01060471346, 0.01236284522, 0.009096228068]
+    },
+    {
+      "quantity": "q2.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [3.986246692, 5, 3.986246692, 5]
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [5000000, 25000000],
+      "values": [0.01236284522, 0.01236284522]
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [15000000, 35000000],
+      "values": [0, 0],
+      "scale": 0.02
+    },
+    {
+      "quantity": "q3.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [4.572504693, 5, 4.572504693, 5]
+    },
+    {
+      "quantity": "q3.current",
+      "kind": "steady",
+      "times": [5000000, 25000000],
+      "values": [0.01424984357, 0.01424984357]
+    },
+    {
+      "quantity": "q3.current",
+      "kind": "steady",
+      "times": [15000000, 35000000],
+      "values": [0, 0],
+      "scale": 0.02
+    },
+    {
+      "quantity": "q4.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [4.169254912, 0.7552562799, 4.169254912, 0.8245568333]
+    },
+    {
+      "quantity": "q4.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [0.01888057017, 0.009432763822, 0.01888057017, 0.01018400772]
+    }
+  ]
+}

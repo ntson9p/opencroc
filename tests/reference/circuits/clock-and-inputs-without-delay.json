@@ -1,0 +1,156 @@
+{
+  "about": "A clock and an input change at once, a gate 10 ns after its cause. Flip-flops show which of two changes came first, although only 5 ns lie between them.",
+  "topic": "logic delays",
+  "origin": {
+    "kind": "logic",
+    "how": "The clock changes every 2 us, not1 10 ns and not2 20 ns later. ff1: the data input is high from 5 ns before to 5 ns after a rising edge, so a 1 is stored until the next edge. ff2: it is high from 5 ns after one edge to 5 ns before the next, so nothing is stored. ff3 and ff4 take the clock as data, 5 ns before and 5 ns after it falls. If the clock or the inputs came 10 ns late, one of these results would be different."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "ck1",
+        "type": "circuit.clock",
+        "props": {
+          "frequency": 250000
+        }
+      },
+      {
+        "id": "i1",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "ff1",
+        "type": "circuit.dFlipFlop"
+      },
+      {
+        "id": "i2",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "ff2",
+        "type": "circuit.dFlipFlop"
+      },
+      {
+        "id": "i3",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "ff3",
+        "type": "circuit.dFlipFlop"
+      },
+      {
+        "id": "i4",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "ff4",
+        "type": "circuit.dFlipFlop"
+      },
+      {
+        "id": "not1",
+        "type": "circuit.not"
+      },
+      {
+        "id": "not2",
+        "type": "circuit.not"
+      }
+    ],
+    "connections": [
+      ["ck1.out", "not1.in1"],
+      ["ck1.out", "ff1.clock"],
+      ["ck1.out", "ff2.clock"],
+      ["ck1.out", "ff3.data"],
+      ["ck1.out", "ff4.data"],
+      ["not1.out", "not2.in1"],
+      ["i1.out", "ff1.data"],
+      ["i2.out", "ff2.data"],
+      ["i3.out", "ff3.clock"],
+      ["i4.out", "ff4.clock"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 7995,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 8005,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 17995,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 18005,
+      "part": "i4",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 28005,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 31995,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "ck1.out",
+      "kind": "logic",
+      "times": [1997, 2003, 3997, 4003, 5995, 14003, 23997, 24003],
+      "values": [1, 0, 0, 1, 1, 0, 0, 1]
+    },
+    {
+      "quantity": "not1.out",
+      "kind": "logic",
+      "times": [1997, 2007, 2013, 4007, 4013, 24007, 24013],
+      "values": [0, 0, 1, 1, 0, 1, 0]
+    },
+    {
+      "quantity": "not2.out",
+      "kind": "logic",
+      "times": [1997, 2017, 2023, 4017, 4023, 24017, 24023],
+      "values": [1, 1, 0, 0, 1, 0, 1]
+    },
+    {
+      "quantity": "ff1.q",
+      "kind": "logic",
+      "times": [5000, 10500, 14500],
+      "values": [0, 1, 0]
+    },
+    {
+      "quantity": "ff2.q",
+      "kind": "logic",
+      "times": [5000, 25000, 34500],
+      "values": [0, 0, 0]
+    },
+    {
+      "quantity": "ff3.q",
+      "kind": "logic",
+      "times": [5000, 15500, 20500],
+      "values": [0, 0, 1]
+    },
+    {
+      "quantity": "ff4.q",
+      "kind": "logic",
+      "times": [5000, 15500, 20500],
+      "values": [0, 0, 0]
+    }
+  ]
+}

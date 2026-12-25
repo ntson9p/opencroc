@@ -1,6 +1,6 @@
 //! Everything that changes while a circuit runs, and how it is saved.
 
-use crate::network::{Digital, Means, Network, View, LARGEST_LEAK, LEAK};
+use crate::network::{Digital, Means, Network, Ties, View, LARGEST_LEAK, LEAK};
 use crate::solver::Orders;
 use lab_num::sparse::Order;
 use std::rc::Rc;
@@ -20,6 +20,8 @@ pub struct State {
     pub trend: Vec<f64>,
     /// 1 if `trend` is known, 0 after a sudden change.
     pub smooth: u32,
+    /// The solver's `signs` when the circuit was last found to be stable, or 0.
+    pub signs: u64,
     pub z: Vec<f64>,
     /// Largest recent size of each `z`, to judge errors.
     pub peaks: Vec<f64>,
@@ -29,7 +31,7 @@ pub struct State {
     pub flows: Vec<f64>,
     pub digital: Rc<Digital>,
     /// Follows from `digital`.
-    pub pins: Rc<Vec<f64>>,
+    pub ties: Rc<Ties>,
     /// Kept, because they affect the last digits.
     pub orders: Orders,
     pub averaging: Rc<Averaging>,
@@ -97,6 +99,7 @@ impl State {
         words.whole(&mut self.next_step)?;
         words.small(&mut self.coarse)?;
         words.small(&mut self.smooth)?;
+        words.whole(&mut self.signs)?;
         for list in [&mut self.x, &mut self.trend, &mut self.z, &mut self.peaks] {
             words.numbers(list)?;
         }

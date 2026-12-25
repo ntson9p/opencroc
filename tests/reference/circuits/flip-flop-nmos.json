@@ -1,0 +1,179 @@
+{
+  "about": "Two N-channel MOSFETs with different resistors form a flip-flop. Each time the supply comes on, the one with the larger current in the balance goes off.",
+  "topic": "flip-flop",
+  "origin": {
+    "kind": "numeric",
+    "how": "Off: 9 V at the drain. On: the root of (9 V - V) / R = K (7.2 V x V - V^2/2). In the balance both are saturated, with 4.640 mA in q1 and 1.440 mA in q2. The loop gain K^2 (V_1 - 1.8 V)(V_2 - 1.8 V) R_1 R_2 = 1822 is above 1, so q1 goes off, which has more current. The same happens when the supply returns: before that, both currents were 0. In between, the buttons decide. A button also short-circuits the MOSFET that it switches on. Repeated with ngspice, with 20 pF at each drain."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 9,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1500
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.nmos",
+        "props": {
+          "threshold": 1.8,
+          "transconductance": 0.05
+        }
+      },
+      {
+        "id": "pm1",
+        "type": "circuit.pushToMake"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 4700
+        }
+      },
+      {
+        "id": "q2",
+        "type": "circuit.nmos",
+        "props": {
+          "threshold": 1.8,
+          "transconductance": 0.05
+        }
+      },
+      {
+        "id": "pm2",
+        "type": "circuit.pushToMake"
+      }
+    ],
+    "connections": [
+      ["s1.plus", "r1.a"],
+      ["s1.plus", "r2.a"],
+      ["r1.b", "q1.drain"],
+      ["r1.b", "q2.gate"],
+      ["r1.b", "pm2.a"],
+      ["r2.b", "q2.drain"],
+      ["r2.b", "q1.gate"],
+      ["r2.b", "pm1.a"],
+      ["q1.source", "q2.source"],
+      ["q1.source", "pm1.b"],
+      ["q1.source", "pm2.b"],
+      ["q1.source", "s1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "pm2",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 20000000,
+      "part": "pm2",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 30000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0
+    },
+    {
+      "at": 40000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 9
+    },
+    {
+      "at": 50000000,
+      "part": "pm2",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 60000000,
+      "part": "pm2",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 70000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 80000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "q1.voltage",
+      "kind": "steady",
+      "times": [5000000, 25000000, 45000000, 65000000, 75000000, 85000000],
+      "values": [9, 0.01665508724, 9, 0.01665508724, 9, 9]
+    },
+    {
+      "quantity": "q1.voltage",
+      "kind": "steady",
+      "times": [15000000, 35000000, 55000000],
+      "values": [0, 0, 0],
+      "scale": 9
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [25000000, 65000000],
+      "values": [0.005988896609, 0.005988896609]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 35000000, 45000000, 55000000, 75000000, 85000000],
+      "values": [0, 0, 0, 0, 0, 0, 0],
+      "scale": 0.006
+    },
+    {
+      "quantity": "q2.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 45000000, 55000000, 65000000, 85000000],
+      "values": [0.005317969873, 9, 9, 0.005317969873, 9, 9, 0.005317969873]
+    },
+    {
+      "quantity": "q2.voltage",
+      "kind": "steady",
+      "times": [35000000, 75000000],
+      "values": [0, 0],
+      "scale": 9
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [5000000, 45000000, 85000000],
+      "values": [0.001913762134, 0.001913762134, 0.001913762134]
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000, 55000000, 65000000, 75000000],
+      "values": [0, 0, 0, 0, 0, 0],
+      "scale": 0.001914893617
+    }
+  ]
+}

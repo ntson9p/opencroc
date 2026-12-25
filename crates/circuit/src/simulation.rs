@@ -5,15 +5,17 @@
 //! in `settle`: capacitors keep their voltage and coils their current, and the
 //! rest of the circuit is solved again.
 
-use crate::equations::{amplifies, rates, temperatures, Stage};
+use crate::equations::{rates, temperatures, Stage};
 use crate::method::{CORRECTION, ERROR, GAMMA, GUESSES, STAGES, TIMES, TREND, WEIGHTS};
 use crate::network::{
-    amplifier, Action, Digital, Effect, Element, Kind, Network, StateKind, View, LARGEST_LEAK,
-    LEAK, NEVER,
+    amplifier, Action, Digital, Effect, Element, Kind, Network, Observer, StateKind, View,
+    LARGEST_LEAK, LEAK, NEVER,
 };
-use crate::solver::{Failure, Orders, Solver, REST};
+use crate::solver::{Failure, Orders, Solver, FEW_ROUNDS, REST, ROUNDS};
 use crate::state::{Averaging, Balance, State};
+use crate::tipping::{is_far, moment};
 use lab_num::cbrt;
+use std::collections::BTreeSet;
 use std::rc::Rc;
 
 /// Steps per period of the fastest sine.
@@ -32,6 +34,12 @@ const FINE: f64 = 1e-12;
 const INSTANT: f64 = 1e-10;
 /// So short that nothing at all changes. Too short for impulses.
 const MOMENT: f64 = 1e-13;
+/// If the current of a coil changes only this much, in amperes, and is final after
+/// one of these times, it changes at once.
+const TINY_CURRENT: f64 = 1e-6;
+/// Times in seconds. A current is final if not more than this part of the voltage
+/// of the coil is left. 0.1 ns too early does not matter.
+const SETTLED: [(f64, f64); 4] = [(1e-7, 0.5), (1e-7, 0.5), (1e-7, 0.5), (1e-10, 0.99)];
 /// A sudden jump of a state by this part of its size is an impulse, such as two
 /// charged capacitors that are joined.
 const IMPULSE: f64 = 1e-6;
@@ -46,14 +54,12 @@ const TRAPPED: f64 = 0.01;
 /// What a coil keeps of a trapped current in each round.
 const FADES: f64 = 1e-3;
 /// How often an unstable balance is left at one single moment.
-const MOST_BALANCES: usize = 20;
-/// The output voltage of an op-amp in an unstable balance is disturbed by this.
-const DISTURBANCE: f64 = 1e-3;
-/// Differences between two currents that do not count, in amperes and as a part
-/// of the larger one.
-const EQUAL: (f64, f64) = (1e-9, 1e-6);
+const MOST_BALANCES: usize = 200;
 /// How often something may change at one single moment.
 const MOST_CHANGES: usize = 500;
+/// Stands for the error of a step in which the circuit jumped. The next try is a
+/// quarter as long.
+const SOON: f64 = 46.0;
 /// How many steps in a row may miss the tolerance although they are the
 /// shortest possible.
 const MOST_COARSE: u32 = 1000;
@@ -74,7 +80,7 @@ impl From<Failure> for Trouble {
 
 pub struct Simulation {
     pub net: Network,
-    solver: Solver,
+    pub(super) solver: Solver,
     /// Usually `TOLERANCE`. Tests compare with a finer calculation.
     pub tolerance: f64,
     /// Longest step in nanoseconds.
@@ -86,7 +92,7 @@ pub struct Simulation {
     points: [(Vec<f64>, Vec<f64>); STAGES - 1],
     /// Lamps, and all other elements with something that needs time to change.
     lamps: Vec<usize>,
-    movers: Vec<usize>,
+    pub(super) movers: Vec<usize>,
     /// Elements of parts with an observer.
     watched: Vec<usize>,
     /// States of the movers.
@@ -99,6 +105,15 @@ pub struct Simulation {
     seen: Vec<usize>,
     /// Inductance that belongs to each state, or 0.
     inductances: Vec<f64>,
+    fields: Vec<Vec<usize>>,
+    /// Transistors that act together.
+    pub(super) amplifiers: BTreeSet<Vec<usize>>,
+    /// Whether it has parts that amplify, so that it may tip over.
+    can_tip: bool,
+    /// Whether a solution in the last step was far from what the ones before
+    /// suggest.
+    jumped: bool,
+    guess: Vec<f64>,
     /// Currents in each stage after the first.
     flows: [Vec<f64>; STAGES - 1],
     found: Vec<f64>,
@@ -118,6 +133,15 @@ impl Simulation {
         let is_watched = |element: &Element| {
             let mut observers = net.observers.iter();
             observers.any(|observer| observer.part == element.part)
+        };
+        let amplifies = |element: &Element| {
+            matches!(
+                element.kind,
+                Kind::Bipolar { .. }
+                    | Kind::Mosfet { .. }
+                    | Kind::Amplifier { .. }
+                    | Kind::IdealAmplifier { .. }
+            )
         };
         let watched = (0..net.elements.len())
             .filter(|index| is_watched(&net.elements[*index]))
@@ -141,6 +165,11 @@ impl Simulation {
             judged: vec![(0.0, 1.0); states],
             seen,
             inductances: net.inductances(),
+            fields: net.fields(),
+            amplifiers: net.amplifiers(),
+            can_tip: net.elements.iter().any(amplifies),
+            jumped: false,
+            guess: Vec::new(),
             flows: std::array::from_fn(|_| vec![0.0; net.flows]),
             found: Vec::new(),
             net,
@@ -161,12 +190,13 @@ impl Simulation {
             coarse: 0,
             trend: vec![0.0; x.len()],
             smooth: 0,
+            signs: 0,
             x,
             z: net.initial_states.clone(),
             peaks: vec![0.0; net.states.len()],
             rates: vec![0.0; net.states.len()],
             flows: vec![0.0; net.flows],
-            pins: Rc::new(net.pins(&digital)),
+            ties: Rc::new(net.ties(&digital)),
             digital: Rc::new(digital),
             orders: [None, None],
             averaging: Rc::new(Averaging {
@@ -185,19 +215,26 @@ impl Simulation {
         let mut state = self.blank();
         self.settle_logic(&mut state)?;
         self.plan_all(&mut state);
-        self.settle(&mut state, Effect::Contacts, true)?;
+        // What an input is at the start is not a change.
+        let all = (0..self.net.units.len()).collect();
+        self.begin(&mut state, all)?;
         Ok(state)
     }
 
-    /// Continues after an edit.
-    pub fn resume(&mut self, state: &mut State) -> Result<(), Trouble> {
+    /// Continues after an edit that added these chips.
+    pub fn resume(&mut self, state: &mut State, added: Vec<usize>) -> Result<(), Trouble> {
         self.plan_all(state);
-        self.settle(state, Effect::Contacts, true)
+        self.begin(state, added)
+    }
+
+    fn begin(&mut self, state: &mut State, started: Vec<usize>) -> Result<(), Trouble> {
+        let before = state.x.clone();
+        self.settle_after(state, &before, Effect::Contacts, true, started)
     }
 
     /// Restores what follows from the saved values.
     pub fn complete(&mut self, state: &mut State) -> Result<(), Trouble> {
-        state.pins = Rc::new(self.net.pins(&state.digital));
+        state.ties = Rc::new(self.net.ties(&state.digital));
         self.finish(state)?;
         Ok(())
     }
@@ -208,7 +245,7 @@ impl Simulation {
     fn finish(&mut self, state: &mut State) -> Result<(), Failure> {
         let net = &self.net;
         let digital = &state.digital;
-        let leakage = (state.leak, state.pins.as_slice());
+        let leakage = (state.leak, state.ties.as_ref());
         let flows = &mut state.flows;
         self.solver
             .flows(net, digital, leakage, &state.x, &state.z, flows);
@@ -261,12 +298,25 @@ impl Simulation {
         let mut next = from.clone();
         next.time = from.time + nanos;
         self.slopes[0].clone_from(&from.rates);
+        self.jumped = false;
         for stage in 1..STAGES {
             self.solve_stage(from, &mut next, stage, nanos, false)?;
         }
         let error = self.judge(&mut next, h, false);
         if error > most {
             return Ok((None, error));
+        }
+        if self.jumped && most.is_finite() {
+            return Ok((None, SOON));
+        }
+        if self.can_tip {
+            let signs = self.solver.signs();
+            if signs != from.signs {
+                if self.tips(&next, h * GAMMA, 0.0) {
+                    return Ok((None, f64::INFINITY));
+                }
+                next.signs = signs;
+            }
         }
         self.balance(from, &mut next, nanos)?;
         let error = error.max(self.observe_step(from, &mut next, h));
@@ -292,8 +342,8 @@ impl Simulation {
         for (trend, ((start, middle), end)) in next.trend.iter_mut().zip(points) {
             *trend = (TREND[0] * start + TREND[1] * middle + TREND[2] * end) / h;
         }
-        next.smooth = 1;
-        if error <= 1.0 {
+        next.smooth = u32::from(!self.jumped);
+        if error <= 1.0 && !self.jumped {
             self.correct(&mut next, h);
         }
         Ok((Some(next), error))
@@ -326,11 +376,15 @@ impl Simulation {
         for ((x, known), points) in guesses.take(if refine { 0 } else { usize::MAX }) {
             *x = start * known.0 + rate * h * known.1 + first * points.0 + second * points.1;
         }
+        if self.can_tip {
+            self.guess.clone_from(&next.x);
+        }
         let (net, movers, digital) = (&self.net, &self.movers, &from.digital);
         let is_last = stage + 1 == STAGES;
         let (earlier, now) = self.slopes.split_at_mut(stage);
         let setup = Stage {
             dt,
+            coil_dt: dt,
             base: &self.base,
             nanos: from.time as f64 + TIMES[stage] * nanos as f64,
             frozen: false,
@@ -344,15 +398,29 @@ impl Simulation {
             } else {
                 ROUGH
             },
+            rounds: if self.can_tip && nanos > 1 {
+                FEW_ROUNDS
+            } else {
+                ROUNDS
+            },
             strength: 1.0,
             leak: next.leak,
-            pins: &from.pins,
+            ties: &from.ties,
+            hold: (0.0, &[]),
         };
         let solver = &mut self.solver;
-        if nanos == 1 {
-            next.leak = solve_hard(solver, net, digital, &setup, &mut next.x, &mut next.orders)?;
-        } else {
-            solver.solve(net, digital, &setup, &mut next.x, &mut next.orders)?;
+        let result = solver.solve(net, digital, &setup, &mut next.x, &mut next.orders);
+        match result {
+            Err(first) if nanos == 1 && !self.can_tip => {
+                next.x.clone_from(&from.x);
+                let (x, orders) = (&mut next.x, &mut next.orders);
+                next.leak = solve_hard(solver, net, digital, &setup, x, orders, first)?;
+            }
+            result => result?,
+        }
+        // Without a trend, the first guess was only the start.
+        if self.can_tip && (stage > 1 || from.smooth == 1) && !refine {
+            self.jumped |= is_far(net, &next.x, &self.guess);
         }
         let memory = self.solver.memory();
         let (z, now) = (&mut next.z, &mut now[0]);
@@ -382,7 +450,7 @@ impl Simulation {
     fn end_flows(&mut self, from: &State, next: &State) -> Result<(), Failure> {
         let (x, z) = &self.points[STAGES - 2];
         let flows = &mut self.flows[STAGES - 2];
-        let leakage = (next.leak, from.pins.as_slice());
+        let leakage = (next.leak, from.ties.as_ref());
         self.solver
             .flows(&self.net, &from.digital, leakage, x, z, flows);
         self.solver.check(next.leak, x, flows)
@@ -399,7 +467,7 @@ impl Simulation {
             let flows = &mut self.flows[stage - 1];
             if stage + 1 < STAGES {
                 self.solver
-                    .some_flows(net, &self.watched, digital, x, z, flows);
+                    .some_flows(net, &self.watched, digital, &from.ties, (x, z), flows);
             }
             let view = View {
                 x,
@@ -469,7 +537,7 @@ impl Simulation {
             return;
         }
         for ((x, z), flows) in self.points.iter().zip(&mut self.flows).take(STAGES - 2) {
-            let leakage = (next.leak, from.pins.as_slice());
+            let leakage = (next.leak, from.ties.as_ref());
             self.solver.flows(net, &from.digital, leakage, x, z, flows);
         }
         let dt = h * GAMMA;
@@ -558,11 +626,45 @@ impl Simulation {
         let usual = if nanos < wish { wish } else { 0 };
         let mut again = false;
         let mut failed = false;
-        let (mut next, error) = loop {
+        loop {
             let most = if nanos == 1 { f64::INFINITY } else { 1.0 };
-            match self.step(from, nanos, most) {
-                Ok((Some(next), error)) => break (next, error),
-                Ok((None, error)) => {
+            let result = self.step(from, nanos, most);
+            let is_lost = nanos == 1 && self.jumped;
+            match result {
+                Ok((Some(mut next), error)) if !is_lost => {
+                    // Time must not creep along in the shortest steps for ever.
+                    let crawls = error > 1.0 || (failed && nanos == 1);
+                    next.coarse = if crawls { from.coarse + 1 } else { 0 };
+                    if next.coarse > MOST_COARSE {
+                        return Err(Trouble::TooFast);
+                    }
+                    let part = (0.8 / cbrt(error.max(1e-3))).min(5.0);
+                    let wanted = (nanos as f64 * part) as u64;
+                    let usual = if again { 0 } else { usual };
+                    next.next_step = if part >= 1.1 {
+                        wanted.max(usual)
+                    } else if part >= 1.0 {
+                        nanos.max(usual)
+                    } else {
+                        wanted
+                    }
+                    .clamp(1, self.longest);
+                    if self.any_fires(&next) {
+                        match self.locate(from, next, nanos) {
+                            Ok(found) => next = found,
+                            Err(at) => {
+                                (again, failed) = (true, true);
+                                nanos = at;
+                                continue;
+                            }
+                        }
+                        self.settle(&mut next, Effect::None, true)?;
+                    } else if next.time == until {
+                        self.settle(&mut next, Effect::None, true)?;
+                    }
+                    return Ok(next);
+                }
+                Ok((None, error)) if nanos > 1 => {
                     // The error does not shrink as usual if something bends
                     // sharply within the step.
                     let most = if again { 0.4 } else { 0.9 };
@@ -570,57 +672,36 @@ impl Simulation {
                     again = true;
                     nanos = ((nanos as f64 * part) as u64).max(1);
                 }
-                Err(failure) if nanos == 1 => return Err(failure.into()),
-                Err(_) => {
+                Err(_) if nanos > 1 => {
                     (again, failed) = (true, true);
                     nanos = (nanos / 8).max(1);
                 }
+                Err(failure) if !self.can_tip => return Err(failure.into()),
+                _ => {
+                    let mut next = self.cross(from)?;
+                    next.coarse = from.coarse + 1;
+                    if next.coarse > MOST_COARSE {
+                        return Err(Trouble::TooFast);
+                    }
+                    self.settle_after(&mut next, &from.x, Effect::Volts, true, Vec::new())?;
+                    return Ok(next);
+                }
             }
-        };
-        // Time must not creep along in the shortest steps for ever.
-        let crawls = error > 1.0 || (failed && nanos == 1);
-        next.coarse = if crawls { from.coarse + 1 } else { 0 };
-        if next.coarse > MOST_COARSE {
-            return Err(Trouble::TooFast);
         }
-        let part = (0.8 / cbrt(error.max(1e-3))).min(5.0);
-        let wanted = (nanos as f64 * part) as u64;
-        let usual = if again { 0 } else { usual };
-        next.next_step = if part >= 1.1 {
-            wanted.max(usual)
-        } else if part >= 1.0 {
-            nanos.max(usual)
-        } else {
-            wanted
-        }
-        .clamp(1, self.longest);
-        if self.any_fires(&next) {
-            next = self.locate(from, next, nanos)?;
-            self.settle(&mut next, Effect::None, true)?;
-        } else if next.time == until {
-            self.settle(&mut next, Effect::None, true)?;
-        }
-        Ok(next)
     }
 
     /// The circuit at a moment that lies between two results of `next`.
     pub fn between(&mut self, from: &State, to: &State, time: u64) -> State {
-        if let Ok((Some(state), _)) = self.step(from, time - from.time, f64::INFINITY) {
-            return state;
-        }
-        // Very unlikely, because the longer step worked. A straight line is
-        // still far more accurate than the promise.
-        let part = (time - from.time) as f64 / (to.time - from.time) as f64;
-        let mut state = from.clone();
-        state.time = time;
-        for (list, end) in [
-            (&mut state.x, &to.x),
-            (&mut state.z, &to.z),
-            (&mut state.flows, &to.flows),
-            (&mut state.rates, &to.rates),
-        ] {
-            for (value, end) in list.iter_mut().zip(end) {
-                *value += part * (end - *value);
+        // Nearly always, one step is enough.
+        let (mut state, mut nanos) = (from.clone(), time - from.time);
+        while state.time < time {
+            nanos = nanos.min(time - state.time);
+            if let Ok((Some(next), _)) = self.step(&state, nanos, f64::INFINITY) {
+                state = next;
+            } else if nanos > 1 {
+                nanos = nanos.div_ceil(8);
+            } else {
+                return straight(&state, to, time);
             }
         }
         state
@@ -638,8 +719,9 @@ impl Simulation {
         detectors.map(|detector| (detector.margin)(&view)).collect()
     }
 
-    /// Finds the first moment at which a detector fires.
-    fn locate(&mut self, from: &State, far: State, nanos: u64) -> Result<State, Trouble> {
+    /// Finds the first moment at which a detector fires. If a moment before that
+    /// cannot be calculated, returns how far it is away.
+    fn locate(&mut self, from: &State, far: State, nanos: u64) -> Result<State, u64> {
         let exact = 1 + nanos / 4096;
         let mut low = (0, self.margins(from));
         let mut high = (nanos, self.margins(&far), far);
@@ -663,8 +745,8 @@ impl Simulation {
                 aim - exact as f64 / 2.0
             };
             let at = (low.0 + aim.max(0.0) as u64).clamp(low.0 + 1, high.0 - 1);
-            let (Some(state), _) = self.step(from, at, f64::INFINITY)? else {
-                return Err(Failure::NoAnswer.into());
+            let Ok((Some(state), _)) = self.step(from, at, f64::INFINITY) else {
+                return Err(at);
             };
             let margins = self.margins(&state);
             if margins.iter().any(|margin| *margin > 0.0) {
@@ -749,14 +831,25 @@ impl Simulation {
     fn settle(
         &mut self,
         state: &mut State,
-        mut effect: Effect,
+        effect: Effect,
         with_logic: bool,
     ) -> Result<(), Trouble> {
-        let outputs = state.x.clone();
+        let before = state.x.clone();
+        self.settle_after(state, &before, effect, with_logic, Vec::new())
+    }
+
+    /// The same if `state.x` has already changed since the moment before. `started`
+    /// are chips that get their supply at this moment.
+    fn settle_after(
+        &mut self,
+        state: &mut State,
+        before: &[f64],
+        mut effect: Effect,
+        with_logic: bool,
+        mut started: Vec<usize>,
+    ) -> Result<(), Trouble> {
         let mut rescues = 3;
         let mut balances = 0;
-        // Chips that get their supply at this moment.
-        let mut started = Vec::new();
         for _ in 0..MOST_CHANGES {
             if with_logic {
                 effect = effect.max(self.take_due(state));
@@ -771,10 +864,10 @@ impl Simulation {
                     effect = Effect::Volts;
                     continue;
                 }
-                effect = self.leave_unstable(state, &outputs);
+                effect = self.leave_unstable(state, before);
                 if effect == Effect::None
                     && balances < MOST_BALANCES
-                    && (self.disturb(state) || self.leave_balance(state, &outputs))
+                    && (self.disturb(state) || self.leave_balance(state, before, MOMENT))
                 {
                     balances += 1;
                     effect = Effect::Volts;
@@ -932,149 +1025,12 @@ impl Simulation {
         Ok(true)
     }
 
-    /// An ideal op-amp between its rails must be stable: if its output rose a
-    /// little, the circuit must push it back. Otherwise it goes to a rail.
-    fn leave_unstable(&mut self, state: &mut State, before: &[f64]) -> Effect {
-        for element in &self.net.elements {
-            let Kind::IdealAmplifier {
-                current, mode, low, ..
-            } = element.kind
-            else {
-                continue;
-            };
-            let output = element.at[2];
-            if state.digital.modes[mode] == amplifier::FREE
-                && self.solver.response(&[(current, 1.0)])[output] <= 0.0
-            {
-                // The solution is a tipping point. The output moves away from it,
-                // starting where it was before, or at the negative rail.
-                let from = if state.time == 0 { low } else { before[output] };
-                let rises = from > state.x[output];
-                Rc::make_mut(&mut state.digital).modes[mode] = if rises {
-                    amplifier::HIGH
-                } else {
-                    amplifier::LOW
-                };
-                return Effect::Volts;
-            }
-        }
-        Effect::None
-    }
-
-    /// A real op-amp with positive feedback cannot rest between its rails. If it
-    /// does so by chance, its output is disturbed a little. The rest follows from
-    /// its equation. Returns false if nothing had to be done.
-    fn disturb(&mut self, state: &mut State) -> bool {
-        for element in &self.net.elements {
-            let Kind::Amplifier {
-                output,
-                state: z,
-                mode,
-                bandwidth,
-                gain,
-                slew,
-                ..
-            } = element.kind
-            else {
-                continue;
-            };
-            let [plus, minus, ..] = element.at;
-            let x = &state.x;
-            let rate = bandwidth * (x[plus] - x[minus]) - bandwidth / gain * x[output];
-            if state.digital.modes[mode] != amplifier::FREE || rate.abs() >= slew {
-                continue;
-            }
-            let change = self.solver.response(&[(output, 1.0)]);
-            let feedback = (change[plus] - change[minus]) / change[output];
-            let growth = bandwidth * (feedback - 1.0 / gain);
-            if growth > 0.0 && rate.abs() < 0.5 * DISTURBANCE * growth {
-                state.z[z] += if rate > 0.0 {
-                    DISTURBANCE
-                } else {
-                    -DISTURBANCE
-                };
-                return true;
-            }
-        }
-        false
-    }
-
-    /// Transistors whose loop gain is above 1, at the last solved moment. The
-    /// smallest disturbance would make them switch over.
-    fn unstable(&mut self, state: &State) -> Vec<usize> {
-        let mut found = Vec::new();
-        for (k, element) in self.net.elements.iter().enumerate() {
-            if state.digital.broken[element.part] > 0 {
-                continue;
-            }
-            let Some(at) = amplifies(element, &state.x) else {
-                continue;
-            };
-            let ([from, to], [plus, minus]) = (at.path, at.input);
-            // The voltage at the input if 1 A more flows. With the loop gain g it
-            // is 1 / (1 − g) times as large as without this transistor.
-            let change = self.solver.response(&[(from, -1.0), (to, 1.0)]);
-            if at.slope * (change[plus] - change[minus]) < -1.0 {
-                found.push(k);
-            }
-        }
-        found
-    }
-
-    /// Transistors that switch each other off, as in a flip-flop, can hold an
-    /// exact balance that no real circuit could keep. One of them switches off:
-    ///
-    /// 1. the one with less current just before,
-    /// 2. otherwise, as at the start, the one with more current in the balance:
-    ///    it needs more only because the circuit pushes it off more,
-    /// 3. otherwise the last one.
-    ///
-    /// Returns false if there is no such balance.
-    fn leave_balance(&mut self, state: &mut State, before: &[f64]) -> bool {
-        let mut waiting = self.unstable(state);
-        let count = waiting.len();
-        let starts = state.time == 0;
-        while !waiting.is_empty() {
-            let amps = |k: usize, x: &[f64]| {
-                amplifies(&self.net.elements[k], x).map_or(0.0, |at| at.amps.abs())
-            };
-            let is_less = |a: f64, b: f64| b - a > EQUAL.0.max(EQUAL.1 * b);
-            let is_sooner = |a: usize, b: usize| {
-                let (a_before, b_before) = (amps(a, before), amps(b, before));
-                if !starts && (is_less(a_before, b_before) || is_less(b_before, a_before)) {
-                    a_before < b_before
-                } else {
-                    is_less(amps(b, &state.x), amps(a, &state.x))
-                }
-            };
-            let mut first = 0;
-            for k in 1..waiting.len() {
-                if !is_sooner(waiting[first], waiting[k]) {
-                    first = k;
-                }
-            }
-            let part = self.net.elements[waiting.remove(first)].part;
-            // The circuit is solved without this transistor, and from there with
-            // it. It stays off if the others hold it off.
-            let mut trial = state.clone();
-            Rc::make_mut(&mut trial.digital).broken[part] = 1;
-            if self.solve_held(&mut trial, MOMENT).is_err() {
-                continue;
-            }
-            trial.digital = Rc::clone(&state.digital);
-            if self.solve_held(&mut trial, MOMENT).is_ok() && self.unstable(&trial).len() < count {
-                state.x = trial.x;
-                return true;
-            }
-        }
-        false
-    }
-
     /// Solves the circuit at once: capacitors keep their voltage, coils their
     /// current. If they cannot, such as when two charged capacitors are joined,
     /// charge moves in an instant.
     fn solve_again(&mut self, state: &mut State, effect: Effect) -> Result<(), Trouble> {
         state.smooth = 0;
+        state.signs = 0;
         let (x, z) = (state.x.clone(), state.z.clone());
         let result = self.solve_now(state, effect);
         if result.is_err() {
@@ -1088,7 +1044,7 @@ impl Simulation {
             if let Some(parts) = self.net.conflict(&state.digital) {
                 return Err(Trouble::Loop(parts));
             }
-            state.pins = Rc::new(self.net.pins(&state.digital));
+            state.ties = Rc::new(self.net.ties(&state.digital));
         }
         self.solve_held(state, INSTANT)?;
         let first = self.changes(state);
@@ -1098,6 +1054,7 @@ impl Simulation {
             .any(|(change, size)| change.abs() > IMPULSE * size)
         {
             let before = (state.z.clone(), state.x.clone());
+            let energies = self.impulses(state);
             for (z, change) in state.z.iter_mut().zip(&first) {
                 *z += change;
             }
@@ -1119,9 +1076,15 @@ impl Simulation {
             }
             if any {
                 self.release(state)?;
+                for (seen, energy) in self.net.observers.iter().zip(energies) {
+                    state.z[seen.state] += energy;
+                }
             } else {
                 state.x = before.1;
             }
+        }
+        if !self.fields.is_empty() {
+            self.settle_leaks(state);
         }
         if !self.net.states.is_empty() {
             // The detour through an instant is over. Only if the shortest one is
@@ -1135,30 +1098,114 @@ impl Simulation {
         Ok(())
     }
 
-    /// Solves one moment, with the stored charges and currents as they are.
-    fn solve_held(&mut self, state: &mut State, dt: f64) -> Result<(), Failure> {
-        let stage = Stage {
-            dt,
-            base: &state.z,
-            nanos: state.time as f64,
-            frozen: true,
-            follows: false,
-            slopes: &state.rates,
-            start: None,
-            rest: REST,
-            strength: 1.0,
-            leak: LEAK,
-            pins: &state.pins,
+    /// What each observer sees of the charge that moves within an instant. `state`
+    /// has the potentials at the end of it.
+    fn impulses(&mut self, state: &State) -> Vec<f64> {
+        let (net, digital) = (&self.net, &state.digital);
+        let leakage = (state.leak, state.ties.as_ref());
+        let mut flows = state.flows.clone();
+        self.solver
+            .flows(net, digital, leakage, &state.x, &state.z, &mut flows);
+        // The voltages change evenly with the charge that has moved.
+        let mut start = state.clone();
+        if self.solve_held(&mut start, MOMENT).is_err() {
+            start.x.clone_from(&state.x);
+        }
+        for (x, end) in start.x.iter_mut().zip(&state.x) {
+            *x = (*x + end) / 2.0;
+        }
+        let view = View {
+            flows: &flows,
+            ..start.view()
         };
-        state.leak = solve_hard(
-            &mut self.solver,
-            &self.net,
-            &state.digital,
-            &stage,
-            &mut state.x,
-            &mut state.orders,
-        )?;
+        let seen = |seen: &Observer| {
+            if seen.counts_impulses {
+                INSTANT * (seen.rate)(&view)
+            } else {
+                0.0
+            }
+        };
+        self.net.observers.iter().map(seen).collect()
+    }
+
+    /// Solves one moment, with the stored charges and currents as they are.
+    pub(super) fn solve_held(&mut self, state: &mut State, dt: f64) -> Result<(), Failure> {
+        self.solve_moment(state, dt, dt)
+    }
+
+    fn solve_moment(&mut self, state: &mut State, dt: f64, coil_dt: f64) -> Result<(), Failure> {
+        state.leak = LEAK;
+        let (mut x, mut orders) = (state.x.clone(), state.orders.clone());
+        let stage = Stage {
+            coil_dt,
+            ..moment(state, dt, 0.0)
+        };
+        let (net, digital) = (&self.net, &state.digital);
+        let direct = self.solver.solve(net, digital, &stage, &mut x, &mut orders);
+        let Err(first) = direct else {
+            (state.x, state.orders) = (x, orders);
+            return Ok(());
+        };
+        if dt.to_bits() == coil_dt.to_bits() && self.solver.is_curved() {
+            let mut next = state.clone();
+            if self.fall(&mut next, dt).is_ok() {
+                *state = next;
+                return Ok(());
+            }
+        }
+        self.solve_hard(state, (dt, coil_dt), first)
+    }
+
+    /// Tries hard to solve one moment after a direct attempt has failed: raises all
+    /// supplies gradually, then tries a larger leakage that shrinks to the usual
+    /// one.
+    pub(super) fn solve_hard(
+        &mut self,
+        state: &mut State,
+        (dt, coil_dt): (f64, f64),
+        first: Failure,
+    ) -> Result<(), Failure> {
+        state.leak = LEAK;
+        let (mut x, mut orders) = (state.x.clone(), state.orders.clone());
+        let stage = Stage {
+            coil_dt,
+            ..moment(state, dt, 0.0)
+        };
+        let (net, digital, solver) = (&self.net, &state.digital, &mut self.solver);
+        let leak = solve_hard(solver, net, digital, &stage, &mut x, &mut orders, first)?;
+        (state.x, state.orders, state.leak) = (x, orders, leak);
         Ok(())
+    }
+
+    /// Lets the current through blocked diodes and very large resistors flow in
+    /// coils at once. It takes only nanoseconds, but until then the whole voltage
+    /// would seem to be at the coil and not at the diode.
+    fn settle_leaks(&mut self, state: &mut State) {
+        let before = (state.x.clone(), state.orders.clone());
+        for (seconds, left) in SETTLED {
+            if self.solve_moment(state, MOMENT, MOMENT).is_err() {
+                break;
+            }
+            let fast = self.changes(state);
+            if self.solve_moment(state, MOMENT, seconds).is_err() {
+                break;
+            }
+            let slow = self.changes(state);
+            let change = |k: usize| slow[k] * (seconds / INSTANT);
+            let amps = |k: usize| match self.net.states[k] {
+                StateKind::Flux => change(k) / self.inductances[k],
+                _ => change(k),
+            };
+            for field in &self.fields {
+                let is_final = field.iter().any(|k| slow[*k].abs() < left * fast[*k].abs());
+                if is_final && field.iter().all(|k| amps(*k).abs() < TINY_CURRENT) {
+                    for k in field {
+                        state.z[*k] += change(*k);
+                    }
+                }
+            }
+        }
+        (state.x, state.orders) = before;
     }
 
     /// How much each state changes within the next instant.
@@ -1343,6 +1390,24 @@ impl Simulation {
     }
 }
 
+/// A moment on the straight line between two others.
+fn straight(from: &State, to: &State, time: u64) -> State {
+    let part = (time - from.time) as f64 / (to.time - from.time) as f64;
+    let mut state = from.clone();
+    state.time = time;
+    for (list, end) in [
+        (&mut state.x, &to.x),
+        (&mut state.z, &to.z),
+        (&mut state.flows, &to.flows),
+        (&mut state.rates, &to.rates),
+    ] {
+        for (value, end) in list.iter_mut().zip(end) {
+            *value += part * (end - *value);
+        }
+    }
+    state
+}
+
 /// Weighted sum of the slopes of a state in the stages before this one.
 #[inline]
 fn earlier(slopes: &[Vec<f64>; STAGES], stage: usize, k: usize) -> f64 {
@@ -1350,9 +1415,9 @@ fn earlier(slopes: &[Vec<f64>; STAGES], stage: usize, k: usize) -> f64 {
     slopes.fold(0.0, |sum, (weight, slopes)| sum + weight * slopes[k])
 }
 
-/// Solves even if a direct attempt fails: raises all supplies gradually, then
-/// tries a larger leakage that shrinks to the usual one. Returns the leakage of
-/// the solution.
+/// Tries hard to solve after a direct attempt has failed: raises all supplies
+/// gradually, then tries a larger leakage that shrinks to the usual one. Returns
+/// the leakage of the solution.
 fn solve_hard(
     solver: &mut Solver,
     net: &Network,
@@ -1360,11 +1425,9 @@ fn solve_hard(
     stage: &Stage,
     x: &mut Vec<f64>,
     orders: &mut Orders,
+    first: Failure,
 ) -> Result<f64, Failure> {
     let start = x.clone();
-    let Err(first) = solver.solve(net, digital, stage, x, orders) else {
-        return Ok(stage.leak);
-    };
     if solver.is_curved() {
         x.fill(0.0);
         let (mut strength, mut rise) = (0.0f64, 0.1f64);

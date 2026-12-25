@@ -146,7 +146,6 @@ pub fn describe(b: &mut Builder) -> Result<(), EngineError> {
             let ohms = b.number("internalResistance", 0.0, 1e6)?;
             b.source(out, Point::default(), ohms, Level::Constant(volts));
             b.supply(out, Point::default(), Some((volts.abs(), ohms)));
-            measured_from_zero(b, &[]);
             Ok(())
         }
         "ground" => {
@@ -429,7 +428,7 @@ pub fn describe(b: &mut Builder) -> Result<(), EngineError> {
         "voltmeter" => {
             let [one, two] = b.points();
             let ohms = b.number("internalResistance", 1.0, VOLTMETER)?;
-            b.sensing_resistor(one, two, ohms);
+            b.resistor(one, two, ohms);
             b.checked("voltage", "V", move |v| v.between(one, two));
             b.root_mean_square("rmsVoltage", "V", move |v| v.between(one, two));
             Ok(())
@@ -466,7 +465,7 @@ pub fn describe(b: &mut Builder) -> Result<(), EngineError> {
         "wattmeter" | "joulemeter" => {
             let [input, output, plus, minus] = b.points();
             b.path(input, output, CONTACT_RESISTANCE);
-            b.sensing_resistor(plus, minus, VOLTMETER);
+            b.resistor(plus, minus, VOLTMETER);
             let power = move |v: &View| v.between(plus, minus) * v.amps(input);
             b.checked("power", "W", power);
             if b.input.kind == "circuit.wattmeter" {
@@ -561,11 +560,6 @@ fn solar_cell(b: &mut Builder) -> Result<(), EngineError> {
     b.junction(plus, minus, saturation(short, open, THERMAL), THERMAL, None);
     b.supply(plus, minus, None);
     Ok(())
-}
-
-fn measured_from_zero(b: &mut Builder, points: &[Point]) {
-    let nodes = points.iter().map(|point| point.node).collect();
-    b.net.parts[b.index].measured_from_zero = nodes;
 }
 
 // ---- Switches ----
@@ -883,6 +877,7 @@ fn mosfet(b: &mut Builder, sign: f64) -> Result<(), EngineError> {
         (drain, source)
     };
     b.junction(anode, cathode, TRANSISTOR_SATURATION, THERMAL, None);
+    b.senses(gate, source);
     b.standard(drain, source, sign);
     b.checked("gateVoltage", "V", move |v| sign * v.between(gate, source));
     b.power_rating("maxPower", watts);
@@ -899,7 +894,9 @@ fn rails(b: &mut Builder) -> Result<[f64; 2], EngineError> {
     let low = b.number("negativeRail", -1000.0, 1000.0)?;
     if low < high {
         let [plus, minus] = b.points();
-        measured_from_zero(b, &[plus, minus]);
+        for point in [plus, minus] {
+            b.senses(point, Point::default());
+        }
         Ok([low, high])
     } else {
         Err(b.wrong(format!(
@@ -1004,7 +1001,7 @@ fn supply_for(b: &mut Builder, vcc: Point, gnd: Point, action: Action) -> ChipSu
         if v.senses(own) {
             SUPPLY_STOPS - volts
         } else {
-            volts - SUPPLY_WORKS
+            volts - SUPPLY_WORKS + EQUAL
         }
     });
     if wired {
@@ -1018,9 +1015,9 @@ fn supply_for(b: &mut Builder, vcc: Point, gnd: Point, action: Action) -> ChipSu
 /// An input of the unit that will be added next.
 fn logic_input(b: &mut Builder, point: Point, supply: ChipSupply, bounds: Thresholds) -> usize {
     let connected = b.is_connected(point);
-    if connected && matches!(supply, ChipSupply::Automatic(_)) {
-        let part = &mut b.net.parts[b.index];
-        part.measured_from_zero.push(point.node);
+    match supply {
+        ChipSupply::Automatic(_) => b.senses(point, Point::default()),
+        ChipSupply::Wired { gnd, .. } => b.senses(point, gnd),
     }
     let unit = b.net.units.len();
     let own = b.net.detectors.len();

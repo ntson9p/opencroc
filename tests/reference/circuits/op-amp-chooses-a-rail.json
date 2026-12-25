@@ -1,0 +1,258 @@
+{
+  "about": "The feedback of three ideal op-amps moves to the wrong input. Each output goes to the rail on its side of the unstable state, not on its side of 0 V.",
+  "topic": "op-amp with positive feedback",
+  "origin": {
+    "kind": "exact",
+    "how": "With the feedback at the minus input, the output rests where both inputs are equal. With the feedback at the plus input, this is so at another voltage, and that state is unstable. The outputs were at 0.750 V, where 1.940 V is unstable, -0.563 V, where -2.050 V is unstable, 3.200 V, where 0.236 V is unstable. So the first one goes down to -10 V, although it was positive, the second one up to 12 V, although it was negative, and the third one up to 12 V. Repeated with ngspice, where the outputs move at a finite speed."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "va1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 1.3
+        }
+      },
+      {
+        "id": "vb1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 1.5
+        }
+      },
+      {
+        "id": "ra1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 15000
+        }
+      },
+      {
+        "id": "rb1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 12000
+        }
+      },
+      {
+        "id": "rc1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 33000
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.opAmpIdeal",
+        "props": {
+          "positiveRail": 12,
+          "negativeRail": -10
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switchSpdt"
+      },
+      {
+        "id": "va2",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": -1.25
+        }
+      },
+      {
+        "id": "vb2",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": -1.5
+        }
+      },
+      {
+        "id": "ra2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 15000
+        }
+      },
+      {
+        "id": "rb2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 12000
+        }
+      },
+      {
+        "id": "rc2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 33000
+        }
+      },
+      {
+        "id": "u2",
+        "type": "circuit.opAmpIdeal",
+        "props": {
+          "positiveRail": 12,
+          "negativeRail": -10
+        }
+      },
+      {
+        "id": "sw2",
+        "type": "circuit.switchSpdt"
+      },
+      {
+        "id": "va3",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 1.9
+        }
+      },
+      {
+        "id": "vb3",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 1.3
+        }
+      },
+      {
+        "id": "ra3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 22000
+        }
+      },
+      {
+        "id": "rb3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 18000
+        }
+      },
+      {
+        "id": "rc3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 39000
+        }
+      },
+      {
+        "id": "u3",
+        "type": "circuit.opAmpIdeal",
+        "props": {
+          "positiveRail": 12,
+          "negativeRail": -10
+        }
+      },
+      {
+        "id": "sw3",
+        "type": "circuit.switchSpdt"
+      }
+    ],
+    "connections": [
+      ["va1.out", "ra1.a"],
+      ["vb1.out", "rb1.a"],
+      ["ra1.b", "u1.inPlus"],
+      ["ra1.b", "sw1.b"],
+      ["rb1.b", "u1.inMinus"],
+      ["rb1.b", "sw1.a"],
+      ["u1.out", "rc1.a"],
+      ["rc1.b", "sw1.common"],
+      ["va2.out", "ra2.a"],
+      ["vb2.out", "rb2.a"],
+      ["ra2.b", "u2.inPlus"],
+      ["ra2.b", "sw2.b"],
+      ["rb2.b", "u2.inMinus"],
+      ["rb2.b", "sw2.a"],
+      ["u2.out", "rc2.a"],
+      ["rc2.b", "sw2.common"],
+      ["va3.out", "ra3.a"],
+      ["vb3.out", "rb3.a"],
+      ["ra3.b", "u3.inPlus"],
+      ["ra3.b", "sw3.b"],
+      ["rb3.b", "u3.inMinus"],
+      ["rb3.b", "sw3.a"],
+      ["u3.out", "rc3.a"],
+      ["rc3.b", "sw3.common"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "sw1",
+      "prop": "position",
+      "value": "b"
+    },
+    {
+      "at": 10000000,
+      "part": "sw2",
+      "prop": "position",
+      "value": "b"
+    },
+    {
+      "at": 10000000,
+      "part": "sw3",
+      "prop": "position",
+      "value": "b"
+    },
+    {
+      "at": 20000000,
+      "part": "sw1",
+      "prop": "position",
+      "value": "a"
+    },
+    {
+      "at": 20000000,
+      "part": "sw2",
+      "prop": "position",
+      "value": "a"
+    },
+    {
+      "at": 20000000,
+      "part": "sw3",
+      "prop": "position",
+      "value": "a"
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.7500004417, -10, 0.7500004417]
+    },
+    {
+      "quantity": "u1.inputDifference",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [-3.73125]
+    },
+    {
+      "quantity": "u2.outputVoltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [-0.5625005521, 12, -0.5625005521]
+    },
+    {
+      "quantity": "u2.inputDifference",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [4.390625]
+    },
+    {
+      "quantity": "u3.outputVoltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [3.199999311, 12, 3.199999311]
+    },
+    {
+      "quantity": "u3.inputDifference",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [4.242622951]
+    }
+  ]
+}

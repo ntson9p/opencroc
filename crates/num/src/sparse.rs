@@ -4,7 +4,8 @@
 //! The calculation itself (`Lu::factor`, `Lu::solve`) then repeats the same
 //! steps with new numbers.
 
-use std::collections::BTreeSet;
+use std::cmp::Reverse;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// Which coefficients may differ from zero. Each has a fixed slot in the list
 /// of values, so callers can fill in numbers without searching.
@@ -189,6 +190,12 @@ impl Order {
         Ok(order)
     }
 
+    /// A number that almost surely differs from that of any other order.
+    fn mark(&self) -> u64 {
+        let places = self.rows.iter().chain(&self.columns);
+        places.fold(1, |sum, place| mix(sum, *place as u64))
+    }
+
     fn is_valid(&self, size: usize) -> bool {
         [&self.rows, &self.columns].iter().all(|list| {
             let mut seen = vec![false; size];
@@ -200,39 +207,52 @@ impl Order {
     }
 }
 
-/// The factors L and U of one matrix, stored row by row in elimination order.
-/// All places are known in advance, so that calculating is only arithmetic.
+/// The factors L and U of one matrix. All places are known in advance, so that
+/// calculating is only arithmetic.
+///
+/// All entries of L come first, then the pivots, then all entries of U divided by
+/// the pivot of their row. L and U are sorted so that `solve` can go through them
+/// from the first to the last.
 #[derive(Clone, Debug, Default)]
 pub struct Lu {
     order: Order,
     rows: Vec<Row>,
-    /// Slots of the matrix and their places in the row.
+    /// Slots of the matrix and the places of the same entries here.
     input: Vec<(u32, u32)>,
-    /// Places in the row that are 0 at first.
+    /// Places of entries that are 0 in the matrix.
     empty: Vec<u32>,
-    /// One for each entry of L.
+    /// One for each entry of L, row by row.
     steps: Vec<Step>,
-    /// Places in the row from which the entries of U in another row are
-    /// subtracted, one after another.
-    targets: Vec<u32>,
-    /// Columns and values of L and U. In each row, the entries of L come first,
-    /// then the pivot, then the entries of U.
-    columns: Vec<u32>,
+    /// Places in the current row, and the entries of U in an earlier row that
+    /// are subtracted from them.
+    pairs: Vec<(u32, u32)>,
+    /// Places of the entries of U, row by row.
+    scaled: Vec<u32>,
+    /// Row and column of each entry of L, column by column.
+    lower: Vec<(u32, u32)>,
+    /// The same for U, from the last column to the first.
+    upper: Vec<(u32, u32)>,
     factors: Vec<f64>,
     /// One divided by the pivot.
     inverse: Vec<f64>,
     work: Vec<f64>,
+    /// Stands for the order in `signs`.
+    mark: u64,
 }
 
-/// How many of each list belong to one row.
+/// Adds a value to a checksum (FNV-1a).
+fn mix(sum: u64, value: u64) -> u64 {
+    (sum ^ value).wrapping_mul(0x0000_0100_0000_01b3)
+}
+
+/// Where the parts of each list end that belong to one row.
 #[derive(Clone, Copy, Debug, Default)]
 struct Row {
     input: u32,
     empty: u32,
-    targets: u32,
-    /// Number of entries of L and U.
-    lower: u32,
-    upper: u32,
+    steps: u32,
+    pairs: u32,
+    scaled: u32,
     /// Whether its factors depend on slots that change often.
     moves: bool,
 }
@@ -241,16 +261,15 @@ struct Row {
 #[derive(Clone, Copy, Debug)]
 struct Step {
     row: u32,
-    /// Where the entries of U of that row start, and their number.
-    start: u32,
-    length: u32,
+    /// Place of the entry of L.
+    at: u32,
+    /// Number of pairs.
+    count: u32,
 }
 
-/// Takes the first items off a list.
-fn take<'a, T>(list: &mut &'a [T], count: u32) -> &'a [T] {
-    let (first, rest) = list.split_at(count as usize);
-    *list = rest;
-    first
+/// The items that belong to a row, if the row before ends at `start`.
+fn part<T>(list: &[T], start: u32, end: u32) -> &[T] {
+    &list[start as usize..end as usize]
 }
 
 impl Lu {
@@ -269,71 +288,78 @@ impl Lu {
         for (slot, (row, column)) in (0u32..).zip(&pattern.places) {
             by_row[*row].push((slot, new_column[*column]));
         }
-        let mut lu = Self {
-            order: order.clone(),
-            inverse: vec![0.0; n],
-            work: vec![0.0; n],
-            ..Self::default()
-        };
-        // Where the entries of U of each finished row start.
-        let mut starts: Vec<usize> = Vec::with_capacity(n);
-        // Where the entry of the current row in each column is stored.
-        let mut place = vec![0u32; n];
+        // Which columns each row will use, including new ones.
+        let mut used: Vec<BTreeSet<u32>> = Vec::with_capacity(n);
         for (k, old) in (0u32..).zip(&order.rows) {
-            let input = &by_row[*old];
-            // Which columns of this row will be used, including new ones.
-            let mut columns: BTreeSet<u32> = input.iter().map(|(_, column)| *column).collect();
+            let mut columns: BTreeSet<u32> = by_row[*old].iter().map(|(_, c)| *c).collect();
             columns.insert(k);
             let mut next = columns.first().copied();
             while let Some(column) = next.filter(|column| *column < k) {
-                columns.extend(lu.upper(&starts, column));
+                columns.extend(used[column as usize].range(column + 1..));
                 next = columns.range(column + 1..).next().copied();
             }
-            for (at, column) in (0u32..).zip(&columns) {
-                place[*column as usize] = at;
-            }
-            let (steps, targets) = (lu.steps.len(), lu.targets.len());
+            used.push(columns);
+        }
+        let entries = || {
+            let rows = (0u32..).zip(&used);
+            rows.flat_map(|(k, columns)| columns.iter().map(move |column| (k, *column)))
+        };
+        let mut lower: Vec<(u32, u32)> = entries().filter(|(k, column)| column < k).collect();
+        lower.sort_by_key(|(k, column)| (*column, *k));
+        let mut upper: Vec<(u32, u32)> = entries().filter(|(k, column)| column > k).collect();
+        upper.sort_by_key(|(k, column)| (Reverse(*column), *k));
+        let pivots = (0..n as u32).map(|k| (k, k));
+        let all = lower
+            .iter()
+            .copied()
+            .chain(pivots)
+            .chain(upper.iter().copied());
+        let place: BTreeMap<(u32, u32), u32> = all.zip(0u32..).collect();
+
+        let mut lu = Self {
+            order: order.clone(),
+            factors: vec![0.0; place.len()],
+            inverse: vec![0.0; n],
+            work: vec![0.0; n],
+            mark: order.mark(),
+            lower,
+            upper,
+            ..Self::default()
+        };
+        for ((k, old), columns) in (0u32..).zip(&order.rows).zip(&used) {
+            let input = &by_row[*old];
             let mut moves = input.iter().any(|(slot, _)| often(*slot as usize));
             for column in columns.range(..k) {
-                let upper = lu.upper(&starts, *column);
+                let entries = used[*column as usize].range(column + 1..);
+                let before = lu.pairs.len();
+                lu.pairs
+                    .extend(entries.map(|other| (place[&(k, *other)], place[&(*column, *other)])));
                 lu.steps.push(Step {
                     row: *column,
-                    start: starts[*column as usize] as u32,
-                    length: upper.len() as u32,
+                    at: place[&(k, *column)],
+                    count: (lu.pairs.len() - before) as u32,
                 });
-                let places = upper.iter().map(|column| place[*column as usize]);
-                lu.targets.extend(places);
                 moves |= lu.rows[*column as usize].moves;
             }
             let places = input
                 .iter()
-                .map(|(slot, column)| (*slot, place[*column as usize]));
+                .map(|(slot, column)| (*slot, place[&(k, *column)]));
             lu.input.extend(places);
             let is_empty = |column: &&u32| input.iter().all(|(_, used)| used != *column);
             let empty = columns.iter().filter(is_empty);
-            let before = lu.empty.len();
-            lu.empty.extend(empty.map(|column| place[*column as usize]));
-            let lower = lu.steps.len() - steps;
+            lu.empty.extend(empty.map(|column| place[&(k, *column)]));
+            let entries = columns.range(k + 1..);
+            lu.scaled.extend(entries.map(|column| place[&(k, *column)]));
             lu.rows.push(Row {
-                input: input.len() as u32,
-                empty: (lu.empty.len() - before) as u32,
-                targets: (lu.targets.len() - targets) as u32,
-                lower: lower as u32,
-                upper: (columns.len() - lower - 1) as u32,
+                input: lu.input.len() as u32,
+                empty: lu.empty.len() as u32,
+                steps: lu.steps.len() as u32,
+                pairs: lu.pairs.len() as u32,
+                scaled: lu.scaled.len() as u32,
                 moves,
             });
-            starts.push(lu.columns.len() + lower + 1);
-            lu.columns.extend(&columns);
         }
-        lu.factors = vec![0.0; lu.columns.len()];
         Some(lu)
-    }
-
-    /// Columns of the entries of U in a finished row.
-    fn upper(&self, starts: &[usize], row: u32) -> Vec<u32> {
-        let start = starts[row as usize];
-        let length = self.rows[row as usize].upper as usize;
-        self.columns[start..start + length].to_vec()
     }
 
     /// Calculates the factors. Fails if a pivot is lost in rounding noise; then
@@ -349,43 +375,34 @@ impl Lu {
     }
 
     fn factor_rows(&mut self, values: &[f64], all: bool) -> Result<(), Singular> {
-        let (mut input, mut empty) = (self.input.as_slice(), self.empty.as_slice());
-        let (mut steps, mut targets) = (self.steps.as_slice(), self.targets.as_slice());
-        let mut start = 0;
+        let mut before = Row::default();
         for (k, row) in self.rows.iter().enumerate() {
-            let input = take(&mut input, row.input);
-            let empty = take(&mut empty, row.empty);
-            let steps = take(&mut steps, row.lower);
-            let mut targets = take(&mut targets, row.targets);
-            let (done, rest) = self.factors.split_at_mut(start);
-            let lower = row.lower as usize;
-            let own = &mut rest[..lower + 1 + row.upper as usize];
-            start += own.len();
+            let last = std::mem::replace(&mut before, *row);
             if !(all || row.moves) {
                 continue;
             }
-            for place in empty {
-                own[*place as usize] = 0.0;
+            let factors = self.factors.as_mut_slice();
+            for place in part(&self.empty, last.empty, row.empty) {
+                factors[*place as usize] = 0.0;
             }
             let mut size = 0.0f64;
-            for (slot, place) in input {
+            for (slot, place) in part(&self.input, last.input, row.input) {
                 let value = values[*slot as usize];
-                own[*place as usize] = value;
+                factors[*place as usize] = value;
                 if value.abs() > size {
                     size = value.abs();
                 }
             }
-            for (at, step) in steps.iter().enumerate() {
-                let targets = take(&mut targets, step.length);
-                let f = own[at] * self.inverse[step.row as usize];
-                own[at] = f;
-                let from = step.start as usize;
-                let values = &done[from..from + step.length as usize];
-                for (target, value) in targets.iter().zip(values) {
-                    own[*target as usize] -= f * value;
+            let mut pairs = part(&self.pairs, last.pairs, row.pairs).iter();
+            for step in part(&self.steps, last.steps, row.steps) {
+                let entry = &mut factors[step.at as usize];
+                let value = *entry;
+                *entry = value * self.inverse[step.row as usize];
+                for (target, source) in pairs.by_ref().take(step.count as usize) {
+                    factors[*target as usize] -= value * factors[*source as usize];
                 }
             }
-            let pivot = own[lower];
+            let pivot = factors[self.lower.len() + k];
             let is_doubtful = pivot.abs() <= DOUBTFUL * size;
             if pivot.is_nan()
                 || (is_doubtful && pivot.abs() <= NOISE * self.largest_in_pivot(values, k))
@@ -394,66 +411,66 @@ impl Lu {
                     row: self.order.rows[k],
                 });
             }
-            self.inverse[k] = 1.0 / pivot;
+            let inverse = 1.0 / pivot;
+            self.inverse[k] = inverse;
+            for place in part(&self.scaled, last.scaled, row.scaled) {
+                self.factors[*place as usize] *= inverse;
+            }
         }
         Ok(())
     }
 
+    /// Checksum of the signs of all pivots of the last matrix. Between two matrices
+    /// whose determinants have different signs it changes.
+    pub fn signs(&self) -> u64 {
+        let pivots = self.inverse.iter();
+        pivots.fold(self.mark, |sum, inverse| {
+            mix(sum, u64::from(inverse.is_sign_negative()))
+        })
+    }
+
     /// The largest number that went into a pivot. Rarely needed.
     fn largest_in_pivot(&self, values: &[f64], k: usize) -> f64 {
-        let sum = |count: fn(&Row) -> u32| {
-            let before = self.rows[..k].iter().map(|row| count(row) as usize);
-            before.sum::<usize>()
-        };
+        let place = (self.lower.len() + k) as u32;
+        let last = k.checked_sub(1).map_or(Row::default(), |k| self.rows[k]);
         let row = self.rows[k];
-        let own = sum(|row| row.lower + 1 + row.upper);
-        let (input, steps) = (sum(|row| row.input), sum(|row| row.lower));
-        let input = &self.input[input..input + row.input as usize];
-        let input = input
-            .iter()
-            .filter(|(_, place)| *place == row.lower)
-            .map(|(slot, _)| values[*slot as usize]);
-        let steps = &self.steps[steps..steps + row.lower as usize];
-        let terms = steps.iter().zip(&self.factors[own..]).map(|(step, f)| {
-            let used = step.start as usize..(step.start + step.length) as usize;
-            let mut entries = self.columns[used.clone()].iter().zip(&self.factors[used]);
-            let value = entries.find(|(column, _)| **column as usize == k);
-            value.map_or(0.0, |(_, value)| f * value)
-        });
-        input
-            .chain(terms)
-            .fold(0.0, |most, number| most.max(number.abs()))
+        let input = part(&self.input, last.input, row.input).iter();
+        let mut largest = input
+            .filter(|(_, at)| *at == place)
+            .fold(0.0f64, |most, (slot, _)| {
+                most.max(values[*slot as usize].abs())
+            });
+        let mut pairs = part(&self.pairs, last.pairs, row.pairs).iter();
+        for step in part(&self.steps, last.steps, row.steps) {
+            // Both factors were divided by the same pivot.
+            let value = self.factors[step.at as usize] / self.inverse[step.row as usize];
+            for (target, source) in pairs.by_ref().take(step.count as usize) {
+                if *target == place {
+                    largest = largest.max((value * self.factors[*source as usize]).abs());
+                }
+            }
+        }
+        largest
     }
 
     /// Solves for one right-hand side, using the factors of the last matrix.
     pub fn solve(&mut self, right: &[f64], answer: &mut [f64]) {
-        let work = &mut self.work;
-        let (mut columns, mut factors) = (self.columns.as_slice(), self.factors.as_slice());
-        for (k, (row, old)) in self.rows.iter().zip(&self.order.rows).enumerate() {
-            let mut sum = right[*old];
-            let count = row.lower + 1 + row.upper;
-            let entries = take(&mut columns, count)
-                .iter()
-                .zip(take(&mut factors, count));
-            for (column, factor) in entries.take(row.lower as usize) {
-                sum -= factor * work[*column as usize];
-            }
-            work[k] = sum;
+        let work = self.work.as_mut_slice();
+        for (value, old) in work.iter_mut().zip(&self.order.rows) {
+            *value = right[*old];
         }
-        let mut end = self.factors.len();
-        let rows = self.rows.iter().zip(&self.order.columns).zip(&self.inverse);
-        for (k, ((row, old), inverse)) in rows.enumerate().rev() {
-            let mut sum = work[k];
-            let start = end - row.upper as usize;
-            let entries = self.columns[start..end]
-                .iter()
-                .zip(&self.factors[start..end]);
-            for (column, value) in entries {
-                sum -= value * work[*column as usize];
-            }
-            end = start - 1 - row.lower as usize;
-            work[k] = sum * inverse;
-            answer[*old] = work[k];
+        let (lower, rest) = self.factors.split_at(self.lower.len());
+        for ((row, column), factor) in self.lower.iter().zip(lower) {
+            work[*row as usize] -= factor * work[*column as usize];
+        }
+        for (value, inverse) in work.iter_mut().zip(&self.inverse) {
+            *value *= inverse;
+        }
+        for ((row, column), factor) in self.upper.iter().zip(&rest[work.len()..]) {
+            work[*row as usize] -= factor * work[*column as usize];
+        }
+        for (value, old) in work.iter().zip(&self.order.columns) {
+            answer[*old] = *value;
         }
     }
 }
@@ -555,6 +572,20 @@ mod tests {
             columns: vec![0, 1],
         };
         assert!(Lu::new(&Pattern::new(2), &order, |_| true).is_none());
+    }
+
+    #[test]
+    fn a_determinant_that_changes_its_sign_is_noticed() {
+        let (pattern, _) = Pattern::build(2, &[(0, 0), (0, 1), (1, 0), (1, 1)]);
+        let order = Order::choose(&pattern, &[1.0, 1.0, 1.0, 2.0]).unwrap();
+        let mut lu = Lu::new(&pattern, &order, |_| true).unwrap();
+        let mut signs = |values: [f64; 4]| {
+            lu.factor(&values).unwrap();
+            lu.signs()
+        };
+        let before = signs([1.0, 1.0, 1.0, 2.0]);
+        assert_eq!(signs([1.0, 1.0, 1.0, 1.5]), before);
+        assert_ne!(signs([1.0, 1.0, 1.0, 0.5]), before);
     }
 
     #[test]

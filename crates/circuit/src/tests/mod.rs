@@ -3,13 +3,16 @@
 mod balance;
 mod edits;
 pub mod mistakes;
+mod notices;
 mod parts;
 mod promises;
 mod random;
 mod reference;
+mod rules;
+mod tipping;
 
 use crate::CircuitEngine;
-use lab_engine::{Engine, EngineError, ErrorCode, Load, Nanos, SceneInput, Value};
+use lab_engine::{Engine, EngineError, ErrorCode, Grade, Load, Nanos, SceneInput, Value};
 use serde_json::{json, Value as Json};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;

@@ -198,16 +198,6 @@ impl Builder<'_> {
     pub fn resistor(&mut self, a: Point, b: Point, ohms: f64) {
         let kind = Kind::Resistor {
             conductance: 1.0 / ohms,
-            joins: true,
-        };
-        self.element(kind, [a, b]);
-    }
-
-    /// The voltage path of a meter. It does not make one circuit out of two.
-    pub fn sensing_resistor(&mut self, a: Point, b: Point, ohms: f64) {
-        let kind = Kind::Resistor {
-            conductance: 1.0 / ohms,
-            joins: false,
         };
         self.element(kind, [a, b]);
     }
@@ -385,7 +375,7 @@ impl Builder<'_> {
         let kind = Kind::Lamp {
             state,
             filament,
-            memory: self.memory(1),
+            memory: self.memory(2),
         };
         self.element(kind, [a, b]);
         state
@@ -562,6 +552,11 @@ impl Builder<'_> {
         self.checked("power", "W", move |v| v.power(&points));
     }
 
+    /// The voltage between these points matters, although no current flows.
+    pub fn senses(&mut self, point: Point, other: Point) {
+        self.part().senses.push([point.node, other.node]);
+    }
+
     /// The quantities of a supply, whose current flows out of `plus`.
     pub fn supply(&mut self, plus: Point, minus: Point, strength: Option<(f64, f64)>) {
         self.checked("voltage", "V", move |v| v.between(plus, minus));
@@ -596,6 +591,7 @@ impl Builder<'_> {
             state,
             rate: Box::new(rate),
             decay,
+            counts_impulses: true,
         });
     }
 
@@ -621,6 +617,9 @@ impl Builder<'_> {
             let value = value(v);
             value * value
         });
+        if let Some(square) = self.net.observers.last_mut() {
+            square.counts_impulses = false;
+        }
         self.checked(name, unit, move |v| mean(v).max(0.0).sqrt());
     }
 
