@@ -84,11 +84,15 @@ test("WB-20, WB-22: time runs, pauses, steps and returns exactly to the start", 
   await expect(page.getByText(/^Time: 0\.[4-9] s/)).toBeVisible();
   await expect(voltage).not.toHaveText(/^0\sV/);
   await page.getByRole("button", { name: "Pause" }).click();
-  // A last result may still be under way.
-  await page.waitForTimeout(150);
-  const paused = await voltage.textContent();
-  await page.waitForTimeout(150);
-  expect(await voltage.textContent()).toBe(paused);
+  // Last results may still be under way, but then it stands still.
+  let paused = await voltage.textContent();
+  const isStill = async () => {
+    const before = paused;
+    await page.waitForTimeout(150);
+    paused = await voltage.textContent();
+    return paused === before;
+  };
+  await expect.poll(isStill).toBe(true);
   await page.getByRole("button", { name: "Single step" }).click();
   await expect(voltage).not.toHaveText(paused ?? "");
   await page.getByRole("button", { name: "Reset" }).click();

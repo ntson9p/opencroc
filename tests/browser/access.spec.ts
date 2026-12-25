@@ -323,12 +323,16 @@ test("WB-72, WB-74: with less motion, arrows show the current instead of moving 
   await page.getByRole("button", { name: "Run", exact: true }).click();
   const wire = () => pixelsAt(page, [0, -20], 12);
   const empty = await wire();
-  await page.waitForTimeout(1500);
-  const arrow = await wire();
-  expect(arrow).not.toEqual(empty);
-  // Time goes on, but nothing moves there.
-  await page.waitForTimeout(400);
-  expect(await wire()).toEqual(arrow);
+  // Time goes on, but once the current is steady, nothing moves there.
+  const isStillArrow = async () => {
+    const arrow = JSON.stringify(await wire());
+    for (const pause of [90, 130, 170]) {
+      await page.waitForTimeout(pause);
+      if (JSON.stringify(await wire()) !== arrow) return false;
+    }
+    return arrow !== JSON.stringify(empty);
+  };
+  await expect.poll(isStillArrow).toBe(true);
 });
 
 test("WB-74: the colours that the user has forced are respected", async ({ page, browserName }) => {
