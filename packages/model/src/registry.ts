@@ -1,14 +1,19 @@
 import { z } from "zod";
 import placeholder from "../../../data/parts/bench.placeholder.json" with { type: "json" };
+import junction from "../../../data/parts/circuit.junction.json" with { type: "json" };
 import { circuitPartData } from "./circuit-parts.ts";
+import { commonPartData } from "./common-parts.ts";
 import {
+  ASSET_NAME,
   describeIssue,
+  endSchema,
   levelSchema,
   localTextSchema,
   pointSchema,
   subjectSchema,
   typeSchema,
   type Value,
+  valueSchema,
 } from "./schema.ts";
 
 const nameSchema = z.string().regex(/^[a-z][A-Za-z0-9]{0,63}$/);
@@ -39,11 +44,51 @@ const choicePropSchema = z
   })
   .refine((prop) => Object.hasOwn(prop.choices, prop.default), "default is not a choice");
 
-const propSchema = z.discriminatedUnion("kind", [
+/**
+ * Names something else in the lab, or nothing (""): a quantity such as
+ * "l1.current", a property such as "sw1.closed", or an image in the file.
+ */
+const referencePropSchema = z.strictObject({
+  kind: z.enum(["quantity", "property", "image"]),
+  name: localTextSchema,
+  default: z.literal(""),
+});
+
+/** Any value: the one that a button gives to the property it controls. */
+const valuePropSchema = z.strictObject({
+  kind: z.literal("value"),
+  name: localTextSchema,
+  default: valueSchema,
+});
+
+export const propSchema = z.discriminatedUnion("kind", [
   numberPropSchema,
   flagPropSchema,
   choicePropSchema,
+  referencePropSchema,
+  valuePropSchema,
 ]);
+
+export const GROUPS = [
+  "supplies",
+  "switches",
+  "resistors",
+  "storage",
+  "outputs",
+  "semiconductors",
+  "chips",
+  "logic",
+  "blocks",
+  "meters",
+  "displays",
+  "controls",
+  "instruments",
+  "notes",
+] as const;
+export type Group = (typeof GROUPS)[number];
+
+/** Parts of this subject can be used in every scene. Engines never see them. */
+export const COMMON = "common";
 
 const definitionSchema = z.strictObject({
   type: typeSchema,
@@ -51,11 +96,23 @@ const definitionSchema = z.strictObject({
   aliases: z.array(typeSchema).readonly(),
   subject: subjectSchema,
   level: levelSchema,
+  /** Place in the library. Parts without a group are not listed. */
+  group: z.enum(GROUPS).optional(),
   name: localTextSchema,
+  /** The usual letters in circuit diagrams, such as "R". */
+  symbol: z.string().optional(),
+  /** Other words that people search for, by language. */
+  words: z.record(z.string(), z.array(z.string()).readonly()).optional(),
   /** Width and height on the bench, in millimetres. */
   size: pointSchema,
+  /** Properties that hold the width and height, for parts whose size can be changed. */
+  resize: z.tuple([z.string(), z.string().nullable()]).readonly().optional(),
   /** Connection points, measured from the centre of the part. */
   ports: z.record(nameSchema, pointSchema),
+  /** Properties and quantities whose values are written next to the part. */
+  labels: z.array(nameSchema).readonly().optional(),
+  /** The property that is changed by using the part, such as pressing a switch. */
+  operate: nameSchema.optional(),
   props: z.record(nameSchema, propSchema),
   quantities: z.record(nameSchema, z.strictObject({ name: localTextSchema, unit: z.string() })),
 });
@@ -100,11 +157,26 @@ export function problemWith(prop: PropDefinition, value: Value): string | undefi
       return typeof value === "string" && Object.hasOwn(prop.choices, value)
         ? undefined
         : `one of: ${Object.keys(prop.choices).join(", ")}`;
+    case "value":
+      return undefined;
+    case "image":
+      return typeof value === "string" && (value === "" || ASSET_NAME.test(value))
+        ? undefined
+        : 'the name of an image, such as "assets/photo.png"';
+    default:
+      return typeof value === "string" && (value === "" || endSchema.safeParse(value).success)
+        ? undefined
+        : `the name of a ${prop.kind}, such as "part1.name"`;
   }
 }
 
-/** Parts that the app offers. */
-export const standardParts = new Registry([placeholder]);
-
-/** Ready for the engine and for tests. They join the app in M2, with their artwork. */
+/** The circuit parts of the library. */
 export const circuitParts = new Registry(circuitPartData);
+
+/** Everything that the app knows. */
+export const standardParts = new Registry([
+  placeholder,
+  ...circuitPartData,
+  junction,
+  ...commonPartData,
+]);

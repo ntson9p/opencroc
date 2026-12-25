@@ -3,10 +3,13 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "meters",
   "name": {
     "en": "Galvanometer",
     "vi": "Điện kế"
   },
+  "symbol": "G",
+  "words": { "en": ["sensitive", "centre zero", "needle"], "vi": ["đo dòng nhỏ", "kim"] },
   "size": [40, 40],
   "ports": {
     "a": [-20, 0],

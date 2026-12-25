@@ -3,15 +3,22 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "meters",
   "name": {
     "en": "Ammeter",
     "vi": "Ampe kế"
+  },
+  "symbol": "A",
+  "words": {
+    "en": ["current meter", "amperes", "multimeter"],
+    "vi": ["đo dòng điện", "cường độ", "đồng hồ đo"]
   },
   "size": [40, 40],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "labels": ["current"],
   "props": {
     "internalResistance": {
       "kind": "number",

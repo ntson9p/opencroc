@@ -3,9 +3,14 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "outputs",
   "name": {
     "en": "Electromagnet",
     "vi": "Nam châm điện"
+  },
+  "words": {
+    "en": ["magnet", "coil", "magnetic field"],
+    "vi": ["nam châm", "cuộn dây", "từ trường"]
   },
   "size": [40, 40],
   "ports": {

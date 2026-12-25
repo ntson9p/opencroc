@@ -3,15 +3,21 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "supplies",
   "name": {
     "en": "Signal generator",
     "vi": "Máy phát tín hiệu"
+  },
+  "words": {
+    "en": ["function generator", "wave", "oscillator", "sine", "square", "triangle", "pulse"],
+    "vi": ["máy phát hàm", "tạo sóng", "dao động", "sin", "vuông", "tam giác"]
   },
   "size": [40, 40],
   "ports": {
     "plus": [-20, 0],
     "minus": [20, 0]
   },
+  "labels": ["amplitude", "frequency"],
   "props": {
     "waveform": {
       "kind": "choice",

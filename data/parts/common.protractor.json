@@ -1,0 +1,32 @@
+{
+  "type": "common.protractor",
+  "aliases": [],
+  "subject": "common",
+  "level": "starter",
+  "group": "instruments",
+  "name": {
+    "en": "Protractor",
+    "vi": "Thước đo góc"
+  },
+  "words": {
+    "en": ["angle", "degrees", "measure"],
+    "vi": ["góc", "độ", "thước đo độ"]
+  },
+  "size": [100, 50],
+  "resize": ["width", "width/2"],
+  "ports": {},
+  "props": {
+    "width": {
+      "kind": "number",
+      "name": {
+        "en": "Width",
+        "vi": "Chiều rộng"
+      },
+      "unit": "mm",
+      "min": 50,
+      "max": 500,
+      "default": 100
+    }
+  },
+  "quantities": {}
+}

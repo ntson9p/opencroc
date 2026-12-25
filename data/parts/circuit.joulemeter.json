@@ -3,9 +3,15 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "meters",
   "name": {
     "en": "Joulemeter",
     "vi": "Đồng hồ đo điện năng"
+  },
+  "symbol": "J",
+  "words": {
+    "en": ["energy meter", "electricity meter"],
+    "vi": ["công tơ điện", "đo năng lượng", "đo điện năng"]
   },
   "size": [40, 40],
   "ports": {
@@ -14,6 +20,7 @@
     "plus": [0, -20],
     "minus": [0, 20]
   },
+  "labels": ["energy"],
   "props": {},
   "quantities": {
     "power": {

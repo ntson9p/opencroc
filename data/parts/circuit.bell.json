@@ -3,10 +3,12 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "outputs",
   "name": {
     "en": "Bell",
     "vi": "Chuông điện"
   },
+  "words": { "en": ["doorbell", "ring", "sound"], "vi": ["chuông điện", "chuông cửa", "âm thanh"] },
   "size": [40, 40],
   "ports": {
     "a": [-20, 0],

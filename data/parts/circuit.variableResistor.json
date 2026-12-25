@@ -3,15 +3,23 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "resistors",
   "name": {
     "en": "Variable resistor",
     "vi": "Biến trở"
+  },
+  "symbol": "VR",
+  "words": {
+    "en": ["rheostat", "adjustable"],
+    "vi": ["điện trở thay đổi", "con chạy", "chiết áp", "VR"]
   },
   "size": [40, 20],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "labels": ["maxResistance"],
+  "operate": "position",
   "props": {
     "maxResistance": {
       "kind": "number",

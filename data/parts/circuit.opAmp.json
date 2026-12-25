@@ -3,9 +3,14 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "chips",
   "name": {
     "en": "Op-amp (realistic)",
     "vi": "Khuếch đại thuật toán (thực tế)"
+  },
+  "words": {
+    "en": ["operational amplifier", "op-amp", "opamp", "741"],
+    "vi": ["khuếch đại thuật toán", "op-amp", "opamp", "741"]
   },
   "size": [60, 40],
   "ports": {

@@ -3,15 +3,19 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "meters",
   "name": {
     "en": "Ohmmeter",
     "vi": "Ôm kế"
   },
+  "symbol": "Ω",
+  "words": { "en": ["resistance meter", "multimeter"], "vi": ["đo điện trở", "đồng hồ đo"] },
   "size": [40, 40],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "labels": ["resistance"],
   "props": {},
   "quantities": {
     "resistance": {

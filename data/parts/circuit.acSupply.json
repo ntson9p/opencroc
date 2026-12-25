@@ -3,15 +3,22 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "supplies",
   "name": {
     "en": "A.C. supply",
     "vi": "Nguồn xoay chiều"
+  },
+  "symbol": "AC",
+  "words": {
+    "en": ["power supply", "mains", "alternating", "source", "a.c."],
+    "vi": ["nguồn điện", "xoay chiều", "điện lưới"]
   },
   "size": [40, 40],
   "ports": {
     "plus": [-20, 0],
     "minus": [20, 0]
   },
+  "labels": ["rmsVoltage", "frequency"],
   "props": {
     "rmsVoltage": {
       "kind": "number",

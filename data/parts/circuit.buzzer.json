@@ -3,10 +3,12 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "outputs",
   "name": {
     "en": "Buzzer",
     "vi": "Còi điện"
   },
+  "words": { "en": ["sound", "beeper", "alarm"], "vi": ["còi báo", "còi", "chuông", "âm thanh"] },
   "size": [40, 40],
   "ports": {
     "plus": [-20, 0],

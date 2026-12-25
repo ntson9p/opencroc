@@ -3,15 +3,19 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "switches",
   "name": {
     "en": "Fuse",
     "vi": "Cầu chì"
   },
+  "symbol": "F",
+  "words": { "en": ["protection", "melt"], "vi": ["bảo vệ", "nóng chảy", "chì"] },
   "size": [40, 20],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "labels": ["ratedCurrent"],
   "props": {
     "ratedCurrent": {
       "kind": "number",

@@ -3,15 +3,21 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "supplies",
   "name": {
     "en": "Battery",
     "vi": "Bộ pin"
+  },
+  "words": {
+    "en": ["cells", "power", "source", "accumulator"],
+    "vi": ["pin", "ắc quy", "nguồn điện", "nguồn một chiều"]
   },
   "size": [40, 30],
   "ports": {
     "plus": [-20, 0],
     "minus": [20, 0]
   },
+  "labels": ["voltage"],
   "props": {
     "voltage": {
       "kind": "number",

@@ -1,0 +1,77 @@
+{
+  "type": "common.text",
+  "aliases": [],
+  "subject": "common",
+  "level": "starter",
+  "group": "notes",
+  "name": {
+    "en": "Text",
+    "vi": "Văn bản"
+  },
+  "words": {
+    "en": ["label", "note", "caption", "write"],
+    "vi": ["chữ", "nhãn", "ghi chú", "chú thích"]
+  },
+  "size": [80, 10],
+  "resize": ["width", null],
+  "ports": {},
+  "props": {
+    "width": {
+      "kind": "number",
+      "name": {
+        "en": "Width",
+        "vi": "Chiều rộng"
+      },
+      "unit": "mm",
+      "min": 10,
+      "max": 2000,
+      "default": 80
+    },
+    "size": {
+      "kind": "number",
+      "name": {
+        "en": "Letter size",
+        "vi": "Cỡ chữ"
+      },
+      "unit": "mm",
+      "min": 2,
+      "max": 50,
+      "default": 5
+    },
+    "colour": {
+      "kind": "choice",
+      "name": {
+        "en": "Colour",
+        "vi": "Màu"
+      },
+      "choices": {
+        "ink": {
+          "en": "Black or white",
+          "vi": "Đen hoặc trắng"
+        },
+        "soft": {
+          "en": "Grey",
+          "vi": "Xám"
+        },
+        "red": {
+          "en": "Red",
+          "vi": "Đỏ"
+        },
+        "orange": {
+          "en": "Orange",
+          "vi": "Cam"
+        },
+        "green": {
+          "en": "Green",
+          "vi": "Xanh lục"
+        },
+        "blue": {
+          "en": "Blue",
+          "vi": "Xanh lam"
+        }
+      },
+      "default": "ink"
+    }
+  },
+  "quantities": {}
+}

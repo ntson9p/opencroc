@@ -3,15 +3,21 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "switches",
   "name": {
     "en": "Push-to-make switch",
     "vi": "Nút nhấn thường hở"
+  },
+  "words": {
+    "en": ["push button", "momentary", "press"],
+    "vi": ["nút nhấn", "nút bấm", "nhấn giữ"]
   },
   "size": [40, 20],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "operate": "pressed",
   "props": {
     "pressed": {
       "kind": "flag",

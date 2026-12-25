@@ -3,9 +3,15 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "semiconductors",
   "name": {
     "en": "Diode",
     "vi": "Đi-ốt"
+  },
+  "symbol": "D",
+  "words": {
+    "en": ["rectifier", "p-n junction"],
+    "vi": ["đi-ốt", "diode", "điốt", "chỉnh lưu", "tiếp giáp p-n"]
   },
   "size": [40, 20],
   "ports": {

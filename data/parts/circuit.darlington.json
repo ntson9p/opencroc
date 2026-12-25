@@ -3,16 +3,20 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "semiconductors",
   "name": {
     "en": "Darlington pair",
     "vi": "Cặp Darlington"
   },
+  "symbol": "Q",
+  "words": { "en": ["transistor", "high gain"], "vi": ["tranzito", "transistor", "khuếch đại"] },
   "size": [40, 40],
   "ports": {
     "collector": [10, -20],
     "base": [-20, 0],
     "emitter": [10, 20]
   },
+  "labels": ["gain"],
   "props": {
     "gain": {
       "kind": "number",

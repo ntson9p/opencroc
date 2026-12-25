@@ -3,9 +3,14 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "blocks",
   "name": {
     "en": "Shift register",
     "vi": "Thanh ghi dịch"
+  },
+  "words": {
+    "en": ["serial parallel", "8-bit"],
+    "vi": ["thanh ghi", "nối tiếp song song", "8 bit"]
   },
   "size": [60, 180],
   "ports": {

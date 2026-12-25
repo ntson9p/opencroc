@@ -3,15 +3,21 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "supplies",
   "name": {
     "en": "Cell",
     "vi": "Pin"
+  },
+  "words": {
+    "en": ["battery", "dry cell", "power", "source"],
+    "vi": ["viên pin", "nguồn điện", "nguồn một chiều"]
   },
   "size": [40, 20],
   "ports": {
     "plus": [-20, 0],
     "minus": [20, 0]
   },
+  "labels": ["voltage"],
   "props": {
     "voltage": {
       "kind": "number",

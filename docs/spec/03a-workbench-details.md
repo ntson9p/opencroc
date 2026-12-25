@@ -1,0 +1,191 @@
+# 03a · Workbench details (R1)
+
+The exact behaviour behind the requirements in [03](03-workbench.md) and the first table of [04](04-circuits.md). Tests are written from this page. Lengths on the bench are in millimetres (mm) at 100% zoom.
+
+## Things on the bench
+
+Everything on the bench is a part: a lamp, a text, a ruler or a slider. So moving, copying, aligning, locking and undo work the same way for all of them. Part types that begin with `common.` can be used in every subject. The engines never see them.
+
+| Group | Types |
+|---|---|
+| Notes | `text`, `image`, `arrow`, `line`, `rectangle`, `ellipse` |
+| Instruments | `ruler`, `protractor`, `stopwatch` |
+| Displays | `number`, `bar` |
+| Controls | `slider`, `button` |
+
+Graphs and tables are not on the bench but in the panel below it.
+
+## Building
+
+| Topic | Rule |
+|---|---|
+| Adding | **Drag** from the library. Or **click** a part in the library and click where it should go; Escape cancels. Or press **Enter** on it: it is placed on a free spot near the middle of the view |
+| Grid | 5 mm. Holding Alt switches all snapping off |
+| Connection points | If a free connection point of a moved part comes within 6 mm of a point of another part, the part jumps so that both meet. On release they are connected |
+| Dropping on a wire | A part is inserted if its centre is within 6 mm of the wire. A part with two connection points turns to the direction of the wire. Any other part is inserted only if exactly two of its points lie on the wire |
+| Dropping on a part | If the centres are within 8 mm and the new part fits, the app asks whether to replace the old one. It fits if every connected point has a partner: the point of the same name, or, if both parts have two points, the one in the same place of the order |
+| Several parts | Shift + click adds or removes one. Shift + drag on the empty bench draws a frame. On touch screens, "Select several" does both |
+| Align | Left, centre, right, top, middle, bottom. Needs two or more parts |
+| Paste | Copies keep their wires to each other. They appear 10 mm to the right and below, or at the pointer |
+
+### Wires
+
+- Wires run horizontally and vertically by themselves. They leave a part in the direction of its connection point and avoid crossing parts where a simple route exists.
+- Dragging a wire makes a **corner** that stays where it was dropped. A corner is a part of the type `circuit.junction` with one connection point. It has no electrical effect.
+- Starting or ending a wire on another wire makes a corner there and joins both. A place where three or more wires meet has a dot. Wires that cross without a dot are not connected.
+- A corner disappears when its last wire is removed.
+
+### Locks
+
+| Lock | Effect |
+|---|---|
+| Part | It cannot be moved, turned, changed or removed. Wires can still be joined to it, so a teacher can set out parts for students to connect |
+| Scene | The same for all its parts. Nothing can be added, no wire changed, and the scene cannot be removed |
+
+In both cases, a property can still be changed if a slider or button in the scene controls it: with that control or on the part itself. Graphs, tables and the way a scene is shown are never locked, so students can always measure. Locks protect against accidents. Anyone can open them. They count for every command, wherever it comes from.
+
+## Values
+
+**Typing.** A number may be followed by a prefix and a unit. Spaces do not matter, and both `.` and `,` are decimal signs.
+
+| Typed | In a field in | Meaning |
+|---|---|---|
+| `4k7` | Ω | 4,700 Ω. A prefix can stand for the decimal sign |
+| `10 µF`, `10u` | F | 0.00001 F |
+| `0.1 M` | Ω | 100,000 Ω |
+| `0.1 M` | mol/L (chemistry, R4) | 0.1 mol/L |
+| `20 mA` | A | 0.02 A |
+| `25 °C`, `25` | K | 298.15 K |
+
+Prefixes: p, n, u or µ, m, k or K, M, G. `m` and `M` are different. Another unit than that of the field is refused.
+
+**Showing.** Values are shown with a prefix, so that one to three digits stand before the decimal sign. Temperatures are shown in °C.
+
+| Level | Digits | Accuracy |
+|---|---|---|
+| Starter | Whole numbers; one decimal below 10 | On request |
+| Standard | 3 significant figures | On request |
+| Advanced | 4 significant figures | With ± |
+
+What the user typed is never rounded. At every level, a reading with the grade "trend only" is marked with ≈, in words for screen readers.
+
+## Running
+
+| Topic | Rule |
+|---|---|
+| Speeds | 0.001× to 100× in steps of 1–2–5 |
+| Step | Advances by 20 ms × speed |
+| Reset | Time returns to zero, and with it charges, temperatures, broken parts and graphs, exactly as before the first run. Edits stay, such as a switch that was closed meanwhile. Undo takes them back |
+| Operating parts | A click switches a switch, a logic input or a circuit breaker. Push buttons act while they are held down. Parts with an adjustable value, such as a potentiometer, show a slider while they are selected |
+| Problems | Shown next to the part, in plain words, with a suggestion. A short circuit stays visible for at least one second, because with alternating voltage it comes and goes |
+
+### Moving dots
+
+Dots stand 10 mm apart on the wires. **Each dot stands for the same charge**, so as many dots arrive at a branch as leave it, and twice the current moves them twice as fast. The charge is written on the bench, for example "1 dot = 5 mC".
+
+The charge per dot is 1, 2 or 5 × 10ⁿ coulomb. It is chosen so that the largest average current since the start moves the dots at 25 to 62.5 mm per real second. It grows when a larger current flows, and is chosen anew only after a reset, or when the speed or the scene changes.
+
+With alternating current the dots move to and fro, which is hard to see at 50 Hz unless the lab runs slowly.
+
+Where parallel wires join the same two points, the engine cannot know how the current divides. The app shows it as if all wires had the same small resistance.
+
+If the device asks for reduced motion, arrows show the direction instead, and their size the current.
+
+### Wire colours
+
+Off by default. When on, the colour goes from blue (below 0 V) over grey (0 V) to orange (above 0 V). The strongest colour stands for the largest voltage since the start. Each piece of wiring also shows its voltage as a number.
+
+### Pictures and symbols
+
+A scene shows pictures or symbols. Unless the author has chosen, pictures are shown at Starter level and symbols otherwise. Whether symbols follow IEC 60617 or the American style (ANSI) is a choice of the user, like the language. It starts as American only if the device is set to the USA.
+
+## Measuring
+
+| Topic | Rule |
+|---|---|
+| Recording | While the lab runs, quantities in graphs are recorded at every step of the calculation, but not more often than 200 times per screen frame at 60 frames per second |
+| Limit | 100,000 moments. After that, every second moment of the older half is dropped |
+| Axes | Any quantity or time across; up to 8 quantities up. Each unit gets its own strip with its own scale. The strips lie above each other and share the axis across |
+| Zoom and pan | Wheel or pinch; drag; the buttons; the keys +, −, arrows and 0 for everything |
+| Cursor | Shows the values of all lines at one moment. It moves with the pointer or the arrow keys |
+| Gradient | Of the straight line through the recorded points just before and after the cursor, 1% of the visible width apart |
+| Area | Between the line and zero, from mark A to mark B. Trapezium rule. Below zero counts as negative |
+| Best fit | Least squares for y = mx + c or y = mx, over the visible points of one line. Shows m and c with units, and R² |
+| Theory curve | A formula in x, in SI units |
+
+**Formulas** may contain numbers, `x` (or `t` if time is across), `+ − * / ^`, brackets, `pi`, `e` and the functions `sqrt sin cos tan asin acos atan exp ln log abs`. Angles are in radians, `log` is base 10. `2x` means `2*x`, and `-x^2` means `-(x^2)`. `×`, `·`, `÷`, `²`, `³`, `√` and `π` are understood.
+
+**Tables** have columns of three kinds: a measured quantity or time, typed numbers, or a formula with other columns, such as `c2/c1`. "Record a row" stores the present readings. Tables hold up to 1,000 rows and 12 columns. Their columns can be shown in a graph. CSV files use the decimal sign of the chosen language, with `;` between the values if that sign is a comma.
+
+**Accuracy.** Every shown quantity can tell its grade, tolerance, method and sources ([11](11-accuracy.md)). Typed, calculated and fitted values have no grade.
+
+**Measurement errors.** Two settings per scene, both 0 by default:
+
+- *Systematic*: every reading is too large by this share, from −20% to 20%.
+- *Random*: the standard deviation of a reading as a share of its size, up to 20%.
+
+reading = value × (1 + systematic + random × z), where z is a random number with mean 0 and standard deviation 1. It depends only on the seed of the lab, the quantity and the simulated time, so the same lab gives the same readings everywhere. z is the sum of 12 evenly distributed numbers minus 6, which is close to a normal distribution. While errors are on, the bench says so. They change what displays, graphs and tables show, never the calculation or the checks of an activity.
+
+## Presenting
+
+| Topic | Rule |
+|---|---|
+| Images | PNG, JPEG or WebP. Images wider or higher than 2,000 pixels are made smaller. Each needs a description, or is marked as decoration |
+| Stopwatch | Measures simulated time |
+| Slider | For one number, with its own limits. Moves in 100 steps, or on a logarithmic scale if the limits are more than 1,000 times apart and positive |
+| Button | Switches a yes/no property over, or sets a property to a given value |
+| Part tray | A list of part types for one scene. While it exists, the library shows only these |
+| Full screen | Hides everything except the bench, its scenes, and larger run controls. Where the browser has no full-screen mode, as on iPhones, the app fills the window |
+| Export | PNG at twice the size, or SVG. Shows the whole scene as it is at this moment |
+
+## Activities
+
+An activity belongs to a lab. Each step has a text and may have a picture, a scene to show, a hint, and checks. All checks of a step must be true at the same moment; the step is then done and stays done. Steps without checks are done when the student goes on. A student can always go on and back.
+
+| Check | True if |
+|---|---|
+| `value` | A quantity lies between a lower and an upper limit. At least one limit is needed |
+| `connected` | Wires join two connection points, directly or through others |
+| `property` | A property has a given value |
+| `parts` | At least so many parts of a type are in the scene |
+
+Checks are looked at ten times per second. What a student has done is not stored in the lab.
+
+An activity states its author, licence and syllabus sections. Its level is that of the lab, and its languages are those of its texts.
+
+## Saving and sharing
+
+| Topic | Rule |
+|---|---|
+| Automatic saving | Half a second after each change, and at once when the page is hidden. Every lab has its own entry under "My labs" |
+| Opening another lab | The present one stays under "My labs". Only if saving in the browser is impossible does the app ask first |
+| Shared links and files | Become an entry of their own with the first change. They never replace another one |
+| Two tabs | A lab that is open in another tab is opened as a copy |
+| Clearing | "My labs" says that clearing the browser's data deletes them, and offers to download all in one ZIP file |
+| Offline | After the first visit everything works without a network. A new version is loaded in the background and used from the next start, when all tabs of the app were closed |
+| Embedding | `?embed=view` shows the bench, run controls, displays and controls, and allows nothing else to change. `?embed=full` is the whole app. Neither saves automatically |
+
+## Keyboard
+
+Works when a part in the list of the bench has the focus. Tab moves between parts.
+
+| Key | Effect |
+|---|---|
+| Arrows | Move by 5 mm |
+| Space | Operate: switch, press |
+| Enter | Go to the properties |
+| Shift + Enter | Add to the selection or remove from it |
+| R, F | Turn by 90°, flip |
+| W | Go to the connections of the part. Each point has a list of everything it can be connected to |
+| Delete | Remove |
+| Ctrl + A, C, X, V, D | Select all, copy, cut, paste, duplicate |
+| Ctrl + Z, Y | Undo, redo. Work everywhere |
+| Escape | Give up the present action, or select nothing |
+
+## Text description
+
+Screen readers get the bench as a list. Each part says its name, what it is connected to, its present values and problems. A part with two connected points reads as in "Lamp 1 connects Battery 1 + to Switch 1 a". Wires that only pass through corners are described by their ends.
+
+## Sound
+
+Buzzers, bells and loudspeakers sound while the lab runs, louder with larger values. They also show waves whose size follows the loudness. Sound is off in labs opened from a link or embedded, until the user switches it on. Pitches are an illustration, except for a loudspeaker: it plays the frequency of its current, from 20 Hz to 5 kHz, as it is at normal speed.

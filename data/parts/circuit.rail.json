@@ -3,14 +3,21 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "supplies",
   "name": {
     "en": "Voltage rail",
     "vi": "Đường cấp điện áp"
+  },
+  "symbol": "VCC",
+  "words": {
+    "en": ["voltage rail", "supply", "Vdd", "positive"],
+    "vi": ["đường nguồn", "nguồn dương"]
   },
   "size": [20, 20],
   "ports": {
     "out": [0, 10]
   },
+  "labels": ["voltage"],
   "props": {
     "voltage": {
       "kind": "number",

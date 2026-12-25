@@ -3,9 +3,15 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "supplies",
   "name": {
     "en": "Ground",
     "vi": "Nối đất"
+  },
+  "symbol": "GND",
+  "words": {
+    "en": ["earth", "0 V", "zero volts", "reference"],
+    "vi": ["đất", "mát", "tiếp đất", "0 V"]
   },
   "size": [20, 20],
   "ports": {

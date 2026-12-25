@@ -3,15 +3,19 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "supplies",
   "name": {
     "en": "Current source",
     "vi": "Nguồn dòng"
   },
+  "symbol": "I",
+  "words": { "en": ["constant current", "source"], "vi": ["dòng không đổi", "nguồn"] },
   "size": [40, 40],
   "ports": {
     "plus": [-20, 0],
     "minus": [20, 0]
   },
+  "labels": ["current"],
   "props": {
     "current": {
       "kind": "number",

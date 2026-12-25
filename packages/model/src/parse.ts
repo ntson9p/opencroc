@@ -1,5 +1,5 @@
 import { LabError } from "./errors.ts";
-import { describeIssue, FORBIDDEN_KEYS, type Lab, labSchema } from "./schema.ts";
+import { type Display, describeIssue, FORBIDDEN_KEYS, type Lab, labSchema } from "./schema.ts";
 
 const MAX_DEPTH = 16;
 
@@ -23,6 +23,12 @@ function invalid(detail: string): LabError {
 
 const partOf = (end: string) => end.slice(0, end.indexOf("."));
 
+/** Everything that a graph or table shows, such as "l1.current". */
+export function endsOf({ x, y = [], columns = [] }: Display): string[] {
+  const sources = [x, ...y, ...columns.map(({ from }) => from)];
+  return sources.filter((source) => source !== undefined && source !== "time") as string[];
+}
+
 /** Rules that a schema cannot express: names are unique and point to something. */
 function checkReferences(lab: Lab): void {
   const sceneIds = new Set<string>();
@@ -36,17 +42,18 @@ function checkReferences(lab: Lab): void {
       ids.add(id);
     }
     const parts = new Set(scene.parts.map((part) => part.id));
-    const ends = [
-      ...scene.connections.flat(),
-      ...scene.displays.flatMap((display) => [
-        ...(display.x === undefined || display.x === "time" ? [] : [display.x]),
-        ...display.y,
-      ]),
-    ];
-    for (const end of ends) {
-      if (!parts.has(partOf(end))) {
-        throw invalid(`"${end}" in scene "${scene.id}" points to a part that does not exist`);
+    // Graphs may also show the columns of a table.
+    const wires = scene.connections.flat().filter((end) => !parts.has(partOf(end)));
+    const lines = scene.displays.flatMap(endsOf).filter((end) => !ids.has(partOf(end)));
+    for (const end of [...wires, ...lines]) {
+      throw invalid(`"${end}" in scene "${scene.id}" points to a part that does not exist`);
+    }
+    for (const { id, type, y, columns } of scene.displays) {
+      if ((type === "graph" && !y) || (type === "table" && !columns)) {
+        throw invalid(`the ${type} "${id}" in scene "${scene.id}" shows nothing`);
       }
+      const names = columns?.map((column) => column.id) ?? [];
+      if (new Set(names).size < names.length) throw invalid(`"${id}" has two equal columns`);
     }
   }
 }

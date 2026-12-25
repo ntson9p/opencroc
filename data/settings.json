@@ -1,0 +1,113 @@
+{
+  "common": {
+    "systematicError": {
+      "kind": "number",
+      "name": {
+        "en": "Systematic error of readings",
+        "vi": "Sai số hệ thống của số đo"
+      },
+      "unit": "",
+      "min": -0.2,
+      "max": 0.2,
+      "default": 0
+    },
+    "randomError": {
+      "kind": "number",
+      "name": {
+        "en": "Random error of readings",
+        "vi": "Sai số ngẫu nhiên của số đo"
+      },
+      "unit": "",
+      "min": 0,
+      "max": 0.2,
+      "default": 0
+    }
+  },
+  "circuit": {
+    "view": {
+      "kind": "choice",
+      "name": {
+        "en": "Parts are shown as",
+        "vi": "Linh kiện hiển thị bằng"
+      },
+      "choices": {
+        "picture": {
+          "en": "Pictures",
+          "vi": "Hình vẽ"
+        },
+        "symbol": {
+          "en": "Symbols",
+          "vi": "Kí hiệu"
+        }
+      },
+      "default": "symbol"
+    },
+    "current": {
+      "kind": "choice",
+      "name": {
+        "en": "Moving dots",
+        "vi": "Chấm chuyển động"
+      },
+      "choices": {
+        "none": {
+          "en": "None",
+          "vi": "Không hiện"
+        },
+        "conventional": {
+          "en": "Conventional current",
+          "vi": "Chiều dòng điện quy ước"
+        },
+        "electrons": {
+          "en": "Electron flow",
+          "vi": "Chiều êlectron"
+        }
+      },
+      "default": "conventional"
+    },
+    "wireColours": {
+      "kind": "choice",
+      "name": {
+        "en": "Wire colours",
+        "vi": "Màu dây dẫn"
+      },
+      "choices": {
+        "none": {
+          "en": "Plain",
+          "vi": "Một màu"
+        },
+        "voltage": {
+          "en": "By voltage",
+          "vi": "Theo điện thế"
+        }
+      },
+      "default": "none"
+    },
+    "protectParts": {
+      "kind": "flag",
+      "name": {
+        "en": "Protect parts from overload",
+        "vi": "Bảo vệ linh kiện khỏi quá tải"
+      },
+      "default": false
+    },
+    "logicVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Supply of logic parts",
+        "vi": "Nguồn của linh kiện logic"
+      },
+      "unit": "V",
+      "min": 1,
+      "max": 100,
+      "default": 5
+    },
+    "wiredLogicSupply": {
+      "kind": "flag",
+      "name": {
+        "en": "Wire the supply of logic parts by hand",
+        "vi": "Tự nối nguồn cho linh kiện logic"
+      },
+      "default": false
+    }
+  }
+}

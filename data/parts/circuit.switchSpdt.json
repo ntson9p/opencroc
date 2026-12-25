@@ -3,9 +3,15 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "switches",
   "name": {
     "en": "Two-way switch",
     "vi": "Công tắc hai ngả"
+  },
+  "symbol": "S",
+  "words": {
+    "en": ["two-way", "changeover", "SPDT", "toggle"],
+    "vi": ["chuyển mạch", "hai chiều", "ba cực", "SPDT"]
   },
   "size": [40, 40],
   "ports": {
@@ -13,6 +19,7 @@
     "a": [20, -10],
     "b": [20, 10]
   },
+  "operate": "position",
   "props": {
     "position": {
       "kind": "choice",

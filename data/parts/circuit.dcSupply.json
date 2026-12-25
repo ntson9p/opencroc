@@ -3,15 +3,22 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "supplies",
   "name": {
     "en": "Variable d.c. supply",
     "vi": "Nguồn một chiều điều chỉnh được"
+  },
+  "symbol": "DC",
+  "words": {
+    "en": ["power supply", "variable supply", "power pack", "source", "d.c."],
+    "vi": ["nguồn điện", "bộ nguồn", "nguồn điều chỉnh", "một chiều"]
   },
   "size": [40, 40],
   "ports": {
     "plus": [-20, 0],
     "minus": [20, 0]
   },
+  "labels": ["voltage"],
   "props": {
     "voltage": {
       "kind": "number",

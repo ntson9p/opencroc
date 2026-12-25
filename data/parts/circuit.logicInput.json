@@ -3,9 +3,14 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "logic",
   "name": {
     "en": "Logic input",
     "vi": "Đầu vào logic"
+  },
+  "words": {
+    "en": ["0 1", "high low", "switch", "logic state"],
+    "vi": ["mức logic", "0 1", "công tắc logic"]
   },
   "size": [40, 40],
   "ports": {
@@ -13,6 +18,7 @@
     "vcc": [0, -20],
     "gnd": [0, 20]
   },
+  "operate": "high",
   "props": {
     "high": {
       "kind": "flag",

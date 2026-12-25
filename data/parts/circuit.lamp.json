@@ -3,15 +3,21 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "outputs",
   "name": {
     "en": "Filament lamp",
     "vi": "Bóng đèn sợi đốt"
+  },
+  "words": {
+    "en": ["bulb", "light", "light bulb", "filament"],
+    "vi": ["bóng đèn", "đèn dây tóc", "đèn sợi đốt"]
   },
   "size": [40, 40],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "labels": ["ratedVoltage", "ratedPower"],
   "props": {
     "ratedVoltage": {
       "kind": "number",

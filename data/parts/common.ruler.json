@@ -1,0 +1,32 @@
+{
+  "type": "common.ruler",
+  "aliases": [],
+  "subject": "common",
+  "level": "starter",
+  "group": "instruments",
+  "name": {
+    "en": "Ruler",
+    "vi": "Thước kẻ"
+  },
+  "words": {
+    "en": ["length", "distance", "measure"],
+    "vi": ["đo chiều dài", "khoảng cách"]
+  },
+  "size": [200, 20],
+  "resize": ["length", null],
+  "ports": {},
+  "props": {
+    "length": {
+      "kind": "number",
+      "name": {
+        "en": "Length",
+        "vi": "Chiều dài"
+      },
+      "unit": "mm",
+      "min": 50,
+      "max": 1000,
+      "default": 200
+    }
+  },
+  "quantities": {}
+}

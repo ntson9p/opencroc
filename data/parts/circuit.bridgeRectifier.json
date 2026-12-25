@@ -3,9 +3,14 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "semiconductors",
   "name": {
     "en": "Bridge rectifier",
     "vi": "Cầu chỉnh lưu"
+  },
+  "words": {
+    "en": ["full wave", "diode bridge"],
+    "vi": ["cầu chỉnh lưu", "cầu diode", "hai nửa chu kì", "toàn sóng"]
   },
   "size": [40, 40],
   "ports": {

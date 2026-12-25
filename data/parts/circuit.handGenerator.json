@@ -3,15 +3,23 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "supplies",
   "name": {
     "en": "Hand generator",
     "vi": "Máy phát điện quay tay"
+  },
+  "symbol": "G",
+  "words": {
+    "en": ["dynamo", "crank", "generator"],
+    "vi": ["đinamô", "quay tay", "máy phát điện"]
   },
   "size": [40, 40],
   "ports": {
     "plus": [-20, 0],
     "minus": [20, 0]
   },
+  "labels": ["speed"],
+  "operate": "speed",
   "props": {
     "speed": {
       "kind": "number",

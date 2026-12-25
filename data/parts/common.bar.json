@@ -1,0 +1,50 @@
+{
+  "type": "common.bar",
+  "aliases": [],
+  "subject": "common",
+  "level": "starter",
+  "group": "displays",
+  "name": {
+    "en": "Bar display",
+    "vi": "Hiển thị cột"
+  },
+  "words": {
+    "en": ["gauge", "level", "meter", "measure"],
+    "vi": ["cột", "mức", "thanh"]
+  },
+  "size": [30, 60],
+  "ports": {},
+  "props": {
+    "quantity": {
+      "kind": "quantity",
+      "name": {
+        "en": "Quantity",
+        "vi": "Đại lượng"
+      },
+      "default": ""
+    },
+    "min": {
+      "kind": "number",
+      "name": {
+        "en": "Lowest value",
+        "vi": "Giá trị thấp nhất"
+      },
+      "unit": "",
+      "min": -1000000000000.0,
+      "max": 1000000000000.0,
+      "default": 0
+    },
+    "max": {
+      "kind": "number",
+      "name": {
+        "en": "Highest value",
+        "vi": "Giá trị cao nhất"
+      },
+      "unit": "",
+      "min": -1000000000000.0,
+      "max": 1000000000000.0,
+      "default": 10
+    }
+  },
+  "quantities": {}
+}

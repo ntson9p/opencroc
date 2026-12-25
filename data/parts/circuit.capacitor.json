@@ -3,15 +3,19 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "storage",
   "name": {
     "en": "Capacitor",
     "vi": "Tụ điện"
   },
+  "symbol": "C",
+  "words": { "en": ["condenser", "farad"], "vi": ["tụ", "fara", "tụ gốm"] },
   "size": [40, 20],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "labels": ["capacitance"],
   "props": {
     "capacitance": {
       "kind": "number",

@@ -43,9 +43,9 @@ D5 puts ages 11–18 in one product. A setting, stored in the lab file, controls
 
 | Level | Parts shown | Default display |
 |---|---|---|
-| Starter (11–14) | Basic parts only | Pictures, whole numbers, no error limits |
-| Standard (14–16) | GCSE/IGCSE range | Symbols, 2–3 significant figures |
-| Advanced (16–18) | Everything | Full properties, equations, error limits |
+| Starter (11–14) | Basic parts only | Pictures, whole numbers (one decimal below 10), no error limits |
+| Standard (14–16) | GCSE/IGCSE range | Symbols, 3 significant figures |
+| Advanced (16–18) | Everything | Symbols, 4 significant figures, error limits |
 
 Parts already in a lab stay visible at every level.
 

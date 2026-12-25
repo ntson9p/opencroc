@@ -3,9 +3,15 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "semiconductors",
   "name": {
     "en": "P-channel MOSFET",
     "vi": "MOSFET kênh P"
+  },
+  "symbol": "Q",
+  "words": {
+    "en": ["transistor", "MOSFET", "field effect", "FET"],
+    "vi": ["tranzito trường", "transistor", "MOSFET", "FET"]
   },
   "size": [40, 40],
   "ports": {
@@ -13,6 +19,7 @@
     "gate": [-20, 0],
     "source": [10, 20]
   },
+  "labels": ["threshold"],
   "props": {
     "threshold": {
       "kind": "number",

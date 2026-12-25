@@ -1,7 +1,17 @@
 import { z } from "zod";
 import { LabError, type LabErrorCode } from "./errors.ts";
-import { type PartDefinition, problemWith, type Registry } from "./registry.ts";
+import { endsOf } from "./parse.ts";
+import { JUNCTION, splitEnd } from "./parts.ts";
 import {
+  COMMON,
+  type PartDefinition,
+  type PropDefinition,
+  problemWith,
+  type Registry,
+} from "./registry.ts";
+import {
+  activitySchema,
+  type Display,
   describeIssue,
   displaySchema,
   endSchema,
@@ -12,14 +22,18 @@ import {
   localTextSchema,
   type Part,
   pointSchema,
+  propNameSchema,
   rotationSchema,
   type Scene,
   seedSchema,
   subjectSchema,
+  traySchema,
   typeSchema,
+  type Value,
   valueSchema,
   valuesSchema,
 } from "./schema.ts";
+import { settingsOf } from "./settings.ts";
 
 const inScene = { scene: idSchema };
 const onPart = { ...inScene, part: idSchema };
@@ -36,6 +50,7 @@ export const commandSchema = z.discriminatedUnion("command", [
     at: pointSchema,
     rotation: rotationSchema.optional(),
     flipped: z.boolean().optional(),
+    text: localTextSchema.optional(),
     props: valuesSchema.optional(),
   }),
   z.strictObject({ command: z.literal("removePart"), ...onPart }),
@@ -47,6 +62,20 @@ export const commandSchema = z.discriminatedUnion("command", [
     flipped: z.boolean().optional(),
   }),
   z.strictObject({
+    command: z.literal("setPart"),
+    ...onPart,
+    /** `null` removes it. */
+    text: localTextSchema.nullable().optional(),
+    locked: z.boolean().optional(),
+  }),
+  /** Puts another part in the same place and keeps the wires. */
+  z.strictObject({
+    command: z.literal("replacePart"),
+    ...onPart,
+    type: typeSchema,
+    id: idSchema.optional(),
+  }),
+  z.strictObject({
     command: z.literal("setProp"),
     ...onPart,
     name: z.string(),
@@ -56,6 +85,8 @@ export const commandSchema = z.discriminatedUnion("command", [
   z.strictObject({ command: z.literal("connect"), ...inScene, from: endSchema, to: endSchema }),
   z.strictObject({ command: z.literal("disconnect"), ...inScene, from: endSchema, to: endSchema }),
   z.strictObject({ command: z.literal("addDisplay"), ...inScene, display: newDisplaySchema }),
+  /** Replaces the whole display with this name. */
+  z.strictObject({ command: z.literal("setDisplay"), ...inScene, display: displaySchema.strict() }),
   z.strictObject({ command: z.literal("removeDisplay"), ...inScene, display: idSchema }),
   z.strictObject({
     command: z.literal("addScene"),
@@ -67,9 +98,12 @@ export const commandSchema = z.discriminatedUnion("command", [
   z.strictObject({
     command: z.literal("setScene"),
     ...inScene,
-    title: localTextSchema.optional(),
-    /** Added to the existing settings. */
-    settings: valuesSchema.optional(),
+    title: localTextSchema.nullable().optional(),
+    /** Added to the existing settings. `null` returns to the usual value. */
+    settings: z.record(propNameSchema, valueSchema.nullable()).optional(),
+    locked: z.boolean().optional(),
+    /** `null` shows the whole library again. */
+    tray: traySchema.nullable().optional(),
     /** New place in the list of scenes; 0 is first. */
     position: z.int().min(0).optional(),
   }),
@@ -78,6 +112,8 @@ export const commandSchema = z.discriminatedUnion("command", [
     title: localTextSchema.optional(),
     level: levelSchema.optional(),
     seed: seedSchema.optional(),
+    /** `null` removes it. */
+    activity: activitySchema.nullable().optional(),
   }),
 ]);
 
@@ -128,8 +164,22 @@ function findPart(scene: Scene, id: string): Part {
   );
 }
 
-function checkEnd(scene: Scene, end: string, kind: "ports" | "quantities", parts: Registry) {
-  const [id = "", name = ""] = end.split(".");
+function checkEnd(
+  scene: Scene,
+  end: string,
+  kind: "ports" | "quantities" | "props",
+  parts: Registry,
+) {
+  const [id, name] = splitEnd(end);
+  const table = kind === "quantities" && scene.displays.find((display) => display.id === id);
+  if (table) {
+    const known = table.columns?.map((column) => column.id) ?? [];
+    if (known.includes(name)) return;
+    fail("command.unknownPort", `"${end}" does not exist. "${id}" has: ${known.join(", ")}.`, {
+      end,
+      known: known.join(", "),
+    });
+  }
   const definition = parts.find(findPart(scene, id).type);
   if (definition && !Object.hasOwn(definition[kind], name)) {
     const known = Object.keys(definition[kind]).join(", ");
@@ -137,7 +187,16 @@ function checkEnd(scene: Scene, end: string, kind: "ports" | "quantities", parts
   }
 }
 
-function checkProp(definition: PartDefinition, name: string, value: unknown): void {
+const isReference = (prop: PropDefinition | undefined): boolean =>
+  prop?.kind === "quantity" || prop?.kind === "property";
+
+function checkProp(
+  scene: Scene,
+  definition: PartDefinition,
+  name: string,
+  value: Value | null,
+  parts: Registry,
+): void {
   const prop = Object.hasOwn(definition.props, name) ? definition.props[name] : undefined;
   if (!prop) {
     const known = Object.keys(definition.props).join(", ");
@@ -146,8 +205,31 @@ function checkProp(definition: PartDefinition, name: string, value: unknown): vo
       known,
     });
   }
-  const problem = value === null ? undefined : problemWith(prop, value as never);
+  const problem = value === null ? undefined : problemWith(prop, value);
   if (problem) fail("command.badValue", `"${name}" must be ${problem}.`, { name, problem });
+  if (isReference(prop) && typeof value === "string" && value !== "") {
+    checkEnd(scene, value, prop.kind === "quantity" ? "quantities" : "props", parts);
+  }
+}
+
+/** Whether a slider or button in the scene changes this property. */
+export function isControlled(scene: Scene, property: string, parts: Registry): boolean {
+  return scene.parts.some((part) => {
+    const props = parts.find(part.type)?.props ?? {};
+    return Object.entries(props).some(
+      ([name, prop]) => prop.kind === "property" && part.props[name] === property,
+    );
+  });
+}
+
+/** Locks protect against accidents. Anyone can open them. */
+function checkSceneLock(scene: Scene): void {
+  if (scene.locked) fail("command.sceneLocked", `Scene "${scene.id}" is locked.`);
+}
+
+function checkLocks(scene: Scene, part: Part): void {
+  checkSceneLock(scene);
+  if (part.locked) fail("command.partLocked", `"${part.id}" is locked.`, { id: part.id });
 }
 
 /** True if both hold the same fields with the same values. */
@@ -164,20 +246,143 @@ function replacePart(scene: Scene, old: Part, next: Part): Scene {
   return { ...scene, parts: scene.parts.map((part) => (part === old ? next : part)) };
 }
 
+/** All names in use. Parts and displays share them. */
+const namesIn = (scene: Scene) =>
+  new Set([...scene.parts, ...scene.displays].map((item) => item.id));
+
+/** The name that the next part of this type gets. */
+export function freeId(scene: Scene, type: string, alsoTaken: Iterable<string> = []): string {
+  return nextId(type, new Set([...namesIn(scene), ...alsoTaken]));
+}
+
+function definitionFor(scene: Scene, type: string, parts: Registry): PartDefinition {
+  const definition = parts.find(type);
+  if (!definition || ![scene.subject, COMMON].includes(definition.subject)) {
+    fail("command.unknownType", `Scene "${scene.id}" cannot use parts of type "${type}".`, {
+      type,
+    });
+  }
+  return definition;
+}
+
+/**
+ * Renames everything that leads to one part, or removes it where `rename` gives
+ * nothing. A graph keeps its other lines, and disappears with its last one.
+ */
+function redirect(
+  scene: Scene,
+  id: string,
+  rename: (name: string, kind: "ports" | "quantities" | "props") => string | undefined,
+  parts: Registry,
+): Scene {
+  const next = (end: string, kind: "ports" | "quantities" | "props") =>
+    end.startsWith(`${id}.`) ? rename(end.slice(id.length + 1), kind) : end;
+  const shown = (display: Display): Display[] => {
+    if (!endsOf(display).some((end) => end.startsWith(`${id}.`))) return [display];
+    const { x, y, columns } = display;
+    const across = x === undefined || x === "time" ? x : next(x, "quantities");
+    if (x !== undefined && across === undefined) return [];
+    const lines = y?.flatMap((end) => next(end, "quantities") ?? []);
+    if (lines?.length === 0) return [];
+    // The numbers of a table stay, even if nothing measures them any more.
+    const kept = columns?.map((column) => {
+      if (column.from === undefined || column.from === "time") return column;
+      const { from, ...rest } = column;
+      const source = next(from, "quantities");
+      return source === undefined ? rest : { ...rest, from: source };
+    });
+    return [
+      {
+        ...display,
+        ...(across === undefined ? {} : { x: across }),
+        ...(lines === undefined ? {} : { y: lines }),
+        ...(kept === undefined ? {} : { columns: kept }),
+      },
+    ];
+  };
+  const withReferences = (part: Part): Part[] => {
+    const definition = parts.find(part.type);
+    let props = part.props;
+    for (const [name, prop] of Object.entries(definition?.props ?? {})) {
+      const value = props[name];
+      if (!isReference(prop) || typeof value !== "string") continue;
+      const target = next(value, prop.kind === "quantity" ? "quantities" : "props");
+      if (target === undefined) return [];
+      if (target !== value) props = { ...props, [name]: target };
+    }
+    return [props === part.props ? part : { ...part, props }];
+  };
+  return {
+    ...scene,
+    parts: scene.parts.flatMap(withReferences),
+    connections: scene.connections.flatMap((ends) => {
+      const [from, to] = [next(ends[0], "ports"), next(ends[1], "ports")];
+      if (from === ends[0] && to === ends[1]) return [ends];
+      return from === undefined || to === undefined ? [] : [[from, to] as const];
+    }),
+    displays: scene.displays.flatMap(shown),
+  };
+}
+
+/**
+ * For each connected point of the old part, the point of the new one: the one
+ * with the same name or, between parts with two points, the one in the same
+ * place. Gives nothing if a wire would be lost.
+ */
+export function partnersFor(
+  scene: Scene,
+  part: Part,
+  definition: PartDefinition,
+  parts: Registry,
+): Map<string, string> | undefined {
+  const [before, after] = [
+    Object.keys(parts.find(part.type)?.ports ?? {}),
+    Object.keys(definition.ports),
+  ];
+  const used = scene.connections.flat().filter((end) => end.startsWith(`${part.id}.`));
+  const partners = new Map<string, string>();
+  for (const name of new Set(used.map((end) => splitEnd(end)[1]))) {
+    const same = after.includes(name) ? name : undefined;
+    const inPlace =
+      before.length === 2 && after.length === 2 ? after[before.indexOf(name)] : undefined;
+    const partner = same ?? inPlace;
+    if (partner === undefined) return undefined;
+    partners.set(name, partner);
+  }
+  return partners;
+}
+
+function unknownDisplay(id: string): never {
+  fail("command.unknownDisplay", `There is no display "${id}".`, { id });
+}
+
+function checkDisplay(scene: Scene, display: Display, parts: Registry): void {
+  const { type, y, columns, rows = [] } = display;
+  const invalid = (detail: string) =>
+    fail("command.invalid", `This display is not valid: ${detail}`, { detail });
+  if (type === "graph" ? !y : type === "table" ? !columns : true) {
+    invalid('it must be a "graph" with "y" or a "table" with "columns"');
+  }
+  if (new Set(columns?.map(({ id }) => id)).size < (columns?.length ?? 0)) {
+    invalid("two columns have the same name");
+  }
+  if (rows.some((row) => row.length !== columns?.length)) {
+    invalid("each row needs one value for each column");
+  }
+  for (const end of endsOf(display)) checkEnd(scene, end, "quantities", parts);
+}
+
 function editScene(scene: Scene, command: SceneCommand, parts: Registry, created: string[]): Scene {
-  const names = () => new Set([...scene.parts, ...scene.displays].map((item) => item.id));
   switch (command.command) {
     case "addPart": {
+      checkSceneLock(scene);
       checkRoom(scene.parts.length, LIMITS.parts);
-      const { type, at, rotation, flipped, props = {} } = command;
-      const definition = parts.find(type);
-      if (!definition || definition.subject !== scene.subject) {
-        fail("command.unknownType", `Scene "${scene.id}" cannot use parts of type "${type}".`, {
-          type,
-        });
+      const { type, at, rotation, flipped, text, props = {} } = command;
+      const definition = definitionFor(scene, type, parts);
+      for (const [name, value] of Object.entries(props)) {
+        checkProp(scene, definition, name, value, parts);
       }
-      for (const [name, value] of Object.entries(props)) checkProp(definition, name, value);
-      const id = chooseId(command.id, definition.type, names());
+      const id = chooseId(command.id, definition.type, namesIn(scene));
       created.push(id);
       const part: Part = {
         id,
@@ -185,28 +390,63 @@ function editScene(scene: Scene, command: SceneCommand, parts: Registry, created
         at,
         ...(rotation === undefined ? {} : { rotation }),
         ...(flipped === undefined ? {} : { flipped }),
+        ...(text === undefined ? {} : { text }),
         props,
       };
       return { ...scene, parts: [...scene.parts, part] };
     }
     case "removePart": {
       const gone = findPart(scene, command.part);
-      const stays = (end: string) => !end.startsWith(`${gone.id}.`);
-      return {
-        ...scene,
-        parts: scene.parts.filter((part) => part !== gone),
-        connections: scene.connections.filter((ends) => ends.every(stays)),
-        // A graph keeps its other lines, and disappears with its last one.
-        displays: scene.displays
-          .filter((display) => display.x === undefined || stays(display.x))
-          .map((display) =>
-            display.y.every(stays) ? display : { ...display, y: display.y.filter(stays) },
-          )
-          .filter((display) => display.y.length > 0),
+      checkLocks(scene, gone);
+      const rest = { ...scene, parts: scene.parts.filter((part) => part !== gone) };
+      return redirect(rest, gone.id, () => undefined, parts);
+    }
+    case "replacePart": {
+      const old = findPart(scene, command.part);
+      checkLocks(scene, old);
+      const definition = definitionFor(scene, command.type, parts);
+      const partners = partnersFor(scene, old, definition, parts);
+      if (!partners) {
+        fail("command.doesNotFit", `"${command.type}" lacks a connection point that is in use.`);
+      }
+      const names = namesIn(scene);
+      names.delete(old.id);
+      const id = chooseId(command.id, definition.type, names);
+      created.push(id);
+      const { rotation, flipped } = old;
+      const next: Part = {
+        id,
+        type: definition.type,
+        at: old.at,
+        ...(rotation === undefined ? {} : { rotation }),
+        ...(flipped === undefined ? {} : { flipped }),
+        props: {},
       };
+      const swapped = { ...scene, parts: scene.parts.map((part) => (part === old ? next : part)) };
+      const rename = (name: string, kind: "ports" | "quantities" | "props") => {
+        if (kind === "ports") return `${id}.${partners.get(name)}`;
+        return Object.hasOwn(definition[kind], name) ? `${id}.${name}` : undefined;
+      };
+      return redirect(swapped, old.id, rename, parts);
+    }
+    case "setPart": {
+      const old = findPart(scene, command.part);
+      checkSceneLock(scene);
+      const { text, locked } = command;
+      // Opening the lock and editing can happen in one command.
+      if (text !== undefined && locked !== false) checkLocks(scene, old);
+      const { text: oldText, locked: oldLock, props, ...rest } = old;
+      const nextText = text === undefined ? oldText : text;
+      return replacePart(scene, old, {
+        ...rest,
+        ...((locked ?? oldLock) ? { locked: true } : {}),
+        ...(nextText ? { text: nextText } : {}),
+        props,
+      } as Part);
     }
     case "movePart": {
       const old = findPart(scene, command.part);
+      checkLocks(scene, old);
       const { at = old.at, rotation, flipped } = command;
       const moved = at[0] !== old.at[0] || at[1] !== old.at[1];
       return replacePart(scene, old, {
@@ -225,7 +465,8 @@ function editScene(scene: Scene, command: SceneCommand, parts: Registry, created
           type: old.type,
         });
       }
-      checkProp(definition, name, value);
+      if (!isControlled(scene, `${old.id}.${name}`, parts)) checkLocks(scene, old);
+      checkProp(scene, definition, name, value, parts);
       const { [name]: before, ...others } = old.props;
       if (before === (value ?? undefined)) return scene;
       const props = value === null ? others : { ...old.props, [name]: value };
@@ -233,6 +474,7 @@ function editScene(scene: Scene, command: SceneCommand, parts: Registry, created
     }
     case "connect": {
       const { from, to } = command;
+      checkSceneLock(scene);
       if (from === to) fail("command.sameEnds", "A wire needs two different ends.");
       checkEnd(scene, from, "ports", parts);
       checkEnd(scene, to, "ports", parts);
@@ -242,6 +484,7 @@ function editScene(scene: Scene, command: SceneCommand, parts: Registry, created
     }
     case "disconnect": {
       const { from, to } = command;
+      checkSceneLock(scene);
       const connections = scene.connections.filter(
         (ends) => !(from !== to && ends.includes(from) && ends.includes(to)),
       );
@@ -253,19 +496,27 @@ function editScene(scene: Scene, command: SceneCommand, parts: Registry, created
     case "addDisplay": {
       checkRoom(scene.displays.length, LIMITS.displays);
       const { id: wanted, ...rest } = command.display;
-      const ends = rest.x === undefined || rest.x === "time" ? rest.y : [rest.x, ...rest.y];
-      for (const end of ends) checkEnd(scene, end, "quantities", parts);
-      const id = chooseId(wanted, rest.type, names());
+      const id = chooseId(wanted, rest.type, namesIn(scene));
+      const display: Display = { id, ...rest };
+      checkDisplay(scene, display, parts);
       created.push(id);
-      return { ...scene, displays: [...scene.displays, { id, ...rest }] };
+      return { ...scene, displays: [...scene.displays, display] };
+    }
+    case "setDisplay": {
+      const { display } = command;
+      const old = scene.displays.find(({ id }) => id === display.id);
+      if (!old) unknownDisplay(display.id);
+      checkDisplay(scene, display, parts);
+      const displays = scene.displays.map((item) => (item === old ? display : item));
+      // Graphs lose the lines of columns that no longer exist.
+      const columns = new Set(display.columns?.map(({ id }) => id));
+      const stays = (name: string) => (columns.has(name) ? `${display.id}.${name}` : undefined);
+      return redirect({ ...scene, displays }, display.id, stays, parts);
     }
     case "removeDisplay": {
       const displays = scene.displays.filter((display) => display.id !== command.display);
-      if (displays.length === scene.displays.length) {
-        const id = command.display;
-        fail("command.unknownDisplay", `There is no display "${id}".`, { id });
-      }
-      return { ...scene, displays };
+      if (displays.length === scene.displays.length) unknownDisplay(command.display);
+      return redirect({ ...scene, displays }, command.display, () => undefined, parts);
     }
   }
 }
@@ -277,11 +528,64 @@ function findScene(lab: Lab, id: string): Scene {
   );
 }
 
+function changeScene(old: Scene, command: Of<"setScene">, parts: Registry): Scene {
+  const { title, settings = {}, locked, tray } = command;
+  const known = settingsOf(old.subject);
+  const next: Record<string, Value> = { ...old.settings };
+  for (const [name, value] of Object.entries(settings)) {
+    const setting = Object.hasOwn(known, name) ? known[name] : undefined;
+    if (!setting) {
+      const names = Object.keys(known).join(", ");
+      fail("command.unknownSetting", `There is no setting "${name}". There are: ${names}.`, {
+        name,
+      });
+    }
+    // How a scene is shown is never locked.
+    if (!setting.view && locked !== false) checkSceneLock(old);
+    const problem = value === null ? undefined : problemWith(setting.prop, value);
+    if (problem) fail("command.badValue", `"${name}" must be ${problem}.`, { name, problem });
+    if (value === null) delete next[name];
+    else next[name] = value;
+  }
+  if ((title !== undefined || tray !== undefined) && locked !== false) checkSceneLock(old);
+  for (const type of tray ?? []) definitionFor(old, type, parts);
+
+  const edited: Record<string, unknown> = {
+    ...old,
+    ...(sameFields(old.settings, next) ? {} : { settings: next }),
+  };
+  const set = (name: string, value: unknown) => {
+    if (value === undefined) return;
+    if (value === null || value === false) delete edited[name];
+    else edited[name] = value;
+  };
+  set("title", title);
+  set("locked", locked);
+  set("tray", tray);
+  return sameFields(old, edited) ? old : (edited as Scene);
+}
+
+/** Corners that have just lost their last wire disappear. */
+function tidy(before: Lab, after: Lab): Lab {
+  const scenes = after.scenes.map((scene) => {
+    const old = before.scenes.find(({ id }) => id === scene.id);
+    if (!old || old.connections === scene.connections) return scene;
+    const [had, has] = [old, scene].map(
+      ({ connections }) => new Set(connections.flat().map((end) => splitEnd(end)[0])),
+    );
+    const stays = ({ id, type }: Part) => type !== JUNCTION || !had?.has(id) || has?.has(id);
+    return scene.parts.every(stays) ? scene : { ...scene, parts: scene.parts.filter(stays) };
+  });
+  return scenes.every((scene, i) => scene === after.scenes[i]) ? after : { ...after, scenes };
+}
+
 function applyOne(lab: Lab, command: Command, parts: Registry, created: string[]): Lab {
   switch (command.command) {
     case "setLab": {
-      const { title = lab.title, level = lab.level, seed = lab.seed } = command;
+      const { title = lab.title, level = lab.level, seed = lab.seed, activity } = command;
       const next = { ...lab, title, level, seed };
+      if (activity) return { ...next, activity };
+      if (activity === null) delete next.activity;
       return sameFields(lab, next) ? lab : next;
     }
     case "addScene": {
@@ -302,20 +606,16 @@ function applyOne(lab: Lab, command: Command, parts: Registry, created: string[]
     }
     case "removeScene": {
       const gone = findScene(lab, command.scene);
+      checkSceneLock(gone);
       if (lab.scenes.length === 1) fail("command.lastScene", "A lab needs at least one scene.");
       return { ...lab, scenes: lab.scenes.filter((scene) => scene !== gone) };
     }
     case "setScene": {
       const old = findScene(lab, command.scene);
-      const { title, settings, position } = command;
-      const edited: Scene = {
-        ...old,
-        ...(title === undefined ? {} : { title }),
-        ...(settings === undefined ? {} : { settings: { ...old.settings, ...settings } }),
-      };
+      const edited = changeScene(old, command, parts);
       const from = lab.scenes.indexOf(old);
-      const to = Math.min(position ?? from, lab.scenes.length - 1);
-      if (from === to && title === undefined && settings === undefined) return lab;
+      const to = Math.min(command.position ?? from, lab.scenes.length - 1);
+      if (from === to && edited === old) return lab;
       const scenes = lab.scenes.filter((scene) => scene !== old);
       scenes.splice(to, 0, edited);
       return { ...lab, scenes };
@@ -343,5 +643,5 @@ export function applyCommands(lab: Lab, commands: readonly Command[], parts: Reg
     }
     return applyOne(current, command, parts, created);
   }, lab);
-  return { lab: next, created };
+  return { lab: tidy(lab, next), created };
 }

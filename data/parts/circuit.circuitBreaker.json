@@ -3,15 +3,20 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "switches",
   "name": {
     "en": "Circuit breaker",
     "vi": "Cầu dao tự động"
   },
+  "symbol": "CB",
+  "words": { "en": ["MCB", "trip", "protection"], "vi": ["CB", "áp tô mát", "cầu dao", "bảo vệ"] },
   "size": [40, 20],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "labels": ["tripCurrent"],
+  "operate": "closed",
   "props": {
     "tripCurrent": {
       "kind": "number",

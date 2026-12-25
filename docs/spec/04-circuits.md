@@ -4,6 +4,8 @@ Covers school electricity and electronics: cells and lamps, Ohm's law, sensors, 
 
 ## What the user sees
 
+The exact behaviour is in [03a](03a-workbench-details.md).
+
 | ID | Requirement |
 |---|---|
 | CIR-01 | Switch each scene between picture view and symbol view without changing the circuit |

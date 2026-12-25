@@ -3,10 +3,13 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "switches",
   "name": {
     "en": "Double switch",
     "vi": "Công tắc kép"
   },
+  "symbol": "S",
+  "words": { "en": ["double pole", "DPST"], "vi": ["hai cực", "kép", "DPST"] },
   "size": [40, 40],
   "ports": {
     "a1": [-20, -10],
@@ -14,6 +17,7 @@
     "a2": [-20, 10],
     "b2": [20, 10]
   },
+  "operate": "closed",
   "props": {
     "closed": {
       "kind": "flag",

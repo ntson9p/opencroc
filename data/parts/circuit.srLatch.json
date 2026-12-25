@@ -3,9 +3,15 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "blocks",
   "name": {
     "en": "SR latch",
     "vi": "Chốt SR"
+  },
+  "symbol": "SR",
+  "words": {
+    "en": ["flip-flop", "bistable", "memory", "RS"],
+    "vi": ["mạch lật", "nhớ", "flip-flop", "RS"]
   },
   "size": [60, 40],
   "ports": {

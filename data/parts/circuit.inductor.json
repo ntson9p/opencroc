@@ -3,15 +3,19 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "storage",
   "name": {
     "en": "Inductor",
     "vi": "Cuộn cảm"
   },
+  "symbol": "L",
+  "words": { "en": ["coil", "choke", "henry"], "vi": ["cuộn dây", "cuộn tự cảm", "henry"] },
   "size": [40, 20],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "labels": ["inductance"],
   "props": {
     "inductance": {
       "kind": "number",

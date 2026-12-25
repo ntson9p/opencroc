@@ -83,11 +83,11 @@ describe("commands", () => {
     const { lab, created } = run(
       emptyLab,
       { command: "addScene", subject: "bench", title: { en: "Second" } },
-      { command: "setScene", scene: "scene1", position: 0, settings: { grid: true } },
+      { command: "setScene", scene: "scene1", position: 0, settings: { randomError: 0.1 } },
     );
     expect(created).toEqual(["scene1"]);
     expect(lab.scenes.map(({ id }) => id)).toEqual(["scene1", "s1"]);
-    expect(scene(lab).settings).toEqual({ grid: true });
+    expect(scene(lab).settings).toEqual({ randomError: 0.1 });
     expect(run(lab, { command: "removeScene", scene: "scene1" }).lab).toEqual(emptyLab);
   });
 
@@ -182,8 +182,9 @@ describe("undo", () => {
 const id = fc.constantFrom("a", "b", "c", "s1", "scene1", "ghost");
 const end = fc.constantFrom("a.a", "a.b", "b.a", "b.b", "c.a", "ghost.a", "a.z");
 const point = fc.tuple(fc.integer({ min: -500, max: 500 }), fc.integer({ min: -500, max: 500 }));
-const quantity = fc.constantFrom("a.displacement", "b.velocity", "c.velocity", "a.mass");
+const quantity = fc.constantFrom("a.displacement", "b.velocity", "c.velocity", "a.mass", "t.c1");
 const sceneId = fc.constantFrom("s1", "scene1");
+const maybe = fc.constantFrom(true, false);
 const anyCommand = fc.oneof(
   fc.record({
     command: fc.constant("addPart"),
@@ -212,12 +213,47 @@ const anyCommand = fc.oneof(
     scene: sceneId,
     display: fc.record({ type: fc.constant("graph"), y: fc.array(quantity, { maxLength: 3 }) }),
   }),
+  fc.record({
+    command: fc.constantFrom("addDisplay", "setDisplay"),
+    scene: sceneId,
+    display: fc.record({
+      id: fc.constant("t"),
+      type: fc.constant("table"),
+      columns: fc.array(fc.record({ id: fc.constantFrom("c1", "c2"), from: quantity }), {
+        minLength: 1,
+        maxLength: 2,
+      }),
+    }),
+  }),
+  fc.record({
+    command: fc.constant("addPart"),
+    scene: sceneId,
+    id,
+    type: fc.constantFrom("common.slider", "common.text"),
+    at: point,
+  }),
+  fc.record({
+    command: fc.constant("setProp"),
+    scene: sceneId,
+    part: id,
+    name: fc.constant("target"),
+    value: fc.constantFrom("a.amplitude", "b.frequency", "c.nothing"),
+  }),
+  fc.record({
+    command: fc.constant("replacePart"),
+    scene: sceneId,
+    part: id,
+    type: fc.constantFrom("bench.placeholder", "common.text"),
+  }),
+  fc.record({ command: fc.constant("setPart"), scene: sceneId, part: id, locked: maybe }),
+  fc.record({ command: fc.constant("setScene"), scene: sceneId, locked: maybe }),
+  fc.record({ command: fc.constant("removeDisplay"), scene: sceneId, display: fc.constant("t") }),
   fc.record({ command: fc.constant("removeScene"), scene: sceneId }),
   fc.record({ command: fc.constant("addScene"), subject: fc.constant("bench") }),
 ) as fc.Arbitrary<Command>;
 
-test("any sequence of commands keeps the lab valid, and undo returns to the start", () => {
-  fc.assert(
+test("any sequence of commands keeps the lab valid, and undo returns to the start", async () => {
+  await fc.assert(
     fc.property(fc.array(anyCommand, { maxLength: 40 }), (commands) => {
       const history = new History(pair);
       for (const command of commands) {

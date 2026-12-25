@@ -3,15 +3,21 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "supplies",
   "name": {
     "en": "Solar cell",
     "vi": "Pin mặt trời"
+  },
+  "words": {
+    "en": ["photovoltaic", "PV", "solar panel", "light"],
+    "vi": ["quang điện", "tấm pin mặt trời", "ánh sáng"]
   },
   "size": [40, 40],
   "ports": {
     "plus": [-20, 0],
     "minus": [20, 0]
   },
+  "labels": ["irradiance"],
   "props": {
     "irradiance": {
       "kind": "number",

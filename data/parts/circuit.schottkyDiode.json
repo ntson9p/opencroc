@@ -3,10 +3,13 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "semiconductors",
   "name": {
     "en": "Schottky diode",
     "vi": "Đi-ốt Schottky"
   },
+  "symbol": "D",
+  "words": { "en": ["fast diode", "low drop"], "vi": ["đi-ốt", "điốt", "diode"] },
   "size": [40, 20],
   "ports": {
     "anode": [-20, 0],

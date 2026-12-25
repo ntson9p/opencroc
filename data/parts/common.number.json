@@ -1,0 +1,28 @@
+{
+  "type": "common.number",
+  "aliases": [],
+  "subject": "common",
+  "level": "starter",
+  "group": "displays",
+  "name": {
+    "en": "Number display",
+    "vi": "Hiển thị số"
+  },
+  "words": {
+    "en": ["readout", "digital", "value", "measure"],
+    "vi": ["số đo", "giá trị"]
+  },
+  "size": [50, 20],
+  "ports": {},
+  "props": {
+    "quantity": {
+      "kind": "quantity",
+      "name": {
+        "en": "Quantity",
+        "vi": "Đại lượng"
+      },
+      "default": ""
+    }
+  },
+  "quantities": {}
+}

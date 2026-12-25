@@ -3,15 +3,22 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "resistors",
   "name": {
     "en": "Thermistor (NTC)",
     "vi": "Nhiệt điện trở NTC"
+  },
+  "symbol": "NTC",
+  "words": {
+    "en": ["temperature sensor", "thermistor", "heat"],
+    "vi": ["cảm biến nhiệt", "nhiệt trở", "NTC"]
   },
   "size": [40, 20],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "labels": ["temperature"],
   "props": {
     "temperature": {
       "kind": "number",

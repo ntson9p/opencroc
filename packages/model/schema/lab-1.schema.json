@@ -30,6 +30,146 @@
       "minimum": 0,
       "maximum": 9007199254740991
     },
+    "activity": {
+      "type": "object",
+      "properties": {
+        "author": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "licence": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "syllabus": {
+          "readOnly": true,
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "steps": {
+          "readOnly": true,
+          "minItems": 1,
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 20000
+                }
+              },
+              "image": {
+                "type": "string",
+                "pattern": "^assets\\/[A-Za-z0-9_-]{1,64}\\.(png|jpg|webp)$"
+              },
+              "imageText": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 20000
+                }
+              },
+              "hint": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 20000
+                }
+              },
+              "scene": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "checks": {
+                "readOnly": true,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "maxLength": 50
+                    },
+                    "quantity": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}\\.[a-z][A-Za-z0-9]{0,63}$"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "from": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}\\.[a-z][A-Za-z0-9]{0,63}$"
+                    },
+                    "to": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}\\.[a-z][A-Za-z0-9]{0,63}$"
+                    },
+                    "property": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}\\.[a-z][A-Za-z0-9]{0,63}$"
+                    },
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "string",
+                          "maxLength": 20000
+                        }
+                      ]
+                    },
+                    "part": {
+                      "type": "string",
+                      "maxLength": 100,
+                      "pattern": "^[a-z][A-Za-z0-9]*(\\.[A-Za-z0-9]+)+$"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 500
+                    }
+                  },
+                  "required": ["type"],
+                  "additionalProperties": {}
+                }
+              }
+            },
+            "required": ["text"],
+            "additionalProperties": {}
+          }
+        }
+      },
+      "required": ["steps"],
+      "additionalProperties": {}
+    },
     "scenes": {
       "readOnly": true,
       "minItems": 1,
@@ -121,6 +261,20 @@
                 "flipped": {
                   "type": "boolean"
                 },
+                "locked": {
+                  "type": "boolean"
+                },
+                "text": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "maxLength": 20000
+                  }
+                },
                 "props": {
                   "type": "object",
                   "propertyNames": {
@@ -184,6 +338,17 @@
                   "type": "string",
                   "pattern": "^[a-z][A-Za-z0-9]{0,63}$"
                 },
+                "title": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "maxLength": 20000
+                  }
+                },
                 "x": {
                   "anyOf": [
                     {
@@ -205,10 +370,97 @@
                     "type": "string",
                     "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}\\.[a-z][A-Za-z0-9]{0,63}$"
                   }
+                },
+                "theory": {
+                  "readOnly": true,
+                  "maxItems": 4,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "fit": {
+                  "type": "string",
+                  "enum": ["line", "proportional"]
+                },
+                "columns": {
+                  "readOnly": true,
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^c[1-9][0-9]?$"
+                      },
+                      "name": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string",
+                          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+                        },
+                        "additionalProperties": {
+                          "type": "string",
+                          "maxLength": 20000
+                        }
+                      },
+                      "unit": {
+                        "type": "string",
+                        "maxLength": 20
+                      },
+                      "from": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "const": "time"
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}\\.[a-z][A-Za-z0-9]{0,63}$"
+                          }
+                        ]
+                      },
+                      "formula": {
+                        "type": "string",
+                        "maxLength": 500
+                      }
+                    },
+                    "required": ["id"],
+                    "additionalProperties": {}
+                  }
+                },
+                "rows": {
+                  "readOnly": true,
+                  "maxItems": 1000,
+                  "type": "array",
+                  "items": {
+                    "readOnly": true,
+                    "maxItems": 12,
+                    "type": "array",
+                    "items": {
+                      "type": ["number", "null"]
+                    }
+                  }
                 }
               },
-              "required": ["id", "type", "y"],
+              "required": ["id", "type"],
               "additionalProperties": {}
+            }
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "tray": {
+            "readOnly": true,
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 100,
+              "pattern": "^[a-z][A-Za-z0-9]*(\\.[A-Za-z0-9]+)+$"
             }
           }
         },

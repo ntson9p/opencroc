@@ -1,0 +1,96 @@
+{
+  "type": "common.ellipse",
+  "aliases": [],
+  "subject": "common",
+  "level": "starter",
+  "group": "notes",
+  "name": {
+    "en": "Ellipse",
+    "vi": "Hình elip"
+  },
+  "words": {
+    "en": ["circle", "oval", "shape"],
+    "vi": ["hình tròn", "vòng"]
+  },
+  "size": [40, 40],
+  "resize": ["width", "height"],
+  "ports": {},
+  "props": {
+    "width": {
+      "kind": "number",
+      "name": {
+        "en": "Width",
+        "vi": "Chiều rộng"
+      },
+      "unit": "mm",
+      "min": 5,
+      "max": 2000,
+      "default": 40
+    },
+    "height": {
+      "kind": "number",
+      "name": {
+        "en": "Height",
+        "vi": "Chiều cao"
+      },
+      "unit": "mm",
+      "min": 5,
+      "max": 2000,
+      "default": 40
+    },
+    "thickness": {
+      "kind": "number",
+      "name": {
+        "en": "Line thickness",
+        "vi": "Độ dày nét"
+      },
+      "unit": "mm",
+      "min": 0.2,
+      "max": 20,
+      "default": 1
+    },
+    "colour": {
+      "kind": "choice",
+      "name": {
+        "en": "Colour",
+        "vi": "Màu"
+      },
+      "choices": {
+        "ink": {
+          "en": "Black or white",
+          "vi": "Đen hoặc trắng"
+        },
+        "soft": {
+          "en": "Grey",
+          "vi": "Xám"
+        },
+        "red": {
+          "en": "Red",
+          "vi": "Đỏ"
+        },
+        "orange": {
+          "en": "Orange",
+          "vi": "Cam"
+        },
+        "green": {
+          "en": "Green",
+          "vi": "Xanh lục"
+        },
+        "blue": {
+          "en": "Blue",
+          "vi": "Xanh lam"
+        }
+      },
+      "default": "ink"
+    },
+    "filled": {
+      "kind": "flag",
+      "name": {
+        "en": "Filled",
+        "vi": "Tô kín"
+      },
+      "default": false
+    }
+  },
+  "quantities": {}
+}

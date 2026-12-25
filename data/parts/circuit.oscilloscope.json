@@ -3,9 +3,14 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "meters",
   "name": {
     "en": "Oscilloscope",
     "vi": "Dao động kí"
+  },
+  "words": {
+    "en": ["scope", "CRO", "waveform", "trace"],
+    "vi": ["máy hiện sóng", "dao động kí điện tử", "dạng sóng"]
   },
   "size": [60, 60],
   "ports": {

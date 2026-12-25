@@ -3,9 +3,15 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "switches",
   "name": {
     "en": "Double two-way switch",
     "vi": "Công tắc kép hai ngả"
+  },
+  "symbol": "S",
+  "words": {
+    "en": ["double pole", "changeover", "reversing", "DPDT"],
+    "vi": ["đảo chiều", "hai cực", "kép", "DPDT"]
   },
   "size": [40, 80],
   "ports": {
@@ -16,6 +22,7 @@
     "a2": [20, 10],
     "b2": [20, 30]
   },
+  "operate": "position",
   "props": {
     "position": {
       "kind": "choice",

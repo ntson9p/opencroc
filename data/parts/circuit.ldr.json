@@ -3,15 +3,22 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "resistors",
   "name": {
     "en": "Light-dependent resistor",
     "vi": "Quang điện trở"
+  },
+  "symbol": "LDR",
+  "words": {
+    "en": ["photoresistor", "light dependent", "light sensor"],
+    "vi": ["quang trở", "cảm biến ánh sáng", "LDR"]
   },
   "size": [40, 20],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "labels": ["illuminance"],
   "props": {
     "illuminance": {
       "kind": "number",

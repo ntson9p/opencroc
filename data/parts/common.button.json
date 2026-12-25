@@ -1,0 +1,36 @@
+{
+  "type": "common.button",
+  "aliases": [],
+  "subject": "common",
+  "level": "starter",
+  "group": "controls",
+  "name": {
+    "en": "Button",
+    "vi": "Nút bấm"
+  },
+  "words": {
+    "en": ["control", "switch", "set"],
+    "vi": ["điều khiển", "bật tắt", "đặt giá trị"]
+  },
+  "size": [50, 20],
+  "ports": {},
+  "props": {
+    "target": {
+      "kind": "property",
+      "name": {
+        "en": "Controls",
+        "vi": "Điều khiển"
+      },
+      "default": ""
+    },
+    "value": {
+      "kind": "value",
+      "name": {
+        "en": "Sets it to",
+        "vi": "Đặt thành"
+      },
+      "default": 0
+    }
+  },
+  "quantities": {}
+}

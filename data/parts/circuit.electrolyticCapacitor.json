@@ -3,15 +3,22 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "storage",
   "name": {
     "en": "Electrolytic capacitor",
     "vi": "Tụ hóa"
+  },
+  "symbol": "C",
+  "words": {
+    "en": ["polarised", "polarized", "condenser"],
+    "vi": ["tụ hoá", "tụ hóa", "tụ phân cực"]
   },
   "size": [40, 20],
   "ports": {
     "plus": [-20, 0],
     "minus": [20, 0]
   },
+  "labels": ["capacitance"],
   "props": {
     "capacitance": {
       "kind": "number",

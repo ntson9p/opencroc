@@ -3,10 +3,13 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "logic",
   "name": {
     "en": "NOT gate",
     "vi": "Cổng NOT"
   },
+  "symbol": "NOT",
+  "words": { "en": ["inverter", "logic gate"], "vi": ["cổng đảo", "cổng logic", "phủ định"] },
   "size": [60, 40],
   "ports": {
     "in1": [-30, 0],

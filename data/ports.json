@@ -1,0 +1,302 @@
+{
+  "a": {
+    "en": "a",
+    "vi": "a"
+  },
+  "a0": {
+    "en": "A0",
+    "vi": "A0"
+  },
+  "a1": {
+    "en": "A1",
+    "vi": "A1"
+  },
+  "a2": {
+    "en": "A2",
+    "vi": "A2"
+  },
+  "a3": {
+    "en": "A3",
+    "vi": "A3"
+  },
+  "ac1": {
+    "en": "a.c. 1",
+    "vi": "xoay chiều 1"
+  },
+  "ac2": {
+    "en": "a.c. 2",
+    "vi": "xoay chiều 2"
+  },
+  "anode": {
+    "en": "anode",
+    "vi": "anôt"
+  },
+  "b": {
+    "en": "b",
+    "vi": "b"
+  },
+  "b0": {
+    "en": "B0",
+    "vi": "B0"
+  },
+  "b1": {
+    "en": "B1",
+    "vi": "B1"
+  },
+  "b2": {
+    "en": "B2",
+    "vi": "B2"
+  },
+  "b3": {
+    "en": "B3",
+    "vi": "B3"
+  },
+  "base": {
+    "en": "base",
+    "vi": "cực gốc"
+  },
+  "carry": {
+    "en": "carry",
+    "vi": "nhớ"
+  },
+  "carryIn": {
+    "en": "carry in",
+    "vi": "nhớ vào"
+  },
+  "carryOut": {
+    "en": "carry out",
+    "vi": "nhớ ra"
+  },
+  "cathode": {
+    "en": "cathode",
+    "vi": "catôt"
+  },
+  "channel1": {
+    "en": "channel 1",
+    "vi": "kênh 1"
+  },
+  "channel2": {
+    "en": "channel 2",
+    "vi": "kênh 2"
+  },
+  "clock": {
+    "en": "clock",
+    "vi": "xung nhịp"
+  },
+  "coilA": {
+    "en": "coil a",
+    "vi": "cuộn dây a"
+  },
+  "coilB": {
+    "en": "coil b",
+    "vi": "cuộn dây b"
+  },
+  "collector": {
+    "en": "collector",
+    "vi": "cực góp"
+  },
+  "common": {
+    "en": "common",
+    "vi": "chung"
+  },
+  "common1": {
+    "en": "common 1",
+    "vi": "chung 1"
+  },
+  "common2": {
+    "en": "common 2",
+    "vi": "chung 2"
+  },
+  "control": {
+    "en": "control",
+    "vi": "điều khiển"
+  },
+  "data": {
+    "en": "data",
+    "vi": "dữ liệu"
+  },
+  "discharge": {
+    "en": "discharge",
+    "vi": "xả"
+  },
+  "drain": {
+    "en": "drain",
+    "vi": "cực máng"
+  },
+  "emitter": {
+    "en": "emitter",
+    "vi": "cực phát"
+  },
+  "gate": {
+    "en": "gate",
+    "vi": "cực cổng"
+  },
+  "gnd": {
+    "en": "0 V",
+    "vi": "0 V"
+  },
+  "in": {
+    "en": "in",
+    "vi": "vào"
+  },
+  "in1": {
+    "en": "input 1",
+    "vi": "đầu vào 1"
+  },
+  "in2": {
+    "en": "input 2",
+    "vi": "đầu vào 2"
+  },
+  "in3": {
+    "en": "input 3",
+    "vi": "đầu vào 3"
+  },
+  "in4": {
+    "en": "input 4",
+    "vi": "đầu vào 4"
+  },
+  "inMinus": {
+    "en": "input −",
+    "vi": "đầu vào −"
+  },
+  "inPlus": {
+    "en": "input +",
+    "vi": "đầu vào +"
+  },
+  "input": {
+    "en": "input",
+    "vi": "đầu vào"
+  },
+  "j": {
+    "en": "J",
+    "vi": "J"
+  },
+  "k": {
+    "en": "K",
+    "vi": "K"
+  },
+  "minus": {
+    "en": "−",
+    "vi": "−"
+  },
+  "notQ": {
+    "en": "not Q",
+    "vi": "Q đảo"
+  },
+  "out": {
+    "en": "out",
+    "vi": "ra"
+  },
+  "output": {
+    "en": "output",
+    "vi": "đầu ra"
+  },
+  "plus": {
+    "en": "+",
+    "vi": "+"
+  },
+  "point": {
+    "en": "point",
+    "vi": "điểm nối"
+  },
+  "primaryA": {
+    "en": "primary a",
+    "vi": "sơ cấp a"
+  },
+  "primaryB": {
+    "en": "primary b",
+    "vi": "sơ cấp b"
+  },
+  "q": {
+    "en": "Q",
+    "vi": "Q"
+  },
+  "q0": {
+    "en": "Q0",
+    "vi": "Q0"
+  },
+  "q1": {
+    "en": "Q1",
+    "vi": "Q1"
+  },
+  "q2": {
+    "en": "Q2",
+    "vi": "Q2"
+  },
+  "q3": {
+    "en": "Q3",
+    "vi": "Q3"
+  },
+  "q4": {
+    "en": "Q4",
+    "vi": "Q4"
+  },
+  "q5": {
+    "en": "Q5",
+    "vi": "Q5"
+  },
+  "q6": {
+    "en": "Q6",
+    "vi": "Q6"
+  },
+  "q7": {
+    "en": "Q7",
+    "vi": "Q7"
+  },
+  "reset": {
+    "en": "reset",
+    "vi": "đặt lại"
+  },
+  "s0": {
+    "en": "S0",
+    "vi": "S0"
+  },
+  "s1": {
+    "en": "S1",
+    "vi": "S1"
+  },
+  "s2": {
+    "en": "S2",
+    "vi": "S2"
+  },
+  "s3": {
+    "en": "S3",
+    "vi": "S3"
+  },
+  "secondaryA": {
+    "en": "secondary a",
+    "vi": "thứ cấp a"
+  },
+  "secondaryB": {
+    "en": "secondary b",
+    "vi": "thứ cấp b"
+  },
+  "set": {
+    "en": "set",
+    "vi": "đặt"
+  },
+  "source": {
+    "en": "source",
+    "vi": "cực nguồn"
+  },
+  "threshold": {
+    "en": "threshold",
+    "vi": "ngưỡng"
+  },
+  "toggle": {
+    "en": "toggle",
+    "vi": "lật"
+  },
+  "trigger": {
+    "en": "trigger",
+    "vi": "kích"
+  },
+  "vcc": {
+    "en": "supply +",
+    "vi": "nguồn +"
+  },
+  "wiper": {
+    "en": "slider",
+    "vi": "con chạy"
+  }
+}

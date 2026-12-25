@@ -3,9 +3,15 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "chips",
   "name": {
     "en": "555 timer",
     "vi": "IC định thời 555"
+  },
+  "symbol": "555",
+  "words": {
+    "en": ["astable", "monostable", "oscillator", "NE555", "555 timer"],
+    "vi": ["định thời", "tạo xung", "đa hài", "NE555"]
   },
   "size": [60, 80],
   "ports": {

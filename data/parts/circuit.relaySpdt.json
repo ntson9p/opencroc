@@ -3,9 +3,15 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "switches",
   "name": {
     "en": "Relay",
     "vi": "Rơ-le"
+  },
+  "symbol": "RL",
+  "words": {
+    "en": ["electromagnetic switch", "SPDT", "coil"],
+    "vi": ["rơle", "công tắc điện từ", "cuộn hút"]
   },
   "size": [60, 40],
   "ports": {
@@ -15,6 +21,7 @@
     "a": [30, -20],
     "b": [30, 20]
   },
+  "labels": ["ratedVoltage"],
   "props": {
     "ratedVoltage": {
       "kind": "number",

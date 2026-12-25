@@ -3,10 +3,12 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "blocks",
   "name": {
     "en": "Binary counter",
     "vi": "Bộ đếm nhị phân"
   },
+  "words": { "en": ["4-bit", "count", "hexadecimal"], "vi": ["đếm nhị phân", "4 bit"] },
   "size": [60, 100],
   "ports": {
     "clock": [-30, -30],

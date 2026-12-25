@@ -3,9 +3,14 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "outputs",
   "name": {
     "en": "Solenoid",
     "vi": "Cuộn hút"
+  },
+  "words": {
+    "en": ["plunger", "actuator", "lock", "coil"],
+    "vi": ["xô-lê-nô-ít", "cuộn hút", "khóa điện từ", "ống dây"]
   },
   "size": [40, 40],
   "ports": {

@@ -3,9 +3,15 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "blocks",
   "name": {
     "en": "D flip-flop",
     "vi": "Flip-flop D"
+  },
+  "symbol": "D",
+  "words": {
+    "en": ["bistable", "memory", "latch", "data"],
+    "vi": ["mạch lật", "nhớ", "trigger", "flip-flop"]
   },
   "size": [60, 80],
   "ports": {

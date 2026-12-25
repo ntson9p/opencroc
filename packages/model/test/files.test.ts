@@ -210,9 +210,9 @@ describe("files from strangers", () => {
     }
   });
 
-  test("damage is always noticed and never crashes the app", () => {
+  test("damage is always noticed and never crashes the app", async () => {
     const file = packLab({ lab: sample, assets: none });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.nat(file.length - 1), fc.integer({ min: 1, max: 255 }), (at, mask) => {
         const damaged = file.slice();
         damaged[at] = (damaged[at] ?? 0) ^ mask;
@@ -225,7 +225,7 @@ describe("files from strangers", () => {
       }),
       { numRuns: 3000 },
     );
-    fc.assert(
+    await fc.assert(
       fc.property(fc.uint8Array({ maxLength: 300 }), (noise) => {
         expect(() => openLab(noise)).toThrow(LabError);
         expect(() => openLab(Uint8Array.of(0x50, 0x4b, ...noise))).toThrow(LabError);

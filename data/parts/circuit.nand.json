@@ -3,15 +3,18 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "logic",
   "name": {
     "en": "NAND gate",
     "vi": "Cổng NAND"
   },
+  "symbol": "NAND",
+  "words": { "en": ["logic gate"], "vi": ["cổng logic", "và đảo"] },
   "size": [60, 80],
   "ports": {
-    "in1": [-30, -30],
-    "in2": [-30, -10],
-    "in3": [-30, 10],
+    "in1": [-30, -10],
+    "in2": [-30, 10],
+    "in3": [-30, -30],
     "in4": [-30, 30],
     "out": [30, 0],
     "vcc": [0, -40],

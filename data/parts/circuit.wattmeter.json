@@ -3,10 +3,13 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "meters",
   "name": {
     "en": "Wattmeter",
     "vi": "Oát kế"
   },
+  "symbol": "W",
+  "words": { "en": ["power meter"], "vi": ["đo công suất", "đồng hồ đo"] },
   "size": [40, 40],
   "ports": {
     "in": [-20, 0],
@@ -14,6 +17,7 @@
     "plus": [0, -20],
     "minus": [0, 20]
   },
+  "labels": ["power"],
   "props": {},
   "quantities": {
     "power": {

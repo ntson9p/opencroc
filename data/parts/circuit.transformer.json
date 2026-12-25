@@ -3,9 +3,15 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "storage",
   "name": {
     "en": "Transformer",
     "vi": "Máy biến áp"
+  },
+  "symbol": "T",
+  "words": {
+    "en": ["step up", "step down", "coils", "winding"],
+    "vi": ["máy biến thế", "tăng áp", "hạ áp", "cuộn sơ cấp", "cuộn thứ cấp"]
   },
   "size": [60, 40],
   "ports": {
@@ -14,6 +20,7 @@
     "secondaryA": [30, -10],
     "secondaryB": [30, 10]
   },
+  "labels": ["primaryTurns", "secondaryTurns"],
   "props": {
     "primaryTurns": {
       "kind": "number",

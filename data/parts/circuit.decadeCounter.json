@@ -3,10 +3,12 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "blocks",
   "name": {
     "en": "Decade counter",
     "vi": "Bộ đếm thập phân"
   },
+  "words": { "en": ["BCD", "count", "decimal"], "vi": ["đếm thập phân", "BCD"] },
   "size": [60, 100],
   "ports": {
     "clock": [-30, -30],

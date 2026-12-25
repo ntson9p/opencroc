@@ -1,0 +1,19 @@
+{
+  "type": "common.stopwatch",
+  "aliases": [],
+  "subject": "common",
+  "level": "starter",
+  "group": "instruments",
+  "name": {
+    "en": "Stopwatch",
+    "vi": "Đồng hồ bấm giây"
+  },
+  "words": {
+    "en": ["time", "timer", "clock"],
+    "vi": ["thời gian", "bấm giờ"]
+  },
+  "size": [50, 30],
+  "ports": {},
+  "props": {},
+  "quantities": {}
+}

@@ -3,15 +3,21 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "outputs",
   "name": {
     "en": "Heater",
     "vi": "Dây đốt nóng"
+  },
+  "words": {
+    "en": ["heating element", "heat"],
+    "vi": ["điện trở nung", "dây đốt", "bếp điện", "sưởi", "nhiệt"]
   },
   "size": [40, 20],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "labels": ["resistance"],
   "props": {
     "resistance": {
       "kind": "number",

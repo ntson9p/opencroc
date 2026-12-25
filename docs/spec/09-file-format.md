@@ -44,6 +44,31 @@ Limits: 20 MB per file, 500 parts per scene, 20 scenes. Links hold up to 8,000 c
 }
 ```
 
+## Contents
+
+| Field | Where | Meaning |
+|---|---|---|
+| `title`, `level`, `seed` | Lab | Texts are stored by language: `{ "en": "One lamp", "vi": "Một bóng đèn" }` |
+| `activity` | Lab, optional | `author`, `licence`, `syllabus` and `steps`, see [03a](03a-workbench-details.md#activities) |
+| `title`, `locked`, `tray` | Scene, optional | `tray` lists the part types that the library shows |
+| `settings` | Scene | Only what differs from the usual, see below |
+| `id`, `type`, `at`, `props` | Part | `at` is the centre |
+| `rotation`, `flipped`, `locked` | Part, optional | Degrees clockwise. A flipped part is mirrored first and then turned |
+| `text` | Part, optional | The contents of a text, the description of an image, or a name that the user gave to a part |
+| `connections` | Scene | Pairs of connection points, such as `["b1.plus", "sw1.a"]`. Corners of wires are parts of the type `circuit.junction` |
+| `displays` | Scene | Graphs (`x`, `y`, `theory`, `fit`) and tables (`columns`, `rows`). A graph may show columns of a table, such as `table1.c2` |
+
+| Setting | Values | Usual |
+|---|---|---|
+| `view` | `picture`, `symbol` | By level |
+| `current` | `none`, `conventional`, `electrons` | `conventional` |
+| `wireColours` | `none`, `voltage` | `none` |
+| `protectParts`, `wiredLogicSupply` | yes, no | no |
+| `logicVoltage` | 1 to 100 V | 5 V |
+| `systematicError`, `randomError` | −0.2 to 0.2, 0 to 0.2 | 0 |
+
+Parts that refer to something else name it: `"quantity": "l1.current"` in a display, `"target": "sw1.closed"` in a control, `"image": "assets/a1b2.png"` in an image.
+
 ## Rules
 
 1. Values are plain numbers in SI units. Positions are bench units (1 unit = 1 mm on the bench at 100% zoom). Units and number formats are only for display.
@@ -58,6 +83,8 @@ Limits: 20 MB per file, 500 parts per scene, 20 scenes. Links hold up to 8,000 c
 
 Every edit is a command, whether it comes from the mouse, keyboard, undo or MCP:
 
-`addPart` · `removePart` · `movePart` · `setProp` · `connect` · `disconnect` · `addDisplay` · `removeDisplay` · `addScene` · `removeScene` · `setScene` · `setLab`
+`addPart` · `removePart` · `movePart` · `setPart` · `replacePart` · `setProp` · `connect` · `disconnect` · `addDisplay` · `setDisplay` · `removeDisplay` · `addScene` · `removeScene` · `setScene` · `setLab`
+
+Commands of one list are applied together. Removing a part also removes its wires, its lines in graphs, and the displays and controls that belong to it.
 
 A command either works completely or changes nothing and returns a clear error.

@@ -3,9 +3,14 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "blocks",
   "name": {
     "en": "Adder",
     "vi": "Bộ cộng"
+  },
+  "words": {
+    "en": ["sum", "4-bit", "carry", "arithmetic"],
+    "vi": ["cộng nhị phân", "tổng", "4 bit", "nhớ"]
   },
   "size": [60, 200],
   "ports": {

@@ -3,16 +3,19 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "chips",
   "name": {
     "en": "Voltage regulator",
     "vi": "IC ổn áp"
   },
+  "words": { "en": ["7805", "stabiliser", "stabilizer"], "vi": ["ổn áp", "7805", "IC ổn áp"] },
   "size": [60, 40],
   "ports": {
     "input": [-30, 0],
     "gnd": [0, 20],
     "output": [30, 0]
   },
+  "labels": ["outputVoltage"],
   "props": {
     "outputVoltage": {
       "kind": "number",

@@ -3,15 +3,22 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "semiconductors",
   "name": {
     "en": "Zener diode",
     "vi": "Đi-ốt Zener"
+  },
+  "symbol": "DZ",
+  "words": {
+    "en": ["voltage reference", "regulator"],
+    "vi": ["đi-ốt", "điốt ổn áp", "diode zener"]
   },
   "size": [40, 20],
   "ports": {
     "anode": [-20, 0],
     "cathode": [20, 0]
   },
+  "labels": ["zenerVoltage"],
   "props": {
     "forwardVoltage": {
       "kind": "number",

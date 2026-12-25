@@ -1,0 +1,20 @@
+{
+  "type": "circuit.junction",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "starter",
+  "name": {
+    "en": "Corner",
+    "vi": "Điểm nối"
+  },
+  "words": {
+    "en": [],
+    "vi": []
+  },
+  "size": [4, 4],
+  "ports": {
+    "point": [0, 0]
+  },
+  "props": {},
+  "quantities": {}
+}

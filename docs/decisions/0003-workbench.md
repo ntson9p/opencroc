@@ -1,0 +1,44 @@
+# 0003 · How the workbench is built
+
+**Decided in M2.** The behaviour itself is in the [specification](../spec/03a-workbench-details.md). This note explains the choices behind it.
+
+## Everything on the bench is a part
+
+Texts, rulers, sliders and number displays are stored in the same list as lamps. The alternative was a list for each kind.
+
+| | One list | Many lists |
+|---|---|---|
+| Move, copy, align, lock, undo | Written once | Written for each kind |
+| Commands for AI agents | A few general ones | Several for each kind |
+| Older apps | Keep what they do not know | The same |
+| Drawback | The engines must leave them out | – |
+
+Graphs and tables are not on the bench and stay in `displays`.
+
+## Corners of wires are parts too
+
+A connection is a pair of points, and older files must stay readable. So bends cannot be added to it. A corner is a part with one connection point and no size. That also gives branches: a corner with three wires. The circuit engine knows it as a part that does nothing.
+
+## Wires find their own way
+
+The app calculates the way of a wire from its two ends and the parts between. It is not stored. Files stay small, AI agents need not draw wires, and a wire follows a moved part. Where the result does not please, the user adds a corner.
+
+## Recording happens next to the engine
+
+A graph that only gets one value per screen frame shows nonsense for 50 Hz mains. The engine takes at least 60 steps per period, so its steps are the right places to record. `crates/wasm` collects them, because fetching them one by one from JavaScript would cost more time than calculating them. It also averages the values that are drawn, such as the currents that move the dots. Otherwise, 50 Hz seen 60 times per second would look like 10 Hz.
+
+The recorded moments do not depend on the speed of the device, because the steps do not either.
+
+## The bench is one canvas
+
+Controls and instruments are drawn on it like everything else, so a picture of the bench shows them too. Their counterparts for the keyboard and screen readers are real form elements in the hidden list of the bench. Only things that must be typed into or read aloud lie above the canvas as HTML: the field for a value, and the messages next to parts.
+
+The same drawing code writes to a canvas or to SVG.
+
+## Labs are saved by themselves
+
+Before M2, unsaved work was lost when another lab was opened, so the app asked first. Now every lab has its own entry in the browser's storage and nothing can replace it. The question only remains where storage is blocked.
+
+## Requirements and tests
+
+Every test that proves a requirement carries its ID in the title, such as `WB-06`. `npm run check` fails if a requirement for the present stage has no such test.

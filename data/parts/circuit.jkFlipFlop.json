@@ -3,10 +3,13 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "blocks",
   "name": {
     "en": "JK flip-flop",
     "vi": "Flip-flop JK"
   },
+  "symbol": "JK",
+  "words": { "en": ["bistable", "memory"], "vi": ["mạch lật", "nhớ", "trigger", "flip-flop"] },
   "size": [60, 80],
   "ports": {
     "j": [-30, -30],

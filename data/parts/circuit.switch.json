@@ -3,15 +3,22 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "switches",
   "name": {
     "en": "Switch",
     "vi": "Công tắc"
+  },
+  "symbol": "S",
+  "words": {
+    "en": ["on off", "SPST", "toggle"],
+    "vi": ["khóa K", "khoá", "công tắc đơn", "đóng ngắt"]
   },
   "size": [40, 20],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "operate": "closed",
   "props": {
     "closed": {
       "kind": "flag",

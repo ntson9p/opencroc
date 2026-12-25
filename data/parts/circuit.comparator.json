@@ -3,10 +3,12 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "chips",
   "name": {
     "en": "Comparator",
     "vi": "Bộ so sánh"
   },
+  "words": { "en": ["compare", "op-amp"], "vi": ["so sánh", "op-amp"] },
   "size": [60, 40],
   "ports": {
     "inPlus": [-30, 10],

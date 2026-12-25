@@ -3,15 +3,22 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "outputs",
   "name": {
     "en": "LED",
     "vi": "Đi-ốt phát quang (LED)"
+  },
+  "symbol": "LED",
+  "words": {
+    "en": ["light emitting diode", "light"],
+    "vi": ["đèn led", "điốt phát quang", "diode phát quang"]
   },
   "size": [40, 20],
   "ports": {
     "anode": [-20, 0],
     "cathode": [20, 0]
   },
+  "labels": ["colour"],
   "props": {
     "colour": {
       "kind": "choice",

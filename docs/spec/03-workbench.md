@@ -1,14 +1,14 @@
 # 03 · Workbench
 
-The workbench is shared by every subject. IDs (`WB-…`) are used in tests and pull requests. Everything is R1 unless marked.
+The workbench is shared by every subject. IDs (`WB-…`) are used in tests and pull requests. Everything is R1 unless marked. The exact behaviour is in [03a](03a-workbench-details.md).
 
 ## Layout
 
 | Area | Contents |
 |---|---|
-| Left | Part library: search, subject groups, recently used |
+| Left | Part library: search, groups, recently used. If the lab has an activity, its steps stand above |
 | Centre | The bench. Scene tabs sit below it |
-| Right | Properties of the selected part |
+| Right | Properties of the selected part, or of the scene if nothing is selected |
 | Top | Run/pause, step, reset, speed, undo, share, full screen |
 | Bottom, optional | Graphs and data table |
 

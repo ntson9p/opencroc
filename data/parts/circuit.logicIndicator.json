@@ -3,9 +3,14 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "logic",
   "name": {
     "en": "Logic indicator",
     "vi": "Đèn báo logic"
+  },
+  "words": {
+    "en": ["probe", "logic light", "LED", "output"],
+    "vi": ["đèn báo", "mức logic", "đầu ra"]
   },
   "size": [40, 40],
   "ports": {

@@ -3,15 +3,22 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "meters",
   "name": {
     "en": "Voltmeter",
     "vi": "Vôn kế"
+  },
+  "symbol": "V",
+  "words": {
+    "en": ["volts", "potential difference", "multimeter"],
+    "vi": ["đo hiệu điện thế", "đo điện áp", "đồng hồ đo"]
   },
   "size": [40, 40],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "labels": ["voltage"],
   "props": {
     "internalResistance": {
       "kind": "number",

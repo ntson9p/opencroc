@@ -3,9 +3,15 @@
   "aliases": [],
   "subject": "circuit",
   "level": "starter",
+  "group": "outputs",
   "name": {
     "en": "Motor",
     "vi": "Động cơ điện"
+  },
+  "symbol": "M",
+  "words": {
+    "en": ["electric motor", "fan", "d.c. motor"],
+    "vi": ["động cơ", "mô tơ", "quạt", "motor"]
   },
   "size": [40, 40],
   "ports": {

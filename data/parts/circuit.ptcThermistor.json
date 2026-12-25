@@ -3,15 +3,22 @@
   "aliases": [],
   "subject": "circuit",
   "level": "standard",
+  "group": "resistors",
   "name": {
     "en": "Thermistor (PTC)",
     "vi": "Nhiệt điện trở PTC"
+  },
+  "symbol": "PTC",
+  "words": {
+    "en": ["temperature sensor", "thermistor", "heat"],
+    "vi": ["cảm biến nhiệt", "nhiệt trở", "PTC"]
   },
   "size": [40, 20],
   "ports": {
     "a": [-20, 0],
     "b": [20, 0]
   },
+  "labels": ["temperature"],
   "props": {
     "temperature": {
       "kind": "number",

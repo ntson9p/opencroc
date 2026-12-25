@@ -1,0 +1,50 @@
+{
+  "type": "common.slider",
+  "aliases": [],
+  "subject": "common",
+  "level": "starter",
+  "group": "controls",
+  "name": {
+    "en": "Slider",
+    "vi": "Thanh trượt"
+  },
+  "words": {
+    "en": ["control", "change", "variable"],
+    "vi": ["điều khiển", "thay đổi", "con trượt"]
+  },
+  "size": [70, 20],
+  "ports": {},
+  "props": {
+    "target": {
+      "kind": "property",
+      "name": {
+        "en": "Controls",
+        "vi": "Điều khiển"
+      },
+      "default": ""
+    },
+    "min": {
+      "kind": "number",
+      "name": {
+        "en": "Lowest value",
+        "vi": "Giá trị thấp nhất"
+      },
+      "unit": "",
+      "min": -1000000000000.0,
+      "max": 1000000000000.0,
+      "default": 0
+    },
+    "max": {
+      "kind": "number",
+      "name": {
+        "en": "Highest value",
+        "vi": "Giá trị cao nhất"
+      },
+      "unit": "",
+      "min": -1000000000000.0,
+      "max": 1000000000000.0,
+      "default": 10
+    }
+  },
+  "quantities": {}
+}

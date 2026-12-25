@@ -1,0 +1,77 @@
+{
+  "type": "common.arrow",
+  "aliases": [],
+  "subject": "common",
+  "level": "starter",
+  "group": "notes",
+  "name": {
+    "en": "Arrow",
+    "vi": "Mũi tên"
+  },
+  "words": {
+    "en": ["pointer", "direction"],
+    "vi": ["chỉ hướng", "véc tơ"]
+  },
+  "size": [40, 10],
+  "resize": ["length", null],
+  "ports": {},
+  "props": {
+    "length": {
+      "kind": "number",
+      "name": {
+        "en": "Length",
+        "vi": "Chiều dài"
+      },
+      "unit": "mm",
+      "min": 5,
+      "max": 2000,
+      "default": 40
+    },
+    "thickness": {
+      "kind": "number",
+      "name": {
+        "en": "Line thickness",
+        "vi": "Độ dày nét"
+      },
+      "unit": "mm",
+      "min": 0.2,
+      "max": 20,
+      "default": 1
+    },
+    "colour": {
+      "kind": "choice",
+      "name": {
+        "en": "Colour",
+        "vi": "Màu"
+      },
+      "choices": {
+        "ink": {
+          "en": "Black or white",
+          "vi": "Đen hoặc trắng"
+        },
+        "soft": {
+          "en": "Grey",
+          "vi": "Xám"
+        },
+        "red": {
+          "en": "Red",
+          "vi": "Đỏ"
+        },
+        "orange": {
+          "en": "Orange",
+          "vi": "Cam"
+        },
+        "green": {
+          "en": "Green",
+          "vi": "Xanh lục"
+        },
+        "blue": {
+          "en": "Blue",
+          "vi": "Xanh lam"
+        }
+      },
+      "default": "ink"
+    }
+  },
+  "quantities": {}
+}

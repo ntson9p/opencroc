@@ -1,0 +1,51 @@
+{
+  "type": "common.image",
+  "aliases": [],
+  "subject": "common",
+  "level": "starter",
+  "group": "notes",
+  "name": {
+    "en": "Image",
+    "vi": "Hình ảnh"
+  },
+  "words": {
+    "en": ["picture", "photo"],
+    "vi": ["tranh", "ảnh"]
+  },
+  "size": [80, 60],
+  "resize": ["width", "height"],
+  "ports": {},
+  "props": {
+    "image": {
+      "kind": "image",
+      "name": {
+        "en": "File",
+        "vi": "Tệp"
+      },
+      "default": ""
+    },
+    "width": {
+      "kind": "number",
+      "name": {
+        "en": "Width",
+        "vi": "Chiều rộng"
+      },
+      "unit": "mm",
+      "min": 5,
+      "max": 2000,
+      "default": 80
+    },
+    "height": {
+      "kind": "number",
+      "name": {
+        "en": "Height",
+        "vi": "Chiều cao"
+      },
+      "unit": "mm",
+      "min": 5,
+      "max": 2000,
+      "default": 60
+    }
+  },
+  "quantities": {}
+}

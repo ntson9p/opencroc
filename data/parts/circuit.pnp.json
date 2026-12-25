@@ -3,9 +3,15 @@
   "aliases": [],
   "subject": "circuit",
   "level": "advanced",
+  "group": "semiconductors",
   "name": {
     "en": "PNP transistor",
     "vi": "Tranzito PNP"
+  },
+  "symbol": "Q",
+  "words": {
+    "en": ["transistor", "BJT", "bipolar", "amplifier"],
+    "vi": ["tranzito", "transistor", "lưỡng cực", "khuếch đại"]
   },
   "size": [40, 40],
   "ports": {
@@ -13,6 +19,7 @@
     "base": [-20, 0],
     "emitter": [10, 20]
   },
+  "labels": ["gain"],
   "props": {
     "gain": {
       "kind": "number",

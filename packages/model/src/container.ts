@@ -1,11 +1,10 @@
 import { LabError } from "./errors.ts";
 import { formatLab, parseLab } from "./parse.ts";
-import type { Lab } from "./schema.ts";
+import { ASSET_NAME, type Lab } from "./schema.ts";
 import { unzip, zip } from "./zip.ts";
 
 export const MAX_FILE_BYTES = 20 * 1024 * 1024;
 const LAB_NAME = "lab.json";
-const ASSET_NAME = /^assets\/[A-Za-z0-9_-]{1,64}\.(png|jpg|webp)$/;
 
 /** A lab with its images. Images are stored by name, such as `assets/photo.png`. */
 export interface LabFile {
