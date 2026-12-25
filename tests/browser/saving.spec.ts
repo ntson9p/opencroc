@@ -242,17 +242,17 @@ test.describe("WB-63: inside another page", () => {
   });
 });
 
-test("WB-75: sound starts switched off in shared and embedded labs", async ({ page }) => {
+test("WB-75: sound starts switched off in shared and embedded labs", async ({ page, context }) => {
   await page.goto("/");
   await addPart(page, "Buzzer");
   await expect(page.getByRole("button", { name: "Sound is on" })).toBeVisible();
   const link = await linkOf(page);
-  await page.goto("about:blank");
-  await page.goto(link);
-  await expect(page.getByRole("button", { name: "Sound is off" })).toBeVisible();
-  await page.goto("about:blank");
-  await page.goto(link.replace("#", "?embed=view#"));
-  await expect(page.getByRole("button", { name: "Sound is off" })).toBeVisible();
+  for (const address of [link, link.replace("#", "?embed=view#")]) {
+    // Safari calls it an error if a page is left while it still loads the engine.
+    const other = await context.newPage();
+    await other.goto(address);
+    await expect(other.getByRole("button", { name: "Sound is off" })).toBeVisible();
+  }
 });
 
 test("after the first visit the app works without a network", async ({

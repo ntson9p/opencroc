@@ -1,7 +1,7 @@
 // Notes, controls, trays, full screen, export and activities:
 // docs/spec/03a-workbench-details.md, "Presenting" and "Activities".
 import { readFileSync } from "node:fs";
-import type { Page } from "@playwright/test";
+import type { BrowserContext, Page } from "@playwright/test";
 import { labToHash, parseLab } from "../../packages/model/src/index.ts";
 import {
   addPart,
@@ -34,8 +34,16 @@ const picture = (page: Page) =>
     return canvas.toDataURL("image/png").split(",")[1] ?? "";
   });
 
-const linkOf = (lab: object) =>
-  `/${labToHash({ lab: parseLab(JSON.stringify(lab)), assets: new Map() })}`;
+/**
+ * Opens a lab in a window for showing. It gets a page of its own, because Safari calls
+ * it an error if a page is left while it still loads the engine.
+ */
+const openShown = async (context: BrowserContext, lab: object) => {
+  const page = await context.newPage();
+  const hash = labToHash({ lab: parseLab(JSON.stringify(lab)), assets: new Map() });
+  await page.goto(`/?embed=view${hash}`);
+  return page;
+};
 
 test("WB-40: notes and drawings are parts like all others", async ({ page }) => {
   for (const name of [
@@ -342,20 +350,23 @@ test("WB-52: the author sees which checks have lost their part, and Escape keeps
   await expect(page.locator(".step-text")).toHaveText("One and a half");
 });
 
-test("WB-40: pictures that only decorate are left out of the description", async ({ page }) => {
+test("WB-40: pictures that only decorate are left out of the description", async ({
+  page,
+  context,
+}) => {
   const lab = labOf([part("image1", [0, 0], { decoration: true }), part("text1", [0, 90])], [], {});
   await openLabIn(page, lab);
   // The author can still reach it.
   await expect(partsOn(page, /^Image 1\. Only decoration$/)).toHaveCount(1);
-  await page.goto(linkOf(lab).replace("#", "?embed=view#"));
-  await expect(partsOn(page, /^Text/)).toHaveCount(1);
-  await expect(partsOn(page)).toHaveCount(1);
+  const shown = await openShown(context, lab);
+  await expect(partsOn(shown, /^Text/)).toHaveCount(1);
+  await expect(partsOn(shown)).toHaveCount(1);
 });
 
-test("WB-63: a window for showing keeps the graphs of the lab", async ({ page }) => {
+test("WB-63: a window for showing keeps the graphs of the lab", async ({ context }) => {
   const graph = { id: "graph1", type: "graph", x: "time", y: ["lamp1.current"] };
   const lab = labOf(LOOP.parts, LOOP.connections, { displays: [graph] });
-  await page.goto(linkOf(lab).replace("#", "?embed=view#"));
+  const page = await openShown(context, lab);
   await page.getByRole("button", { name: "Run", exact: true }).click();
   const panel = page.getByRole("region", { name: "Graphs and tables" });
   await expect(panel.locator(".plot")).toBeVisible();
