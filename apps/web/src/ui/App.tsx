@@ -20,7 +20,11 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
   const translator = useTranslator();
   const { workbench } = useTools();
   const { lab, unsaved } = useWorkbench();
-  const [waiting, setWaiting] = useState<LabFile>();
+  /**
+   * The lab that would replace unsaved work. Browsers report a closed window a
+   * moment later, so the number keeps that from closing the next question.
+   */
+  const [waiting, setWaiting] = useState<{ id: number; file: LabFile }>();
   const [link, setLink] = useState<string>();
   /** On narrow screens the side areas slide in, one at a time. */
   const [drawer, setDrawer] = useState<Drawer>();
@@ -36,7 +40,7 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
   /** Never replaces unsaved work without asking. */
   const propose = useCallback(
     (file: LabFile) => {
-      if (workbench.getState().unsaved) setWaiting(file);
+      if (workbench.getState().unsaved) setWaiting((old) => ({ id: (old?.id ?? 0) + 1, file }));
       else open(file);
     },
     [workbench, open],
@@ -212,13 +216,17 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
       </main>
       <SceneTabs />
       {waiting && (
-        <Dialog title={translator.text("replace.title")} onClose={() => setWaiting(undefined)}>
+        <Dialog
+          key={waiting.id}
+          title={translator.text("replace.title")}
+          onClose={() => setWaiting((now) => (now?.id === waiting.id ? undefined : now))}
+        >
           <p>{translator.text("replace.message")}</p>
           <form method="dialog" className="row end">
             <button type="submit" className="button">
               {translator.text("dialog.cancel")}
             </button>
-            <button type="button" className="button main" onClick={() => open(waiting)}>
+            <button type="button" className="button main" onClick={() => open(waiting.file)}>
               {translator.text("replace.confirm")}
             </button>
           </form>

@@ -64,17 +64,28 @@ test("a shared link never replaces unsaved work without asking", async ({ page }
   await page.goto("/");
   await addPart(page);
   const hash = labToHash({ lab: labWith({}) as never, assets: new Map() });
-  const follow = () =>
-    page.evaluate((next) => {
-      location.hash = "";
-      location.hash = next;
-    }, hash);
-  await follow();
-  await expect(page.getByRole("dialog", { name: "Discard your changes?" })).toBeVisible();
+  await page.evaluate((next) => {
+    location.hash = next;
+  }, hash);
+  const question = page.getByRole("dialog", { name: "Discard your changes?" });
+  await expect(question).toBeVisible();
+  await expect(partsOn(page)).toHaveAccessibleName(/placeholder1/);
+  // The link is followed again at once. Browsers report a closed window a moment
+  // later, and that must not take away the new question.
+  await page.getByRole("button", { name: "Cancel" }).evaluate((cancel: HTMLElement, next) => {
+    cancel.click();
+    location.hash = "";
+    location.hash = next;
+  }, hash);
+  await expect(question).toBeVisible();
   await expect(partsOn(page)).toHaveAccessibleName(/placeholder1/);
   await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(question).toBeHidden();
   await expect(partsOn(page)).toHaveAccessibleName(/placeholder1/);
-  await follow();
+  await page.evaluate((next) => {
+    location.hash = "";
+    location.hash = next;
+  }, hash);
   await page.getByRole("button", { name: "Discard changes" }).click();
   await expect(page.getByLabel("Lab title")).toHaveValue("From a file");
 });
