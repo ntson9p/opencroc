@@ -127,7 +127,8 @@ test.describe("when the engine cannot be loaded", () => {
     let failures = 0;
     await page.route(/\/worker-[^/]+\.js$/, async (route) => {
       failures += 1;
-      if (failures === 1) await route.abort();
+      // As after an update of the app, when the old file is gone.
+      if (failures === 1) await route.fulfill({ status: 404, body: "" });
       else await route.continue();
     });
     await page.goto("/");

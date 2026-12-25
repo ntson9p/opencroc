@@ -103,6 +103,27 @@ test("WB-01, WB-03: parts can be dragged onto the bench and around it", async ({
   await expect(partsOn(page)).toHaveCount(1);
 });
 
+test("a part lands where the mouse was let go, even if the last movement is missing", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "phones have no mouse");
+  await addPart(page);
+  const [x, y] = await onScreen(page, [0, 0]);
+  const [right, below] = await onScreen(page, [40, 30]);
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 12, y);
+  // Firefox leaves out movements if it is busy.
+  await page.evaluate(() => {
+    const stop = (event: Event) => event.stopImmediatePropagation();
+    addEventListener("pointermove", stop, { capture: true });
+  });
+  await page.mouse.move(right, below);
+  await page.mouse.up();
+  expect(await placesIn(page)).toEqual([[40, 30]]);
+});
+
 test("a typed value is kept when another part is clicked next", async ({ page, isMobile }) => {
   test.skip(isMobile, "the properties cover the bench on phones");
   await addPart(page);

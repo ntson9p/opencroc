@@ -15,7 +15,11 @@ export const test = base.extend<{ clean: undefined; expectTrouble: boolean }>({
         const own = url.origin.replace("127.0.0.1", "localhost") === baseURL;
         if (/^https?:$/.test(url.protocol) && !own) problems.push(url.href);
       });
-      context.on("weberror", (error) => problems.push(error.error().message));
+      context.on("weberror", (error) => {
+        const { message } = error.error();
+        // The test program itself runs inside Firefox, and complains if a page is quick.
+        if (!message.includes("chrome://juggler/")) problems.push(message);
+      });
       context.on("console", (message) => {
         if (message.type() === "error" && !expectTrouble) problems.push(message.text());
       });
