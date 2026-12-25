@@ -1,0 +1,26 @@
+{
+  "type": "circuit.logicIndicator",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Logic indicator",
+    "vi": "Đèn báo logic"
+  },
+  "size": [40, 40],
+  "ports": {
+    "in1": [-20, 0],
+    "vcc": [0, -20],
+    "gnd": [0, 20]
+  },
+  "props": {},
+  "quantities": {
+    "lit": {
+      "name": {
+        "en": "Lit",
+        "vi": "Sáng"
+      },
+      "unit": ""
+    }
+  }
+}

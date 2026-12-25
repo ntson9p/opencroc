@@ -1,0 +1,50 @@
+{
+  "type": "circuit.schmittInverter",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Schmitt inverter",
+    "vi": "Cổng đảo Schmitt"
+  },
+  "size": [60, 40],
+  "ports": {
+    "in1": [-30, 0],
+    "out": [30, 0],
+    "vcc": [0, -20],
+    "gnd": [0, 20]
+  },
+  "props": {
+    "upperThreshold": {
+      "kind": "number",
+      "name": {
+        "en": "Upper threshold (part of the supply)",
+        "vi": "Ngưỡng trên (phần của nguồn)"
+      },
+      "unit": "",
+      "min": 0.01,
+      "max": 0.99,
+      "default": 0.6
+    },
+    "lowerThreshold": {
+      "kind": "number",
+      "name": {
+        "en": "Lower threshold (part of the supply)",
+        "vi": "Ngưỡng dưới (phần của nguồn)"
+      },
+      "unit": "",
+      "min": 0.01,
+      "max": 0.99,
+      "default": 0.4
+    }
+  },
+  "quantities": {
+    "out": {
+      "name": {
+        "en": "Output",
+        "vi": "Đầu ra"
+      },
+      "unit": ""
+    }
+  }
+}

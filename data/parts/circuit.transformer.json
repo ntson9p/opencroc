@@ -1,0 +1,119 @@
+{
+  "type": "circuit.transformer",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Transformer",
+    "vi": "Máy biến áp"
+  },
+  "size": [60, 40],
+  "ports": {
+    "primaryA": [-30, -10],
+    "primaryB": [-30, 10],
+    "secondaryA": [30, -10],
+    "secondaryB": [30, 10]
+  },
+  "props": {
+    "primaryTurns": {
+      "kind": "number",
+      "name": {
+        "en": "Primary turns",
+        "vi": "Số vòng sơ cấp"
+      },
+      "unit": "",
+      "min": 1,
+      "max": 1000000.0,
+      "default": 1000
+    },
+    "secondaryTurns": {
+      "kind": "number",
+      "name": {
+        "en": "Secondary turns",
+        "vi": "Số vòng thứ cấp"
+      },
+      "unit": "",
+      "min": 1,
+      "max": 1000000.0,
+      "default": 500
+    },
+    "primaryInductance": {
+      "kind": "number",
+      "name": {
+        "en": "Primary inductance",
+        "vi": "Độ tự cảm sơ cấp"
+      },
+      "unit": "H",
+      "min": 1e-6,
+      "max": 1000,
+      "default": 2
+    },
+    "coupling": {
+      "kind": "number",
+      "name": {
+        "en": "Coupling",
+        "vi": "Hệ số ghép"
+      },
+      "unit": "",
+      "min": 0,
+      "max": 1,
+      "default": 0.999
+    },
+    "primaryResistance": {
+      "kind": "number",
+      "name": {
+        "en": "Primary resistance",
+        "vi": "Điện trở cuộn sơ cấp"
+      },
+      "unit": "Ω",
+      "min": 0,
+      "max": 1000000.0,
+      "default": 2
+    },
+    "ideal": {
+      "kind": "flag",
+      "name": {
+        "en": "Ideal",
+        "vi": "Lí tưởng"
+      },
+      "default": false
+    }
+  },
+  "quantities": {
+    "primaryVoltage": {
+      "name": {
+        "en": "Primary voltage",
+        "vi": "Hiệu điện thế sơ cấp"
+      },
+      "unit": "V"
+    },
+    "primaryCurrent": {
+      "name": {
+        "en": "Primary current",
+        "vi": "Dòng điện sơ cấp"
+      },
+      "unit": "A"
+    },
+    "secondaryVoltage": {
+      "name": {
+        "en": "Secondary voltage",
+        "vi": "Hiệu điện thế thứ cấp"
+      },
+      "unit": "V"
+    },
+    "secondaryCurrent": {
+      "name": {
+        "en": "Secondary current",
+        "vi": "Dòng điện thứ cấp"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    }
+  }
+}

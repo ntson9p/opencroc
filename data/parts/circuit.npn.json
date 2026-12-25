@@ -1,0 +1,88 @@
+{
+  "type": "circuit.npn",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "advanced",
+  "name": {
+    "en": "NPN transistor",
+    "vi": "Tranzito NPN"
+  },
+  "size": [40, 40],
+  "ports": {
+    "collector": [10, -20],
+    "base": [-20, 0],
+    "emitter": [10, 20]
+  },
+  "props": {
+    "gain": {
+      "kind": "number",
+      "name": {
+        "en": "Current gain",
+        "vi": "Hệ số khuếch đại dòng"
+      },
+      "unit": "",
+      "min": 1,
+      "max": 10000,
+      "default": 100
+    },
+    "maxCurrent": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum current",
+        "vi": "Dòng điện tối đa"
+      },
+      "unit": "A",
+      "min": 1e-6,
+      "max": 1000000.0,
+      "default": 0.8
+    },
+    "maxPower": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum power",
+        "vi": "Công suất tối đa"
+      },
+      "unit": "W",
+      "min": 0.001,
+      "max": 1000000.0,
+      "default": 0.6
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "baseCurrent": {
+      "name": {
+        "en": "Base current",
+        "vi": "Dòng điện cực gốc"
+      },
+      "unit": "A"
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

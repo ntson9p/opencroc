@@ -1,0 +1,38 @@
+{
+  "type": "circuit.clock",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Clock",
+    "vi": "Xung nhịp"
+  },
+  "size": [40, 40],
+  "ports": {
+    "out": [20, 0],
+    "vcc": [0, -20],
+    "gnd": [0, 20]
+  },
+  "props": {
+    "frequency": {
+      "kind": "number",
+      "name": {
+        "en": "Frequency",
+        "vi": "Tần số"
+      },
+      "unit": "Hz",
+      "min": 0.001,
+      "max": 1000000.0,
+      "default": 1
+    }
+  },
+  "quantities": {
+    "out": {
+      "name": {
+        "en": "Output",
+        "vi": "Đầu ra"
+      },
+      "unit": ""
+    }
+  }
+}

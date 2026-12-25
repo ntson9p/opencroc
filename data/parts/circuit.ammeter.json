@@ -1,0 +1,44 @@
+{
+  "type": "circuit.ammeter",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "starter",
+  "name": {
+    "en": "Ammeter",
+    "vi": "Ampe kế"
+  },
+  "size": [40, 40],
+  "ports": {
+    "a": [-20, 0],
+    "b": [20, 0]
+  },
+  "props": {
+    "internalResistance": {
+      "kind": "number",
+      "name": {
+        "en": "Internal resistance",
+        "vi": "Điện trở trong"
+      },
+      "unit": "Ω",
+      "min": 0,
+      "max": 1000000.0,
+      "default": 0.001
+    }
+  },
+  "quantities": {
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "rmsCurrent": {
+      "name": {
+        "en": "RMS current",
+        "vi": "Dòng điện hiệu dụng"
+      },
+      "unit": "A"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "circuit.ohmmeter",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Ohmmeter",
+    "vi": "Ôm kế"
+  },
+  "size": [40, 40],
+  "ports": {
+    "a": [-20, 0],
+    "b": [20, 0]
+  },
+  "props": {},
+  "quantities": {
+    "resistance": {
+      "name": {
+        "en": "Resistance",
+        "vi": "Điện trở"
+      },
+      "unit": "Ω"
+    },
+    "overRange": {
+      "name": {
+        "en": "Over range",
+        "vi": "Vượt thang đo"
+      },
+      "unit": ""
+    }
+  }
+}

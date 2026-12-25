@@ -1,0 +1,92 @@
+{
+  "type": "circuit.shiftRegister",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "advanced",
+  "name": {
+    "en": "Shift register",
+    "vi": "Thanh ghi dịch"
+  },
+  "size": [60, 180],
+  "ports": {
+    "data": [-30, -70],
+    "clock": [-30, -50],
+    "reset": [-30, 70],
+    "q0": [30, -70],
+    "q1": [30, -50],
+    "q2": [30, -30],
+    "q3": [30, -10],
+    "q4": [30, 10],
+    "q5": [30, 30],
+    "q6": [30, 50],
+    "q7": [30, 70],
+    "vcc": [0, -90],
+    "gnd": [0, 90]
+  },
+  "props": {},
+  "quantities": {
+    "value": {
+      "name": {
+        "en": "Value",
+        "vi": "Giá trị"
+      },
+      "unit": ""
+    },
+    "q0": {
+      "name": {
+        "en": "Q0",
+        "vi": "Q0"
+      },
+      "unit": ""
+    },
+    "q1": {
+      "name": {
+        "en": "Q1",
+        "vi": "Q1"
+      },
+      "unit": ""
+    },
+    "q2": {
+      "name": {
+        "en": "Q2",
+        "vi": "Q2"
+      },
+      "unit": ""
+    },
+    "q3": {
+      "name": {
+        "en": "Q3",
+        "vi": "Q3"
+      },
+      "unit": ""
+    },
+    "q4": {
+      "name": {
+        "en": "Q4",
+        "vi": "Q4"
+      },
+      "unit": ""
+    },
+    "q5": {
+      "name": {
+        "en": "Q5",
+        "vi": "Q5"
+      },
+      "unit": ""
+    },
+    "q6": {
+      "name": {
+        "en": "Q6",
+        "vi": "Q6"
+      },
+      "unit": ""
+    },
+    "q7": {
+      "name": {
+        "en": "Q7",
+        "vi": "Q7"
+      },
+      "unit": ""
+    }
+  }
+}

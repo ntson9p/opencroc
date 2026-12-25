@@ -1,0 +1,53 @@
+{
+  "type": "circuit.or",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "OR gate",
+    "vi": "Cổng OR"
+  },
+  "size": [60, 80],
+  "ports": {
+    "in1": [-30, -30],
+    "in2": [-30, -10],
+    "in3": [-30, 10],
+    "in4": [-30, 30],
+    "out": [30, 0],
+    "vcc": [0, -40],
+    "gnd": [0, 40]
+  },
+  "props": {
+    "inputs": {
+      "kind": "choice",
+      "name": {
+        "en": "Inputs",
+        "vi": "Số đầu vào"
+      },
+      "choices": {
+        "two": {
+          "en": "2",
+          "vi": "2"
+        },
+        "three": {
+          "en": "3",
+          "vi": "3"
+        },
+        "four": {
+          "en": "4",
+          "vi": "4"
+        }
+      },
+      "default": "two"
+    }
+  },
+  "quantities": {
+    "out": {
+      "name": {
+        "en": "Output",
+        "vi": "Đầu ra"
+      },
+      "unit": ""
+    }
+  }
+}

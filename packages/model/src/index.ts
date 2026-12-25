@@ -5,6 +5,7 @@ export { History } from "./history.ts";
 export { hashToLab, labToHash, MAX_LINK_CHARS } from "./link.ts";
 export { checkLab, formatLab, parseLab } from "./parse.ts";
 export {
+  circuitParts,
   type PartDefinition,
   type PropDefinition,
   problemWith,

@@ -1,0 +1,69 @@
+{
+  "type": "circuit.currentSource",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "advanced",
+  "name": {
+    "en": "Current source",
+    "vi": "Nguồn dòng"
+  },
+  "size": [40, 40],
+  "ports": {
+    "plus": [-20, 0],
+    "minus": [20, 0]
+  },
+  "props": {
+    "current": {
+      "kind": "number",
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A",
+      "min": 0,
+      "max": 1000,
+      "default": 0.01
+    },
+    "maxVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum voltage",
+        "vi": "Điện áp tối đa"
+      },
+      "unit": "V",
+      "min": 0.001,
+      "max": 1000000.0,
+      "default": 30
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "energy": {
+      "name": {
+        "en": "Energy",
+        "vi": "Năng lượng"
+      },
+      "unit": "J"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "type": "circuit.heater",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "starter",
+  "name": {
+    "en": "Heater",
+    "vi": "Dây đốt nóng"
+  },
+  "size": [40, 20],
+  "ports": {
+    "a": [-20, 0],
+    "b": [20, 0]
+  },
+  "props": {
+    "resistance": {
+      "kind": "number",
+      "name": {
+        "en": "Resistance",
+        "vi": "Điện trở"
+      },
+      "unit": "Ω",
+      "min": 0.001,
+      "max": 1000000000000.0,
+      "default": 10
+    },
+    "heatCapacity": {
+      "kind": "number",
+      "name": {
+        "en": "Heat capacity",
+        "vi": "Nhiệt dung"
+      },
+      "unit": "J/K",
+      "min": 0.001,
+      "max": 10000000.0,
+      "default": 100
+    },
+    "heatLoss": {
+      "kind": "number",
+      "name": {
+        "en": "Heat loss",
+        "vi": "Hệ số tỏa nhiệt"
+      },
+      "unit": "W/K",
+      "min": 0,
+      "max": 1000000.0,
+      "default": 0.5
+    },
+    "maxCurrent": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum current",
+        "vi": "Dòng điện tối đa"
+      },
+      "unit": "A",
+      "min": 1e-6,
+      "max": 1000000.0,
+      "default": 10
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "energy": {
+      "name": {
+        "en": "Energy",
+        "vi": "Năng lượng"
+      },
+      "unit": "J"
+    },
+    "temperature": {
+      "name": {
+        "en": "Temperature",
+        "vi": "Nhiệt độ"
+      },
+      "unit": "K"
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

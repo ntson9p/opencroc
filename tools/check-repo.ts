@@ -2,7 +2,12 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path/posix";
-import { LAB_ERROR_CODES, type LocalText, standardParts } from "../packages/model/src/index.ts";
+import {
+  circuitParts,
+  LAB_ERROR_CODES,
+  type LocalText,
+  standardParts,
+} from "../packages/model/src/index.ts";
 
 const problems: string[] = [];
 const git = (...args: string[]) =>
@@ -120,7 +125,8 @@ function checkTranslations(): void {
       if (!text[language]?.trim()) problems.push(`${where} has no name in "${language}".`);
     }
   };
-  for (const { type, name, props, quantities } of standardParts.all) {
+  const parts = [...standardParts.all, ...circuitParts.all];
+  for (const { type, name, props, quantities } of parts) {
     complete(name, type);
     for (const [key, prop] of Object.entries(props)) {
       complete(prop.name, `${type} ${key}`);
@@ -133,8 +139,7 @@ function checkTranslations(): void {
     }
   }
   const folder = files.filter((file) => file.startsWith("data/parts/"));
-  if (folder.length !== standardParts.all.length)
-    problems.push("A part in data/ is not registered.");
+  if (folder.length !== parts.length) problems.push("A part in data/ is not registered.");
 }
 
 /**

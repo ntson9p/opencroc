@@ -1,0 +1,109 @@
+{
+  "type": "circuit.ldr",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Light-dependent resistor",
+    "vi": "Quang điện trở"
+  },
+  "size": [40, 20],
+  "ports": {
+    "a": [-20, 0],
+    "b": [20, 0]
+  },
+  "props": {
+    "illuminance": {
+      "kind": "number",
+      "name": {
+        "en": "Light",
+        "vi": "Độ rọi"
+      },
+      "unit": "lx",
+      "min": 0.001,
+      "max": 200000,
+      "default": 100
+    },
+    "resistanceAt10Lux": {
+      "kind": "number",
+      "name": {
+        "en": "Resistance at 10 lx",
+        "vi": "Điện trở ở 10 lx"
+      },
+      "unit": "Ω",
+      "min": 1,
+      "max": 1000000000.0,
+      "default": 10000
+    },
+    "gamma": {
+      "kind": "number",
+      "name": {
+        "en": "Sensitivity (gamma)",
+        "vi": "Độ nhạy (gamma)"
+      },
+      "unit": "",
+      "min": 0.1,
+      "max": 2,
+      "default": 0.7
+    },
+    "darkResistance": {
+      "kind": "number",
+      "name": {
+        "en": "Dark resistance",
+        "vi": "Điện trở tối"
+      },
+      "unit": "Ω",
+      "min": 1,
+      "max": 1000000000000.0,
+      "default": 1000000.0
+    },
+    "maxPower": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum power",
+        "vi": "Công suất tối đa"
+      },
+      "unit": "W",
+      "min": 0.001,
+      "max": 1000000.0,
+      "default": 0.1
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "resistance": {
+      "name": {
+        "en": "Resistance",
+        "vi": "Điện trở"
+      },
+      "unit": "Ω"
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

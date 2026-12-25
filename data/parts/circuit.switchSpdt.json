@@ -1,0 +1,37 @@
+{
+  "type": "circuit.switchSpdt",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "starter",
+  "name": {
+    "en": "Two-way switch",
+    "vi": "Công tắc hai ngả"
+  },
+  "size": [40, 40],
+  "ports": {
+    "common": [-20, 0],
+    "a": [20, -10],
+    "b": [20, 10]
+  },
+  "props": {
+    "position": {
+      "kind": "choice",
+      "name": {
+        "en": "Position",
+        "vi": "Vị trí"
+      },
+      "choices": {
+        "a": {
+          "en": "A",
+          "vi": "A"
+        },
+        "b": {
+          "en": "B",
+          "vi": "B"
+        }
+      },
+      "default": "a"
+    }
+  },
+  "quantities": {}
+}

@@ -1,0 +1,128 @@
+{
+  "type": "circuit.signalGenerator",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Signal generator",
+    "vi": "Máy phát tín hiệu"
+  },
+  "size": [40, 40],
+  "ports": {
+    "plus": [-20, 0],
+    "minus": [20, 0]
+  },
+  "props": {
+    "waveform": {
+      "kind": "choice",
+      "name": {
+        "en": "Waveform",
+        "vi": "Dạng sóng"
+      },
+      "choices": {
+        "sine": {
+          "en": "Sine",
+          "vi": "Hình sin"
+        },
+        "square": {
+          "en": "Square",
+          "vi": "Vuông"
+        },
+        "triangle": {
+          "en": "Triangle",
+          "vi": "Tam giác"
+        },
+        "pulse": {
+          "en": "Pulse",
+          "vi": "Xung"
+        }
+      },
+      "default": "sine"
+    },
+    "amplitude": {
+      "kind": "number",
+      "name": {
+        "en": "Amplitude",
+        "vi": "Biên độ"
+      },
+      "unit": "V",
+      "min": 0,
+      "max": 1000,
+      "default": 5
+    },
+    "frequency": {
+      "kind": "number",
+      "name": {
+        "en": "Frequency",
+        "vi": "Tần số"
+      },
+      "unit": "Hz",
+      "min": 0.001,
+      "max": 1000000.0,
+      "default": 100
+    },
+    "offset": {
+      "kind": "number",
+      "name": {
+        "en": "Offset",
+        "vi": "Độ lệch một chiều"
+      },
+      "unit": "V",
+      "min": -1000,
+      "max": 1000,
+      "default": 0
+    },
+    "duty": {
+      "kind": "number",
+      "name": {
+        "en": "Pulse width (part of the period)",
+        "vi": "Độ rộng xung (phần của chu kì)"
+      },
+      "unit": "",
+      "min": 0.001,
+      "max": 0.999,
+      "default": 0.5
+    },
+    "internalResistance": {
+      "kind": "number",
+      "name": {
+        "en": "Internal resistance",
+        "vi": "Điện trở trong"
+      },
+      "unit": "Ω",
+      "min": 0,
+      "max": 1000000.0,
+      "default": 0.01
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "energy": {
+      "name": {
+        "en": "Energy",
+        "vi": "Năng lượng"
+      },
+      "unit": "J"
+    }
+  }
+}

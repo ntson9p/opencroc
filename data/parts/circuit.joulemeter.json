@@ -1,0 +1,34 @@
+{
+  "type": "circuit.joulemeter",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Joulemeter",
+    "vi": "Đồng hồ đo điện năng"
+  },
+  "size": [40, 40],
+  "ports": {
+    "in": [-20, 0],
+    "out": [20, 0],
+    "plus": [0, -20],
+    "minus": [0, 20]
+  },
+  "props": {},
+  "quantities": {
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "energy": {
+      "name": {
+        "en": "Energy",
+        "vi": "Năng lượng"
+      },
+      "unit": "J"
+    }
+  }
+}

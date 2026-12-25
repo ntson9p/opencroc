@@ -1,0 +1,98 @@
+{
+  "type": "circuit.buzzer",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "starter",
+  "name": {
+    "en": "Buzzer",
+    "vi": "Còi điện"
+  },
+  "size": [40, 40],
+  "ports": {
+    "plus": [-20, 0],
+    "minus": [20, 0]
+  },
+  "props": {
+    "ratedVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Rated voltage",
+        "vi": "Điện áp định mức"
+      },
+      "unit": "V",
+      "min": 0.1,
+      "max": 1000,
+      "default": 6
+    },
+    "ratedCurrent": {
+      "kind": "number",
+      "name": {
+        "en": "Rated current",
+        "vi": "Dòng điện định mức"
+      },
+      "unit": "A",
+      "min": 1e-6,
+      "max": 100,
+      "default": 0.03
+    },
+    "minVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Lowest working voltage",
+        "vi": "Điện áp làm việc nhỏ nhất"
+      },
+      "unit": "V",
+      "min": 0,
+      "max": 1000,
+      "default": 3
+    },
+    "maxCurrent": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum current",
+        "vi": "Dòng điện tối đa"
+      },
+      "unit": "A",
+      "min": 1e-6,
+      "max": 1000000.0,
+      "default": 0.1
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "loudness": {
+      "name": {
+        "en": "Loudness",
+        "vi": "Độ to"
+      },
+      "unit": ""
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

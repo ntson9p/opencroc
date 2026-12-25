@@ -1,0 +1,87 @@
+{
+  "type": "circuit.variableResistor",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "starter",
+  "name": {
+    "en": "Variable resistor",
+    "vi": "Biến trở"
+  },
+  "size": [40, 20],
+  "ports": {
+    "a": [-20, 0],
+    "b": [20, 0]
+  },
+  "props": {
+    "maxResistance": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum resistance",
+        "vi": "Điện trở lớn nhất"
+      },
+      "unit": "Ω",
+      "min": 0.001,
+      "max": 1000000000000.0,
+      "default": 100
+    },
+    "position": {
+      "kind": "number",
+      "name": {
+        "en": "Position",
+        "vi": "Vị trí"
+      },
+      "unit": "",
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    "maxPower": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum power",
+        "vi": "Công suất tối đa"
+      },
+      "unit": "W",
+      "min": 0.001,
+      "max": 1000000.0,
+      "default": 5
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "resistance": {
+      "name": {
+        "en": "Resistance",
+        "vi": "Điện trở"
+      },
+      "unit": "Ω"
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "type": "circuit.led",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "starter",
+  "name": {
+    "en": "LED",
+    "vi": "Đi-ốt phát quang (LED)"
+  },
+  "size": [40, 20],
+  "ports": {
+    "anode": [-20, 0],
+    "cathode": [20, 0]
+  },
+  "props": {
+    "colour": {
+      "kind": "choice",
+      "name": {
+        "en": "Colour",
+        "vi": "Màu"
+      },
+      "choices": {
+        "red": {
+          "en": "Red",
+          "vi": "Đỏ"
+        },
+        "orange": {
+          "en": "Orange",
+          "vi": "Cam"
+        },
+        "yellow": {
+          "en": "Yellow",
+          "vi": "Vàng"
+        },
+        "green": {
+          "en": "Green",
+          "vi": "Xanh lục"
+        },
+        "blue": {
+          "en": "Blue",
+          "vi": "Xanh lam"
+        },
+        "white": {
+          "en": "White",
+          "vi": "Trắng"
+        }
+      },
+      "default": "red"
+    },
+    "forwardVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Voltage at 20 mA",
+        "vi": "Điện áp ở 20 mA"
+      },
+      "unit": "V",
+      "min": 0.5,
+      "max": 10,
+      "default": 2
+    },
+    "maxCurrent": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum current",
+        "vi": "Dòng điện tối đa"
+      },
+      "unit": "A",
+      "min": 1e-6,
+      "max": 1000000.0,
+      "default": 0.03
+    },
+    "maxReverseVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum reverse voltage",
+        "vi": "Điện áp ngược tối đa"
+      },
+      "unit": "V",
+      "min": 0.1,
+      "max": 1000000.0,
+      "default": 5
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "brightness": {
+      "name": {
+        "en": "Brightness",
+        "vi": "Độ sáng"
+      },
+      "unit": ""
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

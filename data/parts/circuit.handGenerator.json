@@ -1,0 +1,87 @@
+{
+  "type": "circuit.handGenerator",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Hand generator",
+    "vi": "Máy phát điện quay tay"
+  },
+  "size": [40, 40],
+  "ports": {
+    "plus": [-20, 0],
+    "minus": [20, 0]
+  },
+  "props": {
+    "speed": {
+      "kind": "number",
+      "name": {
+        "en": "Turns per second",
+        "vi": "Số vòng mỗi giây"
+      },
+      "unit": "1/s",
+      "min": -100,
+      "max": 100,
+      "default": 2
+    },
+    "voltsPerTurn": {
+      "kind": "number",
+      "name": {
+        "en": "Voltage at one turn per second",
+        "vi": "Điện áp khi quay một vòng mỗi giây"
+      },
+      "unit": "V s",
+      "min": 0,
+      "max": 100,
+      "default": 3
+    },
+    "internalResistance": {
+      "kind": "number",
+      "name": {
+        "en": "Internal resistance",
+        "vi": "Điện trở trong"
+      },
+      "unit": "Ω",
+      "min": 0,
+      "max": 1000000.0,
+      "default": 1
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "energy": {
+      "name": {
+        "en": "Energy",
+        "vi": "Năng lượng"
+      },
+      "unit": "J"
+    },
+    "torque": {
+      "name": {
+        "en": "Torque",
+        "vi": "Mômen lực"
+      },
+      "unit": "N m"
+    }
+  }
+}

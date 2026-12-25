@@ -1,0 +1,55 @@
+{
+  "type": "circuit.pushToBreak",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "starter",
+  "name": {
+    "en": "Push-to-break switch",
+    "vi": "Nút nhấn thường đóng"
+  },
+  "size": [40, 20],
+  "ports": {
+    "a": [-20, 0],
+    "b": [20, 0]
+  },
+  "props": {
+    "pressed": {
+      "kind": "flag",
+      "name": {
+        "en": "Pressed",
+        "vi": "Đang nhấn"
+      },
+      "default": false
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "closed": {
+      "name": {
+        "en": "Closed",
+        "vi": "Đóng"
+      },
+      "unit": ""
+    }
+  }
+}

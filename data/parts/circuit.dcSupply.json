@@ -1,0 +1,69 @@
+{
+  "type": "circuit.dcSupply",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "starter",
+  "name": {
+    "en": "Variable d.c. supply",
+    "vi": "Nguồn một chiều điều chỉnh được"
+  },
+  "size": [40, 40],
+  "ports": {
+    "plus": [-20, 0],
+    "minus": [20, 0]
+  },
+  "props": {
+    "voltage": {
+      "kind": "number",
+      "name": {
+        "en": "Voltage",
+        "vi": "Điện áp"
+      },
+      "unit": "V",
+      "min": 0,
+      "max": 1000,
+      "default": 6
+    },
+    "internalResistance": {
+      "kind": "number",
+      "name": {
+        "en": "Internal resistance",
+        "vi": "Điện trở trong"
+      },
+      "unit": "Ω",
+      "min": 0,
+      "max": 1000000.0,
+      "default": 0.01
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "energy": {
+      "name": {
+        "en": "Energy",
+        "vi": "Năng lượng"
+      },
+      "unit": "J"
+    }
+  }
+}

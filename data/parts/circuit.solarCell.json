@@ -1,0 +1,80 @@
+{
+  "type": "circuit.solarCell",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "starter",
+  "name": {
+    "en": "Solar cell",
+    "vi": "Pin mặt trời"
+  },
+  "size": [40, 40],
+  "ports": {
+    "plus": [-20, 0],
+    "minus": [20, 0]
+  },
+  "props": {
+    "irradiance": {
+      "kind": "number",
+      "name": {
+        "en": "Light",
+        "vi": "Cường độ chiếu sáng"
+      },
+      "unit": "W/m²",
+      "min": 0,
+      "max": 2000,
+      "default": 1000
+    },
+    "shortCircuitCurrent": {
+      "kind": "number",
+      "name": {
+        "en": "Short-circuit current",
+        "vi": "Dòng ngắn mạch"
+      },
+      "unit": "A",
+      "min": 1e-6,
+      "max": 100,
+      "default": 0.1
+    },
+    "openCircuitVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Open-circuit voltage",
+        "vi": "Điện áp hở mạch"
+      },
+      "unit": "V",
+      "min": 0.1,
+      "max": 1,
+      "default": 0.6
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "energy": {
+      "name": {
+        "en": "Energy",
+        "vi": "Năng lượng"
+      },
+      "unit": "J"
+    }
+  }
+}

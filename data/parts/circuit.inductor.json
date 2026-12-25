@@ -1,0 +1,80 @@
+{
+  "type": "circuit.inductor",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Inductor",
+    "vi": "Cuộn cảm"
+  },
+  "size": [40, 20],
+  "ports": {
+    "a": [-20, 0],
+    "b": [20, 0]
+  },
+  "props": {
+    "inductance": {
+      "kind": "number",
+      "name": {
+        "en": "Inductance",
+        "vi": "Độ tự cảm"
+      },
+      "unit": "H",
+      "min": 1e-9,
+      "max": 1000,
+      "default": 0.1
+    },
+    "resistance": {
+      "kind": "number",
+      "name": {
+        "en": "Resistance",
+        "vi": "Điện trở"
+      },
+      "unit": "Ω",
+      "min": 0,
+      "max": 1000000000000.0,
+      "default": 0
+    },
+    "initialCurrent": {
+      "kind": "number",
+      "name": {
+        "en": "Current at the start",
+        "vi": "Dòng điện ban đầu"
+      },
+      "unit": "A",
+      "min": -1000,
+      "max": 1000,
+      "default": 0
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "energy": {
+      "name": {
+        "en": "Energy",
+        "vi": "Năng lượng"
+      },
+      "unit": "J"
+    }
+  }
+}

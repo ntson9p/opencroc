@@ -1,0 +1,111 @@
+{
+  "type": "circuit.opAmp",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "advanced",
+  "name": {
+    "en": "Op-amp (realistic)",
+    "vi": "Khuếch đại thuật toán (thực tế)"
+  },
+  "size": [60, 40],
+  "ports": {
+    "inPlus": [-30, 10],
+    "inMinus": [-30, -10],
+    "out": [30, 0]
+  },
+  "props": {
+    "positiveRail": {
+      "kind": "number",
+      "name": {
+        "en": "Positive supply",
+        "vi": "Nguồn dương"
+      },
+      "unit": "V",
+      "min": -1000,
+      "max": 1000,
+      "default": 15
+    },
+    "negativeRail": {
+      "kind": "number",
+      "name": {
+        "en": "Negative supply",
+        "vi": "Nguồn âm"
+      },
+      "unit": "V",
+      "min": -1000,
+      "max": 1000,
+      "default": -15
+    },
+    "openLoopGain": {
+      "kind": "number",
+      "name": {
+        "en": "Open-loop gain",
+        "vi": "Hệ số khuếch đại vòng hở"
+      },
+      "unit": "",
+      "min": 10,
+      "max": 1000000000.0,
+      "default": 200000.0
+    },
+    "gainBandwidth": {
+      "kind": "number",
+      "name": {
+        "en": "Gain-bandwidth product",
+        "vi": "Tích hệ số khuếch đại và băng thông"
+      },
+      "unit": "Hz",
+      "min": 1000,
+      "max": 1000000000.0,
+      "default": 1000000.0
+    },
+    "slewRate": {
+      "kind": "number",
+      "name": {
+        "en": "Slew rate",
+        "vi": "Tốc độ biến thiên điện áp"
+      },
+      "unit": "V/s",
+      "min": 1,
+      "max": 10000000000.0,
+      "default": 500000.0
+    },
+    "inputResistance": {
+      "kind": "number",
+      "name": {
+        "en": "Input resistance",
+        "vi": "Điện trở vào"
+      },
+      "unit": "Ω",
+      "min": 1000,
+      "max": 10000000000000.0,
+      "default": 2000000.0
+    },
+    "outputResistance": {
+      "kind": "number",
+      "name": {
+        "en": "Output resistance",
+        "vi": "Điện trở ra"
+      },
+      "unit": "Ω",
+      "min": 0.001,
+      "max": 10000,
+      "default": 75
+    }
+  },
+  "quantities": {
+    "outputVoltage": {
+      "name": {
+        "en": "Output voltage",
+        "vi": "Điện áp ra"
+      },
+      "unit": "V"
+    },
+    "inputDifference": {
+      "name": {
+        "en": "Input difference",
+        "vi": "Độ lệch đầu vào"
+      },
+      "unit": "V"
+    }
+  }
+}

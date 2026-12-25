@@ -1,0 +1,68 @@
+{
+  "type": "circuit.rail",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Voltage rail",
+    "vi": "Đường cấp điện áp"
+  },
+  "size": [20, 20],
+  "ports": {
+    "out": [0, 10]
+  },
+  "props": {
+    "voltage": {
+      "kind": "number",
+      "name": {
+        "en": "Voltage",
+        "vi": "Điện áp"
+      },
+      "unit": "V",
+      "min": -1000,
+      "max": 1000,
+      "default": 5
+    },
+    "internalResistance": {
+      "kind": "number",
+      "name": {
+        "en": "Internal resistance",
+        "vi": "Điện trở trong"
+      },
+      "unit": "Ω",
+      "min": 0,
+      "max": 1000000.0,
+      "default": 0.01
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "energy": {
+      "name": {
+        "en": "Energy",
+        "vi": "Năng lượng"
+      },
+      "unit": "J"
+    }
+  }
+}

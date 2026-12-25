@@ -1,0 +1,40 @@
+{
+  "type": "circuit.switchDpdt",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Double two-way switch",
+    "vi": "Công tắc kép hai ngả"
+  },
+  "size": [40, 80],
+  "ports": {
+    "common1": [-20, -20],
+    "a1": [20, -30],
+    "b1": [20, -10],
+    "common2": [-20, 20],
+    "a2": [20, 10],
+    "b2": [20, 30]
+  },
+  "props": {
+    "position": {
+      "kind": "choice",
+      "name": {
+        "en": "Position",
+        "vi": "Vị trí"
+      },
+      "choices": {
+        "a": {
+          "en": "A",
+          "vi": "A"
+        },
+        "b": {
+          "en": "B",
+          "vi": "B"
+        }
+      },
+      "default": "a"
+    }
+  },
+  "quantities": {}
+}

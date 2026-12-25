@@ -1,0 +1,36 @@
+{
+  "type": "circuit.switchDpst",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Double switch",
+    "vi": "Công tắc kép"
+  },
+  "size": [40, 40],
+  "ports": {
+    "a1": [-20, -10],
+    "b1": [20, -10],
+    "a2": [-20, 10],
+    "b2": [20, 10]
+  },
+  "props": {
+    "closed": {
+      "kind": "flag",
+      "name": {
+        "en": "Closed",
+        "vi": "Đóng"
+      },
+      "default": false
+    }
+  },
+  "quantities": {
+    "closed": {
+      "name": {
+        "en": "Closed",
+        "vi": "Đóng"
+      },
+      "unit": ""
+    }
+  }
+}

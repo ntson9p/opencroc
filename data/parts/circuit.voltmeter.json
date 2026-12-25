@@ -1,0 +1,44 @@
+{
+  "type": "circuit.voltmeter",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "starter",
+  "name": {
+    "en": "Voltmeter",
+    "vi": "Vôn kế"
+  },
+  "size": [40, 40],
+  "ports": {
+    "a": [-20, 0],
+    "b": [20, 0]
+  },
+  "props": {
+    "internalResistance": {
+      "kind": "number",
+      "name": {
+        "en": "Internal resistance",
+        "vi": "Điện trở trong"
+      },
+      "unit": "Ω",
+      "min": 1,
+      "max": 1000000000000.0,
+      "default": 1000000000000.0
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "rmsVoltage": {
+      "name": {
+        "en": "RMS voltage",
+        "vi": "Hiệu điện thế hiệu dụng"
+      },
+      "unit": "V"
+    }
+  }
+}

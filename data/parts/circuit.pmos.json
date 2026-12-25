@@ -1,0 +1,99 @@
+{
+  "type": "circuit.pmos",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "advanced",
+  "name": {
+    "en": "P-channel MOSFET",
+    "vi": "MOSFET kênh P"
+  },
+  "size": [40, 40],
+  "ports": {
+    "drain": [10, -20],
+    "gate": [-20, 0],
+    "source": [10, 20]
+  },
+  "props": {
+    "threshold": {
+      "kind": "number",
+      "name": {
+        "en": "Threshold voltage",
+        "vi": "Điện áp ngưỡng"
+      },
+      "unit": "V",
+      "min": 0.1,
+      "max": 20,
+      "default": 2
+    },
+    "transconductance": {
+      "kind": "number",
+      "name": {
+        "en": "Transconductance factor",
+        "vi": "Hệ số hỗ dẫn"
+      },
+      "unit": "A/V²",
+      "min": 1e-6,
+      "max": 1000,
+      "default": 0.2
+    },
+    "maxCurrent": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum current",
+        "vi": "Dòng điện tối đa"
+      },
+      "unit": "A",
+      "min": 1e-6,
+      "max": 1000000.0,
+      "default": 1
+    },
+    "maxPower": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum power",
+        "vi": "Công suất tối đa"
+      },
+      "unit": "W",
+      "min": 0.001,
+      "max": 1000000.0,
+      "default": 1
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "gateVoltage": {
+      "name": {
+        "en": "Gate voltage",
+        "vi": "Hiệu điện thế cực cổng"
+      },
+      "unit": "V"
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "type": "circuit.capacitor",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Capacitor",
+    "vi": "Tụ điện"
+  },
+  "size": [40, 20],
+  "ports": {
+    "a": [-20, 0],
+    "b": [20, 0]
+  },
+  "props": {
+    "capacitance": {
+      "kind": "number",
+      "name": {
+        "en": "Capacitance",
+        "vi": "Điện dung"
+      },
+      "unit": "F",
+      "min": 1e-12,
+      "max": 100,
+      "default": 0.0001
+    },
+    "initialVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Voltage at the start",
+        "vi": "Điện áp ban đầu"
+      },
+      "unit": "V",
+      "min": -100000.0,
+      "max": 100000.0,
+      "default": 0
+    },
+    "maxVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum voltage",
+        "vi": "Điện áp tối đa"
+      },
+      "unit": "V",
+      "min": 0.1,
+      "max": 1000000.0,
+      "default": 50
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "charge": {
+      "name": {
+        "en": "Charge",
+        "vi": "Điện tích"
+      },
+      "unit": "C"
+    },
+    "energy": {
+      "name": {
+        "en": "Energy",
+        "vi": "Năng lượng"
+      },
+      "unit": "J"
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

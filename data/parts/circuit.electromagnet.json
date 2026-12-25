@@ -1,0 +1,109 @@
+{
+  "type": "circuit.electromagnet",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Electromagnet",
+    "vi": "Nam châm điện"
+  },
+  "size": [40, 40],
+  "ports": {
+    "a": [-20, 0],
+    "b": [20, 0]
+  },
+  "props": {
+    "resistance": {
+      "kind": "number",
+      "name": {
+        "en": "Resistance",
+        "vi": "Điện trở"
+      },
+      "unit": "Ω",
+      "min": 0.001,
+      "max": 1000000000000.0,
+      "default": 5
+    },
+    "inductance": {
+      "kind": "number",
+      "name": {
+        "en": "Inductance",
+        "vi": "Độ tự cảm"
+      },
+      "unit": "H",
+      "min": 1e-9,
+      "max": 1000,
+      "default": 0.02
+    },
+    "turns": {
+      "kind": "number",
+      "name": {
+        "en": "Turns",
+        "vi": "Số vòng dây"
+      },
+      "unit": "",
+      "min": 1,
+      "max": 1000000.0,
+      "default": 500
+    },
+    "length": {
+      "kind": "number",
+      "name": {
+        "en": "Coil length",
+        "vi": "Chiều dài cuộn dây"
+      },
+      "unit": "m",
+      "min": 0.001,
+      "max": 10,
+      "default": 0.05
+    },
+    "maxCurrent": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum current",
+        "vi": "Dòng điện tối đa"
+      },
+      "unit": "A",
+      "min": 1e-6,
+      "max": 1000000.0,
+      "default": 5
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "field": {
+      "name": {
+        "en": "Magnetic field",
+        "vi": "Cảm ứng từ"
+      },
+      "unit": "T"
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "type": "circuit.battery",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "starter",
+  "name": {
+    "en": "Battery",
+    "vi": "Bộ pin"
+  },
+  "size": [40, 30],
+  "ports": {
+    "plus": [-20, 0],
+    "minus": [20, 0]
+  },
+  "props": {
+    "voltage": {
+      "kind": "number",
+      "name": {
+        "en": "Voltage",
+        "vi": "Điện áp"
+      },
+      "unit": "V",
+      "min": 0,
+      "max": 1000,
+      "default": 6
+    },
+    "internalResistance": {
+      "kind": "number",
+      "name": {
+        "en": "Internal resistance",
+        "vi": "Điện trở trong"
+      },
+      "unit": "Ω",
+      "min": 0,
+      "max": 1000000.0,
+      "default": 0.01
+    },
+    "limitedCharge": {
+      "kind": "flag",
+      "name": {
+        "en": "Runs down",
+        "vi": "Có thể cạn"
+      },
+      "default": false
+    },
+    "charge": {
+      "kind": "number",
+      "name": {
+        "en": "Charge",
+        "vi": "Điện lượng"
+      },
+      "unit": "C",
+      "min": 0.001,
+      "max": 10000000.0,
+      "default": 7200
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "energy": {
+      "name": {
+        "en": "Energy",
+        "vi": "Năng lượng"
+      },
+      "unit": "J"
+    },
+    "chargeLeft": {
+      "name": {
+        "en": "Charge left",
+        "vi": "Điện lượng còn lại"
+      },
+      "unit": "C"
+    }
+  }
+}

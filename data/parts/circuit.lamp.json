@@ -1,0 +1,105 @@
+{
+  "type": "circuit.lamp",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "starter",
+  "name": {
+    "en": "Filament lamp",
+    "vi": "Bóng đèn sợi đốt"
+  },
+  "size": [40, 40],
+  "ports": {
+    "a": [-20, 0],
+    "b": [20, 0]
+  },
+  "props": {
+    "ratedVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Rated voltage",
+        "vi": "Điện áp định mức"
+      },
+      "unit": "V",
+      "min": 0.1,
+      "max": 1000,
+      "default": 6
+    },
+    "ratedPower": {
+      "kind": "number",
+      "name": {
+        "en": "Rated power",
+        "vi": "Công suất định mức"
+      },
+      "unit": "W",
+      "min": 0.001,
+      "max": 10000,
+      "default": 1.2
+    },
+    "heatingTime": {
+      "kind": "number",
+      "name": {
+        "en": "Heating time",
+        "vi": "Thời gian nung nóng"
+      },
+      "unit": "s",
+      "min": 0.001,
+      "max": 100,
+      "default": 0.2
+    },
+    "maxOverload": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum overload",
+        "vi": "Mức quá tải tối đa"
+      },
+      "unit": "",
+      "min": 1.01,
+      "max": 1000,
+      "default": 2
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "brightness": {
+      "name": {
+        "en": "Brightness",
+        "vi": "Độ sáng"
+      },
+      "unit": ""
+    },
+    "temperature": {
+      "name": {
+        "en": "Temperature",
+        "vi": "Nhiệt độ"
+      },
+      "unit": "K"
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

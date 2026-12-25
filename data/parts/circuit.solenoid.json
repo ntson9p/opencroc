@@ -1,0 +1,109 @@
+{
+  "type": "circuit.solenoid",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Solenoid",
+    "vi": "Cuộn hút"
+  },
+  "size": [40, 40],
+  "ports": {
+    "a": [-20, 0],
+    "b": [20, 0]
+  },
+  "props": {
+    "resistance": {
+      "kind": "number",
+      "name": {
+        "en": "Resistance",
+        "vi": "Điện trở"
+      },
+      "unit": "Ω",
+      "min": 0.001,
+      "max": 1000000000000.0,
+      "default": 12
+    },
+    "inductance": {
+      "kind": "number",
+      "name": {
+        "en": "Inductance",
+        "vi": "Độ tự cảm"
+      },
+      "unit": "H",
+      "min": 1e-9,
+      "max": 1000,
+      "default": 0.03
+    },
+    "ratedVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Rated voltage",
+        "vi": "Điện áp định mức"
+      },
+      "unit": "V",
+      "min": 0.1,
+      "max": 1000,
+      "default": 6
+    },
+    "delay": {
+      "kind": "number",
+      "name": {
+        "en": "Reaction time",
+        "vi": "Thời gian tác động"
+      },
+      "unit": "s",
+      "min": 1e-6,
+      "max": 1,
+      "default": 0.01
+    },
+    "maxCurrent": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum current",
+        "vi": "Dòng điện tối đa"
+      },
+      "unit": "A",
+      "min": 1e-6,
+      "max": 1000000.0,
+      "default": 2
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "pulled": {
+      "name": {
+        "en": "Pulled in",
+        "vi": "Đã hút vào"
+      },
+      "unit": ""
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

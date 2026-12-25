@@ -1,0 +1,67 @@
+{
+  "type": "circuit.decadeCounter",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "advanced",
+  "name": {
+    "en": "Decade counter",
+    "vi": "Bộ đếm thập phân"
+  },
+  "size": [60, 100],
+  "ports": {
+    "clock": [-30, -30],
+    "reset": [-30, 30],
+    "q0": [30, -40],
+    "q1": [30, -20],
+    "q2": [30, 0],
+    "q3": [30, 20],
+    "carry": [30, 40],
+    "vcc": [0, -50],
+    "gnd": [0, 50]
+  },
+  "props": {},
+  "quantities": {
+    "count": {
+      "name": {
+        "en": "Count",
+        "vi": "Số đếm"
+      },
+      "unit": ""
+    },
+    "q0": {
+      "name": {
+        "en": "Q0",
+        "vi": "Q0"
+      },
+      "unit": ""
+    },
+    "q1": {
+      "name": {
+        "en": "Q1",
+        "vi": "Q1"
+      },
+      "unit": ""
+    },
+    "q2": {
+      "name": {
+        "en": "Q2",
+        "vi": "Q2"
+      },
+      "unit": ""
+    },
+    "q3": {
+      "name": {
+        "en": "Q3",
+        "vi": "Q3"
+      },
+      "unit": ""
+    },
+    "carry": {
+      "name": {
+        "en": "Carry",
+        "vi": "Nhớ"
+      },
+      "unit": ""
+    }
+  }
+}

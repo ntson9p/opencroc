@@ -1,0 +1,81 @@
+{
+  "type": "circuit.potentiometer",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Potentiometer",
+    "vi": "Chiết áp"
+  },
+  "size": [40, 40],
+  "ports": {
+    "a": [-20, 0],
+    "b": [20, 0],
+    "wiper": [0, 20]
+  },
+  "props": {
+    "resistance": {
+      "kind": "number",
+      "name": {
+        "en": "Resistance",
+        "vi": "Điện trở"
+      },
+      "unit": "Ω",
+      "min": 0.001,
+      "max": 1000000000000.0,
+      "default": 10000
+    },
+    "position": {
+      "kind": "number",
+      "name": {
+        "en": "Position",
+        "vi": "Vị trí"
+      },
+      "unit": "",
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    "maxPower": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum power",
+        "vi": "Công suất tối đa"
+      },
+      "unit": "W",
+      "min": 0.001,
+      "max": 1000000.0,
+      "default": 1
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

@@ -76,6 +76,8 @@ Meters can be ideal or realistic, with internal resistance.
 
 ## Models that need care
 
+The equations, defaults and sign rules of every part are in [04a](04a-circuit-models.md).
+
 | Part | Model |
 |---|---|
 | Filament lamp | Resistance rises with temperature. The filament heats and cools, so the current surge at switch-on appears. Defined by rated voltage and power |

@@ -1,0 +1,33 @@
+{
+  "type": "circuit.oscilloscope",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Oscilloscope",
+    "vi": "Dao động kí"
+  },
+  "size": [60, 60],
+  "ports": {
+    "channel1": [-30, -10],
+    "channel2": [-30, 10],
+    "gnd": [0, 30]
+  },
+  "props": {},
+  "quantities": {
+    "channel1": {
+      "name": {
+        "en": "Channel 1",
+        "vi": "Kênh 1"
+      },
+      "unit": "V"
+    },
+    "channel2": {
+      "name": {
+        "en": "Channel 2",
+        "vi": "Kênh 2"
+      },
+      "unit": "V"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "circuit.timer555",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "advanced",
+  "name": {
+    "en": "555 timer",
+    "vi": "IC định thời 555"
+  },
+  "size": [60, 80],
+  "ports": {
+    "vcc": [0, -40],
+    "gnd": [0, 40],
+    "trigger": [-30, 10],
+    "threshold": [-30, -10],
+    "discharge": [-30, -30],
+    "reset": [-30, 30],
+    "control": [30, 20],
+    "out": [30, 0]
+  },
+  "props": {},
+  "quantities": {
+    "out": {
+      "name": {
+        "en": "Output",
+        "vi": "Đầu ra"
+      },
+      "unit": ""
+    }
+  }
+}

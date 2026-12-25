@@ -1,0 +1,24 @@
+{
+  "type": "circuit.ground",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Ground",
+    "vi": "Nối đất"
+  },
+  "size": [20, 20],
+  "ports": {
+    "point": [0, -10]
+  },
+  "props": {},
+  "quantities": {
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    }
+  }
+}

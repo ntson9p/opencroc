@@ -1,0 +1,55 @@
+{
+  "type": "circuit.galvanometer",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Galvanometer",
+    "vi": "Điện kế"
+  },
+  "size": [40, 40],
+  "ports": {
+    "a": [-20, 0],
+    "b": [20, 0]
+  },
+  "props": {
+    "internalResistance": {
+      "kind": "number",
+      "name": {
+        "en": "Internal resistance",
+        "vi": "Điện trở trong"
+      },
+      "unit": "Ω",
+      "min": 0,
+      "max": 1000000.0,
+      "default": 100
+    },
+    "fullScale": {
+      "kind": "number",
+      "name": {
+        "en": "Full-scale current",
+        "vi": "Dòng điện toàn thang"
+      },
+      "unit": "A",
+      "min": 1e-9,
+      "max": 1000,
+      "default": 0.001
+    }
+  },
+  "quantities": {
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "deflection": {
+      "name": {
+        "en": "Deflection",
+        "vi": "Độ lệch kim"
+      },
+      "unit": ""
+    }
+  }
+}

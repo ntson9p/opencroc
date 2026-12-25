@@ -1,0 +1,35 @@
+{
+  "type": "circuit.logicInput",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Logic input",
+    "vi": "Đầu vào logic"
+  },
+  "size": [40, 40],
+  "ports": {
+    "out": [20, 0],
+    "vcc": [0, -20],
+    "gnd": [0, 20]
+  },
+  "props": {
+    "high": {
+      "kind": "flag",
+      "name": {
+        "en": "High",
+        "vi": "Mức cao"
+      },
+      "default": false
+    }
+  },
+  "quantities": {
+    "out": {
+      "name": {
+        "en": "Output",
+        "vi": "Đầu ra"
+      },
+      "unit": ""
+    }
+  }
+}

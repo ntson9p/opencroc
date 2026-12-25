@@ -12,6 +12,7 @@ This is the source of truth for what we build and how we know it is correct. If 
 | 02 | [Architecture](02-architecture.md) | Which parts exist, in which language, and how do they talk? |
 | 03 | [Workbench](03-workbench.md) | How do people use it? |
 | 04 | [Circuits](04-circuits.md) | First release |
+| 04a | [Circuit models](04a-circuit-models.md) | How does each circuit part behave, exactly? |
 | 05 | [Optics](05-optics.md) | Rays, lenses, mirrors |
 | 06 | [Mechanics](06-mechanics.md) | Forces, motion, gases as particles |
 | 07 | [Waves](07-waves.md) | Ripple tank, sound, strings |
@@ -36,6 +37,9 @@ This is the source of truth for what we build and how we know it is correct. If 
 | D8 | Feature list built from public sources only | We may claim "covers every publicly documented feature in our list", never "covers everything" |
 | D9 | Science is checked automatically, with no expert reviewers | Results carry an accuracy grade, and lab pages say "not reviewed by a teacher or scientist" ([11](11-accuracy.md)) |
 | D10 | OpenCroc is a codename | The name lives in one config value; public launch is blocked until it is replaced |
+| D11 | Supplies are almost ideal by default: 0.01 Ω inside | Results match textbooks within 0.1%, and a short circuit still has an answer. Lessons on internal resistance set a higher value |
+| D12 | Overloaded parts break after overheating briefly, and then stop conducting | Lamps survive their switch-on surge. The time until breaking is graded "trend only" |
+| D13 | Chemistry data collection starts right after M1 | M1 concentrates on circuits |
 
 ## Decisions made while writing (owner may change them)
 

@@ -17,7 +17,7 @@ No dates are given, because we have no measured speed yet. After M1 there will b
 | **R4** | Chemistry core | Tolerances met; coverage table published |
 | **R5** | Electrochemistry and organic chemistry | Same |
 
-Chemistry data collection starts during M1, because it is slow and independent of the code.
+Chemistry data collection starts right after M1 (D13), because it is slow and independent of the code.
 
 ## How AI agents work on this project
 
@@ -46,7 +46,7 @@ Chemistry data collection starts during M1, because it is slow and independent o
 | Risk | Effect | Response |
 |---|---|---|
 | No expert review (D9) | A wrong or misleading result reaches students | Grades, two-source rule, visible notice, `reviewedBy` field. **Recommended: have one chemistry teacher check R4 before launch** |
-| Chemistry data takes longer than planned | R4 is late | Start in M1; publish coverage; release by class of chemical |
+| Chemistry data takes longer than planned | R4 is late | Start right after M1; publish coverage; release by class of chemical |
 | Hidden Crocodile features are missed (D8) | Teachers find gaps | Careful wording; public "request a feature" form |
 | All ages at once (D5) | R1 grows too large | Level setting; R1.x takes the overflow |
 | International lessons do not fit Vietnamese classes (D4) | Less use in Vietnam | Vietnamese in R1; activities can be mapped to other curricula as data |

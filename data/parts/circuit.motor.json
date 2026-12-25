@@ -1,0 +1,138 @@
+{
+  "type": "circuit.motor",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "starter",
+  "name": {
+    "en": "Motor",
+    "vi": "Động cơ điện"
+  },
+  "size": [40, 40],
+  "ports": {
+    "plus": [-20, 0],
+    "minus": [20, 0]
+  },
+  "props": {
+    "resistance": {
+      "kind": "number",
+      "name": {
+        "en": "Winding resistance",
+        "vi": "Điện trở cuộn dây"
+      },
+      "unit": "Ω",
+      "min": 0.001,
+      "max": 1000000.0,
+      "default": 5
+    },
+    "inductance": {
+      "kind": "number",
+      "name": {
+        "en": "Inductance",
+        "vi": "Độ tự cảm"
+      },
+      "unit": "H",
+      "min": 1e-9,
+      "max": 1000,
+      "default": 0.001
+    },
+    "motorConstant": {
+      "kind": "number",
+      "name": {
+        "en": "Motor constant",
+        "vi": "Hằng số động cơ"
+      },
+      "unit": "V s",
+      "min": 1e-6,
+      "max": 1000,
+      "default": 0.01
+    },
+    "inertia": {
+      "kind": "number",
+      "name": {
+        "en": "Inertia",
+        "vi": "Mômen quán tính"
+      },
+      "unit": "kg m²",
+      "min": 1e-12,
+      "max": 1000,
+      "default": 2e-6
+    },
+    "friction": {
+      "kind": "number",
+      "name": {
+        "en": "Friction",
+        "vi": "Ma sát"
+      },
+      "unit": "N m s",
+      "min": 0,
+      "max": 1000,
+      "default": 1e-6
+    },
+    "loadTorque": {
+      "kind": "number",
+      "name": {
+        "en": "Load",
+        "vi": "Mômen tải"
+      },
+      "unit": "N m",
+      "min": 0,
+      "max": 1000,
+      "default": 0
+    },
+    "maxCurrent": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum current",
+        "vi": "Dòng điện tối đa"
+      },
+      "unit": "A",
+      "min": 1e-6,
+      "max": 1000000.0,
+      "default": 1.5
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "speed": {
+      "name": {
+        "en": "Speed",
+        "vi": "Tốc độ góc"
+      },
+      "unit": "rad/s"
+    },
+    "torque": {
+      "name": {
+        "en": "Torque",
+        "vi": "Mômen lực"
+      },
+      "unit": "N m"
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

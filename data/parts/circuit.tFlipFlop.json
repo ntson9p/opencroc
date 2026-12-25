@@ -1,0 +1,38 @@
+{
+  "type": "circuit.tFlipFlop",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "advanced",
+  "name": {
+    "en": "T flip-flop",
+    "vi": "Flip-flop T"
+  },
+  "size": [60, 80],
+  "ports": {
+    "toggle": [-30, -30],
+    "clock": [-30, -10],
+    "q": [30, -10],
+    "notQ": [30, 10],
+    "set": [-10, -40],
+    "reset": [-10, 40],
+    "vcc": [10, -40],
+    "gnd": [10, 40]
+  },
+  "props": {},
+  "quantities": {
+    "q": {
+      "name": {
+        "en": "Q",
+        "vi": "Q"
+      },
+      "unit": ""
+    },
+    "notQ": {
+      "name": {
+        "en": "Not Q",
+        "vi": "Q đảo"
+      },
+      "unit": ""
+    }
+  }
+}

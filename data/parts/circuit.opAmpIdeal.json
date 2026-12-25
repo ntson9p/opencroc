@@ -1,0 +1,56 @@
+{
+  "type": "circuit.opAmpIdeal",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "advanced",
+  "name": {
+    "en": "Op-amp (ideal)",
+    "vi": "Khuếch đại thuật toán (lí tưởng)"
+  },
+  "size": [60, 40],
+  "ports": {
+    "inPlus": [-30, 10],
+    "inMinus": [-30, -10],
+    "out": [30, 0]
+  },
+  "props": {
+    "positiveRail": {
+      "kind": "number",
+      "name": {
+        "en": "Positive supply",
+        "vi": "Nguồn dương"
+      },
+      "unit": "V",
+      "min": -1000,
+      "max": 1000,
+      "default": 15
+    },
+    "negativeRail": {
+      "kind": "number",
+      "name": {
+        "en": "Negative supply",
+        "vi": "Nguồn âm"
+      },
+      "unit": "V",
+      "min": -1000,
+      "max": 1000,
+      "default": -15
+    }
+  },
+  "quantities": {
+    "outputVoltage": {
+      "name": {
+        "en": "Output voltage",
+        "vi": "Điện áp ra"
+      },
+      "unit": "V"
+    },
+    "inputDifference": {
+      "name": {
+        "en": "Input difference",
+        "vi": "Độ lệch đầu vào"
+      },
+      "unit": "V"
+    }
+  }
+}

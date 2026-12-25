@@ -1,0 +1,85 @@
+{
+  "type": "circuit.comparator",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "advanced",
+  "name": {
+    "en": "Comparator",
+    "vi": "Bộ so sánh"
+  },
+  "size": [60, 40],
+  "ports": {
+    "inPlus": [-30, 10],
+    "inMinus": [-30, -10],
+    "out": [30, 0]
+  },
+  "props": {
+    "positiveRail": {
+      "kind": "number",
+      "name": {
+        "en": "Positive supply",
+        "vi": "Nguồn dương"
+      },
+      "unit": "V",
+      "min": -1000,
+      "max": 1000,
+      "default": 5
+    },
+    "negativeRail": {
+      "kind": "number",
+      "name": {
+        "en": "Negative supply",
+        "vi": "Nguồn âm"
+      },
+      "unit": "V",
+      "min": -1000,
+      "max": 1000,
+      "default": 0
+    },
+    "hysteresis": {
+      "kind": "number",
+      "name": {
+        "en": "Hysteresis",
+        "vi": "Độ trễ điện áp"
+      },
+      "unit": "V",
+      "min": 0,
+      "max": 1000,
+      "default": 0.005
+    },
+    "delay": {
+      "kind": "number",
+      "name": {
+        "en": "Reaction time",
+        "vi": "Thời gian đáp ứng"
+      },
+      "unit": "s",
+      "min": 1e-8,
+      "max": 1,
+      "default": 1e-6
+    }
+  },
+  "quantities": {
+    "outputVoltage": {
+      "name": {
+        "en": "Output voltage",
+        "vi": "Điện áp ra"
+      },
+      "unit": "V"
+    },
+    "inputDifference": {
+      "name": {
+        "en": "Input difference",
+        "vi": "Độ lệch đầu vào"
+      },
+      "unit": "V"
+    },
+    "out": {
+      "name": {
+        "en": "Output",
+        "vi": "Đầu ra"
+      },
+      "unit": ""
+    }
+  }
+}

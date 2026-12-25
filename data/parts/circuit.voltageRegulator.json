@@ -1,0 +1,74 @@
+{
+  "type": "circuit.voltageRegulator",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "advanced",
+  "name": {
+    "en": "Voltage regulator",
+    "vi": "IC ổn áp"
+  },
+  "size": [60, 40],
+  "ports": {
+    "input": [-30, 0],
+    "gnd": [0, 20],
+    "output": [30, 0]
+  },
+  "props": {
+    "outputVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Output voltage",
+        "vi": "Điện áp ra"
+      },
+      "unit": "V",
+      "min": 0.5,
+      "max": 1000,
+      "default": 5
+    },
+    "dropout": {
+      "kind": "number",
+      "name": {
+        "en": "Dropout voltage",
+        "vi": "Độ sụt áp tối thiểu"
+      },
+      "unit": "V",
+      "min": 0,
+      "max": 10,
+      "default": 2
+    },
+    "maxCurrent": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum current",
+        "vi": "Dòng điện tối đa"
+      },
+      "unit": "A",
+      "min": 1e-6,
+      "max": 1000000.0,
+      "default": 1.5
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    }
+  }
+}

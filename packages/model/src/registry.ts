@@ -1,5 +1,6 @@
 import { z } from "zod";
 import placeholder from "../../../data/parts/bench.placeholder.json" with { type: "json" };
+import { circuitPartData } from "./circuit-parts.ts";
 import {
   describeIssue,
   levelSchema,
@@ -102,4 +103,8 @@ export function problemWith(prop: PropDefinition, value: Value): string | undefi
   }
 }
 
+/** Parts that the app offers. */
 export const standardParts = new Registry([placeholder]);
+
+/** Ready for the engine and for tests. They join the app in M2, with their artwork. */
+export const circuitParts = new Registry(circuitPartData);

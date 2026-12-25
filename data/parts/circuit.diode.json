@@ -1,0 +1,80 @@
+{
+  "type": "circuit.diode",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Diode",
+    "vi": "Đi-ốt"
+  },
+  "size": [40, 20],
+  "ports": {
+    "anode": [-20, 0],
+    "cathode": [20, 0]
+  },
+  "props": {
+    "forwardVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Voltage at 10 mA",
+        "vi": "Điện áp ở 10 mA"
+      },
+      "unit": "V",
+      "min": 0.1,
+      "max": 5,
+      "default": 0.7
+    },
+    "maxCurrent": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum current",
+        "vi": "Dòng điện tối đa"
+      },
+      "unit": "A",
+      "min": 1e-6,
+      "max": 1000000.0,
+      "default": 1
+    },
+    "maxReverseVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum reverse voltage",
+        "vi": "Điện áp ngược tối đa"
+      },
+      "unit": "V",
+      "min": 0.1,
+      "max": 1000000.0,
+      "default": 100
+    }
+  },
+  "quantities": {
+    "voltage": {
+      "name": {
+        "en": "Voltage",
+        "vi": "Hiệu điện thế"
+      },
+      "unit": "V"
+    },
+    "current": {
+      "name": {
+        "en": "Current",
+        "vi": "Cường độ dòng điện"
+      },
+      "unit": "A"
+    },
+    "power": {
+      "name": {
+        "en": "Power",
+        "vi": "Công suất"
+      },
+      "unit": "W"
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

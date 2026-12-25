@@ -1,0 +1,36 @@
+{
+  "type": "circuit.srLatch",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "advanced",
+  "name": {
+    "en": "SR latch",
+    "vi": "Chốt SR"
+  },
+  "size": [60, 40],
+  "ports": {
+    "set": [-30, -10],
+    "reset": [-30, 10],
+    "q": [30, -10],
+    "notQ": [30, 10],
+    "vcc": [0, -20],
+    "gnd": [0, 20]
+  },
+  "props": {},
+  "quantities": {
+    "q": {
+      "name": {
+        "en": "Q",
+        "vi": "Q"
+      },
+      "unit": ""
+    },
+    "notQ": {
+      "name": {
+        "en": "Not Q",
+        "vi": "Q đảo"
+      },
+      "unit": ""
+    }
+  }
+}

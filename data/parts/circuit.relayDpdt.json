@@ -1,0 +1,108 @@
+{
+  "type": "circuit.relayDpdt",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "Double relay",
+    "vi": "Rơ-le kép"
+  },
+  "size": [60, 80],
+  "ports": {
+    "coilA": [-30, -10],
+    "coilB": [-30, 10],
+    "common1": [30, -20],
+    "a1": [30, -30],
+    "b1": [30, -10],
+    "common2": [30, 20],
+    "a2": [30, 10],
+    "b2": [30, 30]
+  },
+  "props": {
+    "ratedVoltage": {
+      "kind": "number",
+      "name": {
+        "en": "Rated coil voltage",
+        "vi": "Điện áp định mức của cuộn dây"
+      },
+      "unit": "V",
+      "min": 0.1,
+      "max": 1000,
+      "default": 5
+    },
+    "coilResistance": {
+      "kind": "number",
+      "name": {
+        "en": "Coil resistance",
+        "vi": "Điện trở cuộn dây"
+      },
+      "unit": "Ω",
+      "min": 0.01,
+      "max": 1000000.0,
+      "default": 70
+    },
+    "coilInductance": {
+      "kind": "number",
+      "name": {
+        "en": "Coil inductance",
+        "vi": "Độ tự cảm cuộn dây"
+      },
+      "unit": "H",
+      "min": 1e-6,
+      "max": 100,
+      "default": 0.1
+    },
+    "delay": {
+      "kind": "number",
+      "name": {
+        "en": "Reaction time",
+        "vi": "Thời gian tác động"
+      },
+      "unit": "s",
+      "min": 1e-6,
+      "max": 1,
+      "default": 0.005
+    },
+    "maxCurrent": {
+      "kind": "number",
+      "name": {
+        "en": "Maximum current",
+        "vi": "Dòng điện tối đa"
+      },
+      "unit": "A",
+      "min": 1e-6,
+      "max": 1000000.0,
+      "default": 0.2
+    }
+  },
+  "quantities": {
+    "coilVoltage": {
+      "name": {
+        "en": "Coil voltage",
+        "vi": "Hiệu điện thế cuộn dây"
+      },
+      "unit": "V"
+    },
+    "coilCurrent": {
+      "name": {
+        "en": "Coil current",
+        "vi": "Dòng điện cuộn dây"
+      },
+      "unit": "A"
+    },
+    "attracted": {
+      "name": {
+        "en": "Armature attracted",
+        "vi": "Đang hút"
+      },
+      "unit": ""
+    },
+    "broken": {
+      "name": {
+        "en": "Broken",
+        "vi": "Bị hỏng"
+      },
+      "unit": ""
+    }
+  }
+}

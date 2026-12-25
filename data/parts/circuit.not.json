@@ -1,0 +1,27 @@
+{
+  "type": "circuit.not",
+  "aliases": [],
+  "subject": "circuit",
+  "level": "standard",
+  "name": {
+    "en": "NOT gate",
+    "vi": "Cổng NOT"
+  },
+  "size": [60, 40],
+  "ports": {
+    "in1": [-30, 0],
+    "out": [30, 0],
+    "vcc": [0, -20],
+    "gnd": [0, 20]
+  },
+  "props": {},
+  "quantities": {
+    "out": {
+      "name": {
+        "en": "Output",
+        "vi": "Đầu ra"
+      },
+      "unit": ""
+    }
+  }
+}
