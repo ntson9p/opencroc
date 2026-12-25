@@ -1,0 +1,11 @@
+[
+  "engine.badInput",
+  "engine.badSnapshot",
+  "engine.badValue",
+  "engine.crashed",
+  "engine.missingProperty",
+  "engine.notModelled",
+  "engine.unknownPart",
+  "engine.unknownQuantity",
+  "engine.unknownSubject"
+]

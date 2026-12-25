@@ -1,0 +1,16 @@
+{
+  "name": "@lab/engine-client",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts",
+    "./worker": "./src/worker.ts",
+    "./node": "./src/node.ts",
+    "./lab.wasm": "./dist/lab.wasm"
+  },
+  "dependencies": {
+    "@lab/model": "0.0.0"
+  }
+}

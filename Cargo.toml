@@ -1,0 +1,38 @@
+[workspace]
+resolver = "2"
+members = ["crates/num", "crates/engine", "crates/placeholder", "crates/wasm"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.97"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+lab-num = { path = "crates/num" }
+lab-engine = { path = "crates/engine" }
+lab-placeholder = { path = "crates/placeholder" }
+libm = "0.2.16"
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: without it, numbers read from a file can be off in the last digit.
+serde_json = { version = "1.0.157", features = ["float_roundtrip"] }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+disallowed_methods = "deny"
+disallowed_types = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+float_cmp = "deny"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

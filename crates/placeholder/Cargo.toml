@@ -1,0 +1,18 @@
+[package]
+name = "lab-placeholder"
+description = "A stand-in engine that proves the pipeline works"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+lab-engine.workspace = true
+lab-num.workspace = true
+
+[dev-dependencies]
+lab-engine = { workspace = true, features = ["conformance"] }
+
+[lints]
+workspace = true

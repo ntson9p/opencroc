@@ -1,0 +1,19 @@
+{
+  "name": "@lab/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@lab/model": "0.0.0",
+    "@lab/engine-client": "0.0.0",
+    "@lab/render": "0.0.0"
+  }
+}

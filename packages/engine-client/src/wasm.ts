@@ -1,0 +1,190 @@
+import type { EngineScene } from "@lab/model";
+import { type EngineErrorData, EngineFailure } from "./errors.ts";
+
+const ABI_VERSION = 1;
+
+/** The functions that `crates/wasm` offers. */
+interface Exports {
+  memory: WebAssembly.Memory;
+  lab_abi(): number;
+  lab_alloc(length: number): number;
+  lab_reply_ptr(): number;
+  lab_reply_len(): number;
+  lab_values_ptr(): number;
+  lab_values_len(): number;
+  lab_crash_ptr(): number;
+  lab_crash_len(): number;
+  lab_open(ptr: number, length: number): number;
+  lab_close(session: number): number;
+  lab_apply(session: number, ptr: number, length: number): number;
+  lab_select(session: number, ptr: number, length: number): number;
+  lab_advance(session: number, nanos: number): number;
+  lab_snapshot(session: number): number;
+  lab_restore(session: number, ptr: number, length: number): number;
+  lab_explain(session: number, ptr: number, length: number): number;
+  lab_selftest(): number;
+}
+
+export interface Explanation {
+  readonly grade: "checked" | "trendOnly";
+  readonly tolerance: number | null;
+  readonly unit: string;
+  readonly method: string;
+  readonly sources: readonly string[];
+}
+
+/** One loaded copy of the engines. Used in the browser's worker and in Node.js. */
+export class EngineModule {
+  readonly #exports: Exports;
+  #crashed = false;
+
+  constructor(exports: WebAssembly.Exports) {
+    this.#exports = exports as unknown as Exports;
+    if (this.#exports.lab_abi() !== ABI_VERSION) {
+      throw new Error("The engine file does not match this version of the app.");
+    }
+  }
+
+  static async compile(bytes: BufferSource): Promise<EngineModule> {
+    const { instance } = await WebAssembly.instantiate(bytes, {});
+    return new EngineModule(instance.exports);
+  }
+
+  open(scene: EngineScene): EngineSession {
+    this.#send(scene, (ptr, length) => this.#exports.lab_open(ptr, length));
+    const { session } = this.#reply() as { session: number };
+    return new EngineSession(this, session);
+  }
+
+  /** Results that must be equal on every device. */
+  selftest(): Record<string, string> {
+    this.#call(() => this.#exports.lab_selftest());
+    return this.#reply() as Record<string, string>;
+  }
+
+  /** @internal */
+  request(action: "apply" | "select" | "explain", session: number, data: unknown): void {
+    const run = this.#exports[`lab_${action}`];
+    this.#send(data, (ptr, length) => run(session, ptr, length));
+  }
+
+  /** @internal */
+  advance(session: number, nanos: number): Float64Array<ArrayBuffer> {
+    this.#call(() => this.#exports.lab_advance(session, nanos));
+    return this.values();
+  }
+
+  /** @internal */
+  snapshot(session: number): Uint8Array {
+    this.#call(() => this.#exports.lab_snapshot(session));
+    return this.#bytes(this.#exports.lab_reply_ptr(), this.#exports.lab_reply_len());
+  }
+
+  /** @internal */
+  restore(session: number, snapshot: Uint8Array): Float64Array<ArrayBuffer> {
+    this.#write(snapshot, (ptr, length) => this.#exports.lab_restore(session, ptr, length));
+    return this.values();
+  }
+
+  /** @internal */
+  close(session: number): void {
+    this.#call(() => this.#exports.lab_close(session));
+  }
+
+  /** @internal */
+  explanation(): Explanation {
+    return this.#reply() as Explanation;
+  }
+
+  /** @internal */
+  values(): Float64Array<ArrayBuffer> {
+    const { memory, lab_values_ptr, lab_values_len } = this.#exports;
+    // A copy, because the memory may move or be overwritten by the next call.
+    return new Float64Array(memory.buffer, lab_values_ptr(), lab_values_len()).slice() as never;
+  }
+
+  #bytes(ptr: number, length: number): Uint8Array {
+    return new Uint8Array(this.#exports.memory.buffer, ptr, length).slice();
+  }
+
+  #reply(): unknown {
+    const { lab_reply_ptr, lab_reply_len } = this.#exports;
+    return JSON.parse(new TextDecoder().decode(this.#bytes(lab_reply_ptr(), lab_reply_len())));
+  }
+
+  #send(data: unknown, run: (ptr: number, length: number) => number): void {
+    this.#write(new TextEncoder().encode(JSON.stringify(data)), run);
+  }
+
+  #write(bytes: Uint8Array, run: (ptr: number, length: number) => number): void {
+    this.#call(() => {
+      const ptr = this.#exports.lab_alloc(bytes.length);
+      new Uint8Array(this.#exports.memory.buffer, ptr, bytes.length).set(bytes);
+      return run(ptr, bytes.length);
+    });
+  }
+
+  #call(run: () => number): void {
+    if (this.#crashed) throw this.#crash("The engine stopped earlier and must be restarted.");
+    let status: number;
+    try {
+      status = run();
+    } catch (error) {
+      if (!(error instanceof WebAssembly.RuntimeError)) throw error;
+      // Its memory can no longer be trusted.
+      this.#crashed = true;
+      const { lab_crash_ptr, lab_crash_len } = this.#exports;
+      const reason = new TextDecoder().decode(this.#bytes(lab_crash_ptr(), lab_crash_len()));
+      throw this.#crash(reason || error.message);
+    }
+    if (status !== 0) throw new EngineFailure(this.#reply() as EngineErrorData);
+  }
+
+  #crash(message: string): EngineFailure {
+    return new EngineFailure({ code: "engine.crashed", message });
+  }
+}
+
+/** One running scene. */
+export class EngineSession {
+  readonly #module: EngineModule;
+  readonly #number: number;
+
+  constructor(module: EngineModule, number: number) {
+    this.#module = module;
+    this.#number = number;
+  }
+
+  /** Replaces the scene while running. Quantities must be selected again. */
+  apply(scene: EngineScene): void {
+    this.#module.request("apply", this.#number, scene);
+  }
+
+  /** Chooses what `advance` and `restore` return, in this order. */
+  select(quantities: readonly string[]): Float64Array<ArrayBuffer> {
+    this.#module.request("select", this.#number, quantities);
+    return this.#module.values();
+  }
+
+  /** Moves simulated time forward by a whole number of nanoseconds. */
+  advance(nanos: number): Float64Array<ArrayBuffer> {
+    return this.#module.advance(this.#number, nanos);
+  }
+
+  snapshot(): Uint8Array {
+    return this.#module.snapshot(this.#number);
+  }
+
+  restore(snapshot: Uint8Array): Float64Array<ArrayBuffer> {
+    return this.#module.restore(this.#number, snapshot);
+  }
+
+  explain(quantity: string): Explanation {
+    this.#module.request("explain", this.#number, quantity);
+    return this.#module.explanation();
+  }
+
+  close(): void {
+    this.#module.close(this.#number);
+  }
+}

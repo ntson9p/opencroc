@@ -1,0 +1,4 @@
+# Fixed-width SIMD is available in every supported browser (spec 02).
+# "relaxed-simd" must never be added: its results differ between devices.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]

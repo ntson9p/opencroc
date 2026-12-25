@@ -1,0 +1,41 @@
+{
+  "name": "lab",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "npm run build:wasm && npm run dev -w @lab/web",
+    "build": "npm run build:wasm && npm run build:web",
+    "build:wasm": "node tools/build-wasm.ts",
+    "build:schema": "node tools/build-schema.ts && biome format --write packages/model/schema",
+    "build:web": "npm run build -w @lab/web",
+    "check": "npm run check:types && npm run check:style && npm run check:repo",
+    "check:types": "tsc -b",
+    "check:style": "biome ci .",
+    "check:repo": "node tools/check-repo.ts",
+    "check:size": "node tools/check-size.ts",
+    "fix": "biome check --write . && cargo fmt --all",
+    "test": "vitest run",
+    "test:rust": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace",
+    "test:browser": "playwright test",
+    "test:speed": "playwright test --config playwright.speed.config.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "ajv": "8.20.0",
+    "fast-check": "5.0.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

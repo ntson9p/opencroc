@@ -1,0 +1,5 @@
+{
+  "about": "Exact results that every device must reproduce. These are not physical reference values.",
+  "origin": "Recorded from the native x86-64 build, then confirmed in WebAssembly.",
+  "hashes": { "functions": "59982192e5d5ab50", "pendulum": "0921d4588120cfc7" }
+}

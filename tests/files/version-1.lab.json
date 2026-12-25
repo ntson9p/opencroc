@@ -1,0 +1,28 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": { "en": "Two placeholders", "vi": "Hai vật mẫu" },
+  "level": "starter",
+  "seed": 1,
+  "scenes": [
+    {
+      "id": "s1",
+      "title": { "en": "Side by side" },
+      "subject": "bench",
+      "settings": { "view": "symbol", "showNames": true },
+      "parts": [
+        { "id": "a", "type": "bench.placeholder", "at": [0, 0], "props": { "amplitude": 0.03 } },
+        {
+          "id": "b",
+          "type": "bench.placeholder",
+          "at": [80.5, -60],
+          "rotation": 90,
+          "flipped": true,
+          "props": {}
+        }
+      ],
+      "connections": [["a.b", "b.a"]],
+      "displays": [{ "id": "g1", "type": "graph", "x": "time", "y": ["a.displacement"] }]
+    }
+  ]
+}
