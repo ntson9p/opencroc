@@ -1,0 +1,310 @@
+{
+  "about": "A JK flip-flop keeps, sets, clears and toggles, from both states.",
+  "topic": "flip-flops",
+  "origin": {
+    "kind": "logic",
+    "how": "State table: 00 keeps, 10 sets, 01 clears, 11 toggles at the rising edge. Set and reset act at once, and reset wins."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "i1",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "i2",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "i3",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "i4",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "i5",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "ff1",
+        "type": "circuit.jkFlipFlop"
+      }
+    ],
+    "connections": [
+      ["i1.out", "ff1.j"],
+      ["i2.out", "ff1.k"],
+      ["i3.out", "ff1.clock"],
+      ["i4.out", "ff1.set"],
+      ["i5.out", "ff1.reset"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 2000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 3000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 3000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 4000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 5000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 5000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 6000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 7000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 7000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 8000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 9000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 9000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 9000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 10000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 11000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 12000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 13000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 13000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 14000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 15000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 16000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 17000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 18000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 19000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 19000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 20000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 21000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 21000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 22000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 23000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 23000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 23000000,
+      "part": "i4",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 24000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 25000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 26000000,
+      "part": "i5",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 27000000,
+      "part": "i4",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 28000000,
+      "part": "i5",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 29000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 30000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "ff1.q",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000, 14500000, 15500000, 16500000, 17500000, 18500000,
+        19500000, 20500000, 21500000, 22500000, 23500000, 24500000, 25500000, 26500000, 27500000,
+        28500000, 29500000, 30500000
+      ],
+      "values": [
+        0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1
+      ]
+    },
+    {
+      "quantity": "ff1.notQ",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000, 14500000, 15500000, 16500000, 17500000, 18500000,
+        19500000, 20500000, 21500000, 22500000, 23500000, 24500000, 25500000, 26500000, 27500000,
+        28500000, 29500000, 30500000
+      ],
+      "values": [
+        1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0
+      ]
+    }
+  ]
+}

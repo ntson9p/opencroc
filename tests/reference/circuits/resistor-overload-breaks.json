@@ -1,0 +1,82 @@
+{
+  "about": "A resistor above its highest power breaks. A second one, within its rating, does not.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "Load = V^2 / (50 ohm x 1 W) = 1.9988, so it breaks after 1 s x ln(x / (x - 1)) = 0.6937 s. The other resistor has a load below 1."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 10
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 50,
+          "maxPower": 1
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "maxPower": 1.01
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["b1.plus", "r2.a"],
+      ["r1.b", "r2.b"],
+      ["r1.b", "b1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "r1.broken",
+      "kind": "logic",
+      "times": [200000000, 670000000, 720000000, 3000000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "r2.broken",
+      "kind": "logic",
+      "times": [200000000, 670000000, 720000000, 3000000000],
+      "values": [0, 0, 0, 0]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [200000000, 670000000],
+      "values": [0.199940018, 0.199940018]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [720000000, 3000000000],
+      "values": [0, 0],
+      "scale": 0.2
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [200000000, 670000000, 720000000, 3000000000],
+      "values": [0.099970009, 0.099970009, 0.099990001, 0.099990001]
+    },
+    {
+      "quantity": "b1.voltage",
+      "kind": "steady",
+      "times": [200000000, 670000000, 720000000, 3000000000],
+      "values": [9.9970009, 9.9970009, 9.9990001, 9.9990001]
+    }
+  ]
+}

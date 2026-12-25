@@ -13,9 +13,11 @@
 #[cfg(any(test, feature = "conformance"))]
 pub mod conformance;
 mod error;
+mod notice;
 mod scene;
 
 pub use error::{EngineError, ErrorCode};
+pub use notice::{Notice, NoticeCode};
 pub use scene::{PartInput, SceneInput, Value};
 
 use serde::Serialize;
@@ -77,6 +79,12 @@ pub trait Engine {
     fn restore(&mut self, snapshot: &[u8]) -> Result<(), EngineError>;
 
     fn explain(&self, quantity: &str) -> Result<Explanation, EngineError>;
+
+    /// Hints about the present state, such as "short circuit". They never stop
+    /// the lab.
+    fn notices(&self) -> Vec<Notice> {
+        Vec::new()
+    }
 }
 
 pub trait Load: Engine + Sized {

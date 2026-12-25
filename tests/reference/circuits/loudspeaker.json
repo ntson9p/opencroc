@@ -1,0 +1,59 @@
+{
+  "about": "A loudspeaker on a 1 kHz sine wave. Its coil makes the current lag.",
+  "topic": "loudspeaker",
+  "origin": {
+    "kind": "exact",
+    "how": "I = 4 V / |Z| x (sin(wt - a) + sin(a) exp(-t R/L)) with Z = 8.011 ohm + j w 0.5 mH. Average power = I_rms^2 x 8 ohm. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "amplitude": 4,
+          "frequency": 1000
+        }
+      },
+      {
+        "id": "am1",
+        "type": "circuit.ammeter"
+      },
+      {
+        "id": "ls1",
+        "type": "circuit.loudspeaker"
+      }
+    ],
+    "connections": [["g1.plus", "am1.a"], ["am1.b", "ls1.a"], ["ls1.b", "g1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "ls1.current",
+      "kind": "changing",
+      "times": [
+        0, 50000, 100000, 200000, 300000, 400000, 600000, 800000, 1100000, 2250000, 4700000,
+        6350000, 7800000
+      ],
+      "values": [
+        0, 0.04849758061, 0.1512594299, 0.3660227092, 0.4654099158, 0.3919482814, -0.1170593339,
+        -0.464021965, 0.1170706813, 0.4327596202, -0.3591352882, 0.4498634825, -0.4640224253
+      ],
+      "peak": 0.4660490206
+    },
+    {
+      "quantity": "am1.rmsCurrent",
+      "kind": "steady",
+      "times": [5300000, 6500000, 7700000],
+      "values": [0.3286964377, 0.3286964377, 0.3286964377]
+    },
+    {
+      "quantity": "ls1.soundLevel",
+      "kind": "steady",
+      "times": [5300000, 6500000, 7700000],
+      "values": [0.8643307855, 0.8643307855, 0.8643307855]
+    }
+  ]
+}

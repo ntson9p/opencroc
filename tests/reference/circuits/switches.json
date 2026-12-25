@@ -1,0 +1,189 @@
+{
+  "about": "An on/off switch, a push-to-make and a push-to-break switch side by side.",
+  "topic": "switches",
+  "origin": {
+    "kind": "exact",
+    "how": "Each closed branch carries V / (0.001 + R), and V = 6 - 0.01 x total current."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch"
+      },
+      {
+        "id": "pm1",
+        "type": "circuit.pushToMake"
+      },
+      {
+        "id": "pb1",
+        "type": "circuit.pushToBreak"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 60
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 150
+        }
+      }
+    ],
+    "connections": [
+      ["sw1.b", "r1.a"],
+      ["pm1.b", "r2.a"],
+      ["pb1.b", "r3.a"],
+      ["b1.plus", "sw1.a"],
+      ["b1.plus", "pm1.a"],
+      ["b1.plus", "pb1.a"],
+      ["r1.b", "r2.b"],
+      ["r1.b", "r3.b"],
+      ["r1.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 20000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 30000000,
+      "part": "pb1",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 40000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    },
+    {
+      "at": 50000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 50000000,
+      "part": "pb1",
+      "prop": "pressed",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "sw1.closed",
+      "kind": "logic",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [0, 1, 1, 1, 0, 0]
+    },
+    {
+      "quantity": "sw1.current",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000],
+      "values": [0.09997500618, 0.09996501211, 0.09997167463]
+    },
+    {
+      "quantity": "sw1.current",
+      "kind": "steady",
+      "times": [5000000, 45000000, 55000000],
+      "values": [0, 0, 0],
+      "scale": 0.06
+    },
+    {
+      "quantity": "sw1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [
+        5.999600029, 9.997500618e-5, 9.996501211e-5, 9.997167463e-5, 5.999400066, 5.999600029
+      ]
+    },
+    {
+      "quantity": "pm1.closed",
+      "kind": "logic",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [0, 0, 1, 1, 1, 0]
+    },
+    {
+      "quantity": "pm1.current",
+      "kind": "steady",
+      "times": [25000000, 35000000, 45000000],
+      "values": [0.05997940712, 0.05998340466, 0.05999340073]
+    },
+    {
+      "quantity": "pm1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 55000000],
+      "values": [0, 0, 0],
+      "scale": 0.06
+    },
+    {
+      "quantity": "pm1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [
+        5.999600029, 5.998600346, 5.997940712e-5, 5.998340466e-5, 5.999340073e-5, 5.999600029
+      ]
+    },
+    {
+      "quantity": "pb1.closed",
+      "kind": "logic",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [1, 1, 1, 0, 0, 1]
+    },
+    {
+      "quantity": "pb1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 55000000],
+      "values": [0.03999706688, 0.03999040237, 0.0399864047, 0.03999706688]
+    },
+    {
+      "quantity": "pb1.current",
+      "kind": "steady",
+      "times": [35000000, 45000000],
+      "values": [0, 0],
+      "scale": 0.06
+    },
+    {
+      "quantity": "pb1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [
+        3.999706688e-5, 3.999040237e-5, 3.99864047e-5, 5.998400449, 5.999400066, 3.999706688e-5
+      ]
+    },
+    {
+      "quantity": "b1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [
+        0.03999706688, 0.1399654086, 0.1999308239, 0.1599550793, 0.05999340073, 0.03999706688
+      ]
+    }
+  ]
+}

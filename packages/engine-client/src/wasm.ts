@@ -1,7 +1,7 @@
 import type { EngineScene } from "@lab/model";
 import { type EngineErrorData, EngineFailure } from "./errors.ts";
 
-const ABI_VERSION = 1;
+const ABI_VERSION = 2;
 
 /** The functions that `crates/wasm` offers. */
 interface Exports {
@@ -22,6 +22,7 @@ interface Exports {
   lab_snapshot(session: number): number;
   lab_restore(session: number, ptr: number, length: number): number;
   lab_explain(session: number, ptr: number, length: number): number;
+  lab_notices(session: number): number;
   lab_selftest(): number;
 }
 
@@ -31,6 +32,16 @@ export interface Explanation {
   readonly unit: string;
   readonly method: string;
   readonly sources: readonly string[];
+}
+
+/** A hint about the present state, such as "short circuit". */
+export interface EngineNotice {
+  readonly code: string;
+  readonly part: string;
+  /** English, for developers and AI agents. */
+  readonly message: string;
+  /** The property whose limit was exceeded. */
+  readonly limit?: string;
 }
 
 /** One loaded copy of the engines. Used in the browser's worker and in Node.js. */
@@ -94,6 +105,12 @@ export class EngineModule {
   /** @internal */
   explanation(): Explanation {
     return this.#reply() as Explanation;
+  }
+
+  /** @internal */
+  notices(session: number): readonly EngineNotice[] {
+    this.#call(() => this.#exports.lab_notices(session));
+    return this.#reply() as EngineNotice[];
   }
 
   /** @internal */
@@ -182,6 +199,10 @@ export class EngineSession {
   explain(quantity: string): Explanation {
     this.#module.request("explain", this.#number, quantity);
     return this.#module.explanation();
+  }
+
+  notices(): readonly EngineNotice[] {
+    return this.#module.notices(this.#number);
   }
 
   close(): void {

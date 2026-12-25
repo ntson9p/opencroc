@@ -1,0 +1,83 @@
+{
+  "about": "An integrator turns a square wave into a triangle.",
+  "topic": "op-amp integrator",
+  "origin": {
+    "kind": "exact",
+    "how": "Slope = 1 V / (10 kilohm x 0.1 uF) = 1000 V/s, with a gain of 1e6. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "waveform": "square",
+          "amplitude": 1
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 1e-7
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.opAmpIdeal"
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["g1.plus", "r1.a"],
+      ["r1.b", "u1.inMinus"],
+      ["r1.b", "c1.a"],
+      ["c1.b", "u1.out"],
+      ["u1.inPlus", "g1.minus"],
+      ["u1.inPlus", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "changing",
+      "times": [
+        0, 500000, 1200000, 2500000, 4000000, 4900000, 5300000, 6600000, 8000000, 9700000, 10400000,
+        12000000, 14800000, 16500000, 19000000, 22000000, 24000000
+      ],
+      "values": [
+        0, -0.499998875, -1.19999688, -2.499991875, -3.999984, -4.899978195, -4.699976645,
+        -3.39997398, -1.999973, -0.2999744451, -0.3999741203, -1.999969, -4.79995388, -3.499949125,
+        -0.9999485007, -1.999944001, -3.999934001
+      ],
+      "peak": 4.9999775
+    },
+    {
+      "quantity": "c1.voltage",
+      "kind": "changing",
+      "times": [
+        0, 500000, 1200000, 2500000, 4000000, 4900000, 5300000, 6600000, 8000000, 9700000, 10400000,
+        12000000, 14800000, 16500000, 19000000, 22000000, 24000000
+      ],
+      "values": [
+        0, 0.499999375, 1.19999808, 2.499994375, 3.999988, 4.899983095, 4.699981345, 3.39997738,
+        1.999975, 0.299974745, 0.3999745202, 1.999971, 4.79995868, 3.499952625, 0.9999495006,
+        1.999946001, 3.999938001
+      ],
+      "peak": 4.9999825
+    }
+  ]
+}

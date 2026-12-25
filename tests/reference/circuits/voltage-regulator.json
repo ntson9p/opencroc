@@ -1,0 +1,118 @@
+{
+  "about": "A 5 V regulator with a normal load, too little input and too much load.",
+  "topic": "voltage regulator",
+  "origin": {
+    "kind": "exact",
+    "how": "I = 100 S x (V_t - V) with V_t = min(5 V, V_in - 2 V), between 0 and 1.5 A. The input current is 5 mA larger. V_in = E - 0.01 ohm x input current."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 12
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.voltageRegulator"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 20,
+          "maxPower": 50
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "u1.input"],
+      ["u1.output", "r1.a"],
+      ["u1.gnd", "r1.b"],
+      ["u1.gnd", "s1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 100
+    },
+    {
+      "at": 20000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 8
+    },
+    {
+      "at": 30000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 6
+    },
+    {
+      "at": 40000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 1.5
+    },
+    {
+      "at": 50000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 12
+    },
+    {
+      "at": 50000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 2
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "u1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 55000000],
+      "values": [4.997501249, 4.99950005, 4.99950005, 3.99915017, 3]
+    },
+    {
+      "quantity": "u1.voltage",
+      "kind": "steady",
+      "times": [45000000],
+      "values": [0],
+      "scale": 5
+    },
+    {
+      "quantity": "u1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 55000000],
+      "values": [0.2498750625, 0.0499950005, 0.0499950005, 0.0399915017, 1.5]
+    },
+    {
+      "quantity": "u1.current",
+      "kind": "steady",
+      "times": [45000000],
+      "values": [0],
+      "scale": 0.05
+    },
+    {
+      "quantity": "s1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [0.2548750625, 0.0549950005, 0.0549950005, 0.0449915017, 0.005, 1.505]
+    },
+    {
+      "quantity": "u1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [1.8091002, 0.409959754, 0.189979752, 0.109996747, 0.00749975, 13.53734975]
+    }
+  ]
+}

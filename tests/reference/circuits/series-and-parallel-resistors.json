@@ -1,0 +1,91 @@
+{
+  "about": "One resistor in series with two in parallel on a 12 V supply.",
+  "topic": "resistors",
+  "origin": {
+    "kind": "exact",
+    "how": "Series and parallel resistances, with 0.01 ohm in the supply. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 12
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 220
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 330
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "r1.a"],
+      ["r1.b", "r2.a"],
+      ["r1.b", "r3.a"],
+      ["r2.b", "r3.b"],
+      ["r2.b", "s1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "s1.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0.05172190854, 0.05172190854]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [5.172190854, 5.172190854]
+    },
+    {
+      "quantity": "r2.voltage",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [6.827291927, 6.827291927]
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0.03103314512, 0.03103314512]
+    },
+    {
+      "quantity": "r3.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0.02068876342, 0.02068876342]
+    },
+    {
+      "quantity": "r3.power",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0.1412482274, 0.1412482274]
+    },
+    {
+      "quantity": "s1.power",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0.6206361509, 0.6206361509]
+    }
+  ]
+}

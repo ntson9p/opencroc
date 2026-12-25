@@ -1,0 +1,144 @@
+{
+  "about": "A start button switches a relay on, one of its contacts keeps it on, and a stop button releases it.",
+  "topic": "relay",
+  "origin": {
+    "kind": "exact",
+    "how": "Coil current = 5 V / 70.012 ohm, above the 53.57 mA at which the relay is attracted. After the stop button it dies away through the diode, and the holding contact opens."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "pb1",
+        "type": "circuit.pushToBreak"
+      },
+      {
+        "id": "pm1",
+        "type": "circuit.pushToMake"
+      },
+      {
+        "id": "re1",
+        "type": "circuit.relayDpdt"
+      },
+      {
+        "id": "d1",
+        "type": "circuit.diode"
+      },
+      {
+        "id": "b2",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 12
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 300
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "pb1.a"],
+      ["pb1.b", "pm1.a"],
+      ["pb1.b", "re1.common1"],
+      ["pm1.b", "re1.a1"],
+      ["pm1.b", "re1.coilA"],
+      ["pm1.b", "d1.cathode"],
+      ["re1.coilB", "d1.anode"],
+      ["re1.coilB", "b1.minus"],
+      ["b2.plus", "re1.common2"],
+      ["re1.a2", "r1.a"],
+      ["re1.b2", "r2.a"],
+      ["r1.b", "r2.b"],
+      ["r1.b", "b2.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 50000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 100000000,
+      "part": "pb1",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 150000000,
+      "part": "pb1",
+      "prop": "pressed",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "re1.attracted",
+      "kind": "logic",
+      "times": [5000000, 45000000, 95000000, 145000000, 195000000],
+      "values": [0, 1, 1, 0, 0]
+    },
+    {
+      "quantity": "re1.coilCurrent",
+      "kind": "steady",
+      "times": [45000000, 95000000],
+      "values": [0.07141683866, 0.07141632863]
+    },
+    {
+      "quantity": "re1.coilCurrent",
+      "kind": "steady",
+      "times": [5000000, 145000000, 195000000],
+      "values": [0, 0, 0],
+      "scale": 0.07
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [45000000, 95000000],
+      "values": [0.1199868015, 0.1199868015]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [5000000, 145000000, 195000000],
+      "values": [0, 0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [5000000, 145000000, 195000000],
+      "values": [0.03999853339, 0.03999853339, 0.03999853339]
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [45000000, 95000000],
+      "values": [0, 0],
+      "scale": 0.04
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "about": "An NPN and a PNP transistor share the halves of a sine wave, with a gap around zero.",
+  "topic": "transistor amplifier",
+  "origin": {
+    "kind": "numeric",
+    "how": "Two node equations with Ebers-Moll transistors, solved with Newton's method at each moment. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "b2",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "amplitude": 4,
+          "frequency": 500,
+          "internalResistance": 100
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.npn"
+      },
+      {
+        "id": "q2",
+        "type": "circuit.pnp",
+        "props": {
+          "gain": 60
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 47
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "q1.collector"],
+      ["b2.minus", "q2.collector"],
+      ["g1.plus", "q1.base"],
+      ["g1.plus", "q2.base"],
+      ["q1.emitter", "q2.emitter"],
+      ["q1.emitter", "r1.a"],
+      ["b1.minus", "b2.plus"],
+      ["b1.minus", "g1.minus"],
+      ["b1.minus", "r1.b"],
+      ["b1.minus", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "r1.voltage",
+      "kind": "changing",
+      "times": [
+        0, 30000, 60000, 120000, 200000, 350000, 500000, 700000, 850000, 950000, 1050000, 1150000,
+        1300000, 1500000, 1650000, 1900000, 2200000, 2600000, 3200000, 3550000
+      ],
+      "values": [
+        0, 9.932125803e-7, 0.07942196051, 0.7312442394, 1.572366107, 2.746103013, 3.169450316,
+        2.428029456, 1.058258645, 0.01019371213, -0.01020193106, -1.044621446, -2.396114879,
+        -3.12764034, -2.709943335, -0.5025596118, 1.572366107, 2.979282843, -1.551870287,
+        -3.080433623
+      ],
+      "peak": 3.169450316
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "changing",
+      "times": [
+        0, 30000, 60000, 120000, 200000, 350000, 500000, 700000, 850000, 950000, 1050000, 1150000,
+        1300000, 1500000, 1650000, 1900000, 2200000, 2600000, 3200000, 3550000
+      ],
+      "values": [
+        0, 2.092296296e-8, 0.001673097967, 0.01540434463, 0.03312336438, 0.05784923136,
+        0.06676743871, 0.05114871405, 0.02229320929, 0.0002147400912, 0, 0, 0, 0, 0, 0,
+        0.03312336438, 0.06276138284, 0, 0
+      ],
+      "peak": 0.06676743871
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "changing",
+      "times": [
+        0, 30000, 60000, 120000, 200000, 350000, 500000, 700000, 850000, 950000, 1050000, 1150000,
+        1300000, 1500000, 1650000, 1900000, 2200000, 2600000, 3200000, 3550000
+      ],
+      "values": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0002135039635, 0.02186162775, 0.05014541078, 0.06545462868,
+        0.05671314966, 0.01051746659, 0, 0, 0.03247722958, 0.06446669598
+      ],
+      "peak": 0.06545462868
+    }
+  ]
+}

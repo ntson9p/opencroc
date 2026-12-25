@@ -1,0 +1,88 @@
+{
+  "about": "Two decade counters in a chain count to 99 and start again.",
+  "topic": "counters",
+  "origin": {
+    "kind": "logic",
+    "how": "The inverted carry of the first counter rises when that counter goes from 9 to 0. The tens and ones are the digits of the number of clock edges."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "ck1",
+        "type": "circuit.clock",
+        "props": {
+          "frequency": 1000
+        }
+      },
+      {
+        "id": "i1",
+        "type": "circuit.logicInput",
+        "props": {
+          "high": true
+        }
+      },
+      {
+        "id": "cn1",
+        "type": "circuit.decadeCounter"
+      },
+      {
+        "id": "cn2",
+        "type": "circuit.decadeCounter"
+      },
+      {
+        "id": "not1",
+        "type": "circuit.not"
+      }
+    ],
+    "connections": [
+      ["ck1.out", "cn1.clock"],
+      ["i1.out", "cn1.reset"],
+      ["i1.out", "cn2.reset"],
+      ["cn1.carry", "not1.in1"],
+      ["not1.out", "cn2.clock"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 400000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "cn1.count",
+      "kind": "logic",
+      "times": [
+        700000, 1700000, 5700000, 9700000, 10700000, 11700000, 19700000, 20700000, 47700000,
+        48700000, 89700000, 90700000, 98700000, 99700000, 100700000, 101700000, 109700000,
+        110700000, 111700000
+      ],
+      "values": [0, 1, 5, 9, 0, 1, 9, 0, 7, 8, 9, 0, 8, 9, 0, 1, 9, 0, 1]
+    },
+    {
+      "quantity": "cn2.count",
+      "kind": "logic",
+      "times": [
+        700000, 1700000, 5700000, 9700000, 10700000, 11700000, 19700000, 20700000, 47700000,
+        48700000, 89700000, 90700000, 98700000, 99700000, 100700000, 101700000, 109700000,
+        110700000, 111700000
+      ],
+      "values": [0, 0, 0, 0, 1, 1, 1, 2, 4, 4, 8, 9, 9, 9, 0, 0, 0, 1, 1]
+    },
+    {
+      "quantity": "cn2.carry",
+      "kind": "logic",
+      "times": [
+        700000, 1700000, 5700000, 9700000, 10700000, 11700000, 19700000, 20700000, 47700000,
+        48700000, 89700000, 90700000, 98700000, 99700000, 100700000, 101700000, 109700000,
+        110700000, 111700000
+      ],
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0]
+    }
+  ]
+}

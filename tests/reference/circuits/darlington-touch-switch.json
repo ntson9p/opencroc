@@ -1,0 +1,84 @@
+{
+  "about": "A Darlington pair switches a motor-sized load with a base current of microamperes.",
+  "topic": "transistor switch",
+  "origin": {
+    "kind": "numeric",
+    "how": "Three node equations with two Ebers-Moll transistors of gain sqrt(1 + 10000) - 1, solved with Newton's method. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000000.0
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.darlington"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 33
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["b1.plus", "r2.a"],
+      ["r1.b", "q1.base"],
+      ["r2.b", "q1.collector"],
+      ["q1.emitter", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 220000
+    },
+    {
+      "at": 20000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 4700000.0
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.04610755176, 0.1535382858, 0.009979334086]
+    },
+    {
+      "quantity": "q1.baseCurrent",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [4.610755166e-6, 2.066982174e-5, 9.979333984e-7]
+    },
+    {
+      "quantity": "q1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [4.47798967, 0.9317009799, 5.670582172]
+    },
+    {
+      "quantity": "q1.basePotential",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [1.388783713, 1.451103627, 1.309613224]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "about": "A buzzer at four voltages. It is silent below its lowest voltage.",
+  "topic": "buzzer",
+  "origin": {
+    "kind": "exact",
+    "how": "A resistor of 6 V / 0.03 A = 200 ohm. Loudness = voltage / 6 V, and 0 below 3 V."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 2.5
+        }
+      },
+      {
+        "id": "bz1",
+        "type": "circuit.buzzer"
+      }
+    ],
+    "connections": [["s1.plus", "bz1.plus"], ["bz1.minus", "s1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 4.5
+    },
+    {
+      "at": 20000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 6
+    },
+    {
+      "at": 30000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 9
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "bz1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [0.01249937503, 0.02249887506, 0.02999850007, 0.04499775011]
+    },
+    {
+      "quantity": "bz1.loudness",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000],
+      "values": [0.7499625019, 0.9999500025, 1.499925004]
+    },
+    {
+      "quantity": "bz1.loudness",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [0],
+      "scale": 1
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+//! Electric circuits, electronics and logic (spec 04 and 04a).
+//!
+//! | File | Task |
+//! |---|---|
+//! | `load` | Scene → network; keeps the state after an edit |
+//! | `parts`, `build` | What each part consists of |
+//! | `network` | The circuit as nodes, elements and digital units |
+//! | `physics`, `equations` | Formulas, and the system of equations |
+//! | `solver` | One moment: Newton's method |
+//! | `method`, `simulation` | Time: steps, events, logic |
+//! | `state` | Everything that changes, and how it is saved |
+//! | `notices` | Hints such as "short circuit" |
+
+mod build;
+mod equations;
+mod load;
+mod method;
+mod network;
+mod notices;
+mod parts;
+mod physics;
+mod simulation;
+mod solver;
+mod state;
+
+use lab_engine::{
+    Engine, EngineError, ErrorCode, Explanation, Grade, Load, Nanos, Notice, QuantityId, SceneInput,
+};
+use network::{Level, Network, StateKind};
+use simulation::{Simulation, Trouble};
+use solver::Failure;
+use state::State;
+
+const SNAPSHOT_VERSION: u8 = 1;
+/// Times beyond this could not be written as exact numbers.
+const LONGEST: u64 = 1 << 53;
+
+pub struct CircuitEngine {
+    scene: SceneInput,
+    simulation: Simulation,
+    /// Result of the last whole step that is not in the future.
+    base: State,
+    /// Result of the next step, if it has been calculated. Steps do not depend
+    /// on how much time the caller asks for, so they may end in the future.
+    ahead: Option<State>,
+    /// The circuit at `time`.
+    shown: State,
+    time: u64,
+    /// Number of the first quantity of each part.
+    firsts: Vec<usize>,
+}
+
+enum Item<'a> {
+    Quantity(&'a network::Quantity),
+    Potential(network::Point),
+    Current(network::Point),
+}
+
+fn number_quantities(net: &Network) -> Vec<usize> {
+    let mut next = 0;
+    let mut firsts = Vec::new();
+    for part in &net.parts {
+        firsts.push(next);
+        next += part.quantities.len() + 2 * part.points.len();
+    }
+    firsts.push(next);
+    firsts
+}
+
+fn explain_trouble(net: &Network, trouble: Trouble) -> EngineError {
+    let names = |parts: &[usize]| {
+        let names: Vec<String> = parts
+            .iter()
+            .map(|part| format!("'{}'", net.parts[*part].id))
+            .collect();
+        names.join(", ")
+    };
+    match trouble {
+        Trouble::Loop(parts) => {
+            let error = EngineError::new(
+                ErrorCode::CircuitConflict,
+                format!(
+                    "These parts form a loop without any resistance, so the current has no single value: {}.",
+                    names(&parts)
+                ),
+            );
+            match parts.last() {
+                Some(part) => error.at(&net.parts[*part].id),
+                None => error,
+            }
+        }
+        Trouble::Failure(Failure::Contradiction { row }) => {
+            let near = net.owner[row].or_else(|| {
+                let mut parts = net.parts.iter();
+                parts.position(|part| part.points.iter().any(|(_, point)| point.node == row))
+            });
+            let error = EngineError::new(
+                ErrorCode::CircuitConflict,
+                "Two parts demand different voltages or currents at the same place.",
+            );
+            match near {
+                Some(part) => error.at(&net.parts[part].id),
+                None => error,
+            }
+        }
+        Trouble::Failure(Failure::NoAnswer) => EngineError::new(
+            ErrorCode::CircuitUnsolved,
+            "No solution for this circuit could be found.",
+        ),
+        Trouble::TooFast => EngineError::new(
+            ErrorCode::CircuitTooFast,
+            "This circuit changes faster than one nanosecond.",
+        ),
+    }
+}
+
+impl CircuitEngine {
+    fn item(&self, id: QuantityId) -> Option<Item<'_>> {
+        let part = self
+            .firsts
+            .partition_point(|first| *first <= id.0)
+            .checked_sub(1)?;
+        let part_data = self.simulation.net.parts.get(part)?;
+        let mut offset = id.0 - self.firsts[part];
+        if let Some(quantity) = part_data.quantities.get(offset) {
+            return Some(Item::Quantity(quantity));
+        }
+        offset -= part_data.quantities.len();
+        let (_, point) = part_data.points.get(offset / 2)?;
+        Some(if offset.is_multiple_of(2) {
+            Item::Potential(*point)
+        } else {
+            Item::Current(*point)
+        })
+    }
+
+    fn value(&self, item: &Item) -> f64 {
+        let view = self.shown.view();
+        match item {
+            Item::Quantity(quantity) => (quantity.read)(&view),
+            Item::Potential(point) => view.volts(*point),
+            Item::Current(point) => view.amps(*point),
+        }
+    }
+
+    fn trouble(&self, trouble: Trouble) -> EngineError {
+        explain_trouble(&self.simulation.net, trouble)
+    }
+
+    /// Finds the state at `time`, which must not lie before `base`.
+    fn catch_up(&mut self, time: u64) -> Result<(), Trouble> {
+        loop {
+            if self.base.time >= time {
+                self.shown = self.base.clone();
+                return Ok(());
+            }
+            let ahead = match self.ahead.take() {
+                Some(ahead) => ahead,
+                None => self.simulation.next(&self.base)?,
+            };
+            if ahead.time <= time {
+                self.base = ahead;
+            } else {
+                self.shown = self.simulation.between(&self.base, &ahead, time);
+                self.ahead = Some(ahead);
+                return Ok(());
+            }
+        }
+    }
+
+    /// Does nothing in this lab change with time?
+    fn is_steady(&self) -> bool {
+        let net = &self.simulation.net;
+        let state = &self.shown;
+        net.waves.is_empty()
+            && state
+                .digital
+                .planned
+                .iter()
+                .all(|time| *time == network::NEVER)
+            && net.states.iter().enumerate().all(|(k, kind)| {
+                matches!(kind, StateKind::Sum | StateKind::Overheating)
+                    || state.rates[k].abs() <= 1e-3 * state.peaks[k].max(1e-6)
+            })
+    }
+
+    /// Largest expected error.
+    fn tolerance(&self, item: &Item, unit: &str) -> Option<f64> {
+        let value = self.value(item).abs();
+        if self.is_steady() {
+            return Some(1e-3 * value);
+        }
+        let net = &self.simulation.net;
+        // Errors of changing values are parts of their peaks. The supplies and
+        // the largest current at present show how large those are.
+        let scale = match unit {
+            "V" => {
+                let supplies = net.parts.iter().filter_map(|part| part.strength);
+                supplies.map(|(volts, _)| volts).fold(value, f64::max)
+            }
+            "A" => self
+                .shown
+                .flows
+                .iter()
+                .fold(value, |most, amps| most.max(amps.abs())),
+            "" => return None,
+            _ => value,
+        };
+        Some(5e-3 * scale)
+    }
+}
+
+impl Load for CircuitEngine {
+    fn load(scene: &SceneInput) -> Result<Self, EngineError> {
+        let mut simulation = Simulation::new(load::build(scene)?);
+        let start = simulation.start();
+        let state = start.map_err(|trouble| explain_trouble(&simulation.net, trouble))?;
+        Ok(Self {
+            scene: scene.clone(),
+            firsts: number_quantities(&simulation.net),
+            simulation,
+            shown: state.clone(),
+            base: state,
+            ahead: None,
+            time: 0,
+        })
+    }
+}
+
+impl Engine for CircuitEngine {
+    fn apply(&mut self, scene: &SceneInput) -> Result<(), EngineError> {
+        if *scene == self.scene {
+            return Ok(());
+        }
+        let mut simulation = Simulation::new(load::build(scene)?);
+        let mut state = simulation.blank();
+        load::carry_over(
+            &self.simulation.net,
+            &self.shown,
+            &simulation.net,
+            &mut state,
+        );
+        simulation
+            .resume(&mut state)
+            .map_err(|trouble| explain_trouble(&simulation.net, trouble))?;
+        *self = Self {
+            scene: scene.clone(),
+            firsts: number_quantities(&simulation.net),
+            simulation,
+            shown: state.clone(),
+            base: state,
+            ahead: None,
+            time: self.time,
+        };
+        Ok(())
+    }
+
+    fn advance(&mut self, by: Nanos) -> Result<(), EngineError> {
+        let time = self.time.checked_add(by.0).filter(|time| *time <= LONGEST);
+        let time =
+            time.ok_or_else(|| EngineError::new(ErrorCode::BadInput, "That is too much time."))?;
+        let result = self.catch_up(time);
+        if result.is_err() {
+            // Shows the last moment that could be calculated.
+            self.shown = self.base.clone();
+        }
+        self.time = self.shown.time;
+        result.map_err(|trouble| self.trouble(trouble))
+    }
+
+    fn time(&self) -> Nanos {
+        Nanos(self.time)
+    }
+
+    fn find(&self, quantity: &str) -> Result<QuantityId, EngineError> {
+        let found = quantity.rsplit_once('.').and_then(|(part, name)| {
+            let parts = &self.simulation.net.parts;
+            let index = parts.iter().position(|other| other.id == part)?;
+            let part = &parts[index];
+            let first = self.firsts[index];
+            if let Some(at) = part.quantities.iter().position(|q| q.name == name) {
+                return Some(first + at);
+            }
+            let point = |ending: &str| {
+                let name = name.strip_suffix(ending)?;
+                part.points.iter().position(|(other, _)| *other == name)
+            };
+            let points = first + part.quantities.len();
+            point("Potential")
+                .map(|k| points + 2 * k)
+                .or_else(|| point("Current").map(|k| points + 2 * k + 1))
+        });
+        found.map(QuantityId).ok_or_else(|| {
+            EngineError::new(
+                ErrorCode::UnknownQuantity,
+                format!("There is nothing called '{quantity}' to measure."),
+            )
+        })
+    }
+
+    fn read(&self, quantity: QuantityId) -> Result<f64, EngineError> {
+        let item = self.item(quantity).ok_or_else(|| {
+            EngineError::new(ErrorCode::UnknownQuantity, "That part no longer exists.")
+        })?;
+        let value = self.value(&item);
+        if value.is_finite() {
+            // Turns −0 into 0.
+            Ok(value + 0.0)
+        } else {
+            Err(EngineError::new(
+                ErrorCode::NotModelled,
+                "The engine could not work out this value.",
+            ))
+        }
+    }
+
+    fn snapshot(&self) -> Vec<u8> {
+        let mut bytes = vec![SNAPSHOT_VERSION];
+        bytes.extend(self.time.to_le_bytes());
+        bytes.extend(self.base.save());
+        bytes
+    }
+
+    fn restore(&mut self, snapshot: &[u8]) -> Result<(), EngineError> {
+        let bad = || {
+            EngineError::new(
+                ErrorCode::BadSnapshot,
+                "This saved state does not belong to this lab.",
+            )
+        };
+        let (version, body) = snapshot.split_first().ok_or_else(bad)?;
+        let (time, body) = body.split_first_chunk().ok_or_else(bad)?;
+        let time = u64::from_le_bytes(*time);
+        let mut base = self.base.load(body).ok_or_else(bad)?;
+        if *version != SNAPSHOT_VERSION
+            || !base.fits(&self.simulation.net)
+            || base.time > time
+            || time > LONGEST
+        {
+            return Err(bad());
+        }
+        self.simulation.complete(&mut base).map_err(|_| bad())?;
+        // A real snapshot lies less than one step behind.
+        let ahead = if base.time < time {
+            let next = self.simulation.next(&base).map_err(|_| bad())?;
+            if next.time <= time {
+                return Err(bad());
+            }
+            Some(next)
+        } else {
+            None
+        };
+        self.shown = match &ahead {
+            Some(ahead) => self.simulation.between(&base, ahead, time),
+            None => base.clone(),
+        };
+        self.base = base;
+        self.ahead = ahead;
+        self.time = time;
+        Ok(())
+    }
+
+    fn explain(&self, quantity: &str) -> Result<Explanation, EngineError> {
+        let id = self.find(quantity)?;
+        let item = self.item(id).ok_or_else(|| {
+            EngineError::new(ErrorCode::UnknownQuantity, "That part no longer exists.")
+        })?;
+        let (unit, grade, method) = match &item {
+            Item::Quantity(quantity) => (quantity.unit, quantity.grade, quantity.method),
+            Item::Potential(_) => ("V", Grade::Checked, build::KIRCHHOFF),
+            Item::Current(_) => ("A", Grade::Checked, build::KIRCHHOFF),
+        };
+        let sure = self.shown.balance.holds() && !self.runs_down();
+        let grade = if sure { grade } else { Grade::TrendOnly };
+        Ok(Explanation {
+            grade,
+            tolerance: match grade {
+                Grade::Checked => self.tolerance(&item, unit),
+                Grade::TrendOnly => None,
+            },
+            unit,
+            method,
+            sources: vec![
+                "docs/spec/04a-circuit-models.md",
+                "tests/reference/circuits",
+            ],
+        })
+    }
+
+    fn notices(&self) -> Vec<Notice> {
+        notices::all(&self.simulation.net, &self.shown.view())
+    }
+}
+
+impl CircuitEngine {
+    /// A battery is so empty that its voltage falls. That is only a trend.
+    fn runs_down(&self) -> bool {
+        let net = &self.simulation.net;
+        net.elements.iter().any(|element| {
+            matches!(&element.kind, network::Kind::Source { charge: Some(charge), level: Level::Constant(_), .. }
+                if charge.limited
+                    && self.shown.z[charge.state] < equations::LOW_CHARGE * charge.capacity)
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests;

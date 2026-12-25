@@ -1,0 +1,79 @@
+{
+  "about": "Two different lamps in series on a 6 V battery. The weaker lamp is the brighter one.",
+  "topic": "lamps in series",
+  "origin": {
+    "kind": "numeric",
+    "how": "The lamp settles where V^2/R(T) = sigma (T^4 - 300^4), solved with Brent's method. Both lamps carry the same current. Repeated with ngspice, starting cold."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "l1",
+        "type": "circuit.lamp",
+        "props": {
+          "heatingTime": 0.02
+        }
+      },
+      {
+        "id": "l2",
+        "type": "circuit.lamp",
+        "props": {
+          "ratedPower": 0.6,
+          "heatingTime": 0.02
+        }
+      }
+    ],
+    "connections": [["b1.plus", "l1.a"], ["l1.b", "l2.a"], ["l2.b", "b1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "b1.current",
+      "kind": "steady",
+      "times": [800000000, 900000000],
+      "values": [0.08768559224, 0.08768559224]
+    },
+    {
+      "quantity": "l1.voltage",
+      "kind": "steady",
+      "times": [800000000, 900000000],
+      "values": [1.298301614, 1.298301614]
+    },
+    {
+      "quantity": "l1.temperature",
+      "kind": "steady",
+      "times": [800000000, 900000000],
+      "values": [1499.001899, 1499.001899]
+    },
+    {
+      "quantity": "l1.brightness",
+      "kind": "steady",
+      "times": [800000000, 900000000],
+      "values": [0.0948686216, 0.0948686216]
+    },
+    {
+      "quantity": "l2.voltage",
+      "kind": "steady",
+      "times": [800000000, 900000000],
+      "values": [4.70082153, 4.70082153]
+    },
+    {
+      "quantity": "l2.temperature",
+      "kind": "steady",
+      "times": [800000000, 900000000],
+      "values": [2458.153459, 2458.153459]
+    },
+    {
+      "quantity": "l2.brightness",
+      "kind": "steady",
+      "times": [800000000, 900000000],
+      "values": [0.6869905332, 0.6869905332]
+    }
+  ]
+}

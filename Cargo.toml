@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/num", "crates/engine", "crates/placeholder", "crates/wasm"]
+members = ["crates/num", "crates/engine", "crates/placeholder", "crates/circuit", "crates/wasm"]
 
 [workspace.package]
 version = "0.0.0"
@@ -13,6 +13,7 @@ publish = false
 lab-num = { path = "crates/num" }
 lab-engine = { path = "crates/engine" }
 lab-placeholder = { path = "crates/placeholder" }
+lab-circuit = { path = "crates/circuit" }
 libm = "0.2.16"
 serde = { version = "1", features = ["derive"] }
 # float_roundtrip: without it, numbers read from a file can be off in the last digit.
@@ -36,3 +37,14 @@ lto = true
 codegen-units = 1
 panic = "abort"
 strip = true
+
+# For long tests: fast, quick to build, and with all checks for overflow.
+[profile.checked]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+panic = "unwind"
+strip = false
+debug-assertions = true
+overflow-checks = true

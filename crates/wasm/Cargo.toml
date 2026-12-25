@@ -11,6 +11,7 @@ publish.workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+lab-circuit.workspace = true
 lab-engine.workspace = true
 lab-num.workspace = true
 lab-placeholder.workspace = true

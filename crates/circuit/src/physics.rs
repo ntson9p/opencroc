@@ -1,0 +1,247 @@
+//! Current and conductance of parts that do not follow Ohm's law. The formulas
+//! are those of the specification, `docs/spec/04a-circuit-models.md`.
+
+use lab_num::{exp, exp_m1, ln, pow, tanh};
+
+const BOLTZMANN: f64 = 1.380_649e-23;
+const ELEMENTARY_CHARGE: f64 = 1.602_176_634e-19;
+/// Thermal voltage at 27 °C.
+pub const THERMAL: f64 = BOLTZMANN * 300.15 / ELEMENTARY_CHARGE;
+pub const TRANSISTOR_SATURATION: f64 = 1e-14;
+/// Current of a Zener diode at its Zener voltage.
+pub const ZENER_CURRENT: f64 = 5e-3;
+/// Keeps the exponential function away from overflow.
+const LARGEST_EXPONENT: f64 = 600.0;
+
+/// Saturation current of a junction that carries `current` at `voltage`.
+pub fn saturation(current: f64, voltage: f64, thermal: f64) -> f64 {
+    current / exp_m1(voltage / thermal)
+}
+
+/// Current and slope of a junction.
+pub fn junction(v: f64, saturation: f64, thermal: f64) -> (f64, f64) {
+    let current = saturation * exp_m1((v / thermal).min(LARGEST_EXPONENT));
+    (current, (current + saturation) / thermal)
+}
+
+/// Extra current of a Zener diode, which flows backwards.
+pub fn breakdown(v: f64, zener: f64) -> (f64, f64) {
+    let size = ZENER_CURRENT * exp(((-v - zener) / THERMAL).min(LARGEST_EXPONENT));
+    (-size, size / THERMAL)
+}
+
+/// Moves a junction voltage only as far as the exponential function allows, as
+/// all SPICE programs do. Without this, one large step could overflow.
+pub fn limit_junction(new: f64, old: f64, saturation: f64, thermal: f64) -> f64 {
+    let critical = thermal * ln(thermal / (std::f64::consts::SQRT_2 * saturation));
+    if new <= critical || (new - old).abs() <= 2.0 * thermal {
+        new
+    } else if old > 0.0 {
+        let part = 1.0 + (new - old) / thermal;
+        if part > 0.0 {
+            old + thermal * ln(part)
+        } else {
+            critical
+        }
+    } else {
+        thermal * ln(new / thermal)
+    }
+}
+
+/// Collector and base current of an NPN transistor, and their slopes with
+/// respect to the voltages base–emitter and base–collector.
+pub struct Bipolar {
+    pub collector: f64,
+    pub base: f64,
+    pub collector_slopes: [f64; 2],
+    pub base_slopes: [f64; 2],
+}
+
+pub const REVERSE_GAIN: f64 = 1.0;
+
+pub fn bipolar(emitter_voltage: f64, collector_voltage: f64, gain: f64) -> Bipolar {
+    let (forward, forward_slope) = junction(emitter_voltage, TRANSISTOR_SATURATION, THERMAL);
+    let (reverse, reverse_slope) = junction(collector_voltage, TRANSISTOR_SATURATION, THERMAL);
+    let back = 1.0 + 1.0 / REVERSE_GAIN;
+    Bipolar {
+        collector: forward - reverse * back,
+        base: forward / gain + reverse / REVERSE_GAIN,
+        collector_slopes: [forward_slope, -reverse_slope * back],
+        base_slopes: [forward_slope / gain, reverse_slope / REVERSE_GAIN],
+    }
+}
+
+/// Drain current of an N-channel MOSFET, and its slopes with respect to the
+/// potentials of drain, gate and source.
+pub fn mosfet(drain: f64, gate: f64, source: f64, factor: f64, threshold: f64) -> (f64, [f64; 3]) {
+    let swapped = drain < source;
+    let (high, low) = if swapped {
+        (source, drain)
+    } else {
+        (drain, source)
+    };
+    let (v, u) = (high - low, gate - low - threshold);
+    let (current, by_gate, by_high) = if u <= 0.0 {
+        (0.0, 0.0, 0.0)
+    } else if v < u {
+        (factor * (u - v / 2.0) * v, factor * v, factor * (u - v))
+    } else {
+        (factor * u * u / 2.0, factor * u, 0.0)
+    };
+    let by_low = -by_gate - by_high;
+    if swapped {
+        (-current, [-by_low, -by_gate, -by_high])
+    } else {
+        (current, [by_high, by_gate, by_low])
+    }
+}
+
+const ROOM: f64 = 300.0;
+const FILAMENT: f64 = 2700.0;
+const LAMP_EXPONENT: f64 = 1.2;
+
+/// A filament that heats up and cools down.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Filament {
+    hot_resistance: f64,
+    /// Radiated power divided by the fourth power of the temperature.
+    radiation: f64,
+    heat_capacity: f64,
+}
+
+impl Filament {
+    pub const START: f64 = ROOM;
+
+    pub fn new(voltage: f64, power: f64, heating_time: f64) -> Self {
+        Self {
+            hot_resistance: voltage * voltage / power,
+            radiation: power / (fourth(FILAMENT) - fourth(ROOM)),
+            heat_capacity: power * heating_time / FILAMENT,
+        }
+    }
+
+    pub fn resistance(&self, temperature: f64) -> f64 {
+        self.hot_resistance * pow(temperature / FILAMENT, LAMP_EXPONENT)
+    }
+
+    /// Change of temperature per second.
+    pub fn heating(&self, v: f64, temperature: f64) -> f64 {
+        let radiated = self.radiation * (fourth(temperature) - fourth(ROOM));
+        (v * v / self.resistance(temperature) - radiated) / self.heat_capacity
+    }
+
+    /// Solves `T = base + dt × heating(v, T)`. The left side minus the right
+    /// side always rises with T, so there is one answer.
+    pub fn settle(&self, v: f64, base: f64, dt: f64, guess: f64) -> f64 {
+        let mut t = guess.max(1.0);
+        for _ in 0..60 {
+            let electric = v * v / self.resistance(t);
+            let slope = -(electric * LAMP_EXPONENT / t + 4.0 * self.radiation * t * t * t)
+                / self.heat_capacity;
+            let error = t - base - dt * self.heating(v, t);
+            let next = (t - error / (1.0 - dt * slope)).clamp(t / 3.0, t * 3.0);
+            let change = next - t;
+            t = next;
+            if change.abs() <= 1e-12 * t {
+                break;
+            }
+        }
+        t
+    }
+
+    /// Current and slope of the current at a voltage, with the temperature that
+    /// belongs to it (see `settle`).
+    pub fn current(&self, v: f64, temperature: f64, dt: f64) -> (f64, f64) {
+        let resistance = self.resistance(temperature);
+        let current = v / resistance;
+        let slope = LAMP_EXPONENT * v * current / temperature
+            + 4.0 * self.radiation * temperature * temperature * temperature;
+        let heating_by_v = 2.0 * current / self.heat_capacity;
+        let t_by_v = dt * heating_by_v / (1.0 + dt * slope / self.heat_capacity);
+        let slope = 1.0 / resistance - LAMP_EXPONENT * current / temperature * t_by_v;
+        (current, slope)
+    }
+}
+
+/// Radiated power of a filament, as a part of that at its rated power.
+pub fn brightness(temperature: f64) -> f64 {
+    (fourth(temperature) - fourth(ROOM)) / (fourth(FILAMENT) - fourth(ROOM))
+}
+
+fn fourth(x: f64) -> f64 {
+    let square = x * x;
+    square * square
+}
+
+/// Load of a motor, and its slope. It never pushes the motor backwards.
+pub fn motor_load(torque: f64, speed: f64) -> (f64, f64) {
+    let part = tanh(speed);
+    (torque * part, torque * (1.0 - part * part))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Compares a slope with the difference between two nearby points.
+    fn check_slope(f: impl Fn(f64) -> f64, x: f64, slope: f64) {
+        let d = 1e-6 * x.abs().max(0.1);
+        let measured = (f(x + d) - f(x - d)) / (2.0 * d);
+        let size = measured.abs().max(slope.abs()).max(1e-12);
+        assert!((measured - slope).abs() < 1e-5 * size, "{measured} {slope}");
+    }
+
+    #[test]
+    fn slopes_belong_to_the_currents() {
+        for v in [-7.0, -0.3, 0.0, 0.45, 0.7] {
+            check_slope(
+                |v| junction(v, 1e-12, THERMAL).0,
+                v,
+                junction(v, 1e-12, THERMAL).1,
+            );
+            check_slope(|v| breakdown(v, 5.0).0, v - 4.0, breakdown(v - 4.0, 5.0).1);
+        }
+        for (e, c) in [(0.6, -3.0), (0.65, 0.6), (-1.0, 0.55)] {
+            let at = bipolar(e, c, 50.0);
+            check_slope(|e| bipolar(e, c, 50.0).collector, e, at.collector_slopes[0]);
+            check_slope(|c| bipolar(e, c, 50.0).collector, c, at.collector_slopes[1]);
+            check_slope(|e| bipolar(e, c, 50.0).base, e, at.base_slopes[0]);
+            check_slope(|c| bipolar(e, c, 50.0).base, c, at.base_slopes[1]);
+        }
+        for (d, g, s) in [
+            (5.0, 4.0, 0.0),
+            (0.5, 4.0, 0.0),
+            (0.0, 4.0, 1.0),
+            (-6.0, 1.0, 0.0),
+        ] {
+            let (_, slopes) = mosfet(d, g, s, 0.1, 2.0);
+            check_slope(|d| mosfet(d, g, s, 0.1, 2.0).0, d, slopes[0]);
+            check_slope(|g| mosfet(d, g, s, 0.1, 2.0).0, g, slopes[1]);
+            check_slope(|s| mosfet(d, g, s, 0.1, 2.0).0, s, slopes[2]);
+        }
+        let lamp = Filament::new(6.0, 1.2, 0.2);
+        for (v, base, dt) in [
+            (6.0, 300.0, 1e-3),
+            (-4.0, 1500.0, 0.05),
+            (9.0, 2700.0, 10.0),
+        ] {
+            let at = |v: f64| {
+                let t = lamp.settle(v, base, dt, base);
+                assert!((t - base - dt * lamp.heating(v, t)).abs() < 1e-6 * t);
+                lamp.current(v, t, dt)
+            };
+            check_slope(|v| at(v).0, v, at(v).1);
+        }
+        for w in [-3.0, 0.0, 0.7] {
+            check_slope(|w| motor_load(2.0, w).0, w, motor_load(2.0, w).1);
+        }
+    }
+
+    #[test]
+    fn a_lamp_reaches_its_rated_power() {
+        let lamp = Filament::new(6.0, 1.2, 0.2);
+        assert!((lamp.resistance(2700.0) - 30.0).abs() < 1e-12);
+        assert!(lamp.heating(6.0, 2700.0).abs() < 1e-9);
+        assert!(lamp.heating(0.0, 300.0).abs() < 1e-12);
+    }
+}

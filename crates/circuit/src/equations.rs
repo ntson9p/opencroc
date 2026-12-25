@@ -1,0 +1,863 @@
+//! Writes Kirchhoff's laws and the equations of all parts as one system.
+//!
+//! Unknowns are the potentials of all nodes and the currents of some branches.
+//! For quantities that need time to change, every step of the time method has
+//! the same form: `z = base + dt × dz/dt`.
+
+use crate::network::{amplifier, Digital, Kind, Level, Network, Target, ZERO};
+use crate::physics::{
+    bipolar, breakdown, junction, limit_junction, mosfet, motor_load, THERMAL,
+    TRANSISTOR_SATURATION, ZENER_CURRENT,
+};
+
+/// Beyond its largest voltage, a current source has this resistance.
+const GIVE_WAY: f64 = 0.01;
+/// Output conductance of a voltage regulator.
+const REGULATION: f64 = 100.0;
+/// Current that a voltage regulator needs for itself.
+const REGULATOR_SUPPLY: f64 = 5e-3;
+
+/// Receives coefficients. Every call writes the same places in the same order.
+pub trait Coefficients {
+    fn add(&mut self, row: usize, column: usize, value: f64);
+}
+
+/// Notes where coefficients can appear.
+#[derive(Default)]
+pub struct Places(pub Vec<(usize, usize)>);
+
+impl Coefficients for Places {
+    fn add(&mut self, row: usize, column: usize, _: f64) {
+        self.0.push((row, column));
+    }
+}
+
+/// Fills numbers into a prepared pattern. Slot 0 collects what belongs to 0 V.
+pub struct Values<'a> {
+    pub slots: &'a [u32],
+    pub values: &'a mut [f64],
+    pub next: usize,
+}
+
+impl Coefficients for Values<'_> {
+    #[inline]
+    fn add(&mut self, _: usize, _: usize, value: f64) {
+        self.values[self.slots[self.next] as usize] += value;
+        self.next += 1;
+    }
+}
+
+/// Left side minus right side of every equation, and the coefficients.
+pub struct Rows<'a, C> {
+    pub errors: &'a mut [f64],
+    /// Sum of the sizes of all terms of each equation. Rounding errors are a
+    /// tiny part of it.
+    pub sizes: &'a mut [f64],
+    pub x: &'a [f64],
+    pub matrix: C,
+}
+
+impl<C: Coefficients> Rows<'_, C> {
+    #[inline]
+    fn term(&mut self, row: usize, value: f64) {
+        self.errors[row] += value;
+        self.sizes[row] += value.abs();
+    }
+
+    #[inline]
+    fn add(&mut self, row: usize, column: usize, value: f64) {
+        self.sizes[row] += (value * self.x[column]).abs();
+        self.matrix.add(row, column, value);
+    }
+
+    /// Adds `factor × x[column]` to an equation.
+    #[inline]
+    fn linear(&mut self, row: usize, column: usize, factor: f64, x: &[f64]) {
+        self.term(row, factor * x[column]);
+        self.matrix.add(row, column, factor);
+    }
+
+    /// A known current from `a` through an element to `b`.
+    #[inline]
+    fn current(&mut self, a: usize, b: usize, amps: f64) {
+        self.term(a, amps);
+        self.term(b, -amps);
+    }
+
+    /// The current of a branch, which is an unknown itself.
+    #[inline]
+    fn branch(&mut self, a: usize, b: usize, current: usize, x: &[f64]) {
+        // A short-circuited current must not drown the small ones here.
+        let amps = if a == b { 0.0 } else { x[current] };
+        self.current(a, b, amps);
+        self.add(a, current, 1.0);
+        self.add(b, current, -1.0);
+    }
+
+    /// `amps` flows from `a` to `b` and changes by `slope` per volt.
+    #[inline]
+    fn slope(&mut self, a: usize, b: usize, amps: f64, slope: f64) {
+        self.current(a, b, amps);
+        self.add(a, a, slope);
+        self.add(a, b, -slope);
+        self.add(b, a, -slope);
+        self.add(b, b, slope);
+    }
+}
+
+/// One solution to find.
+pub struct Stage<'a> {
+    /// See the top of this file.
+    pub dt: f64,
+    pub base: &'a [f64],
+    pub nanos: f64,
+    /// Solves a single moment: lamps keep their temperature.
+    pub frozen: bool,
+    /// Below 1, all supplies are weaker. A way to reach difficult solutions.
+    pub strength: f64,
+    /// Conductance from every node to 0 V.
+    pub leak: f64,
+    /// Further conductance from each node to 0 V, for separate pieces.
+    pub pins: &'a [f64],
+}
+
+fn source_volts(net: &Network, digital: &Digital, level: Level, nanos: f64) -> f64 {
+    match level {
+        Level::Constant(volts) => volts,
+        Level::Wave(wave) => {
+            net.waves[wave].volts(digital.phases[wave], digital.breaks[wave], nanos)
+        }
+    }
+}
+
+/// Part of a supply's charge below which its voltage falls.
+pub const LOW_CHARGE: f64 = 0.05;
+
+/// Where each curved part was last examined.
+pub struct Guess<'a> {
+    pub memory: &'a mut [f64],
+    /// Starts afresh from the given solution.
+    pub first: bool,
+    /// A part was examined somewhere else than at the given solution, so the
+    /// solution is not final.
+    pub moved: bool,
+}
+
+impl Guess<'_> {
+    fn junction(&mut self, slot: usize, v: f64, saturation: f64, thermal: f64) -> f64 {
+        let at = if self.first {
+            v
+        } else {
+            limit_junction(v, self.memory[slot], saturation, thermal)
+        };
+        self.moved |= (at - v).abs() > 1e-9;
+        self.memory[slot] = at;
+        at
+    }
+
+    /// Does not follow very large jumps at once.
+    fn nearer(&mut self, slot: usize, v: f64) -> f64 {
+        let mut at = v;
+        if !self.first {
+            let old = self.memory[slot];
+            let room = 2.0 * old.abs() + 1.0;
+            at = v.clamp(old - room, old + room);
+        }
+        self.moved |= (at - v).abs() > 1e-9;
+        self.memory[slot] = at;
+        at
+    }
+
+    /// Region of a value that is cut off at both ends: −1, 0 or 1. It moves one
+    /// region at a time, otherwise strong feedback would jump from end to end.
+    fn region(&mut self, slot: usize, value: f64, low: f64, high: f64) -> f64 {
+        let wanted = if value > high {
+            1.0
+        } else if value < low {
+            -1.0
+        } else {
+            0.0
+        };
+        let now = if !self.first && (wanted - self.memory[slot]).abs() > 1.5 {
+            self.moved = true;
+            0.0
+        } else {
+            wanted
+        };
+        self.memory[slot] = now;
+        now
+    }
+}
+
+struct Regulation {
+    input: f64,
+    output: f64,
+    input_slope: f64,
+    /// With respect to the potentials of input, ground and output.
+    output_slopes: [f64; 3],
+}
+
+/// `region` gets a value and its limits, and returns where it lies: −1 below,
+/// 0 between, 1 above. First for the input voltage, then for the output current.
+fn regulator(
+    [input, gnd, output]: [f64; 3],
+    [volts, dropout, limit]: [f64; 3],
+    mut region: impl FnMut(usize, f64, f64, f64) -> f64,
+) -> Regulation {
+    let v = input - gnd;
+    let short = v - dropout < volts;
+    let target = volts.min(v - dropout);
+    let (own, input_slope) = match region(0, v, 0.0, 1.0) {
+        now if now.abs() < 0.5 => (REGULATOR_SUPPLY * v, REGULATOR_SUPPLY),
+        now if now > 0.0 => (REGULATOR_SUPPLY, 0.0),
+        _ => (0.0, 0.0),
+    };
+    let wanted = REGULATION * (target - (output - gnd));
+    let (output, slope) = match region(1, wanted, 0.0, limit) {
+        now if now.abs() < 0.5 => (wanted, REGULATION),
+        now if now > 0.0 => (limit, 0.0),
+        _ => (0.0, 0.0),
+    };
+    Regulation {
+        input: own,
+        output,
+        input_slope,
+        output_slopes: if short {
+            [slope, 0.0, -slope]
+        } else {
+            [0.0, slope, -slope]
+        },
+    }
+}
+
+/// Where a value lies, without memory of the last guess.
+fn plain_region(_: usize, value: f64, low: f64, high: f64) -> f64 {
+    if value > high {
+        1.0
+    } else if value < low {
+        -1.0
+    } else {
+        0.0
+    }
+}
+
+/// Writes all equations for the guess `x`.
+pub fn write<C: Coefficients>(
+    net: &Network,
+    digital: &Digital,
+    stage: &Stage,
+    x: &[f64],
+    guess: &mut Guess,
+    rows: &mut Rows<C>,
+) {
+    for node in 1..x.len() {
+        if net.is_node[node] {
+            rows.linear(node, node, stage.leak + stage.pins[node], x);
+        }
+    }
+    for element in &net.elements {
+        let alive = digital.broken[element.part] == 0;
+        let [a, b, c, d] = element.at;
+        match &element.kind {
+            Kind::Resistor { conductance, .. } => {
+                let g = if alive { *conductance } else { 0.0 };
+                rows.slope(a, b, g * (x[a] - x[b]), g);
+            }
+            Kind::Source {
+                current,
+                resistance,
+                level,
+                charge,
+            } => {
+                let i = *current;
+                let mut volts = source_volts(net, digital, *level, stage.nanos);
+                let mut r = *resistance;
+                if let Some(charge) = charge.filter(|charge| charge.limited) {
+                    if digital.modes[charge.empty] == 1 {
+                        volts = 0.0;
+                    } else {
+                        let full = LOW_CHARGE * charge.capacity;
+                        let base = stage.base[charge.state];
+                        let left = base - stage.dt * x[i];
+                        let region = guess.region(charge.memory, left, 0.0, full);
+                        if region < -0.5 {
+                            volts = 0.0;
+                        } else if region < 0.5 {
+                            // E = V × left / full, and `left` depends on the current.
+                            r += volts * stage.dt / full;
+                            volts *= base / full;
+                        }
+                    }
+                }
+                rows.linear(i, a, 1.0, x);
+                rows.linear(i, b, -1.0, x);
+                rows.linear(i, i, r, x);
+                rows.term(i, -volts * stage.strength);
+                rows.branch(b, a, i, x);
+            }
+            Kind::Contact {
+                current,
+                resistance,
+                mode,
+            } => {
+                let i = *current;
+                let on = alive && digital.modes[*mode] == 1;
+                let (volt, amp) = if on { (1.0, -resistance) } else { (0.0, 1.0) };
+                rows.linear(i, a, volt, x);
+                rows.linear(i, b, -volt, x);
+                rows.linear(i, i, amp, x);
+                rows.branch(a, b, i, x);
+            }
+            Kind::Ground { current, first } => {
+                let i = *current;
+                let (volt, amp) = if *first == 0 { (1.0, 0.0) } else { (0.0, 1.0) };
+                rows.linear(i, a, volt, x);
+                rows.linear(i, i, amp, x);
+                rows.linear(i, *first, -amp, x);
+                rows.branch(a, ZERO, i, x);
+            }
+            Kind::Capacitor {
+                current,
+                state,
+                capacitance,
+            } => {
+                let i = *current;
+                let (volt, amp) = if alive {
+                    (1.0, -stage.dt / capacitance)
+                } else {
+                    (0.0, 1.0)
+                };
+                rows.linear(i, a, volt, x);
+                rows.linear(i, b, -volt, x);
+                rows.linear(i, i, amp, x);
+                rows.term(i, -volt * stage.base[*state] * stage.strength);
+                rows.branch(a, b, i, x);
+            }
+            Kind::Coil {
+                current,
+                state,
+                inductance,
+                resistance,
+            } => {
+                let i = *current;
+                let part = if alive { stage.dt / inductance } else { 0.0 };
+                rows.linear(i, a, -part, x);
+                rows.linear(i, b, part, x);
+                rows.linear(i, i, 1.0 + part * resistance, x);
+                let start = if alive { stage.base[*state] } else { 0.0 };
+                rows.term(i, -start * stage.strength);
+                rows.branch(a, b, i, x);
+            }
+            Kind::Windings {
+                currents: [i, j],
+                states: [flux, leakage],
+                inductance,
+                ratio,
+                coupling,
+                resistance,
+            } => {
+                let (i, j, n, dt) = (*i, *j, *ratio, stage.dt);
+                // v₁ = R₁ i₁ + d(flux)/dt with flux = L₁ (i₁ + k n i₂).
+                rows.linear(i, a, -dt, x);
+                rows.linear(i, b, dt, x);
+                rows.linear(i, i, inductance + dt * resistance, x);
+                rows.linear(i, j, inductance * coupling * n, x);
+                rows.term(i, -stage.base[*flux] * stage.strength);
+                // v₂ − R₂ i₂ − n (v₁ − R₁ i₁) = d(leakage)/dt with
+                // leakage = n (1 − k) L₁ (n i₂ − i₁).
+                let loose = n * (1.0 - coupling) * inductance;
+                rows.linear(j, c, -dt, x);
+                rows.linear(j, d, dt, x);
+                rows.linear(j, a, dt * n, x);
+                rows.linear(j, b, -dt * n, x);
+                rows.linear(j, i, -loose - dt * n * resistance, x);
+                rows.linear(j, j, n * loose + dt * n * n * resistance, x);
+                rows.term(j, -stage.base[*leakage] * stage.strength);
+                rows.branch(a, b, i, x);
+                rows.branch(c, d, j, x);
+            }
+            Kind::Junction {
+                saturation,
+                thermal,
+                zener,
+                memory: slot,
+            } => {
+                let v = x[a] - x[b];
+                let (mut amps, mut slope) = (0.0, 0.0);
+                if alive {
+                    // The bend for forward current has the first slot, the one
+                    // for breakdown the second.
+                    let at = match zener {
+                        Some(zener) if v < -zener / 2.0 => {
+                            guess.memory[*slot] = 0.0;
+                            let beyond = -v - zener;
+                            -zener - guess.junction(slot + 1, beyond, ZENER_CURRENT, THERMAL)
+                        }
+                        _ => {
+                            if zener.is_some() {
+                                guess.memory[slot + 1] = 0.0;
+                            }
+                            guess.junction(*slot, v, *saturation, *thermal)
+                        }
+                    };
+                    (amps, slope) = junction(at, *saturation, *thermal);
+                    if let Some(zener) = zener {
+                        let (more, steeper) = breakdown(at, *zener);
+                        amps += more;
+                        slope += steeper;
+                    }
+                    amps += slope * (v - at);
+                }
+                rows.slope(a, b, amps, slope);
+            }
+            Kind::Bipolar {
+                sign,
+                gain,
+                memory: slot,
+            } => {
+                let (by_emitter, by_collector) = (sign * (x[b] - x[c]), sign * (x[b] - x[a]));
+                let (mut ic, mut ib) = (0.0, 0.0);
+                let (mut cs, mut bs) = ([0.0; 2], [0.0; 2]);
+                if alive {
+                    let e = guess.junction(*slot, by_emitter, TRANSISTOR_SATURATION, THERMAL);
+                    let k = guess.junction(slot + 1, by_collector, TRANSISTOR_SATURATION, THERMAL);
+                    let at = bipolar(e, k, *gain);
+                    (cs, bs) = (at.collector_slopes, at.base_slopes);
+                    let (de, dk) = (by_emitter - e, by_collector - k);
+                    ic = sign * (at.collector + cs[0] * de + cs[1] * dk);
+                    ib = sign * (at.base + bs[0] * de + bs[1] * dk);
+                }
+                rows.term(a, ic);
+                rows.term(b, ib);
+                rows.term(c, -ic - ib);
+                // The signs of current and voltage cancel in the slopes.
+                for (row, [e, k]) in [(a, cs), (b, bs), (c, [-cs[0] - bs[0], -cs[1] - bs[1]])] {
+                    rows.add(row, a, -k);
+                    rows.add(row, b, e + k);
+                    rows.add(row, c, -e);
+                }
+            }
+            Kind::Mosfet {
+                sign,
+                factor,
+                threshold,
+                memory: slot,
+            } => {
+                let (amps, slopes) = if alive {
+                    let across = sign * (x[a] - x[c]);
+                    let control = sign * (x[b] - x[c]);
+                    let v = guess.nearer(*slot, across);
+                    let u = guess.nearer(slot + 1, control);
+                    let (amps, slopes) = mosfet(v, u, 0.0, *factor, *threshold);
+                    let rest = slopes[0] * (across - v) + slopes[1] * (control - u);
+                    (amps + rest, slopes)
+                } else {
+                    (0.0, [0.0; 3])
+                };
+                rows.current(a, c, sign * amps);
+                for (column, slope) in [a, b, c].into_iter().zip(slopes) {
+                    rows.add(a, column, slope);
+                    rows.add(c, column, -slope);
+                }
+            }
+            Kind::FixedCurrent { amps } => {
+                rows.current(a, b, amps * stage.strength);
+            }
+            Kind::CurrentSource {
+                current,
+                amps,
+                limit,
+            } => {
+                let i = *current;
+                let over = x[a] - x[b] > limit * stage.strength;
+                // Beyond the limit: v = limit + 0.01 Ω × (amps − i).
+                let (volt, ohm, start) = if over {
+                    (1.0, GIVE_WAY, limit + GIVE_WAY * amps)
+                } else {
+                    (0.0, 1.0, *amps)
+                };
+                rows.linear(i, a, volt, x);
+                rows.linear(i, b, -volt, x);
+                rows.linear(i, i, ohm, x);
+                rows.term(i, -start * stage.strength);
+                rows.branch(b, a, i, x);
+            }
+            Kind::Lamp {
+                state,
+                filament,
+                memory: slot,
+            } => {
+                let v = x[a] - x[b];
+                let (mut amps, mut slope) = (0.0, 0.0);
+                if alive {
+                    let base = stage.base[*state];
+                    let start = if guess.first {
+                        base
+                    } else {
+                        guess.memory[*slot]
+                    };
+                    let dt = if stage.frozen { 0.0 } else { stage.dt };
+                    let t = filament.settle(v, base, dt, start);
+                    guess.memory[*slot] = t;
+                    (amps, slope) = filament.current(v, t, dt);
+                }
+                rows.slope(a, b, amps, slope);
+            }
+            Kind::Motor {
+                current,
+                speed,
+                states,
+                resistance,
+                inductance,
+                constant,
+                inertia,
+                friction,
+                load,
+            } => {
+                let (i, w) = (*current, *speed);
+                let part = if alive { stage.dt / inductance } else { 0.0 };
+                rows.linear(i, a, -part, x);
+                rows.linear(i, b, part, x);
+                rows.linear(i, w, part * constant, x);
+                rows.linear(i, i, 1.0 + part * resistance, x);
+                let start = if alive { stage.base[states[0]] } else { 0.0 };
+                rows.term(i, -start * stage.strength);
+                let part = stage.dt / inertia;
+                let (torque, slope) = motor_load(*load, x[w]);
+                rows.linear(w, i, -part * constant, x);
+                rows.linear(w, w, 1.0 + part * friction, x);
+                rows.term(w, part * torque);
+                rows.add(w, w, part * slope);
+                rows.term(w, -stage.base[states[1]] * stage.strength);
+                rows.branch(a, b, i, x);
+            }
+            Kind::IdealAmplifier {
+                current,
+                mode,
+                high,
+                low,
+            } => {
+                let i = *current;
+                let (gain, volts) = match digital.modes[*mode] {
+                    amplifier::HIGH => (0.0, *high),
+                    amplifier::LOW => (0.0, *low),
+                    _ => (amplifier::GAIN, 0.0),
+                };
+                rows.linear(i, c, 1.0, x);
+                rows.linear(i, a, -gain, x);
+                rows.linear(i, b, gain, x);
+                rows.term(i, -volts * stage.strength);
+                rows.branch(c, ZERO, i, x);
+            }
+            Kind::Amplifier {
+                output,
+                state,
+                mode,
+                memory: slot,
+                bandwidth,
+                gain,
+                slew,
+                high,
+                low,
+                conductance,
+            } => {
+                let y = *output;
+                let dt = stage.dt;
+                let mut slopes = [1.0, 0.0];
+                let known = match digital.modes[*mode] {
+                    amplifier::HIGH => *high,
+                    amplifier::LOW => *low,
+                    _ => {
+                        let wanted = bandwidth * (x[a] - x[b]) - bandwidth / gain * x[y];
+                        let now = guess.region(*slot, wanted, -slew, *slew);
+                        if now.abs() < 0.5 {
+                            slopes = [1.0 + dt * bandwidth / gain, dt * bandwidth];
+                        }
+                        stage.base[*state] + dt * slew * now
+                    }
+                };
+                rows.linear(y, y, slopes[0], x);
+                rows.linear(y, a, -slopes[1], x);
+                rows.linear(y, b, slopes[1], x);
+                rows.term(y, -known * stage.strength);
+                // The other end of the output resistance is an ideal supply, so
+                // only the output node feels the current.
+                rows.term(c, conductance * (x[c] - x[y]));
+                rows.add(c, c, *conductance);
+                rows.add(c, y, -conductance);
+            }
+            Kind::Drive {
+                mode,
+                powered,
+                conductance,
+                target,
+            } => {
+                let g = *conductance;
+                let on = digital.modes[*mode] == 1 && digital.sense[*powered] == 1;
+                match target {
+                    Target::Fixed { high, low } => {
+                        let volts = if on { *high } else { *low };
+                        rows.slope(a, ZERO, g * (x[a] - volts * stage.strength), g);
+                    }
+                    Target::Wired => {
+                        let (up, down) = if on { (g, 0.0) } else { (0.0, g) };
+                        rows.slope(a, b, up * (x[a] - x[b]), up);
+                        rows.slope(a, c, down * (x[a] - x[c]), down);
+                    }
+                }
+            }
+            Kind::Regulator {
+                volts,
+                dropout,
+                limit,
+                memory: slot,
+            } => {
+                let at = regulator(
+                    [x[a], x[b], x[c]],
+                    [*volts, *dropout, *limit],
+                    |k, value, low, high| guess.region(slot + k, value, low, high),
+                );
+                rows.term(a, at.input + at.output);
+                rows.term(b, -at.input);
+                rows.term(c, -at.output);
+                let [out_in, out_gnd, out_out] = at.output_slopes;
+                let own = at.input_slope;
+                for (column, out, own) in [(a, out_in, own), (b, out_gnd, -own), (c, out_out, 0.0)]
+                {
+                    rows.add(a, column, out + own);
+                    rows.add(b, column, -own);
+                    rows.add(c, column, -out);
+                }
+            }
+        }
+    }
+}
+
+/// Rates of change of everything that needs time to change, as (state, rate).
+/// `z` is only read for temperatures.
+pub fn rates(
+    net: &Network,
+    digital: &Digital,
+    x: &[f64],
+    z: &mut [f64],
+    mut found: impl FnMut(&mut [f64], usize, f64),
+) {
+    for element in &net.elements {
+        let alive = digital.broken[element.part] == 0;
+        let [a, b, c, d] = element.at;
+        let v = x[a] - x[b];
+        let live = |rate: f64| if alive { rate } else { 0.0 };
+        match &element.kind {
+            Kind::Source {
+                current,
+                charge: Some(charge),
+                ..
+            } => {
+                let runs = charge.limited && digital.modes[charge.empty] == 0;
+                found(z, charge.state, if runs { -x[*current] } else { 0.0 });
+            }
+            Kind::Capacitor {
+                current,
+                state,
+                capacitance,
+            } => found(z, *state, live(x[*current] / capacitance)),
+            Kind::Coil {
+                current,
+                state,
+                inductance,
+                resistance,
+            } => found(z, *state, live((v - resistance * x[*current]) / inductance)),
+            Kind::Windings {
+                currents: [i, j],
+                states: [flux, leakage],
+                ratio,
+                resistance,
+                ..
+            } => {
+                let first = v - resistance * x[*i];
+                let second = x[c] - x[d] - ratio * ratio * resistance * x[*j];
+                found(z, *flux, first);
+                found(z, *leakage, second - ratio * first);
+            }
+            Kind::Lamp {
+                state, filament, ..
+            } => {
+                // A broken filament only cools down.
+                let rate = filament.heating(live(v), z[*state]);
+                found(z, *state, rate);
+            }
+            Kind::Motor {
+                current,
+                speed,
+                states,
+                resistance,
+                inductance,
+                constant,
+                inertia,
+                friction,
+                load,
+            } => {
+                let (i, w) = (x[*current], x[*speed]);
+                let volts = v - resistance * i - constant * w;
+                found(z, states[0], live(volts / inductance));
+                let torque = constant * i - friction * w - motor_load(*load, w).0;
+                found(z, states[1], torque / inertia);
+            }
+            Kind::Amplifier {
+                output,
+                state,
+                mode,
+                bandwidth,
+                gain,
+                slew,
+                ..
+            } => {
+                let wanted = bandwidth * v - bandwidth / gain * x[*output];
+                let free = digital.modes[*mode] == amplifier::FREE;
+                found(
+                    z,
+                    *state,
+                    if free {
+                        wanted.clamp(-slew, *slew)
+                    } else {
+                        0.0
+                    },
+                );
+            }
+            _ => {}
+        }
+    }
+}
+
+/// Currents into all points of all parts, and what is left over at each node.
+/// Kirchhoff's current law says that nothing may be left.
+pub fn flows(
+    net: &Network,
+    digital: &Digital,
+    (leak, pins): (f64, &[f64]),
+    x: &[f64],
+    z: &[f64],
+    flows: &mut [f64],
+    left: &mut [f64],
+) {
+    flows.fill(0.0);
+    for (((node, left), x), pin) in net.is_node.iter().zip(left.iter_mut()).zip(x).zip(pins) {
+        *left = if *node { (leak + pin) * x } else { 0.0 };
+    }
+    for element in &net.elements {
+        let [a, b, c, _] = element.at;
+        let v = x[a] - x[b];
+        let alive = digital.broken[element.part] == 0;
+        let amps: [f64; 4] = match &element.kind {
+            Kind::Source { current, .. } | Kind::CurrentSource { current, .. } => {
+                [-x[*current], x[*current], 0.0, 0.0]
+            }
+            Kind::IdealAmplifier { current, .. } => [0.0, 0.0, x[*current], 0.0],
+            Kind::Drive {
+                mode,
+                powered,
+                conductance: g,
+                target,
+            } => {
+                let on = digital.modes[*mode] == 1 && digital.sense[*powered] == 1;
+                match target {
+                    Target::Fixed { high, low } => {
+                        let volts = if on { *high } else { *low };
+                        [g * (x[a] - volts), 0.0, 0.0, 0.0]
+                    }
+                    Target::Wired if on => [g * v, -g * v, 0.0, 0.0],
+                    Target::Wired => [g * (x[a] - x[c]), 0.0, -g * (x[a] - x[c]), 0.0],
+                }
+            }
+            Kind::Regulator {
+                volts,
+                dropout,
+                limit,
+                ..
+            } => {
+                let at = regulator([x[a], x[b], x[c]], [*volts, *dropout, *limit], plain_region);
+                [at.input + at.output, -at.input, -at.output, 0.0]
+            }
+            Kind::Amplifier {
+                output,
+                conductance,
+                ..
+            } => [0.0, 0.0, conductance * (x[c] - x[*output]), 0.0],
+            _ if !alive => [0.0; 4],
+            Kind::Resistor { conductance, .. } => through(conductance * v),
+            Kind::Contact { current, .. }
+            | Kind::Capacitor { current, .. }
+            | Kind::Coil { current, .. }
+            | Kind::Motor { current, .. } => through(x[*current]),
+            Kind::Ground { current, .. } => [x[*current], 0.0, 0.0, 0.0],
+            Kind::Windings {
+                currents: [i, j], ..
+            } => [x[*i], -x[*i], x[*j], -x[*j]],
+            Kind::Junction {
+                saturation,
+                thermal,
+                zener,
+                ..
+            } => {
+                let more = zener.map_or(0.0, |zener| breakdown(v, zener).0);
+                through(junction(v, *saturation, *thermal).0 + more)
+            }
+            Kind::Bipolar { sign, gain, .. } => {
+                let at = bipolar(sign * (x[b] - x[c]), sign * (x[b] - x[a]), *gain);
+                let (collector, base) = (sign * at.collector, sign * at.base);
+                [collector, base, -collector - base, 0.0]
+            }
+            Kind::Mosfet {
+                sign,
+                factor,
+                threshold,
+                ..
+            } => {
+                let at = mosfet(sign * x[a], sign * x[b], sign * x[c], *factor, *threshold);
+                [sign * at.0, 0.0, -sign * at.0, 0.0]
+            }
+            Kind::FixedCurrent { amps } => through(*amps),
+            Kind::Lamp {
+                state, filament, ..
+            } => through(v / filament.resistance(z[*state])),
+        };
+        for ((node, flow), amps) in element.at.iter().zip(&element.flow).zip(amps) {
+            left[*node] += amps;
+            flows[*flow] += amps;
+        }
+    }
+    left[ZERO] = 0.0;
+}
+
+fn through(amps: f64) -> [f64; 4] {
+    [amps, -amps, 0.0, 0.0]
+}
+
+/// Temperatures of all lamps after a solution.
+pub fn temperatures(
+    net: &Network,
+    digital: &Digital,
+    stage: &Stage,
+    x: &[f64],
+    memory: &[f64],
+    z: &mut [f64],
+) {
+    for element in &net.elements {
+        if let Kind::Lamp {
+            state,
+            filament,
+            memory: slot,
+        } = &element.kind
+        {
+            let alive = digital.broken[element.part] == 0;
+            let v = if alive {
+                x[element.at[0]] - x[element.at[1]]
+            } else {
+                0.0
+            };
+            let base = stage.base[*state];
+            let guess = if alive { memory[*slot] } else { base };
+            z[*state] = filament.settle(v, base, stage.dt, guess);
+        }
+    }
+}

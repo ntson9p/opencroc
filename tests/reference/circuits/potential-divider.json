@@ -1,0 +1,166 @@
+{
+  "about": "A potentiometer with and without a load, at five positions of the slider.",
+  "topic": "potential divider",
+  "origin": {
+    "kind": "exact",
+    "how": "Two resistances, position x 10 kilohm above the slider and the rest below, each at least 0.001 ohm. The load of 4.7 kilohm is in parallel with the lower one. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "p1",
+        "type": "circuit.potentiometer",
+        "props": {
+          "position": 0
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 4700
+        }
+      },
+      {
+        "id": "vm1",
+        "type": "circuit.voltmeter"
+      }
+    ],
+    "connections": [
+      ["b1.plus", "p1.a"],
+      ["p1.b", "b1.minus"],
+      ["p1.b", "r1.b"],
+      ["p1.b", "vm1.b"],
+      ["p1.wiper", "vm1.a"],
+      ["p1.wiper", "sw1.a"],
+      ["sw1.b", "r1.a"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.25
+    },
+    {
+      "at": 20000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.5
+    },
+    {
+      "at": 30000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.75
+    },
+    {
+      "at": 40000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 1
+    },
+    {
+      "at": 50000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0
+    },
+    {
+      "at": 50000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 60000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.25
+    },
+    {
+      "at": 70000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.5
+    },
+    {
+      "at": 80000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.75
+    },
+    {
+      "at": 90000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 1
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "vm1.voltage",
+      "kind": "steady",
+      "times": [
+        5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000, 75000000, 85000000,
+        95000000
+      ],
+      "values": [
+        8.9999901, 6.749993225, 4.499995478, 2.249997742, 8.9999901e-7, 8.999969036, 4.82508639,
+        2.937496255, 1.608363353, 8.999988185e-7
+      ]
+    },
+    {
+      "quantity": "p1.wiperPotential",
+      "kind": "steady",
+      "times": [
+        5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000, 75000000, 85000000,
+        95000000
+      ],
+      "values": [
+        8.9999901, 6.749993225, 4.499995478, 2.249997742, 8.9999901e-7, 8.999969036, 4.82508639,
+        2.937496255, 1.608363353, 8.999988185e-7
+      ]
+    },
+    {
+      "quantity": "p1.current",
+      "kind": "steady",
+      "times": [
+        5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000, 75000000, 85000000,
+        95000000
+      ],
+      "values": [
+        0.000899999028, 0.0008999991101, 0.0008999991045, 0.0008999991011, 0.00089999901,
+        0.002814883534, 0.001669958764, 0.001212498324, 0.0009855502388, 0.00089999901
+      ]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [55000000, 65000000, 75000000, 85000000, 95000000],
+      "values": [0.001914886622, 0.001026613907, 0.0006249990702, 0.000342204896, 1.914890696e-10]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [0, 0, 0, 0, 0],
+      "scale": 0.002
+    }
+  ]
+}

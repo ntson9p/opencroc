@@ -1,0 +1,134 @@
+{
+  "about": "One load worked by two two-way switches, as on a staircase.",
+  "topic": "switches",
+  "origin": {
+    "kind": "exact",
+    "how": "Current flows only if both switches are in the same position: I = 6 / (0.01 + 2 x 0.001 + 30)."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switchSpdt"
+      },
+      {
+        "id": "sw2",
+        "type": "circuit.switchSpdt"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 30
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "sw1.common"],
+      ["sw1.a", "sw2.a"],
+      ["sw1.b", "sw2.b"],
+      ["sw2.common", "r1.a"],
+      ["r1.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "sw1",
+      "prop": "position",
+      "value": "b"
+    },
+    {
+      "at": 20000000,
+      "part": "sw2",
+      "prop": "position",
+      "value": "b"
+    },
+    {
+      "at": 30000000,
+      "part": "sw1",
+      "prop": "position",
+      "value": "a"
+    },
+    {
+      "at": 40000000,
+      "part": "sw2",
+      "prop": "position",
+      "value": "a"
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [5000000, 25000000, 45000000],
+      "values": [0.199920032, 0.199920032, 0.199920032]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [15000000, 35000000],
+      "values": [0, 0],
+      "scale": 0.2
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [5000000, 25000000, 45000000],
+      "values": [5.99760096, 5.99760096, 5.99760096]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [15000000, 35000000],
+      "values": [0, 0],
+      "scale": 6
+    },
+    {
+      "quantity": "sw1.commonCurrent",
+      "kind": "steady",
+      "times": [5000000, 25000000, 45000000],
+      "values": [0.199920032, 0.199920032, 0.199920032]
+    },
+    {
+      "quantity": "sw1.commonCurrent",
+      "kind": "steady",
+      "times": [15000000, 35000000],
+      "values": [0, 0],
+      "scale": 0.2
+    },
+    {
+      "quantity": "sw1.bCurrent",
+      "kind": "steady",
+      "times": [25000000],
+      "values": [-0.199920032]
+    },
+    {
+      "quantity": "sw1.bCurrent",
+      "kind": "steady",
+      "times": [5000000, 15000000, 35000000, 45000000],
+      "values": [0, 0, 0, 0],
+      "scale": 0.2
+    },
+    {
+      "quantity": "sw1.aCurrent",
+      "kind": "steady",
+      "times": [5000000, 45000000],
+      "values": [-0.199920032, -0.199920032]
+    },
+    {
+      "quantity": "sw1.aCurrent",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000],
+      "values": [0, 0, 0],
+      "scale": 0.2
+    }
+  ]
+}

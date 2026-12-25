@@ -1,0 +1,92 @@
+{
+  "about": "Two electrolytic capacitors break: one gets too much voltage, the other is connected backwards.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "The load is the voltage over 6.3 V, or over 1 V in reverse. With a charging time constant of 10 ms, they break after 1.0043 s and 0.5209 s."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 10
+        }
+      },
+      {
+        "id": "b2",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 2.5
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "c1",
+        "type": "circuit.electrolyticCapacitor",
+        "props": {
+          "capacitance": 0.0001,
+          "maxVoltage": 6.3
+        }
+      },
+      {
+        "id": "c2",
+        "type": "circuit.electrolyticCapacitor",
+        "props": {
+          "capacitance": 0.0001
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["r1.b", "c1.plus"],
+      ["b2.plus", "r2.a"],
+      ["r2.b", "c2.minus"],
+      ["b1.minus", "b2.minus"],
+      ["b1.minus", "c1.minus"],
+      ["b1.minus", "c2.plus"],
+      ["b1.minus", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "c1.broken",
+      "kind": "logic",
+      "times": [480000000, 540000000, 970000000, 1040000000, 1500000000],
+      "values": [0, 0, 0, 1, 1]
+    },
+    {
+      "quantity": "c2.broken",
+      "kind": "logic",
+      "times": [480000000, 540000000, 970000000, 1040000000, 1500000000],
+      "values": [0, 1, 1, 1, 1]
+    },
+    {
+      "quantity": "c1.voltage",
+      "kind": "steady",
+      "times": [480000000, 540000000, 970000000],
+      "values": [10, 10, 10]
+    },
+    {
+      "quantity": "c2.voltage",
+      "kind": "steady",
+      "times": [480000000],
+      "values": [-2.5]
+    }
+  ]
+}

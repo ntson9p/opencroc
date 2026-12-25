@@ -1,0 +1,284 @@
+{
+  "about": "A D flip-flop copies its data input at the rising edge of the clock. Set and reset act at once.",
+  "topic": "flip-flops",
+  "origin": {
+    "kind": "logic",
+    "how": "State table. The second flip-flop reads the first one just before the common edge. The third one has its data joined to the clock, so it always reads 0."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "i1",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "i2",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "i3",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "i4",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "ff1",
+        "type": "circuit.dFlipFlop"
+      },
+      {
+        "id": "ff2",
+        "type": "circuit.dFlipFlop"
+      },
+      {
+        "id": "ff3",
+        "type": "circuit.dFlipFlop"
+      }
+    ],
+    "connections": [
+      ["i1.out", "ff1.data"],
+      ["i2.out", "ff1.clock"],
+      ["i2.out", "ff2.clock"],
+      ["i2.out", "ff3.clock"],
+      ["i2.out", "ff3.data"],
+      ["i3.out", "ff1.set"],
+      ["i4.out", "ff1.reset"],
+      ["i4.out", "ff2.reset"],
+      ["ff1.q", "ff2.data"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 2000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 3000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 4000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 5000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 6000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 7000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 8000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 9000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 10000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 11000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 12000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 13000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 14000000,
+      "part": "i4",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 15000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 16000000,
+      "part": "i4",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 17000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 18000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 19000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 20000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 21000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 22000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 23000000,
+      "part": "i4",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 24000000,
+      "part": "i4",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 25000000,
+      "part": "i3",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 26000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 27000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 28000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 29000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "ff1.q",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000, 14500000, 15500000, 16500000, 17500000, 18500000,
+        19500000, 20500000, 21500000, 22500000, 23500000, 24500000, 25500000, 26500000, 27500000,
+        28500000, 29500000
+      ],
+      "values": [
+        0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0
+      ]
+    },
+    {
+      "quantity": "ff1.notQ",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000, 14500000, 15500000, 16500000, 17500000, 18500000,
+        19500000, 20500000, 21500000, 22500000, 23500000, 24500000, 25500000, 26500000, 27500000,
+        28500000, 29500000
+      ],
+      "values": [
+        1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1
+      ]
+    },
+    {
+      "quantity": "ff2.q",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000, 14500000, 15500000, 16500000, 17500000, 18500000,
+        19500000, 20500000, 21500000, 22500000, 23500000, 24500000, 25500000, 26500000, 27500000,
+        28500000, 29500000
+      ],
+      "values": [
+        0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0
+      ]
+    },
+    {
+      "quantity": "ff3.q",
+      "kind": "logic",
+      "times": [
+        500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000, 8500000, 9500000,
+        10500000, 11500000, 12500000, 13500000, 14500000, 15500000, 16500000, 17500000, 18500000,
+        19500000, 20500000, 21500000, 22500000, 23500000, 24500000, 25500000, 26500000, 27500000,
+        28500000, 29500000
+      ],
+      "values": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]
+    }
+  ]
+}

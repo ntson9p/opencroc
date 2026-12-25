@@ -1,0 +1,84 @@
+{
+  "about": "A charged capacitor shares its charge with an empty one through a resistor.",
+  "topic": "capacitor charging",
+  "origin": {
+    "kind": "exact",
+    "how": "The charge of 1 mC stays the same, so both end at 6.667 V, with a time constant of 100 ohm x (C1 and C2 in series). Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "initialVoltage": 10
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "c2",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 5e-5
+        }
+      }
+    ],
+    "connections": [["c1.a", "r1.a"], ["r1.b", "c2.a"], ["c1.b", "c2.b"]]
+  },
+  "checks": [
+    {
+      "quantity": "c1.voltage",
+      "kind": "changing",
+      "times": [
+        0, 500000, 1000000, 2000000, 3000000, 5000000, 8000000, 12000000, 20000000, 30000000
+      ],
+      "values": [
+        10, 9.535693255, 9.136060736, 8.496038787, 8.021898866, 7.410433867, 6.969059844,
+        6.757745741, 6.674929174, 6.667078033
+      ],
+      "peak": 10
+    },
+    {
+      "quantity": "c2.voltage",
+      "kind": "changing",
+      "times": [
+        0, 500000, 1000000, 2000000, 3000000, 5000000, 8000000, 12000000, 20000000, 30000000
+      ],
+      "values": [
+        0, 0.9286134905, 1.727878529, 3.007922426, 3.956202268, 5.179132266, 6.061880311,
+        6.484508517, 6.650141652, 6.665843935
+      ],
+      "peak": 6.666666667
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "changing",
+      "times": [
+        0, 500000, 1000000, 2000000, 3000000, 5000000, 8000000, 12000000, 20000000, 30000000
+      ],
+      "values": [
+        0.1, 0.08607079764, 0.07408182207, 0.05488116361, 0.04065696597, 0.02231301601,
+        0.009071795329, 0.002732372245, 0.0002478752177, 1.234098041e-5
+      ],
+      "peak": 0.1
+    },
+    {
+      "quantity": "c2.charge",
+      "kind": "changing",
+      "times": [
+        0, 500000, 1000000, 2000000, 3000000, 5000000, 8000000, 12000000, 20000000, 30000000
+      ],
+      "values": [
+        0, 4.643067452e-5, 8.639392644e-5, 0.0001503961213, 0.0001978101134, 0.0002589566133,
+        0.0003030940156, 0.0003242254259, 0.0003325070826, 0.0003332921967
+      ],
+      "peak": 0.0003333333333
+    }
+  ]
+}

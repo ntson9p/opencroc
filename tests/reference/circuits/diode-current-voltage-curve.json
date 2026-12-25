@@ -1,0 +1,165 @@
+{
+  "about": "A silicon and a Schottky diode with series resistors at seven voltages, and one diode the wrong way round.",
+  "topic": "current-voltage curve",
+  "origin": {
+    "kind": "exact",
+    "how": "I = (V_T/R) W(...) - I_S with Lambert's W function, and I_S from the forward voltage at 10 mA. Repeated with the diode model of ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 0.4,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "d1",
+        "type": "circuit.diode"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "d2",
+        "type": "circuit.schottkyDiode"
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "d3",
+        "type": "circuit.diode"
+      }
+    ],
+    "connections": [
+      ["s1.plus", "r1.a"],
+      ["r1.b", "d1.anode"],
+      ["d1.cathode", "s1.minus"],
+      ["s1.plus", "r2.a"],
+      ["r2.b", "d2.anode"],
+      ["d2.cathode", "s1.minus"],
+      ["s1.plus", "r3.a"],
+      ["r3.b", "d3.cathode"],
+      ["d3.anode", "s1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0.6
+    },
+    {
+      "at": 20000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0.8
+    },
+    {
+      "at": 30000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 1
+    },
+    {
+      "at": 40000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 2
+    },
+    {
+      "at": 50000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 5
+    },
+    {
+      "at": 60000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 12
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000],
+      "values": [
+        9.174582531e-8, 0.0001277597016, 0.001492061218, 0.003287719118, 0.01293346683,
+        0.04262499589, 0.1123742628
+      ]
+    },
+    {
+      "quantity": "d1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000],
+      "values": [
+        0.3999908254, 0.5872240298, 0.6507938782, 0.6712280882, 0.7066533173, 0.7375004113,
+        0.7625737176
+      ]
+    },
+    {
+      "quantity": "d1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000],
+      "values": [
+        3.66974884e-8, 7.502356683e-5, 0.0009710243067, 0.002206809418, 0.009139477237, 0.031435952,
+        0.08569365936
+      ]
+    },
+    {
+      "quantity": "d2.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000],
+      "values": [
+        0.001492049682, 0.003287714625, 0.005170601801, 0.007088985455, 0.01686481931,
+        0.04660192597, 0.1163652384
+      ]
+    },
+    {
+      "quantity": "d2.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000],
+      "values": [
+        0.2507950318, 0.2712285375, 0.2829398199, 0.2911014545, 0.3135180688, 0.3398074029,
+        0.3634761585
+      ]
+    },
+    {
+      "quantity": "d2.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000],
+      "values": [
+        0.0003741986475, 0.0008917220294, 0.001462969142, 0.002063613977, 0.005287425581,
+        0.01583567943, 0.04229598984
+      ]
+    },
+    {
+      "quantity": "d3.current",
+      "kind": "steady",
+      "times": [55000000, 65000000],
+      "values": [0, 0],
+      "scale": 0.05
+    },
+    {
+      "quantity": "d3.voltage",
+      "kind": "steady",
+      "times": [55000000, 65000000],
+      "values": [-5, -12]
+    }
+  ]
+}

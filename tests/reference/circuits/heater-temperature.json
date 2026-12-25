@@ -1,0 +1,112 @@
+{
+  "about": "A heater warms up while a wattmeter and a joulemeter measure it.",
+  "topic": "heater",
+  "origin": {
+    "kind": "exact",
+    "how": "Power = I^2 x 10 ohm with I = 12 / 10.012. Temperature = 293.15 K + (P / 0.5 W/K)(1 - exp(-t / 1 s)), as heat capacity / heat loss = 1 s."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 12
+        }
+      },
+      {
+        "id": "wm1",
+        "type": "circuit.wattmeter"
+      },
+      {
+        "id": "jm1",
+        "type": "circuit.joulemeter"
+      },
+      {
+        "id": "h1",
+        "type": "circuit.heater",
+        "props": {
+          "heatCapacity": 0.5
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "wm1.in"],
+      ["wm1.out", "jm1.in"],
+      ["jm1.out", "h1.a"],
+      ["jm1.out", "wm1.plus"],
+      ["jm1.out", "jm1.plus"],
+      ["h1.b", "wm1.minus"],
+      ["h1.b", "jm1.minus"],
+      ["h1.b", "b1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "h1.temperature",
+      "kind": "changing",
+      "times": [
+        0, 250000000, 500000000, 1000000000, 1500000000, 2000000000, 3000000000, 4000000000,
+        6000000000
+      ],
+      "values": [
+        293.15, 299.5052756, 304.4547693, 311.3114584, 315.4702506, 317.9926856, 320.4505717,
+        321.3547775, 321.8097872
+      ],
+      "peak": 321.8810042
+    },
+    {
+      "quantity": "h1.energy",
+      "kind": "changing",
+      "times": [
+        0, 250000000, 500000000, 1000000000, 1500000000, 2000000000, 3000000000, 4000000000,
+        6000000000
+      ],
+      "values": [
+        0, 3.591375527, 7.182751054, 14.36550211, 21.54825316, 28.73100422, 43.09650633,
+        57.46200843, 86.19301265
+      ],
+      "peak": 86.19301265
+    },
+    {
+      "quantity": "jm1.energy",
+      "kind": "changing",
+      "times": [
+        0, 250000000, 500000000, 1000000000, 1500000000, 2000000000, 3000000000, 4000000000,
+        6000000000
+      ],
+      "values": [
+        0, 3.591375527, 7.182751054, 14.36550211, 21.54825316, 28.73100422, 43.09650633,
+        57.46200843, 86.19301265
+      ],
+      "peak": 86.19301265
+    },
+    {
+      "quantity": "wm1.power",
+      "kind": "steady",
+      "times": [0, 1000000000, 6000000000],
+      "values": [14.36550211, 14.36550211, 14.36550211]
+    },
+    {
+      "quantity": "jm1.power",
+      "kind": "steady",
+      "times": [0, 1000000000, 6000000000],
+      "values": [14.36550211, 14.36550211, 14.36550211]
+    },
+    {
+      "quantity": "wm1.averagePower",
+      "kind": "steady",
+      "times": [50000000, 1000000000, 6000000000],
+      "values": [14.36550211, 14.36550211, 14.36550211]
+    },
+    {
+      "quantity": "h1.power",
+      "kind": "steady",
+      "times": [0, 1000000000, 6000000000],
+      "values": [14.36550211, 14.36550211, 14.36550211]
+    }
+  ]
+}

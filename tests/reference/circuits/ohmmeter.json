@@ -1,0 +1,89 @@
+{
+  "about": "An ohmmeter reads three resistors, then an open circuit.",
+  "topic": "meters",
+  "origin": {
+    "kind": "exact",
+    "how": "R = 2200 + 0.001 + R2 || R3. The meter drives it with 1 V behind 1 kilohm. An open circuit is over range, which shows as 1e9 ohm."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "om1",
+        "type": "circuit.ohmmeter"
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch",
+        "props": {
+          "closed": true
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 2200
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 4700
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      }
+    ],
+    "connections": [
+      ["om1.a", "sw1.a"],
+      ["sw1.b", "r1.a"],
+      ["r1.b", "r2.a"],
+      ["r1.b", "r3.a"],
+      ["r2.b", "r3.b"],
+      ["r2.b", "om1.b"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "r2",
+      "prop": "resistance",
+      "value": 150
+    },
+    {
+      "at": 20000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "om1.resistance",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [5397.279912, 2347.784251, 1000000000]
+    },
+    {
+      "quantity": "om1.overRange",
+      "kind": "logic",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0, 0, 1]
+    },
+    {
+      "quantity": "r1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [5.37566224e-5, 0.0001962943308]
+    }
+  ]
+}

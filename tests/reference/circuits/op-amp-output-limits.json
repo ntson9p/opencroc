@@ -1,0 +1,91 @@
+{
+  "about": "A real op-amp with a small load: its output resistance matters only once it reaches the rail.",
+  "topic": "real op-amp",
+  "origin": {
+    "kind": "exact",
+    "how": "Four linear equations with y = 1000 (v+ - v-), or y = 15 V once it would go beyond the rail. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "v1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 0.4
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.opAmp",
+        "props": {
+          "openLoopGain": 1000
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 9000
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 600
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["v1.out", "u1.inPlus"],
+      ["u1.inMinus", "r1.a"],
+      ["u1.inMinus", "r2.a"],
+      ["r2.b", "u1.out"],
+      ["r2.b", "r3.a"],
+      ["r1.b", "r3.b"],
+      ["r1.b", "gnd1.point"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": -1
+    },
+    {
+      "at": 20000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 2
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [3.955187347, -9.887968367, 13.24503535]
+    },
+    {
+      "quantity": "u1.inputDifference",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.004479249653, -0.01119812413, 0.6751926251]
+    }
+  ]
+}

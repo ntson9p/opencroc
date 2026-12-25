@@ -1,5 +1,6 @@
 //! Keeps the open sessions and turns requests into engine calls.
 
+use lab_circuit::CircuitEngine;
 use lab_engine::{Engine, EngineError, ErrorCode, Load, Nanos, QuantityId, SceneInput};
 use lab_num::selftest;
 use lab_placeholder::PlaceholderEngine;
@@ -24,6 +25,7 @@ pub struct Host {
 fn open_engine(scene: &SceneInput) -> Result<Box<dyn Engine>, EngineError> {
     match scene.subject.as_str() {
         "bench" => Ok(Box::new(PlaceholderEngine::load(scene)?)),
+        "circuit" => Ok(Box::new(CircuitEngine::load(scene)?)),
         other => Err(EngineError::new(
             ErrorCode::UnknownSubject,
             format!("There is no engine for '{other}' yet."),
@@ -142,6 +144,12 @@ impl Host {
         Ok(())
     }
 
+    pub fn notices(&mut self, number: u32) -> Result<(), EngineError> {
+        let notices = session(&mut self.sessions, number)?.engine.notices();
+        self.answer(&notices);
+        Ok(())
+    }
+
     pub fn selftest(&mut self) -> Result<(), EngineError> {
         let hex = |hash: u64| format!("{hash:016x}");
         self.answer(&BTreeMap::from([
@@ -183,6 +191,23 @@ mod tests {
         assert!(host.values.is_empty());
         host.close(1).unwrap();
         assert_eq!(host.advance(1, 1.0).unwrap_err().code, ErrorCode::BadInput);
+    }
+
+    #[test]
+    fn runs_circuits_and_reports_notices() {
+        let mut host = Host::default();
+        let supply = r#"{"id":"b","type":"circuit.cell","props":{"voltage":1.5,
+            "internalResistance":0.01,"limitedCharge":false,"charge":7200}}"#;
+        let wires = r#"[["b.plus","b.minus"]]"#;
+        let open = format!(r#"{{"subject":"circuit","parts":[{supply}]}}"#);
+        host.open(open.as_bytes()).unwrap();
+        host.notices(1).unwrap();
+        assert_eq!(reply(&host)[0]["code"], "circuit.incomplete");
+        let short = format!(r#"{{"subject":"circuit","parts":[{supply}],"connections":{wires}}}"#);
+        host.apply(1, short.as_bytes()).unwrap();
+        host.notices(1).unwrap();
+        assert_eq!(reply(&host)[0]["code"], "circuit.shortCircuit");
+        assert_eq!(reply(&host)[0]["part"], "b");
     }
 
     #[test]

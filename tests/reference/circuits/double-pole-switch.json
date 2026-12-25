@@ -1,0 +1,120 @@
+{
+  "about": "A double-pole switch works two separate circuits at once.",
+  "topic": "switches",
+  "origin": {
+    "kind": "exact",
+    "how": "I = E / (0.01 + 0.001 + R) in each circuit while the switch is closed."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "b2",
+        "type": "circuit.cell"
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switchDpst"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 20
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "sw1.a1"],
+      ["sw1.b1", "r1.a"],
+      ["r1.b", "b1.minus"],
+      ["b2.plus", "sw1.a2"],
+      ["sw1.b2", "r2.a"],
+      ["r2.b", "b2.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 20000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "sw1.closed",
+      "kind": "logic",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0, 1, 0]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [0.05999340073]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [5000000, 25000000],
+      "values": [0, 0],
+      "scale": 0.06
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [0.07495877268]
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [5000000, 25000000],
+      "values": [0, 0],
+      "scale": 0.075
+    },
+    {
+      "quantity": "sw1.a1Current",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [0.05999340073]
+    },
+    {
+      "quantity": "sw1.a1Current",
+      "kind": "steady",
+      "times": [5000000, 25000000],
+      "values": [0, 0],
+      "scale": 0.06
+    },
+    {
+      "quantity": "sw1.b2Current",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [-0.07495877268]
+    },
+    {
+      "quantity": "sw1.b2Current",
+      "kind": "steady",
+      "times": [5000000, 25000000],
+      "values": [0, 0],
+      "scale": 0.075
+    }
+  ]
+}

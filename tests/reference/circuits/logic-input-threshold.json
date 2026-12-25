@@ -1,0 +1,106 @@
+{
+  "about": "An inverter with a 3.3 V supply changes when its input passes half of that voltage.",
+  "topic": "logic levels",
+  "origin": {
+    "kind": "exact",
+    "how": "The input is high above 1.65 V, that is, for slider positions below one half. A high output is 3.3 V behind 50 ohm."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {
+      "logicVoltage": 3.3
+    },
+    "parts": [
+      {
+        "id": "v1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 3.3
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "p1",
+        "type": "circuit.potentiometer",
+        "props": {
+          "position": 1
+        }
+      },
+      {
+        "id": "not1",
+        "type": "circuit.not"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      }
+    ],
+    "connections": [
+      ["v1.out", "p1.a"],
+      ["p1.b", "gnd1.point"],
+      ["p1.b", "r1.b"],
+      ["p1.wiper", "not1.in1"],
+      ["not1.out", "r1.a"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.52
+    },
+    {
+      "at": 2000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.48
+    },
+    {
+      "at": 3000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.3
+    },
+    {
+      "at": 4000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.51
+    },
+    {
+      "at": 5000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "not1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000, 5500000],
+      "values": [1, 1, 0, 0, 1, 0]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [500000, 1500000, 4500000],
+      "values": [3.142857143, 3.142857143, 3.142857143]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [2500000, 3500000, 5500000],
+      "values": [0, 0, 0],
+      "scale": 3.3
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "about": "A solar cell at different loads and in weaker light.",
+  "topic": "solar cell",
+  "origin": {
+    "kind": "numeric",
+    "how": "Root of I_L - I_0 (exp(V/V_T) - 1) = V/R by Brent's method. Repeated with the diode model of ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "pv1",
+        "type": "circuit.solarCell"
+      },
+      {
+        "id": "vr1",
+        "type": "circuit.variableResistor",
+        "props": {
+          "position": 0.01
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch",
+        "props": {
+          "closed": true
+        }
+      },
+      {
+        "id": "vm1",
+        "type": "circuit.voltmeter"
+      }
+    ],
+    "connections": [
+      ["pv1.plus", "sw1.a"],
+      ["pv1.plus", "vm1.a"],
+      ["sw1.b", "vr1.a"],
+      ["vr1.b", "vm1.b"],
+      ["vr1.b", "pv1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.05
+    },
+    {
+      "at": 20000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.055
+    },
+    {
+      "at": 30000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.07
+    },
+    {
+      "at": 40000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.5
+    },
+    {
+      "at": 50000000,
+      "part": "pv1",
+      "prop": "irradiance",
+      "value": 400
+    },
+    {
+      "at": 50000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.05
+    },
+    {
+      "at": 60000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.5
+    },
+    {
+      "at": 70000000,
+      "part": "pv1",
+      "prop": "irradiance",
+      "value": 100
+    },
+    {
+      "at": 80000000,
+      "part": "pv1",
+      "prop": "irradiance",
+      "value": 1000
+    },
+    {
+      "at": 80000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    },
+    {
+      "at": 90000000,
+      "part": "pv1",
+      "prop": "irradiance",
+      "value": 200
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "pv1.voltage",
+      "kind": "steady",
+      "times": [
+        5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000, 75000000, 85000000,
+        95000000
+      ],
+      "values": [
+        0.1000999996, 0.4923194919, 0.5225540689, 0.5586371683, 0.5967129846, 0.2000399038,
+        0.5676656241, 0.4687438514, 0.6, 0.5583720078
+      ]
+    },
+    {
+      "quantity": "pv1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000, 75000000],
+      "values": [
+        0.0999999996, 0.09844420954, 0.09499255934, 0.07979391063, 0.01193402101, 0.03999998076,
+        0.01135308542, 0.009374689534
+      ]
+    },
+    {
+      "quantity": "pv1.current",
+      "kind": "steady",
+      "times": [85000000, 95000000],
+      "values": [0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "pv1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000, 75000000],
+      "values": [
+        0.01000999992, 0.04846600322, 0.0496387484, 0.04457584428, 0.007121185296, 0.008001592304,
+        0.006444756321, 0.004394328077
+      ]
+    },
+    {
+      "quantity": "pv1.power",
+      "kind": "steady",
+      "times": [85000000, 95000000],
+      "values": [0, 0],
+      "scale": 0.05
+    }
+  ]
+}

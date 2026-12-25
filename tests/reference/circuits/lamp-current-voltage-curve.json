@@ -1,0 +1,94 @@
+{
+  "about": "The current of a filament lamp at six voltages rises less and less.",
+  "topic": "current-voltage curve",
+  "origin": {
+    "kind": "numeric",
+    "how": "The lamp settles where V^2/R(T) = sigma (T^4 - 300^4), solved with Brent's method. Repeated with ngspice as one run through all six voltages."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 1
+        }
+      },
+      {
+        "id": "am1",
+        "type": "circuit.ammeter"
+      },
+      {
+        "id": "l1",
+        "type": "circuit.lamp",
+        "props": {
+          "heatingTime": 0.02
+        }
+      }
+    ],
+    "connections": [["s1.plus", "am1.a"], ["am1.b", "l1.a"], ["l1.b", "s1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 400000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 2
+    },
+    {
+      "at": 800000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 3
+    },
+    {
+      "at": 1200000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 4
+    },
+    {
+      "at": 1600000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 5
+    },
+    {
+      "at": 2000000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 6
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "am1.current",
+      "kind": "steady",
+      "times": [390000000, 790000000, 1190000000, 1590000000, 1990000000, 2390000000],
+      "values": [0.07613846454, 0.1106390949, 0.137654283, 0.1607292771, 0.1812573854, 0.1999605133]
+    },
+    {
+      "quantity": "l1.voltage",
+      "kind": "steady",
+      "times": [390000000, 790000000, 1190000000, 1590000000, 1990000000, 2390000000],
+      "values": [0.9991624769, 1.99878297, 2.998485803, 3.998231978, 4.998006169, 5.997800434]
+    },
+    {
+      "quantity": "l1.temperature",
+      "kind": "steady",
+      "times": [390000000, 790000000, 1190000000, 1590000000, 1990000000, 2390000000],
+      "values": [1355.572407, 1769.335699, 2067.868616, 2309.795598, 2516.789822, 2699.619308]
+    },
+    {
+      "quantity": "l1.brightness",
+      "kind": "steady",
+      "times": [390000000, 790000000, 1190000000, 1590000000, 1990000000, 2390000000],
+      "values": [
+        0.06339558068, 0.1842862823, 0.3439620111, 0.5355274463, 0.7549379422, 0.9994360446
+      ]
+    }
+  ]
+}

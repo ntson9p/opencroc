@@ -1,0 +1,129 @@
+{
+  "about": "A diode breaks from too much reverse voltage, and a MOSFET from too much power.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "Loads of 10 V / 6 V and 0.8999 W / 0.6 W break the parts after ln(x / (x - 1)) = 0.9164 s and 1.0988 s. The second diode has a load of 0.95."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 10
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "d1",
+        "type": "circuit.schottkyDiode",
+        "props": {
+          "maxReverseVoltage": 6
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "d2",
+        "type": "circuit.schottkyDiode",
+        "props": {
+          "maxReverseVoltage": 10.5
+        }
+      },
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 3
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.nmos",
+        "props": {
+          "maxPower": 0.6
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["b1.plus", "r2.a"],
+      ["b1.plus", "r3.a"],
+      ["r1.b", "d1.cathode"],
+      ["r2.b", "d2.cathode"],
+      ["r3.b", "q1.drain"],
+      ["s1.plus", "q1.gate"],
+      ["d1.anode", "d2.anode"],
+      ["d1.anode", "q1.source"],
+      ["d1.anode", "s1.minus"],
+      ["d1.anode", "b1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "d1.broken",
+      "kind": "logic",
+      "times": [500000000, 880000000, 960000000, 1050000000, 1150000000, 2000000000],
+      "values": [0, 0, 1, 1, 1, 1]
+    },
+    {
+      "quantity": "d2.broken",
+      "kind": "logic",
+      "times": [500000000, 880000000, 960000000, 1050000000, 1150000000, 2000000000],
+      "values": [0, 0, 0, 0, 0, 0]
+    },
+    {
+      "quantity": "q1.broken",
+      "kind": "logic",
+      "times": [500000000, 880000000, 960000000, 1050000000, 1150000000, 2000000000],
+      "values": [0, 0, 0, 0, 1, 1]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [500000000, 880000000, 960000000, 1050000000],
+      "values": [0.1, 0.1, 0.1, 0.1]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [1150000000, 2000000000],
+      "values": [0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "q1.power",
+      "kind": "steady",
+      "times": [500000000, 880000000, 960000000, 1050000000],
+      "values": [0.8999, 0.8999, 0.8999, 0.8999]
+    },
+    {
+      "quantity": "d2.voltage",
+      "kind": "steady",
+      "times": [500000000, 880000000, 960000000, 1050000000],
+      "values": [-9.999, -9.999, -9.999, -9.999]
+    }
+  ]
+}

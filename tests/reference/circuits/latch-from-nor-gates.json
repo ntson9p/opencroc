@@ -1,0 +1,98 @@
+{
+  "about": "Two NOR gates that feed each other remember which input was high last.",
+  "topic": "logic gates",
+  "origin": {
+    "kind": "logic",
+    "how": "State table of a latch of two NOR gates. It starts with one input high, so its first state is certain."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "i1",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "i2",
+        "type": "circuit.logicInput",
+        "props": {
+          "high": true
+        }
+      },
+      {
+        "id": "nor1",
+        "type": "circuit.nor"
+      },
+      {
+        "id": "nor2",
+        "type": "circuit.nor"
+      }
+    ],
+    "connections": [
+      ["i1.out", "nor1.in1"],
+      ["i2.out", "nor2.in1"],
+      ["nor1.out", "nor2.in2"],
+      ["nor2.out", "nor1.in2"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 2000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 3000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 4000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 5000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 6000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 7000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "nor1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000],
+      "values": [1, 1, 0, 0, 1, 0, 0, 0]
+    },
+    {
+      "quantity": "nor2.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000],
+      "values": [0, 0, 1, 1, 0, 0, 1, 1]
+    }
+  ]
+}

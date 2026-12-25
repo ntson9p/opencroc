@@ -1,0 +1,76 @@
+{
+  "about": "A step into a coil and a capacitor with just enough resistance to avoid ringing.",
+  "topic": "RLC response",
+  "origin": {
+    "kind": "exact",
+    "how": "Critical damping: R = 2 sqrt(L/C). Roots of s^2 + (R/L) s + 1/(LC) = 0 with R = 200 ohm. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 10
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 199.99
+        }
+      },
+      {
+        "id": "l1",
+        "type": "circuit.inductor",
+        "props": {
+          "inductance": 0.01
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 1e-6
+        }
+      }
+    ],
+    "connections": [["b1.plus", "r1.a"], ["r1.b", "l1.a"], ["l1.b", "c1.a"], ["c1.b", "b1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "c1.voltage",
+      "kind": "changing",
+      "times": [0, 50000, 100000, 150000, 200000, 300000, 400000, 600000, 800000, 1200000],
+      "values": [
+        0, 0.9020401043, 2.642411177, 4.421745996, 5.939941503, 8.008517265, 9.084218056,
+        9.826487348, 9.969808363, 9.999201252
+      ],
+      "peak": 9.999201252
+    },
+    {
+      "quantity": "l1.current",
+      "kind": "changing",
+      "times": [0, 50000, 100000, 150000, 200000, 300000, 400000, 600000, 800000, 1200000],
+      "values": [
+        0, 0.03032653299, 0.03678794412, 0.03346952402, 0.02706705665, 0.01493612051,
+        0.007326255555, 0.001487251306, 0.0002683701023, 7.373054824e-6
+      ],
+      "peak": 0.03678794411
+    },
+    {
+      "quantity": "l1.voltage",
+      "kind": "changing",
+      "times": [0, 50000, 100000, 150000, 200000, 300000, 400000, 600000, 800000, 1200000],
+      "values": [
+        10, 3.032653299, 0, -1.115650801, -1.353352832, -0.9957413674, -0.5494691667, -0.1239376088,
+        -0.02348238395, -0.0006758633589
+      ],
+      "peak": 10
+    }
+  ]
+}

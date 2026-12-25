@@ -1,0 +1,164 @@
+{
+  "about": "Truth tables of all gates with two inputs, of the inverter and of the indicator.",
+  "topic": "logic gates",
+  "origin": {
+    "kind": "logic",
+    "how": "Complete truth table with 4 rows, in an order in which one input changes at a time."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "i1",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "i2",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "and1",
+        "type": "circuit.and"
+      },
+      {
+        "id": "or1",
+        "type": "circuit.or"
+      },
+      {
+        "id": "nand1",
+        "type": "circuit.nand"
+      },
+      {
+        "id": "nor1",
+        "type": "circuit.nor"
+      },
+      {
+        "id": "xor1",
+        "type": "circuit.xor"
+      },
+      {
+        "id": "xnor1",
+        "type": "circuit.xnor"
+      },
+      {
+        "id": "not1",
+        "type": "circuit.not"
+      },
+      {
+        "id": "li1",
+        "type": "circuit.logicIndicator"
+      },
+      {
+        "id": "li2",
+        "type": "circuit.logicIndicator"
+      }
+    ],
+    "connections": [
+      ["i1.out", "and1.in1"],
+      ["i2.out", "and1.in2"],
+      ["i1.out", "or1.in1"],
+      ["i2.out", "or1.in2"],
+      ["i1.out", "nand1.in1"],
+      ["i2.out", "nand1.in2"],
+      ["i1.out", "nor1.in1"],
+      ["i2.out", "nor1.in2"],
+      ["i1.out", "xor1.in1"],
+      ["i2.out", "xor1.in2"],
+      ["i1.out", "xnor1.in1"],
+      ["i2.out", "xnor1.in2"],
+      ["i1.out", "not1.in1"],
+      ["not1.out", "li1.in1"],
+      ["and1.out", "li2.in1"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 2000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 3000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 4000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "and1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000],
+      "values": [0, 0, 1, 0, 0]
+    },
+    {
+      "quantity": "or1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000],
+      "values": [0, 1, 1, 1, 0]
+    },
+    {
+      "quantity": "nand1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000],
+      "values": [1, 1, 0, 1, 1]
+    },
+    {
+      "quantity": "nor1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000],
+      "values": [1, 0, 0, 0, 1]
+    },
+    {
+      "quantity": "xor1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000],
+      "values": [0, 1, 0, 1, 0]
+    },
+    {
+      "quantity": "xnor1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000],
+      "values": [1, 0, 1, 0, 1]
+    },
+    {
+      "quantity": "not1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000],
+      "values": [1, 0, 0, 1, 1]
+    },
+    {
+      "quantity": "li1.lit",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000],
+      "values": [1, 0, 0, 1, 1]
+    },
+    {
+      "quantity": "li2.lit",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000],
+      "values": [0, 0, 1, 0, 0]
+    },
+    {
+      "quantity": "i2.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000],
+      "values": [0, 0, 1, 1, 0]
+    }
+  ]
+}

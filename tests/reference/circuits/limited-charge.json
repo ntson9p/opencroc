@@ -1,0 +1,72 @@
+{
+  "about": "A battery with very little charge keeps its voltage until 5% is left, then fades.",
+  "topic": "battery",
+  "origin": {
+    "kind": "exact",
+    "how": "E = 6 V x min(1, 20 q / 0.1 C) with dq/dt = -E/60 ohm: a straight line down to 0.005 C, then an exponential with a time constant of 0.05 s. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "limitedCharge": true,
+          "charge": 0.1
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 59.99
+        }
+      }
+    ],
+    "connections": [["b1.plus", "r1.a"], ["r1.b", "b1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "b1.chargeLeft",
+      "kind": "changing",
+      "times": [
+        0, 200000000, 500000000, 900000000, 940000000, 960000000, 980000000, 1000000000, 1050000000,
+        1100000000, 1200000000
+      ],
+      "values": [
+        0.1, 0.08, 0.05, 0.01, 0.006, 0.004093653765, 0.00274405818, 0.001839397206,
+        0.0006766764162, 0.0002489353418, 3.3689735e-5
+      ],
+      "peak": 0.1
+    },
+    {
+      "quantity": "b1.current",
+      "kind": "changing",
+      "times": [
+        0, 200000000, 500000000, 900000000, 940000000, 960000000, 980000000, 1000000000, 1050000000,
+        1100000000, 1200000000
+      ],
+      "values": [
+        0.1, 0.1, 0.1, 0.1, 0.1, 0.08187307531, 0.05488116361, 0.03678794412, 0.01353352832,
+        0.004978706837, 0.0006737946999
+      ],
+      "peak": 0.1
+    },
+    {
+      "quantity": "b1.voltage",
+      "kind": "changing",
+      "times": [
+        0, 200000000, 500000000, 900000000, 940000000, 960000000, 980000000, 1000000000, 1050000000,
+        1100000000, 1200000000
+      ],
+      "values": [
+        5.999, 5.999, 5.999, 5.999, 5.999, 4.911565788, 3.292321005, 2.206908768, 0.8118763641,
+        0.2986726231, 0.04042094405
+      ],
+      "peak": 5.999
+    }
+  ]
+}

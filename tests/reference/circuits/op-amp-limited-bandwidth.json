@@ -1,0 +1,79 @@
+{
+  "about": "A real op-amp with a gain of 101 at 10 kHz, where it is already too slow.",
+  "topic": "real op-amp",
+  "origin": {
+    "kind": "exact",
+    "how": "Three node equations and dy/dt = 2 pi x 1 MHz (v+ - v-) - (2 pi x 1 MHz / 200000) y, driven by a sine wave. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "amplitude": 0.02,
+          "frequency": 10000
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.opAmp"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 100000
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["g1.plus", "u1.inPlus"],
+      ["u1.inMinus", "r1.a"],
+      ["u1.inMinus", "r2.a"],
+      ["r2.b", "u1.out"],
+      ["r2.b", "r3.a"],
+      ["r1.b", "r3.b"],
+      ["r1.b", "g1.minus"],
+      ["r1.b", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "changing",
+      "times": [
+        0, 5000, 12000, 20000, 27000, 35000, 45000, 52000, 60000, 72000, 80000, 95000, 110000,
+        125000, 150000, 170000, 200000, 240000, 290000, 330000
+      ],
+      "values": [
+        0, 0.08775465733, 0.4240967508, 0.9245894005, 1.300627912, 1.511586963, 1.32903901,
+        0.9179277226, 0.258862077, -0.7726113181, -1.247307408, -1.263335684, -0.2328224738,
+        0.991622132, 1.009416088, -0.6307345248, -1.009315182, 1.399152704, -1.399152313,
+        1.254556432
+      ],
+      "peak": 1.517121522
+    }
+  ]
+}

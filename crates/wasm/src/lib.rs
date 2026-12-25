@@ -20,7 +20,7 @@ use lab_engine::EngineError;
 use std::cell::RefCell;
 
 /// Raised when the functions below change in a way that breaks callers.
-const ABI_VERSION: u32 = 1;
+const ABI_VERSION: u32 = 2;
 const OK: u32 = 0;
 const FAILED: u32 = 1;
 
@@ -162,6 +162,12 @@ pub unsafe extern "C" fn lab_restore(session: u32, ptr: *mut u8, len: usize) -> 
 pub unsafe extern "C" fn lab_explain(session: u32, ptr: *mut u8, len: usize) -> u32 {
     let request = unsafe { take(ptr, len) };
     call(|host| host.explain(session, &request))
+}
+
+/// Reply: a list of `Notice`.
+#[no_mangle]
+pub extern "C" fn lab_notices(session: u32) -> u32 {
+    call(|host| host.notices(session))
 }
 
 /// Reply: hashes that must be equal on every device.

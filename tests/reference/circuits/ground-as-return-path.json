@@ -1,0 +1,86 @@
+{
+  "about": "Two ground symbols carry the current back to the battery without a wire.",
+  "topic": "ground",
+  "origin": {
+    "kind": "exact",
+    "how": "I = 6 / 450.01. All of it enters one ground symbol and leaves the other."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 150
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 300
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "gnd2",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["r1.b", "r2.a"],
+      ["r2.b", "gnd2.point"],
+      ["b1.minus", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0.01333303704, 0.01333303704]
+    },
+    {
+      "quantity": "gnd2.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0.01333303704, 0.01333303704]
+    },
+    {
+      "quantity": "gnd1.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [-0.01333303704, -0.01333303704]
+    },
+    {
+      "quantity": "r2.aPotential",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [3.999911113, 3.999911113]
+    },
+    {
+      "quantity": "b1.plusPotential",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [5.99986667, 5.99986667]
+    },
+    {
+      "quantity": "r2.bPotential",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0, 0],
+      "scale": 6
+    }
+  ]
+}

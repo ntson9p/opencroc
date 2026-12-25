@@ -1,0 +1,54 @@
+{
+  "about": "A 6 V lamp on 12 V shines very brightly for about a second and then burns out.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "numeric",
+    "how": "The heat equation of the lamp together with 1 s dh/dt = power / 2.4 W - h, solved with the Radau method. It burns out after 1.1195 s, sooner than the steady load alone would give, because of the surge at the start. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 12
+        }
+      },
+      {
+        "id": "l1",
+        "type": "circuit.lamp"
+      }
+    ],
+    "connections": [["b1.plus", "l1.a"], ["l1.b", "b1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "l1.broken",
+      "kind": "logic",
+      "times": [300000000, 1050000000, 1200000000, 1600000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "l1.current",
+      "kind": "steady",
+      "times": [300000000, 1050000000],
+      "values": [0.290453408, 0.290453408]
+    },
+    {
+      "quantity": "l1.current",
+      "kind": "steady",
+      "times": [1200000000, 1600000000],
+      "values": [0, 0],
+      "scale": 0.3
+    },
+    {
+      "quantity": "l1.temperature",
+      "kind": "steady",
+      "times": [1050000000],
+      "values": [3524.48568]
+    }
+  ]
+}

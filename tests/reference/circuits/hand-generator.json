@@ -1,0 +1,74 @@
+{
+  "about": "A hand generator turned at three speeds, once backwards.",
+  "topic": "hand generator",
+  "origin": {
+    "kind": "exact",
+    "how": "E = 3 V s x speed behind 1 ohm. Torque = 3 V s x I / 2 pi, so mechanical power = E I. The energy is power x time."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "hg1",
+        "type": "circuit.handGenerator"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 11
+        }
+      }
+    ],
+    "connections": [["hg1.plus", "r1.a"], ["r1.b", "hg1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "hg1",
+      "prop": "speed",
+      "value": 3.5
+    },
+    {
+      "at": 20000000,
+      "part": "hg1",
+      "prop": "speed",
+      "value": -1.5
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "hg1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.5, 0.875, -0.375]
+    },
+    {
+      "quantity": "hg1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [5.5, 9.625, -4.125]
+    },
+    {
+      "quantity": "hg1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [2.75, 8.421875, 1.546875]
+    },
+    {
+      "quantity": "hg1.torque",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.2387324146, 0.4177817256, -0.179049311]
+    },
+    {
+      "quantity": "hg1.energy",
+      "kind": "changing",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.01375, 0.069609375, 0.119453125],
+      "peak": 0.119453125
+    }
+  ]
+}

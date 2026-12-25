@@ -1,0 +1,73 @@
+{
+  "about": "A solenoid pulls in at 75% of its rated current and lets go at 10%.",
+  "topic": "solenoid",
+  "origin": {
+    "kind": "exact",
+    "how": "I = V / 12.01 after many time constants of 2.5 ms: 0.333, 0.416, 0.333, 0.083 and 0.042 A, compared with 0.375 A and 0.05 A."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 4
+        }
+      },
+      {
+        "id": "so1",
+        "type": "circuit.solenoid"
+      }
+    ],
+    "connections": [["s1.plus", "so1.a"], ["so1.b", "s1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 50000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 5
+    },
+    {
+      "at": 100000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 4
+    },
+    {
+      "at": 150000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 1
+    },
+    {
+      "at": 200000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0.5
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "so1.pulled",
+      "kind": "logic",
+      "times": [45000000, 95000000, 145000000, 195000000, 245000000],
+      "values": [0, 1, 1, 1, 0]
+    },
+    {
+      "quantity": "so1.current",
+      "kind": "steady",
+      "times": [45000000, 95000000, 145000000, 195000000, 245000000],
+      "values": [0.3330557868, 0.4163197336, 0.3330557868, 0.08326394671, 0.04163197336]
+    },
+    {
+      "quantity": "so1.power",
+      "kind": "steady",
+      "times": [45000000, 95000000, 145000000, 195000000, 245000000],
+      "values": [1.331113886, 2.079865447, 1.331113886, 0.08319461786, 0.02079865447]
+    }
+  ]
+}

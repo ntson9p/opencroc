@@ -1,0 +1,86 @@
+{
+  "about": "A gate clears a binary counter as soon as it reaches six.",
+  "topic": "counters",
+  "origin": {
+    "kind": "logic",
+    "how": "The number of clock edges modulo 6. The state 6 lasts only for the few nanoseconds that the gates need."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "ck1",
+        "type": "circuit.clock",
+        "props": {
+          "frequency": 1000
+        }
+      },
+      {
+        "id": "i1",
+        "type": "circuit.logicInput",
+        "props": {
+          "high": true
+        }
+      },
+      {
+        "id": "and1",
+        "type": "circuit.and"
+      },
+      {
+        "id": "or1",
+        "type": "circuit.or"
+      },
+      {
+        "id": "cn1",
+        "type": "circuit.binaryCounter"
+      }
+    ],
+    "connections": [
+      ["ck1.out", "cn1.clock"],
+      ["cn1.q1", "and1.in1"],
+      ["cn1.q2", "and1.in2"],
+      ["and1.out", "or1.in1"],
+      ["i1.out", "or1.in2"],
+      ["or1.out", "cn1.reset"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 400000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "cn1.count",
+      "kind": "logic",
+      "times": [
+        700000, 1300000, 2300000, 3300000, 4300000, 5300000, 6300000, 7300000, 8300000, 9300000,
+        10300000, 11300000, 12300000, 13300000, 14300000
+      ],
+      "values": [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2]
+    },
+    {
+      "quantity": "cn1.q2",
+      "kind": "logic",
+      "times": [
+        700000, 1300000, 2300000, 3300000, 4300000, 5300000, 6300000, 7300000, 8300000, 9300000,
+        10300000, 11300000, 12300000, 13300000, 14300000
+      ],
+      "values": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0]
+    },
+    {
+      "quantity": "and1.out",
+      "kind": "logic",
+      "times": [
+        700000, 1300000, 2300000, 3300000, 4300000, 5300000, 6300000, 7300000, 8300000, 9300000,
+        10300000, 11300000, 12300000, 13300000, 14300000
+      ],
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "about": "A capacitor blocks the constant part of a signal and passes the changing part.",
+  "topic": "a.c.",
+  "origin": {
+    "kind": "exact",
+    "how": "First-order equation for the capacitor, driven by 3 V + 2 V sin(wt). Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "amplitude": 2,
+          "frequency": 1000,
+          "offset": 3
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 1e-7
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 2200
+        }
+      }
+    ],
+    "connections": [["g1.plus", "c1.a"], ["c1.b", "r1.a"], ["r1.b", "g1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "r1.voltage",
+      "kind": "changing",
+      "times": [
+        0, 100000, 200000, 350000, 500000, 650000, 800000, 1000000, 1200000, 1450000, 1700000,
+        2200000, 2750000, 3100000, 3600000, 4000000
+      ],
+      "values": [
+        2.999986364, 2.84143009, 2.368143429, 0.9215952658, -0.7385463502, -1.513597758,
+        -0.9011151984, 0.9715467388, 1.550901359, -0.4947766915, -1.541229347, 1.542225872,
+        -1.312883636, 1.540090005, -1.540088288, 0.9497826926
+      ],
+      "peak": 2.999986364
+    }
+  ]
+}

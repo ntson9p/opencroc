@@ -2,6 +2,14 @@ use serde::Serialize;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 pub enum ErrorCode {
+    #[serde(rename = "circuit.badConnection")]
+    BadConnection,
+    #[serde(rename = "circuit.conflict")]
+    CircuitConflict,
+    #[serde(rename = "circuit.tooFast")]
+    CircuitTooFast,
+    #[serde(rename = "circuit.unsolved")]
+    CircuitUnsolved,
     #[serde(rename = "engine.badInput")]
     BadInput,
     #[serde(rename = "engine.badSnapshot")]
@@ -23,7 +31,11 @@ pub enum ErrorCode {
 }
 
 impl ErrorCode {
-    pub const ALL: [Self; 9] = [
+    pub const ALL: [Self; 13] = [
+        Self::BadConnection,
+        Self::CircuitConflict,
+        Self::CircuitTooFast,
+        Self::CircuitUnsolved,
         Self::BadInput,
         Self::BadSnapshot,
         Self::BadValue,

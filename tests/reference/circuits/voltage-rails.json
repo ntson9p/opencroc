@@ -1,0 +1,112 @@
+{
+  "about": "Resistors between a 12 V rail, a -5 V rail and ground.",
+  "topic": "voltage rail",
+  "origin": {
+    "kind": "exact",
+    "how": "One node equation. The current of a rail counts as positive when it flows out, so it is negative for the -5 V rail while its power is positive. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "v1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 12
+        }
+      },
+      {
+        "id": "v2",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": -5,
+          "internalResistance": 2
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 470
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 330
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      }
+    ],
+    "connections": [
+      ["v1.out", "r1.a"],
+      ["r1.b", "r2.a"],
+      ["r1.b", "r3.a"],
+      ["r2.b", "v2.out"],
+      ["r3.b", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "v1.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0.02190274754, 0.02190274754]
+    },
+    {
+      "quantity": "v2.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [-0.02019725791, -0.02019725791]
+    },
+    {
+      "quantity": "v1.voltage",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [11.99978097, 11.99978097]
+    },
+    {
+      "quantity": "v2.voltage",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [-4.959605484, -4.959605484]
+    },
+    {
+      "quantity": "v2.power",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0.1001704311, 0.1001704311]
+    },
+    {
+      "quantity": "r3.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0.001705489628, 0.001705489628]
+    },
+    {
+      "quantity": "gnd1.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0.001705489628, 0.001705489628]
+    },
+    {
+      "quantity": "r3.aPotential",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [1.705489628, 1.705489628]
+    }
+  ]
+}

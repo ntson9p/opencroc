@@ -1,0 +1,96 @@
+{
+  "about": "A P-channel MOSFET connects a load to the plus side while its gate is low.",
+  "topic": "MOSFET",
+  "origin": {
+    "kind": "numeric",
+    "how": "Root of one equation with the square law and all signs reversed. Current and voltage of a P-channel MOSFET count as positive in normal use. Repeated with the level 1 MOSFET of ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.pmos"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 47
+        }
+      },
+      {
+        "id": "p1",
+        "type": "circuit.potentiometer",
+        "props": {
+          "position": 1
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "q1.source"],
+      ["b1.plus", "p1.a"],
+      ["p1.wiper", "q1.gate"],
+      ["q1.drain", "r1.a"],
+      ["r1.b", "p1.b"],
+      ["r1.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.35
+    },
+    {
+      "at": 20000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.1
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.1885545713, 0.1321429221]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [25000000],
+      "values": [0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "q1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.1360406053, 2.787952231, 8.999991]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [8.862064849, 6.21071734]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [25000000],
+      "values": [0],
+      "scale": 9
+    }
+  ]
+}

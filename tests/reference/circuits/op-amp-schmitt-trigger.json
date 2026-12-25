@@ -1,0 +1,89 @@
+{
+  "about": "With positive feedback the output jumps between the rails at two different input voltages.",
+  "topic": "op-amp with positive feedback",
+  "origin": {
+    "kind": "exact",
+    "how": "The plus input sits at a third of the output, 5 V or -5 V. The output changes when the input passes it: at 6.457, 16.457, 26.457, 36.457 ms."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "ac1",
+        "type": "circuit.acSupply",
+        "props": {
+          "rmsVoltage": 8,
+          "phase": 90
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.opAmpIdeal"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 20000
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["ac1.plus", "u1.inMinus"],
+      ["u1.out", "r2.a"],
+      ["r2.b", "r1.a"],
+      ["r2.b", "u1.inPlus"],
+      ["r1.b", "ac1.minus"],
+      ["r1.b", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [
+        0, 2000000, 4000000, 6000000, 6300000, 6900000, 8000000, 11000000, 14000000, 16200000,
+        17000000, 20000000, 23000000, 26000000, 27000000, 33000000, 36200000, 36900000, 38000000
+      ],
+      "values": [
+        -15, -15, -15, -15, -15, 15, 15, 15, 15, 15, -15, -15, -15, -15, 15, 15, 15, -15, -15
+      ]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [
+        0, 2000000, 4000000, 6000000, 6300000, 6900000, 8000000, 11000000, 14000000, 16200000,
+        17000000, 20000000, 23000000, 26000000, 27000000, 33000000, 36200000, 36900000, 38000000
+      ],
+      "values": [-5, -5, -5, -5, -5, 5, 5, 5, 5, 5, -5, -5, -5, -5, 5, 5, 5, -5, -5]
+    },
+    {
+      "quantity": "u1.inMinusPotential",
+      "kind": "changing",
+      "times": [
+        0, 2000000, 4000000, 6000000, 6300000, 6900000, 8000000, 11000000, 14000000, 16200000,
+        17000000, 20000000, 23000000, 26000000, 27000000, 33000000, 36200000, 36900000, 38000000
+      ],
+      "values": [
+        11.3137085, 9.152982445, 3.496128196, -3.496128196, -4.493215466, -6.359247489,
+        -9.152982445, -10.75997619, -3.496128196, 4.16485388, 6.650031004, 11.3137085, 6.650031004,
+        -3.496128196, -6.650031004, -6.650031004, 4.16485388, 6.359247489, 9.152982445
+      ],
+      "peak": 11.3137085
+    }
+  ]
+}

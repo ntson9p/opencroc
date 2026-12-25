@@ -1,4 +1,8 @@
 [
+  "circuit.badConnection",
+  "circuit.conflict",
+  "circuit.tooFast",
+  "circuit.unsolved",
   "engine.badInput",
   "engine.badSnapshot",
   "engine.badValue",

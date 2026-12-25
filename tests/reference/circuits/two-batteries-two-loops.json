@@ -1,0 +1,115 @@
+{
+  "about": "Two different batteries feed one resistor. The stronger one also charges the weaker one.",
+  "topic": "Kirchhoff's laws",
+  "origin": {
+    "kind": "exact",
+    "how": "One node equation: (9 - V)/11 + (6 - V)/5.2 = V/33. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9,
+          "internalResistance": 1
+        }
+      },
+      {
+        "id": "b2",
+        "type": "circuit.battery",
+        "props": {
+          "internalResistance": 0.5
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 4.7
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 33
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["b2.plus", "r2.a"],
+      ["r1.b", "r2.b"],
+      ["r1.b", "r3.a"],
+      ["b1.minus", "b2.minus"],
+      ["b1.minus", "r3.b"],
+      ["b1.minus", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "b1.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0.2463670159, 0.2463670159]
+    },
+    {
+      "quantity": "b2.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [-0.05576208178, -0.05576208178]
+    },
+    {
+      "quantity": "r3.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0.1906049341, 0.1906049341]
+    },
+    {
+      "quantity": "r3.aPotential",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [6.289962825, 6.289962825]
+    },
+    {
+      "quantity": "b2.voltage",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [6.027881041, 6.027881041]
+    },
+    {
+      "quantity": "b2.power",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [-0.3361271956, -0.3361271956]
+    },
+    {
+      "quantity": "b1.plusPotential",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [8.753632984, 8.753632984]
+    },
+    {
+      "quantity": "gnd1.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0, 0],
+      "scale": 0.3
+    }
+  ]
+}

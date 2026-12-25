@@ -1,0 +1,74 @@
+{
+  "about": "Two batteries in series with the ground between them give a positive and a negative potential.",
+  "topic": "ground",
+  "origin": {
+    "kind": "exact",
+    "how": "One loop: I = 15 / 250.02. Potentials are counted from the ground between the batteries. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "b2",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 150
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["b1.minus", "b2.plus"],
+      ["b1.minus", "gnd1.point"],
+      ["r1.b", "r2.a"],
+      ["r2.b", "b2.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "b1.plusPotential",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [8.999400048, 8.999400048]
+    },
+    {
+      "quantity": "b2.minusPotential",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [-5.999400048, -5.999400048]
+    },
+    {
+      "quantity": "r1.bPotential",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [2.99988001, 2.99988001]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [0, 5000000],
+      "values": [0.05999520038, 0.05999520038]
+    }
+  ]
+}

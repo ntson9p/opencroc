@@ -1,0 +1,91 @@
+{
+  "about": "A silicon sensor with a rising resistance, also above 100 degrees Celsius.",
+  "topic": "sensors",
+  "origin": {
+    "kind": "exact",
+    "how": "R = 1000 ohm x (1 + 7.874e-3 D + 1.874e-5 D^2 - 3.42e-8 (T - 373.15 K)^3.7) with D = T - 298.15 K, and the last term only above 373.15 K."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "th1",
+        "type": "circuit.ptcThermistor",
+        "props": {
+          "temperature": 233.15
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 2200
+        }
+      }
+    ],
+    "connections": [["s1.plus", "r1.a"], ["r1.b", "th1.a"], ["th1.b", "s1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "th1",
+      "prop": "temperature",
+      "value": 273.15
+    },
+    {
+      "at": 20000000,
+      "part": "th1",
+      "prop": "temperature",
+      "value": 298.15
+    },
+    {
+      "at": 30000000,
+      "part": "th1",
+      "prop": "temperature",
+      "value": 343.15
+    },
+    {
+      "at": 40000000,
+      "part": "th1",
+      "prop": "temperature",
+      "value": 373.15
+    },
+    {
+      "at": 50000000,
+      "part": "th1",
+      "prop": "temperature",
+      "value": 398.15
+    },
+    {
+      "at": 60000000,
+      "part": "th1",
+      "prop": "temperature",
+      "value": 423.15
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "th1.resistance",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000],
+      "values": [567.3665, 814.8625, 1000, 1392.2785, 1695.9625, 1969.713675, 2210.960421]
+    },
+    {
+      "quantity": "th1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000],
+      "values": [
+        1.025098139, 1.351404578, 1.562495117, 1.937871221, 2.176558613, 2.361923509, 2.506206356
+      ]
+    }
+  ]
+}

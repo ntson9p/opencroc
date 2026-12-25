@@ -1,0 +1,136 @@
+{
+  "about": "A push button and an NPN transistor switch an LED.",
+  "topic": "transistor switch",
+  "origin": {
+    "kind": "numeric",
+    "how": "Two node equations with the Ebers-Moll model, solved with Newton's method. With 10 kilohm the transistor is saturated; with 100 kilohm it limits the current to 100 x the base current. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "pm1",
+        "type": "circuit.pushToMake"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.npn"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 180
+        }
+      },
+      {
+        "id": "d1",
+        "type": "circuit.led"
+      }
+    ],
+    "connections": [
+      ["b1.plus", "pm1.a"],
+      ["b1.plus", "r2.a"],
+      ["pm1.b", "r1.a"],
+      ["r1.b", "q1.base"],
+      ["r2.b", "d1.anode"],
+      ["d1.cathode", "q1.collector"],
+      ["q1.emitter", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 20000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 30000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 100000
+    },
+    {
+      "at": 30000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": true
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [15000000, 35000000],
+      "values": [0.01613021557, 0.004307068884]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [5000000, 25000000],
+      "values": [0, 0],
+      "scale": 0.015
+    },
+    {
+      "quantity": "q1.baseCurrent",
+      "kind": "steady",
+      "times": [15000000, 35000000],
+      "values": [0.0004271970648, 4.307068883e-5]
+    },
+    {
+      "quantity": "q1.baseCurrent",
+      "kind": "steady",
+      "times": [5000000, 25000000],
+      "values": [0, 0],
+      "scale": 0.0004
+    },
+    {
+      "quantity": "q1.voltage",
+      "kind": "steady",
+      "times": [15000000, 35000000],
+      "values": [0.1075195071, 2.304113976]
+    },
+    {
+      "quantity": "q1.power",
+      "kind": "steady",
+      "times": [15000000, 35000000],
+      "values": [0.002045253916, 0.009953820758]
+    },
+    {
+      "quantity": "d1.brightness",
+      "kind": "steady",
+      "times": [15000000, 35000000],
+      "values": [0.8065107787, 0.2153534442]
+    },
+    {
+      "quantity": "d1.brightness",
+      "kind": "steady",
+      "times": [5000000, 25000000],
+      "values": [0, 0],
+      "scale": 1
+    }
+  ]
+}

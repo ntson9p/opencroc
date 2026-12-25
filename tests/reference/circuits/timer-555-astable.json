@@ -1,0 +1,110 @@
+{
+  "about": "A 555 timer makes a square wave with two resistors and a capacitor.",
+  "topic": "555 astable",
+  "origin": {
+    "kind": "exact",
+    "how": "The capacitor charges to 6 V through 57 kilohm and discharges to 3 V through 47 kilohm, towards the 9 mV that 10 ohm leaves against 10 kilohm. Each change comes 100 ns late. Repeated with ngspice and a switch with hysteresis. The 0.01 ohm of the battery changes less than 0.002%."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.timer555"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 47000
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 1e-6
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 990
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "u1.vcc"],
+      ["b1.plus", "r1.a"],
+      ["r1.b", "r2.a"],
+      ["r1.b", "u1.discharge"],
+      ["r2.b", "c1.a"],
+      ["r2.b", "u1.trigger"],
+      ["r2.b", "u1.threshold"],
+      ["u1.out", "r3.a"],
+      ["c1.b", "r3.b"],
+      ["c1.b", "u1.gnd"],
+      ["c1.b", "b1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "c1.voltage",
+      "kind": "changing",
+      "times": [
+        1000000, 10000000, 25000000, 45000000, 58000000, 67000000, 75000000, 85000000, 90000000,
+        100000000, 115000000, 130000000, 140000000, 155000000, 170000000, 190000000, 205000000,
+        218000000, 232000000, 250000000, 270000000
+      ],
+      "values": [
+        0.1565022634, 1.4481865, 3.195521131, 4.913239324, 5.746658995, 5.467154866, 4.613038698,
+        3.730819607, 3.355289258, 3.477142509, 4.755018367, 5.737219982, 5.371077452, 3.906244402,
+        3.263322353, 4.960976146, 5.895523358, 4.745183341, 3.525344341, 4.000057128, 5.479689155
+      ],
+      "peak": 6.000005263
+    },
+    {
+      "quantity": "u1.out",
+      "kind": "logic",
+      "times": [
+        1000000, 10000000, 25000000, 45000000, 58000000, 67000000, 75000000, 85000000, 90000000,
+        100000000, 115000000, 130000000, 140000000, 155000000, 170000000, 190000000, 205000000,
+        218000000, 232000000, 250000000, 270000000
+      ],
+      "values": [1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1]
+    },
+    {
+      "quantity": "r3.voltage",
+      "kind": "steady",
+      "times": [
+        1000000, 10000000, 25000000, 45000000, 58000000, 100000000, 115000000, 130000000, 170000000,
+        190000000, 205000000, 250000000, 270000000
+      ],
+      "values": [8.91, 8.91, 8.91, 8.91, 8.91, 8.91, 8.91, 8.91, 8.91, 8.91, 8.91, 8.91, 8.91]
+    },
+    {
+      "quantity": "r3.voltage",
+      "kind": "steady",
+      "times": [67000000, 75000000, 85000000, 90000000, 140000000, 155000000, 218000000, 232000000],
+      "values": [0, 0, 0, 0, 0, 0, 0, 0],
+      "scale": 9
+    }
+  ]
+}

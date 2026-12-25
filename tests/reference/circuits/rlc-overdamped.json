@@ -1,0 +1,76 @@
+{
+  "about": "A step into a coil and a capacitor with a lot of resistance: a slow rise.",
+  "topic": "RLC response",
+  "origin": {
+    "kind": "exact",
+    "how": "Strong damping. Roots of s^2 + (R/L) s + 1/(LC) = 0 with R = 1000.01 ohm. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 10
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "l1",
+        "type": "circuit.inductor",
+        "props": {
+          "inductance": 0.01
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 1e-6
+        }
+      }
+    ],
+    "connections": [["b1.plus", "r1.a"], ["r1.b", "l1.a"], ["l1.b", "c1.a"], ["c1.b", "b1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "c1.voltage",
+      "kind": "changing",
+      "times": [0, 10000, 30000, 100000, 300000, 600000, 1000000, 2000000, 3000000, 5000000],
+      "values": [
+        0, 0.03675936753, 0.2037793797, 0.8676559243, 2.538294509, 4.489113189, 6.320975549,
+        8.660290515, 9.512147438, 9.935308904
+      ],
+      "peak": 9.935308904
+    },
+    {
+      "quantity": "l1.current",
+      "kind": "changing",
+      "times": [0, 10000, 30000, 100000, 300000, 600000, 1000000, 2000000, 3000000, 5000000],
+      "values": [
+        0, 0.006310820523, 0.009377685093, 0.00922493948, 0.00753777634, 0.005567069387,
+        0.003716531495, 0.001353367601, 0.0004928261379, 6.535061051e-5
+      ],
+      "peak": 0.009635531531
+    },
+    {
+      "quantity": "l1.voltage",
+      "kind": "changing",
+      "times": [0, 10000, 30000, 100000, 300000, 600000, 1000000, 2000000, 3000000, 5000000],
+      "values": [
+        10, 3.652357002, 0.4184417501, -0.09268765369, -0.07614622719, -0.05623824736,
+        -0.03754420917, -0.01367164959, -0.004978504186, -0.0006601684914
+      ],
+      "peak": 10
+    }
+  ]
+}

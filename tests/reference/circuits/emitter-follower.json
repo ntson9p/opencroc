@@ -1,0 +1,81 @@
+{
+  "about": "An emitter follower drives a small load from a weak divider.",
+  "topic": "transistor amplifier",
+  "origin": {
+    "kind": "numeric",
+    "how": "Two node equations with the Ebers-Moll model, solved with Newton's method. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "p1",
+        "type": "circuit.potentiometer"
+      },
+      {
+        "id": "q1",
+        "type": "circuit.npn",
+        "props": {
+          "gain": 200
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 470
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["b1.plus", "p1.a"],
+      ["b1.plus", "q1.collector"],
+      ["p1.wiper", "q1.base"],
+      ["q1.emitter", "r1.a"],
+      ["r1.b", "p1.b"],
+      ["r1.b", "b1.minus"],
+      ["r1.b", "gnd1.point"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.2
+    },
+    {
+      "at": 20000000,
+      "part": "p1",
+      "prop": "position",
+      "value": 0.75
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "p1.wiperPotential",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [4.402203351, 7.092005202, 2.219544239]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [3.69388846, 6.369597634, 1.533960141]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "about": "A relay with two poles is attracted at 75% of its rated current and lets go at 10%.",
+  "topic": "relay",
+  "origin": {
+    "kind": "exact",
+    "how": "Coil current = V / 70.01 ohm after many time constants of 1.4 ms, compared with 53.57 mA and 7.14 mA. Loads: I = E / (R + 0.011 ohm)."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 3
+        }
+      },
+      {
+        "id": "re1",
+        "type": "circuit.relayDpdt"
+      },
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "b2",
+        "type": "circuit.cell"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 90
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 180
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 15
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "re1.coilA"],
+      ["re1.coilB", "s1.minus"],
+      ["b1.plus", "re1.common1"],
+      ["re1.a1", "r1.a"],
+      ["re1.b1", "r2.a"],
+      ["r1.b", "r2.b"],
+      ["r1.b", "b1.minus"],
+      ["b2.plus", "re1.common2"],
+      ["re1.a2", "r3.a"],
+      ["r3.b", "b2.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 60000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 4.5
+    },
+    {
+      "at": 120000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 3
+    },
+    {
+      "at": 180000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 1
+    },
+    {
+      "at": 240000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0.3
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "re1.attracted",
+      "kind": "logic",
+      "times": [50000000, 110000000, 170000000, 230000000, 290000000],
+      "values": [0, 1, 1, 1, 0]
+    },
+    {
+      "quantity": "re1.coilCurrent",
+      "kind": "steady",
+      "times": [50000000, 110000000, 170000000, 230000000, 290000000],
+      "values": [0.04285102128, 0.06427653192, 0.04285102128, 0.01428367376, 0.004285102128]
+    },
+    {
+      "quantity": "re1.coilVoltage",
+      "kind": "steady",
+      "times": [50000000, 110000000, 170000000, 230000000, 290000000],
+      "values": [2.99957149, 4.499357235, 2.99957149, 0.9998571633, 0.299957149]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [110000000, 170000000, 230000000],
+      "values": [0.09998777927, 0.09998777927, 0.09998777927]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [50000000, 290000000],
+      "values": [0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [50000000, 290000000],
+      "values": [0.04999694463, 0.04999694463]
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [110000000, 170000000, 230000000],
+      "values": [0, 0, 0],
+      "scale": 0.05
+    },
+    {
+      "quantity": "r3.current",
+      "kind": "steady",
+      "times": [110000000, 170000000, 230000000],
+      "values": [0.09992672041, 0.09992672041, 0.09992672041]
+    },
+    {
+      "quantity": "r3.current",
+      "kind": "steady",
+      "times": [50000000, 290000000],
+      "values": [0, 0],
+      "scale": 0.1
+    }
+  ]
+}

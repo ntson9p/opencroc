@@ -1,0 +1,100 @@
+{
+  "about": "At resonance, the voltage across the capacitor grows to five times that of the supply.",
+  "topic": "resonance",
+  "origin": {
+    "kind": "exact",
+    "how": "Two linear equations driven at 1/(2 pi sqrt(LC)): a steady wave plus a transient with a time constant of 2L/R = 10 ms. Steady current = 2 V / 20.011 ohm. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "ac1",
+        "type": "circuit.acSupply",
+        "props": {
+          "rmsVoltage": 2,
+          "frequency": 159.154943
+        }
+      },
+      {
+        "id": "am1",
+        "type": "circuit.ammeter"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 20
+        }
+      },
+      {
+        "id": "l1",
+        "type": "circuit.inductor"
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 1e-5
+        }
+      },
+      {
+        "id": "vm1",
+        "type": "circuit.voltmeter"
+      }
+    ],
+    "connections": [
+      ["ac1.plus", "am1.a"],
+      ["am1.b", "r1.a"],
+      ["r1.b", "l1.a"],
+      ["l1.b", "c1.a"],
+      ["l1.b", "vm1.a"],
+      ["c1.b", "vm1.b"],
+      ["c1.b", "ac1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "am1.current",
+      "kind": "changing",
+      "times": [
+        0, 1500000, 3000000, 4600000, 6000000, 8000000, 11000000, 14000000, 17500000, 22000000,
+        27000000, 33000000, 40000000, 48500000, 55000000
+      ],
+      "values": [
+        0, 0.01910531119, 0.003531245307, -0.05161809165, -0.01547404272, 0.07639471767,
+        -0.09414524229, 0.1057625856, -0.113455734, -0.00284477442, 0.125768066, 0.136161722,
+        0.1030761966, -0.1376690337, -0.1407487652
+      ],
+      "peak": 0.1413429186
+    },
+    {
+      "quantity": "c1.voltage",
+      "kind": "changing",
+      "times": [
+        0, 1500000, 3000000, 4600000, 6000000, 8000000, 11000000, 14000000, 17500000, 22000000,
+        27000000, 33000000, 40000000, 48500000, 55000000
+      ],
+      "values": [
+        0, 1.171483751, 3.816075209, -0.5084134146, -6.434642381, 2.02049621, -0.7734211631,
+        -0.872734622, -3.019778366, 12.59357381, 4.07131805, 0.3183382368, 9.31871995, 2.677554019,
+        -0.3328162603
+      ],
+      "peak": 14.13431027
+    },
+    {
+      "quantity": "am1.rmsCurrent",
+      "kind": "steady",
+      "times": [122000000, 126000000],
+      "values": [0.09994503023, 0.09994503023]
+    },
+    {
+      "quantity": "vm1.rmsVoltage",
+      "kind": "steady",
+      "times": [122000000, 126000000],
+      "values": [9.994503029, 9.994503029]
+    }
+  ]
+}

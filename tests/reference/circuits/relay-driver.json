@@ -1,0 +1,153 @@
+{
+  "about": "A transistor switches a relay. A diode protects it, and makes the relay let go more slowly.",
+  "topic": "relay with protection diode",
+  "origin": {
+    "kind": "numeric",
+    "how": "One coil equation: with the Ebers-Moll transistor while it is on, with the diode afterwards. The coil passes 75% of 71.4 mA after 2.037 ms and falls to 10% after 2.190 ms; the contacts move 5 ms later. The coil current is repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.npn"
+      },
+      {
+        "id": "re1",
+        "type": "circuit.relaySpdt"
+      },
+      {
+        "id": "d1",
+        "type": "circuit.diode"
+      },
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 200
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "sw1.a"],
+      ["s1.plus", "re1.coilA"],
+      ["s1.plus", "d1.cathode"],
+      ["sw1.b", "r1.a"],
+      ["r1.b", "q1.base"],
+      ["re1.coilB", "d1.anode"],
+      ["re1.coilB", "q1.collector"],
+      ["q1.emitter", "s1.minus"],
+      ["b1.plus", "re1.common"],
+      ["re1.a", "r2.a"],
+      ["re1.b", "r3.a"],
+      ["r2.b", "r3.b"],
+      ["r2.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 31000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "re1.coilCurrent",
+      "kind": "changing",
+      "times": [
+        0, 500000, 1200000, 1500000, 2000000, 2500000, 3500000, 5000000, 7000000, 12000000,
+        30000000, 31200000, 31600000, 32000000, 32700000, 33500000, 34500000, 36000000, 45000000
+      ],
+      "values": [
+        0, 0, 0.009276670177, 0.02092573296, 0.03559346005, 0.04589429977, 0.05822073964,
+        0.06608101816, 0.06924608513, 0.07024030917, 0.07027061234, 0.05969381311, 0.04252809428,
+        0.02958617027, 0.01415125329, 0.003841049452, 0, 0, 0
+      ],
+      "peak": 0.07027061239
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "changing",
+      "times": [
+        0, 500000, 1200000, 1500000, 2000000, 2500000, 3500000, 5000000, 7000000, 12000000,
+        30000000, 31200000, 31600000, 32000000, 32700000, 33500000, 34500000, 36000000, 45000000
+      ],
+      "values": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.05969381311, 0.04252809428, 0.02958617027, 0.01415125329,
+        0.003841049452, 0, 0, 0
+      ],
+      "peak": 0.07027061239
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [8800000, 30000000, 37500000],
+      "values": [0.08999010109, 0.08999010109, 0.08999010109]
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [500000, 7500000, 39500000, 45000000],
+      "values": [0, 0, 0, 0],
+      "scale": 0.09
+    },
+    {
+      "quantity": "r3.current",
+      "kind": "steady",
+      "times": [500000, 7500000, 39500000, 45000000],
+      "values": [0.04499752514, 0.04499752514, 0.04499752514, 0.04499752514]
+    },
+    {
+      "quantity": "r3.current",
+      "kind": "steady",
+      "times": [8800000, 30000000, 37500000],
+      "values": [0, 0, 0],
+      "scale": 0.045
+    },
+    {
+      "quantity": "re1.attracted",
+      "kind": "logic",
+      "times": [500000, 12000000, 30000000, 45000000],
+      "values": [0, 1, 1, 0]
+    }
+  ]
+}

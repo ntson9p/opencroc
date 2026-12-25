@@ -1,0 +1,83 @@
+{
+  "about": "An oscilloscope shows two signals. A probe through 1 megohm reads only half.",
+  "topic": "meters",
+  "origin": {
+    "kind": "exact",
+    "how": "Each channel is a resistor of 1 megohm to the ground point, so the first one divides its signal by two. A phase of -90 degrees turns the sine into minus a cosine."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "amplitude": 3,
+          "frequency": 250
+        }
+      },
+      {
+        "id": "ac1",
+        "type": "circuit.acSupply",
+        "props": {
+          "rmsVoltage": 2,
+          "frequency": 250,
+          "phase": -90
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000000.0
+        }
+      },
+      {
+        "id": "os1",
+        "type": "circuit.oscilloscope"
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["g1.plus", "r1.a"],
+      ["r1.b", "os1.channel1"],
+      ["ac1.plus", "os1.channel2"],
+      ["g1.minus", "ac1.minus"],
+      ["g1.minus", "os1.gnd"],
+      ["g1.minus", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "os1.channel1",
+      "kind": "changing",
+      "times": [
+        0, 300000, 700000, 1000000, 1400000, 2000000, 2500000, 3000000, 3600000, 4000000, 5100000,
+        6200000, 7300000, 8000000
+      ],
+      "values": [
+        0, 0.6809857462, 1.33650978, 1.499999993, 1.213525485, 0, -1.060660166, -1.499999993,
+        -0.881677874, 0, 1.481532503, -0.4635254892, -1.33650978, 0
+      ],
+      "peak": 1.499999993
+    },
+    {
+      "quantity": "os1.channel2",
+      "kind": "changing",
+      "times": [
+        0, 300000, 700000, 1000000, 1400000, 2000000, 2500000, 3000000, 3600000, 4000000, 5100000,
+        6200000, 7300000, 8000000
+      ],
+      "values": [
+        -2.828427125, -2.520147021, -1.284079044, 0, 1.662507751, 2.828427125, 2, 0, -2.288245611,
+        -2.828427125, 0.4424634842, 2.689994048, -1.284079044, -2.828427125
+      ],
+      "peak": 2.828427125
+    }
+  ]
+}

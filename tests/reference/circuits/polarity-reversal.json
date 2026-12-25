@@ -1,0 +1,94 @@
+{
+  "about": "A double-pole two-way switch reverses the current through a resistor.",
+  "topic": "switches",
+  "origin": {
+    "kind": "exact",
+    "how": "I = 9 / (0.01 + 2 x 0.001 + 90) in either direction."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switchDpdt"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 90
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "sw1.a1"],
+      ["b1.plus", "sw1.b2"],
+      ["b1.minus", "sw1.a2"],
+      ["b1.minus", "sw1.b1"],
+      ["sw1.common1", "r1.a"],
+      ["sw1.common2", "r1.b"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "sw1",
+      "prop": "position",
+      "value": "b"
+    },
+    {
+      "at": 20000000,
+      "part": "sw1",
+      "prop": "position",
+      "value": "a"
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.09998666844, -0.09998666844, 0.09998666844]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [8.99880016, -8.99880016, 8.99880016]
+    },
+    {
+      "quantity": "b1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.09998666844, 0.09998666844, 0.09998666844]
+    },
+    {
+      "quantity": "sw1.common1Current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [-0.09998666844, 0.09998666844, -0.09998666844]
+    },
+    {
+      "quantity": "sw1.b2Current",
+      "kind": "steady",
+      "times": [15000000],
+      "values": [0.09998666844]
+    },
+    {
+      "quantity": "sw1.b2Current",
+      "kind": "steady",
+      "times": [5000000, 25000000],
+      "values": [0, 0],
+      "scale": 0.1
+    }
+  ]
+}

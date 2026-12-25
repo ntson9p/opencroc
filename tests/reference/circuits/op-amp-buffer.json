@@ -1,0 +1,98 @@
+{
+  "about": "A follower lets a weak divider feed a heavy load. Without it, the voltage collapses.",
+  "topic": "op-amp follower",
+  "origin": {
+    "kind": "exact",
+    "how": "Voltage dividers: 3 V behind the follower, but 20 kilohm against 10 kilohm || 470 ohm without it."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 20000
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.opAmpIdeal",
+        "props": {
+          "negativeRail": 0
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 470
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switchSpdt"
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["r1.b", "r2.a"],
+      ["r1.b", "u1.inPlus"],
+      ["r1.b", "sw1.b"],
+      ["u1.out", "u1.inMinus"],
+      ["u1.out", "sw1.a"],
+      ["sw1.common", "r3.a"],
+      ["b1.minus", "r2.b"],
+      ["b1.minus", "r3.b"],
+      ["b1.minus", "gnd1.point"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "sw1",
+      "prop": "position",
+      "value": "b"
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "r3.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [2.999989617, 0.1975711041]
+    },
+    {
+      "quantity": "r2.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [2.999999, 0.1975715245]
+    },
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [2.999996, 0.1975713269]
+    }
+  ]
+}

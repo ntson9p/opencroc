@@ -1,0 +1,70 @@
+{
+  "about": "A supply pushes current backwards through a cell, so the cell takes power.",
+  "topic": "Kirchhoff's laws",
+  "origin": {
+    "kind": "exact",
+    "how": "I = (5 - 1.2) / 22.31. The current of a supply counts as positive when it leaves the plus point, so here it is negative for the cell."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 22
+        }
+      },
+      {
+        "id": "b1",
+        "type": "circuit.cell",
+        "props": {
+          "voltage": 1.2,
+          "internalResistance": 0.3
+        }
+      }
+    ],
+    "connections": [["s1.plus", "r1.a"], ["r1.b", "b1.plus"], ["b1.minus", "s1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "b1.current",
+      "kind": "steady",
+      "times": [1000000, 5000000],
+      "values": [-0.1703272075, -0.1703272075]
+    },
+    {
+      "quantity": "b1.voltage",
+      "kind": "steady",
+      "times": [1000000, 5000000],
+      "values": [1.251098162, 1.251098162]
+    },
+    {
+      "quantity": "b1.power",
+      "kind": "steady",
+      "times": [1000000, 5000000],
+      "values": [-0.2130960563, -0.2130960563]
+    },
+    {
+      "quantity": "s1.current",
+      "kind": "steady",
+      "times": [1000000, 5000000],
+      "values": [0.1703272075, 0.1703272075]
+    },
+    {
+      "quantity": "s1.power",
+      "kind": "steady",
+      "times": [1000000, 5000000],
+      "values": [0.8513459241, 0.8513459241]
+    }
+  ]
+}

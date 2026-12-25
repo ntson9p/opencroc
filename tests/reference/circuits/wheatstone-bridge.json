@@ -1,0 +1,123 @@
+{
+  "about": "A galvanometer between two dividers, balanced and out of balance.",
+  "topic": "Wheatstone bridge",
+  "origin": {
+    "kind": "exact",
+    "how": "Three node equations. The bridge is balanced when 1000/2200 = 1500/3300. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 4.5
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 2200
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1500
+        }
+      },
+      {
+        "id": "vr1",
+        "type": "circuit.variableResistor",
+        "props": {
+          "maxResistance": 10000,
+          "position": 0.33
+        }
+      },
+      {
+        "id": "g1",
+        "type": "circuit.galvanometer",
+        "props": {
+          "internalResistance": 150,
+          "fullScale": 0.0005
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["b1.plus", "r3.a"],
+      ["r1.b", "r2.a"],
+      ["r1.b", "g1.a"],
+      ["r3.b", "vr1.a"],
+      ["r3.b", "g1.b"],
+      ["r2.b", "vr1.b"],
+      ["r2.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.35
+    },
+    {
+      "at": 20000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.3
+    },
+    {
+      "at": 30000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.1
+    },
+    {
+      "at": 40000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.9
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "g1.current",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000, 45000000],
+      "values": [-2.980117175e-5, 5.102013523e-5, 0.0008999930701, -0.0003595443221]
+    },
+    {
+      "quantity": "g1.current",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [0],
+      "scale": 0.0005
+    },
+    {
+      "quantity": "g1.deflection",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000, 45000000],
+      "values": [-0.0596023435, 0.1020402705, 1, -0.7190886442]
+    },
+    {
+      "quantity": "g1.deflection",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [0],
+      "scale": 1
+    }
+  ]
+}

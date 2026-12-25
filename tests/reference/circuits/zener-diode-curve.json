@@ -1,0 +1,106 @@
+{
+  "about": "A Zener diode in reverse and forwards, at seven currents.",
+  "topic": "current-voltage curve",
+  "origin": {
+    "kind": "numeric",
+    "how": "Root of (E - V)/220.01 = I_S (exp(V/V_T) - 1) - 5 mA exp((-V - 5.6 V)/V_T). Repeated with ngspice: first with the same formula, then with its own diode model with breakdown."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "waveform": "square",
+          "amplitude": 0,
+          "offset": -12
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 220
+        }
+      },
+      {
+        "id": "d1",
+        "type": "circuit.zenerDiode",
+        "props": {
+          "zenerVoltage": 5.6
+        }
+      }
+    ],
+    "connections": [["g1.plus", "r1.a"], ["r1.b", "d1.anode"], ["d1.cathode", "g1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "g1",
+      "prop": "offset",
+      "value": -8
+    },
+    {
+      "at": 20000000,
+      "part": "g1",
+      "prop": "offset",
+      "value": -6
+    },
+    {
+      "at": 30000000,
+      "part": "g1",
+      "prop": "offset",
+      "value": -5.6
+    },
+    {
+      "at": 40000000,
+      "part": "g1",
+      "prop": "offset",
+      "value": 0.7
+    },
+    {
+      "at": 50000000,
+      "part": "g1",
+      "prop": "offset",
+      "value": 2
+    },
+    {
+      "at": 60000000,
+      "part": "g1",
+      "prop": "offset",
+      "value": 9
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "d1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000],
+      "values": [
+        -5.645362662, -5.619961541, -5.575378828, -5.529087177, 0.6156478187, 0.6866556133,
+        0.7342353184
+      ]
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000],
+      "values": [
+        -0.02888340229, -0.01081786491, -0.001930008509, -0.0003223163628, 0.0003834015784,
+        0.005969475873, 0.03756994992
+      ]
+    },
+    {
+      "quantity": "d1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000, 65000000],
+      "values": [
+        0.1630572808, 0.06079598475, 0.01076052858, 0.001782115269, 0.0002360403454, 0.004098974116,
+        0.02758518414
+      ]
+    }
+  ]
+}

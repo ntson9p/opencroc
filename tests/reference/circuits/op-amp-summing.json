@@ -1,0 +1,105 @@
+{
+  "about": "A summing amplifier adds three voltages with different weights.",
+  "topic": "op-amp inverting amplifier",
+  "origin": {
+    "kind": "exact",
+    "how": "Output = -(20/10 V1 + 20/20 V2 + 20/40 V3) = -3.25 V, then 1.75 V, with a gain of 1e6."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "u1",
+        "type": "circuit.opAmpIdeal"
+      },
+      {
+        "id": "r4",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 20000
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "v1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 1
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "v2",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 2
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 20000
+        }
+      },
+      {
+        "id": "v3",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": -1.5
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 40000
+        }
+      }
+    ],
+    "connections": [
+      ["v1.out", "r1.a"],
+      ["r1.b", "u1.inMinus"],
+      ["v2.out", "r2.a"],
+      ["r2.b", "u1.inMinus"],
+      ["v3.out", "r3.a"],
+      ["r3.b", "u1.inMinus"],
+      ["u1.inMinus", "r4.a"],
+      ["r4.b", "u1.out"],
+      ["u1.inPlus", "gnd1.point"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "v2",
+      "prop": "voltage",
+      "value": -3
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [-3.249982563, 1.749992438]
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [9.999995e-5, -0.000149999925]
+    }
+  ]
+}

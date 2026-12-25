@@ -1,0 +1,129 @@
+{
+  "about": "A difference amplifier enlarges the difference of a bridge and ignores what both sides share.",
+  "topic": "op-amp difference amplifier",
+  "origin": {
+    "kind": "exact",
+    "how": "Six linear equations: the bridge, the four resistors around the op-amp and its gain of 1e6. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "th1",
+        "type": "circuit.ptcThermistor"
+      },
+      {
+        "id": "r4",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "r5",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "r6",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 100000
+        }
+      },
+      {
+        "id": "r7",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 100000
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.opAmpIdeal"
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["b1.plus", "r3.a"],
+      ["r1.b", "r2.a"],
+      ["r1.b", "r4.a"],
+      ["r3.b", "th1.a"],
+      ["r3.b", "r5.a"],
+      ["r2.b", "th1.b"],
+      ["r2.b", "b1.minus"],
+      ["r2.b", "r7.b"],
+      ["r2.b", "gnd1.point"],
+      ["r4.b", "u1.inMinus"],
+      ["r4.b", "r6.a"],
+      ["r6.b", "u1.out"],
+      ["r5.b", "u1.inPlus"],
+      ["r5.b", "r7.a"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "th1",
+      "prop": "temperature",
+      "value": 308.15
+    },
+    {
+      "at": 20000000,
+      "part": "th1",
+      "prop": "temperature",
+      "value": 288.15
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [15000000, 25000000],
+      "values": [0.9181530734, -0.9474916282]
+    },
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [0],
+      "scale": 1
+    }
+  ]
+}

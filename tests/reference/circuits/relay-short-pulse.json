@@ -1,0 +1,114 @@
+{
+  "about": "A short pulse attracts the relay but ends before its contacts have moved. A long pulse moves them.",
+  "topic": "relay",
+  "origin": {
+    "kind": "exact",
+    "how": "The coil passes 75% after 1.981 ms and lets go 5.516 ms after the start, within the delay of 5 ms. The long pulse moves the contacts at 36.981 ms and 58.289 ms."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "re1",
+        "type": "circuit.relaySpdt"
+      },
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 60
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 120
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "re1.coilA"],
+      ["re1.coilB", "s1.minus"],
+      ["b1.plus", "re1.common"],
+      ["re1.a", "r1.a"],
+      ["re1.b", "r2.a"],
+      ["r1.b", "r2.b"],
+      ["r1.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 2500000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0
+    },
+    {
+      "at": 30000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 5
+    },
+    {
+      "at": 50000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [37500000, 45000000, 57800000],
+      "values": [0.09998167003, 0.09998167003, 0.09998167003]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [
+        1000000, 7200000, 8000000, 10000000, 12000000, 29000000, 36500000, 58800000, 65000000
+      ],
+      "values": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [
+        1000000, 7200000, 8000000, 10000000, 12000000, 29000000, 36500000, 58800000, 65000000
+      ],
+      "values": [
+        0.04999541709, 0.04999541709, 0.04999541709, 0.04999541709, 0.04999541709, 0.04999541709,
+        0.04999541709, 0.04999541709, 0.04999541709
+      ]
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [37500000, 45000000, 57800000],
+      "values": [0, 0, 0],
+      "scale": 0.05
+    },
+    {
+      "quantity": "re1.attracted",
+      "kind": "logic",
+      "times": [1000000, 29000000, 45000000, 65000000],
+      "values": [0, 0, 1, 0]
+    }
+  ]
+}

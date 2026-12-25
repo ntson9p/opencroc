@@ -1,0 +1,112 @@
+{
+  "about": "A light sensor and a transistor switch on an LED when it gets dark.",
+  "topic": "transistor switch",
+  "origin": {
+    "kind": "numeric",
+    "how": "Two node equations with the sensor formula, the Ebers-Moll model and the LED, solved with Newton's method. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 22000
+        }
+      },
+      {
+        "id": "ldr1",
+        "type": "circuit.ldr",
+        "props": {
+          "illuminance": 500
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.npn",
+        "props": {
+          "gain": 250
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 220
+        }
+      },
+      {
+        "id": "d1",
+        "type": "circuit.led",
+        "props": {
+          "colour": "white",
+          "forwardVoltage": 3.0
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["b1.plus", "r2.a"],
+      ["r1.b", "ldr1.a"],
+      ["r1.b", "q1.base"],
+      ["r2.b", "d1.anode"],
+      ["d1.cathode", "q1.collector"],
+      ["ldr1.b", "q1.emitter"],
+      ["ldr1.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "ldr1",
+      "prop": "illuminance",
+      "value": 50
+    },
+    {
+      "at": 20000000,
+      "part": "ldr1",
+      "prop": "illuminance",
+      "value": 10
+    },
+    {
+      "at": 30000000,
+      "part": "ldr1",
+      "prop": "illuminance",
+      "value": 1
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "q1.basePotential",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [0.1712355918, 0.7012472373, 0.7222433009, 0.7225504928]
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000],
+      "values": [0.005950422771, 0.01317284579, 0.01321863213]
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [0],
+      "scale": 0.01
+    },
+    {
+      "quantity": "ldr1.resistance",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000],
+      "values": [646.3090211, 3230.841026, 9900.990099, 47726.72103]
+    }
+  ]
+}

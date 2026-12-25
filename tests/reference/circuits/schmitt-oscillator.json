@@ -1,0 +1,70 @@
+{
+  "about": "A Schmitt inverter, a resistor and a capacitor make a square wave.",
+  "topic": "Schmitt inverter",
+  "origin": {
+    "kind": "exact",
+    "how": "Exponentials with 100.05 kilohm x 1 uF towards 5 V or 0 V. The output changes at 3 V and 2 V, so each half takes RC ln 1.5 = 40.57 ms after the first 91.68 ms. Repeated with ngspice and a switch with hysteresis."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "sm1",
+        "type": "circuit.schmittInverter"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 100000
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 1e-6
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["sm1.out", "r1.a"],
+      ["r1.b", "c1.a"],
+      ["r1.b", "sm1.in1"],
+      ["c1.b", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "c1.voltage",
+      "kind": "changing",
+      "times": [
+        0, 20000000, 50000000, 85000000, 100000000, 120000000, 135000000, 150000000, 170000000,
+        180000000, 200000000, 220000000, 250000000, 270000000, 300000000, 310000000, 325000000,
+        350000000
+      ],
+      "values": [
+        0, 0.9059370534, 1.966588822, 2.862017345, 2.760475012, 2.260311692, 2.081578782,
+        2.487903273, 2.943063574, 2.79192909, 2.286066687, 2.192209725, 2.919625927, 2.555154722,
+        2.160216515, 2.430329228, 2.788098066, 2.584269289
+      ],
+      "peak": 3
+    },
+    {
+      "quantity": "sm1.out",
+      "kind": "logic",
+      "times": [
+        0, 20000000, 50000000, 85000000, 100000000, 120000000, 135000000, 150000000, 170000000,
+        180000000, 200000000, 220000000, 250000000, 270000000, 300000000, 310000000, 325000000,
+        350000000
+      ],
+      "values": [1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0]
+    }
+  ]
+}

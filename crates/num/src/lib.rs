@@ -7,6 +7,7 @@
 mod functions;
 mod rng;
 pub mod selftest;
+pub mod sparse;
 
 pub use functions::*;
 pub use rng::Rng;

@@ -1,0 +1,57 @@
+{
+  "about": "A triangular voltage drives a current through a coil and a resistor.",
+  "topic": "RL response",
+  "origin": {
+    "kind": "exact",
+    "how": "On each straight piece of the triangle, the current is a straight line plus an exponential. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "waveform": "triangle",
+          "amplitude": 6,
+          "frequency": 200
+        }
+      },
+      {
+        "id": "l1",
+        "type": "circuit.inductor",
+        "props": {
+          "inductance": 0.05,
+          "resistance": 10
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 40
+        }
+      }
+    ],
+    "connections": [["g1.plus", "l1.a"], ["l1.b", "r1.a"], ["r1.b", "g1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "r1.current",
+      "kind": "changing",
+      "times": [
+        0, 500000, 1000000, 1500000, 2000000, 3000000, 3600000, 4200000, 5000000, 5800000, 6700000,
+        7500000, 9000000, 10400000, 11600000, 13000000, 14900000, 16300000, 18000000, 20000000
+      ],
+      "values": [
+        0, 0.01022662987, 0.03531443659, 0.06388543941, 0.06628929799, 0.01940640677,
+        -0.02529208779, -0.05898310662, -0.04485271216, 0.0037840663, 0.05971519783, 0.04518160932,
+        -0.05380708365, -0.02351507308, 0.0573622641, 0.01715963882, -0.04941041129, 0.04241975047,
+        0.0171595377, -0.04515667122
+      ],
+      "peak": 0.06829327181
+    }
+  ]
+}

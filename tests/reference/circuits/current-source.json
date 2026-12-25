@@ -1,0 +1,74 @@
+{
+  "about": "A 10 mA source into a growing resistance, until it reaches its highest voltage.",
+  "topic": "current source",
+  "origin": {
+    "kind": "exact",
+    "how": "V = I R up to 30 V. Above that, 0.01 - (V - 30)/0.01 = V/R."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "i1",
+        "type": "circuit.currentSource"
+      },
+      {
+        "id": "vr1",
+        "type": "circuit.variableResistor",
+        "props": {
+          "maxResistance": 10000,
+          "position": 0.01
+        }
+      }
+    ],
+    "connections": [["i1.plus", "vr1.a"], ["vr1.b", "i1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.1
+    },
+    {
+      "at": 20000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.25
+    },
+    {
+      "at": 30000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.4
+    },
+    {
+      "at": 40000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 1
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "i1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [1, 10, 25, 30.000025, 30.00007]
+    },
+    {
+      "quantity": "i1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [0.01, 0.01, 0.01, 0.00750000625, 0.003000007]
+    },
+    {
+      "quantity": "i1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [0.01, 0.1, 0.25, 0.225000375, 0.09000042]
+    }
+  ]
+}

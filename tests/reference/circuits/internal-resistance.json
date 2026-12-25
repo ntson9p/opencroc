@@ -1,0 +1,95 @@
+{
+  "about": "The voltage of a weak cell falls as a variable resistor draws more current.",
+  "topic": "internal resistance",
+  "origin": {
+    "kind": "exact",
+    "how": "I = E / (r + R) and V = E - r I, with R = position x 20 ohm but at least 0.001 ohm. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.cell",
+        "props": {
+          "internalResistance": 0.8
+        }
+      },
+      {
+        "id": "vr1",
+        "type": "circuit.variableResistor",
+        "props": {
+          "maxResistance": 20,
+          "position": 1
+        }
+      }
+    ],
+    "connections": [["b1.plus", "vr1.a"], ["vr1.b", "b1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.5
+    },
+    {
+      "at": 20000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.2
+    },
+    {
+      "at": 30000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.1
+    },
+    {
+      "at": 40000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0.04
+    },
+    {
+      "at": 50000000,
+      "part": "vr1",
+      "prop": "position",
+      "value": 0
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "b1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [0.07211538462, 0.1388888889, 0.3125, 0.5357142857, 0.9375, 1.872659176]
+    },
+    {
+      "quantity": "b1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [1.442307692, 1.388888889, 1.25, 1.071428571, 0.75, 0.001872659176]
+    },
+    {
+      "quantity": "b1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [0.104012574, 0.1929012346, 0.390625, 0.5739795918, 0.703125, 0.00350685239]
+    },
+    {
+      "quantity": "vr1.resistance",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [20, 10, 4, 2, 0.8, 0.001]
+    },
+    {
+      "quantity": "vr1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [0.07211538462, 0.1388888889, 0.3125, 0.5357142857, 0.9375, 1.872659176]
+    }
+  ]
+}

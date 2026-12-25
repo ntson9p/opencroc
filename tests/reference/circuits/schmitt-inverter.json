@@ -1,0 +1,64 @@
+{
+  "about": "Two Schmitt inverters with different thresholds follow a slow triangle.",
+  "topic": "Schmitt inverter",
+  "origin": {
+    "kind": "logic",
+    "how": "The output falls when the input passes 3 V (3.5 V) and rises when it falls below 2 V (1 V), with a supply of 5 V. The triangle changes by 160 V/s."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "waveform": "triangle",
+          "amplitude": 4,
+          "offset": 0.8,
+          "frequency": 10
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "sm1",
+        "type": "circuit.schmittInverter"
+      },
+      {
+        "id": "sm2",
+        "type": "circuit.schmittInverter",
+        "props": {
+          "upperThreshold": 0.7,
+          "lowerThreshold": 0.2
+        }
+      }
+    ],
+    "connections": [["g1.plus", "sm1.in1"], ["g1.plus", "sm2.in1"], ["g1.minus", "gnd1.point"]]
+  },
+  "checks": [
+    {
+      "quantity": "sm1.out",
+      "kind": "logic",
+      "times": [
+        1000000, 10000000, 13000000, 16000000, 18000000, 25000000, 32000000, 34000000, 40000000,
+        44000000, 47000000, 52000000, 60000000, 75000000, 95000000, 110000000, 113000000, 116000000,
+        118000000, 130000000, 136000000, 147000000, 151000000, 180000000
+      ],
+      "values": [1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1]
+    },
+    {
+      "quantity": "sm2.out",
+      "kind": "logic",
+      "times": [
+        1000000, 10000000, 13000000, 16000000, 18000000, 25000000, 32000000, 34000000, 40000000,
+        44000000, 47000000, 52000000, 60000000, 75000000, 95000000, 110000000, 113000000, 116000000,
+        118000000, 130000000, 136000000, 147000000, 151000000, 180000000
+      ],
+      "values": [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1]
+    }
+  ]
+}

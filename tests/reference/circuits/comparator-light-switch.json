@@ -1,0 +1,141 @@
+{
+  "about": "A light sensor and a comparator switch on an LED in the dark.",
+  "topic": "comparator with LDR",
+  "origin": {
+    "kind": "exact",
+    "how": "Two dividers. The LED current is the root of 5 V = 2 V_T ln(1 + I/I_S) + (150 + 50) I. The LED current is repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 4700
+        }
+      },
+      {
+        "id": "ldr1",
+        "type": "circuit.ldr",
+        "props": {
+          "illuminance": 300
+        }
+      },
+      {
+        "id": "p1",
+        "type": "circuit.potentiometer",
+        "props": {
+          "position": 0.6
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.comparator"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 150
+        }
+      },
+      {
+        "id": "d1",
+        "type": "circuit.led"
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["b1.plus", "p1.a"],
+      ["r1.b", "ldr1.a"],
+      ["r1.b", "u1.inPlus"],
+      ["p1.wiper", "u1.inMinus"],
+      ["u1.out", "r2.a"],
+      ["r2.b", "d1.anode"],
+      ["ldr1.b", "p1.b"],
+      ["ldr1.b", "d1.cathode"],
+      ["ldr1.b", "b1.minus"],
+      ["ldr1.b", "gnd1.point"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "ldr1",
+      "prop": "illuminance",
+      "value": 20
+    },
+    {
+      "at": 20000000,
+      "part": "ldr1",
+      "prop": "illuminance",
+      "value": 40
+    },
+    {
+      "at": 30000000,
+      "part": "ldr1",
+      "prop": "illuminance",
+      "value": 100
+    },
+    {
+      "at": 40000000,
+      "part": "ldr1",
+      "prop": "illuminance",
+      "value": 1
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "u1.out",
+      "kind": "logic",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [0, 1, 1, 0, 1]
+    },
+    {
+      "quantity": "u1.inputDifference",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [-1.178609457, 0.827705236, 0.2271338589, -0.5120274814, 2.551752259]
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [15000000, 25000000, 45000000],
+      "values": [0.01507315047, 0.01507315047, 0.01507315047]
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [5000000, 35000000],
+      "values": [0, 0],
+      "scale": 0.015
+    },
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [15000000, 25000000, 45000000],
+      "values": [4.246342477, 4.246342477, 4.246342477]
+    },
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [5000000, 35000000],
+      "values": [0, 0],
+      "scale": 5
+    }
+  ]
+}

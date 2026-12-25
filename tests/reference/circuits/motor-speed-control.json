@@ -1,0 +1,102 @@
+{
+  "about": "Pulses on the gate of a MOSFET set the speed of a motor. A diode carries the current between the pulses.",
+  "topic": "MOSFET",
+  "origin": {
+    "kind": "numeric",
+    "how": "Current and speed of the motor, solved piece by piece with the DOP853 method (relative error 1e-10): through the MOSFET for 0.6 ms, through the diode for 0.4 ms. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "m1",
+        "type": "circuit.motor",
+        "props": {
+          "inductance": 0.005
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.nmos",
+        "props": {
+          "maxPower": 5,
+          "maxCurrent": 3
+        }
+      },
+      {
+        "id": "d1",
+        "type": "circuit.schottkyDiode",
+        "props": {
+          "maxCurrent": 3
+        }
+      },
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "waveform": "pulse",
+          "amplitude": 10,
+          "frequency": 1000,
+          "duty": 0.6
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 100000
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "m1.plus"],
+      ["b1.plus", "d1.cathode"],
+      ["m1.minus", "d1.anode"],
+      ["m1.minus", "q1.drain"],
+      ["g1.plus", "q1.gate"],
+      ["g1.plus", "r1.a"],
+      ["q1.source", "r1.b"],
+      ["q1.source", "g1.minus"],
+      ["q1.source", "b1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "m1.current",
+      "kind": "changing",
+      "times": [
+        0, 300000, 550000, 800000, 1300000, 2500000, 3800000, 5300000, 8700000, 12200000, 15900000,
+        20400000, 25500000, 30800000, 36100000, 40300000, 45500000, 49800000
+      ],
+      "values": [
+        0, 0.4580134908, 0.7369746363, 0.6262868437, 0.8106485541, 1.056843938, 0.9074747272,
+        0.9601608548, 0.9860096788, 0.8329864498, 0.7211677775, 0.9053386865, 0.9259242078,
+        0.7105170696, 0.5777978841, 0.7055975316, 0.7977603863, 0.5928716363
+      ],
+      "peak": 1.134980532
+    },
+    {
+      "quantity": "m1.speed",
+      "kind": "changing",
+      "times": [
+        0, 300000, 550000, 800000, 1300000, 2500000, 3800000, 5300000, 8700000, 12200000, 15900000,
+        20400000, 25500000, 30800000, 36100000, 40300000, 45500000, 49800000
+      ],
+      "values": [
+        0, 0.3628805296, 1.117920937, 2.010325258, 3.563594222, 8.816229341, 15.00372176,
+        21.75711437, 37.60751164, 52.90826475, 68.98226298, 87.32323433, 107.4185826, 127.3738704,
+        145.9442289, 160.1033379, 176.9912591, 190.4192948
+      ],
+      "peak": 190.8943384
+    }
+  ]
+}

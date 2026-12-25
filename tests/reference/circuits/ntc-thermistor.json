@@ -1,0 +1,83 @@
+{
+  "about": "A thermistor with a falling resistance, from ice to boiling water.",
+  "topic": "sensors",
+  "origin": {
+    "kind": "exact",
+    "how": "R = 10 kilohm x exp(3950 K x (1/T - 1/298.15 K)), in series with 10 kilohm."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "th1",
+        "type": "circuit.ntcThermistor",
+        "props": {
+          "temperature": 273.15
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      }
+    ],
+    "connections": [["b1.plus", "r1.a"], ["r1.b", "th1.a"], ["th1.b", "b1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "th1",
+      "prop": "temperature",
+      "value": 298.15
+    },
+    {
+      "at": 20000000,
+      "part": "th1",
+      "prop": "temperature",
+      "value": 323.15
+    },
+    {
+      "at": 30000000,
+      "part": "th1",
+      "prop": "temperature",
+      "value": 348.15
+    },
+    {
+      "at": 40000000,
+      "part": "th1",
+      "prop": "temperature",
+      "value": 373.15
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "th1.resistance",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [33620.60372, 10000, 3588.182582, 1491.682246, 697.519773]
+    },
+    {
+      "quantity": "th1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [3.853751799, 2.49999875, 1.320331074, 0.6490263637, 0.3260190847]
+    },
+    {
+      "quantity": "th1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [0.0004417351649, 0.000624999375, 0.0004858376367, 0.0002823893774, 0.0001523805456]
+    }
+  ]
+}

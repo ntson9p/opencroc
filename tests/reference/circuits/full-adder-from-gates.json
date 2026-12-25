@@ -1,0 +1,117 @@
+{
+  "about": "Five gates add three bits.",
+  "topic": "logic gates",
+  "origin": {
+    "kind": "logic",
+    "how": "Complete table: sum + 2 x carry = the number of high inputs."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "i1",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "i2",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "i3",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "xor1",
+        "type": "circuit.xor"
+      },
+      {
+        "id": "xor2",
+        "type": "circuit.xor"
+      },
+      {
+        "id": "and1",
+        "type": "circuit.and"
+      },
+      {
+        "id": "and2",
+        "type": "circuit.and"
+      },
+      {
+        "id": "or1",
+        "type": "circuit.or"
+      }
+    ],
+    "connections": [
+      ["i1.out", "xor1.in1"],
+      ["i1.out", "and1.in1"],
+      ["i2.out", "xor1.in2"],
+      ["i2.out", "and1.in2"],
+      ["i3.out", "xor2.in2"],
+      ["i3.out", "and2.in2"],
+      ["xor1.out", "xor2.in1"],
+      ["xor1.out", "and2.in1"],
+      ["and1.out", "or1.in1"],
+      ["and2.out", "or1.in2"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 2000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 3000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 4000000,
+      "part": "i3",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 5000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 6000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 7000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "xor2.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000],
+      "values": [0, 1, 0, 1, 0, 1, 0, 1]
+    },
+    {
+      "quantity": "or1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 4500000, 5500000, 6500000, 7500000],
+      "values": [0, 0, 1, 0, 1, 1, 1, 0]
+    }
+  ]
+}

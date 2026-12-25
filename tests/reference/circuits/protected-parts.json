@@ -1,0 +1,107 @@
+{
+  "about": "The same overload with protected parts: nothing breaks.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "Ohm's law. The fuse still works: load = (I / 0.5 A)^2 = 2.7624, so it melts 0.0449 s after the switch closes."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {
+      "protectParts": true
+    },
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 10
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 50,
+          "maxPower": 1
+        }
+      },
+      {
+        "id": "fu1",
+        "type": "circuit.fuse",
+        "props": {
+          "ratedCurrent": 0.5,
+          "resistance": 0.02
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 12,
+          "maxPower": 0.5
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch"
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["b1.plus", "sw1.a"],
+      ["sw1.b", "fu1.a"],
+      ["fu1.b", "r2.a"],
+      ["r1.b", "r2.b"],
+      ["r1.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 2000000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "r1.broken",
+      "kind": "logic",
+      "times": [1000000000, 1900000000, 2020000000, 2060000000, 3000000000],
+      "values": [0, 0, 0, 0, 0]
+    },
+    {
+      "quantity": "r2.broken",
+      "kind": "logic",
+      "times": [1000000000, 1900000000, 2020000000, 2060000000, 3000000000],
+      "values": [0, 0, 0, 0, 0]
+    },
+    {
+      "quantity": "fu1.broken",
+      "kind": "logic",
+      "times": [1000000000, 1900000000, 2020000000, 2060000000, 3000000000],
+      "values": [0, 0, 0, 1, 1]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [1000000000, 1900000000, 2020000000, 2060000000, 3000000000],
+      "values": [0.199960008, 0.199960008, 0.1997938372, 0.199960008, 0.199960008]
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [2020000000],
+      "values": [0.8310200367]
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [1000000000, 1900000000, 2060000000, 3000000000],
+      "values": [0, 0, 0, 0],
+      "scale": 0.8
+    }
+  ]
+}

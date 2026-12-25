@@ -1,0 +1,85 @@
+{
+  "about": "Current from source to drain: through the body diode while the gate is off, through the channel while it is on.",
+  "topic": "MOSFET",
+  "origin": {
+    "kind": "numeric",
+    "how": "Root of one equation with the square law (drain and source exchanged) and a body diode of 1e-14 A. Repeated with the level 1 MOSFET of ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 0
+        }
+      },
+      {
+        "id": "s2",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 50
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.nmos",
+        "props": {
+          "threshold": 1.5,
+          "transconductance": 0.5
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "q1.gate"],
+      ["s1.minus", "q1.source"],
+      ["s1.minus", "s2.plus"],
+      ["q1.drain", "r1.a"],
+      ["r1.b", "s2.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 2.2
+    },
+    {
+      "at": 20000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 5
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "q1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [-0.769900395, -0.2334083159, -0.05604239581]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [-0.08458507508, -0.09531277113, -0.09885938021]
+    },
+    {
+      "quantity": "q1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.06512208272, 0.02224679339, 0.005540316516]
+    }
+  ]
+}

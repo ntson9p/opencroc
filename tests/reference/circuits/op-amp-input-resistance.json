@@ -1,0 +1,79 @@
+{
+  "about": "A real op-amp without feedback: its input resistance shares the voltage with a large resistor.",
+  "topic": "real op-amp",
+  "origin": {
+    "kind": "exact",
+    "how": "2 megohm of the op-amp in series with 1 megohm. The output is at the rail of 15 V behind 75 ohm, so 300 ohm get 12 V."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "v1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 1
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.opAmp"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000000.0
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 300
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["v1.out", "r1.a"],
+      ["r1.b", "u1.inPlus"],
+      ["u1.inMinus", "r2.b"],
+      ["u1.inMinus", "gnd1.point"],
+      ["u1.out", "r2.a"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": -2
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "u1.inputDifference",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.6666666667, -1.333333333]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [3.333333333e-7, -6.666666667e-7]
+    },
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [12, -12]
+    }
+  ]
+}

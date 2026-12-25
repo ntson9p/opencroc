@@ -1,0 +1,122 @@
+{
+  "about": "An N-channel and a P-channel MOSFET form an inverter.",
+  "topic": "MOSFET",
+  "origin": {
+    "kind": "numeric",
+    "how": "Root of I_P = I_N + V/10 kilohm with the square law. The supply falls by 0.01 ohm x I_P. Repeated with the level 1 MOSFET of ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "v1",
+        "type": "circuit.rail"
+      },
+      {
+        "id": "v2",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 0
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "q1",
+        "type": "circuit.pmos",
+        "props": {
+          "threshold": 1,
+          "transconductance": 0.01
+        }
+      },
+      {
+        "id": "q2",
+        "type": "circuit.nmos",
+        "props": {
+          "threshold": 1,
+          "transconductance": 0.02
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      }
+    ],
+    "connections": [
+      ["v1.out", "q1.source"],
+      ["v2.out", "q1.gate"],
+      ["v2.out", "q2.gate"],
+      ["q1.drain", "q2.drain"],
+      ["q1.drain", "r1.a"],
+      ["q2.source", "r1.b"],
+      ["q2.source", "gnd1.point"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "v2",
+      "prop": "voltage",
+      "value": 1.5
+    },
+    {
+      "at": 20000000,
+      "part": "v2",
+      "prop": "voltage",
+      "value": 2
+    },
+    {
+      "at": 30000000,
+      "part": "v2",
+      "prop": "voltage",
+      "value": 3
+    },
+    {
+      "at": 40000000,
+      "part": "v2",
+      "prop": "voltage",
+      "value": 3.5
+    },
+    {
+      "at": 50000000,
+      "part": "v2",
+      "prop": "voltage",
+      "value": 5
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [4.987506735, 4.877456934, 4.38272484, 0.1288137103, 0.02507434595]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [55000000],
+      "values": [0],
+      "scale": 5
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000, 45000000],
+      "values": [0.0025, 0.01, 0.004986618691, 0.001247430069]
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [5000000, 55000000],
+      "values": [0, 0],
+      "scale": 0.01
+    }
+  ]
+}

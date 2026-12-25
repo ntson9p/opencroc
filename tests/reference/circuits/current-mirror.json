@@ -1,0 +1,82 @@
+{
+  "about": "Two equal transistors copy a current, except for what their bases take.",
+  "topic": "transistor amplifier",
+  "origin": {
+    "kind": "numeric",
+    "how": "Two node equations with the Ebers-Moll model, solved with Newton's method. In the second state the output transistor is saturated. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 10
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 4700
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.npn"
+      },
+      {
+        "id": "q2",
+        "type": "circuit.npn"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["b1.plus", "r2.a"],
+      ["r1.b", "q1.collector"],
+      ["r1.b", "q1.base"],
+      ["r1.b", "q2.base"],
+      ["r2.b", "q2.collector"],
+      ["q1.emitter", "q2.emitter"],
+      ["q1.emitter", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "r2",
+      "prop": "resistance",
+      "value": 6800
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.001945687627, 0.001786713785]
+    },
+    {
+      "quantity": "q2.current",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.001945687627, 0.001461466936]
+    },
+    {
+      "quantity": "q2.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [8.05427307, 0.06199036648]
+    }
+  ]
+}

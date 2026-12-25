@@ -1,0 +1,163 @@
+{
+  "about": "A transistor amplifier with coupling capacitors enlarges a 1 kHz signal of 5 mV and turns it upside down.",
+  "topic": "common-emitter amplifier",
+  "origin": {
+    "kind": "numeric",
+    "how": "Three capacitor equations with the Ebers-Moll model, solved with the DOP853 method; the two node potentials are found with Newton's method at each moment. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 12
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 47000
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 3300
+        }
+      },
+      {
+        "id": "r4",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.npn"
+      },
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "amplitude": 0.005,
+          "frequency": 1000,
+          "internalResistance": 50
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.capacitor",
+        "props": {
+          "capacitance": 1e-5,
+          "initialVoltage": -1.98
+        }
+      },
+      {
+        "id": "c2",
+        "type": "circuit.electrolyticCapacitor",
+        "props": {
+          "initialVoltage": 1.32
+        }
+      },
+      {
+        "id": "c3",
+        "type": "circuit.electrolyticCapacitor",
+        "props": {
+          "capacitance": 1e-5,
+          "initialVoltage": 7.65
+        }
+      },
+      {
+        "id": "r5",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["b1.plus", "r1.a"],
+      ["b1.plus", "r3.a"],
+      ["r1.b", "r2.a"],
+      ["r1.b", "q1.base"],
+      ["r1.b", "c1.b"],
+      ["r3.b", "q1.collector"],
+      ["r3.b", "c3.plus"],
+      ["q1.emitter", "r4.a"],
+      ["q1.emitter", "c2.plus"],
+      ["g1.plus", "c1.a"],
+      ["c3.minus", "r5.a"],
+      ["r2.b", "r4.b"],
+      ["r2.b", "c2.minus"],
+      ["r2.b", "r5.b"],
+      ["r2.b", "g1.minus"],
+      ["r2.b", "b1.minus"],
+      ["r2.b", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "r5.voltage",
+      "kind": "changing",
+      "times": [
+        0, 100000, 250000, 400000, 600000, 750000, 900000, 1100000, 1250000, 1600000, 1750000,
+        2100000, 2300000, 2750000, 3250000, 3700000, 4250000, 4800000, 5250000, 5750000, 6000000
+      ],
+      "values": [
+        0.2564615458, -0.09774648536, -0.3657322035, -0.09395513476, 0.5642837798, 0.7543456347,
+        0.5383667381, -0.1452545654, -0.4158666455, 0.5278007254, 0.7207598572, -0.1884708857,
+        -0.4256960819, 0.6903051418, -0.5027990572, 0.6427217591, -0.5401798345, 0.6096581767,
+        -0.5738889877, 0.6156454992, 0.05054800264
+      ],
+      "peak": 0.7545441058
+    },
+    {
+      "quantity": "q1.collectorPotential",
+      "kind": "changing",
+      "times": [
+        0, 100000, 250000, 400000, 600000, 750000, 900000, 1100000, 1250000, 1600000, 1750000,
+        2100000, 2300000, 2750000, 3250000, 3700000, 4250000, 4800000, 5250000, 5750000, 6000000
+      ],
+      "values": [
+        7.906461546, 7.55232968, 7.283934355, 7.555306063, 8.214040504, 8.405140585, 8.190180382,
+        7.506973696, 7.235877941, 8.179480961, 8.3734264, 7.465498723, 7.227497905, 8.344458179,
+        7.151926793, 8.297683936, 7.115521489, 8.266084833, 7.0824884, 8.272296261, 7.7082342
+      ],
+      "peak": 8.405308878
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "changing",
+      "times": [
+        0, 100000, 250000, 400000, 600000, 750000, 900000, 1100000, 1250000, 1600000, 1750000,
+        2100000, 2300000, 2750000, 3250000, 3700000, 4250000, 4800000, 5250000, 5750000, 6000000
+      ],
+      "values": [
+        0.001214815639, 0.001357548803, 0.001465679046, 0.001356267737, 0.001090827953,
+        0.001013912827, 0.001100649975, 0.001376043807, 0.001485254995, 0.001104948815,
+        0.001026881735, 0.001392933575, 0.001488777336, 0.001038705429, 0.001519387901,
+        0.001057637737, 0.001534157856, 0.001070519552, 0.001547538768, 0.001068038574,
+        0.001295475704
+      ],
+      "peak": 0.001547556214
+    }
+  ]
+}

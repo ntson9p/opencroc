@@ -1,0 +1,80 @@
+{
+  "about": "A capacitor smooths the output of a half-wave rectifier.",
+  "topic": "smoothed rectifier",
+  "origin": {
+    "kind": "numeric",
+    "how": "C dV/dt = I_diode - V/470 ohm, solved with the Radau method (relative error 1e-10). The current of the diode with 2 ohm in series comes from Lambert's W function. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "ac1",
+        "type": "circuit.acSupply",
+        "props": {
+          "rmsVoltage": 7,
+          "internalResistance": 2
+        }
+      },
+      {
+        "id": "d1",
+        "type": "circuit.diode"
+      },
+      {
+        "id": "c1",
+        "type": "circuit.electrolyticCapacitor",
+        "props": {
+          "capacitance": 0.00022
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 470
+        }
+      }
+    ],
+    "connections": [
+      ["ac1.plus", "d1.anode"],
+      ["d1.cathode", "c1.plus"],
+      ["d1.cathode", "r1.a"],
+      ["c1.minus", "r1.b"],
+      ["c1.minus", "ac1.minus"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "r1.voltage",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 2000000, 3000000, 4000000, 5000000, 8000000, 14000000, 20000000, 22500000,
+        24000000, 25000000, 32000000, 40000000, 43500000, 44600000, 50000000, 62000000, 71000000,
+        84000000, 91000000, 100000000
+      ],
+      "values": [
+        0, 1.178204312, 3.833091289, 6.247413757, 7.998678176, 8.901409588, 8.806538218,
+        8.310064293, 7.841579386, 7.654259702, 8.165368884, 8.921085985, 8.478481786, 7.847240647,
+        7.719542971, 8.694945746, 8.644110106, 7.69694901, 8.560914544, 8.166369563, 8.560914545,
+        7.847275527
+      ],
+      "peak": 9.020742724
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 2000000, 3000000, 4000000, 5000000, 8000000, 14000000, 20000000, 22500000,
+        24000000, 25000000, 32000000, 40000000, 43500000, 44600000, 50000000, 62000000, 71000000,
+        84000000, 91000000, 100000000
+      ],
+      "values": [
+        0, 0.5388930783, 0.5901079524, 0.4806415053, 0.3135916114, 0.1172108478, 0, 0, 0, 0,
+        0.234030798, 0.1083850568, 0, 0, 0.1642874195, 0.1761447313, 0, 0, 0, 0.2335566848, 0, 0
+      ],
+      "peak": 0.6030727933
+    }
+  ]
+}

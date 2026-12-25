@@ -1,0 +1,118 @@
+{
+  "about": "A PNP transistor between the supply and the load is on while its base is pulled down.",
+  "topic": "transistor switch",
+  "origin": {
+    "kind": "numeric",
+    "how": "Two node equations with the Ebers-Moll model and all signs reversed, solved with Newton's method. Current, base current and voltage of a PNP transistor count as positive in normal use. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.pnp",
+        "props": {
+          "gain": 80
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 2200
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch",
+        "props": {
+          "closed": true
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "q1.emitter"],
+      ["b1.plus", "r3.a"],
+      ["q1.base", "r1.a"],
+      ["q1.base", "r3.b"],
+      ["r1.b", "sw1.a"],
+      ["sw1.b", "r2.b"],
+      ["sw1.b", "b1.minus"],
+      ["q1.collector", "r2.a"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 22000
+    },
+    {
+      "at": 20000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.08905115339, 0.02414486527]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [25000000],
+      "values": [0],
+      "scale": 0.09
+    },
+    {
+      "quantity": "q1.baseCurrent",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.003662023355, 0.0003018108159]
+    },
+    {
+      "quantity": "q1.baseCurrent",
+      "kind": "steady",
+      "times": [25000000],
+      "values": [0],
+      "scale": 0.003
+    },
+    {
+      "quantity": "q1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.09395675653, 6.585268269, 9]
+    },
+    {
+      "quantity": "q1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000],
+      "values": [0.01119637178, 0.1592229927]
+    }
+  ]
+}

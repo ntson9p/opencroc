@@ -1,0 +1,129 @@
+{
+  "about": "Gates with a supply wired by hand, at four voltages. Below 1 V they do not work.",
+  "topic": "logic levels",
+  "origin": {
+    "kind": "exact",
+    "how": "High = supply behind 50 ohm, so 950/1000 of it reaches the load. The 0.01 ohm of the supply changes less than 0.002%. At 0.8 V all outputs are at 0 V."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {
+      "wiredLogicSupply": true
+    },
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "i1",
+        "type": "circuit.logicInput",
+        "props": {
+          "high": true
+        }
+      },
+      {
+        "id": "i2",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "nand1",
+        "type": "circuit.nand"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 950
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "i1.vcc"],
+      ["s1.plus", "i2.vcc"],
+      ["s1.plus", "nand1.vcc"],
+      ["s1.minus", "i1.gnd"],
+      ["s1.minus", "i2.gnd"],
+      ["s1.minus", "nand1.gnd"],
+      ["s1.minus", "r1.b"],
+      ["s1.minus", "gnd1.point"],
+      ["i1.out", "nand1.in1"],
+      ["i2.out", "nand1.in2"],
+      ["nand1.out", "r1.a"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "i2",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 2000000,
+      "part": "i2",
+      "prop": "high",
+      "value": false
+    },
+    {
+      "at": 3000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 3
+    },
+    {
+      "at": 4000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0.8
+    },
+    {
+      "at": 5000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 12
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [500000, 2500000, 3500000, 5500000],
+      "values": [8.55, 8.55, 2.85, 11.4]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [1500000, 4500000],
+      "values": [0, 0],
+      "scale": 9
+    },
+    {
+      "quantity": "nand1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000, 3500000, 5500000],
+      "values": [1, 0, 1, 1, 1]
+    },
+    {
+      "quantity": "i1.outPotential",
+      "kind": "steady",
+      "times": [500000, 1500000, 2500000, 3500000, 5500000],
+      "values": [9, 9, 9, 3, 12]
+    },
+    {
+      "quantity": "i1.outPotential",
+      "kind": "steady",
+      "times": [4500000],
+      "values": [0],
+      "scale": 9
+    }
+  ]
+}

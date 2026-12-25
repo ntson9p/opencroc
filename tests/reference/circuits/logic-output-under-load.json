@@ -1,0 +1,149 @@
+{
+  "about": "Logic outputs behave like the supply or 0 V behind 50 ohm. Open inputs count as low.",
+  "topic": "logic levels",
+  "origin": {
+    "kind": "exact",
+    "how": "High: 5 V x 450/500. Low: 5 V x 50/1000.01 through the resistor from the rail. Unconnected inputs are low, so the NOR gate still works and the NAND gate stays high."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "i1",
+        "type": "circuit.logicInput"
+      },
+      {
+        "id": "not1",
+        "type": "circuit.not"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 450
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 950
+        }
+      },
+      {
+        "id": "v1",
+        "type": "circuit.rail"
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      },
+      {
+        "id": "nor1",
+        "type": "circuit.nor",
+        "props": {
+          "inputs": "three"
+        }
+      },
+      {
+        "id": "nand1",
+        "type": "circuit.nand",
+        "props": {
+          "inputs": "four"
+        }
+      }
+    ],
+    "connections": [
+      ["i1.out", "not1.in1"],
+      ["i1.out", "r1.a"],
+      ["i1.out", "nor1.in1"],
+      ["i1.out", "nand1.in1"],
+      ["i1.out", "nand1.in2"],
+      ["i1.out", "nand1.in3"],
+      ["r1.b", "gnd1.point"],
+      ["v1.out", "r2.a"],
+      ["r2.b", "not1.out"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 1000000,
+      "part": "i1",
+      "prop": "high",
+      "value": true
+    },
+    {
+      "at": 2000000,
+      "part": "i1",
+      "prop": "high",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "not1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000],
+      "values": [1, 0, 1]
+    },
+    {
+      "quantity": "nor1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000],
+      "values": [1, 0, 1]
+    },
+    {
+      "quantity": "nand1.out",
+      "kind": "logic",
+      "times": [500000, 1500000, 2500000],
+      "values": [1, 1, 1]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [1500000],
+      "values": [4.5]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [500000, 2500000],
+      "values": [0, 0],
+      "scale": 5
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [1500000],
+      "values": [0.00499995]
+    },
+    {
+      "quantity": "r2.current",
+      "kind": "steady",
+      "times": [500000, 2500000],
+      "values": [0, 0],
+      "scale": 0.005
+    },
+    {
+      "quantity": "not1.outPotential",
+      "kind": "steady",
+      "times": [500000, 1500000, 2500000],
+      "values": [5, 0.2499975, 5]
+    },
+    {
+      "quantity": "i1.outPotential",
+      "kind": "steady",
+      "times": [1500000],
+      "values": [4.5]
+    },
+    {
+      "quantity": "i1.outPotential",
+      "kind": "steady",
+      "times": [500000, 2500000],
+      "values": [0, 0],
+      "scale": 5
+    }
+  ]
+}

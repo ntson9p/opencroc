@@ -1,0 +1,107 @@
+{
+  "about": "A Zener diode keeps the output near 5.1 V while the supply and the load change.",
+  "topic": "Zener regulator",
+  "origin": {
+    "kind": "numeric",
+    "how": "Root of (E - V)/150.01 = V/R + 5 mA exp((V - 5.1 V)/V_T). In the last state the load takes too much and the voltage drops. Repeated with ngspice: once with the same formula and once with its own diode model."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 9
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 150
+        }
+      },
+      {
+        "id": "d1",
+        "type": "circuit.zenerDiode"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "r1.a"],
+      ["r1.b", "d1.cathode"],
+      ["r1.b", "r2.a"],
+      ["d1.anode", "r2.b"],
+      ["d1.anode", "s1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 12
+    },
+    {
+      "at": 20000000,
+      "part": "r2",
+      "prop": "resistance",
+      "value": 470
+    },
+    {
+      "at": 30000000,
+      "part": "r2",
+      "prop": "resistance",
+      "value": 270
+    },
+    {
+      "at": 40000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 7
+    },
+    {
+      "at": 40000000,
+      "part": "r2",
+      "prop": "resistance",
+      "value": 1000
+    },
+    {
+      "at": 50000000,
+      "part": "r2",
+      "prop": "resistance",
+      "value": 220
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "r2.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [5.136642719, 5.154094559, 5.150112035, 5.143289966, 5.110438307, 4.162049674]
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [-0.02061735555, -0.04048223262, -0.03470519039, -0.02665913091, -0.007485799895]
+    },
+    {
+      "quantity": "s1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [
+        0.02575399827, 0.04563632718, 0.04566287557, 0.045708353, 0.0125962382, 0.01891840761
+      ]
+    }
+  ]
+}

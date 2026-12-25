@@ -90,7 +90,7 @@ The core of a transformer never saturates in this model. Its `power` is the sum 
 - σ = P_r/(T_h⁴ − T₀⁴)
 - C dT/dt = v²/R(T) − σ(T⁴ − T₀⁴), with C = P_r × `heatingTime`/T_h, starting at T₀
 
-The exponent follows from the measured resistivity of tungsten: 5.00 µΩ cm at 273 K and 117.1 µΩ cm at 3655 K ([Phys. Rev. 28, 202](https://link.aps.org/doi/10.1103/PhysRev.28.202)) give 1.216. Heat lost to the glass and leads is ignored. Quantities: `temperature`, and `brightness` = power/P_r (grade B).
+The exponent follows from the measured resistivity of tungsten: 5.00 µΩ cm at 273 K and 117.1 µΩ cm at 3655 K ([Phys. Rev. 28, 202](https://link.aps.org/doi/10.1103/PhysRev.28.202)) give 1.216. Heat lost to the glass and leads is ignored. Quantities: `temperature`, and `brightness` = (T⁴ − T₀⁴)/(T_h⁴ − T₀⁴), the radiated power as a part of P_r (grade B).
 
 **Motor** (permanent magnets). v = Ri + L di/dt + kω and J dω/dt = ki − bω − T_L tanh(ω/ω₀), with ω₀ = 1 rad/s, so a load never pushes the motor backwards. k = `motorConstant`, T_L = `loadTorque`, J = `inertia`, b = `friction`. Quantities: `speed` ω in rad/s, `torque` = ki.
 

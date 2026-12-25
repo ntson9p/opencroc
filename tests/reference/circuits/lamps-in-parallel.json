@@ -1,0 +1,94 @@
+{
+  "about": "Two 6 V, 0.2 A lamps in parallel. One is then switched off, and the other hardly changes.",
+  "topic": "lamps in parallel",
+  "origin": {
+    "kind": "numeric",
+    "how": "The lamp settles where V^2/R(T) = sigma (T^4 - 300^4), solved with Brent's method. The battery voltage is found by repeating V = 6 - 0.01 x total current. The first part is repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch",
+        "props": {
+          "closed": true
+        }
+      },
+      {
+        "id": "l1",
+        "type": "circuit.lamp",
+        "props": {
+          "heatingTime": 0.02
+        }
+      },
+      {
+        "id": "l2",
+        "type": "circuit.lamp",
+        "props": {
+          "heatingTime": 0.02
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "l1.a"],
+      ["b1.plus", "sw1.a"],
+      ["sw1.b", "l2.a"],
+      ["l1.b", "l2.b"],
+      ["l1.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 200000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "l1.current",
+      "kind": "steady",
+      "times": [150000000, 190000000, 350000000, 400000000],
+      "values": [0.1999282133, 0.1999282133, 0.1999641026, 0.1999641026]
+    },
+    {
+      "quantity": "l2.current",
+      "kind": "steady",
+      "times": [150000000, 190000000],
+      "values": [0.1999246234, 0.1999246234]
+    },
+    {
+      "quantity": "l2.current",
+      "kind": "steady",
+      "times": [350000000, 400000000],
+      "values": [0, 0],
+      "scale": 0.2
+    },
+    {
+      "quantity": "b1.current",
+      "kind": "steady",
+      "times": [150000000, 190000000, 350000000, 400000000],
+      "values": [0.3998528367, 0.3998528367, 0.1999641026, 0.1999641026]
+    },
+    {
+      "quantity": "b1.voltage",
+      "kind": "steady",
+      "times": [150000000, 190000000, 350000000, 400000000],
+      "values": [5.996001472, 5.996001472, 5.998000359, 5.998000359]
+    },
+    {
+      "quantity": "l1.power",
+      "kind": "steady",
+      "times": [150000000, 190000000, 350000000, 400000000],
+      "values": [1.198769861, 1.198769861, 1.199384759, 1.199384759]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "about": "A red and a blue LED with series resistors, at three supply voltages.",
+  "topic": "LED",
+  "origin": {
+    "kind": "numeric",
+    "how": "Root of V = 2 V_T ln(1 + I/I_S) + 330 I, with I_S from the forward voltage at 20 mA. Repeated with the diode model of ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 330
+        }
+      },
+      {
+        "id": "d1",
+        "type": "circuit.led"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 330
+        }
+      },
+      {
+        "id": "d2",
+        "type": "circuit.led",
+        "props": {
+          "colour": "blue",
+          "forwardVoltage": 3.1
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "r1.a"],
+      ["s1.plus", "r2.a"],
+      ["r1.b", "d1.anode"],
+      ["r2.b", "d2.anode"],
+      ["d1.cathode", "d2.cathode"],
+      ["d1.cathode", "s1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 9
+    },
+    {
+      "at": 20000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 3.3
+    },
+    {
+      "at": 30000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 0
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.009211972281, 0.02120178916, 0.004184458632]
+    },
+    {
+      "quantity": "d1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [1.959897555, 2.003018608, 1.919076151]
+    },
+    {
+      "quantity": "d1.brightness",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.4605986141, 1.060089458, 0.2092229316]
+    },
+    {
+      "quantity": "d2.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [0.005947232418, 0.01789503592, 0.001065551059]
+    },
+    {
+      "quantity": "d2.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000],
+      "values": [3.03726171, 3.094247179, 2.948315651]
+    },
+    {
+      "quantity": "d1.brightness",
+      "kind": "steady",
+      "times": [35000000],
+      "values": [0],
+      "scale": 1
+    }
+  ]
+}

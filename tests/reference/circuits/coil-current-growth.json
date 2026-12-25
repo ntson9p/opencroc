@@ -1,0 +1,119 @@
+{
+  "about": "The current in a coil grows slowly, then dies away through a second resistor.",
+  "topic": "RL response",
+  "origin": {
+    "kind": "exact",
+    "how": "Exponentials with L/R = 0.25 H / 24.01 ohm while growing and 0.25 H / (24 + 56.001 || 1000) ohm while falling. The voltage includes the 4 ohm of the coil. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 12
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switchSpdt"
+      },
+      {
+        "id": "l1",
+        "type": "circuit.inductor",
+        "props": {
+          "inductance": 0.25,
+          "resistance": 4
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 20,
+          "maxPower": 10
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 56,
+          "maxPower": 20
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 1000
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "sw1.a"],
+      ["sw1.common", "r1.a"],
+      ["sw1.common", "r3.a"],
+      ["r1.b", "l1.a"],
+      ["sw1.b", "r2.a"],
+      ["l1.b", "r2.b"],
+      ["l1.b", "r3.b"],
+      ["l1.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 50000000,
+      "part": "sw1",
+      "prop": "position",
+      "value": "b"
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "l1.current",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 3000000, 6000000, 10000000, 15000000, 25000000, 40000000, 49000000, 50500000,
+        52000000, 54000000, 57000000, 62000000, 70000000
+      ],
+      "values": [
+        0, 0.04576649777, 0.1251099661, 0.2189002324, 0.3084929879, 0.3814352599, 0.4544775888,
+        0.4890425729, 0.4952478343, 0.4248902552, 0.2676402462, 0.1445165618, 0.05734121893,
+        0.01228520537, 0.001044352765
+      ],
+      "peak": 0.4956615387
+    },
+    {
+      "quantity": "l1.voltage",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 3000000, 6000000, 10000000, 15000000, 25000000, 40000000, 49000000, 50500000,
+        52000000, 54000000, 57000000, 62000000, 70000000
+      ],
+      "values": [
+        11.999868, 11.08403462, 9.496292486, 7.619455477, 5.826614857, 4.366967062, 2.905317028,
+        2.213637135, 2.089463649, -31.03024511, -19.54608829, -10.5542179, -4.187698016,
+        -0.8972032874, -0.0762703354
+      ],
+      "peak": 36.19875685
+    },
+    {
+      "quantity": "l1.energy",
+      "kind": "changing",
+      "times": [
+        0, 1000000, 3000000, 6000000, 10000000, 15000000, 25000000, 40000000, 49000000, 50500000,
+        52000000, 54000000, 57000000, 62000000, 70000000
+      ],
+      "values": [
+        0, 0.0002618215398, 0.001956562951, 0.005989663969, 0.01189599045, 0.01818660719,
+        0.02581873484, 0.02989532976, 0.03065880217, 0.02256646612, 0.008953912674, 0.00261062958,
+        0.0004110019236, 1.886578386e-5, 1.363340871e-7
+      ],
+      "peak": 0.03071004511
+    }
+  ]
+}

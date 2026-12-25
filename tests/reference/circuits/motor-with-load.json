@@ -1,0 +1,79 @@
+{
+  "about": "A loaded motor runs, is reversed, and nearly stands still when the load is too heavy.",
+  "topic": "motor",
+  "origin": {
+    "kind": "numeric",
+    "how": "Root of 0.01 I = 1e-6 w + T tanh(w) with I = (6 - 0.01 w) / 5.012. Repeated with ngspice from a standstill."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply"
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switchDpdt"
+      },
+      {
+        "id": "m1",
+        "type": "circuit.motor",
+        "props": {
+          "loadTorque": 0.004,
+          "inertia": 2e-7
+        }
+      }
+    ],
+    "connections": [
+      ["s1.plus", "sw1.a1"],
+      ["s1.plus", "sw1.b2"],
+      ["s1.minus", "sw1.a2"],
+      ["s1.minus", "sw1.b1"],
+      ["sw1.common1", "m1.plus"],
+      ["sw1.common2", "m1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 150000000,
+      "part": "sw1",
+      "prop": "position",
+      "value": "b"
+    },
+    {
+      "at": 300000000,
+      "part": "m1",
+      "prop": "loadTorque",
+      "value": 0.02
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "m1.current",
+      "kind": "steady",
+      "times": [140000000, 290000000, 440000000],
+      "values": [0.4380451758, -0.4380451758, -1.195750638]
+    },
+    {
+      "quantity": "m1.speed",
+      "kind": "steady",
+      "times": [140000000, 290000000, 440000000],
+      "values": [380.4517579, -380.4517579, -0.6897802799]
+    },
+    {
+      "quantity": "m1.torque",
+      "kind": "steady",
+      "times": [140000000, 290000000, 440000000],
+      "values": [0.004380451758, -0.004380451758, -0.01195750638]
+    },
+    {
+      "quantity": "s1.current",
+      "kind": "steady",
+      "times": [140000000, 290000000, 440000000],
+      "values": [0.4380451758, 0.4380451758, 1.195750638]
+    }
+  ]
+}

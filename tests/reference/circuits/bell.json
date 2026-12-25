@@ -1,0 +1,61 @@
+{
+  "about": "The current of a bell grows in its coil. It rings only above half its rated voltage.",
+  "topic": "bell",
+  "origin": {
+    "kind": "exact",
+    "how": "Current of a coil: time constant 0.01 H / 10.01 ohm. Loudness = |I| x 10 ohm / 6 V, and 0 below one half. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply"
+      },
+      {
+        "id": "bl1",
+        "type": "circuit.bell"
+      }
+    ],
+    "connections": [["s1.plus", "bl1.a"], ["bl1.b", "s1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 20000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 2.5
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "bl1.current",
+      "kind": "changing",
+      "times": [
+        0, 300000, 500000, 1000000, 1500000, 2000000, 3000000, 5000000, 10000000, 19000000,
+        20300000, 20500000, 21500000, 23000000, 25000000, 30000000
+      ],
+      "values": [
+        0, 0.155486908, 0.2360274904, 0.3791138388, 0.4658567138, 0.5184426275, 0.5696475938,
+        0.5953820132, 0.5993736574, 0.5994005961, 0.5086999022, 0.4617178959, 0.3276508494,
+        0.2671061696, 0.252094425, 0.2497659659
+      ],
+      "peak": 0.5994005994
+    },
+    {
+      "quantity": "bl1.loudness",
+      "kind": "changing",
+      "times": [
+        0, 300000, 500000, 1000000, 1500000, 2000000, 3000000, 5000000, 10000000, 19000000,
+        20300000, 20500000, 21500000, 23000000, 25000000, 30000000
+      ],
+      "values": [
+        0, 0, 0, 0.631856398, 0.7764278563, 0.8640710458, 0.9494126564, 0.9923033553, 0.9989560957,
+        0.9990009935, 0.8478331703, 0.7695298266, 0.546084749, 0, 0, 0
+      ],
+      "peak": 0.999000999
+    }
+  ]
+}

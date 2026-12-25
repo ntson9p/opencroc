@@ -1,0 +1,107 @@
+{
+  "about": "A non-inverting amplifier with a gain of 5.7 at five input voltages.",
+  "topic": "op-amp non-inverting amplifier",
+  "origin": {
+    "kind": "exact",
+    "how": "Output = input x 1e6 / (1 + 1e6 x 10/57), limited to 12 V. The input takes no current."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "v1",
+        "type": "circuit.rail",
+        "props": {
+          "voltage": 0.5
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.opAmpIdeal",
+        "props": {
+          "positiveRail": 12,
+          "negativeRail": -12
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 47000
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["v1.out", "u1.inPlus"],
+      ["u1.out", "r2.a"],
+      ["r2.b", "r1.a"],
+      ["r2.b", "u1.inMinus"],
+      ["r1.b", "gnd1.point"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 1.8
+    },
+    {
+      "at": 20000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": -1.25
+    },
+    {
+      "at": 30000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": 3
+    },
+    {
+      "at": 40000000,
+      "part": "v1",
+      "prop": "voltage",
+      "value": -4
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "u1.outputVoltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [2.849983755, 10.25994152, -7.124959388, 12, -12]
+    },
+    {
+      "quantity": "u1.inPlusPotential",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [0.5, 1.8, -1.25, 3, -4]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [0.49999715, 1.79998974, -1.249992875, 2.105263158, -2.105263158]
+    },
+    {
+      "quantity": "u1.inputDifference",
+      "kind": "steady",
+      "times": [35000000, 45000000],
+      "values": [0.8947368421, -1.894736842]
+    }
+  ]
+}

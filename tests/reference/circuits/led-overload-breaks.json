@@ -1,0 +1,75 @@
+{
+  "about": "An LED with too small a resistor glows too brightly, then breaks after about a second and a half.",
+  "topic": "breaking",
+  "origin": {
+    "kind": "exact",
+    "how": "Load = I / 30 mA = 1.3214, so the LED breaks after 1 s x ln(x / (x - 1)) = 1.4138 s. The current is the root of the diode equation."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor"
+      },
+      {
+        "id": "d1",
+        "type": "circuit.led"
+      }
+    ],
+    "connections": [["b1.plus", "r1.a"], ["r1.b", "d1.anode"], ["d1.cathode", "b1.minus"]]
+  },
+  "checks": [
+    {
+      "quantity": "d1.broken",
+      "kind": "logic",
+      "times": [500000000, 1400000000, 1460000000, 2000000000],
+      "values": [0, 0, 1, 1]
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [500000000, 1400000000],
+      "values": [0.03964212087, 0.03964212087]
+    },
+    {
+      "quantity": "d1.current",
+      "kind": "steady",
+      "times": [1460000000, 2000000000],
+      "values": [0, 0],
+      "scale": 0.03
+    },
+    {
+      "quantity": "d1.brightness",
+      "kind": "steady",
+      "times": [500000000, 1400000000],
+      "values": [1.982106043, 1.982106043]
+    },
+    {
+      "quantity": "d1.brightness",
+      "kind": "steady",
+      "times": [1460000000, 2000000000],
+      "values": [0, 0],
+      "scale": 1
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [500000000, 1400000000],
+      "values": [3.964212087, 3.964212087]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [1460000000, 2000000000],
+      "values": [0, 0],
+      "scale": 4
+    }
+  ]
+}

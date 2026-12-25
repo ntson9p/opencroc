@@ -1,0 +1,116 @@
+{
+  "about": "A circuit breaker opens at once when a second load draws too much, and works again after a reset.",
+  "topic": "short circuit",
+  "origin": {
+    "kind": "exact",
+    "how": "0.6 A with one load. The second load would give 6 / (0.011 + 2 || 10) = 3.6 A, above 2 A, so the breaker opens until it is switched off and on."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "cb1",
+        "type": "circuit.circuitBreaker"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10
+        }
+      },
+      {
+        "id": "sw1",
+        "type": "circuit.switch"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 2,
+          "maxPower": 50
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "cb1.a"],
+      ["cb1.b", "r1.a"],
+      ["cb1.b", "sw1.a"],
+      ["sw1.b", "r2.a"],
+      ["r1.b", "r2.b"],
+      ["r1.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": true
+    },
+    {
+      "at": 20000000,
+      "part": "sw1",
+      "prop": "closed",
+      "value": false
+    },
+    {
+      "at": 30000000,
+      "part": "cb1",
+      "prop": "closed",
+      "value": false
+    },
+    {
+      "at": 40000000,
+      "part": "cb1",
+      "prop": "closed",
+      "value": true
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "cb1.tripped",
+      "kind": "logic",
+      "times": [5000000, 15000000, 25000000, 45000000],
+      "values": [0, 1, 1, 0]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [5000000, 45000000],
+      "values": [0.5993407252, 0.5993407252]
+    },
+    {
+      "quantity": "r1.current",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000],
+      "values": [0, 0, 0],
+      "scale": 0.6
+    },
+    {
+      "quantity": "cb1.current",
+      "kind": "steady",
+      "times": [5000000, 45000000],
+      "values": [0.5993407252, 0.5993407252]
+    },
+    {
+      "quantity": "cb1.current",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000],
+      "values": [0, 0, 0],
+      "scale": 0.6
+    },
+    {
+      "quantity": "b1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [5.994006593, 6, 6, 6, 5.994006593]
+    }
+  ]
+}

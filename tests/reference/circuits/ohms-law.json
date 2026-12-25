@@ -1,0 +1,108 @@
+{
+  "about": "Five voltages across one resistor, read by an ammeter and a voltmeter.",
+  "topic": "Ohm's law",
+  "origin": {
+    "kind": "exact",
+    "how": "I = E / (0.01 + 0.001 + 47) with the resistances of battery and ammeter. Repeated with ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 1.5
+        }
+      },
+      {
+        "id": "am1",
+        "type": "circuit.ammeter"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 47
+        }
+      },
+      {
+        "id": "vm1",
+        "type": "circuit.voltmeter"
+      }
+    ],
+    "connections": [
+      ["b1.plus", "am1.a"],
+      ["am1.b", "r1.a"],
+      ["am1.b", "vm1.a"],
+      ["r1.b", "vm1.b"],
+      ["r1.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "b1",
+      "prop": "voltage",
+      "value": 3
+    },
+    {
+      "at": 20000000,
+      "part": "b1",
+      "prop": "voltage",
+      "value": 6
+    },
+    {
+      "at": 30000000,
+      "part": "b1",
+      "prop": "voltage",
+      "value": 9
+    },
+    {
+      "at": 40000000,
+      "part": "b1",
+      "prop": "voltage",
+      "value": 12
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "am1.current",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [0.03190742592, 0.06381485184, 0.1276297037, 0.1914445555, 0.2552594074]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [1.499649018, 2.999298037, 5.998596073, 8.99789411, 11.99719215]
+    },
+    {
+      "quantity": "vm1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [1.499649018, 2.999298037, 5.998596073, 8.99789411, 11.99719215]
+    },
+    {
+      "quantity": "r1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [0.04784993996, 0.1913997598, 0.7655990394, 1.722597839, 3.062396157]
+    },
+    {
+      "quantity": "b1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [1.499680926, 2.999361851, 5.998723703, 8.998085554, 11.99744741]
+    },
+    {
+      "quantity": "b1.power",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000],
+      "values": [0.04785095804, 0.1914038322, 0.7656153287, 1.72263449, 3.062461315]
+    }
+  ]
+}

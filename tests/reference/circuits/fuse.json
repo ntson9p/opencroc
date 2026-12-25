@@ -1,0 +1,70 @@
+{
+  "about": "A fuse carries a little less than its rated current for as long as you like, but melts soon after an overload.",
+  "topic": "fuse",
+  "origin": {
+    "kind": "exact",
+    "how": "Heating follows 0.1 s dh/dt = (I / 1 A)^2 - h. At 0.8571 A it stays at 0.7347. At 1.5 A it reaches 1 after 0.01925 s."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "fu1",
+        "type": "circuit.fuse",
+        "props": {
+          "resistance": 0.05
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 6.94,
+          "maxPower": 50
+        }
+      }
+    ],
+    "connections": [["b1.plus", "fu1.a"], ["fu1.b", "r1.a"], ["r1.b", "b1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 1000000000,
+      "part": "r1",
+      "prop": "resistance",
+      "value": 3.94
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "fu1.broken",
+      "kind": "logic",
+      "times": [500000000, 990000000, 1018500000, 1020000000, 1500000000],
+      "values": [0, 0, 0, 1, 1]
+    },
+    {
+      "quantity": "fu1.current",
+      "kind": "steady",
+      "times": [500000000, 990000000, 1018500000],
+      "values": [0.8571428571, 0.8571428571, 1.5]
+    },
+    {
+      "quantity": "fu1.current",
+      "kind": "steady",
+      "times": [1020000000, 1500000000],
+      "values": [0, 0],
+      "scale": 1
+    },
+    {
+      "quantity": "fu1.voltage",
+      "kind": "steady",
+      "times": [500000000, 990000000, 1018500000],
+      "values": [0.04285714286, 0.04285714286, 0.075]
+    }
+  ]
+}

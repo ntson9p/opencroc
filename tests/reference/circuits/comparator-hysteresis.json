@@ -1,0 +1,87 @@
+{
+  "about": "A comparator with much hysteresis and a long delay switches late in both directions.",
+  "topic": "comparator",
+  "origin": {
+    "kind": "exact",
+    "how": "The output changes 4 ms after the input passes +1 V or -1 V, at 12.333 ms, 62.333 ms and so on. It starts low because the input starts at 0. 5 V behind 50 ohm gives 4 V across 200 ohm."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "g1",
+        "type": "circuit.signalGenerator",
+        "props": {
+          "amplitude": 2,
+          "frequency": 10
+        }
+      },
+      {
+        "id": "u1",
+        "type": "circuit.comparator",
+        "props": {
+          "negativeRail": -5,
+          "hysteresis": 2,
+          "delay": 0.004
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 200
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["g1.plus", "u1.inPlus"],
+      ["u1.inMinus", "g1.minus"],
+      ["u1.inMinus", "r1.b"],
+      ["u1.inMinus", "gnd1.point"],
+      ["u1.out", "r1.a"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "u1.out",
+      "kind": "logic",
+      "times": [
+        0, 5000000, 9000000, 12000000, 12700000, 30000000, 45000000, 55000000, 59000000, 62000000,
+        62700000, 80000000, 100000000, 111000000, 113000000, 140000000, 161000000, 163000000,
+        200000000, 213000000
+      ],
+      "values": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [
+        0, 5000000, 9000000, 12000000, 12700000, 30000000, 45000000, 55000000, 59000000, 62000000,
+        62700000, 80000000, 100000000, 111000000, 113000000, 140000000, 161000000, 163000000,
+        200000000, 213000000
+      ],
+      "values": [-4, -4, -4, -4, 4, 4, 4, 4, 4, 4, -4, -4, -4, -4, 4, 4, 4, -4, -4, 4]
+    },
+    {
+      "quantity": "u1.inputDifference",
+      "kind": "changing",
+      "times": [
+        0, 5000000, 9000000, 12000000, 12700000, 30000000, 45000000, 55000000, 59000000, 62000000,
+        62700000, 80000000, 100000000, 111000000, 113000000, 140000000, 161000000, 163000000,
+        200000000, 213000000
+      ],
+      "values": [
+        0, 0.6180339887, 1.07165359, 1.369094212, 1.431872966, 1.902113033, 0.6180339887,
+        -0.6180339887, -1.07165359, -1.369094212, -1.431872966, -1.902113033, 0, 1.274847979,
+        1.457937255, 1.175570505, -1.274847979, -1.457937255, 0, 1.457937255
+      ],
+      "peak": 2
+    }
+  ]
+}

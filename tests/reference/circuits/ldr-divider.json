@@ -1,0 +1,89 @@
+{
+  "about": "The voltage of a light sensor in a divider, from very dim to bright light.",
+  "topic": "sensors",
+  "origin": {
+    "kind": "exact",
+    "how": "1/R = 1/(10000 ohm x (E/10 lx)^-0.7) + 1/(1 Mohm), in series with 10 kilohm."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery",
+        "props": {
+          "voltage": 5
+        }
+      },
+      {
+        "id": "ldr1",
+        "type": "circuit.ldr",
+        "props": {
+          "illuminance": 0.1
+        }
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      }
+    ],
+    "connections": [["b1.plus", "ldr1.a"], ["ldr1.b", "r1.a"], ["r1.b", "b1.minus"]]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "ldr1",
+      "prop": "illuminance",
+      "value": 1
+    },
+    {
+      "at": 20000000,
+      "part": "ldr1",
+      "prop": "illuminance",
+      "value": 10
+    },
+    {
+      "at": 30000000,
+      "part": "ldr1",
+      "prop": "illuminance",
+      "value": 100
+    },
+    {
+      "at": 40000000,
+      "part": "ldr1",
+      "prop": "illuminance",
+      "value": 1000
+    },
+    {
+      "at": 50000000,
+      "part": "ldr1",
+      "prop": "illuminance",
+      "value": 20000
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "ldr1.resistance",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [200760.0089, 47726.72103, 9900.990099, 1991.289171, 397.9487443, 48.89424766]
+    },
+    {
+      "quantity": "ldr1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [4.762763117, 4.133849274, 2.487560939, 0.8303058503, 0.1913590706, 0.02432814885]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [0.237236646, 0.8661498599, 2.512436548, 4.16968998, 4.808636121, 4.975666875]
+    }
+  ]
+}

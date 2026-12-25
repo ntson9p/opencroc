@@ -1,0 +1,152 @@
+{
+  "about": "A push button starts one long pulse of a 555 timer.",
+  "topic": "555 monostable",
+  "origin": {
+    "kind": "exact",
+    "how": "The capacitor charges from almost 0 to 4 V through 100 kilohm, which takes 0.1 s x ln 3 = 0.10985 s. A second push during the pulse changes nothing."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "b1",
+        "type": "circuit.battery"
+      },
+      {
+        "id": "u1",
+        "type": "circuit.timer555"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10000
+        }
+      },
+      {
+        "id": "pm1",
+        "type": "circuit.pushToMake"
+      },
+      {
+        "id": "r2",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 100000
+        }
+      },
+      {
+        "id": "c1",
+        "type": "circuit.electrolyticCapacitor",
+        "props": {
+          "capacitance": 1e-6
+        }
+      },
+      {
+        "id": "r3",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 590
+        }
+      }
+    ],
+    "connections": [
+      ["b1.plus", "u1.vcc"],
+      ["b1.plus", "r1.a"],
+      ["b1.plus", "r2.a"],
+      ["r1.b", "pm1.a"],
+      ["r1.b", "u1.trigger"],
+      ["r2.b", "c1.plus"],
+      ["r2.b", "u1.discharge"],
+      ["r2.b", "u1.threshold"],
+      ["u1.out", "r3.a"],
+      ["pm1.b", "c1.minus"],
+      ["pm1.b", "r3.b"],
+      ["pm1.b", "u1.gnd"],
+      ["pm1.b", "b1.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 20000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 30000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 60000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 65000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": false
+    },
+    {
+      "at": 180000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": true
+    },
+    {
+      "at": 190000000,
+      "part": "pm1",
+      "prop": "pressed",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "c1.voltage",
+      "kind": "changing",
+      "times": [
+        1000000, 19000000, 21000000, 28000000, 40000000, 59000000, 62000000, 80000000, 100000000,
+        120000000, 129000000, 131000000, 150000000, 179000000, 185000000, 210000000, 250000000,
+        288000000, 292000000, 310000000
+      ],
+      "values": [
+        0.000599940006, 0.000599940006, 0.0602890283, 0.461850198, 1.088101759, 1.938060885,
+        2.058109328, 2.707456145, 3.30429309, 3.792941852, 3.98290073, 0.000599940006,
+        0.000599940006, 0.000599940006, 0.2931884268, 1.555530678, 3.020783119, 3.962628546,
+        0.000599940006, 0.000599940006
+      ],
+      "peak": 4.000002
+    },
+    {
+      "quantity": "u1.out",
+      "kind": "logic",
+      "times": [
+        1000000, 19000000, 21000000, 28000000, 40000000, 59000000, 62000000, 80000000, 100000000,
+        120000000, 129000000, 131000000, 150000000, 179000000, 185000000, 210000000, 250000000,
+        288000000, 292000000, 310000000
+      ],
+      "values": [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0]
+    },
+    {
+      "quantity": "r3.voltage",
+      "kind": "steady",
+      "times": [
+        21000000, 28000000, 40000000, 59000000, 62000000, 80000000, 100000000, 120000000, 129000000,
+        185000000, 210000000, 250000000, 288000000
+      ],
+      "values": [5.9, 5.9, 5.9, 5.9, 5.9, 5.9, 5.9, 5.9, 5.9, 5.9, 5.9, 5.9, 5.9]
+    },
+    {
+      "quantity": "r3.voltage",
+      "kind": "steady",
+      "times": [1000000, 19000000, 131000000, 150000000, 179000000, 292000000, 310000000],
+      "values": [0, 0, 0, 0, 0, 0, 0],
+      "scale": 6
+    }
+  ]
+}

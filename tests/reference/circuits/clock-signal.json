@@ -1,0 +1,99 @@
+{
+  "about": "A clock is high during the first half of each period.",
+  "topic": "clock",
+  "origin": {
+    "kind": "logic",
+    "how": "High while the fraction of the period that has passed is below one half. 5 V behind 50 ohm gives 4.75 V across 950 ohm."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "ck1",
+        "type": "circuit.clock"
+      },
+      {
+        "id": "ck2",
+        "type": "circuit.clock",
+        "props": {
+          "frequency": 2.5
+        }
+      },
+      {
+        "id": "li1",
+        "type": "circuit.logicIndicator"
+      },
+      {
+        "id": "li2",
+        "type": "circuit.logicIndicator"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 950
+        }
+      },
+      {
+        "id": "gnd1",
+        "type": "circuit.ground"
+      }
+    ],
+    "connections": [
+      ["ck1.out", "li1.in1"],
+      ["ck1.out", "r1.a"],
+      ["ck2.out", "li2.in1"],
+      ["r1.b", "gnd1.point"]
+    ]
+  },
+  "checks": [
+    {
+      "quantity": "ck1.out",
+      "kind": "logic",
+      "times": [
+        50000000, 150000000, 250000000, 350000000, 450000000, 550000000, 650000000, 750000000,
+        900000000, 1050000000, 1150000000, 1300000000, 1450000000, 1550000000, 1750000000,
+        1900000000, 2100000000
+      ],
+      "values": [1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1]
+    },
+    {
+      "quantity": "li1.lit",
+      "kind": "logic",
+      "times": [
+        50000000, 150000000, 250000000, 350000000, 450000000, 550000000, 650000000, 750000000,
+        900000000, 1050000000, 1150000000, 1300000000, 1450000000, 1550000000, 1750000000,
+        1900000000, 2100000000
+      ],
+      "values": [1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1]
+    },
+    {
+      "quantity": "li2.lit",
+      "kind": "logic",
+      "times": [
+        50000000, 150000000, 250000000, 350000000, 450000000, 550000000, 650000000, 750000000,
+        900000000, 1050000000, 1150000000, 1300000000, 1450000000, 1550000000, 1750000000,
+        1900000000, 2100000000
+      ],
+      "values": [1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [
+        50000000, 150000000, 250000000, 350000000, 450000000, 1050000000, 1150000000, 1300000000,
+        1450000000, 2100000000
+      ],
+      "values": [4.75, 4.75, 4.75, 4.75, 4.75, 4.75, 4.75, 4.75, 4.75, 4.75]
+    },
+    {
+      "quantity": "r1.voltage",
+      "kind": "steady",
+      "times": [550000000, 650000000, 750000000, 900000000, 1550000000, 1750000000, 1900000000],
+      "values": [0, 0, 0, 0, 0, 0, 0],
+      "scale": 5
+    }
+  ]
+}

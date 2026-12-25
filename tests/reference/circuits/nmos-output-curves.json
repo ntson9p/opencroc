@@ -1,0 +1,122 @@
+{
+  "about": "An N-channel MOSFET below its threshold, in its resistive region and in saturation.",
+  "topic": "MOSFET",
+  "origin": {
+    "kind": "exact",
+    "how": "Square law: I = 0.1 (Vgs - 2)^2 in saturation, and a quadratic equation in the resistive region. Repeated with the level 1 MOSFET of ngspice."
+  },
+  "scene": {
+    "subject": "circuit",
+    "seed": 1,
+    "settings": {},
+    "parts": [
+      {
+        "id": "s1",
+        "type": "circuit.dcSupply",
+        "props": {
+          "voltage": 1.5,
+          "internalResistance": 0
+        }
+      },
+      {
+        "id": "s2",
+        "type": "circuit.dcSupply"
+      },
+      {
+        "id": "r1",
+        "type": "circuit.resistor",
+        "props": {
+          "resistance": 10
+        }
+      },
+      {
+        "id": "q1",
+        "type": "circuit.nmos"
+      }
+    ],
+    "connections": [
+      ["s1.plus", "q1.gate"],
+      ["s2.plus", "r1.a"],
+      ["r1.b", "q1.drain"],
+      ["q1.source", "s1.minus"],
+      ["q1.source", "s2.minus"]
+    ]
+  },
+  "edits": [
+    {
+      "at": 10000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 3
+    },
+    {
+      "at": 20000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 4
+    },
+    {
+      "at": 30000000,
+      "part": "s2",
+      "prop": "voltage",
+      "value": 1
+    },
+    {
+      "at": 40000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 8
+    },
+    {
+      "at": 40000000,
+      "part": "s2",
+      "prop": "voltage",
+      "value": 4
+    },
+    {
+      "at": 50000000,
+      "part": "s1",
+      "prop": "voltage",
+      "value": 3
+    },
+    {
+      "at": 50000000,
+      "part": "s2",
+      "prop": "voltage",
+      "value": 0.5
+    }
+  ],
+  "checks": [
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [0.1, 0.3999984127, 0.07906697095, 0.368127477, 0.03226749346]
+    },
+    {
+      "quantity": "q1.current",
+      "kind": "steady",
+      "times": [5000000],
+      "values": [0],
+      "scale": 0.1
+    },
+    {
+      "quantity": "q1.voltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [6, 4.999, 1.996015889, 0.2085396207, 0.3150439553, 0.1770023904]
+    },
+    {
+      "quantity": "q1.gateVoltage",
+      "kind": "steady",
+      "times": [5000000, 15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [1.5, 3, 4, 4, 8, 3]
+    },
+    {
+      "quantity": "q1.power",
+      "kind": "steady",
+      "times": [15000000, 25000000, 35000000, 45000000, 55000000],
+      "values": [0.4999, 0.7984031873, 0.01648859614, 0.1159763364, 0.005711423476]
+    }
+  ]
+}

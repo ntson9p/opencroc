@@ -1,0 +1,391 @@
+//! Random circuits: whatever is wired to whatever, the engine gives finite,
+//! consistent values or a named error (spec 11, "Random labs").
+
+use super::*;
+use crate::state::State;
+
+/// Every change of the code runs this many; every night runs all of them:
+/// `RANDOM_CIRCUITS=10000 cargo test --profile checked -p lab-circuit random`.
+const USUAL: u64 = 300;
+/// Each circuit runs until one of these limits is reached.
+const NANOS: u64 = 100_000_000;
+const STEPS: usize = 150;
+
+/// SplitMix64. Good enough to pick parts, and the same everywhere.
+struct Random(u64);
+
+impl Random {
+    fn next(&mut self) -> u64 {
+        self.0 = self.0.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        let mut z = self.0;
+        z = (z ^ z >> 30).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        z = (z ^ z >> 27).wrapping_mul(0x94d0_49bb_1331_11eb);
+        z ^ z >> 31
+    }
+
+    fn below(&mut self, count: usize) -> usize {
+        (self.next() % count as u64) as usize
+    }
+
+    fn part(&mut self) -> f64 {
+        (self.next() >> 11) as f64 / (1u64 << 53) as f64
+    }
+
+    fn one_in(&mut self, count: usize) -> bool {
+        self.below(count) == 0
+    }
+}
+
+/// A number between the limits. Very different sizes are equally likely.
+fn number(random: &mut Random, prop: &Json) -> f64 {
+    let limit = |name: &str| prop[name].as_f64().unwrap();
+    let (min, max) = (limit("min"), limit("max"));
+    let usual = prop["default"].as_f64().unwrap();
+    match random.below(20) {
+        0 => min,
+        1 => max,
+        2..=4 => {
+            let small = min.max(max * 1e-12).max(1e-12);
+            let power = random.part() * lab_num::ln(max / small);
+            (small * lab_num::exp(power)).clamp(min, max)
+        }
+        _ => {
+            let factor = lab_num::exp((random.part() - 0.5) * 6.0);
+            (usual * factor).clamp(min, max)
+        }
+    }
+}
+
+fn circuit(random: &mut Random, definitions: &BTreeMap<String, Json>) -> SceneInput {
+    let kinds: Vec<&String> = definitions.keys().collect();
+    let count = 2 + random.below(14);
+    let mut parts = Vec::new();
+    let mut points = Vec::new();
+    for index in 0..count {
+        // Simple parts are more common, as in real labs.
+        let kind = match random.below(6) {
+            0 => "circuit.resistor",
+            1 => ["circuit.battery", "circuit.acSupply", "circuit.dcSupply"][random.below(3)],
+            2 => ["circuit.capacitor", "circuit.inductor", "circuit.diode"][random.below(3)],
+            _ => kinds[random.below(kinds.len())],
+        };
+        let definition = &definitions[kind];
+        let id = format!("p{index}");
+        let mut props = serde_json::Map::new();
+        for (name, prop) in definition["props"].as_object().unwrap() {
+            if random.one_in(2) {
+                continue;
+            }
+            let value = match prop["kind"].as_str().unwrap() {
+                "number" => json!(number(random, prop)),
+                "flag" => json!(random.one_in(2)),
+                _ => {
+                    let choices: Vec<_> = prop["choices"].as_object().unwrap().keys().collect();
+                    json!(choices[random.below(choices.len())])
+                }
+            };
+            props.insert(name.clone(), value);
+        }
+        for point in definition["ports"].as_object().unwrap().keys() {
+            points.push(format!("{id}.{point}"));
+        }
+        parts.push(json!({"id": id, "type": kind, "props": props}));
+    }
+    let nodes = 2 + random.below(points.len());
+    let mut connections = Vec::new();
+    let mut firsts: BTreeMap<usize, String> = BTreeMap::new();
+    for point in points {
+        if random.one_in(12) {
+            continue;
+        }
+        match firsts.entry(random.below(nodes)) {
+            std::collections::btree_map::Entry::Vacant(entry) => drop(entry.insert(point)),
+            std::collections::btree_map::Entry::Occupied(entry) => {
+                connections.push(json!([entry.get(), point]));
+            }
+        }
+    }
+    let settings = match random.below(8) {
+        0 => json!({"protectParts": true}),
+        1 => json!({"wiredLogicSupply": true}),
+        2 => json!({"logicVoltage": 12}),
+        _ => json!({}),
+    };
+    let json = json!({"parts": parts, "connections": connections, "settings": settings});
+    scene_with(json, definitions)
+}
+
+/// Everything that must hold at every moment. Returns what does not.
+fn wrong(engine: &CircuitEngine, state: &State, definitions: &BTreeMap<String, Json>) -> String {
+    let mut wrong = String::new();
+    let net = &engine.simulation.net;
+    let view = state.view();
+    // Kirchhoff's current law, read from outside: 1 nA, or a millionth.
+    let mut sums = vec![0.0; net.is_node.len()];
+    let mut sizes = vec![0.0; net.is_node.len()];
+    for part in &net.parts {
+        for (name, point) in &part.points {
+            let amps = view.amps(*point);
+            if !amps.is_finite() || !view.volts(*point).is_finite() {
+                wrong += &format!(" {}.{name} is not a number.", part.id);
+            }
+            sums[point.node] += amps;
+            sizes[point.node] += amps.abs();
+        }
+    }
+    let largest = view
+        .flows
+        .iter()
+        .fold(0.0f64, |most, amps| most.max(amps.abs()));
+    for (node, sum) in sums.iter().enumerate().skip(1) {
+        // Leakage and the pins of separate pieces also carry currents.
+        let hidden = (view.x[node] * (state.leak + state.pins[node])).abs();
+        if sum.abs() > 1e-9f64.max(1e-6 * largest) + 1.01 * hidden {
+            wrong += &format!(" {sum:e} A are missing at node {node} ({hidden:e}).");
+        }
+    }
+    for (part, input) in net.parts.iter().zip(&engine.scene.parts) {
+        for name in definitions[&input.kind]["quantities"]
+            .as_object()
+            .unwrap()
+            .keys()
+        {
+            let quantity = part.quantities.iter().find(|q| q.name == *name).unwrap();
+            if !(quantity.read)(&view).is_finite() {
+                wrong += &format!(" {}.{name} is not a number.", part.id);
+            }
+        }
+    }
+    wrong
+}
+
+#[derive(Default, Debug)]
+struct Tally {
+    solved: u32,
+    /// Numbers of the circuits.
+    errors: BTreeMap<String, Vec<u64>>,
+    unbalanced: Vec<u64>,
+    broken: u32,
+    wrong: Vec<String>,
+}
+
+impl Tally {
+    fn error(&mut self, seed: u64, when: &str, error: &EngineError) {
+        let name = format!("{when} {:?}", error.code);
+        self.errors.entry(name).or_default().push(seed);
+    }
+}
+
+fn try_circuit(seed: u64, definitions: &BTreeMap<String, Json>, tally: &mut Tally) {
+    let scene = circuit(&mut Random(seed), definitions);
+    let mut engine = match CircuitEngine::load(&scene) {
+        Ok(engine) => engine,
+        Err(error) => {
+            tally.error(seed, "load", &error);
+            return;
+        }
+    };
+    let mut report = |text: String| {
+        if !text.is_empty() {
+            tally.wrong.push(format!("circuit {seed}:{text}"));
+        }
+    };
+    report(wrong(&engine, &engine.base, definitions));
+    for _ in 0..STEPS {
+        let next = match engine.simulation.next(&engine.base) {
+            Ok(next) => next,
+            Err(trouble) => {
+                let error = engine.trouble(trouble);
+                tally.error(seed, "run", &error);
+                return;
+            }
+        };
+        if next.time <= engine.base.time {
+            report(" time stands still.".into());
+            return;
+        }
+        let problem = wrong(&engine, &next, definitions);
+        if !problem.is_empty() {
+            report(format!(" {} ns:{problem}", next.time));
+            return;
+        }
+        engine.base = next;
+        if engine.base.time >= NANOS {
+            break;
+        }
+    }
+    tally.solved += 1;
+    if !engine.base.balance.holds() {
+        tally.unbalanced.push(seed);
+    }
+    tally.broken += u32::from(engine.base.digital.broken.iter().any(|b| *b > 0));
+}
+
+#[test]
+fn random_circuits_solve_or_give_a_named_error() {
+    let count = std::env::var("RANDOM_CIRCUITS").map_or(USUAL, |text| text.parse().unwrap());
+    let first: u64 = std::env::var("FIRST").map_or(0, |text| text.parse().unwrap());
+    let threads = std::thread::available_parallelism().map_or(1, usize::from) as u64;
+    let definitions = definitions();
+    let tallies: Vec<Tally> = std::thread::scope(|scope| {
+        let workers: Vec<_> = (0..threads)
+            .map(|worker| {
+                let definitions = &definitions;
+                scope.spawn(move || {
+                    let mut tally = Tally::default();
+                    for seed in (first + worker..first + count).step_by(threads as usize) {
+                        try_circuit(seed, definitions, &mut tally);
+                    }
+                    tally
+                })
+            })
+            .collect();
+        workers
+            .into_iter()
+            .map(|worker| worker.join().unwrap())
+            .collect()
+    });
+    let solved: u32 = tallies.iter().map(|tally| tally.solved).sum();
+    let broken: u32 = tallies.iter().map(|tally| tally.broken).sum();
+    println!("{solved} of {count} solved, {broken} of them with broken parts");
+    let mut lists: BTreeMap<&str, Vec<u64>> = BTreeMap::new();
+    for tally in &tallies {
+        let unbalanced = ("unbalanced", &tally.unbalanced);
+        let errors = tally
+            .errors
+            .iter()
+            .map(|(name, list)| (name.as_str(), list));
+        for (name, circuits) in errors.chain([unbalanced]) {
+            lists.entry(name).or_default().extend(circuits);
+        }
+    }
+    for (name, mut circuits) in lists {
+        circuits.sort_unstable();
+        let shown = std::env::var("SHOWN").map_or(12, |text| text.parse().unwrap());
+        let first: Vec<_> = circuits.iter().take(shown).collect();
+        println!("{} {name}: {first:?} …", circuits.len());
+    }
+    let wrong: Vec<&String> = tallies.iter().flat_map(|tally| &tally.wrong).collect();
+    println!("{} are wrong", wrong.len());
+    for text in wrong.iter().take(20) {
+        println!("{}", text.chars().take(300).collect::<String>());
+    }
+    assert!(wrong.is_empty());
+}
+
+/// What went wrong with a circuit, as a short text.
+fn outcome(scene: &SceneInput) -> String {
+    let mut engine = match CircuitEngine::load(scene) {
+        Ok(engine) => engine,
+        Err(error) => return format!("load {:?}", error.code),
+    };
+    for _ in 0..STEPS {
+        match engine.simulation.next(&engine.base) {
+            Ok(next) => engine.base = next,
+            Err(trouble) => return format!("run {:?}", engine.trouble(trouble).code),
+        }
+        if engine.base.time >= NANOS {
+            break;
+        }
+    }
+    if engine.base.balance.holds() {
+        "solved".into()
+    } else {
+        "unbalanced".into()
+    }
+}
+
+/// Removes everything that does not matter for this outcome.
+fn shrink(mut scene: SceneInput, definitions: &BTreeMap<String, Json>) -> SceneInput {
+    let wanted = outcome(&scene);
+    let mut smaller = true;
+    while smaller {
+        smaller = false;
+        for k in (0..scene.parts.len()).rev() {
+            let mut next = scene.clone();
+            let gone = next.parts.remove(k).id + ".";
+            // Wires that met at this part still join the others.
+            let mut lists: BTreeMap<String, Vec<String>> = BTreeMap::new();
+            next.connections.retain(|(from, to)| {
+                match (from.starts_with(&gone), to.starts_with(&gone)) {
+                    (false, false) => true,
+                    (true, false) => {
+                        lists.entry(from.clone()).or_default().push(to.clone());
+                        false
+                    }
+                    (false, true) => {
+                        lists.entry(to.clone()).or_default().push(from.clone());
+                        false
+                    }
+                    (true, true) => false,
+                }
+            });
+            for list in lists.values() {
+                for pair in list.windows(2) {
+                    next.connections.push((pair[0].clone(), pair[1].clone()));
+                }
+            }
+            if outcome(&next) == wanted {
+                scene = next;
+                smaller = true;
+            }
+        }
+        for k in (0..scene.connections.len()).rev() {
+            let mut next = scene.clone();
+            next.connections.remove(k);
+            if outcome(&next) == wanted {
+                scene = next;
+                smaller = true;
+            }
+        }
+        for k in 0..scene.parts.len() {
+            let names: Vec<String> = scene.parts[k].props.keys().cloned().collect();
+            for name in names {
+                let mut next = scene.clone();
+                let default = &definitions[&next.parts[k].kind]["props"][&name]["default"];
+                let value: Value = serde_json::from_value(default.clone()).unwrap();
+                if next.parts[k].props[&name] == value {
+                    continue;
+                }
+                next.parts[k].props.insert(name, value);
+                if outcome(&next) == wanted {
+                    scene = next;
+                    smaller = true;
+                }
+            }
+        }
+    }
+    scene
+}
+
+fn describe(scene: &SceneInput, definitions: &BTreeMap<String, Json>) -> String {
+    let mut text = String::new();
+    for part in &scene.parts {
+        let props = &definitions[&part.kind]["props"];
+        text += &format!("  {} {}", part.id, part.kind.trim_start_matches("circuit."));
+        for (name, value) in &part.props {
+            let default: Value = serde_json::from_value(props[name]["default"].clone()).unwrap();
+            if *value != default {
+                text += &format!(" {name}={value:?}");
+            }
+        }
+        text += "\n";
+    }
+    for (from, to) in &scene.connections {
+        text += &format!("  {from}–{to}");
+    }
+    text + &format!("  {:?}\n", scene.settings)
+}
+
+/// `CIRCUITS=73,240 cargo test --profile checked -p lab-circuit smallest -- --ignored --nocapture`
+#[test]
+#[ignore = "for looking at single circuits by hand"]
+fn smallest() {
+    let definitions = definitions();
+    for seed in std::env::var("CIRCUITS").unwrap().split(',') {
+        let scene = circuit(&mut Random(seed.parse().unwrap()), &definitions);
+        let small = shrink(scene, &definitions);
+        let text = describe(&small, &definitions);
+        println!("{seed}: {}\n{text}", outcome(&small));
+    }
+}
