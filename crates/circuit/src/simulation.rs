@@ -599,23 +599,16 @@ impl Simulation {
         }
         let mut worst = 0.0f64;
         for k in states {
-            let kind = self.net.states[*k];
-            let Some(floor) = kind.floor() else {
+            let Some(floor) = self.net.states[*k].floor() else {
                 continue;
             };
             let mut error = 0.0;
             for (weight, slopes) in ERROR.iter().zip(&self.slopes) {
                 error += weight * slopes[*k];
             }
-            let size = if kind == StateKind::Overheating {
-                // Only the moment at which it reaches 1 matters, however hot the part
-                // would be at the end of the step.
-                floor
-            } else {
-                next.peaks[*k]
-                    .max(0.01 * self.largest[self.peers[*k]])
-                    .max(floor)
-            };
+            let size = next.peaks[*k]
+                .max(0.01 * self.largest[self.peers[*k]])
+                .max(floor);
             let error = (h * error).abs() / size;
             self.judged[*k] = (error, size);
             worst = worst.max(error);

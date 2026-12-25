@@ -299,7 +299,7 @@ fn an_ideal_supply_destroys_a_diode() {
 
 #[test]
 fn many_op_amps_can_switch_together() {
-    let count = 300;
+    let count = 600;
     let mut parts = vec![
         json!(["s", "acSupply", {"frequency": 1000}]),
         json!(["g", "ground"]),
@@ -312,7 +312,7 @@ fn many_op_amps_can_switch_together() {
     }
     let mut engine = load(&short(parts.into(), &[&signal, &zero]));
     run(&mut engine, 0.000_25);
-    assert!(value(&engine, "o299.outputVoltage") > 1.0);
+    assert!(value(&engine, "o599.outputVoltage") > 1.0);
     run(&mut engine, 0.000_5);
     assert!(value(&engine, "o0.outputVoltage") < -1.0);
 }
