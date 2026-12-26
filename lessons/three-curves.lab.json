@@ -1,0 +1,273 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Resistor, lamp and diode: three curves",
+    "vi": "Điện trở, bóng đèn, đi-ốt: ba đường đặc trưng"
+  },
+  "level": "standard",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0625: 4.2.4", "Cambridge International AS & A Level 9702: 9.3"],
+    "steps": [
+      {
+        "text": {
+          "en": "The generator slowly changes its voltage from −6 V to 6 V and back. “Graph 1” below the bench shows the current through the resistor against the voltage across it.\n\nSketch the curve that you expect. Then press “Run” and wait 20 s.",
+          "vi": "Máy phát thay đổi chậm hiệu điện thế từ −6 V đến 6 V rồi ngược lại. “Đồ thị 1” phía dưới bàn cho thấy cường độ dòng điện qua điện trở theo hiệu điện thế giữa hai đầu của nó.\n\nHãy phác hoạ đường mà em dự đoán. Sau đó bấm “Chạy” và đợi 20 s."
+        },
+        "hint": {
+          "en": "If you do not want to wait, choose a higher “Speed”.",
+          "vi": "Nếu không muốn đợi, em hãy chọn “Tốc độ” cao hơn."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "max": -5.5
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "A straight line through the origin: current and voltage are proportional.\n\nIn scene 2 there is a filament lamp in place of the resistor. Will its curve be straight as well? Decide, then press “Run”.",
+          "vi": "Một đường thẳng đi qua gốc toạ độ: cường độ dòng điện tỉ lệ thuận với hiệu điện thế.\n\nTrong cảnh 2, thay cho điện trở là một bóng đèn sợi đốt. Đường của nó có thẳng không? Hãy dự đoán rồi bấm “Chạy”."
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "max": -5.5
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Read the current at 2 V and at 6 V, and calculate the resistance R = U/I each time.\n\nYou should get about 18 Ω and 30 Ω. What happens inside the lamp that makes the curve flatter and flatter?",
+          "vi": "Hãy đọc cường độ dòng điện ở 2 V và ở 6 V, rồi mỗi lần tính điện trở R = U/I.\n\nEm sẽ được khoảng 18 Ω và 30 Ω. Điều gì xảy ra bên trong bóng đèn khiến đường cong càng lúc càng thoải?"
+        },
+        "hint": {
+          "en": "Think of what the filament looks like at 2 V and at 6 V.",
+          "vi": "Hãy nghĩ xem dây tóc trông thế nào ở 2 V và ở 6 V."
+        },
+        "scene": "scene2"
+      },
+      {
+        "text": {
+          "en": "Scene 3: a diode. The resistor beside it only limits the current. The voltmeter measures the diode alone.\n\nPress “Run”. In which direction does a current flow, and from which voltage on?",
+          "vi": "Cảnh 3: một đi-ốt. Điện trở bên cạnh chỉ để hạn chế dòng điện. Vôn kế chỉ đo riêng đi-ốt.\n\nBấm “Chạy”. Dòng điện chạy theo chiều nào, và từ hiệu điện thế bao nhiêu trở lên?"
+        },
+        "scene": "scene3",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "ammeter1.current",
+            "min": 0.03
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "In the other direction, no current flows, and in this one only from about 0.7 V on.\n\nDrag a red LED from the list onto the diode and press “Run” again. What is the same, and what is different?",
+          "vi": "Theo chiều ngược lại không có dòng điện, còn theo chiều này thì chỉ từ khoảng 0,7 V trở lên.\n\nHãy kéo một đèn LED đỏ từ danh sách thả lên đi-ốt rồi lại bấm “Chạy”. Điều gì giống, điều gì khác?"
+        },
+        "scene": "scene3",
+        "checks": [
+          {
+            "type": "parts",
+            "part": "circuit.led",
+            "count": 1
+          },
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "min": 1.7,
+            "max": 2.5
+          },
+          {
+            "type": "value",
+            "quantity": "ammeter1.current",
+            "min": 0.018
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Only one of these parts obeys Ohm's law. How can you see that in its curve?\n\nSomebody gives you a closed box with two ends. How would you find out whether there is a resistor, a lamp or a diode in it?",
+          "vi": "Chỉ một trong các linh kiện này tuân theo định luật Ohm. Em nhận ra điều đó thế nào từ đường của nó?\n\nCó người đưa cho em một chiếc hộp kín có hai đầu dây. Làm thế nào để biết bên trong là điện trở, bóng đèn hay đi-ốt?"
+        },
+        "scene": "scene3"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.resistor"],
+      "parts": [
+        {
+          "id": "ammeter1",
+          "type": "circuit.ammeter",
+          "at": [-45, -15],
+          "props": {}
+        },
+        {
+          "id": "resistor2",
+          "type": "circuit.resistor",
+          "at": [45, -15],
+          "props": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "voltmeter1",
+          "type": "circuit.voltmeter",
+          "at": [45, -70],
+          "props": {}
+        },
+        {
+          "id": "signalGenerator1",
+          "type": "circuit.signalGenerator",
+          "at": [0, 35],
+          "props": {
+            "waveform": "triangle",
+            "amplitude": 6,
+            "frequency": 0.05
+          }
+        }
+      ],
+      "connections": [
+        ["signalGenerator1.plus", "ammeter1.a"],
+        ["resistor2.b", "signalGenerator1.minus"],
+        ["voltmeter1.a", "resistor2.a"],
+        ["voltmeter1.b", "resistor2.b"],
+        ["ammeter1.b", "resistor2.a"]
+      ],
+      "displays": [
+        {
+          "id": "graph1",
+          "type": "graph",
+          "x": "voltmeter1.voltage",
+          "y": ["ammeter1.current"]
+        }
+      ]
+    },
+    {
+      "id": "scene2",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.lamp"],
+      "parts": [
+        {
+          "id": "ammeter1",
+          "type": "circuit.ammeter",
+          "at": [-45, -15],
+          "props": {}
+        },
+        {
+          "id": "lamp1",
+          "type": "circuit.lamp",
+          "at": [45, -15],
+          "props": {
+            "heatingTime": 0.02
+          }
+        },
+        {
+          "id": "voltmeter1",
+          "type": "circuit.voltmeter",
+          "at": [45, -70],
+          "props": {}
+        },
+        {
+          "id": "signalGenerator1",
+          "type": "circuit.signalGenerator",
+          "at": [0, 35],
+          "props": {
+            "waveform": "triangle",
+            "amplitude": 6,
+            "frequency": 0.05
+          }
+        }
+      ],
+      "connections": [
+        ["signalGenerator1.plus", "ammeter1.a"],
+        ["lamp1.b", "signalGenerator1.minus"],
+        ["voltmeter1.a", "lamp1.a"],
+        ["voltmeter1.b", "lamp1.b"],
+        ["ammeter1.b", "lamp1.a"]
+      ],
+      "displays": [
+        {
+          "id": "graph1",
+          "type": "graph",
+          "x": "voltmeter1.voltage",
+          "y": ["ammeter1.current"]
+        }
+      ]
+    },
+    {
+      "id": "scene3",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.diode", "circuit.led", "circuit.resistor"],
+      "parts": [
+        {
+          "id": "ammeter1",
+          "type": "circuit.ammeter",
+          "at": [-60, -15],
+          "props": {}
+        },
+        {
+          "id": "diode1",
+          "type": "circuit.diode",
+          "at": [55, -15],
+          "props": {}
+        },
+        {
+          "id": "voltmeter1",
+          "type": "circuit.voltmeter",
+          "at": [55, -70],
+          "props": {}
+        },
+        {
+          "id": "signalGenerator1",
+          "type": "circuit.signalGenerator",
+          "at": [0, 35],
+          "props": {
+            "waveform": "triangle",
+            "amplitude": 4,
+            "frequency": 0.05
+          }
+        },
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [0, -15],
+          "props": {
+            "resistance": 100
+          }
+        }
+      ],
+      "connections": [
+        ["signalGenerator1.plus", "ammeter1.a"],
+        ["diode1.cathode", "signalGenerator1.minus"],
+        ["voltmeter1.a", "diode1.anode"],
+        ["voltmeter1.b", "diode1.cathode"],
+        ["ammeter1.b", "resistor1.a"],
+        ["resistor1.b", "diode1.anode"]
+      ],
+      "displays": [
+        {
+          "id": "graph1",
+          "type": "graph",
+          "x": "voltmeter1.voltage",
+          "y": ["ammeter1.current"]
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@ import type { RunnerState } from "@lab/engine-client";
 import { type Scene, standardParts } from "@lab/model";
 import { describe, expect, test } from "vitest";
 import { Readings } from "../src/readings.ts";
+import { Translator } from "../src/translator.ts";
+import { SceneWords } from "../src/words.ts";
 
 const scene: Scene = {
   id: "s1",
@@ -45,4 +47,20 @@ describe("readings while the lab is running", () => {
     expect(readings.exact("j1.energy")).toBe(9);
     expect(readings.exact("j1.power")).toBe(2);
   });
+});
+
+test("an ohmmeter says that it cannot measure more", () => {
+  const parts = ["ohmmeter", "resistor"].map((type) => ({
+    id: type,
+    type: `circuit.${type}`,
+    at: [0, 0] as const,
+    rotation: 0 as const,
+    props: {},
+  }));
+  const words = new SceneWords(new Translator("en"), standardParts, "standard", {
+    ...scene,
+    parts,
+  });
+  expect(words.reading(1e9, "Ω", "ohmmeter", "resistance")).toBe(">\u00a01.00\u00a0GΩ");
+  expect(words.reading(0.99e9, "Ω", "ohmmeter", "resistance")).toBe("990\u00a0MΩ");
 });

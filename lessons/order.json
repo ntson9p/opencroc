@@ -1,0 +1,32 @@
+{
+  "starter": [
+    "light-a-lamp",
+    "two-lamps-two-switches",
+    "is-current-used-up",
+    "cells-in-a-row",
+    "dim-a-lamp",
+    "reverse-a-motor",
+    "one-way-light",
+    "light-on-the-stairs"
+  ],
+  "standard": [
+    "ohms-law",
+    "three-curves",
+    "combined-resistance",
+    "share-a-voltage",
+    "light-in-the-dark",
+    "boil-water",
+    "why-fuses-blow",
+    "seat-belt-warning"
+  ],
+  "advanced": [
+    "internal-resistance",
+    "kirchhoffs-laws",
+    "compare-voltages",
+    "discharging-a-capacitor",
+    "energy-in-a-capacitor",
+    "peak-and-effective-values",
+    "from-ac-to-dc",
+    "adding-with-gates"
+  ]
+}

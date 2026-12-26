@@ -1,0 +1,130 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "A light that only works one way round",
+    "vi": "Chiếc đèn chỉ sáng theo một chiều"
+  },
+  "level": "starter",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0625: 4.3.1"],
+    "steps": [
+      {
+        "text": {
+          "en": "A battery, a resistor, an ammeter and an LED form one closed loop. Press “Run”. The LED stays dark. What could be the reason?\n\nLook for parts that have a + and a −, or an arrow.",
+          "vi": "Bộ pin, điện trở, ampe kế và đèn LED tạo thành một vòng kín. Bấm “Chạy”. Đèn LED vẫn tối. Nguyên nhân có thể là gì?\n\nHãy tìm những linh kiện có cực + và cực −, hoặc có mũi tên."
+        }
+      },
+      {
+        "text": {
+          "en": "An LED lets current through in one direction only. Connect it the other way round. To delete a wire, click it and press “Delete”.",
+          "vi": "Đèn LED chỉ cho dòng điện chạy qua theo một chiều. Hãy nối nó theo chiều ngược lại. Muốn xoá một dây, hãy bấm vào nó rồi bấm “Xoá”."
+        },
+        "hint": {
+          "en": "Turning the LED on the bench does not help, because its wires turn with it. Delete both of its wires, then swap their ends.",
+          "vi": "Xoay đèn LED trên bàn không giúp được gì, vì dây nối xoay theo. Hãy xoá cả hai dây của nó rồi nối đổi đầu cho nhau."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "battery1.power",
+            "min": 0.045
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "It shines with only 17 mA. But what is the resistor for? This LED can take at most 30 mA.\n\nSet the resistor to 20 Ω and watch the LED. Here, nothing real gets damaged.",
+          "vi": "Đèn sáng với chỉ 17 mA. Nhưng điện trở để làm gì? Đèn LED này chịu được nhiều nhất 30 mA.\n\nĐặt điện trở thành 20 Ω và quan sát đèn LED. Ở đây không có gì hỏng thật cả."
+        },
+        "checks": [
+          {
+            "type": "property",
+            "property": "resistor1.resistance",
+            "value": 20
+          },
+          {
+            "type": "value",
+            "quantity": "battery1.power",
+            "max": 0.001
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The current was too large, and the LED is broken. “Reset” repairs it.\n\nFind a value for the resistor with which the LED shines and stays whole.",
+          "vi": "Dòng điện quá lớn nên đèn LED đã hỏng. Bấm “Đặt lại” để sửa nó.\n\nHãy tìm một giá trị của điện trở để đèn LED sáng mà không bị hỏng."
+        },
+        "hint": {
+          "en": "More resistance means less current.",
+          "vi": "Điện trở lớn hơn thì dòng điện nhỏ hơn."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "battery1.power",
+            "min": 0.02,
+            "max": 0.14
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "An LED needs the right direction and something that limits its current. In return, it needs far less current than a filament lamp.\n\nWhere do you see LEDs every day?",
+          "vi": "Đèn LED cần đúng chiều và cần một thứ hạn chế dòng điện. Bù lại, nó cần dòng điện nhỏ hơn nhiều so với bóng đèn sợi đốt.\n\nHằng ngày em thấy đèn LED ở đâu?"
+        }
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {
+        "view": "picture"
+      },
+      "tray": ["circuit.led", "circuit.resistor", "circuit.battery", "circuit.ammeter"],
+      "parts": [
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [-65, -20],
+          "props": {
+            "resistance": 150
+          }
+        },
+        {
+          "id": "ammeter1",
+          "type": "circuit.ammeter",
+          "at": [0, -20],
+          "props": {}
+        },
+        {
+          "id": "led1",
+          "type": "circuit.led",
+          "at": [65, -20],
+          "rotation": 180,
+          "props": {}
+        },
+        {
+          "id": "battery1",
+          "type": "circuit.battery",
+          "at": [0, 60],
+          "props": {
+            "voltage": 4.5
+          }
+        }
+      ],
+      "connections": [
+        ["battery1.plus", "resistor1.a"],
+        ["resistor1.b", "ammeter1.a"],
+        ["ammeter1.b", "led1.cathode"],
+        ["led1.anode", "battery1.minus"]
+      ],
+      "displays": []
+    }
+  ]
+}

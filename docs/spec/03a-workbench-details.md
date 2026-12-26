@@ -104,7 +104,7 @@ Prefixes: p, n, u or µ, m, k or K, M, G. `m` and `M` are different. They may st
 | Standard | 3 significant figures | On request |
 | Advanced | 4 significant figures | With ± |
 
-What the user typed is never rounded. At every level, a reading with the grade "trend only" is marked with ≈, in words for screen readers.
+What the user typed is never rounded. At every level, a reading with the grade "trend only" is marked with ≈, in words for screen readers. An ohmmeter whose ends nothing joins shows “> 1.00 GΩ”, the most that it can measure.
 
 ## Running
 

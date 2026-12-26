@@ -1,0 +1,61 @@
+{
+  "syllabuses": [
+    {
+      "name": "Cambridge IGCSE 0625",
+      "subject": "Physics",
+      "years": "2026-2028",
+      "address": "https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf",
+      "sections": [
+        "2.2.2",
+        "4.2.1",
+        "4.2.2",
+        "4.2.3",
+        "4.2.4",
+        "4.2.5",
+        "4.3.1",
+        "4.3.2",
+        "4.3.3",
+        "4.4",
+        "4.5.1",
+        "4.5.2",
+        "4.5.3",
+        "4.5.4",
+        "4.5.5",
+        "4.5.6"
+      ]
+    },
+    {
+      "name": "Cambridge International AS & A Level 9702",
+      "subject": "Physics",
+      "years": "2025-2027",
+      "address": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",
+      "sections": [
+        "9.1",
+        "9.2",
+        "9.3",
+        "10.1",
+        "10.2",
+        "10.3",
+        "19.1",
+        "19.2",
+        "19.3",
+        "21.1",
+        "21.2"
+      ]
+    },
+    {
+      "name": "Cambridge IGCSE 0478",
+      "subject": "Computer Science",
+      "years": "2026-2028",
+      "address": "https://www.cambridgeinternational.org/Images/697167-2026-2028-syllabus.pdf",
+      "sections": ["10"]
+    },
+    {
+      "name": "Cambridge International AS & A Level 9618",
+      "subject": "Computer Science",
+      "years": "2027-2029",
+      "address": "https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf",
+      "sections": ["3.2", "15.2"]
+    }
+  ]
+}

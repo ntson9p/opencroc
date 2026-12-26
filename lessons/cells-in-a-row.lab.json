@@ -1,0 +1,181 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Cells in a row",
+    "vi": "Các pin nối tiếp nhau"
+  },
+  "level": "starter",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0625: 4.2.3", "Cambridge IGCSE 0625: 4.3.2"],
+    "steps": [
+      {
+        "text": {
+          "en": "The lamp is made for 4.5 V, but one cell has only 1.5 V. Press “Run”. How bright is the lamp?\n\nHow many cells does it need? Write down your answer.",
+          "vi": "Bóng đèn được làm cho 4,5 V, nhưng một pin chỉ có 1,5 V. Bấm “Chạy”. Đèn sáng thế nào?\n\nNó cần bao nhiêu pin? Hãy viết câu trả lời."
+        }
+      },
+      {
+        "text": {
+          "en": "Drag a second cell from the list onto the wire beside the first cell. The + of one cell must meet the − of the other. What does the voltmeter show?",
+          "vi": "Kéo pin thứ hai từ danh sách thả vào đoạn dây bên cạnh pin thứ nhất. Cực + của pin này phải gặp cực − của pin kia. Vôn kế chỉ bao nhiêu?"
+        },
+        "hint": {
+          "en": "Does the voltmeter show 0 V? Then the second cell is the wrong way round. Undo that, and put it beside the first cell at the bottom.",
+          "vi": "Vôn kế chỉ 0 V à? Vậy là pin thứ hai bị ngược chiều. Hãy hoàn tác rồi đặt nó bên cạnh pin thứ nhất ở phía dưới."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "min": 2.9,
+            "max": 3.1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "3 V are twice 1.5 V. The voltages of cells in a row add up. Give the lamp the voltage that it is made for.",
+          "vi": "3 V gấp đôi 1,5 V. Hiệu điện thế của các pin nối tiếp cộng lại với nhau. Hãy cho bóng đèn đúng hiệu điện thế mà nó cần."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "min": 4.4,
+            "max": 4.6
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Scene 2: somebody was in a hurry and put in one of the three cells the wrong way round. What will the voltmeter show? Work it out first. Then press “Run” and close the switch.\n\nAfter that, repair the circuit.",
+          "vi": "Cảnh 2: có người vội vàng nên lắp ngược một trong ba pin. Vôn kế sẽ chỉ bao nhiêu? Hãy tính trước. Sau đó bấm “Chạy” và đóng công tắc.\n\nTiếp theo, hãy sửa lại mạch điện."
+        },
+        "hint": {
+          "en": "Delete the cell in the middle and join the gap with a new one from the list. Or delete its two wires and connect it the other way round.",
+          "vi": "Xoá pin ở giữa rồi lấp chỗ trống bằng một pin mới trong danh sách. Hoặc xoá hai dây của nó rồi nối theo chiều ngược lại."
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "min": 4.4,
+            "max": 4.6
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Two cells gave 3 V together, and the third one worked against them. So only 1.5 V were left.\n\nLook into a torch or a remote control. How many cells are in it? Which voltage do they give together?",
+          "vi": "Hai pin cùng cho 3 V, còn pin thứ ba chống lại chúng. Vì vậy chỉ còn 1,5 V.\n\nHãy mở một chiếc đèn pin hoặc điều khiển từ xa. Bên trong có bao nhiêu pin? Chúng cho hiệu điện thế tổng cộng là bao nhiêu?"
+        },
+        "scene": "scene2"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {
+        "view": "picture"
+      },
+      "tray": ["circuit.cell"],
+      "parts": [
+        {
+          "id": "voltmeter1",
+          "type": "circuit.voltmeter",
+          "at": [0, -80],
+          "props": {}
+        },
+        {
+          "id": "lamp1",
+          "type": "circuit.lamp",
+          "at": [0, -10],
+          "props": {
+            "ratedVoltage": 4.5,
+            "ratedPower": 0.9
+          }
+        },
+        {
+          "id": "cell1",
+          "type": "circuit.cell",
+          "at": [-55, 60],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["cell1.plus", "lamp1.a"],
+        ["lamp1.b", "cell1.minus"],
+        ["voltmeter1.a", "lamp1.a"],
+        ["voltmeter1.b", "lamp1.b"]
+      ],
+      "displays": []
+    },
+    {
+      "id": "scene2",
+      "subject": "circuit",
+      "settings": {
+        "view": "picture"
+      },
+      "tray": ["circuit.cell"],
+      "parts": [
+        {
+          "id": "voltmeter1",
+          "type": "circuit.voltmeter",
+          "at": [0, -80],
+          "props": {}
+        },
+        {
+          "id": "lamp1",
+          "type": "circuit.lamp",
+          "at": [0, -10],
+          "props": {
+            "ratedVoltage": 4.5,
+            "ratedPower": 0.9
+          }
+        },
+        {
+          "id": "switch1",
+          "type": "circuit.switch",
+          "at": [-75, -10],
+          "props": {}
+        },
+        {
+          "id": "cell1",
+          "type": "circuit.cell",
+          "at": [-60, 60],
+          "props": {}
+        },
+        {
+          "id": "cell2",
+          "type": "circuit.cell",
+          "at": [0, 60],
+          "rotation": 180,
+          "props": {}
+        },
+        {
+          "id": "cell3",
+          "type": "circuit.cell",
+          "at": [60, 60],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["cell1.plus", "switch1.a"],
+        ["switch1.b", "lamp1.a"],
+        ["cell1.minus", "cell2.minus"],
+        ["cell2.plus", "cell3.plus"],
+        ["lamp1.b", "cell3.minus"],
+        ["voltmeter1.a", "lamp1.a"],
+        ["voltmeter1.b", "lamp1.b"]
+      ],
+      "displays": []
+    }
+  ]
+}

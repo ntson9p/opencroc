@@ -27,8 +27,8 @@
       },
       {
         "text": {
-          "en": "Pause. Point at the curve of the voltage, and find the time at which it has fallen to 37% of its first value, that is 2.2 V. This is the time constant. Compare it with the product R·C.",
-          "vi": "Bấm tạm dừng. Trỏ vào đường hiệu điện thế và tìm thời điểm hiệu điện thế giảm còn 37% giá trị ban đầu, tức là 2,2 V. Đó là hằng số thời gian. Hãy so sánh với tích R·C."
+          "en": "Press “Pause”. Point at the curve of the voltage, and find the time at which 37% of the first value is left, that is 2.2 V. This is the time constant. Compare it with the product R·C.",
+          "vi": "Bấm “Tạm dừng”. Trỏ vào đường hiệu điện thế và tìm thời điểm còn lại 37% giá trị ban đầu, tức là 2,2 V. Đó là hằng số thời gian. Hãy so sánh với tích R·C."
         },
         "hint": {
           "en": "After the time R·C, a share of 1/e ≈ 0.37 is left. Zooming in helps to read the time.",
@@ -37,8 +37,8 @@
       },
       {
         "text": {
-          "en": "The voltage falls quickly at first, then more and more slowly. Look at the current in the second strip: why does it fall together with the voltage?\n\nThe area under the current is the charge that has flowed. Set mark A at the beginning and mark B at the end, choose the line of the current, and compare the area with Q = C·U.",
-          "vi": "Lúc đầu hiệu điện thế giảm nhanh, sau đó chậm dần. Hãy nhìn dòng điện ở phần đồ thị thứ hai: vì sao nó giảm cùng với hiệu điện thế?\n\nDiện tích dưới đường dòng điện là điện lượng đã chạy qua. Đặt mốc A ở đầu và mốc B ở cuối, chọn đường của dòng điện, rồi so sánh diện tích với Q = C·U."
+          "en": "The voltage falls quickly at first, then more slowly. Why does the current in the lower strip fall together with it?\n\nThe area under the current is the charge that has flowed. Set mark A at the beginning and mark B at the end, choose the line of the current, and compare the area with Q = C·U.",
+          "vi": "Lúc đầu hiệu điện thế giảm nhanh, sau đó chậm dần. Vì sao dòng điện ở phần dưới giảm cùng với nó?\n\nDiện tích dưới đường dòng điện là điện lượng đã chạy qua. Đặt mốc A ở đầu và mốc B ở cuối, chọn đường của dòng điện, rồi so sánh diện tích với Q = C·U."
         },
         "hint": {
           "en": "C·U = 0.001 F · 6 V = 6 mC. The graph shows the current through the resistor, which is positive here.",

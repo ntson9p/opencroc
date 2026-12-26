@@ -27,6 +27,10 @@ const YES_NO: ReadonlySet<string> = new Set([
   "overRange",
 ]);
 
+const OHMMETER = "circuit.ohmmeter";
+/** An ohmmeter measures no more than this. */
+const MOST_OHMS = 1e9;
+
 export interface Accuracy {
   /** How accurate a quantity such as "lamp1.current" is, if this is known. */
   explain(quantity: string): { readonly grade: "checked" | "trendOnly" } | undefined;
@@ -108,6 +112,10 @@ export class SceneWords implements Words {
       return this.#translator.text(value > 0.5 ? "value.yes" : "value.no");
     }
     const text = this.#translator.quantity(value, unit, this.#level);
+    // Nothing joins the ends of an ohmmeter, or hardly anything.
+    if (name === "resistance" && value >= MOST_OHMS && this.part(part)?.type === OHMMETER) {
+      return `>\u00a0${text}`;
+    }
     const trend = this.#accuracy.explain(`${part}.${name}`)?.grade === "trendOnly";
     return trend ? `≈${text}` : text;
   }

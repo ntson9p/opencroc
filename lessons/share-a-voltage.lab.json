@@ -1,0 +1,254 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Share a voltage",
+    "vi": "Chia hiệu điện thế"
+  },
+  "level": "standard",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0625: 4.3.3", "Cambridge International AS & A Level 9702: 10.3"],
+    "steps": [
+      {
+        "text": {
+          "en": "Two equal resistors share the 12 V of the battery. The voltmeter shows the share of R2: 6 V.\n\nWhat will it show if R2 has 2 kΩ? Write down your answer. Then change R2.",
+          "vi": "Hai điện trở bằng nhau chia nhau 12 V của bộ pin. Vôn kế chỉ phần của R2: 6 V.\n\nNếu R2 là 2 kΩ thì vôn kế sẽ chỉ bao nhiêu? Hãy viết câu trả lời, rồi thay đổi R2."
+        },
+        "checks": [
+          {
+            "type": "property",
+            "property": "resistor2.resistance",
+            "value": 2000
+          },
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "min": 7.9,
+            "max": 8.1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "8 V are two thirds of 12 V. The same current flows through both resistors, so the larger one needs the larger share: U2/U = R2/(R1 + R2).\n\nNow the voltmeter should show 9 V. Calculate which resistors you need, then try.",
+          "vi": "8 V là hai phần ba của 12 V. Cùng một dòng điện chạy qua cả hai điện trở nên điện trở lớn hơn nhận phần lớn hơn: U2/U = R2/(R1 + R2).\n\nBây giờ vôn kế phải chỉ 9 V. Hãy tính xem cần những điện trở nào rồi thử."
+        },
+        "hint": {
+          "en": "9 V are three quarters of 12 V. So R2 must be three quarters of both together, or three times R1.",
+          "vi": "9 V là ba phần tư của 12 V. Vậy R2 phải bằng ba phần tư của cả hai cộng lại, tức là gấp ba lần R1."
+        },
+        "checks": [
+          {
+            "type": "property",
+            "property": "battery1.voltage",
+            "value": 12
+          },
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "min": 8.95,
+            "max": 9.05
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Scene 2: a potentiometer is one resistor with a sliding contact. The contact divides it into two parts. Move it until the voltmeter shows 3 V.",
+          "vi": "Cảnh 2: chiết áp là một điện trở có con chạy. Con chạy chia nó thành hai phần. Hãy dịch con chạy đến khi vôn kế chỉ 3 V."
+        },
+        "hint": {
+          "en": "Click the potentiometer and use its slider.",
+          "vi": "Bấm vào chiết áp và dùng thanh trượt của nó."
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "property",
+            "property": "battery1.voltage",
+            "value": 12
+          },
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "min": 2.9,
+            "max": 3.1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "3 V would be right for a small lamp. Connect the lamp beside the voltmeter. Will it shine? Give a reason before you try.",
+          "vi": "3 V sẽ vừa cho một bóng đèn nhỏ. Hãy nối bóng đèn song song với vôn kế. Đèn có sáng không? Hãy nêu lí do trước khi thử."
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "max": 0.5
+          },
+          {
+            "type": "value",
+            "quantity": "lamp1.power",
+            "min": 0.0001
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The lamp stays dark, and the voltmeter shows almost nothing. Compared with the potentiometer, the lamp has a tiny resistance. Both in parallel have even less, so they get only a tiny share.\n\nWhy does a voltmeter not disturb the divider? What must be true for everything else that you connect to it?",
+          "vi": "Đèn vẫn tối và vôn kế chỉ gần như bằng không. So với chiết áp, bóng đèn có điện trở rất nhỏ. Cả hai mắc song song còn nhỏ hơn nữa, nên chỉ nhận một phần rất nhỏ.\n\nVì sao vôn kế không làm ảnh hưởng đến mạch chia? Những thứ khác nối vào mạch phải thoả mãn điều gì?"
+        },
+        "scene": "scene2"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.resistor"],
+      "parts": [
+        {
+          "id": "battery1",
+          "type": "circuit.battery",
+          "at": [-80, 0],
+          "rotation": 90,
+          "props": {
+            "voltage": 12
+          }
+        },
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [0, -40],
+          "rotation": 90,
+          "text": {
+            "en": "R1",
+            "vi": "R1"
+          },
+          "props": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "resistor2",
+          "type": "circuit.resistor",
+          "at": [0, 40],
+          "rotation": 90,
+          "text": {
+            "en": "R2",
+            "vi": "R2"
+          },
+          "props": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "voltmeter1",
+          "type": "circuit.voltmeter",
+          "at": [70, 40],
+          "rotation": 90,
+          "props": {}
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [0, -75],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [0, 75],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [0, 0],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["battery1.plus", "corner1.point"],
+        ["corner1.point", "resistor1.a"],
+        ["resistor1.b", "corner3.point"],
+        ["corner3.point", "resistor2.a"],
+        ["resistor2.b", "corner2.point"],
+        ["corner2.point", "battery1.minus"],
+        ["voltmeter1.a", "corner3.point"],
+        ["voltmeter1.b", "corner2.point"]
+      ],
+      "displays": []
+    },
+    {
+      "id": "scene2",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.lamp", "circuit.resistor", "circuit.potentiometer"],
+      "parts": [
+        {
+          "id": "battery1",
+          "type": "circuit.battery",
+          "at": [-90, 0],
+          "rotation": 90,
+          "props": {
+            "voltage": 12
+          }
+        },
+        {
+          "id": "potentiometer1",
+          "type": "circuit.potentiometer",
+          "at": [-20, 0],
+          "rotation": 270,
+          "props": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "voltmeter1",
+          "type": "circuit.voltmeter",
+          "at": [50, 30],
+          "rotation": 90,
+          "props": {}
+        },
+        {
+          "id": "lamp1",
+          "type": "circuit.lamp",
+          "at": [110, 30],
+          "rotation": 90,
+          "props": {
+            "ratedVoltage": 3,
+            "ratedPower": 0.6
+          }
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-20, -60],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [-20, 70],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["battery1.plus", "corner1.point"],
+        ["corner1.point", "potentiometer1.b"],
+        ["potentiometer1.a", "corner2.point"],
+        ["corner2.point", "battery1.minus"],
+        ["voltmeter1.a", "potentiometer1.wiper"],
+        ["voltmeter1.b", "corner2.point"]
+      ],
+      "displays": []
+    }
+  ]
+}

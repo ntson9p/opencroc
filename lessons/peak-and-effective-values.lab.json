@@ -1,0 +1,404 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "What does 12 V a.c. mean?",
+    "vi": "12 V xoay chiều nghĩa là gì?"
+  },
+  "level": "advanced",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge International AS & A Level 9702: 21.1"],
+    "steps": [
+      {
+        "text": {
+          "en": "The a.c. supply says 12 V and 50 Hz. To see its voltage in “Graph 1”, choose “Speed” 0.01× and press “Run”.\n\nWhat is the highest voltage, and how long does one period take?",
+          "vi": "Nguồn xoay chiều ghi 12 V và 50 Hz. Để thấy hiệu điện thế của nó trên “Đồ thị 1”, hãy chọn “Tốc độ” 0,01× và bấm “Chạy”.\n\nHiệu điện thế cao nhất là bao nhiêu, và một chu kì kéo dài bao lâu?"
+        },
+        "hint": {
+          "en": "Pause, and point at the curve to read values.",
+          "vi": "Tạm dừng rồi trỏ vào đường cong để đọc giá trị."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "acSupply1.voltage",
+            "min": 16.5
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Nearly 17 V, and 20 ms. So why does it say 12 V?\n\nTwo equal lamps: one gets a.c., the other one d.c. With which direct voltage are both equally bright: 0 V, 12 V or 17 V? Decide. Then choose “Speed” 1× and find it with the slider.",
+          "vi": "Gần 17 V và 20 ms. Vậy vì sao lại ghi 12 V?\n\nHai bóng đèn giống nhau: một bóng dùng dòng điện xoay chiều, bóng kia dùng dòng điện một chiều. Với hiệu điện thế một chiều nào thì hai bóng sáng như nhau: 0 V, 12 V hay 17 V? Hãy dự đoán. Sau đó chọn “Tốc độ” 1× và tìm bằng thanh trượt."
+        },
+        "hint": {
+          "en": "Compare the two powers.",
+          "vi": "Hãy so sánh hai công suất."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "lamp1.power",
+            "min": 5.8,
+            "max": 6.2
+          },
+          {
+            "type": "value",
+            "quantity": "lamp2.power",
+            "min": 5.9,
+            "max": 6.1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "12 V is the effective value: this direct voltage gives the same power. Scene 2 shows why it is not the average, which would be zero.\n\nUse “Speed” 0.01× again. How does the power of the resistor change? Compare its peak with its mean.",
+          "vi": "12 V là giá trị hiệu dụng: hiệu điện thế một chiều này cho cùng công suất. Cảnh 2 cho thấy vì sao đó không phải là giá trị trung bình, vốn bằng không.\n\nLại dùng “Tốc độ” 0,01×. Công suất của điện trở thay đổi thế nào? Hãy so sánh giá trị cực đại với giá trị trung bình của nó."
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "resistor1.power",
+            "min": 11.5
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The power swings between 0 W and 12 W, twice in each period, and is never negative. Its mean is exactly half, 6 W. So U²/R must be half of the peak: the effective voltage is the peak divided by √2.\n\nWhat would it be for a square wave with the same peak? Try it in scene 3.",
+          "vi": "Công suất dao động giữa 0 W và 12 W, hai lần trong mỗi chu kì, và không bao giờ âm. Trung bình đúng bằng một nửa, 6 W. Vậy U²/R phải bằng nửa giá trị cực đại: hiệu điện thế hiệu dụng là giá trị cực đại chia cho √2.\n\nVới sóng vuông có cùng giá trị cực đại thì sao? Hãy thử ở cảnh 3."
+        },
+        "hint": {
+          "en": "Choose “Speed” 1×, press “Run”, and set the waveform of the generator to square.",
+          "vi": "Chọn “Tốc độ” 1×, bấm “Chạy”, và đặt dạng sóng của máy phát thành sóng vuông."
+        },
+        "scene": "scene3",
+        "checks": [
+          {
+            "type": "property",
+            "property": "signalGenerator1.waveform",
+            "value": "square"
+          },
+          {
+            "type": "value",
+            "quantity": "voltmeter1.rmsVoltage",
+            "min": 16.8,
+            "max": 17.2
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "For the square wave, effective value and peak are equal: its voltage always has full size, only its direction changes.\n\nThe mains has an effective voltage of 230 V. Which voltage must its cables stand at least? Never test this in reality!",
+          "vi": "Với sóng vuông, giá trị hiệu dụng và giá trị cực đại bằng nhau: độ lớn hiệu điện thế luôn như nhau, chỉ có chiều thay đổi.\n\nĐiện lưới có hiệu điện thế hiệu dụng 230 V. Dây cáp của nó ít nhất phải chịu được hiệu điện thế bao nhiêu? Không bao giờ được thử điều này trong thực tế!"
+        },
+        "scene": "scene3"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.lamp", "circuit.dcSupply", "circuit.acSupply"],
+      "parts": [
+        {
+          "id": "acSupply1",
+          "type": "circuit.acSupply",
+          "at": [-140, 15],
+          "rotation": 90,
+          "props": {
+            "rmsVoltage": 12
+          }
+        },
+        {
+          "id": "lamp1",
+          "type": "circuit.lamp",
+          "at": [-45, 15],
+          "rotation": 90,
+          "text": {
+            "en": "Lamp 1",
+            "vi": "Đèn 1"
+          },
+          "props": {
+            "ratedVoltage": 12,
+            "ratedPower": 6
+          }
+        },
+        {
+          "id": "dcSupply1",
+          "type": "circuit.dcSupply",
+          "at": [50, 15],
+          "rotation": 90,
+          "props": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "lamp2",
+          "type": "circuit.lamp",
+          "at": [130, 15],
+          "rotation": 90,
+          "text": {
+            "en": "Lamp 2",
+            "vi": "Đèn 2"
+          },
+          "props": {
+            "ratedVoltage": 12,
+            "ratedPower": 6
+          }
+        },
+        {
+          "id": "number1",
+          "type": "common.number",
+          "at": [-100, -55],
+          "props": {
+            "quantity": "lamp1.power"
+          }
+        },
+        {
+          "id": "number2",
+          "type": "common.number",
+          "at": [100, -55],
+          "props": {
+            "quantity": "lamp2.power"
+          }
+        },
+        {
+          "id": "slider1",
+          "type": "common.slider",
+          "at": [0, -55],
+          "props": {
+            "target": "dcSupply1.voltage",
+            "min": 0,
+            "max": 20
+          }
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-140, -25],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [-45, -25],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [-140, 55],
+          "props": {}
+        },
+        {
+          "id": "corner4",
+          "type": "circuit.junction",
+          "at": [-45, 55],
+          "props": {}
+        },
+        {
+          "id": "corner5",
+          "type": "circuit.junction",
+          "at": [50, -25],
+          "props": {}
+        },
+        {
+          "id": "corner6",
+          "type": "circuit.junction",
+          "at": [130, -25],
+          "props": {}
+        },
+        {
+          "id": "corner7",
+          "type": "circuit.junction",
+          "at": [50, 55],
+          "props": {}
+        },
+        {
+          "id": "corner8",
+          "type": "circuit.junction",
+          "at": [130, 55],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["acSupply1.plus", "corner1.point"],
+        ["corner1.point", "corner2.point"],
+        ["corner2.point", "lamp1.a"],
+        ["lamp1.b", "corner4.point"],
+        ["corner4.point", "corner3.point"],
+        ["corner3.point", "acSupply1.minus"],
+        ["dcSupply1.plus", "corner5.point"],
+        ["corner5.point", "corner6.point"],
+        ["corner6.point", "lamp2.a"],
+        ["lamp2.b", "corner8.point"],
+        ["corner8.point", "corner7.point"],
+        ["corner7.point", "dcSupply1.minus"]
+      ],
+      "displays": [
+        {
+          "id": "graph1",
+          "type": "graph",
+          "y": ["acSupply1.voltage"]
+        }
+      ]
+    },
+    {
+      "id": "scene2",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.resistor", "circuit.acSupply"],
+      "parts": [
+        {
+          "id": "acSupply1",
+          "type": "circuit.acSupply",
+          "at": [-50, 0],
+          "rotation": 90,
+          "props": {
+            "rmsVoltage": 12
+          }
+        },
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [50, 0],
+          "rotation": 90,
+          "props": {
+            "resistance": 24,
+            "maxPower": 50
+          }
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-50, -40],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [50, -40],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [-50, 40],
+          "props": {}
+        },
+        {
+          "id": "corner4",
+          "type": "circuit.junction",
+          "at": [50, 40],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["acSupply1.plus", "corner1.point"],
+        ["corner1.point", "corner2.point"],
+        ["corner2.point", "resistor1.a"],
+        ["resistor1.b", "corner4.point"],
+        ["corner4.point", "corner3.point"],
+        ["corner3.point", "acSupply1.minus"]
+      ],
+      "displays": [
+        {
+          "id": "graph1",
+          "type": "graph",
+          "y": ["acSupply1.voltage", "resistor1.power"]
+        }
+      ]
+    },
+    {
+      "id": "scene3",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.resistor", "circuit.signalGenerator", "circuit.voltmeter"],
+      "parts": [
+        {
+          "id": "signalGenerator1",
+          "type": "circuit.signalGenerator",
+          "at": [-110, 0],
+          "rotation": 90,
+          "props": {
+            "amplitude": 17,
+            "frequency": 50
+          }
+        },
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [5, 0],
+          "rotation": 90,
+          "props": {
+            "resistance": 24,
+            "maxPower": 50
+          }
+        },
+        {
+          "id": "voltmeter1",
+          "type": "circuit.voltmeter",
+          "at": [70, 0],
+          "rotation": 90,
+          "props": {}
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-110, -40],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [5, -40],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [70, -40],
+          "props": {}
+        },
+        {
+          "id": "corner4",
+          "type": "circuit.junction",
+          "at": [-110, 40],
+          "props": {}
+        },
+        {
+          "id": "corner5",
+          "type": "circuit.junction",
+          "at": [5, 40],
+          "props": {}
+        },
+        {
+          "id": "corner6",
+          "type": "circuit.junction",
+          "at": [70, 40],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["signalGenerator1.plus", "corner1.point"],
+        ["corner1.point", "corner2.point"],
+        ["corner2.point", "corner3.point"],
+        ["corner2.point", "resistor1.a"],
+        ["corner3.point", "voltmeter1.a"],
+        ["resistor1.b", "corner5.point"],
+        ["voltmeter1.b", "corner6.point"],
+        ["corner6.point", "corner5.point"],
+        ["corner5.point", "corner4.point"],
+        ["corner4.point", "signalGenerator1.minus"]
+      ],
+      "displays": []
+    }
+  ]
+}

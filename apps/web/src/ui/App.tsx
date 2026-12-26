@@ -129,7 +129,7 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
           <div className="middle">
             <BenchView />
             <SceneTabs />
-            {!presenting && scene.displays.length > 0 && <Panel />}
+            {!presenting && scene.displays.length > 0 && <Panel added={panel.added} />}
           </div>
         </main>
       </div>
@@ -189,7 +189,7 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
         <div className="middle">
           <BenchView onEdit={onEdit} />
           <SceneTabs />
-          {panel.open && <Panel onClose={panel.toggle} />}
+          {panel.open && <Panel added={panel.added} onClose={panel.toggle} />}
         </div>
         {/* biome-ignore lint/a11y/noStaticElementInteractions: the keys belong to the fields inside */}
         <div
@@ -243,12 +243,19 @@ function useSound() {
 
 /** Graphs and tables are shown as soon as there are any, until the user closes them. */
 function usePanel(scene: string, count: number) {
-  const [state, setState] = useState({ scene, count, open: count > 0 });
+  const first = { scene, count, open: count > 0, added: false };
+  const [state, setState] = useState(first);
   // A graph was added, or another scene is shown.
-  if (state.scene !== scene) setState({ scene, count, open: count > 0 });
-  else if (state.count !== count)
-    setState({ scene, count, open: state.open || count > state.count });
-  return { open: state.open, toggle: () => setState((old) => ({ ...old, open: !old.open })) };
+  if (state.scene !== scene) setState(first);
+  else if (state.count !== count) {
+    const added = count > state.count;
+    setState({ scene, count, open: state.open || added, added: state.added || added });
+  }
+  return {
+    open: state.open,
+    added: state.added,
+    toggle: () => setState((old) => ({ ...old, open: !old.open })),
+  };
 }
 
 /** Opens labs from files and links. Work that could not be stored is never replaced unasked. */

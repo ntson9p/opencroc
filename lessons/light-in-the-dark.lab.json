@@ -1,0 +1,228 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Light that comes on in the dark",
+    "vi": "Đèn tự sáng khi trời tối"
+  },
+  "level": "standard",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0625: 4.3.3", "Cambridge International AS & A Level 9702: 10.3"],
+    "steps": [
+      {
+        "text": {
+          "en": "The light-dependent resistor (LDR) and R1 share 5 V. The voltmeter shows the share of R1. In the dark, the LDR has a larger resistance.\n\nWill the voltmeter show more or less when it gets dark? Decide, press “Run” and set the slider to 10 lx.",
+          "vi": "Quang điện trở (LDR) và R1 chia nhau 5 V. Vôn kế chỉ phần của R1. Khi tối, LDR có điện trở lớn hơn.\n\nKhi trời tối dần, vôn kế sẽ chỉ nhiều hơn hay ít hơn? Hãy dự đoán, bấm “Chạy” rồi đặt thanh trượt ở 10 lx."
+        },
+        "hint": {
+          "en": "You can also click the light value beside the LDR and type a number.",
+          "vi": "Em cũng có thể bấm vào giá trị độ rọi bên cạnh LDR và gõ một số."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "min": 2.3,
+            "max": 2.7
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "At 10 lx, both have 10 kΩ, so each gets 2.5 V.\n\nThe Schmitt inverter gives 5 V at its output once its input falls to 2 V. Connect its output to R2, so that it can light the LED. Then make it darker until the LED shines.",
+          "vi": "Ở 10 lx, cả hai đều có 10 kΩ nên mỗi cái nhận 2,5 V.\n\nCổng đảo Schmitt cho 5 V ở đầu ra khi đầu vào giảm đến 2 V. Hãy nối đầu ra của nó với R2 để nó có thể thắp sáng đèn LED. Sau đó làm tối dần đến khi đèn LED sáng."
+        },
+        "hint": {
+          "en": "The output is on the right side of the inverter.",
+          "vi": "Đầu ra nằm ở bên phải của cổng đảo."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "led1.current",
+            "min": 0.005
+          },
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "max": 2.05
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Remember at which light the LED came on. Now make it brighter again, step by step. Does the LED go out at the same value?",
+          "vi": "Hãy nhớ đèn LED sáng ở độ rọi nào. Bây giờ làm sáng dần trở lại, từng chút một. Đèn LED có tắt ở cùng giá trị đó không?"
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "led1.current",
+            "max": 0.0001
+          },
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "min": 2.95
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The LED comes on below 5.6 lx, at 2 V, but it goes out only above 17.8 lx, at 3 V. This gap is called hysteresis. Without it, the LED would flicker at dusk.\n\nNow the LED should already shine at 20 lx. Set the light to 20 lx, then change R1.",
+          "vi": "Đèn LED sáng khi dưới 5,6 lx, ở 2 V, nhưng chỉ tắt khi trên 17,8 lx, ở 3 V. Khoảng cách này gọi là hiện tượng trễ. Nếu không có nó, đèn LED sẽ nhấp nháy lúc chạng vạng.\n\nBây giờ đèn LED phải sáng ngay ở 20 lx. Hãy đặt độ rọi 20 lx rồi thay đổi R1."
+        },
+        "hint": {
+          "en": "The voltmeter must fall to 2 V. Should the share of R1 be larger or smaller?",
+          "vi": "Vôn kế phải giảm đến 2 V. Phần của R1 phải lớn hơn hay nhỏ hơn?"
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "led1.current",
+            "min": 0.005
+          },
+          {
+            "type": "value",
+            "quantity": "ldr1.resistance",
+            "min": 5800,
+            "max": 6500
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Does your light also go out in bright light, at 200 lx? If not, R1 is too small.\n\nStreet lights work like this. Where would you mount the LDR of a street light, so that the lamp does not shine on it? What would happen otherwise?",
+          "vi": "Đèn của em có tắt khi trời sáng, ở 200 lx không? Nếu không thì R1 quá nhỏ.\n\nĐèn đường hoạt động như vậy. Em sẽ lắp LDR của đèn đường ở đâu để đèn không chiếu vào nó? Nếu không thì điều gì sẽ xảy ra?"
+        }
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.resistor", "circuit.led", "circuit.ldr"],
+      "parts": [
+        {
+          "id": "dcSupply1",
+          "type": "circuit.dcSupply",
+          "at": [-120, 0],
+          "rotation": 90,
+          "props": {
+            "voltage": 5
+          }
+        },
+        {
+          "id": "ldr1",
+          "type": "circuit.ldr",
+          "at": [-50, -40],
+          "rotation": 90,
+          "text": {
+            "en": "LDR",
+            "vi": "LDR"
+          },
+          "props": {}
+        },
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [-50, 40],
+          "rotation": 90,
+          "text": {
+            "en": "R1",
+            "vi": "R1"
+          },
+          "props": {
+            "resistance": 10000
+          }
+        },
+        {
+          "id": "voltmeter1",
+          "type": "circuit.voltmeter",
+          "at": [15, 45],
+          "rotation": 90,
+          "props": {}
+        },
+        {
+          "id": "schmittInverter1",
+          "type": "circuit.schmittInverter",
+          "at": [55, 0],
+          "props": {}
+        },
+        {
+          "id": "resistor2",
+          "type": "circuit.resistor",
+          "at": [120, 0],
+          "text": {
+            "en": "R2",
+            "vi": "R2"
+          },
+          "props": {
+            "resistance": 330
+          }
+        },
+        {
+          "id": "led1",
+          "type": "circuit.led",
+          "at": [155, 45],
+          "rotation": 90,
+          "props": {}
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-50, 0],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [-50, 85],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [-120, 85],
+          "props": {}
+        },
+        {
+          "id": "ground1",
+          "type": "circuit.ground",
+          "at": [-120, 105],
+          "props": {}
+        },
+        {
+          "id": "slider1",
+          "type": "common.slider",
+          "at": [20, -90],
+          "props": {
+            "target": "ldr1.illuminance",
+            "min": 0.5,
+            "max": 1000
+          }
+        }
+      ],
+      "connections": [
+        ["dcSupply1.plus", "ldr1.a"],
+        ["ldr1.b", "corner1.point"],
+        ["corner1.point", "resistor1.a"],
+        ["resistor1.b", "corner2.point"],
+        ["dcSupply1.minus", "corner3.point"],
+        ["corner3.point", "ground1.point"],
+        ["corner3.point", "corner2.point"],
+        ["voltmeter1.a", "corner1.point"],
+        ["voltmeter1.b", "corner2.point"],
+        ["corner1.point", "schmittInverter1.in1"],
+        ["resistor2.b", "led1.anode"],
+        ["led1.cathode", "corner2.point"]
+      ],
+      "displays": []
+    }
+  ]
+}

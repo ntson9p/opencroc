@@ -372,7 +372,8 @@ main.guided {
 
 .guided > .activity {
   grid-area: 1 / 1;
-  max-height: max(16rem, 55vh);
+  /* Two rows of parts still fit below it. */
+  max-height: max(16rem, 55vh, 100vh - 19.5rem);
 }
 
 .guided > .library {
@@ -1143,6 +1144,16 @@ dialog .check {
   max-height: 50vh;
   margin-block: 0.75rem;
   overflow-y: auto;
+}
+
+.lab-groups {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.lab-groups > section > .labs {
+  max-height: none;
+  margin-block: 0.4rem 1rem;
 }
 
 .labs li {

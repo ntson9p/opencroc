@@ -1,0 +1,210 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Make a motor turn the other way",
+    "vi": "Đổi chiều quay của động cơ"
+  },
+  "level": "starter",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0625: 4.3.1"],
+    "steps": [
+      {
+        "text": {
+          "en": "Press “Run” and close the switch. In which direction does the motor turn? Remember it.",
+          "vi": "Bấm “Chạy” rồi đóng công tắc. Động cơ quay theo chiều nào? Hãy ghi nhớ."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "motor1.speed",
+            "min": 300
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Now it should turn the other way. You may only change the two wires at the battery. To delete a wire, click it and press “Delete”.",
+          "vi": "Bây giờ động cơ phải quay ngược lại. Em chỉ được thay đổi hai dây ở bộ pin. Muốn xoá một dây, hãy bấm vào nó rồi bấm “Xoá”."
+        },
+        "hint": {
+          "en": "Afterwards the switch must be connected to −, and the motor to +.",
+          "vi": "Sau đó công tắc phải nối với cực −, còn động cơ nối với cực +."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "motor1.speed",
+            "max": -300
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The current now flows through the motor in the other direction, so it turns the other way.\n\nClick the battery and set it to 3 V. What changes, and what does not?",
+          "vi": "Bây giờ dòng điện chạy qua động cơ theo chiều ngược lại, nên động cơ quay ngược lại.\n\nBấm vào bộ pin và đặt nó ở 3 V. Điều gì thay đổi, điều gì không?"
+        },
+        "checks": [
+          {
+            "type": "property",
+            "property": "battery1.voltage",
+            "value": 3
+          },
+          {
+            "type": "value",
+            "quantity": "motor1.speed",
+            "min": -320,
+            "max": -250
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Nobody changes wires in a moving toy car. In scene 2, two two-way switches do it. Press “Run” and follow the current through the wires.\n\nThen make the motor turn the other way.",
+          "vi": "Không ai đổi dây khi xe đồ chơi đang chạy. Trong cảnh 2, hai công tắc hai ngả làm việc đó. Bấm “Chạy” và lần theo dòng điện trong các dây.\n\nSau đó hãy làm cho động cơ quay ngược lại."
+        },
+        "hint": {
+          "en": "Click both switches, one after the other.",
+          "vi": "Bấm vào cả hai công tắc, lần lượt từng cái."
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "motor1.speed",
+            "max": -300
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Each switch joins one end of the motor to + or to −. If you click only one of them, the motor stops. Try it, and explain why.",
+          "vi": "Mỗi công tắc nối một đầu của động cơ với cực + hoặc cực −. Nếu em chỉ bấm một công tắc thì động cơ dừng lại. Hãy thử và giải thích vì sao."
+        },
+        "scene": "scene2"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {
+        "view": "picture"
+      },
+      "tray": ["circuit.switch", "circuit.motor", "circuit.battery"],
+      "parts": [
+        {
+          "id": "switch1",
+          "type": "circuit.switch",
+          "at": [-50, -20],
+          "props": {}
+        },
+        {
+          "id": "motor1",
+          "type": "circuit.motor",
+          "at": [50, -20],
+          "props": {}
+        },
+        {
+          "id": "battery1",
+          "type": "circuit.battery",
+          "at": [0, 60],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["battery1.plus", "switch1.a"],
+        ["switch1.b", "motor1.plus"],
+        ["motor1.minus", "battery1.minus"]
+      ],
+      "displays": []
+    },
+    {
+      "id": "scene2",
+      "subject": "circuit",
+      "settings": {
+        "view": "picture"
+      },
+      "tray": ["circuit.switchSpdt", "circuit.motor", "circuit.battery"],
+      "parts": [
+        {
+          "id": "motor1",
+          "type": "circuit.motor",
+          "at": [0, -20],
+          "props": {}
+        },
+        {
+          "id": "switchSpdt1",
+          "type": "circuit.switchSpdt",
+          "at": [-65, -20],
+          "flipped": true,
+          "text": {
+            "en": "Left",
+            "vi": "Trái"
+          },
+          "props": {}
+        },
+        {
+          "id": "switchSpdt2",
+          "type": "circuit.switchSpdt",
+          "at": [65, -20],
+          "text": {
+            "en": "Right",
+            "vi": "Phải"
+          },
+          "props": {
+            "position": "b"
+          }
+        },
+        {
+          "id": "battery1",
+          "type": "circuit.battery",
+          "at": [-140, -20],
+          "rotation": 90,
+          "props": {}
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-100, -60],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [100, -60],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [-100, 30],
+          "props": {}
+        },
+        {
+          "id": "corner4",
+          "type": "circuit.junction",
+          "at": [100, 30],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["switchSpdt1.common", "motor1.plus"],
+        ["switchSpdt2.common", "motor1.minus"],
+        ["battery1.plus", "corner1.point"],
+        ["switchSpdt1.a", "corner1.point"],
+        ["corner1.point", "corner2.point"],
+        ["corner2.point", "switchSpdt2.a"],
+        ["battery1.minus", "corner3.point"],
+        ["switchSpdt1.b", "corner3.point"],
+        ["corner3.point", "corner4.point"],
+        ["corner4.point", "switchSpdt2.b"]
+      ],
+      "displays": []
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "From alternating to direct current",
+    "vi": "Từ dòng điện xoay chiều đến một chiều"
+  },
+  "level": "advanced",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge International AS & A Level 9702: 21.2"],
+    "steps": [
+      {
+        "text": {
+          "en": "A phone needs direct current, but the socket gives alternating current. Here, one diode stands between the supply and the load.\n\nSketch the voltage across the load. Then choose “Speed” 0.01×, press “Run” and compare with “Graph 1”.",
+          "vi": "Điện thoại cần dòng điện một chiều, nhưng ổ điện cho dòng điện xoay chiều. Ở đây, một đi-ốt nằm giữa nguồn và tải.\n\nHãy phác hoạ hiệu điện thế trên tải. Sau đó chọn “Tốc độ” 0,01×, bấm “Chạy” và so sánh với “Đồ thị 1”."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "resistor1.voltage",
+            "min": 7
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Only one half of each wave gets through: half-wave rectification. The other half is lost.\n\nIn scene 2 there are four diodes in a bridge. How will the curve look now, and will its peak be higher, lower or the same? Decide, then press “Run”.",
+          "vi": "Chỉ một nửa của mỗi sóng đi qua: chỉnh lưu nửa chu kì. Nửa kia bị mất.\n\nTrong cảnh 2 có bốn đi-ốt mắc thành cầu. Bây giờ đường cong trông thế nào, và đỉnh của nó cao hơn, thấp hơn hay như cũ? Hãy dự đoán rồi bấm “Chạy”."
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "resistor1.voltage",
+            "min": 6.5
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Now both halves arrive, as humps in the same direction. The peak is a little lower, because the current always passes two diodes instead of one.\n\nThe voltage still falls to zero 100 times per second. How can a capacitor help? Connect it in parallel with the load.",
+          "vi": "Bây giờ cả hai nửa đều đến nơi, thành những bướu cùng một chiều. Đỉnh thấp hơn một chút vì dòng điện luôn đi qua hai đi-ốt thay vì một.\n\nHiệu điện thế vẫn giảm về không 100 lần mỗi giây. Tụ điện giúp được gì? Hãy mắc nó song song với tải."
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "capacitor1.energy",
+            "min": 0.006
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The capacitor feeds the load between the humps. What remains is called ripple.\n\nSet the capacitor to 2.2 mF. What happens to the ripple? Look also at the lower strip: when does a current still flow through the bridge?",
+          "vi": "Tụ điện cung cấp cho tải giữa các bướu. Phần còn nhấp nhô gọi là độ gợn.\n\nHãy đặt tụ điện thành 2,2 mF. Độ gợn thay đổi thế nào? Hãy nhìn cả phần dưới: bây giờ khi nào còn có dòng điện chạy qua cầu?"
+        },
+        "hint": {
+          "en": "If you type 2.2m, the app understands 2.2 mF.",
+          "vi": "Nếu em gõ 2,2m, ứng dụng hiểu là 2,2 mF."
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "capacitor1.energy",
+            "min": 0.035
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The larger the capacitor, the smaller the ripple. But now it is recharged in short, strong bursts, and the bridge must stand them.\n\nWhat will the ripple do if the load takes twice the current? Give a reason, then set the load to 50 Ω and check.",
+          "vi": "Tụ điện càng lớn thì độ gợn càng nhỏ. Nhưng bây giờ nó được nạp lại bằng những xung ngắn và mạnh, và cầu phải chịu được chúng.\n\nĐộ gợn sẽ thế nào nếu tải lấy dòng điện gấp đôi? Hãy nêu lí do, rồi đặt tải thành 50 Ω và kiểm tra."
+        },
+        "scene": "scene2"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.diode", "circuit.resistor"],
+      "parts": [
+        {
+          "id": "acSupply1",
+          "type": "circuit.acSupply",
+          "at": [-65, 0],
+          "rotation": 90,
+          "props": {
+            "rmsVoltage": 6
+          }
+        },
+        {
+          "id": "diode1",
+          "type": "circuit.diode",
+          "at": [0, -40],
+          "props": {}
+        },
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [65, 0],
+          "rotation": 90,
+          "text": {
+            "en": "Load",
+            "vi": "Tải"
+          },
+          "props": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-65, -40],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [65, -40],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [-65, 40],
+          "props": {}
+        },
+        {
+          "id": "corner4",
+          "type": "circuit.junction",
+          "at": [65, 40],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["acSupply1.plus", "corner1.point"],
+        ["corner1.point", "diode1.anode"],
+        ["diode1.cathode", "corner2.point"],
+        ["corner2.point", "resistor1.a"],
+        ["resistor1.b", "corner4.point"],
+        ["corner4.point", "corner3.point"],
+        ["corner3.point", "acSupply1.minus"]
+      ],
+      "displays": [
+        {
+          "id": "graph1",
+          "type": "graph",
+          "y": ["acSupply1.voltage", "resistor1.voltage"]
+        }
+      ]
+    },
+    {
+      "id": "scene2",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.capacitor", "circuit.resistor"],
+      "parts": [
+        {
+          "id": "acSupply1",
+          "type": "circuit.acSupply",
+          "at": [-130, 0],
+          "rotation": 90,
+          "props": {
+            "rmsVoltage": 6
+          }
+        },
+        {
+          "id": "bridgeRectifier1",
+          "type": "circuit.bridgeRectifier",
+          "at": [-35, 0],
+          "rotation": 90,
+          "props": {}
+        },
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [40, 0],
+          "rotation": 90,
+          "text": {
+            "en": "Load",
+            "vi": "Tải"
+          },
+          "props": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "capacitor1",
+          "type": "circuit.capacitor",
+          "at": [95, 0],
+          "rotation": 90,
+          "props": {
+            "capacitance": 0.00047
+          }
+        }
+      ],
+      "connections": [
+        ["acSupply1.plus", "bridgeRectifier1.ac1"],
+        ["acSupply1.minus", "bridgeRectifier1.ac2"],
+        ["bridgeRectifier1.plus", "resistor1.a"],
+        ["bridgeRectifier1.minus", "resistor1.b"]
+      ],
+      "displays": [
+        {
+          "id": "graph1",
+          "type": "graph",
+          "y": ["resistor1.voltage", "bridgeRectifier1.current"]
+        }
+      ]
+    }
+  ]
+}

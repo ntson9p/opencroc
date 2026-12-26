@@ -1,0 +1,294 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Two batteries, one circuit",
+    "vi": "Hai bộ pin, một mạch điện"
+  },
+  "level": "advanced",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge International AS & A Level 9702: 10.2"],
+    "steps": [
+      {
+        "text": {
+          "en": "Both batteries can supply R3. A1 and A2 count currents towards the upper junction as positive, and A3 counts the current away from it.\n\nFirst only battery 1: calculate the current, press “Run” and close switch 1.",
+          "vi": "Cả hai bộ pin đều có thể cung cấp cho R3. A1 và A2 tính dòng điện chạy vào nút phía trên là dương, còn A3 tính dòng điện chạy ra khỏi nút.\n\nTrước hết chỉ dùng bộ pin 1: hãy tính cường độ dòng điện, bấm “Chạy” và đóng công tắc 1."
+        },
+        "hint": {
+          "en": "The 9 V drive a current through R1 and R3 in series.",
+          "vi": "9 V tạo ra dòng điện qua R1 và R3 mắc nối tiếp."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "ammeter1.current",
+            "min": 0.0222,
+            "max": 0.0228
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "22.5 mA. Now battery 2 will help. Junction: I1 + I2 = I3. Left loop: 9 V = 100 Ω·I1 + 300 Ω·I3. Right loop: 4 V = 200 Ω·I2 + 300 Ω·I3.\n\nSolve the three equations on paper. Then close switch 2 and compare.",
+          "vi": "22,5 mA. Bây giờ thêm bộ pin 2. Tại nút: I1 + I2 = I3. Vòng bên trái: 9 V = 100 Ω·I1 + 300 Ω·I3. Vòng bên phải: 4 V = 200 Ω·I2 + 300 Ω·I3.\n\nHãy giải ba phương trình trên giấy. Sau đó đóng công tắc 2 và so sánh."
+        },
+        "hint": {
+          "en": "Take I1 and I2 from the loop equations, and put them into the junction equation. Only I3 is left.",
+          "vi": "Rút I1 và I2 từ các phương trình vòng rồi thay vào phương trình nút. Chỉ còn lại I3."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "ammeter1.current",
+            "min": 0.0298,
+            "max": 0.0302
+          },
+          {
+            "type": "value",
+            "quantity": "ammeter2.current",
+            "min": -0.0102,
+            "max": -0.0098
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "I1 = 30 mA, I2 = −10 mA and I3 = 20 mA. The minus sign means that this current flows the other way: battery 1 is charging battery 2!\n\nCalculate the power of both batteries and of the three resistors. Where do the 270 mW of battery 1 go?",
+          "vi": "I1 = 30 mA, I2 = −10 mA và I3 = 20 mA. Dấu trừ nghĩa là dòng điện này chạy theo chiều ngược lại: bộ pin 1 đang nạp điện cho bộ pin 2!\n\nHãy tính công suất của hai bộ pin và của ba điện trở. 270 mW của bộ pin 1 đi đâu?"
+        },
+        "hint": {
+          "en": "P = U·I for a battery, and P = I²·R for a resistor.",
+          "vi": "P = U·I đối với bộ pin, và P = I²·R đối với điện trở."
+        }
+      },
+      {
+        "text": {
+          "en": "40 mW charge battery 2, and the resistors take 90 mW, 20 mW and 120 mW. Nothing is missing.\n\nWith which voltage of battery 2 does A2 show exactly zero, although both switches are closed? Calculate it, then set it.",
+          "vi": "40 mW nạp cho bộ pin 2, còn các điện trở nhận 90 mW, 20 mW và 120 mW. Không thiếu gì cả.\n\nVới hiệu điện thế nào của bộ pin 2 thì A2 chỉ đúng bằng không, dù cả hai công tắc đều đóng? Hãy tính rồi đặt giá trị đó."
+        },
+        "hint": {
+          "en": "Without a current in R2, battery 2 must have the same voltage as R3.",
+          "vi": "Khi không có dòng điện qua R2, bộ pin 2 phải có cùng hiệu điện thế với R3."
+        },
+        "checks": [
+          {
+            "type": "property",
+            "property": "switch1.closed",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "switch2.closed",
+            "value": true
+          },
+          {
+            "type": "value",
+            "quantity": "ammeter2.current",
+            "min": -0.0001,
+            "max": 0.0001
+          },
+          {
+            "type": "value",
+            "quantity": "ammeter1.current",
+            "min": 0.022,
+            "max": 0.023
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "At 6.75 V, battery 2 neither gives nor takes anything. Above that, it helps.\n\nWhich quantity stays the same at a junction, and which one if you go once around a loop? Kirchhoff's two laws express exactly that.",
+          "vi": "Ở 6,75 V, bộ pin 2 không cho cũng không nhận gì. Trên mức đó, nó mới giúp thêm.\n\nĐại lượng nào được bảo toàn tại một nút, và đại lượng nào khi đi hết một vòng kín? Hai định luật Kirchhoff nói lên chính điều đó."
+        }
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.battery", "circuit.resistor", "circuit.voltmeter"],
+      "parts": [
+        {
+          "id": "battery1",
+          "type": "circuit.battery",
+          "at": [-105, 35],
+          "rotation": 90,
+          "text": {
+            "en": "Battery 1",
+            "vi": "Bộ pin 1"
+          },
+          "props": {
+            "voltage": 9,
+            "internalResistance": 0
+          }
+        },
+        {
+          "id": "switch1",
+          "type": "circuit.switch",
+          "at": [-105, -25],
+          "rotation": 90,
+          "text": {
+            "en": "Switch 1",
+            "vi": "Công tắc 1"
+          },
+          "props": {}
+        },
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [-75, -70],
+          "text": {
+            "en": "R1",
+            "vi": "R1"
+          },
+          "props": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "ammeter1",
+          "type": "circuit.ammeter",
+          "at": [-28, -70],
+          "text": {
+            "en": "A1",
+            "vi": "A1"
+          },
+          "props": {}
+        },
+        {
+          "id": "battery2",
+          "type": "circuit.battery",
+          "at": [105, 35],
+          "rotation": 90,
+          "text": {
+            "en": "Battery 2",
+            "vi": "Bộ pin 2"
+          },
+          "props": {
+            "voltage": 4,
+            "internalResistance": 0
+          }
+        },
+        {
+          "id": "switch2",
+          "type": "circuit.switch",
+          "at": [105, -25],
+          "rotation": 90,
+          "text": {
+            "en": "Switch 2",
+            "vi": "Công tắc 2"
+          },
+          "props": {}
+        },
+        {
+          "id": "resistor2",
+          "type": "circuit.resistor",
+          "at": [75, -70],
+          "text": {
+            "en": "R2",
+            "vi": "R2"
+          },
+          "props": {
+            "resistance": 200
+          }
+        },
+        {
+          "id": "ammeter2",
+          "type": "circuit.ammeter",
+          "at": [28, -70],
+          "rotation": 180,
+          "text": {
+            "en": "A2",
+            "vi": "A2"
+          },
+          "props": {}
+        },
+        {
+          "id": "ammeter3",
+          "type": "circuit.ammeter",
+          "at": [0, -25],
+          "rotation": 90,
+          "text": {
+            "en": "A3",
+            "vi": "A3"
+          },
+          "props": {}
+        },
+        {
+          "id": "resistor3",
+          "type": "circuit.resistor",
+          "at": [0, 30],
+          "rotation": 90,
+          "text": {
+            "en": "R3",
+            "vi": "R3"
+          },
+          "props": {
+            "resistance": 300
+          }
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [0, -70],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [0, 75],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [-105, -70],
+          "props": {}
+        },
+        {
+          "id": "corner4",
+          "type": "circuit.junction",
+          "at": [105, -70],
+          "props": {}
+        },
+        {
+          "id": "corner5",
+          "type": "circuit.junction",
+          "at": [-105, 75],
+          "props": {}
+        },
+        {
+          "id": "corner6",
+          "type": "circuit.junction",
+          "at": [105, 75],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["battery1.plus", "switch1.b"],
+        ["switch1.a", "corner3.point"],
+        ["corner3.point", "resistor1.a"],
+        ["resistor1.b", "ammeter1.a"],
+        ["ammeter1.b", "corner1.point"],
+        ["battery2.plus", "switch2.b"],
+        ["switch2.a", "corner4.point"],
+        ["corner4.point", "resistor2.b"],
+        ["resistor2.a", "ammeter2.a"],
+        ["ammeter2.b", "corner1.point"],
+        ["corner1.point", "ammeter3.a"],
+        ["ammeter3.b", "resistor3.a"],
+        ["resistor3.b", "corner2.point"],
+        ["battery1.minus", "corner5.point"],
+        ["corner5.point", "corner2.point"],
+        ["battery2.minus", "corner6.point"],
+        ["corner6.point", "corner2.point"]
+      ],
+      "displays": []
+    }
+  ]
+}

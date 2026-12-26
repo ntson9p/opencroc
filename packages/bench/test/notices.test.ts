@@ -43,6 +43,12 @@ test("an open circuit is only explained once the lab has run", () => {
   expect(shown(board)).toEqual(["r circuit.noGround", "b circuit.incomplete"]);
 });
 
+test("an open switch is no mistake, so nothing is said about it", () => {
+  const board = new NoticeBoard();
+  board.update([{ ...notice("incomplete", "b"), switched: true }], 0, running);
+  expect(shown(board)).toEqual([]);
+});
+
 test("a broken part explains why no current flows", () => {
   const board = new NoticeBoard();
   board.update([notice("incomplete", "b"), notice("broken", "l")], 0, running);

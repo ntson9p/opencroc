@@ -1,0 +1,221 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Inside a battery",
+    "vi": "Bên trong bộ pin"
+  },
+  "level": "advanced",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge International AS & A Level 9702: 10.1"],
+    "steps": [
+      {
+        "text": {
+          "en": "The switch is open, so no current flows, and the voltmeter shows the e.m.f. E of the battery.\n\nWhat will the voltmeter do when you close the switch? Decide, press “Run” and try.",
+          "vi": "Công tắc đang mở nên không có dòng điện, và vôn kế chỉ suất điện động E của bộ pin.\n\nKhi đóng công tắc, vôn kế sẽ thế nào? Hãy dự đoán, bấm “Chạy” rồi thử."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "variableResistor1.power",
+            "min": 0.5
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The current also flows through the battery itself, which has a resistance r. This takes the voltage I·r, so less is left outside: U = E − I·r.\n\nPress “Record a row” in “Table 1”. Then lower the load step by step to 2 Ω, and record at least four more rows.",
+          "vi": "Dòng điện cũng chạy qua chính bộ pin, và bộ pin có điện trở trong r. Nó chiếm hiệu điện thế I·r nên bên ngoài còn lại ít hơn: U = E − I·r.\n\nTrong “Bảng 1”, bấm “Ghi một hàng”. Sau đó giảm dần tải đến 2 Ω và ghi thêm ít nhất bốn hàng."
+        },
+        "hint": {
+          "en": "Click the variable resistor. At first its position is 0.5. For 2 Ω, the position is 0.1.",
+          "vi": "Bấm vào biến trở. Lúc đầu vị trí là 0,5. Với 2 Ω, vị trí là 0,1."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "ammeter1.current",
+            "min": 1.35
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Open “Graph 1”: voltage against current, with the best straight line y = m x + c.\n\nCompare this with U = E − I·r. Which of the two numbers gives you E, and which gives you r?",
+          "vi": "Mở “Đồ thị 1”: hiệu điện thế theo cường độ dòng điện, kèm đường thẳng khớp nhất y = m x + c.\n\nHãy so sánh với U = E − I·r. Số nào trong hai số cho em E, và số nào cho em r?"
+        },
+        "hint": {
+          "en": "Where does the line meet the axis at which no current flows? How steeply does it fall?",
+          "vi": "Đường thẳng cắt trục nơi không có dòng điện ở đâu? Nó dốc xuống bao nhiêu?"
+        }
+      },
+      {
+        "text": {
+          "en": "E = 4.5 V and r = 1.2 Ω. You can check it in the properties of the battery.\n\nWith which load does the battery deliver the most power to it? Look at the last column of the table, then find the maximum.",
+          "vi": "E = 4,5 V và r = 1,2 Ω. Em có thể kiểm tra trong thuộc tính của bộ pin.\n\nVới tải bao nhiêu thì bộ pin cung cấp cho tải công suất lớn nhất? Hãy xem cột cuối của bảng rồi tìm giá trị cực đại."
+        },
+        "hint": {
+          "en": "Try loads below 2 Ω as well.",
+          "vi": "Hãy thử cả những tải nhỏ hơn 2 Ω."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "variableResistor1.power",
+            "min": 4.2
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The largest power is about 4.2 W, when the load has the same resistance as the inside of the battery. But then the battery heats itself with 4.2 W too: only 50% of the energy arrives.\n\nWhich share arrives with a load of 10 Ω? Why do we want batteries with a small internal resistance?",
+          "vi": "Công suất lớn nhất là khoảng 4,2 W, khi tải có điện trở bằng điện trở trong của bộ pin. Nhưng khi đó bộ pin cũng tự làm nóng mình với 4,2 W: chỉ 50% năng lượng đến được tải.\n\nVới tải 10 Ω, bao nhiêu phần trăm đến được tải? Vì sao ta muốn bộ pin có điện trở trong nhỏ?"
+        },
+        "hint": {
+          "en": "The same current flows through both, so the energy divides like the resistances.",
+          "vi": "Cùng một dòng điện chạy qua cả hai nên năng lượng được chia theo tỉ lệ các điện trở."
+        }
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.battery", "circuit.resistor", "circuit.switch"],
+      "parts": [
+        {
+          "id": "battery1",
+          "type": "circuit.battery",
+          "at": [-120, 0],
+          "rotation": 90,
+          "props": {
+            "voltage": 4.5,
+            "internalResistance": 1.2
+          }
+        },
+        {
+          "id": "voltmeter1",
+          "type": "circuit.voltmeter",
+          "at": [-35, 0],
+          "rotation": 90,
+          "props": {}
+        },
+        {
+          "id": "switch1",
+          "type": "circuit.switch",
+          "at": [0, -45],
+          "props": {}
+        },
+        {
+          "id": "ammeter1",
+          "type": "circuit.ammeter",
+          "at": [50, -45],
+          "props": {}
+        },
+        {
+          "id": "variableResistor1",
+          "type": "circuit.variableResistor",
+          "at": [90, 0],
+          "rotation": 90,
+          "text": {
+            "en": "Load",
+            "vi": "Tải"
+          },
+          "props": {
+            "maxResistance": 20,
+            "maxPower": 20
+          }
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-120, -45],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [-35, -45],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [-120, 45],
+          "props": {}
+        },
+        {
+          "id": "corner4",
+          "type": "circuit.junction",
+          "at": [-35, 45],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["battery1.plus", "corner1.point"],
+        ["corner1.point", "corner2.point"],
+        ["corner2.point", "switch1.a"],
+        ["switch1.b", "ammeter1.a"],
+        ["ammeter1.b", "variableResistor1.a"],
+        ["variableResistor1.b", "corner4.point"],
+        ["corner4.point", "corner3.point"],
+        ["corner3.point", "battery1.minus"],
+        ["voltmeter1.a", "corner2.point"],
+        ["voltmeter1.b", "corner4.point"]
+      ],
+      "displays": [
+        {
+          "id": "table1",
+          "type": "table",
+          "columns": [
+            {
+              "id": "c1",
+              "from": "ammeter1.current"
+            },
+            {
+              "id": "c2",
+              "from": "voltmeter1.voltage"
+            },
+            {
+              "id": "c3",
+              "formula": "c2/c1",
+              "unit": "Ω",
+              "name": {
+                "en": "Load",
+                "vi": "Tải"
+              }
+            },
+            {
+              "id": "c4",
+              "formula": "c1*c2",
+              "unit": "W",
+              "name": {
+                "en": "Power",
+                "vi": "Công suất"
+              }
+            }
+          ],
+          "rows": []
+        },
+        {
+          "id": "graph1",
+          "type": "graph",
+          "x": "table1.c1",
+          "y": ["table1.c2"],
+          "fit": "line"
+        },
+        {
+          "id": "graph2",
+          "type": "graph",
+          "x": "table1.c3",
+          "y": ["table1.c4"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Why does a fuse blow?",
+    "vi": "Vì sao cầu chì bị đứt?"
+  },
+  "level": "standard",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0625: 4.4"],
+    "steps": [
+      {
+        "text": {
+          "en": "Never experiment with the mains: 230 V can kill. Here it is only a simulation.\n\nA kettle and a radiator are connected to the same socket, which has a 10 A fuse. Press “Run” and switch on the kettle. Does the fuse stand its current?",
+          "vi": "Không bao giờ làm thí nghiệm với điện lưới: 230 V có thể gây chết người. Ở đây chỉ là mô phỏng.\n\nẤm nước và máy sưởi cùng nối vào một ổ điện có cầu chì 10 A. Bấm “Chạy” và bật ấm nước. Cầu chì có chịu được dòng điện này không?"
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "kettle.current",
+            "min": 8
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The kettle takes 8.7 A, the radiator 5.2 A. What will the fuse do if both are on? Decide, then close switch 2 as well and wait a moment.",
+          "vi": "Ấm nước cần 8,7 A, máy sưởi cần 5,2 A. Cầu chì sẽ thế nào nếu bật cả hai? Hãy dự đoán, rồi đóng cả công tắc 2 và đợi một chút."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "fuse1.broken",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Together they need 13.9 A. That is too much for the fuse, so its wire melts and stops the current.\n\nIn scene 2, the cable to the kettle has a damaged place: closing the switch “Damage” lets both wires touch. Press “Run” and do it. What blows, and how fast?",
+          "vi": "Cả hai cùng cần 13,9 A. Mức đó quá lớn đối với cầu chì nên dây chì nóng chảy và ngắt dòng điện.\n\nTrong cảnh 2, dây cáp dẫn đến ấm nước có một chỗ bị hỏng: đóng công tắc “Chỗ hỏng” thì hai dây chạm nhau. Bấm “Chạy” và thử. Cái gì bị đứt, và nhanh đến mức nào?"
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "fuse1.broken",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The fuse was faster than the damage, and the cable is still whole.\n\nPress “Reset”. Now somebody replaces the wire in the fuse with a thick one: set its rated current to 500 A. Then close the switch once more. What happens?",
+          "vi": "Cầu chì nhanh hơn sự cố, và dây cáp vẫn còn nguyên.\n\nBấm “Đặt lại”. Bây giờ có người thay dây chì bằng một sợi dây dày: hãy đặt dòng điện định mức của nó thành 500 A. Sau đó đóng công tắc lần nữa. Điều gì xảy ra?"
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "cable.broken",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The cable burns out. In a real wall, this can start a fire. So a fuse protects the cable, not the kettle. It must fit the cable, and nobody may bridge it.\n\nWhat must you do before you put in a new fuse?",
+          "vi": "Dây cáp bị cháy. Trong tường thật, điều này có thể gây hoả hoạn. Vì vậy cầu chì bảo vệ dây cáp, không phải ấm nước. Cầu chì phải phù hợp với dây cáp và không ai được nối tắt nó.\n\nPhải làm gì trước khi lắp cầu chì mới?"
+        },
+        "scene": "scene2"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.fuse", "circuit.circuitBreaker", "circuit.switch"],
+      "parts": [
+        {
+          "id": "acSupply1",
+          "type": "circuit.acSupply",
+          "at": [-110, 20],
+          "rotation": 90,
+          "props": {
+            "rmsVoltage": 230
+          }
+        },
+        {
+          "id": "fuse1",
+          "type": "circuit.fuse",
+          "at": [-70, -60],
+          "props": {
+            "ratedCurrent": 10
+          }
+        },
+        {
+          "id": "ammeter1",
+          "type": "circuit.ammeter",
+          "at": [-10, -60],
+          "props": {}
+        },
+        {
+          "id": "switch1",
+          "type": "circuit.switch",
+          "at": [50, -20],
+          "rotation": 90,
+          "text": {
+            "en": "Switch 1",
+            "vi": "Công tắc 1"
+          },
+          "props": {}
+        },
+        {
+          "id": "kettle",
+          "type": "circuit.heater",
+          "at": [50, 50],
+          "rotation": 90,
+          "text": {
+            "en": "Kettle",
+            "vi": "Ấm nước"
+          },
+          "props": {
+            "resistance": 26.45,
+            "heatCapacity": 4200
+          }
+        },
+        {
+          "id": "switch2",
+          "type": "circuit.switch",
+          "at": [120, -20],
+          "rotation": 90,
+          "text": {
+            "en": "Switch 2",
+            "vi": "Công tắc 2"
+          },
+          "props": {}
+        },
+        {
+          "id": "radiator",
+          "type": "circuit.heater",
+          "at": [120, 50],
+          "rotation": 90,
+          "text": {
+            "en": "Radiator",
+            "vi": "Máy sưởi"
+          },
+          "props": {
+            "resistance": 44,
+            "heatCapacity": 5000,
+            "heatLoss": 10
+          }
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [50, -60],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [50, 90],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["acSupply1.plus", "fuse1.a"],
+        ["fuse1.b", "ammeter1.a"],
+        ["ammeter1.b", "corner1.point"],
+        ["corner1.point", "switch1.a"],
+        ["switch1.b", "kettle.a"],
+        ["kettle.b", "corner2.point"],
+        ["corner2.point", "acSupply1.minus"],
+        ["corner1.point", "switch2.a"],
+        ["switch2.b", "radiator.a"],
+        ["radiator.b", "corner2.point"]
+      ],
+      "displays": []
+    },
+    {
+      "id": "scene2",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.fuse", "circuit.circuitBreaker", "circuit.switch"],
+      "parts": [
+        {
+          "id": "acSupply1",
+          "type": "circuit.acSupply",
+          "at": [-110, 20],
+          "rotation": 90,
+          "props": {
+            "rmsVoltage": 230
+          }
+        },
+        {
+          "id": "fuse1",
+          "type": "circuit.fuse",
+          "at": [-70, -60],
+          "props": {
+            "ratedCurrent": 10
+          }
+        },
+        {
+          "id": "cable",
+          "type": "circuit.resistor",
+          "at": [-10, -60],
+          "text": {
+            "en": "Cable",
+            "vi": "Dây cáp"
+          },
+          "props": {
+            "resistance": 0.3,
+            "maxPower": 60
+          }
+        },
+        {
+          "id": "switch1",
+          "type": "circuit.switch",
+          "at": [50, -20],
+          "rotation": 90,
+          "text": {
+            "en": "Switch 1",
+            "vi": "Công tắc 1"
+          },
+          "props": {}
+        },
+        {
+          "id": "kettle",
+          "type": "circuit.heater",
+          "at": [50, 50],
+          "rotation": 90,
+          "text": {
+            "en": "Kettle",
+            "vi": "Ấm nước"
+          },
+          "props": {
+            "resistance": 26.45,
+            "heatCapacity": 4200
+          }
+        },
+        {
+          "id": "switch2",
+          "type": "circuit.switch",
+          "at": [120, -20],
+          "rotation": 90,
+          "text": {
+            "en": "Damage",
+            "vi": "Chỗ hỏng"
+          },
+          "props": {}
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [50, -60],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [50, 90],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["acSupply1.plus", "fuse1.a"],
+        ["fuse1.b", "cable.a"],
+        ["cable.b", "corner1.point"],
+        ["corner1.point", "switch1.a"],
+        ["switch1.b", "kettle.a"],
+        ["kettle.b", "corner2.point"],
+        ["corner2.point", "acSupply1.minus"],
+        ["corner1.point", "switch2.a"],
+        ["switch2.b", "corner2.point"]
+      ],
+      "displays": []
+    }
+  ]
+}

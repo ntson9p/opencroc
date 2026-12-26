@@ -1,0 +1,171 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Is current used up?",
+    "vi": "Dòng điện có bị dùng hết không?"
+  },
+  "level": "starter",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0625: 4.2.2", "Cambridge IGCSE 0625: 4.3.2"],
+    "steps": [
+      {
+        "text": {
+          "en": "The current flows through ammeter A1, then through the lamp, then through A2. Will A2 show less than A1? Write down what you think.\n\nThen press “Run”, close the switch and compare.",
+          "vi": "Dòng điện chạy qua ampe kế A1, rồi qua bóng đèn, rồi qua A2. A2 có chỉ ít hơn A1 không? Hãy viết ra ý kiến của em.\n\nSau đó bấm “Chạy”, đóng công tắc và so sánh."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "ammeter1.current",
+            "min": 0.19,
+            "max": 0.21
+          },
+          {
+            "type": "value",
+            "quantity": "ammeter2.current",
+            "min": 0.19,
+            "max": 0.21
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Both show 200 mA. The lamp does not use up current. What it takes from the current is energy.\n\nNow connect A3 and lamp 2 one behind the other. Then join this row to the two ends of lamp 1.",
+          "vi": "Cả hai đều chỉ 200 mA. Bóng đèn không dùng hết dòng điện. Thứ mà nó nhận từ dòng điện là năng lượng.\n\nBây giờ hãy nối A3 và đèn 2 liền nhau. Sau đó nối dãy này vào hai đầu của đèn 1."
+        },
+        "hint": {
+          "en": "You need three wires. One joins A3 and lamp 2. One joins the left ends of A3 and lamp 1. One joins the right ends of the two lamps.",
+          "vi": "Em cần ba dây. Một dây nối A3 với đèn 2. Một dây nối đầu trái của A3 với đầu trái của đèn 1. Một dây nối đầu phải của hai đèn với nhau."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "ammeter1.current",
+            "min": 0.38,
+            "max": 0.42
+          },
+          {
+            "type": "value",
+            "quantity": "lamp2.brightness",
+            "min": 0.9
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "A1 now shows 400 mA, and A3 shows 200 mA. How much flows through lamp 1? Find the points where the current divides and where it comes together.\n\nWhat will A1 show with a third lamp beside these two? Decide, then try.",
+          "vi": "Bây giờ A1 chỉ 400 mA, còn A3 chỉ 200 mA. Bao nhiêu chạy qua đèn 1? Hãy tìm điểm mà dòng điện chia ra và điểm mà nó nhập lại.\n\nA1 sẽ chỉ bao nhiêu nếu có thêm bóng thứ ba bên cạnh hai bóng này? Hãy dự đoán rồi thử."
+        },
+        "hint": {
+          "en": "Take a lamp from the list. Join its two ends to the two ends of lamp 1.",
+          "vi": "Lấy một bóng đèn trong danh sách. Nối hai đầu của nó với hai đầu của đèn 1."
+        },
+        "checks": [
+          {
+            "type": "parts",
+            "part": "circuit.lamp",
+            "count": 3
+          },
+          {
+            "type": "value",
+            "quantity": "ammeter1.current",
+            "min": 0.57,
+            "max": 0.63
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "600 mA are three times 200 mA. Whatever flows into a junction also flows out of it. Nothing gets lost.\n\nWhy does a battery run down faster with three lamps than with one?",
+          "vi": "600 mA gấp ba lần 200 mA. Bao nhiêu chạy vào một điểm nối thì cũng bấy nhiêu chạy ra. Không có gì mất đi.\n\nVì sao bộ pin nhanh cạn hơn khi có ba bóng đèn so với một bóng?"
+        }
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {
+        "view": "picture"
+      },
+      "tray": ["circuit.lamp"],
+      "parts": [
+        {
+          "id": "ammeter1",
+          "type": "circuit.ammeter",
+          "at": [-60, 0],
+          "text": {
+            "en": "A1",
+            "vi": "A1"
+          },
+          "props": {}
+        },
+        {
+          "id": "lamp1",
+          "type": "circuit.lamp",
+          "at": [0, 0],
+          "text": {
+            "en": "Lamp 1",
+            "vi": "Đèn 1"
+          },
+          "props": {}
+        },
+        {
+          "id": "ammeter2",
+          "type": "circuit.ammeter",
+          "at": [60, 0],
+          "text": {
+            "en": "A2",
+            "vi": "A2"
+          },
+          "props": {}
+        },
+        {
+          "id": "ammeter3",
+          "type": "circuit.ammeter",
+          "at": [-35, -80],
+          "text": {
+            "en": "A3",
+            "vi": "A3"
+          },
+          "props": {}
+        },
+        {
+          "id": "lamp2",
+          "type": "circuit.lamp",
+          "at": [35, -80],
+          "text": {
+            "en": "Lamp 2",
+            "vi": "Đèn 2"
+          },
+          "props": {}
+        },
+        {
+          "id": "switch1",
+          "type": "circuit.switch",
+          "at": [-40, 70],
+          "props": {}
+        },
+        {
+          "id": "battery1",
+          "type": "circuit.battery",
+          "at": [40, 70],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["battery1.plus", "switch1.b"],
+        ["switch1.a", "ammeter1.a"],
+        ["ammeter1.b", "lamp1.a"],
+        ["lamp1.b", "ammeter2.a"],
+        ["ammeter2.b", "battery1.minus"]
+      ],
+      "displays": []
+    }
+  ]
+}

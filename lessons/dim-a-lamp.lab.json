@@ -1,0 +1,108 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Dim a lamp",
+    "vi": "Chỉnh độ sáng của đèn"
+  },
+  "level": "starter",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0625: 4.2.4", "Cambridge IGCSE 0625: 4.3.1"],
+    "steps": [
+      {
+        "text": {
+          "en": "The variable resistor lets less current through or more. Press “Run”. Then click it and move its slider to and fro. What does the lamp do? What does the ammeter do?",
+          "vi": "Biến trở cho dòng điện chạy qua ít hơn hoặc nhiều hơn. Bấm “Chạy”. Sau đó bấm vào biến trở và kéo thanh trượt qua lại. Bóng đèn thế nào? Ampe kế thế nào?"
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "ammeter1.current",
+            "min": 0.12
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Now make the lamp as bright as you can. Write down the current.",
+          "vi": "Bây giờ hãy làm cho đèn sáng nhất có thể. Ghi lại cường độ dòng điện."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "ammeter1.current",
+            "min": 0.195
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "At most, 200 mA flow. Find the place of the slider at which half of that flows: 100 mA.\n\nBefore you do it: will the lamp be half as bright then?",
+          "vi": "Nhiều nhất là 200 mA chạy qua. Hãy tìm vị trí của thanh trượt để chỉ một nửa chạy qua: 100 mA.\n\nTrước khi làm: khi đó đèn có sáng bằng một nửa không?"
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "ammeter1.current",
+            "min": 0.095,
+            "max": 0.105
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The lamp hardly glows. With half the current, its filament is much cooler, and only a very hot filament gives much light.\n\nMore resistance means less current. That works for motors as well. Where would that be useful?",
+          "vi": "Đèn chỉ hơi đỏ. Với một nửa dòng điện, dây tóc nguội hơn nhiều, mà chỉ dây tóc rất nóng mới cho nhiều ánh sáng.\n\nĐiện trở lớn hơn thì dòng điện nhỏ hơn. Với động cơ điện cũng vậy. Điều đó có ích ở đâu?"
+        }
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {
+        "view": "picture"
+      },
+      "tray": ["circuit.variableResistor", "circuit.lamp", "circuit.ammeter", "circuit.battery"],
+      "parts": [
+        {
+          "id": "variableResistor1",
+          "type": "circuit.variableResistor",
+          "at": [-65, -20],
+          "props": {
+            "position": 1
+          }
+        },
+        {
+          "id": "ammeter1",
+          "type": "circuit.ammeter",
+          "at": [0, -20],
+          "props": {}
+        },
+        {
+          "id": "lamp1",
+          "type": "circuit.lamp",
+          "at": [65, -20],
+          "props": {}
+        },
+        {
+          "id": "battery1",
+          "type": "circuit.battery",
+          "at": [0, 60],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["battery1.plus", "variableResistor1.a"],
+        ["variableResistor1.b", "ammeter1.a"],
+        ["ammeter1.b", "lamp1.a"],
+        ["lamp1.b", "battery1.minus"]
+      ],
+      "displays": []
+    }
+  ]
+}

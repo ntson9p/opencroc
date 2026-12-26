@@ -48,6 +48,8 @@ export interface EngineNotice {
   readonly message: string;
   /** The property whose limit was exceeded. */
   readonly limit?: string;
+  /** For a circuit that is not complete: the only reason is that a switch is open. */
+  readonly switched?: boolean;
 }
 
 /** What to measure. All names are quantities such as "lamp1.current". */

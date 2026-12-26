@@ -1,0 +1,400 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Measure a voltage without any current",
+    "vi": "Đo hiệu điện thế mà không cần dòng điện"
+  },
+  "level": "advanced",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": [
+      "Cambridge International AS & A Level 9702: 10.3",
+      "Cambridge International AS & A Level 9702: 10.1"
+    ],
+    "steps": [
+      {
+        "text": {
+          "en": "A battery drives a steady current through a long wire, so the voltage grows evenly along it. The contact picks up a part of it, against a standard cell of 1.5 V.\n\nMove the contact until the galvanometer shows zero.",
+          "vi": "Một bộ pin tạo dòng điện không đổi qua một dây trở dài, nên hiệu điện thế tăng đều dọc theo dây. Con chạy lấy ra một phần, đối lại với một pin chuẩn 1,5 V.\n\nHãy dịch con chạy đến khi điện kế chỉ số không."
+        },
+        "hint": {
+          "en": "The slider moves the contact. In which direction does the needle move?",
+          "vi": "Thanh trượt dịch chuyển con chạy. Kim lệch theo chiều nào?"
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "galvanometer1.current",
+            "min": -2e-5,
+            "max": 2e-5
+          },
+          {
+            "type": "property",
+            "property": "battery1.voltage",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The balance is at 0.6 of the wire. So 0.6 of the wire has 1.5 V, and the whole wire has 2.5 V.\n\nScene 2: an old cell still has an e.m.f. of 1.1 V, but an internal resistance of 500 Ω. Where will it balance? Calculate first, then try.",
+          "vi": "Vị trí cân bằng ở 0,6 chiều dài dây. Vậy 0,6 dây có 1,5 V, và cả dây có 2,5 V.\n\nCảnh 2: một pin cũ vẫn có suất điện động 1,1 V nhưng điện trở trong là 500 Ω. Nó cân bằng ở đâu? Hãy tính trước rồi thử."
+        },
+        "hint": {
+          "en": "Which part of 2.5 V is 1.1 V?",
+          "vi": "1,1 V là bao nhiêu phần của 2,5 V?"
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "galvanometer1.current",
+            "min": -2e-5,
+            "max": 2e-5
+          },
+          {
+            "type": "property",
+            "property": "battery1.voltage",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "0.44, exactly as calculated, although the internal resistance is so large.\n\nScene 3: a simple voltmeter with a resistance of only 1 kΩ and the same old cell. What will it show when you close the switch? Decide, press “Run” and try.",
+          "vi": "0,44, đúng như tính toán, dù điện trở trong lớn như vậy.\n\nCảnh 3: một vôn kế đơn giản với điện trở chỉ 1 kΩ và cũng chiếc pin cũ đó. Khi đóng công tắc, nó sẽ chỉ bao nhiêu? Hãy dự đoán, bấm “Chạy” rồi thử."
+        },
+        "hint": {
+          "en": "The voltmeter and the internal resistance share the e.m.f.",
+          "vi": "Vôn kế và điện trở trong chia nhau suất điện động."
+        },
+        "scene": "scene3",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "min": 0.72,
+            "max": 0.75
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Only 0.73 V, because the voltmeter draws a current through the cell, and voltage is lost inside.\n\nWhich internal resistance does a voltmeter need to show 1.1 V? Change it in the properties until it does.",
+          "vi": "Chỉ 0,73 V, vì vôn kế lấy dòng điện qua pin, và một phần hiệu điện thế bị mất bên trong.\n\nVôn kế cần điện trở trong bao nhiêu để chỉ 1,1 V? Hãy thay đổi nó trong phần thuộc tính đến khi đạt được."
+        },
+        "hint": {
+          "en": "Try 10 kΩ, then 100 kΩ, and so on.",
+          "vi": "Hãy thử 10 kΩ, rồi 100 kΩ, và cứ thế."
+        },
+        "scene": "scene3",
+        "checks": [
+          {
+            "type": "property",
+            "property": "cell1.internalResistance",
+            "value": 500
+          },
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "min": 1.095,
+            "max": 1.105
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Good voltmeters have a very large resistance, but some current always flows. At balance, no current flows through the cell at all, so you get its true e.m.f.\n\nThe method only compares. What must not change between the measurement with the standard cell and the one with the old cell?",
+          "vi": "Vôn kế tốt có điện trở rất lớn, nhưng vẫn luôn có dòng điện nào đó. Ở vị trí cân bằng, hoàn toàn không có dòng điện qua pin nên em nhận được đúng suất điện động.\n\nPhương pháp này chỉ so sánh. Giữa lần đo với pin chuẩn và lần đo với pin cũ, điều gì không được thay đổi?"
+        },
+        "scene": "scene3"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.cell", "circuit.galvanometer"],
+      "parts": [
+        {
+          "id": "battery1",
+          "type": "circuit.battery",
+          "at": [-25, -65],
+          "rotation": 180,
+          "props": {
+            "voltage": 3,
+            "internalResistance": 0
+          }
+        },
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [35, -65],
+          "props": {
+            "resistance": 2
+          }
+        },
+        {
+          "id": "potentiometer1",
+          "type": "circuit.potentiometer",
+          "at": [0, -10],
+          "text": {
+            "en": "Wire",
+            "vi": "Dây trở"
+          },
+          "props": {
+            "resistance": 10
+          }
+        },
+        {
+          "id": "galvanometer1",
+          "type": "circuit.galvanometer",
+          "at": [0, 45],
+          "rotation": 90,
+          "props": {}
+        },
+        {
+          "id": "cell1",
+          "type": "circuit.cell",
+          "at": [-50, 85],
+          "rotation": 180,
+          "text": {
+            "en": "Standard cell",
+            "vi": "Pin chuẩn"
+          },
+          "props": {
+            "voltage": 1.5,
+            "internalResistance": 0.01
+          }
+        },
+        {
+          "id": "slider1",
+          "type": "common.slider",
+          "at": [80, 45],
+          "props": {
+            "target": "potentiometer1.position",
+            "min": 0,
+            "max": 1
+          }
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-90, -65],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [-90, -10],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [-90, 85],
+          "props": {}
+        },
+        {
+          "id": "corner4",
+          "type": "circuit.junction",
+          "at": [90, -65],
+          "props": {}
+        },
+        {
+          "id": "corner5",
+          "type": "circuit.junction",
+          "at": [0, 85],
+          "props": {}
+        },
+        {
+          "id": "corner6",
+          "type": "circuit.junction",
+          "at": [90, -10],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["battery1.plus", "resistor1.a"],
+        ["battery1.minus", "corner1.point"],
+        ["corner1.point", "corner2.point"],
+        ["corner2.point", "potentiometer1.a"],
+        ["resistor1.b", "corner4.point"],
+        ["corner4.point", "corner6.point"],
+        ["corner6.point", "potentiometer1.b"],
+        ["potentiometer1.wiper", "galvanometer1.a"],
+        ["galvanometer1.b", "corner5.point"],
+        ["corner5.point", "cell1.plus"],
+        ["cell1.minus", "corner3.point"],
+        ["corner3.point", "corner2.point"]
+      ],
+      "displays": []
+    },
+    {
+      "id": "scene2",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.cell", "circuit.galvanometer"],
+      "parts": [
+        {
+          "id": "battery1",
+          "type": "circuit.battery",
+          "at": [-25, -65],
+          "rotation": 180,
+          "props": {
+            "voltage": 3,
+            "internalResistance": 0
+          }
+        },
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [35, -65],
+          "props": {
+            "resistance": 2
+          }
+        },
+        {
+          "id": "potentiometer1",
+          "type": "circuit.potentiometer",
+          "at": [0, -10],
+          "text": {
+            "en": "Wire",
+            "vi": "Dây trở"
+          },
+          "props": {
+            "resistance": 10
+          }
+        },
+        {
+          "id": "galvanometer1",
+          "type": "circuit.galvanometer",
+          "at": [0, 45],
+          "rotation": 90,
+          "props": {}
+        },
+        {
+          "id": "cell1",
+          "type": "circuit.cell",
+          "at": [-50, 85],
+          "rotation": 180,
+          "text": {
+            "en": "Old cell",
+            "vi": "Pin cũ"
+          },
+          "props": {
+            "voltage": 1.1,
+            "internalResistance": 500
+          }
+        },
+        {
+          "id": "slider1",
+          "type": "common.slider",
+          "at": [80, 45],
+          "props": {
+            "target": "potentiometer1.position",
+            "min": 0,
+            "max": 1
+          }
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-90, -65],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [-90, -10],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [-90, 85],
+          "props": {}
+        },
+        {
+          "id": "corner4",
+          "type": "circuit.junction",
+          "at": [90, -65],
+          "props": {}
+        },
+        {
+          "id": "corner5",
+          "type": "circuit.junction",
+          "at": [0, 85],
+          "props": {}
+        },
+        {
+          "id": "corner6",
+          "type": "circuit.junction",
+          "at": [90, -10],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["battery1.plus", "resistor1.a"],
+        ["battery1.minus", "corner1.point"],
+        ["corner1.point", "corner2.point"],
+        ["corner2.point", "potentiometer1.a"],
+        ["resistor1.b", "corner4.point"],
+        ["corner4.point", "corner6.point"],
+        ["corner6.point", "potentiometer1.b"],
+        ["potentiometer1.wiper", "galvanometer1.a"],
+        ["galvanometer1.b", "corner5.point"],
+        ["corner5.point", "cell1.plus"],
+        ["cell1.minus", "corner3.point"],
+        ["corner3.point", "corner2.point"]
+      ],
+      "displays": []
+    },
+    {
+      "id": "scene3",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.cell", "circuit.voltmeter", "circuit.switch"],
+      "parts": [
+        {
+          "id": "cell1",
+          "type": "circuit.cell",
+          "at": [0, 45],
+          "text": {
+            "en": "Old cell",
+            "vi": "Pin cũ"
+          },
+          "props": {
+            "voltage": 1.1,
+            "internalResistance": 500
+          }
+        },
+        {
+          "id": "switch1",
+          "type": "circuit.switch",
+          "at": [-40, -30],
+          "props": {}
+        },
+        {
+          "id": "voltmeter1",
+          "type": "circuit.voltmeter",
+          "at": [40, -30],
+          "props": {
+            "internalResistance": 1000
+          }
+        }
+      ],
+      "connections": [
+        ["cell1.plus", "switch1.a"],
+        ["switch1.b", "voltmeter1.a"],
+        ["voltmeter1.b", "cell1.minus"]
+      ],
+      "displays": []
+    }
+  ]
+}

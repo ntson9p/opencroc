@@ -111,8 +111,10 @@ Lessons and data are planned against Cambridge International syllabuses, because
 
 | Syllabus | R1 | R2 | R3 | R4 | R5 |
 |---|---|---|---|---|---|
-| [IGCSE Physics 0625](https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625) (2026–28) | 4.2, 4.3, 4.4 | 1.2–1.8, 2.1, 3.2 | 3.1, 3.3, 3.4, 4.1, 4.5 | – | – |
+| [IGCSE Physics 0625](https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625) (2026–28) | 2.2.2, 4.2, 4.3, 4.4 | 1.2–1.8, 2.1, 3.2 | 3.1, 3.3, 3.4, 4.1, 4.5 | – | – |
 | [A Level Physics 9702](https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf) (2025–27) | 9, 10, 19, 21 | 2–6, 7.5, 12, 13, 15, 17 | 7, 8, 18, 20 | – | – |
+| [IGCSE Computer Science 0478](https://www.cambridgeinternational.org/Images/697167-2026-2028-syllabus.pdf) (2026–28) | 10 | – | – | – | – |
+| [A Level Computer Science 9618](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf) (2027–29) | 3.2, 15.2 | – | – | – | – |
 | [IGCSE Chemistry 0620](https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf) (2026–28) | – | – | – | 1, 3, 5, 6, 7, 8, 9, 10.1, 12 | 4, 11 |
 | [A Level Chemistry 9701](https://www.cambridgeinternational.org/Images/664563-2025-2027-syllabus.pdf) (2025–27) | – | – | – | 2, 4, 5, 7, 8, 9–12, 23, 25–28 | 6, 13–21, 24, 29–36 |
 

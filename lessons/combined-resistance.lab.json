@@ -1,0 +1,222 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Resistors in series and in parallel",
+    "vi": "Điện trở mắc nối tiếp và song song"
+  },
+  "level": "standard",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0625: 4.3.2", "Cambridge International AS & A Level 9702: 10.2"],
+    "steps": [
+      {
+        "text": {
+          "en": "The ohmmeter measures the resistance of everything between its two ends. Connect it to R1 and R2 in series. Before that, write down which value you expect.",
+          "vi": "Ôm kế đo điện trở của tất cả những gì nằm giữa hai đầu của nó. Hãy nối nó với R1 và R2 mắc nối tiếp. Trước đó, hãy viết ra giá trị mà em dự đoán."
+        },
+        "hint": {
+          "en": "Three wires: ohmmeter to R1, R1 to R2, R2 to the ohmmeter.",
+          "vi": "Ba dây: ôm kế đến R1, R1 đến R2, R2 đến ôm kế."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "ohmmeter1.resistance",
+            "min": 249,
+            "max": 251
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "250 Ω: in series, the resistances add up. Now connect R1 and R2 in parallel. Will the result be larger than 150 Ω, between 100 Ω and 150 Ω, or smaller than 100 Ω?",
+          "vi": "250 Ω: khi mắc nối tiếp, các điện trở cộng lại. Bây giờ hãy mắc R1 và R2 song song. Kết quả sẽ lớn hơn 150 Ω, nằm giữa 100 Ω và 150 Ω, hay nhỏ hơn 100 Ω?"
+        },
+        "hint": {
+          "en": "Join the left ends of both resistors to one end of the ohmmeter, and the right ends to the other end.",
+          "vi": "Nối đầu trái của cả hai điện trở với một đầu của ôm kế, và đầu phải với đầu kia."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "ohmmeter1.resistance",
+            "min": 59,
+            "max": 61
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "60 Ω is less than each of them. The current now has two ways, so it flows more easily: 1/R = 1/R1 + 1/R2.\n\nHow much will it be if R3 is in parallel too? Calculate, then try.",
+          "vi": "60 Ω nhỏ hơn từng điện trở. Bây giờ dòng điện có hai đường đi nên chạy dễ hơn: 1/R = 1/R1 + 1/R2.\n\nNếu R3 cũng mắc song song thì kết quả là bao nhiêu? Hãy tính rồi thử."
+        },
+        "hint": {
+          "en": "R1 and R2 together act like one resistor of 60 Ω. R3 has 60 Ω as well.",
+          "vi": "R1 và R2 cùng nhau giống như một điện trở 60 Ω. R3 cũng có 60 Ω."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "ohmmeter1.resistance",
+            "min": 29.5,
+            "max": 30.5
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Scene 2: you have three resistors of 100 Ω and an ohmmeter. Use all three to get 150 Ω.",
+          "vi": "Cảnh 2: em có ba điện trở 100 Ω và một ôm kế. Hãy dùng cả ba để được 150 Ω."
+        },
+        "hint": {
+          "en": "Which two resistors give 50 Ω together, and how must they be connected?",
+          "vi": "Hai điện trở nào cùng nhau cho 50 Ω, và phải mắc chúng thế nào?"
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "ohmmeter1.resistance",
+            "min": 149,
+            "max": 151
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Now use the same three resistors to get about 67 Ω.",
+          "vi": "Bây giờ dùng chính ba điện trở đó để được khoảng 67 Ω."
+        },
+        "hint": {
+          "en": "Two of them in series, and the third one in parallel to both.",
+          "vi": "Hai cái mắc nối tiếp, còn cái thứ ba mắc song song với cả hai."
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "ohmmeter1.resistance",
+            "min": 66,
+            "max": 67.5
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "In series, the total is larger than the largest resistance. In parallel, it is smaller than the smallest.\n\nWith all three resistors of 100 Ω, only four different values are possible. You have found two. What are the other two?",
+          "vi": "Mắc nối tiếp thì tổng lớn hơn điện trở lớn nhất. Mắc song song thì nhỏ hơn điện trở nhỏ nhất.\n\nVới cả ba điện trở 100 Ω, chỉ có thể tạo ra bốn giá trị khác nhau. Em đã tìm được hai. Hai giá trị còn lại là bao nhiêu?"
+        },
+        "scene": "scene2"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.resistor"],
+      "parts": [
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [-40, -60],
+          "text": {
+            "en": "R1",
+            "vi": "R1"
+          },
+          "props": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "resistor2",
+          "type": "circuit.resistor",
+          "at": [40, -60],
+          "text": {
+            "en": "R2",
+            "vi": "R2"
+          },
+          "props": {
+            "resistance": 150
+          }
+        },
+        {
+          "id": "resistor3",
+          "type": "circuit.resistor",
+          "at": [0, -10],
+          "text": {
+            "en": "R3",
+            "vi": "R3"
+          },
+          "props": {
+            "resistance": 60
+          }
+        },
+        {
+          "id": "ohmmeter1",
+          "type": "circuit.ohmmeter",
+          "at": [0, 50],
+          "props": {}
+        }
+      ],
+      "connections": [],
+      "displays": []
+    },
+    {
+      "id": "scene2",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.resistor"],
+      "parts": [
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [-40, -60],
+          "text": {
+            "en": "R1",
+            "vi": "R1"
+          },
+          "props": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "resistor2",
+          "type": "circuit.resistor",
+          "at": [40, -60],
+          "text": {
+            "en": "R2",
+            "vi": "R2"
+          },
+          "props": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "resistor3",
+          "type": "circuit.resistor",
+          "at": [0, -10],
+          "text": {
+            "en": "R3",
+            "vi": "R3"
+          },
+          "props": {
+            "resistance": 100
+          }
+        },
+        {
+          "id": "ohmmeter1",
+          "type": "circuit.ohmmeter",
+          "at": [0, 50],
+          "props": {}
+        }
+      ],
+      "connections": [],
+      "displays": []
+    }
+  ]
+}

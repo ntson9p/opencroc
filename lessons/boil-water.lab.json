@@ -1,0 +1,175 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "What does it take to heat water?",
+    "vi": "Đun nước cần bao nhiêu điện năng?"
+  },
+  "level": "standard",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0625: 2.2.2", "Cambridge IGCSE 0625: 4.2.5"],
+    "steps": [
+      {
+        "text": {
+          "en": "Never experiment with the mains: 230 V can kill. Here it is only a simulation.\n\nThe kettle contains 1 kg of water at 20 °C. Press “Run” and close the switch. Compare the power of the kettle with voltage times current.",
+          "vi": "Không bao giờ làm thí nghiệm với điện lưới: 230 V có thể gây chết người. Ở đây chỉ là mô phỏng.\n\nẤm chứa 1 kg nước ở 20 °C. Bấm “Chạy” và đóng công tắc. Hãy so sánh công suất của ấm với tích của hiệu điện thế và cường độ dòng điện."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "kettle.current",
+            "min": 8
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Each kilogram of water needs 4200 J for each degree. Calculate the energy that is needed to reach 100 °C, and the time at 2000 W.\n\nPress “Reset”, choose “Speed” 10×, and pause at 100 °C. Were you right?",
+          "vi": "Mỗi kilôgam nước cần 4200 J để nóng thêm mỗi độ. Hãy tính năng lượng cần để đạt 100 °C, và thời gian khi công suất là 2000 W.\n\nBấm “Đặt lại”, chọn “Tốc độ” 10× và tạm dừng ở 100 °C. Em tính có đúng không?"
+        },
+        "hint": {
+          "en": "E = m·c·ΔT with ΔT = 80 °C, and t = E/P.",
+          "vi": "E = m·c·ΔT với ΔT = 80 °C, và t = E/P."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "kettle.temperature",
+            "min": 372.15,
+            "max": 374.65
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "You needed 336 kJ and about 168 s.\n\nElectricity is sold in kilowatt-hours: 1 kWh = 3.6 MJ. How many kilowatt-hours did you use? Look up what 1 kWh costs where you live, and calculate the price of this hot water.",
+          "vi": "Em cần 336 kJ và khoảng 168 s.\n\nĐiện được bán theo kilôoát giờ: 1 kWh = 3,6 MJ. Em đã dùng bao nhiêu kilôoát giờ? Hãy tìm xem nơi em sống 1 kWh giá bao nhiêu, rồi tính giá của lượng nước nóng này."
+        },
+        "hint": {
+          "en": "336 kJ are 0.336 MJ. Divide that by 3.6 MJ.",
+          "vi": "336 kJ là 0,336 MJ. Hãy chia cho 3,6 MJ."
+        }
+      },
+      {
+        "text": {
+          "en": "How long does it take for half as much water? Decide, then try: set the heat capacity of the kettle to 2100 J/K, press “Reset” and “Run”, and pause at 100 °C.",
+          "vi": "Với lượng nước chỉ bằng một nửa thì mất bao lâu? Hãy dự đoán rồi thử: đặt nhiệt dung của ấm thành 2100 J/K, bấm “Đặt lại” rồi “Chạy”, và tạm dừng ở 100 °C."
+        },
+        "checks": [
+          {
+            "type": "property",
+            "property": "kettle.heatCapacity",
+            "value": 2100
+          },
+          {
+            "type": "value",
+            "quantity": "kettle.temperature",
+            "min": 372.15,
+            "max": 374.65
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Half the water needs half the energy. So heat only as much as you need.\n\nThis model is simple: no heat gets lost, and nothing boils. What happens here above 100 °C? What would happen in a real kettle, and why does that need energy too?",
+          "vi": "Một nửa lượng nước cần một nửa năng lượng. Vì vậy, chỉ nên đun lượng nước cần dùng.\n\nMô hình này đơn giản: không mất nhiệt và không có gì sôi. Ở đây điều gì xảy ra khi trên 100 °C? Trong ấm thật thì sao, và vì sao việc đó cũng cần năng lượng?"
+        }
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.switch", "circuit.heater", "circuit.ammeter"],
+      "parts": [
+        {
+          "id": "acSupply1",
+          "type": "circuit.acSupply",
+          "at": [-80, 30],
+          "rotation": 90,
+          "props": {
+            "rmsVoltage": 230
+          }
+        },
+        {
+          "id": "switch1",
+          "type": "circuit.switch",
+          "at": [-40, -40],
+          "props": {}
+        },
+        {
+          "id": "ammeter1",
+          "type": "circuit.ammeter",
+          "at": [20, -40],
+          "props": {}
+        },
+        {
+          "id": "joulemeter1",
+          "type": "circuit.joulemeter",
+          "at": [85, -40],
+          "props": {}
+        },
+        {
+          "id": "kettle",
+          "type": "circuit.heater",
+          "at": [130, 30],
+          "rotation": 90,
+          "text": {
+            "en": "Kettle",
+            "vi": "Ấm nước"
+          },
+          "props": {
+            "resistance": 26.45,
+            "heatCapacity": 4200,
+            "heatLoss": 0
+          }
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-80, 90],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [85, 90],
+          "props": {}
+        },
+        {
+          "id": "number1",
+          "type": "common.number",
+          "at": [35, 55],
+          "props": {
+            "quantity": "kettle.temperature"
+          }
+        },
+        {
+          "id": "number2",
+          "type": "common.number",
+          "at": [-25, 55],
+          "props": {
+            "quantity": "kettle.power"
+          }
+        }
+      ],
+      "connections": [
+        ["acSupply1.plus", "switch1.a"],
+        ["switch1.b", "ammeter1.a"],
+        ["ammeter1.b", "joulemeter1.in"],
+        ["joulemeter1.out", "kettle.a"],
+        ["kettle.b", "corner2.point"],
+        ["corner2.point", "corner1.point"],
+        ["corner1.point", "acSupply1.minus"],
+        ["joulemeter1.plus", "joulemeter1.in"],
+        ["joulemeter1.minus", "corner2.point"]
+      ],
+      "displays": []
+    }
+  ]
+}

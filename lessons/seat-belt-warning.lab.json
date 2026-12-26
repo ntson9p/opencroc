@@ -1,0 +1,336 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Seat belt warning",
+    "vi": "Đèn nhắc thắt dây an toàn"
+  },
+  "level": "standard",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0478: 10", "Cambridge International AS & A Level 9618: 3.2"],
+    "steps": [
+      {
+        "text": {
+          "en": "Computers and cars decide with logic gates. An input is either low (0) or high (1).\n\nPress “Run”. Click the inputs A and B and try all four combinations. When does the lamp of the AND gate light up?",
+          "vi": "Máy tính và ô tô ra quyết định bằng các cổng logic. Một đầu vào chỉ có thể ở mức thấp (0) hoặc mức cao (1).\n\nBấm “Chạy”. Bấm vào các đầu vào A và B và thử cả bốn cách kết hợp. Khi nào đèn của cổng AND sáng?"
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "logicIndicator1.lit",
+            "min": 0.9
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Only if A and B are both high. Now scene 2: a lamp in a car should warn if somebody sits on the seat and the belt is not fastened.\n\nBuild this with an AND gate and a NOT gate. Then click “Seated”.",
+          "vi": "Chỉ khi cả A và B đều ở mức cao. Bây giờ là cảnh 2: đèn trong ô tô phải nhắc khi có người ngồi trên ghế mà chưa thắt dây an toàn.\n\nHãy lắp mạch này bằng một cổng AND và một cổng NOT. Sau đó bấm “Có người ngồi”."
+        },
+        "hint": {
+          "en": "A NOT gate turns low into high. Which of the two signals must be turned round?",
+          "vi": "Cổng NOT đổi mức thấp thành mức cao. Tín hiệu nào trong hai tín hiệu cần được đảo?"
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "property",
+            "property": "seated.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "belt.high",
+            "value": false
+          },
+          {
+            "type": "value",
+            "quantity": "warning.lit",
+            "min": 0.9
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The lamp warns. Now fasten the belt. The lamp must go out.",
+          "vi": "Đèn đang nhắc. Bây giờ hãy thắt dây an toàn. Đèn phải tắt."
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "property",
+            "property": "seated.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "belt.high",
+            "value": true
+          },
+          {
+            "type": "value",
+            "quantity": "warning.lit",
+            "max": 0.1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "There is a third case. Somebody has fastened the belt over the empty seat. What should the lamp do? Set the inputs and test your circuit.",
+          "vi": "Còn trường hợp thứ ba. Có người đã cài dây an toàn qua chiếc ghế trống. Đèn phải thế nào? Hãy đặt các đầu vào và kiểm tra mạch của em."
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "property",
+            "property": "seated.high",
+            "value": false
+          },
+          {
+            "type": "property",
+            "property": "belt.high",
+            "value": true
+          },
+          {
+            "type": "value",
+            "quantity": "warning.lit",
+            "max": 0.1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "In scene 3 the lamp should only warn while the engine is running. Extend the circuit so that all three inputs count. Then set the inputs so that the lamp warns.",
+          "vi": "Trong cảnh 3, đèn chỉ được nhắc khi động cơ đang chạy. Hãy mở rộng mạch để cả ba đầu vào đều có tác dụng. Sau đó đặt các đầu vào sao cho đèn nhắc."
+        },
+        "hint": {
+          "en": "Put a second AND gate behind the first one. Or give the gate three inputs.",
+          "vi": "Đặt thêm một cổng AND thứ hai sau cổng thứ nhất. Hoặc cho cổng ba đầu vào."
+        },
+        "scene": "scene3",
+        "checks": [
+          {
+            "type": "property",
+            "property": "engine.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "seated.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "belt.high",
+            "value": false
+          },
+          {
+            "type": "value",
+            "quantity": "warning.lit",
+            "min": 0.9
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Switch the engine off. The lamp must go out, whatever the other two inputs are.",
+          "vi": "Hãy tắt động cơ. Đèn phải tắt, dù hai đầu vào kia thế nào."
+        },
+        "scene": "scene3",
+        "checks": [
+          {
+            "type": "property",
+            "property": "engine.high",
+            "value": false
+          },
+          {
+            "type": "property",
+            "property": "seated.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "belt.high",
+            "value": false
+          },
+          {
+            "type": "value",
+            "quantity": "warning.lit",
+            "max": 0.1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "With letters, your circuit is X = E AND S AND NOT B. A truth table lists every combination. For two inputs it has 4 rows, and for three inputs 8.\n\nWrite down all 8 rows. In how many of them does the lamp warn?",
+          "vi": "Viết bằng chữ cái, mạch của em là X = E AND S AND NOT B. Bảng chân trị liệt kê mọi cách kết hợp. Với hai đầu vào, bảng có 4 hàng, còn với ba đầu vào là 8 hàng.\n\nHãy viết cả 8 hàng. Đèn nhắc trong bao nhiêu hàng?"
+        },
+        "scene": "scene3"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "tray": [
+        "circuit.and",
+        "circuit.or",
+        "circuit.not",
+        "circuit.logicIndicator",
+        "circuit.logicInput"
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "type": "circuit.logicInput",
+          "at": [-90, -30],
+          "text": {
+            "en": "A",
+            "vi": "A"
+          },
+          "props": {}
+        },
+        {
+          "id": "b",
+          "type": "circuit.logicInput",
+          "at": [-90, 30],
+          "text": {
+            "en": "B",
+            "vi": "B"
+          },
+          "props": {}
+        },
+        {
+          "id": "and1",
+          "type": "circuit.and",
+          "at": [0, 0],
+          "props": {}
+        },
+        {
+          "id": "logicIndicator1",
+          "type": "circuit.logicIndicator",
+          "at": [80, 0],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["a.out", "and1.in1"],
+        ["b.out", "and1.in2"],
+        ["and1.out", "logicIndicator1.in1"]
+      ],
+      "displays": []
+    },
+    {
+      "id": "scene2",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.and", "circuit.not", "circuit.or"],
+      "parts": [
+        {
+          "id": "seated",
+          "type": "circuit.logicInput",
+          "at": [-110, -30],
+          "text": {
+            "en": "Seated",
+            "vi": "Có người ngồi"
+          },
+          "props": {}
+        },
+        {
+          "id": "belt",
+          "type": "circuit.logicInput",
+          "at": [-110, 40],
+          "text": {
+            "en": "Belt",
+            "vi": "Dây an toàn"
+          },
+          "props": {}
+        },
+        {
+          "id": "warning",
+          "type": "circuit.logicIndicator",
+          "at": [110, 0],
+          "text": {
+            "en": "Warning",
+            "vi": "Nhắc nhở"
+          },
+          "props": {}
+        }
+      ],
+      "connections": [],
+      "displays": []
+    },
+    {
+      "id": "scene3",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.and", "circuit.not", "circuit.or"],
+      "parts": [
+        {
+          "id": "engine",
+          "type": "circuit.logicInput",
+          "at": [-120, -60],
+          "text": {
+            "en": "Engine",
+            "vi": "Động cơ"
+          },
+          "props": {}
+        },
+        {
+          "id": "seated",
+          "type": "circuit.logicInput",
+          "at": [-120, 0],
+          "text": {
+            "en": "Seated",
+            "vi": "Có người ngồi"
+          },
+          "props": {}
+        },
+        {
+          "id": "belt",
+          "type": "circuit.logicInput",
+          "at": [-120, 60],
+          "text": {
+            "en": "Belt",
+            "vi": "Dây an toàn"
+          },
+          "props": {}
+        },
+        {
+          "id": "not1",
+          "type": "circuit.not",
+          "at": [-50, 60],
+          "props": {}
+        },
+        {
+          "id": "and1",
+          "type": "circuit.and",
+          "at": [15, 30],
+          "props": {}
+        },
+        {
+          "id": "warning",
+          "type": "circuit.logicIndicator",
+          "at": [130, 0],
+          "text": {
+            "en": "Warning",
+            "vi": "Nhắc nhở"
+          },
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["seated.out", "and1.in1"],
+        ["belt.out", "not1.in1"],
+        ["not1.out", "and1.in2"],
+        ["and1.out", "warning.in1"]
+      ],
+      "displays": []
+    }
+  ]
+}

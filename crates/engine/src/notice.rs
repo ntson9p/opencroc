@@ -23,6 +23,9 @@ pub struct Notice {
     /// Name of the property whose limit was exceeded.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub limit: Option<&'static str>,
+    /// The only reason is that a switch is open.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub switched: bool,
 }
 
 impl Notice {
@@ -32,6 +35,7 @@ impl Notice {
             part: part.to_owned(),
             message: message.into(),
             limit: None,
+            switched: false,
         }
     }
 }

@@ -251,7 +251,7 @@ Errors stop the scene. Notices do not.
 | Notice `circuit.shortCircuit` | A supply with less than 1 Ω inside loses more than half of its voltage there, or delivers more than 100 A. An ideal one counts as 0.01 Ω here. With alternating voltage the notice disappears for a moment at each zero; the app keeps a notice for a second |
 | Notice `circuit.broken` | A part broke; says which rating was exceeded |
 | Notice `circuit.overloaded` | A protected part would have broken; says which rating is exceeded. A fuse is never protected |
-| Notice `circuit.incomplete` | Nothing joins the points of a supply or measures its voltage, so no current flows |
+| Notice `circuit.incomplete` | Nothing joins the points of a supply or measures its voltage, so no current flows. If it is only because a switch, button or relay is open, the notice says so (`switched`). The app then shows nothing, because an open switch is no mistake |
 | Notice `circuit.noGround` | A part that works from 0 V (logic, op-amp, rail) is in a circuit with a supply but without a ground or rail. Or its current has no way back to 0 V |
 
 ## Accuracy

@@ -49,6 +49,8 @@ export class NoticeBoard {
     this.#last = notices;
     for (const notice of notices) {
       if (LATER.has(notice.code) && !started) continue;
+      // An open switch is no mistake.
+      if (notice.switched) continue;
       this.#seen.set(`${notice.code} ${notice.part}`, { notice, at: now });
     }
     for (const [key, { at }] of this.#seen) if (now - at >= LEAST) this.#seen.delete(key);

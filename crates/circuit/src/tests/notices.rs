@@ -286,6 +286,42 @@ fn a_protected_part_is_overloaded_when_it_would_break() {
     }
 }
 
+/// An open switch is no mistake, but a gap beside it is.
+#[test]
+fn an_incomplete_circuit_says_whether_only_a_switch_is_open() {
+    let switched = |parts: Json, wires: &[&str]| {
+        let found = load(&short(parts, wires)).notices();
+        let [notice] = &found[..] else {
+            panic!("{found:?}")
+        };
+        assert_eq!(notice.code, Code::CircuitIncomplete);
+        notice.switched
+    };
+    let loop_with = |part: &str, props: Json, ports: [&str; 2]| {
+        switched(
+            json!([["b", "battery"], ["r", "resistor"], ["x", part, props]]),
+            &[
+                "b.plus r.a",
+                &format!("r.b x.{}", ports[0]),
+                &format!("x.{} b.minus", ports[1]),
+            ],
+        )
+    };
+    assert!(loop_with("switch", json!({}), ["a", "b"]));
+    assert!(loop_with("pushToMake", json!({}), ["a", "b"]));
+    assert!(loop_with("switchSpdt", json!({}), ["common", "b"]));
+    assert!(loop_with("relaySpdt", json!({}), ["common", "a"]));
+    assert!(loop_with(
+        "circuitBreaker",
+        json!({"closed": false}),
+        ["a", "b"]
+    ));
+    // A wire is missing beside the open switch.
+    let gap = json!([["b", "battery"], ["r", "resistor"], ["s", "switch"]]);
+    assert!(!switched(gap.clone(), &["b.plus r.a", "r.b s.a"]));
+    assert!(!switched(gap, &["b.plus r.a", "s.b b.minus"]));
+}
+
 #[test]
 fn an_overloaded_part_cools_down() {
     let battery = json!({"voltage": 12, "internalResistance": 0});

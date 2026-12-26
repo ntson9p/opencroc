@@ -1,0 +1,145 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "One lamp, two places to switch it",
+    "vi": "Một bóng đèn, hai nơi bật tắt"
+  },
+  "level": "starter",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0625: 4.3.1"],
+    "steps": [
+      {
+        "text": {
+          "en": "You switch the light on downstairs, and off upstairs. Two-way switches can do that: each joins its single end to one of its two other ends.\n\nJoin the switches with two wires: upper end to upper end, lower end to lower end.",
+          "vi": "Em bật đèn ở dưới nhà và tắt ở trên lầu. Công tắc hai ngả làm được điều đó: nó nối đầu đơn với một trong hai đầu còn lại.\n\nHãy nối hai công tắc bằng hai dây: đầu trên với đầu trên, đầu dưới với đầu dưới."
+        },
+        "checks": [
+          {
+            "type": "connected",
+            "from": "switchSpdt1.a",
+            "to": "switchSpdt2.a"
+          },
+          {
+            "type": "connected",
+            "from": "switchSpdt1.b",
+            "to": "switchSpdt2.b"
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Press “Run”. You are downstairs, and it is dark. Switch the light on there.",
+          "vi": "Bấm “Chạy”. Em đang ở dưới nhà và trời tối. Hãy bật đèn ở đó."
+        },
+        "hint": {
+          "en": "Click the switch with the name Downstairs.",
+          "vi": "Bấm vào công tắc có tên Dưới nhà."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "lamp1.brightness",
+            "min": 0.8
+          },
+          {
+            "type": "property",
+            "property": "switchSpdt2.position",
+            "value": "b"
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Now you are upstairs. Switch the light off there.",
+          "vi": "Bây giờ em đã lên lầu. Hãy tắt đèn ở đó."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "lamp1.power",
+            "max": 0.001
+          },
+          {
+            "type": "property",
+            "property": "switchSpdt1.position",
+            "value": "b"
+          },
+          {
+            "type": "property",
+            "property": "switchSpdt2.position",
+            "value": "a"
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Each switch has two positions, so there are four combinations. Try all of them, and write down when the lamp shines. What do these cases have in common?",
+          "vi": "Mỗi công tắc có hai vị trí, nên có bốn cách kết hợp. Hãy thử tất cả và ghi lại khi nào đèn sáng. Những trường hợp đó có điểm gì chung?"
+        }
+      },
+      {
+        "text": {
+          "en": "The lamp shines if both switches have chosen the same wire. A click at either place changes that, so you can always switch from both.\n\nDelete one of the two wires between the switches. What still works, and what does not?",
+          "vi": "Đèn sáng nếu cả hai công tắc cùng chọn một dây. Bấm ở nơi nào cũng làm thay đổi điều đó, nên luôn có thể bật tắt từ cả hai nơi.\n\nHãy xoá một trong hai dây giữa hai công tắc. Điều gì vẫn hoạt động, điều gì không?"
+        }
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {
+        "view": "picture"
+      },
+      "tray": ["circuit.switchSpdt", "circuit.lamp", "circuit.battery"],
+      "parts": [
+        {
+          "id": "switchSpdt1",
+          "type": "circuit.switchSpdt",
+          "at": [-75, -20],
+          "text": {
+            "en": "Downstairs",
+            "vi": "Dưới nhà"
+          },
+          "props": {}
+        },
+        {
+          "id": "switchSpdt2",
+          "type": "circuit.switchSpdt",
+          "at": [5, -20],
+          "flipped": true,
+          "text": {
+            "en": "Upstairs",
+            "vi": "Trên lầu"
+          },
+          "props": {
+            "position": "b"
+          }
+        },
+        {
+          "id": "lamp1",
+          "type": "circuit.lamp",
+          "at": [75, -20],
+          "props": {}
+        },
+        {
+          "id": "battery1",
+          "type": "circuit.battery",
+          "at": [0, 60],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["battery1.plus", "switchSpdt1.common"],
+        ["switchSpdt2.common", "lamp1.a"],
+        ["lamp1.b", "battery1.minus"]
+      ],
+      "displays": []
+    }
+  ]
+}

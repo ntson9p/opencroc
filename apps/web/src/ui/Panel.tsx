@@ -23,8 +23,11 @@ export function displayName(
 
 /** Graphs and tables below the bench, one at a time. */
 export function Panel({
+  added,
   onClose,
 }: {
+  /** Whether something was added since the scene has been shown. */
+  added: boolean;
   /** Left out where nothing could open them again. */
   onClose?: () => void;
 }) {
@@ -34,9 +37,10 @@ export function Panel({
   const [chosen, setChosen] = useState<{ scene: string; display: string; count: number }>();
   const [large, setLarge] = useState(false);
   const displays = scene.displays.filter(({ type }) => type === "graph" || type === "table");
-  // Whatever was added last comes to the front.
+  // A lab shows its first one. Whatever is added later comes to the front.
   const stays = chosen?.scene === scene.id && chosen.count >= displays.length;
-  const display = (stays && displays.find(({ id }) => id === chosen.display)) || displays.at(-1);
+  const display =
+    (stays && displays.find(({ id }) => id === chosen.display)) || displays.at(added ? -1 : 0);
   const editable = workbench.access === "full";
 
   /** What a new graph shows first: something of the selected part, or of the first one. */

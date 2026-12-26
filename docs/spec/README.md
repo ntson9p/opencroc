@@ -12,6 +12,7 @@ This is the source of truth for what we build and how we know it is correct. If 
 | 02 | [Architecture](02-architecture.md) | Which parts exist, in which language, and how do they talk? |
 | 03 | [Workbench](03-workbench.md) | How do people use it? |
 | 03a | [Workbench details](03a-workbench-details.md) | How does each tool on the workbench behave, exactly? |
+| 03b | [Activities of R1](03b-activities.md) | Which activities come with the app, and which rules do they follow? |
 | 04 | [Circuits](04-circuits.md) | First release |
 | 04a | [Circuit models](04a-circuit-models.md) | How does each circuit part behave, exactly? |
 | 05 | [Optics](05-optics.md) | Rays, lenses, mirrors |

@@ -49,15 +49,18 @@ pub fn all(net: &Network, view: &View) -> Vec<Notice> {
             ));
         }
         if let Some(Reference::Floating { plus, minus }) = part.supply {
-            if !is_complete(net, index, [plus, minus], view.digital) {
-                notices.push(Notice::new(
+            let points = [plus, minus];
+            if !is_complete(net, index, points, view.digital, false) {
+                let mut notice = Notice::new(
                     NoticeCode::CircuitIncomplete,
                     &part.id,
                     format!(
                         "The circuit of '{}' is not complete, so no current flows.",
                         part.id
                     ),
-                ));
+                );
+                notice.switched = is_complete(net, index, points, view.digital, true);
+                notices.push(notice);
             }
         }
         if lost[index] {
@@ -97,9 +100,22 @@ fn is_shorted(net: &Network, index: usize, view: &View) -> bool {
 }
 
 /// Whether something joins the points of a supply, or at least measures its
-/// voltage.
-fn is_complete(net: &Network, index: usize, [plus, minus]: [usize; 2], digital: &Digital) -> bool {
+/// voltage. If `all_closed`, every switch counts as closed.
+fn is_complete(
+    net: &Network,
+    index: usize,
+    [plus, minus]: [usize; 2],
+    digital: &Digital,
+    all_closed: bool,
+) -> bool {
     let mut groups = net.groups(digital, |element| element.part != index);
+    if all_closed {
+        for element in &net.elements {
+            if matches!(element.kind, Kind::Contact { .. }) && digital.broken[element.part] == 0 {
+                groups.join(element.at[0], element.at[1]);
+            }
+        }
+    }
     for part in &net.parts {
         for [one, other] in &part.senses {
             groups.join(*one, *other);

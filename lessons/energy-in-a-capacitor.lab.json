@@ -1,0 +1,196 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Where is the other half?",
+    "vi": "Một nửa kia ở đâu?"
+  },
+  "level": "advanced",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": [
+      "Cambridge International AS & A Level 9702: 19.1",
+      "Cambridge International AS & A Level 9702: 19.2"
+    ],
+    "steps": [
+      {
+        "text": {
+          "en": "The battery will charge the capacitor to 6 V. Calculate the charge Q = C·U that it moves, and the energy Q·U that it delivers for this.\n\nThen press “Run”, close the switch and wait until the current has almost stopped.",
+          "vi": "Bộ pin sẽ nạp tụ điện đến 6 V. Hãy tính điện tích Q = C·U mà nó dịch chuyển, và năng lượng Q·U mà nó cung cấp cho việc đó.\n\nSau đó bấm “Chạy”, đóng công tắc và đợi đến khi dòng điện gần như ngừng."
+        },
+        "hint": {
+          "en": "1 mF · 6 V = 6 mC.",
+          "vi": "1 mF · 6 V = 6 mC."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "capacitor1.energy",
+            "min": 0.0177
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The battery has delivered 36 mJ, but only 18 mJ are in the capacitor. The resistor has turned the rest into heat.\n\nWould less be lost with a smaller resistor? Decide. Then set it to 100 Ω, press “Reset” and “Run”.",
+          "vi": "Bộ pin đã cung cấp 36 mJ nhưng trong tụ điện chỉ có 18 mJ. Điện trở đã biến phần còn lại thành nhiệt.\n\nVới điện trở nhỏ hơn thì có mất ít hơn không? Hãy dự đoán. Sau đó đặt nó thành 100 Ω, bấm “Đặt lại” rồi “Chạy”."
+        },
+        "checks": [
+          {
+            "type": "property",
+            "property": "resistor1.resistance",
+            "value": 100
+          },
+          {
+            "type": "value",
+            "quantity": "capacitor1.energy",
+            "min": 0.0177
+          },
+          {
+            "type": "value",
+            "quantity": "battery1.energy",
+            "min": 0.0355,
+            "max": 0.0365
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Half again! A smaller resistor only makes it faster.\n\n“Graph 1” shows why the capacitor gets half: charge against voltage is a straight line. What does the area between the line and the voltage axis mean? Which part of Q·U is it?",
+          "vi": "Lại một nửa! Điện trở nhỏ hơn chỉ làm cho nhanh hơn.\n\n“Đồ thị 1” cho thấy vì sao tụ điện chỉ nhận một nửa: điện tích theo hiệu điện thế là một đường thẳng. Diện tích giữa đường thẳng và trục hiệu điện thế có ý nghĩa gì? Nó là bao nhiêu phần của Q·U?"
+        },
+        "hint": {
+          "en": "The first charge arrives when the capacitor still has 0 V, and the last one at 6 V. How large is the voltage on average?",
+          "vi": "Điện tích đầu tiên đến khi tụ điện còn 0 V, điện tích cuối cùng đến khi đã có 6 V. Trung bình hiệu điện thế là bao nhiêu?"
+        }
+      },
+      {
+        "text": {
+          "en": "The area is a triangle: W = ½·Q·U = ½·C·U².\n\nHow much energy will the capacitor store at 12 V: 18 mJ, 36 mJ or 72 mJ? Decide, set the battery to 12 V, press “Reset” and “Run”.",
+          "vi": "Diện tích là một tam giác: W = ½·Q·U = ½·C·U².\n\nỞ 12 V, tụ điện sẽ tích trữ bao nhiêu năng lượng: 18 mJ, 36 mJ hay 72 mJ? Hãy dự đoán, đặt bộ pin ở 12 V, bấm “Đặt lại” rồi “Chạy”."
+        },
+        "checks": [
+          {
+            "type": "property",
+            "property": "battery1.voltage",
+            "value": 12
+          },
+          {
+            "type": "value",
+            "quantity": "capacitor1.energy",
+            "min": 0.071,
+            "max": 0.073
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Twice the voltage gives four times the energy, because charge and voltage both double.\n\nA camera flash takes seconds to charge its capacitor, but only a thousandth of a second to empty it. What is that good for?",
+          "vi": "Hiệu điện thế gấp đôi thì năng lượng gấp bốn, vì cả điện tích và hiệu điện thế đều gấp đôi.\n\nĐèn flash máy ảnh cần vài giây để nạp tụ điện, nhưng chỉ một phần nghìn giây để phóng hết. Điều đó có ích gì?"
+        }
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.resistor", "circuit.capacitor", "circuit.switch"],
+      "parts": [
+        {
+          "id": "battery1",
+          "type": "circuit.battery",
+          "at": [-105, 0],
+          "rotation": 90,
+          "props": {
+            "voltage": 6
+          }
+        },
+        {
+          "id": "switch1",
+          "type": "circuit.switch",
+          "at": [-50, -45],
+          "props": {}
+        },
+        {
+          "id": "resistor1",
+          "type": "circuit.resistor",
+          "at": [25, -45],
+          "props": {
+            "resistance": 1000
+          }
+        },
+        {
+          "id": "capacitor1",
+          "type": "circuit.capacitor",
+          "at": [105, 0],
+          "rotation": 90,
+          "props": {
+            "capacitance": 0.001
+          }
+        },
+        {
+          "id": "number1",
+          "type": "common.number",
+          "at": [-30, 5],
+          "props": {
+            "quantity": "battery1.energy"
+          }
+        },
+        {
+          "id": "number2",
+          "type": "common.number",
+          "at": [45, 5],
+          "props": {
+            "quantity": "capacitor1.energy"
+          }
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-105, -45],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [105, -45],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [-105, 45],
+          "props": {}
+        },
+        {
+          "id": "corner4",
+          "type": "circuit.junction",
+          "at": [105, 45],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["battery1.plus", "corner1.point"],
+        ["corner1.point", "switch1.a"],
+        ["switch1.b", "resistor1.a"],
+        ["resistor1.b", "corner2.point"],
+        ["corner2.point", "capacitor1.a"],
+        ["capacitor1.b", "corner4.point"],
+        ["corner4.point", "corner3.point"],
+        ["corner3.point", "battery1.minus"]
+      ],
+      "displays": [
+        {
+          "id": "graph1",
+          "type": "graph",
+          "x": "capacitor1.voltage",
+          "y": ["capacitor1.charge"]
+        }
+      ]
+    }
+  ]
+}

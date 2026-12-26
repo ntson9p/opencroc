@@ -1,0 +1,177 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "Two lamps, two switches",
+    "vi": "Hai bóng đèn, hai công tắc"
+  },
+  "level": "starter",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge IGCSE 0625: 4.3.1", "Cambridge IGCSE 0625: 4.3.2"],
+    "steps": [
+      {
+        "text": {
+          "en": "Press “Run” and click switch 1. Lamp 1 lights up.\n\nLamp 2 should light up too, but with its own switch. Which wires does it need? Think about it before you go on.",
+          "vi": "Bấm “Chạy” rồi bấm vào công tắc 1. Đèn 1 sáng lên.\n\nĐèn 2 cũng phải sáng, nhưng có công tắc riêng. Nó cần những dây nối nào? Hãy suy nghĩ trước khi sang bước sau."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "lamp1.brightness",
+            "min": 0.8
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Give lamp 2 a loop of its own:\n\n1. Battery + to switch 2\n2. Switch 2 to lamp 2\n3. Lamp 2 to battery −\n\nClose both switches. Is one lamp brighter than the other?",
+          "vi": "Hãy tạo cho đèn 2 một vòng riêng:\n\n1. Cực + của bộ pin đến công tắc 2\n2. Công tắc 2 đến đèn 2\n3. Đèn 2 đến cực − của bộ pin\n\nĐóng cả hai công tắc. Có đèn nào sáng hơn đèn kia không?"
+        },
+        "hint": {
+          "en": "A wire can also start where there is a wire already, for example at the left end of switch 1.",
+          "vi": "Dây dẫn cũng có thể bắt đầu ở nơi đã có dây nối, ví dụ ở đầu trái của công tắc 1."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "lamp1.brightness",
+            "min": 0.8
+          },
+          {
+            "type": "value",
+            "quantity": "lamp2.brightness",
+            "min": 0.8
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "What will lamp 2 do if you open switch 1? Decide first. Then try it.",
+          "vi": "Đèn 2 sẽ thế nào nếu em mở công tắc 1? Hãy dự đoán trước, rồi thử."
+        },
+        "checks": [
+          {
+            "type": "value",
+            "quantity": "lamp1.power",
+            "max": 0.001
+          },
+          {
+            "type": "value",
+            "quantity": "lamp2.brightness",
+            "min": 0.8
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The lamps are connected in parallel. Each has its own loop and gets the full 6 V. So neither lamp notices the other one.\n\nNow add a third switch that turns off both lamps at once. Leave switches 1 and 2 closed. Where must the new one be?",
+          "vi": "Hai đèn được mắc song song. Mỗi đèn có vòng riêng và nhận đủ 6 V. Vì thế hai đèn không ảnh hưởng đến nhau.\n\nBây giờ hãy thêm công tắc thứ ba để tắt cả hai đèn cùng lúc. Công tắc 1 và 2 vẫn đóng. Phải đặt công tắc mới ở đâu?"
+        },
+        "hint": {
+          "en": "Which wire carries the current of both lamps? Look directly at the battery.",
+          "vi": "Dây nào mang dòng điện của cả hai đèn? Hãy nhìn ngay cạnh bộ pin."
+        },
+        "checks": [
+          {
+            "type": "parts",
+            "part": "circuit.switch",
+            "count": 3
+          },
+          {
+            "type": "property",
+            "property": "switch1.closed",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "switch2.closed",
+            "value": true
+          },
+          {
+            "type": "value",
+            "quantity": "lamp1.power",
+            "max": 0.001
+          },
+          {
+            "type": "value",
+            "quantity": "lamp2.power",
+            "max": 0.001
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Lamps at home are connected in parallel as well. You have now seen two reasons. Which ones?\n\nWhat would happen at home if all lamps were in series and one of them broke?",
+          "vi": "Đèn trong nhà cũng được mắc song song. Em vừa thấy hai lí do. Đó là những lí do nào?\n\nNếu mọi bóng đèn trong nhà đều mắc nối tiếp và một bóng bị hỏng thì điều gì sẽ xảy ra?"
+        }
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {
+        "view": "picture"
+      },
+      "tray": ["circuit.switch", "circuit.lamp"],
+      "parts": [
+        {
+          "id": "switch1",
+          "type": "circuit.switch",
+          "at": [-50, 0],
+          "text": {
+            "en": "Switch 1",
+            "vi": "Công tắc 1"
+          },
+          "props": {}
+        },
+        {
+          "id": "lamp1",
+          "type": "circuit.lamp",
+          "at": [50, 0],
+          "text": {
+            "en": "Lamp 1",
+            "vi": "Đèn 1"
+          },
+          "props": {}
+        },
+        {
+          "id": "switch2",
+          "type": "circuit.switch",
+          "at": [-50, -80],
+          "text": {
+            "en": "Switch 2",
+            "vi": "Công tắc 2"
+          },
+          "props": {}
+        },
+        {
+          "id": "lamp2",
+          "type": "circuit.lamp",
+          "at": [50, -80],
+          "text": {
+            "en": "Lamp 2",
+            "vi": "Đèn 2"
+          },
+          "props": {}
+        },
+        {
+          "id": "battery1",
+          "type": "circuit.battery",
+          "at": [0, 70],
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["battery1.plus", "switch1.a"],
+        ["switch1.b", "lamp1.a"],
+        ["lamp1.b", "battery1.minus"]
+      ],
+      "displays": []
+    }
+  ]
+}

@@ -1,0 +1,527 @@
+{
+  "format": "lab",
+  "version": 1,
+  "title": {
+    "en": "How does a computer add?",
+    "vi": "Máy tính cộng như thế nào?"
+  },
+  "level": "advanced",
+  "seed": 1,
+  "activity": {
+    "author": "Project contributors",
+    "licence": "CC BY-SA 4.0",
+    "syllabus": ["Cambridge International AS & A Level 9618: 15.2", "Cambridge IGCSE 0478: 10"],
+    "steps": [
+      {
+        "text": {
+          "en": "Computers add in the binary system: 0 + 0 = 0, 0 + 1 = 1, 1 + 0 = 1 and 1 + 1 = 10, which means sum 0 and carry 1.\n\nWrite down the truth table, choose two gates, and build a circuit that is right in all four cases. Then set A and B high.",
+          "vi": "Máy tính cộng trong hệ nhị phân: 0 + 0 = 0, 0 + 1 = 1, 1 + 0 = 1 và 1 + 1 = 10, tức là tổng 0 và nhớ 1.\n\nHãy viết bảng chân trị, chọn hai cổng và lắp một mạch đúng trong cả bốn trường hợp. Sau đó đặt A và B ở mức cao."
+        },
+        "hint": {
+          "en": "The carry needs both inputs. The sum needs exactly one of them.",
+          "vi": "Nhớ cần cả hai đầu vào. Tổng cần đúng một trong hai."
+        },
+        "checks": [
+          {
+            "type": "property",
+            "property": "a.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "b.high",
+            "value": true
+          },
+          {
+            "type": "value",
+            "quantity": "sum.lit",
+            "max": 0.1
+          },
+          {
+            "type": "value",
+            "quantity": "carry.lit",
+            "min": 0.9
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Now check the other cases. End with only B high.",
+          "vi": "Bây giờ hãy kiểm tra các trường hợp khác. Cuối cùng chỉ để B ở mức cao."
+        },
+        "checks": [
+          {
+            "type": "property",
+            "property": "a.high",
+            "value": false
+          },
+          {
+            "type": "property",
+            "property": "b.high",
+            "value": true
+          },
+          {
+            "type": "value",
+            "quantity": "sum.lit",
+            "min": 0.9
+          },
+          {
+            "type": "value",
+            "quantity": "carry.lit",
+            "max": 0.1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "This is a half adder. In longer numbers, a carry can also arrive from the place before. Then three digits must be added: a full adder.\n\nIn scene 2, the half adder for A and B is ready. Add C to its sum with a second half adder, and join the two carries. Then test 1 + 1 + 1 = 11.",
+          "vi": "Đây là mạch cộng bán phần. Với số dài hơn, còn có thể có nhớ từ hàng trước. Khi đó phải cộng ba chữ số: mạch cộng toàn phần.\n\nTrong cảnh 2 đã có mạch cộng bán phần cho A và B. Hãy cộng C vào tổng của nó bằng mạch bán phần thứ hai, rồi ghép hai số nhớ. Sau đó thử 1 + 1 + 1 = 11."
+        },
+        "hint": {
+          "en": "You need one more XOR gate, one more AND gate, and an OR gate for the two carries.",
+          "vi": "Em cần thêm một cổng XOR, một cổng AND, và một cổng OR cho hai số nhớ."
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "property",
+            "property": "a.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "b.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "c.high",
+            "value": true
+          },
+          {
+            "type": "value",
+            "quantity": "sum.lit",
+            "min": 0.9
+          },
+          {
+            "type": "value",
+            "quantity": "carry.lit",
+            "min": 0.9
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Switch A off. Which result do you expect for 0 + 1 + 1?",
+          "vi": "Hãy tắt A. Em mong đợi kết quả nào cho 0 + 1 + 1?"
+        },
+        "scene": "scene2",
+        "checks": [
+          {
+            "type": "property",
+            "property": "a.high",
+            "value": false
+          },
+          {
+            "type": "property",
+            "property": "b.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "c.high",
+            "value": true
+          },
+          {
+            "type": "value",
+            "quantity": "sum.lit",
+            "max": 0.1
+          },
+          {
+            "type": "value",
+            "quantity": "carry.lit",
+            "min": 0.9
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Four full adders in a row add numbers with four digits. In scene 3 they are in one chip. The number in brackets is the value of each place.\n\nSet A to 6 and B to 7. Which lamps must shine for 13?",
+          "vi": "Bốn mạch cộng toàn phần nối nhau cộng được số có bốn chữ số. Trong cảnh 3, chúng nằm trong một con chip. Số trong ngoặc là giá trị của mỗi hàng.\n\nĐặt A là 6 và B là 7. Những đèn nào phải sáng để được 13?"
+        },
+        "hint": {
+          "en": "6 = 4 + 2 and 7 = 4 + 2 + 1.",
+          "vi": "6 = 4 + 2 và 7 = 4 + 2 + 1."
+        },
+        "scene": "scene3",
+        "checks": [
+          {
+            "type": "property",
+            "property": "a0.high",
+            "value": false
+          },
+          {
+            "type": "property",
+            "property": "a1.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "a2.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "a3.high",
+            "value": false
+          },
+          {
+            "type": "value",
+            "quantity": "adder1.sum",
+            "min": 12.9,
+            "max": 13.1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Now 9 + 8. What do the four lamps of the sum show, and what happened to the rest?",
+          "vi": "Bây giờ là 9 + 8. Bốn đèn của tổng cho thấy gì, và phần còn lại đi đâu?"
+        },
+        "scene": "scene3",
+        "checks": [
+          {
+            "type": "property",
+            "property": "a0.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "a1.high",
+            "value": false
+          },
+          {
+            "type": "property",
+            "property": "a2.high",
+            "value": false
+          },
+          {
+            "type": "property",
+            "property": "a3.high",
+            "value": true
+          },
+          {
+            "type": "value",
+            "quantity": "adder1.sum",
+            "min": 16.9,
+            "max": 17.1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "The four lamps show 1, and the carry stands for the missing 16. Four digits reach only to 15. If a program ignores the carry, its result is wrong: an overflow.\n\nWhich is the largest number with 8 digits? How many full adders does a computer need for numbers with 64 digits?",
+          "vi": "Bốn đèn chỉ 1, và số nhớ thay cho 16 còn thiếu. Bốn chữ số chỉ đến được 15. Nếu một chương trình bỏ qua số nhớ thì kết quả sai: hiện tượng tràn số.\n\nSố lớn nhất có 8 chữ số nhị phân là bao nhiêu? Máy tính cần bao nhiêu mạch cộng toàn phần cho số có 64 chữ số nhị phân?"
+        },
+        "scene": "scene3"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.xor", "circuit.and", "circuit.or", "circuit.not"],
+      "parts": [
+        {
+          "id": "a",
+          "type": "circuit.logicInput",
+          "at": [-110, -35],
+          "text": {
+            "en": "A",
+            "vi": "A"
+          },
+          "props": {}
+        },
+        {
+          "id": "b",
+          "type": "circuit.logicInput",
+          "at": [-110, 35],
+          "text": {
+            "en": "B",
+            "vi": "B"
+          },
+          "props": {}
+        },
+        {
+          "id": "sum",
+          "type": "circuit.logicIndicator",
+          "at": [110, -35],
+          "text": {
+            "en": "Sum",
+            "vi": "Tổng"
+          },
+          "props": {}
+        },
+        {
+          "id": "carry",
+          "type": "circuit.logicIndicator",
+          "at": [110, 35],
+          "text": {
+            "en": "Carry",
+            "vi": "Nhớ"
+          },
+          "props": {}
+        }
+      ],
+      "connections": [],
+      "displays": []
+    },
+    {
+      "id": "scene2",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.xor", "circuit.and", "circuit.or"],
+      "parts": [
+        {
+          "id": "a",
+          "type": "circuit.logicInput",
+          "at": [-170, -60],
+          "text": {
+            "en": "A",
+            "vi": "A"
+          },
+          "props": {}
+        },
+        {
+          "id": "b",
+          "type": "circuit.logicInput",
+          "at": [-170, -5],
+          "text": {
+            "en": "B",
+            "vi": "B"
+          },
+          "props": {}
+        },
+        {
+          "id": "c",
+          "type": "circuit.logicInput",
+          "at": [-170, 85],
+          "text": {
+            "en": "C",
+            "vi": "C"
+          },
+          "props": {}
+        },
+        {
+          "id": "xor1",
+          "type": "circuit.xor",
+          "at": [-95, -40],
+          "props": {}
+        },
+        {
+          "id": "and1",
+          "type": "circuit.and",
+          "at": [-95, 35],
+          "props": {}
+        },
+        {
+          "id": "sum",
+          "type": "circuit.logicIndicator",
+          "at": [120, -40],
+          "text": {
+            "en": "Sum",
+            "vi": "Tổng"
+          },
+          "props": {}
+        },
+        {
+          "id": "carry",
+          "type": "circuit.logicIndicator",
+          "at": [120, 45],
+          "text": {
+            "en": "Carry",
+            "vi": "Nhớ"
+          },
+          "props": {}
+        }
+      ],
+      "connections": [
+        ["a.out", "xor1.in1"],
+        ["b.out", "xor1.in2"],
+        ["a.out", "and1.in1"],
+        ["b.out", "and1.in2"]
+      ],
+      "displays": []
+    },
+    {
+      "id": "scene3",
+      "subject": "circuit",
+      "settings": {},
+      "tray": ["circuit.adder", "circuit.logicInput", "circuit.logicIndicator"],
+      "parts": [
+        {
+          "id": "a0",
+          "type": "circuit.logicInput",
+          "at": [-130, -125],
+          "text": {
+            "en": "A0 (1)",
+            "vi": "A0 (1)"
+          },
+          "props": {}
+        },
+        {
+          "id": "a1",
+          "type": "circuit.logicInput",
+          "at": [-185, -95],
+          "text": {
+            "en": "A1 (2)",
+            "vi": "A1 (2)"
+          },
+          "props": {}
+        },
+        {
+          "id": "a2",
+          "type": "circuit.logicInput",
+          "at": [-130, -65],
+          "text": {
+            "en": "A2 (4)",
+            "vi": "A2 (4)"
+          },
+          "props": {}
+        },
+        {
+          "id": "a3",
+          "type": "circuit.logicInput",
+          "at": [-185, -35],
+          "text": {
+            "en": "A3 (8)",
+            "vi": "A3 (8)"
+          },
+          "props": {}
+        },
+        {
+          "id": "b0",
+          "type": "circuit.logicInput",
+          "at": [-130, 15],
+          "text": {
+            "en": "B0 (1)",
+            "vi": "B0 (1)"
+          },
+          "props": {}
+        },
+        {
+          "id": "b1",
+          "type": "circuit.logicInput",
+          "at": [-185, 45],
+          "text": {
+            "en": "B1 (2)",
+            "vi": "B1 (2)"
+          },
+          "props": {}
+        },
+        {
+          "id": "b2",
+          "type": "circuit.logicInput",
+          "at": [-130, 75],
+          "text": {
+            "en": "B2 (4)",
+            "vi": "B2 (4)"
+          },
+          "props": {}
+        },
+        {
+          "id": "b3",
+          "type": "circuit.logicInput",
+          "at": [-185, 105],
+          "text": {
+            "en": "B3 (8)",
+            "vi": "B3 (8)"
+          },
+          "props": {}
+        },
+        {
+          "id": "adder1",
+          "type": "circuit.adder",
+          "at": [0, 0],
+          "props": {}
+        },
+        {
+          "id": "s0",
+          "type": "circuit.logicIndicator",
+          "at": [130, -125],
+          "text": {
+            "en": "S0 (1)",
+            "vi": "S0 (1)"
+          },
+          "props": {}
+        },
+        {
+          "id": "s1",
+          "type": "circuit.logicIndicator",
+          "at": [185, -95],
+          "text": {
+            "en": "S1 (2)",
+            "vi": "S1 (2)"
+          },
+          "props": {}
+        },
+        {
+          "id": "s2",
+          "type": "circuit.logicIndicator",
+          "at": [130, -65],
+          "text": {
+            "en": "S2 (4)",
+            "vi": "S2 (4)"
+          },
+          "props": {}
+        },
+        {
+          "id": "s3",
+          "type": "circuit.logicIndicator",
+          "at": [185, -35],
+          "text": {
+            "en": "S3 (8)",
+            "vi": "S3 (8)"
+          },
+          "props": {}
+        },
+        {
+          "id": "carry",
+          "type": "circuit.logicIndicator",
+          "at": [130, 90],
+          "text": {
+            "en": "Carry (16)",
+            "vi": "Nhớ (16)"
+          },
+          "props": {}
+        },
+        {
+          "id": "number1",
+          "type": "common.number",
+          "at": [130, 30],
+          "props": {
+            "quantity": "adder1.sum"
+          }
+        }
+      ],
+      "connections": [
+        ["a0.out", "adder1.a0"],
+        ["a1.out", "adder1.a1"],
+        ["a2.out", "adder1.a2"],
+        ["a3.out", "adder1.a3"],
+        ["b0.out", "adder1.b0"],
+        ["b1.out", "adder1.b1"],
+        ["b2.out", "adder1.b2"],
+        ["b3.out", "adder1.b3"],
+        ["adder1.s0", "s0.in1"],
+        ["adder1.s1", "s1.in1"],
+        ["adder1.s2", "s2.in1"],
+        ["adder1.s3", "s3.in1"],
+        ["adder1.carryOut", "carry.in1"]
+      ],
+      "displays": []
+    }
+  ]
+}
