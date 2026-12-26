@@ -80,8 +80,8 @@
       },
       {
         "text": {
-          "en": "3 V would be right for a small lamp. Connect the lamp beside the voltmeter. Will it shine? Give a reason before you try.",
-          "vi": "3 V là vừa đủ cho một bóng đèn nhỏ. Hãy nối bóng đèn song song với vôn kế. Đèn có sáng không? Hãy nêu lí do trước khi thử."
+          "en": "3 V would be right for a small lamp. Connect the lamp beside the voltmeter and press “Run”. Will it shine? Give a reason before you try.",
+          "vi": "3 V là vừa đủ cho một bóng đèn nhỏ. Hãy nối bóng đèn song song với vôn kế rồi bấm “Chạy”. Đèn có sáng không? Hãy nêu lí do trước khi thử."
         },
         "scene": "scene2",
         "checks": [

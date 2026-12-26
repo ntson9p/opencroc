@@ -33,6 +33,17 @@ export interface ChosenImage {
 }
 
 /**
+ * What a canvas shows, as a file. `toBlob` would be shorter, but Chrome only does that when
+ * the page has nothing else to do. Sometimes people would wait for seven seconds.
+ */
+export function encoded(canvas: HTMLCanvasElement, wanted: string): Blob {
+  const [head = "", data = ""] = canvas.toDataURL(wanted, 0.9).split(",");
+  const bytes = Uint8Array.from(atob(data), (letter) => letter.charCodeAt(0));
+  // Browsers that cannot write a format write PNG instead.
+  return new Blob([bytes], { type: /^data:([^;]*)/.exec(head)?.[1] ?? "" });
+}
+
+/**
  * Lets the user choose an image. It is always drawn anew. So the file no longer
  * tells where and when a photo was taken, which must not be shared by accident.
  */
@@ -50,10 +61,9 @@ export async function chooseImage(): Promise<ChosenImage | undefined> {
     canvas.height = Math.max(Math.round(naturalHeight * factor), 1);
     canvas.getContext("2d")?.drawImage(image, 0, 0, canvas.width, canvas.height);
     const wanted = Object.hasOwn(KINDS, file.type) ? file.type : "image/png";
-    const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, wanted, 0.9));
-    // Browsers that cannot write a format write PNG instead.
-    const kind = KINDS[blob?.type as keyof typeof KINDS];
-    if (!blob || !kind) throw new Error("no image");
+    const blob = encoded(canvas, wanted);
+    const kind = KINDS[blob.type as keyof typeof KINDS];
+    if (!kind) throw new Error("no image");
     const data = new Uint8Array(await blob.arrayBuffer());
     return { data, kind, width: canvas.width, height: canvas.height };
   } catch {

@@ -166,11 +166,6 @@ function checkTranslations(): void {
   if (folder.length !== parts.length) problems.push("A part in data/ is not registered.");
 }
 
-/** Requirements that are finished later in the same release, and where that is written. */
-const LATER: Readonly<Record<string, string>> = {
-  "WB-54": "needed for R1, not for M2 (docs/spec/13-delivery.md)",
-};
-
 /** Every requirement of the first release has a test that names it. */
 function checkRequirements(): void {
   const wanted = ["03-workbench.md", "04-circuits.md"].flatMap((name) =>
@@ -184,7 +179,7 @@ function checkRequirements(): void {
     .join("\n");
   const named = new Set([...titles.matchAll(/\b(?:WB|CIR)-\d+\b/g)].map(String));
   for (const id of wanted) {
-    if (!named.has(id) && !Object.hasOwn(LATER, id)) problems.push(`No test names ${id}.`);
+    if (!named.has(id)) problems.push(`No test names ${id}.`);
   }
 }
 

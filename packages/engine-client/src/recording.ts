@@ -54,6 +54,8 @@ export class Recording {
     const places = this.#names.map((name) => names.indexOf(name) + 1);
     const columns = this.#names.map((name) => this.#columns.get(name) ?? []);
     for (let at = 0; at + width <= rows.length; at += width) {
+      // One answer can hold what was there before the change, and what is there now.
+      if (rows[at] === 0 && rows[at + width] === 0) continue;
       this.#times.push((rows[at] ?? 0) / 1e9);
       for (const [i, column] of columns.entries()) {
         const place = places[i] ?? 0;

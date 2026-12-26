@@ -273,7 +273,8 @@ function planInsert(
   const [first, second] = on;
   if (on.length !== 2 || !first || !second) return undefined;
   const { from, to } = near.wire;
-  const [before, behind] = [from, to].map((end) => wiresFrom(wires, end, [first.at, second.at]));
+  const places = [near.at, first.at, second.at];
+  const [before, behind] = [from, to].map((end) => bundle(wires, near.wire, end, places));
   const isBehind = (behind?.length ?? 0) > (before?.length ?? 0);
   const commands = isBehind
     ? intoWires(bench, part, to, [second.name, first.name], behind ?? [])
@@ -282,15 +283,23 @@ function planInsert(
 }
 
 /**
- * All wires that begin or end at a connection point and pass through these places. They lie
- * on top of each other there, so people see one wire.
+ * This wire and all others that begin or end at the same connection point and lie on top of
+ * it at these places, so people see one wire. Places beside the wire do not count, because a
+ * part near a corner reaches past it.
  */
-const wiresFrom = (wires: readonly DrawnWire[], end: string, places: readonly Point[]) =>
-  wires.filter(
-    (wire) =>
-      (wire.from === end || wire.to === end) &&
-      places.every((at) => along(wire, at).far < SAME_PLACE),
+function bundle(
+  wires: readonly DrawnWire[],
+  wire: DrawnWire,
+  end: string,
+  places: readonly Point[],
+): readonly DrawnWire[] {
+  const isOn = (one: DrawnWire, at: Point) => along(one, at).far < SAME_PLACE;
+  const shared = places.filter((at) => isOn(wire, at));
+  return wires.filter(
+    (one) =>
+      one === wire || ((one.from === end || one.to === end) && shared.every((at) => isOn(one, at))),
   );
+}
 
 /** Puts a part between a connection point and all these wires, which begin or end there. */
 function intoWires(
@@ -319,8 +328,14 @@ function planThrough(
   const free = freePorts(bench, part);
   const far = free.find((one) => one.name !== name);
   if (free.length !== 2 || !far) return undefined;
-  const wires = wiresFrom(bench.drawing.wires, end, [far.at]);
-  return wires.length > 0 ? intoWires(bench, part, end, [name, far.name], wires) : undefined;
+  const wires = bench.drawing.wires.filter(
+    ({ from, to }) =>
+      (from === end || to === end) && [from, to].every((one) => splitEnd(one)[0] !== part.id),
+  );
+  const near = wireAt({ ...bench.drawing, wires }, part.at, INSERT);
+  if (!near) return undefined;
+  const all = bundle(wires, near.wire, end, [near.at, far.at]);
+  return intoWires(bench, part, end, [name, far.name], all);
 }
 
 /** The nearest place around `at` where nothing lies yet. Of two equally near ones, the right or lower. */

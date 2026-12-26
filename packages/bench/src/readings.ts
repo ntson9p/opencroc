@@ -57,8 +57,13 @@ export class Readings {
   values: Float64Array = new Float64Array();
   /** 1 for effective values. */
   alternating: Uint8Array = new Uint8Array();
-  /** Simulated seconds to which the values belong. */
+  /** Simulated seconds that people see with the values. */
   time = 0;
+  /**
+   * When the values were really measured. After a change, meters need a while. Until then,
+   * the old values stay, or those of the moment if the lab is paused.
+   */
+  measured = 0;
 
   /** The names of the present values. */
   get names(): readonly string[] {
@@ -94,6 +99,7 @@ export class Readings {
     }
     const meters = state.meters && metersOf(state.meters, averages.length);
     if (meters && meters.means.length > 0 && (running || meters.rhythm)) {
+      this.measured = seconds;
       // An effective value of power, for example, would mean nothing.
       const units = this.#units.get(averaged) ?? [];
       const effective = meters.effective.map((value, i) =>
@@ -106,6 +112,8 @@ export class Readings {
         return hasAverage(averaged[i] ?? "", units[i] ?? "") ? mean : (meters.present[i] ?? mean);
       });
     } else if (!running || again) {
+      // Where everything repeats, one moment says nothing about the whole.
+      if (!meters?.rhythm) this.measured = seconds;
       this.values = meters?.present ?? averages;
       this.alternating = new Uint8Array(this.values.length);
     } else if (isNew) {

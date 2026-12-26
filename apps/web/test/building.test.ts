@@ -149,9 +149,61 @@ describe("WB-06 dropping a part on a wire", () => {
       expect(partOf(next, id).at).toEqual([40, 0]);
       expect(netlist(sceneOf(next))).toEqual(["c.minus new.plus", "l.a new.minus"]);
     }
+    // Not into its own wire
+    const own = labOf(
+      add("c", "cell", [0, 0]),
+      add("p", "potentiometer", [100, 100]),
+      join("c.minus", "p.wiper"),
+    );
+    const joined = drop(own, "p", [40, 0]);
+    expect(netlist(sceneOf(joined.lab))).toEqual(["c.minus p.a p.wiper"]);
     // Beside the wire, it only joins.
     const beside = drop(lab, "cell", [20, 20], { rotation: 90 });
     expect(netlist(sceneOf(beside.lab))).toEqual(["c.minus l.a new.plus"]);
+  });
+
+  test("wherever it is dropped on a wire with corners, and with other wires around", () => {
+    const lab = labOf(
+      add("b", "battery", [0, 70]),
+      add("l", "lamp", [0, -40]),
+      add("s", "switch", [-90, -100]),
+      join("b.plus", "l.a"),
+      join("l.b", "b.minus"),
+      join("b.plus", "s.a"),
+    );
+    const before = netlist(sceneOf(lab));
+    const { wires } = drawingOf(sceneOf(lab));
+    const free = sceneOf(lab).parts.flatMap(({ at }) => [at]);
+    const missed: string[] = [];
+    let places = 0;
+    for (const { points } of wires) {
+      for (const [i, to] of points.entries()) {
+        const from = points[i - 1];
+        if (!from) continue;
+        const long = Math.hypot(to[0] - from[0], to[1] - from[1]);
+        for (let way = 0; way <= long; way += 2.5) {
+          const share = way / long;
+          const at: Point = [
+            from[0] + (to[0] - from[0]) * share,
+            from[1] + (to[1] - from[1]) * share,
+          ];
+          // On a part, it would replace that.
+          if (free.some(([x, y]) => Math.hypot(x - at[0], y - at[1]) < 10)) continue;
+          const { lab: next } = drop(lab, "resistor", at);
+          const nets = netlist(sceneOf(next));
+          places += 1;
+          // The wire is cut, and each side leads to one end of the new part.
+          const ends = ["new.a", "new.b"].map((end) => nets.find((net) => net.includes(end)));
+          const isIn = ends.every((net) => net?.includes(" "));
+          const isWhole = before.every((old) =>
+            nets.some((net) => old.split(" ").every((end) => net.split(" ").includes(end))),
+          );
+          if (!isIn || ends[0] === ends[1] || isWhole) missed.push(`${at}: ${nets.join(", ")}`);
+        }
+      }
+    }
+    expect(places).toBeGreaterThan(200);
+    expect(missed).toEqual([]);
   });
 
   test("is one edit that changes nothing else", () => {

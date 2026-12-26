@@ -45,12 +45,15 @@ export function checkHolds(
     case "whole":
       return scene.parts.every(({ id, type }) => {
         const canBreak = parts.find(type)?.quantities.broken !== undefined;
-        return !canBreak || !((measure(`${id}.broken`) ?? 0) > 0);
+        // What nobody knows, because nothing could be calculated, does not count as whole.
+        return !canBreak || (measure(`${id}.broken`) ?? 1) <= 0;
       });
     case "rows": {
       const { table, count = 1 } = check;
       const { rows = [] } = scene.displays.find(({ id }) => id === table) ?? {};
-      return rows.filter((row) => row.some((cell) => cell !== null)).length >= count;
+      const filled = rows.filter((row) => row.some((cell) => cell !== null));
+      // Recording the same values again is no new measurement.
+      return new Set(filled.map((row) => row.join())).size >= count;
     }
     default:
       return false;

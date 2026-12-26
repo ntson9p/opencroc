@@ -34,8 +34,8 @@ Chemistry data collection starts right after M1 (D13), because it is slow and in
 - [ ] Every "must" requirement for the release has a test
 - [ ] Accuracy page published
 - [ ] English and Vietnamese complete
-- [ ] Accessibility: automatic checks pass, plus a manual keyboard and screen-reader run
-- [ ] Manual run on a real low-end laptop, a tablet and a phone
+- [ ] Accessibility: automatic checks pass, plus a manual keyboard and screen-reader run ([how](../manual-run.md#screen-reader))
+- [ ] Manual run on a real low-end laptop, a tablet and a phone ([how](../manual-run.md))
 - [ ] Works with the network switched off after the first visit
 - [ ] Dependency licences checked, and all their texts included in both programs
 - [ ] AI agents manage with the tools ([test](../../tests/agents/README.md))

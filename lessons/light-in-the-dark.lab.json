@@ -90,6 +90,11 @@
             "quantity": "ldr1.resistance",
             "min": 5800,
             "max": 6500
+          },
+          {
+            "type": "value",
+            "quantity": "voltmeter1.voltage",
+            "max": 2.05
           }
         ]
       },

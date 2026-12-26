@@ -64,6 +64,11 @@ export function roomy([low, high]: readonly [number, number]): [number, number] 
   return [low === 0 ? 0 : low - air, high === 0 ? 0 : high + air];
 }
 
+/** What the axis across shows if it is time. Before anything has run, there is no scale yet. */
+export function spanOfTime(extent: readonly [number, number] | undefined): [number, number] {
+  return extent && extent[1] > 0 ? [Math.min(0, extent[0]), extent[1]] : [0, 1];
+}
+
 /**
  * With a straight line through the points, people look for the place where it meets an
  * axis. So the axis begins at zero, unless the points would take less than half of it.

@@ -36,10 +36,14 @@
           "vi": "250 Ω: khi mắc nối tiếp, các điện trở cộng lại. Bây giờ hãy mắc R1 và R2 song song. Kết quả sẽ lớn hơn 150 Ω, nằm giữa 100 Ω và 150 Ω, hay nhỏ hơn 100 Ω?"
         },
         "hint": {
-          "en": "Join the left ends of both resistors to one end of the ohmmeter, and the right ends to the other end.",
-          "vi": "Nối đầu trái của cả hai điện trở với một đầu của ôm kế, và đầu phải với đầu kia."
+          "en": "First delete the wire between R1 and R2. Then join the left ends of both resistors to one end of the ohmmeter, and the right ends to the other end.",
+          "vi": "Trước hết hãy xoá dây giữa R1 và R2. Sau đó nối đầu trái của cả hai điện trở với một đầu của ôm kế, và đầu phải với đầu kia."
         },
         "checks": [
+          {
+            "type": "loop",
+            "parts": ["resistor1", "resistor2"]
+          },
           {
             "type": "value",
             "quantity": "ohmmeter1.resistance",

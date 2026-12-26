@@ -114,6 +114,8 @@ export interface Progress {
 
 const SELECT: Tool = { kind: "select" };
 const NOTHING: ReadonlySet<string> = new Set();
+/** Checks of an activity that need readings. */
+const MEASURED: ReadonlySet<string> = new Set(["value", "whole"]);
 /** While running, the accuracy is asked for this often, in milliseconds. */
 const EXPLAIN = 1000;
 /** Part of the largest file that images must leave free, in bytes. */
@@ -598,11 +600,13 @@ export class Workbench {
   /** Whether the readings tell what the last change has done. */
   get #isMeasured(): boolean {
     if (this.#outdated) return false;
-    if (this.readings.time > this.#changedAt) return true;
-    // Gates and relays answer a moment later, so time has to go on.
+    if (this.readings.measured > this.#changedAt) return true;
+    // Gates and relays answer a moment later, and alternating current needs a whole period,
+    // so time has to go on.
     const isSlow = this.#state.scene.parts.some(({ type }) => {
       const { group = "", props = {} } = this.parts.find(type) ?? {};
-      return group === "logic" || group === "blocks" || Object.hasOwn(props, "delay");
+      const has = (name: string) => Object.hasOwn(props, name);
+      return group === "logic" || group === "blocks" || has("delay") || has("frequency");
     });
     return !isSlow && !this.runner.state.running;
   }
@@ -613,7 +617,7 @@ export class Workbench {
     const checks = lab.activity?.steps[step]?.checks ?? [];
     if (checks.length === 0 || done[step]) return;
     if ((sceneOfStep(lab, step) ?? scene).id !== scene.id) return;
-    if (!this.#isMeasured && checks.some(({ type }) => type === "value")) return;
+    if (!this.#isMeasured && checks.some(({ type }) => MEASURED.has(type))) return;
     // Errors of instruments must not decide whether somebody has succeeded.
     const measure = (quantity: string) =>
       quantity === "time" ? this.readings.time : this.readings.exact(quantity);

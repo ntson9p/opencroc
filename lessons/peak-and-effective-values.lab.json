@@ -31,8 +31,8 @@
       },
       {
         "text": {
-          "en": "Nearly 17 V, and 20 ms. So why does it say 12 V?\n\nTwo equal lamps: one gets a.c., the other one d.c. With which direct voltage are both equally bright: 0 V, 12 V or 17 V? Decide. Then choose “Speed” 1× and find it with the slider.",
-          "vi": "Gần 17 V và 20 ms. Vậy vì sao lại ghi 12 V?\n\nHai bóng đèn giống nhau: một bóng dùng dòng điện xoay chiều, bóng kia dùng dòng điện một chiều. Với hiệu điện thế một chiều nào thì hai bóng sáng như nhau: 0 V, 12 V hay 17 V? Hãy dự đoán. Sau đó chọn “Tốc độ” 1× và tìm bằng thanh trượt."
+          "en": "Nearly 17 V, and 20 ms. So why does it say 12 V?\n\nTwo equal lamps: one gets a.c., the other one d.c. With which direct voltage are both equally bright: 0 V, 12 V or 17 V? Decide. Then choose “Speed” 1×, press “Run” and find it with the slider.",
+          "vi": "Gần 17 V và 20 ms. Vậy vì sao lại ghi 12 V?\n\nHai đèn giống nhau: một đèn dùng điện xoay chiều, đèn kia dùng điện một chiều. Với hiệu điện thế một chiều nào thì hai đèn sáng như nhau: 0 V, 12 V hay 17 V? Hãy dự đoán. Sau đó chọn “Tốc độ” 1×, bấm “Chạy” và tìm bằng thanh trượt."
         },
         "hint": {
           "en": "Compare the two powers.",
@@ -55,8 +55,8 @@
       },
       {
         "text": {
-          "en": "12 V is the effective value, also called root-mean-square (r.m.s.): this direct voltage gives the same power. Scene 2 shows why it is not the average, which would be zero.\n\nUse “Speed” 0.01× again. How does the power of the resistor change? Compare its peak with its mean.",
-          "vi": "12 V là giá trị hiệu dụng: hiệu điện thế một chiều này cho cùng công suất. Cảnh 2 cho thấy vì sao đó không phải là giá trị trung bình, vốn bằng không.\n\nLại dùng “Tốc độ” 0,01×. Công suất của điện trở thay đổi thế nào? Hãy so sánh giá trị cực đại với giá trị trung bình của nó."
+          "en": "12 V is the effective value, also called root-mean-square (r.m.s.): this direct voltage gives the same power. Scene 2 shows why it is not the average, which would be zero.\n\nPress “Run”, again with “Speed” 0.01×. How does the power of the resistor change? Compare its peak with its mean.",
+          "vi": "12 V là giá trị hiệu dụng: hiệu điện thế một chiều này cho cùng công suất. Cảnh 2 cho thấy vì sao đó không phải là giá trị trung bình, vốn bằng không.\n\nHãy bấm “Chạy”, lại với “Tốc độ” 0,01×. Công suất của điện trở thay đổi thế nào? Hãy so sánh giá trị cực đại với giá trị trung bình của nó."
         },
         "scene": "scene2",
         "checks": [
@@ -69,12 +69,12 @@
       },
       {
         "text": {
-          "en": "The power swings between 0 W and 12 W, twice in each period, and is never negative. Its mean is exactly half, 6 W. So V²/R must be half of the peak: the effective voltage is the peak divided by √2.\n\nWhat would it be for a square wave with the same peak? Try it in scene 3.",
-          "vi": "Công suất dao động giữa 0 W và 12 W, hai lần trong mỗi chu kì, và không bao giờ âm. Trung bình đúng bằng một nửa, 6 W. Vậy U²/R phải bằng nửa giá trị cực đại: hiệu điện thế hiệu dụng là giá trị cực đại chia cho √2.\n\nVới sóng vuông có cùng giá trị cực đại thì sao? Hãy thử ở cảnh 3."
+          "en": "The power swings between 0 W and 12 W, twice in each period, and is never negative. Its mean is exactly half, 6 W. So V²/R must be half of the peak: the effective voltage is the peak divided by √2.\n\nWhat would it be for a square wave with the same peak? Press “Run” in scene 3 and try.",
+          "vi": "Công suất dao động giữa 0 W và 12 W, hai lần trong mỗi chu kì, và không bao giờ âm. Trung bình đúng bằng một nửa, 6 W. Vậy U²/R phải bằng nửa giá trị cực đại: hiệu điện thế hiệu dụng là giá trị cực đại chia cho √2.\n\nVới sóng vuông có cùng giá trị cực đại thì sao? Hãy bấm “Chạy” ở cảnh 3 và thử."
         },
         "hint": {
-          "en": "Choose “Speed” 1×, press “Run”, and set the waveform of the generator to square.",
-          "vi": "Chọn “Tốc độ” 1×, bấm “Chạy”, và đặt dạng sóng của máy phát tín hiệu thành sóng vuông."
+          "en": "Choose “Speed” 1×, and set the waveform of the generator to square.",
+          "vi": "Chọn “Tốc độ” 1×, và đặt dạng sóng của máy phát tín hiệu thành sóng vuông."
         },
         "scene": "scene3",
         "checks": [

@@ -52,12 +52,12 @@ The order is that of the list in the app.
 Checked by tests:
 
 1. **Every number is true.** Each value with a unit in a text, a hint or a title is a setting of the lab, a result of the engine at that moment, or a calculation. The tests say which, and compare it with all its digits.
-2. Every step with a check can be done, and is not done before the student has done something. Typical wrong attempts do not count, and neither does what was measured before a change. Where there is another right way, it counts as well, for example a lamp or an ammeter that is connected the other way round.
+2. Every step with a check can be done, and is not done before the student has done something. Typical wrong attempts do not count, and neither does what was measured before a change. Where there is another right way, it counts as well, for example a lamp or an ammeter that is connected the other way round. A step says "Run" when the lab stands still and has to run, as after a change of the scene. Unless a step names a speed, it can be done at up to 20 times the normal one.
 3. Nothing breaks and no problem is reported, unless that is the topic.
 4. Starter activities use only parts of the starter level, standard activities none of the advanced level.
 5. English and Vietnamese have the same numbers. Each text uses the decimal sign of its language.
 6. A step has at most 320 characters and a hint at most 220, in both languages. On the reference laptop, every step fits beside the bench without scrolling, even with wide letters such as those of DejaVu Sans. Starter activities have sentences of at most 20 words in English.
-7. Buttons and parts are called what they are called in the app, in both languages. No text on the bench lies on another part or text, and on the reference laptop all letters there are at least 7 pixels high, also with the lower panel open.
+7. Buttons and parts are called what they are called in the app, in both languages. No text on the bench lies on another part or text, and on the reference laptop the size of the letters there is at least 8 pixels, also with the lower panel open. (As with every font, small letters are about half as high as that.)
 8. Sections of a syllabus exist ([`data/syllabuses.json`](../../data/syllabuses.json)).
 
 Checked by review:

@@ -11,6 +11,7 @@ import {
   nearest,
   roomy,
   type Span,
+  spanOfTime,
   thinned,
   ticks,
   withZero,
@@ -280,8 +281,8 @@ export class Plot {
 
   #everything({ x }: GraphData): [number, number] {
     const extent = extentOf(x.values);
-    if (!extent) return [0, x.name === "time" ? 1 : 0];
-    if (x.name === "time") return [Math.min(0, extent[0]), Math.max(extent[1], 1e-9)];
+    if (x.name === "time") return spanOfTime(extent);
+    if (!extent) return [0, 0];
     return roomy(this.#showing.display.fit ? withZero(extent) : extent);
   }
 
@@ -634,6 +635,8 @@ export class Plot {
       const at = (value: number): [number, number] => [x(value), y(fit.m * value + fit.c)];
       this.#line(at(range.from), at(range.to), this.#colours.ink, 1.25);
     }
+    // Students may be asked for a prediction. Before anything has run, nothing gives it away.
+    if (data.x.name === "time" && !((data.x.values.at(-1) ?? 0) > 0)) return;
     for (const text of this.#showing.display.theory ?? []) {
       const formula = parseFormula(text, ["x", "t"]);
       if (!formula) continue;

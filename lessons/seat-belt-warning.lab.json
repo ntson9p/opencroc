@@ -27,8 +27,8 @@
       },
       {
         "text": {
-          "en": "Only if A and B are both high. Now scene 2: a lamp in a car should warn if somebody sits on the seat and the belt is not fastened.\n\nBuild this with an AND gate and a NOT gate. Then click “Seated”.",
-          "vi": "Chỉ khi cả A và B đều ở mức cao. Bây giờ là cảnh 2: đèn trong ô tô phải nhắc khi có người ngồi trên ghế mà chưa thắt dây an toàn.\n\nHãy lắp mạch này bằng một cổng AND và một cổng NOT. Sau đó bấm “Có người ngồi”."
+          "en": "Only if A and B are both high. Now scene 2: a lamp in a car should warn if somebody sits on the seat and the belt is not fastened.\n\nBuild this with an AND gate and a NOT gate. Then press “Run” and click “Seated”.",
+          "vi": "Chỉ khi cả A và B đều ở mức cao. Bây giờ là cảnh 2: đèn trong ô tô phải nhắc khi có người ngồi trên ghế mà chưa thắt dây an toàn.\n\nHãy lắp mạch này bằng một cổng AND và một cổng NOT. Sau đó bấm “Chạy” rồi bấm “Có người ngồi”."
         },
         "hint": {
           "en": "A NOT gate turns low into high. Which of the two signals must be turned round?",
@@ -127,8 +127,8 @@
       },
       {
         "text": {
-          "en": "In scene 3 the lamp should only warn while the engine is running. Extend the circuit so that all three inputs count.\n\nThen let somebody sit down without a belt while the engine is off. The lamp must stay dark.",
-          "vi": "Trong cảnh 3, đèn chỉ được nhắc khi động cơ đang chạy. Hãy mở rộng mạch để cả ba đầu vào đều có tác dụng.\n\nSau đó cho một người ngồi vào mà chưa thắt dây an toàn, còn động cơ thì tắt. Đèn không được sáng."
+          "en": "In scene 3 the lamp should only warn while the engine is running. Extend the circuit so that all three inputs count.\n\nThen press “Run”, and let somebody sit down without a belt while the engine is off. The lamp must stay dark.",
+          "vi": "Trong cảnh 3, đèn chỉ được nhắc khi động cơ đang chạy. Hãy mở rộng mạch để cả ba đầu vào đều có tác dụng.\n\nSau đó bấm “Chạy” và cho một người ngồi vào mà chưa thắt dây an toàn, còn động cơ thì tắt. Đèn không được sáng."
         },
         "hint": {
           "en": "Put a second AND gate behind the first one. Or give the gate three inputs.",
@@ -184,6 +184,35 @@
             "type": "value",
             "quantity": "warning.lit",
             "min": 0.9
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Let the engine run, and fasten the belt. The lamp must go out.\n\nThen open the belt and leave the seat empty. The lamp must stay dark then too.",
+          "vi": "Để động cơ chạy và thắt dây an toàn. Đèn phải tắt.\n\nSau đó tháo dây an toàn và để ghế trống. Khi đó đèn cũng không được sáng."
+        },
+        "scene": "scene3",
+        "checks": [
+          {
+            "type": "property",
+            "property": "engine.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "seated.high",
+            "value": false
+          },
+          {
+            "type": "property",
+            "property": "belt.high",
+            "value": false
+          },
+          {
+            "type": "value",
+            "quantity": "warning.lit",
+            "max": 0.1
           }
         ]
       },

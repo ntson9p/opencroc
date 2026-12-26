@@ -317,6 +317,13 @@ describe("a recording", () => {
     // Later, a jump is a jump.
     recording.add(new Float64Array([1e9, 5]), ["a"]);
     expect(recording.values("a")).toEqual([3, 2, 5]);
+    // The engine tells in one answer what was there before and after the change.
+    recording.clear();
+    recording.add(new Float64Array([0, 6]), ["a"]);
+    recording.add(new Float64Array([0, 6, 0, 3]), ["a"]);
+    recording.add(new Float64Array([1e9, 2, 1e9, 4]), ["a"]);
+    expect(recording.times).toEqual([0, 1, 1]);
+    expect(recording.values("a")).toEqual([3, 2, 4]);
   });
 
   test("keeps the shape of a long course, and the newest part completely", () => {

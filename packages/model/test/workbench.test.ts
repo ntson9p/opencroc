@@ -420,6 +420,8 @@ describe("WB-51 checks of an activity", () => {
     expect(holds({ type: "whole" }, { "l1.broken": 1 })).toBe(false);
     // Instruments show averages. It has just broken.
     expect(holds({ type: "whole" }, { "l1.broken": 0.1 })).toBe(false);
+    // Nobody knows, for example because the engine cannot calculate the circuit.
+    expect(holds({ type: "whole" }, {})).toBe(false);
   });
 
   test("a table has enough rows", () => {
@@ -441,7 +443,7 @@ describe("WB-51 checks of an activity", () => {
         ]),
       ),
     ).toBe(true);
-    // Empty rows do not count.
+    // Neither empty rows count, nor the same row again.
     expect(
       holds(
         check,
@@ -449,6 +451,7 @@ describe("WB-51 checks of an activity", () => {
         table([
           [1, 2],
           [null, null],
+          [1, 2],
         ]),
       ),
     ).toBe(false);

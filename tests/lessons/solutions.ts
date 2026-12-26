@@ -107,6 +107,12 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         }
       },
       wrong: [
+        // The same row again and again
+        async (me) => {
+          await me.set("dcSupply1", "voltage", 10);
+          await me.run(0.2);
+          for (let row = 0; row < 5; row += 1) await me.record();
+        },
         // Nothing written down
         async (me) => {
           await me.record();
@@ -266,6 +272,13 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         async (me) => {
           await me.click("switch1");
           await me.insert("switch3", "switch", "battery1.plus switch1.a");
+          await me.run(1);
+        },
+        // The switch lies there, and nothing leads to it yet.
+        async (me) => {
+          await me.click("switch1");
+          await me.add("switch3", "switch");
+          await me.unwire("battery1.plus switch1.a", "battery1.plus switch2.a");
           await me.run(1);
         },
       ],
@@ -491,6 +504,16 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
           await me.do({ command: "movePart", scene: "scene1", part: "led1", rotation: 0 });
           await me.run(1);
         },
+        // Past the LED
+        async (me) => {
+          await me.wire("led1.anode led1.cathode");
+          await me.run(1);
+        },
+        async (me) => {
+          await me.remove("led1");
+          await me.wire("ammeter1.b battery1.minus");
+          await me.run(1);
+        },
       ],
       problems: ["incomplete battery1"],
     },
@@ -514,11 +537,12 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
           await me.reset();
           await me.run(1);
         },
-        async (me) => {
-          await me.set("resistor1", "resistance", 100);
+        // It shines with less current as well.
+        ...[100, 600, 1000].map((resistance) => async (me: Student) => {
+          await me.set("resistor1", "resistance", resistance);
           await me.reset();
           await me.run(1);
-        },
+        }),
       ],
       wrong: [
         // Whole again, but only for a moment
@@ -535,6 +559,19 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
           await me.set("resistor1", "resistance", 80);
           await me.reset();
           await me.run(5);
+        },
+        // Past the LED
+        async (me) => {
+          await me.set("resistor1", "resistance", 150);
+          await me.wire("led1.anode led1.cathode");
+          await me.reset();
+          await me.run(1);
+        },
+        // Nobody can see this light.
+        async (me) => {
+          await me.set("resistor1", "resistance", 1e5);
+          await me.reset();
+          await me.run(1);
         },
       ],
       problems: ["broken led1"],
@@ -585,7 +622,7 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
   ],
   "three-curves": [
     { does: (me) => me.run(20), says: { "−6 V": () => -6, "20 s": () => 1 / 0.05 } },
-    { does: (me) => me.run(20) },
+    { does: (me) => me.run(20), says: { "20 s": () => 1 / 0.05 } },
     {
       does: async (me) => {
         // A line without a hump: whenever the voltage grows, the current grows too.
@@ -602,6 +639,7 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         "6 V": () => 6,
         "18 Ω": () => 6 / 0.2 / 3 ** 0.45,
         "30 Ω": () => 6 / 0.2,
+        "20 s": () => 1 / 0.05,
       },
     },
     {
@@ -609,6 +647,14 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         await me.replace("diode1", "led", "led1");
         await me.run(20);
       },
+      wrong: [
+        // Beside the diode, which takes nearly all of the current
+        async (me) => {
+          await me.add("led1", "led");
+          await me.wire("led1.anode diode1.anode", "led1.cathode diode1.cathode");
+          await me.run(20);
+        },
+      ],
       // At 10 mA, by the setting of the diode
       says: { "0.7 V": () => 0.7, "20 s": () => 1 / 0.05 },
     },
@@ -629,6 +675,15 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         await me.unwire("resistor1.b resistor2.a");
         await me.wire("resistor1.a resistor2.a", "resistor1.b resistor2.b");
       },
+      wrong: [
+        // R3 has the same resistance.
+        async (me) => {
+          await me.unwire("ohmmeter1.a resistor1.a", "resistor2.b ohmmeter1.b");
+          await me.wire("ohmmeter1.a resistor3.a", "resistor3.b ohmmeter1.b");
+        },
+        // The wire between R1 and R2 is still there.
+        (me) => me.wire("resistor1.a resistor2.a", "resistor1.b resistor2.b"),
+      ],
       says: { "250 Ω": "ohmmeter1.resistance" },
     },
     {
@@ -794,6 +849,14 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
           await me.set("resistor1", "resistance", 22000);
           await me.run(0.5);
         },
+        // It still shines because it was darker before.
+        ...[6000, 9000].map((resistance) => async (me: Student) => {
+          await me.set("resistor1", "resistance", resistance);
+          await me.set("ldr1", "illuminance", 4);
+          await me.run(0.5);
+          await me.set("ldr1", "illuminance", 20);
+          await me.run(0.5);
+        }),
         async (me) => {
           await me.set("ldr1", "illuminance", 5);
           await me.run(0.5);
@@ -1008,6 +1071,36 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         await me.run(0.3);
       },
     },
+    {
+      does: async (me) => {
+        await me.click("belt");
+        await me.run(0.3);
+        if (me.read("warning.lit") > 0) throw new Error("It warns although the belt is fastened.");
+        await me.click("belt", "seated");
+        await me.run(0.3);
+      },
+      wrong: [
+        // Whoever looks only at the engine was right in both cases before.
+        async (me) => {
+          await me.unwire("and2.out warning.in1");
+          await me.wire("engine.out warning.in1");
+          await me.click("seated");
+          await me.run(0.3);
+        },
+        // The engine instead of the person
+        async (me) => {
+          await me.unwire("seated.out and1.in1");
+          await me.wire("engine.out and1.in1");
+          await me.click("seated");
+          await me.run(0.3);
+        },
+        // Only one of the two cases
+        async (me) => {
+          await me.click("belt");
+          await me.run(0.3);
+        },
+      ],
+    },
     {},
   ],
   "internal-resistance": [
@@ -1151,6 +1244,12 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
           await me.set("battery1", "voltage", 2.5);
           await me.run(0.3);
         },
+        ...["potentiometer1.wiper galvanometer1.a", "galvanometer1.b corner5.point"].map(
+          (wire) => async (me: Student) => {
+            await me.unwire(wire);
+            await me.run(0.3);
+          },
+        ),
       ],
     },
     {
@@ -1179,6 +1278,13 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         await me.set("voltmeter1", "internalResistance", 1e6);
         await me.run(0.3);
       },
+      also: [
+        // Shows 1.099 V as well
+        async (me) => {
+          await me.set("voltmeter1", "internalResistance", 4e5);
+          await me.run(0.3);
+        },
+      ],
       wrong: [
         async (me) => {
           await me.set("voltmeter1", "internalResistance", 1e4);
@@ -1383,6 +1489,20 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
     },
     {
       does: async (me) => {
+        await me.click("b");
+        await me.run(0.3);
+      },
+      wrong: [
+        // NAND is right in the three cases before.
+        async (me) => {
+          await me.replace("xor1", "nand", "nand1");
+          await me.click("b");
+          await me.run(0.3);
+        },
+      ],
+    },
+    {
+      does: async (me) => {
         await me.add("xor2", "xor");
         await me.add("and2", "and");
         await me.add("or1", "or");
@@ -1411,6 +1531,21 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         await me.click("a");
         await me.run(0.3);
       },
+    },
+    {
+      does: async (me) => {
+        await me.click("b");
+        await me.run(0.3);
+      },
+      wrong: [
+        // C straight to the carry
+        async (me) => {
+          await me.unwire("or1.out carry.in1");
+          await me.wire("c.out carry.in1");
+          await me.click("b");
+          await me.run(0.3);
+        },
+      ],
     },
     {
       does: async (me) => {

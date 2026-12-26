@@ -9,6 +9,7 @@ import {
   SvgPen,
 } from "@lab/render";
 import type { Bench } from "./bench.ts";
+import { encoded } from "./files.ts";
 import type { Pictures } from "./pictures.ts";
 
 /** Browsers refuse larger canvases, in pixels. */
@@ -45,7 +46,7 @@ export function toSvg(bench: Bench, pictures: Pictures, title: string): string {
 }
 
 /** The same as pixels, at twice the size of the bench at 100%. */
-export async function toPng(bench: Bench): Promise<Blob> {
+export function toPng(bench: Bench): Blob {
   const { box, look } = prepared(bench);
   const [width, height] = [box.right - box.left, box.bottom - box.top];
   const scale = Math.min(2 * DEFAULT_SCALE, MOST_PIXELS / Math.max(width, height));
@@ -63,9 +64,7 @@ export async function toPng(bench: Bench): Promise<Blob> {
   context.globalCompositeOperation = "destination-over";
   context.fillStyle = look.theme.paper;
   context.fillRect(0, 0, canvas.width, canvas.height);
-  return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("no image"))));
-  });
+  return encoded(canvas, "image/png");
 }
 
 /** Prints the scene on a page of its own. */

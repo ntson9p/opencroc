@@ -7,6 +7,7 @@ import {
   gradientAt,
   nearest,
   roomy,
+  spanOfTime,
   thinned,
   ticks,
   withZero,
@@ -45,6 +46,15 @@ describe("WB-31 axes", () => {
     expect(roomy([6, 6 + 1e-12])).toEqual([0, 12 + 2e-12]);
     expect(roomy([0, 0])).toEqual([-1, 1]);
     expect(roomy([0, 10])[0]).toBe(0);
+  });
+
+  test("time begins at zero, and there is a second of it before anything has run", () => {
+    expect(spanOfTime([0, 2.5])).toEqual([0, 2.5]);
+    expect(spanOfTime([1, 2.5])).toEqual([0, 2.5]);
+    // Gates answer after a few nanoseconds.
+    expect(spanOfTime([0, 2e-8])).toEqual([0, 2e-8]);
+    expect(spanOfTime([0, 0])).toEqual([0, 1]);
+    expect(spanOfTime(undefined)).toEqual([0, 1]);
   });
 });
 

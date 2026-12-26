@@ -32,6 +32,12 @@
             "type": "value",
             "quantity": "battery1.power",
             "min": 0.045
+          },
+          {
+            "type": "value",
+            "quantity": "resistor1.voltage",
+            "min": -3.2,
+            "max": 3.2
           }
         ]
       },
@@ -55,8 +61,8 @@
       },
       {
         "text": {
-          "en": "The current was too large, and the LED is broken. “Reset” repairs it.\n\nFind a value for the resistor with which the LED shines and stays whole.",
-          "vi": "Dòng điện quá lớn nên đèn LED đã hỏng. Bấm “Đặt lại” để sửa nó.\n\nHãy tìm một giá trị của điện trở để đèn LED sáng mà không bị hỏng."
+          "en": "The current was too large, and the LED is broken. “Reset” repairs it.\n\nFind a value for the resistor with which the LED shines and stays whole. Press “Run” to test it.",
+          "vi": "Dòng điện quá lớn nên đèn LED đã hỏng. Bấm “Đặt lại” để sửa nó.\n\nHãy tìm một giá trị của điện trở để đèn LED sáng mà không bị hỏng. Bấm “Chạy” để thử."
         },
         "hint": {
           "en": "More resistance means less current.",
@@ -66,8 +72,14 @@
           {
             "type": "value",
             "quantity": "battery1.power",
-            "min": 0.02,
+            "min": 0.008,
             "max": 0.135
+          },
+          {
+            "type": "value",
+            "quantity": "resistor1.voltage",
+            "min": -3.2,
+            "max": 3.2
           },
           {
             "type": "whole"

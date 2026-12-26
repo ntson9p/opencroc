@@ -57,7 +57,7 @@
       {
         "text": {
           "en": "I1 = 30 mA, I2 = −10 mA and I3 = 20 mA. The minus sign means that this current flows the other way: battery 1 is charging battery 2! (Never charge ordinary batteries: they can leak or burst.)\n\nCalculate the power of both batteries and of the three resistors. Where do the 270 mW of battery 1 go?",
-          "vi": "I1 = 30 mA, I2 = −10 mA và I3 = 20 mA. Dấu trừ nghĩa là dòng điện này chạy theo chiều ngược lại: bộ pin 1 đang nạp điện cho bộ pin 2! (Đừng bao giờ nạp điện cho pin thường: pin có thể chảy hoặc nổ.)\n\nHãy tính công suất của hai bộ pin và của ba điện trở. 270 mW của bộ pin 1 đi đâu?"
+          "vi": "I1 = 30 mA, I2 = −10 mA và I3 = 20 mA. Dấu trừ nghĩa là dòng điện này chạy theo chiều ngược lại: bộ pin 1 đang nạp điện cho bộ pin 2! (Đừng bao giờ nạp điện cho pin thường: pin có thể bị chảy nước hoặc nổ.)\n\nHãy tính công suất của hai bộ pin và của ba điện trở. 270 mW của bộ pin 1 đi đâu?"
         },
         "hint": {
           "en": "P = V·I for a battery, and P = I²·R for a resistor.",

@@ -18,28 +18,36 @@
           "vi": "Máy phát tín hiệu thay đổi chậm hiệu điện thế từ −6 V đến 6 V rồi ngược lại. “Đồ thị 1” phía dưới bàn cho thấy cường độ dòng điện qua điện trở theo hiệu điện thế giữa hai đầu của nó.\n\nHãy phác hoạ đường mà em dự đoán. Sau đó bấm “Chạy” và đợi 20 s."
         },
         "hint": {
-          "en": "If you do not want to wait, choose a higher “Speed”.",
-          "vi": "Nếu không muốn đợi, em hãy chọn “Tốc độ” cao hơn."
+          "en": "If you do not want to wait, choose “Speed” 10×.",
+          "vi": "Nếu không muốn đợi, em hãy chọn “Tốc độ” 10×."
         },
         "checks": [
           {
             "type": "value",
-            "quantity": "voltmeter1.voltage",
-            "max": -5.5
+            "quantity": "time",
+            "min": 19
+          },
+          {
+            "type": "loop",
+            "parts": ["signalGenerator1", "ammeter1", "resistor2"]
           }
         ]
       },
       {
         "text": {
-          "en": "A straight line through the origin: current and voltage are proportional.\n\nIn scene 2 there is a filament lamp in place of the resistor. Will its curve be straight as well? Decide, then press “Run”.",
-          "vi": "Một đường thẳng đi qua gốc toạ độ: cường độ dòng điện tỉ lệ thuận với hiệu điện thế.\n\nTrong cảnh 2, thay cho điện trở là một bóng đèn sợi đốt. Đường của nó có thẳng không? Hãy dự đoán rồi bấm “Chạy”."
+          "en": "A straight line through the origin: current and voltage are proportional.\n\nIn scene 2 there is a filament lamp in place of the resistor. Will its curve be straight as well? Decide, then press “Run” and wait 20 s.",
+          "vi": "Một đường thẳng đi qua gốc toạ độ: cường độ dòng điện tỉ lệ thuận với hiệu điện thế.\n\nTrong cảnh 2, thay cho điện trở là một bóng đèn sợi đốt. Đường của nó có thẳng không? Hãy dự đoán rồi bấm “Chạy” và đợi 20 s."
         },
         "scene": "scene2",
         "checks": [
           {
             "type": "value",
-            "quantity": "voltmeter1.voltage",
-            "max": -5.5
+            "quantity": "time",
+            "min": 19
+          },
+          {
+            "type": "loop",
+            "parts": ["signalGenerator1", "ammeter1", "lamp1"]
           }
         ]
       },
@@ -56,15 +64,19 @@
       },
       {
         "text": {
-          "en": "It is about 18 Ω at 2 V and 30 Ω at 6 V: the hotter the filament, the larger its resistance.\n\nScene 3: a diode. The resistor beside it only limits the current. The voltmeter measures the diode alone. Press “Run”. In which direction does a current flow, and from which voltage on?",
-          "vi": "Điện trở khoảng 18 Ω ở 2 V và 30 Ω ở 6 V: dây tóc càng nóng thì điện trở càng lớn.\n\nCảnh 3: một đi-ốt. Điện trở bên cạnh chỉ để hạn chế dòng điện. Vôn kế chỉ đo riêng đi-ốt. Bấm “Chạy”. Dòng điện chạy theo chiều nào, và từ hiệu điện thế bao nhiêu trở lên?"
+          "en": "It is about 18 Ω at 2 V and 30 Ω at 6 V: the hotter the filament, the larger its resistance.\n\nScene 3: a diode. The resistor beside it only limits the current. The voltmeter measures the diode alone. Press “Run” and wait 20 s. In which direction does a current flow, and from which voltage on?",
+          "vi": "Điện trở khoảng 18 Ω ở 2 V và 30 Ω ở 6 V: dây tóc càng nóng thì điện trở càng lớn.\n\nCảnh 3: một đi-ốt. Điện trở bên cạnh chỉ để hạn chế dòng điện. Vôn kế chỉ đo riêng đi-ốt. Bấm “Chạy” và đợi 20 s. Dòng điện chạy theo chiều nào, và từ hiệu điện thế bao nhiêu trở lên?"
         },
         "scene": "scene3",
         "checks": [
           {
             "type": "value",
-            "quantity": "ammeter1.current",
-            "min": 0.03
+            "quantity": "time",
+            "min": 19
+          },
+          {
+            "type": "loop",
+            "parts": ["signalGenerator1", "ammeter1", "resistor1", "diode1"]
           }
         ]
       },
@@ -83,13 +95,13 @@
           {
             "type": "value",
             "quantity": "voltmeter1.voltage",
-            "min": 1.7,
+            "min": 1.6,
             "max": 2.5
           },
           {
             "type": "value",
             "quantity": "ammeter1.current",
-            "min": 0.018
+            "min": 0.01
           }
         ]
       },
@@ -112,40 +124,85 @@
         {
           "id": "ammeter1",
           "type": "circuit.ammeter",
-          "at": [-45, -15],
+          "at": [-45, -40],
           "props": {}
         },
         {
           "id": "resistor2",
           "type": "circuit.resistor",
-          "at": [45, -15],
+          "at": [30, 0],
           "props": {
             "resistance": 100
-          }
+          },
+          "rotation": 90
         },
         {
           "id": "voltmeter1",
           "type": "circuit.voltmeter",
-          "at": [45, -70],
-          "props": {}
+          "at": [95, 0],
+          "props": {},
+          "rotation": 90
         },
         {
           "id": "signalGenerator1",
           "type": "circuit.signalGenerator",
-          "at": [0, 35],
+          "at": [-110, 0],
           "props": {
             "waveform": "triangle",
             "amplitude": 6,
             "frequency": 0.05
-          }
+          },
+          "rotation": 90
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-110, -40],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [30, -40],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [95, -40],
+          "props": {}
+        },
+        {
+          "id": "corner4",
+          "type": "circuit.junction",
+          "at": [-110, 40],
+          "props": {}
+        },
+        {
+          "id": "corner5",
+          "type": "circuit.junction",
+          "at": [30, 40],
+          "props": {}
+        },
+        {
+          "id": "corner6",
+          "type": "circuit.junction",
+          "at": [95, 40],
+          "props": {}
         }
       ],
       "connections": [
-        ["signalGenerator1.plus", "ammeter1.a"],
-        ["resistor2.b", "signalGenerator1.minus"],
-        ["voltmeter1.a", "resistor2.a"],
-        ["voltmeter1.b", "resistor2.b"],
-        ["ammeter1.b", "resistor2.a"]
+        ["signalGenerator1.plus", "corner1.point"],
+        ["corner1.point", "ammeter1.a"],
+        ["ammeter1.b", "corner2.point"],
+        ["corner2.point", "resistor2.a"],
+        ["corner2.point", "corner3.point"],
+        ["corner3.point", "voltmeter1.a"],
+        ["resistor2.b", "corner5.point"],
+        ["voltmeter1.b", "corner6.point"],
+        ["corner6.point", "corner5.point"],
+        ["corner5.point", "corner4.point"],
+        ["corner4.point", "signalGenerator1.minus"]
       ],
       "displays": [
         {
@@ -165,40 +222,85 @@
         {
           "id": "ammeter1",
           "type": "circuit.ammeter",
-          "at": [-45, -15],
+          "at": [-45, -40],
           "props": {}
         },
         {
           "id": "lamp1",
           "type": "circuit.lamp",
-          "at": [45, -15],
+          "at": [30, 0],
           "props": {
             "heatingTime": 0.001
-          }
+          },
+          "rotation": 90
         },
         {
           "id": "voltmeter1",
           "type": "circuit.voltmeter",
-          "at": [45, -70],
-          "props": {}
+          "at": [125, 0],
+          "props": {},
+          "rotation": 90
         },
         {
           "id": "signalGenerator1",
           "type": "circuit.signalGenerator",
-          "at": [0, 35],
+          "at": [-110, 0],
           "props": {
             "waveform": "triangle",
             "amplitude": 6,
             "frequency": 0.05
-          }
+          },
+          "rotation": 90
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-110, -40],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [30, -40],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [125, -40],
+          "props": {}
+        },
+        {
+          "id": "corner4",
+          "type": "circuit.junction",
+          "at": [-110, 40],
+          "props": {}
+        },
+        {
+          "id": "corner5",
+          "type": "circuit.junction",
+          "at": [30, 40],
+          "props": {}
+        },
+        {
+          "id": "corner6",
+          "type": "circuit.junction",
+          "at": [125, 40],
+          "props": {}
         }
       ],
       "connections": [
-        ["signalGenerator1.plus", "ammeter1.a"],
-        ["lamp1.b", "signalGenerator1.minus"],
-        ["voltmeter1.a", "lamp1.a"],
-        ["voltmeter1.b", "lamp1.b"],
-        ["ammeter1.b", "lamp1.a"]
+        ["signalGenerator1.plus", "corner1.point"],
+        ["corner1.point", "ammeter1.a"],
+        ["ammeter1.b", "corner2.point"],
+        ["corner2.point", "lamp1.a"],
+        ["corner2.point", "corner3.point"],
+        ["corner3.point", "voltmeter1.a"],
+        ["lamp1.b", "corner5.point"],
+        ["voltmeter1.b", "corner6.point"],
+        ["corner6.point", "corner5.point"],
+        ["corner5.point", "corner4.point"],
+        ["corner4.point", "signalGenerator1.minus"]
       ],
       "displays": [
         {
@@ -218,47 +320,92 @@
         {
           "id": "ammeter1",
           "type": "circuit.ammeter",
-          "at": [-60, -15],
+          "at": [-75, -40],
           "props": {}
         },
         {
           "id": "diode1",
           "type": "circuit.diode",
-          "at": [55, -15],
-          "props": {}
+          "at": [30, 0],
+          "props": {},
+          "rotation": 90
         },
         {
           "id": "voltmeter1",
           "type": "circuit.voltmeter",
-          "at": [55, -70],
-          "props": {}
+          "at": [95, 0],
+          "props": {},
+          "rotation": 90
         },
         {
           "id": "signalGenerator1",
           "type": "circuit.signalGenerator",
-          "at": [0, 35],
+          "at": [-110, 0],
           "props": {
             "waveform": "triangle",
             "amplitude": 4,
             "frequency": 0.05
-          }
+          },
+          "rotation": 90
         },
         {
           "id": "resistor1",
           "type": "circuit.resistor",
-          "at": [0, -15],
+          "at": [-15, -40],
           "props": {
             "resistance": 100
           }
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-110, -40],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [30, -40],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [95, -40],
+          "props": {}
+        },
+        {
+          "id": "corner4",
+          "type": "circuit.junction",
+          "at": [-110, 40],
+          "props": {}
+        },
+        {
+          "id": "corner5",
+          "type": "circuit.junction",
+          "at": [30, 40],
+          "props": {}
+        },
+        {
+          "id": "corner6",
+          "type": "circuit.junction",
+          "at": [95, 40],
+          "props": {}
         }
       ],
       "connections": [
-        ["signalGenerator1.plus", "ammeter1.a"],
-        ["diode1.cathode", "signalGenerator1.minus"],
-        ["voltmeter1.a", "diode1.anode"],
-        ["voltmeter1.b", "diode1.cathode"],
+        ["signalGenerator1.plus", "corner1.point"],
+        ["corner1.point", "ammeter1.a"],
         ["ammeter1.b", "resistor1.a"],
-        ["resistor1.b", "diode1.anode"]
+        ["resistor1.b", "corner2.point"],
+        ["corner2.point", "diode1.anode"],
+        ["corner2.point", "corner3.point"],
+        ["corner3.point", "voltmeter1.a"],
+        ["diode1.cathode", "corner5.point"],
+        ["voltmeter1.b", "corner6.point"],
+        ["corner6.point", "corner5.point"],
+        ["corner5.point", "corner4.point"],
+        ["corner4.point", "signalGenerator1.minus"]
       ],
       "displays": [
         {

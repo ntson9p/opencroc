@@ -51,8 +51,8 @@
       },
       {
         "text": {
-          "en": "Look at the last column of the table. What do you notice?\n\nThen open “Graph 1”. The points lie on a straight line through the origin: the current is proportional to the voltage. The gradient m of the line is 1/R. Calculate R from it, and compare it with the value beside the resistor.",
-          "vi": "Hãy nhìn cột cuối của bảng. Em nhận thấy điều gì?\n\nSau đó mở “Đồ thị 1”. Các điểm nằm trên một đường thẳng đi qua gốc toạ độ: cường độ dòng điện tỉ lệ thuận với hiệu điện thế. Độ dốc m của đường thẳng là 1/R. Hãy tính R từ đó và so sánh với giá trị ghi bên cạnh điện trở."
+          "en": "Look at the last column of the table. What do you notice?\n\nThen open “Graph 1”. How do the points lie? The gradient m of the line through them is 1/R. Calculate R from it, and compare it with the value beside the resistor.",
+          "vi": "Hãy nhìn cột cuối của bảng. Em nhận thấy điều gì?\n\nSau đó mở “Đồ thị 1”. Các điểm nằm như thế nào? Độ dốc m của đường thẳng đi qua chúng là 1/R. Hãy tính R từ đó và so sánh với giá trị ghi bên cạnh điện trở."
         },
         "hint": {
           "en": "R = 1/m. If m is given in mA/V, divide 1000 by it.",
@@ -61,8 +61,8 @@
       },
       {
         "text": {
-          "en": "How large will the current be at 6 V if the resistance is twice as large? Write down your answer first. Then change the resistor to 240 Ω, set the supply to 6 V, and measure.",
-          "vi": "Nếu điện trở lớn gấp đôi thì cường độ dòng điện ở 6 V bằng bao nhiêu? Hãy viết câu trả lời trước. Sau đó đổi điện trở thành 240 Ω, đặt nguồn ở 6 V và đo."
+          "en": "The points lie on a straight line through the origin: the current is proportional to the voltage.\n\nHow large will the current be at 6 V if the resistance is twice as large? Write down your answer first. Then change the resistor to 240 Ω, set the supply to 6 V, and measure.",
+          "vi": "Các điểm nằm trên một đường thẳng đi qua gốc toạ độ: cường độ dòng điện tỉ lệ thuận với hiệu điện thế.\n\nNếu điện trở lớn gấp đôi thì cường độ dòng điện ở 6 V bằng bao nhiêu? Hãy viết câu trả lời trước. Sau đó đổi điện trở thành 240 Ω, đặt nguồn ở 6 V và đo."
         },
         "hint": {
           "en": "I = V/R",
@@ -99,48 +99,97 @@
         {
           "id": "dcSupply1",
           "type": "circuit.dcSupply",
-          "at": [0, 40],
+          "at": [-110, 0],
           "props": {
             "voltage": 0
+          },
+          "rotation": 90,
+          "text": {
+            "en": "Supply",
+            "vi": "Nguồn"
           }
         },
         {
           "id": "ammeter1",
           "type": "circuit.ammeter",
-          "at": [-50, -20],
+          "at": [-45, -40],
           "props": {}
         },
         {
           "id": "resistor1",
           "type": "circuit.resistor",
-          "at": [40, -20],
+          "at": [30, 0],
           "props": {
             "resistance": 120
-          }
+          },
+          "rotation": 90
         },
         {
           "id": "voltmeter1",
           "type": "circuit.voltmeter",
-          "at": [40, -70],
-          "props": {}
+          "at": [95, 0],
+          "props": {},
+          "rotation": 90
         },
         {
           "id": "slider1",
           "type": "common.slider",
-          "at": [125, 30],
+          "at": [-25, 10],
           "props": {
             "target": "dcSupply1.voltage",
             "min": 0,
             "max": 10
           }
+        },
+        {
+          "id": "corner1",
+          "type": "circuit.junction",
+          "at": [-110, -40],
+          "props": {}
+        },
+        {
+          "id": "corner2",
+          "type": "circuit.junction",
+          "at": [30, -40],
+          "props": {}
+        },
+        {
+          "id": "corner3",
+          "type": "circuit.junction",
+          "at": [95, -40],
+          "props": {}
+        },
+        {
+          "id": "corner4",
+          "type": "circuit.junction",
+          "at": [-110, 40],
+          "props": {}
+        },
+        {
+          "id": "corner5",
+          "type": "circuit.junction",
+          "at": [30, 40],
+          "props": {}
+        },
+        {
+          "id": "corner6",
+          "type": "circuit.junction",
+          "at": [95, 40],
+          "props": {}
         }
       ],
       "connections": [
-        ["dcSupply1.plus", "ammeter1.a"],
-        ["ammeter1.b", "resistor1.a"],
-        ["resistor1.b", "dcSupply1.minus"],
-        ["voltmeter1.a", "resistor1.a"],
-        ["voltmeter1.b", "resistor1.b"]
+        ["dcSupply1.plus", "corner1.point"],
+        ["corner1.point", "ammeter1.a"],
+        ["ammeter1.b", "corner2.point"],
+        ["corner2.point", "resistor1.a"],
+        ["corner2.point", "corner3.point"],
+        ["corner3.point", "voltmeter1.a"],
+        ["resistor1.b", "corner5.point"],
+        ["voltmeter1.b", "corner6.point"],
+        ["corner6.point", "corner5.point"],
+        ["corner5.point", "corner4.point"],
+        ["corner4.point", "dcSupply1.minus"]
       ],
       "displays": [
         {

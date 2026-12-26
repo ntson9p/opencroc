@@ -89,7 +89,7 @@ function Selected({ part }: { part: Part }) {
         />
       ))}
       <Readings part={part} definition={definition} />
-      <Connections part={part} definition={definition} />
+      <Connections key={part.id} part={part} definition={definition} />
     </>
   );
 }
@@ -244,6 +244,7 @@ function Connections({ part, definition }: { part: Part; definition: PartDefinit
   const { workbench } = useTools();
   const { scene } = useWorkbench();
   const words = useWords();
+  const [news, setNews] = useState("");
   const ports = portsOf(part, definition, scene);
   if (ports.length === 0) return null;
   const others = scene.parts.flatMap((other) => {
@@ -255,6 +256,10 @@ function Connections({ part, definition }: { part: Part; definition: PartDefinit
   return (
     <section className="connections" data-section="connections">
       <h3>{translator.text("properties.connections")}</h3>
+      {/* The list stays where it is, so people who do not see it must hear what has changed. */}
+      <p className="visually-hidden" role="status">
+        {news}
+      </p>
       {ports.map((name) => {
         const end = `${part.id}.${name}`;
         const reached = reachedFrom(scene, end);
@@ -277,7 +282,11 @@ function Connections({ part, definition }: { part: Part; definition: PartDefinit
                         label="properties.disconnect"
                         name={translator.text("properties.disconnectFrom", { end: words.end(to) })}
                         onClick={() => {
-                          run(piece ? removeWire(scene, piece) : []);
+                          if (run(piece ? removeWire(scene, piece) : [])) {
+                            setNews(
+                              translator.text("properties.disconnected", { end: words.end(to) }),
+                            );
+                          }
                           document.getElementById(`connect-${name}`)?.focus();
                         }}
                       />
@@ -291,7 +300,10 @@ function Connections({ part, definition }: { part: Part; definition: PartDefinit
                 id={`connect-${name}`}
                 icon="wire"
                 action="properties.connectNow"
-                onDo={(to) => run([{ command: "connect", scene: scene.id, from: end, to }])}
+                onDo={(to) => {
+                  if (run([{ command: "connect", scene: scene.id, from: end, to }]))
+                    setNews(translator.text("properties.connected", { end: words.end(to) }));
+                }}
               >
                 <option value="">{translator.text("properties.connectTo")}</option>
                 {others

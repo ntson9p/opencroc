@@ -80,7 +80,7 @@ export function App({ onLanguage }: { onLanguage: (language: Language) => void }
       .map((text) => translator.local(text))
       .join(" – ");
     if (kind === "print") await printScene(view, pictures, title);
-    else if (kind === "png") download(await toPng(view), fileNameFor(title, "png"), "image/png");
+    else if (kind === "png") download(toPng(view), fileNameFor(title, "png"), "image/png");
     else download(toSvg(view, pictures, title), fileNameFor(title, "svg"), "image/svg+xml");
   };
 

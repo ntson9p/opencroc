@@ -59,7 +59,7 @@
           {
             "type": "value",
             "quantity": "capacitor1.voltage",
-            "min": 1.5,
+            "min": 0.1,
             "max": 2.2
           }
         ]

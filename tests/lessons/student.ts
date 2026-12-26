@@ -33,8 +33,14 @@ export class Student {
   /** Codes of all problems that the app has reported in the present step, with the part. */
   readonly problems = new Set<string>();
   readonly #series: SeriesSource;
+  /** How many times "Run" had to be pressed, because the lab stood still. */
+  starts = 0;
+  #isStopped = true;
+  /** How fast time goes on where the activity does not say it. */
+  readonly #speed: number;
 
-  private constructor(lab: Lab) {
+  private constructor(lab: Lab, speed: number) {
+    this.#speed = speed;
     const server = createServer(
       async () => engines,
       () => clock,
@@ -45,8 +51,8 @@ export class Student {
     this.#series = new SeriesSource(this.workbench.recording, standardParts);
   }
 
-  static async open(lab: Lab): Promise<Student> {
-    const student = new Student(lab);
+  static async open(lab: Lab, speed = 1): Promise<Student> {
+    const student = new Student(lab, speed);
     await student.settle();
     return student;
   }
@@ -67,7 +73,9 @@ export class Student {
 
   async goTo(step: number): Promise<void> {
     this.problems.clear();
+    const { id } = this.scene;
     this.workbench.goToStep(step);
+    if (this.scene.id !== id) this.stop();
     await this.settle();
   }
 
@@ -163,8 +171,16 @@ export class Student {
 
   // ---- Time ----
 
-  /** Presses "Run", waits so many simulated seconds, and presses "Pause". */
-  async run(seconds: number, speed = 1): Promise<void> {
+  /** The next time, "Run" has to be pressed. */
+  stop(): void {
+    this.#isStopped = true;
+  }
+
+  /** Lets the lab run for so many simulated seconds, or until everybody can read the numbers. */
+  async run(wanted: number, speed = this.#speed): Promise<void> {
+    if (this.#isStopped) this.starts += 1;
+    this.#isStopped = false;
+    const seconds = speed > 1 ? Math.max(wanted, 0.3 * speed) : wanted;
     const { runner } = this.workbench;
     if (runner.state.speed !== speed) this.workbench.setSpeed(speed);
     await this.settle();
@@ -185,6 +201,7 @@ export class Student {
   }
 
   async reset(): Promise<void> {
+    this.stop();
     this.workbench.reset();
     await this.settle();
   }

@@ -39,7 +39,7 @@ Graphs and tables are not on the bench but in a panel below it, which opens when
 | Library | Shows the parts up to the level of the lab. "Show parts of all levels" and a search show all of them |
 | Names | Parts are numbered by the letter of their symbol, such as R1 and R2. A name counts within one scene |
 | Grid | 5 mm. Holding Alt switches all snapping off |
-| Connection points | If a free connection point of a moved part comes within 6 mm of a point of another part, the part jumps so that both meet. On release they are connected. If the part has two points and lies on a wire that begins there, it goes into that wire instead of only touching |
+| Connection points | If a free connection point of a moved part comes within 6 mm of a point of another part, the part jumps so that both meet. On release they are connected. If the part has two points and lies on a wire that begins there, it goes into that wire instead of only touching, as when it is dropped on the wire |
 | Dropping on a wire | A part is inserted if its centre is within 6 mm of the wire. A part with two connection points turns to the direction of the wire. Any other part is inserted only if exactly two of its points lie on the wire. Two wires from the same point look like one as long as they lie on top of each other, so the part goes into both |
 | Dropping on a part | If the centres are within 8 mm and the new part fits, the app asks whether to replace the old one. It fits if every connected point has a partner: the point of the same name, or, if both parts have two points, the one in the same place of the order. The new part keeps its own name, and what shows or controls it. A new part never asks about an equal one: somebody who puts a second one there has another reason |
 | Several parts | Shift + click adds or removes one. Shift + drag on the empty bench draws a frame. On touch screens, "Select several" does both |
@@ -160,7 +160,7 @@ Pictures of resistors show the colour rings of their value if it has at most two
 | Gradient | Of the straight line through the recorded points just before and after the cursor, 1% of the visible width apart. Next to a jump, only the side of the cursor counts |
 | Area | Between one chosen line and zero, from mark A to mark B. Trapezium rule. Above zero counts as positive and below zero as negative, whether x grows or falls with time. None for temperatures, because 0 °C is nothing special |
 | Best fit | Least squares for y = mx + c or y = mx, over the visible points of one line. Shows m and c with units, and R², which compares the line with a level one through the mean. The axis across then begins at zero, so that people see where the line meets the other axis, unless the points would take less than half of it |
-| Theory curve | A formula in x, in SI units without prefixes, but temperatures in °C as on the axes |
+| Theory curve | A formula in x, in SI units without prefixes, but temperatures in °C as on the axes. If time is across, it appears as soon as something has been recorded, so that students can predict it first |
 
 **Temperatures** are in °C in graphs, tables, formulas, gradients, fits and CSV files, because these are the numbers that people see. Files store kelvin.
 
@@ -206,10 +206,10 @@ An activity belongs to a lab. Each step has a text and may have a picture, a sce
 | `loop` | These parts, with nothing but wires between them, form one closed loop, in any order and either way round. Two parts side by side are a loop as well. Only for parts with two connection points |
 | `property` | A property has a given value |
 | `parts` | At least so many parts of a type are in the scene |
-| `rows` | A table has at least so many rows that are not empty |
+| `rows` | A table has at least so many different rows that are not empty |
 | `whole` | Nothing is broken, and no fuse has blown |
 
-After a change, a check of a `value` waits for new measurements. While the lab is running, and always in scenes with logic, comparators or relays, that means a later time, because these parts answer with a delay.
+After a change, the checks `value` and `whole` wait for new measurements. While the lab is running, that means until the meters have covered a tenth of a real second again. In scenes with logic, comparators or relays, which answer with a delay, and with alternating current, which needs a whole period, time must always go on. If a circuit cannot be calculated, neither of them is true.
 
 Checks are looked at ten times per second. What a student has done is not stored in the lab.
 

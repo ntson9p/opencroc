@@ -178,6 +178,25 @@ test("WB-70: the bench can be reached at once, and left again", async ({ page })
   await expect(partsOn(page, /^Battery/)).toBeFocused();
 });
 
+test("WB-70: whoever wires with the keyboard hears that it has worked", async ({ page }) => {
+  await page.goto("/");
+  await openLabIn(page, labOf(LOOP.parts, LOOP.connections.slice(1)));
+  await partsOn(page, /^Battery/).press("w");
+  const news = page.locator(".connections").getByRole("status");
+  await expect(news).toBeEmpty();
+  const points = page.getByLabel("Connection point +");
+  await points.selectOption({ label: "Switch 1 a" });
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(points).toBeFocused();
+  await expect(news).toHaveText("Connected to Switch 1 a");
+  await page.getByRole("button", { name: "Disconnect from Switch 1 a" }).press("Enter");
+  await expect(news).toHaveText("Disconnected from Switch 1 a");
+  // Old news say nothing about another part.
+  await partsOn(page, /^Switch/).press("w");
+  await expect(news).toBeEmpty();
+});
+
 test("WB-70: the focus never gets lost", async ({ page }) => {
   await page.goto("/");
   const menu = page.getByRole("button", { name: "Menu", exact: true });

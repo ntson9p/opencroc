@@ -143,6 +143,11 @@ test("WB-44: full screen shows the bench, its scenes and large controls", async 
 
 test("WB-45: the bench as PNG at twice the size, as SVG, and on paper", async ({ page }) => {
   await openLabIn(page, labOf([...LOOP.parts, part("text1", [0, 90])], LOOP.connections));
+  // On a busy computer, Chrome answers only after many seconds.
+  await page.evaluate(() => {
+    HTMLCanvasElement.prototype.toBlob = () => {};
+    OffscreenCanvas.prototype.convertToBlob = () => new Promise(() => {});
+  });
   const png = await downloaded(page, () => choose(page, "Save as a picture (PNG)"));
   expect(png.name).toBe("From a file.png");
   expect(png.bytes.subarray(1, 4).toString()).toBe("PNG");

@@ -334,6 +334,110 @@ describe("WB-51 what was measured before a change does not count after it", () =
     expect(isDone()).toBe(true);
   });
 
+  test("at whatever moment the change comes, and on every screen", async () => {
+    const lab = labOf(
+      add("s", "acSupply", [0, 0], { rmsVoltage: 12, frequency: 50 }),
+      add("r", "resistor", [100, 0], { resistance: 24, maxPower: 1000 }),
+      join("s.plus", "r.a"),
+      join("r.b", "s.minus"),
+      withChecks(
+        { type: "property", property: "r.resistance", value: 48 },
+        { type: "value", quantity: "r.power", min: 5.9 },
+      ),
+    );
+    const wrong: string[] = [];
+    for (const rate of [60, 90, 120, 144]) {
+      const { workbench, runner, settle } = await start(lab);
+      const frames = async (count: number) => {
+        for (let i = 0; i < count; i += 1) {
+          clock += 1000 / rate;
+          await runner.frame(clock);
+        }
+      };
+      runner.play();
+      await runner.frame(clock);
+      await frames(rate / 2);
+      for (let attempt = 0; attempt < 20; attempt += 1) {
+        await frames(rate / 2 + attempt);
+        expect(workbench.measure("r.power")?.value).toBeCloseTo(6, 1);
+        workbench.run(set("r", "resistance", 48));
+        await settle();
+        await frames(rate / 2);
+        expect(workbench.measure("r.power")?.value).toBeCloseTo(3, 1);
+        if (workbench.getProgress().done[0]) wrong.push(`${rate} Hz, ${attempt}`);
+        workbench.goToStep(0);
+        workbench.run(set("r", "resistance", 24));
+        await settle();
+        if (wrong.length > 0) break;
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  test("one moment of alternating current is no measurement", async () => {
+    const lab = labOf(
+      add("s", "acSupply", [0, 0], { rmsVoltage: 12, frequency: 50 }),
+      add("r", "resistor", [100, 0], { resistance: 24, maxPower: 1000 }),
+      join("s.plus", "r.a"),
+      join("r.b", "s.minus"),
+      withChecks(
+        { type: "property", property: "r.resistance", value: 48 },
+        // The mean is 3 W, but for a moment it is up to 6 W.
+        { type: "value", quantity: "r.power", min: 4 },
+      ),
+    );
+    const { workbench, runner, settle, run } = await start(lab);
+    const isDone = () => workbench.getProgress().done[0] === true;
+    for (let phase = 0; phase < 10; phase += 1) {
+      await run(0.3);
+      clock += phase;
+      await runner.frame(clock);
+      runner.pause();
+      workbench.run(set("r", "resistance", 48));
+      await settle();
+      expect(isDone(), `paused, ${phase} ms`).toBe(false);
+      // Too short for a mean
+      runner.play();
+      await runner.frame(clock);
+      clock += 40 + phase;
+      await runner.frame(clock);
+      runner.pause();
+      expect(isDone(), `paused again, ${phase} ms`).toBe(false);
+      workbench.run(set("r", "resistance", 24));
+      await settle();
+    }
+    workbench.run([...set("r", "resistance", 48), ...set("s", "rmsVoltage", 15)]);
+    await settle();
+    await run(0.3);
+    expect(isDone()).toBe(true);
+  });
+
+  test("whether everything is whole", async () => {
+    const lab = labOf(
+      add("s", "battery", [0, 0], { voltage: 6, internalResistance: 0 }),
+      add("r", "resistor", [100, 0], { resistance: 60, maxPower: 1000 }),
+      join("s.plus", "r.a"),
+      join("r.b", "s.minus"),
+      withChecks(
+        { type: "property", property: "s.voltage", value: 12 },
+        { type: "whole" },
+        { type: "parts", part: "circuit.battery", count: 2 },
+      ),
+    );
+    const { workbench, settle, run } = await start(lab);
+    await run(0.3);
+    // Two ideal batteries against each other: no current would be right.
+    workbench.run([
+      ...set("s", "voltage", 12),
+      add("t", "battery", [0, 60], { voltage: 6, internalResistance: 0 }),
+      { command: "connect", scene: "scene1", from: "s.plus", to: "t.plus" },
+      { command: "connect", scene: "scene1", from: "s.minus", to: "t.minus" },
+    ]);
+    await settle();
+    expect(workbench.runner.state.error).toBeDefined();
+    expect(workbench.getProgress().done[0]).not.toBe(true);
+  });
+
   test("in a circuit that answers after a delay", async () => {
     const lab = labOf(
       add("in", "logicInput", [0, 0], { high: true }),

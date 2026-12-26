@@ -230,7 +230,7 @@ describe.each(names)("%s", (name) => {
       const room = { width: 767, height: scene.displays.length > 0 ? 287 : 510 };
       for (const language of ["en", "vi"]) {
         const { scale } = fitInto(boundsOf(drawingOf(scene, language)), room);
-        expect(scale * LABEL_SIZE).toBeGreaterThanOrEqual(7);
+        expect(scale * LABEL_SIZE).toBeGreaterThanOrEqual(8);
       }
     },
   );
@@ -285,6 +285,31 @@ describe.each(names)("%s", (name) => {
       await does?.(me);
       expect(me.isDone(step), `step ${step + 1} after`).toBe(hasCheck);
       expect([...me.problems].sort(), `step ${step + 1}`).toEqual([...problems].sort());
+    }
+  });
+
+  test("says when to press “Run”", async () => {
+    const me = await Student.open(lab);
+    for (const [step, { does }] of solution.entries()) {
+      await me.goTo(step);
+      const { text, hint } = steps[step] ?? {};
+      const { starts } = me;
+      await does?.(me);
+      if (me.starts > starts) {
+        expect(quotesIn(text?.en ?? ""), `step ${step + 1}: ${text?.en}`).toContain("Run");
+      }
+      // Whoever has followed a hint may have paused.
+      if (`${text?.en} ${hint?.en}`.includes("Pause")) me.stop();
+    }
+  });
+
+  test.each([10, 20])("can also be done at %s times the normal speed", async (speed) => {
+    const me = await Student.open(lab, speed);
+    for (const [step, { does }] of solution.entries()) {
+      await me.goTo(step);
+      await does?.(me);
+      const hasCheck = (steps[step]?.checks?.length ?? 0) > 0;
+      expect(me.isDone(step), `step ${step + 1}`).toBe(hasCheck);
     }
   });
 
