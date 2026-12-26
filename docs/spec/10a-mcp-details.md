@@ -107,7 +107,7 @@ Output: `version` (one more than before), `created` (names of new parts, display
 
 ### run_lab
 
-Input: `lab`, `scene`, `seconds` (up to 1,000,000), `quantities` (1 to 20), `samples` (2 to 200, default 51, which gives round distances such as 0.1 s in 5 s), `restart`.
+Input: `lab`, `scene`, `seconds` (up to 1,000,000), `quantities` (1 to 20), `samples` (2 to 201, default 51; such numbers give round distances, for example 0.1 s in 5 s), `restart`.
 
 - Moves the clock on by exactly `seconds`.
 - `time`: moments at equal distances, the first one at the beginning and the last one at the end. `values` are those at these moments, not averages.
@@ -239,7 +239,7 @@ A lab with images, or one that is too large for a link, has none. The reply says
 | Parts | 500 per scene |
 | Calculation | 60 seconds per call |
 | Values of `sweep` | 100 |
-| Samples | 200 per quantity |
+| Samples | 201 per quantity |
 | Labs | The 50 used last |
 | Lab as JSON or file | 20 MB |
 | Images in a PNG picture | 100 million pixels together, counting each use of an image |

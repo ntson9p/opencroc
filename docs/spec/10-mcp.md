@@ -28,7 +28,7 @@ Lets an AI agent build a lab, run it and read the results, using the same engine
 1. Units are always stated. Input accepts `"4.7 kΩ"` or a number in SI.
 2. Every measured value includes its grade and tolerance. "Not modelled" is an error, never a number.
 3. Error messages say what to do next, for example: "`l1.b` is not connected. Connect it to complete the circuit."
-4. Replies stay small: at most 200 samples per quantity by default, with minimum, maximum, average and final value.
+4. Replies stay small: at most 201 samples per quantity, with minimum, maximum, average and final value.
 5. The server reads and writes only inside a folder the user chose, and never uses the network.
 6. Limits per call: 500 parts, 60 s of calculation, 100 sweep values.
 7. Text inside a lab file is returned as data and marked as untrusted.

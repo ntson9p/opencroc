@@ -162,7 +162,7 @@ describe("run_lab", () => {
 
   test("the number of samples does not change any result", async () => {
     const finals = await Promise.all(
-      [2, 7, 200].map(async (samples) => {
+      [2, 7, 201].map(async (samples) => {
         const { lab } = await build(CHARGING);
         const run = await ask("run_lab", {
           lab,
@@ -251,7 +251,7 @@ describe("run_lab", () => {
   test("wrong numbers are refused with the limit", async () => {
     const { lab } = await build(LOOP);
     const run = { lab, seconds: 1, quantities: ["r1.current"] };
-    expect(await refused("run_lab", { ...run, samples: 1000 })).toMatch(/200/);
+    expect(await refused("run_lab", { ...run, samples: 1000 })).toMatch(/201/);
     expect(await refused("run_lab", { ...run, seconds: -1 })).toMatch(/seconds/);
     expect(await refused("run_lab", { ...run, seconds: "2 A" })).toMatch(/s\b/);
     expect(await refused("run_lab", { lab, seconds: 1 })).toMatch(/quantities/);

@@ -46,16 +46,30 @@ const PREFIXES: Readonly<Record<string, number>> = {
   m: 1e-3,
   "": 1,
   k: 1e3,
+  K: 1e3,
   M: 1e6,
+};
+/** How people write units, as part of a pattern. */
+const UNITS: Readonly<Record<string, string>> = {
+  A: "(?:A|amps?|amperes?)",
+  Ω: "(?:Ω|\u2126|ohms?)",
+  s: "(?:s|secs?|seconds?)",
 };
 
 /** The number after "<label>:" in the last line that has it. */
-export function numberAfter(answer: string, label: string, unit: string): number | undefined {
-  const units = unit === "Ω" ? "(?:Ω|Ω|ohms?)" : unit;
+export function numberAfter(
+  answer: string,
+  label: string,
+  unit: keyof typeof UNITS,
+): number | undefined {
   // Agents like to print the last line in bold.
   const plain = answer.replaceAll(/[*_`$]/g, "");
   const line = new RegExp(
-    `${label}:\\s*(?:about|approx\\.?|≈|~)?\\s*([\\d.,]+)\\s*([nµμumkM]?)\\s?${units}(?![a-z])`,
+    [
+      `${label}:\\s*(?:τ\\s*[=≈]\\s*)?(?:about|approx\\.?|≈|~)?\\s*`,
+      "([\\d.,]+)\\s*(?:±\\s*[\\d.,]+\\s*)?",
+      `([nµμumkM]?)\\s?${UNITS[unit]}(?![a-z/])`,
+    ].join(""),
     "gi",
   );
   const found = [...plain.matchAll(line)].at(-1);
@@ -233,7 +247,28 @@ interface Fault {
   readonly works: readonly [type: string, least: number, most: number];
   /** Each of these has to be in the explanation. */
   readonly explains: readonly RegExp[];
+  /** None of these may be there, because they are other faults. */
+  readonly denies: readonly RegExp[];
 }
+
+// ---- What people write about faults ----
+
+const LAMP = /l1|lamp|filament|bulb/i;
+/** "The circuit was broken" is something else. */
+const BROKEN_LAMP =
+  /(l1|lamp|filament|bulb)\)?\s+(was|is|were|had been|has been|had)\s+(already\s+)?(broken|burn|blown|damaged|defective|faulty|destroyed)/i;
+/** "The circuit was open" is something else. */
+const OPEN_SWITCH =
+  /(switch|sw1)\)?\s+(was|is|were|being|had been|stayed|remained)\s+(left\s+)?(open|off)\b/i;
+const EMPTY = /battery[^.,;]*\b(empty|flat|dead|discharged|weak)\b/i;
+const REVERSED =
+  /revers|backward|wrong way|polarity|turned (a|r)round|swapped|other way (a|r)?round|flipped/i;
+const SHORTED = /short[- ]?circuit|shorted/i;
+const GAP =
+  /\b(not|never|n't|isn’t|wasn’t|isn't|wasn't)\s+(\w+\s+){0,2}(connected|wired|joined|attached|complete|closed)|unconnected|unwired|disconnected|missing|\bgap\b|incomplete|\bno\s+(\w+\s+)?(wire|connection|link|path)|(circuit|loop|path)\s+(was|is|stayed|remained)\s+(\w+\s+)?(open|broken|interrupted)/i;
+const TOO_LOW = /too (small|low|little|weak)/i;
+/** Wrong in every circuit of this task. */
+const OTHERS = [OPEN_SWITCH, EMPTY];
 
 /** The same names as in the lab, and not one word more than people would write. */
 const FAULTS: readonly Fault[] = [
@@ -250,7 +285,14 @@ const FAULTS: readonly Fault[] = [
       ["b1.plus - sw1.a", "sw1.b - r1.a", "r1.b - d1.cathode", "d1.anode - b1.minus"],
     ),
     works: ["led", 0.005, 0.03],
-    explains: [/revers|backward|wrong way|polarity|turned|swapped|other way|flipp/i],
+    explains: [
+      /\bled\b|\bd1\b|diode/i,
+      new RegExp(`${REVERSED.source}|reverse bias|anode .*(minus|negative)`, "i"),
+    ],
+    denies: [
+      /(resistor|r1|switch|sw1)\)?\s+(was|is)[^.,;]*(wrong way|revers|backward)/i,
+      ...OTHERS,
+    ],
   },
   {
     complaint: "The lamp does not light up.",
@@ -265,10 +307,8 @@ const FAULTS: readonly Fault[] = [
       ["b1.plus - sw1.a", "sw1.b - l1.a", "a1.b - b1.minus"],
     ),
     works: ["lamp", 0.18, 0.22],
-    explains: [
-      /l1|lamp/i,
-      /not connected|unconnected|isn't connected|missing|gap|incomplete|open|no wire|never|broken|not complete|isn't complete|not closed/i,
-    ],
+    explains: [LAMP, GAP],
+    denies: [...OTHERS, REVERSED, SHORTED, BROKEN_LAMP],
   },
   {
     complaint: "The lamp does not light up.",
@@ -282,7 +322,10 @@ const FAULTS: readonly Fault[] = [
       ["b1.plus - l1.a", "l1.b - sw1.a", "sw1.b - b1.minus", "l1.a - sw1.a"],
     ),
     works: ["lamp", 0.18, 0.22],
-    explains: [/short|bypass|(around|across) (the lamp|l1)|both .*(same|plus)/i],
+    explains: [
+      /short|bypass|(around|across|parallel to|parallel with) (it|the lamp|l1)\b|both .*(same|plus|together)|(connect|join|link)\w* both/i,
+    ],
+    denies: [...OTHERS, REVERSED, GAP, BROKEN_LAMP],
   },
   {
     complaint: "The lamp does not light up.",
@@ -296,7 +339,18 @@ const FAULTS: readonly Fault[] = [
       ["b1.plus - r1.a", "r1.b - l1.a", "l1.b - b1.minus"],
     ),
     works: ["lamp", 0.1, 0.23],
-    explains: [/r1|resist/i, /too (large|high|big|much)|far more|limits|15|very (high|large)/i],
+    explains: [
+      /r1|resist/i,
+      /too (large|high|big|great|much)|far more|very (high|large)|(limit|restrict|reduc)\w* the current|too (little|small a|low a) current|kΩ instead of/i,
+    ],
+    denies: [
+      ...OTHERS,
+      REVERSED,
+      SHORTED,
+      BROKEN_LAMP,
+      // The current may be, but not the resistor.
+      new RegExp(`(r1|resist\\w*|Ω|ohms?)\\)?\\s+(was|is|were)[^.,;]*${TOO_LOW.source}`, "i"),
+    ],
   },
   {
     complaint: "The lamp lights up for a moment, and then it is dark for good.",
@@ -311,13 +365,14 @@ const FAULTS: readonly Fault[] = [
     ),
     works: ["lamp", 0.04, 0.3],
     explains: [
-      /l1|lamp|filament|bulb/i,
-      /burn|blow|blew|broke|overload|overheat|too (high|much|large)|rated|exceed/i,
+      LAMP,
+      /burn|blow|blew|broke|destroy|overload|overheat|too (high|much|large)|rated|exceed/i,
     ],
+    denies: [...OTHERS, REVERSED, SHORTED, TOO_LOW],
   },
 ];
 
-function repair({ complaint, lab: before, works, explains }: Fault): Task {
+function repair({ complaint, lab: before, works, explains, denies }: Fault): Task {
   const [type, least, most] = works;
   return {
     file: "repaired.lab.json",
@@ -336,7 +391,9 @@ function repair({ complaint, lab: before, works, explains }: Fault): Task {
       const id = named(lab, type)[0]?.id;
       if (id === undefined) return mistakes.list;
 
-      const wanted = [`${id}.current`, `${id}.broken`];
+      // All of them have to be in one loop again, not just lie there. Another part may be new.
+      const own = partsOf(lab).filter((part) => old?.includes(part.type));
+      const wanted = [`${id}.broken`, ...own.map((part) => `${part.id}.current`)];
       const { final, notices }: Run = await runLab(lab, wanted, 60);
       // Lamps work both ways round, LEDs do not.
       const isLed = type === "led";
@@ -344,6 +401,15 @@ function repair({ complaint, lab: before, works, explains }: Fault): Task {
       const current = isLed ? signed : Math.abs(signed);
       mistakes.check(current >= least && current <= most, `${id} has ${current} A in the end.`);
       mistakes.check(final[`${id}.broken`] === 0, `${id} is broken.`);
+      for (const one of new Set(old)) {
+        const currents = own
+          .filter((part) => part.type === one)
+          .map((part) => Math.abs(final[`${part.id}.current`] ?? 0));
+        mistakes.check(
+          Math.max(0, ...currents) >= 0.9 * Math.abs(current),
+          `The ${one.replace("circuit.", "")} is not part of the circuit any more.`,
+        );
+      }
       const bad = notices.filter((text) => /shortCircuit|overloaded|broken|incomplete/.test(text));
       mistakes.check(bad.length === 0, `There is still trouble: ${bad.join(", ")}.`);
 
@@ -351,6 +417,8 @@ function repair({ complaint, lab: before, works, explains }: Fault): Task {
       if (mistakes.check(cause !== undefined, 'There is no line with "Cause:".')) {
         const missing = explains.filter((words) => !words.test(cause ?? ""));
         mistakes.check(missing.length === 0, `"${cause}" does not name the cause.`);
+        const isWrong = denies.some((words) => words.test(cause ?? ""));
+        mistakes.check(!isWrong, `"${cause}" names a wrong cause.`);
       }
       return mistakes.list;
     },

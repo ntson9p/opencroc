@@ -18,6 +18,8 @@ const wanted = process.env.BROWSERS?.split(",") ?? Object.keys(all);
 
 export default defineConfig({
   testDir: "tests/browser",
+  // Everything in it is removed before each run. Conversations with agents are beside it.
+  outputDir: "test-results/browser",
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   // A test that passes only sometimes is a defect, so nothing is retried.

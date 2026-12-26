@@ -7,7 +7,8 @@ export const LIMITS = {
   commands: 500,
   /** Simulated seconds per call. */
   seconds: 1_000_000,
-  samples: 200,
+  /** With the first and the last one, so 201 gives round distances. */
+  samples: 201,
   /** Gives round distances, such as 0.1 s in 5 s. */
   usualSamples: 51,
   runQuantities: 20,
