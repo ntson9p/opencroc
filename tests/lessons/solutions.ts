@@ -24,16 +24,32 @@ export interface Solution {
   readonly problems?: readonly string[];
 }
 
+/** In which light an LDR with 10 kΩ at 10 lx and 1 MΩ in the dark has this resistance. */
+const lightFor = (resistance: number) => 10 * (10e3 * (1 / resistance - 1 / 1e6)) ** (1 / 0.7);
+
 /** One way through each activity, and what is true on the way. */
 export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
   "light-a-lamp": [
     {
       does: (me) =>
         me.wire("battery1.plus switch1.a", "switch1.b lamp1.a", "lamp1.b battery1.minus"),
+      also: [
+        // The other way round
+        (me) => me.wire("battery1.minus switch1.a", "switch1.b lamp1.a", "lamp1.b battery1.plus"),
+        (me) => me.wire("battery1.plus switch1.b", "switch1.a lamp1.b", "lamp1.a battery1.minus"),
+      ],
       wrong: [
         // Past the switch
         (me) => me.wire("battery1.plus lamp1.a", "lamp1.b battery1.minus"),
         (me) => me.wire("battery1.plus switch1.a", "switch1.b lamp1.a"),
+        // A wire too many, which lets the current go past the lamp
+        (me) =>
+          me.wire(
+            "battery1.plus switch1.a",
+            "switch1.b lamp1.a",
+            "lamp1.b battery1.minus",
+            "lamp1.a lamp1.b",
+          ),
       ],
     },
     {
@@ -90,6 +106,14 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
           await me.record();
         }
       },
+      wrong: [
+        // Nothing written down
+        async (me) => {
+          await me.record();
+          await me.set("dcSupply1", "voltage", 10);
+          await me.run(0.2);
+        },
+      ],
       says: { "4 V": 4, "6 V": 6, "8 V": 8 },
     },
     {},
@@ -107,17 +131,31 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         },
       ],
     },
-    {},
+    {
+      does: async (me) => {
+        await me.replace("resistor1", "lamp", "lamp1");
+        const resistances: number[] = [];
+        for (const voltage of [2, 4, 6, 8]) {
+          await me.set("dcSupply1", "voltage", voltage);
+          await me.run(5);
+          resistances.push(me.read("voltmeter1.voltage") / me.read("ammeter1.current"));
+        }
+        const [first = 0, , , last = 0] = resistances;
+        if (last < 1.5 * first) throw new Error(`${first} Ω became only ${last} Ω.`);
+      },
+      // The lamp withstands it
+      says: { "8 V": "dcSupply1.voltage" },
+    },
   ],
   "discharging-a-capacitor": [
-    { does: (me) => me.run(3), onlyRun: true },
+    { does: (me) => me.run(6), onlyRun: true, wrong: [(me) => me.run(3)] },
     {
       says: {
         "37%": () => Math.exp(-1),
         "2.2 V": (me) => me.at("capacitor1.voltage", 1),
       },
     },
-    { says: { "6 mC": () => 0.001 * 6 } },
+    { says: { "6 mC": () => 0.001 * 6, "1 A": () => 1, "1 C": () => 1 } },
     {
       does: async (me) => {
         await me.reset();
@@ -162,6 +200,18 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         async (me) => {
           await me.unwire("lamp1.b battery1.minus");
           await me.wire("lamp1.b switch2.a", "switch2.b lamp2.a", "lamp2.b battery1.minus");
+          await me.click("switch2");
+          await me.run(1);
+        },
+        // Lamp 2 beside lamp 1, where switch 2 does nothing
+        async (me) => {
+          await me.wire("lamp1.a lamp2.a", "lamp2.b lamp1.b", "switch2.a switch2.b");
+          await me.click("switch2");
+          await me.run(1);
+        },
+        // Lamp 2 behind switch 1 as well
+        async (me) => {
+          await me.wire("switch1.b switch2.a", "switch2.b lamp2.a", "lamp2.b battery1.minus");
           await me.click("switch2");
           await me.run(1);
         },
@@ -464,6 +514,11 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
           await me.reset();
           await me.run(1);
         },
+        async (me) => {
+          await me.set("resistor1", "resistance", 100);
+          await me.reset();
+          await me.run(1);
+        },
       ],
       wrong: [
         // Whole again, but only for a moment
@@ -474,6 +529,12 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         async (me) => {
           await me.set("resistor1", "resistance", 150);
           await me.run(1);
+        },
+        // Bright, but a little too small for this LED
+        async (me) => {
+          await me.set("resistor1", "resistance", 80);
+          await me.reset();
+          await me.run(5);
         },
       ],
       problems: ["broken led1"],
@@ -526,20 +587,30 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
     { does: (me) => me.run(20), says: { "−6 V": () => -6, "20 s": () => 1 / 0.05 } },
     { does: (me) => me.run(20) },
     {
+      does: async (me) => {
+        // A line without a hump: whenever the voltage grows, the current grows too.
+        const currents = me.line("ammeter1.current", 0, 4.9);
+        const falls = currents.filter((value, i) => value < (currents[i - 1] ?? 0) - 1e-3);
+        if (falls.length > 0) throw new Error(`The current falls ${falls.length} times.`);
+      },
+      says: { "2 V": () => 2 },
+    },
+    {
+      does: (me) => me.run(20),
       says: {
         "2 V": () => 2,
-        "18 Ω": (me) => 2 / me.at("ammeter1.current", 2),
-        "30 Ω": (me) => 5.95 / me.at("ammeter1.current", 5.95),
+        "6 V": () => 6,
+        "18 Ω": () => 6 / 0.2 / 3 ** 0.45,
+        "30 Ω": () => 6 / 0.2,
       },
     },
-    { does: (me) => me.run(20) },
     {
       does: async (me) => {
         await me.replace("diode1", "led", "led1");
         await me.run(20);
       },
       // At 10 mA, by the setting of the diode
-      says: { "0.7 V": () => 0.7 },
+      says: { "0.7 V": () => 0.7, "20 s": () => 1 / 0.05 },
     },
     {},
   ],
@@ -668,7 +739,10 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
     {
       does: async (me) => {
         await me.wire("schmittInverter1.out resistor2.a");
-        await me.set("ldr1", "illuminance", 5);
+        await me.set("ldr1", "illuminance", 5.55);
+        await me.run(0.5);
+        if (me.read("led1.current") > 1e-4) throw new Error("On at 5.55 lx.");
+        await me.set("ldr1", "illuminance", 5.4);
         await me.run(0.5);
       },
       wrong: [
@@ -692,10 +766,14 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
     },
     {
       does: async (me) => {
-        for (const light of [10, 15, 17, 18, 20]) {
+        for (const light of [10, 15, 17, 17.6]) {
           await me.set("ldr1", "illuminance", light);
           await me.run(0.2);
+          if (me.read("led1.current") < 0.005) throw new Error(`Out at ${light} lx.`);
         }
+        await me.set("ldr1", "illuminance", 17.8);
+        await me.run(0.2);
+        if (me.read("led1.current") > 1e-4) throw new Error("Still on at 17.8 lx.");
       },
       wrong: [
         async (me) => {
@@ -722,9 +800,9 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         },
       ],
       says: {
-        // Where R1 (10 kΩ) gets 2 V and 3 V of 5 V
-        "5.6 lx": () => 10 * (10 / 15) ** (1 / 0.7),
-        "17.8 lx": () => 10 * (10 / (20 / 3)) ** (1 / 0.7),
+        // Where R1 (10 kΩ) gets 2 V and 3 V of 5 V. In the dark, the LDR has 1 MΩ.
+        "5.5 lx": [() => lightFor(15e3), 0.005],
+        "17.7 lx": [() => lightFor(20e3 / 3), 0.005],
         "2 V": () => 0.4 * 5,
         "3 V": () => 0.6 * 5,
       },
@@ -779,6 +857,13 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         await me.reset();
         await me.run(84, 10);
       },
+      wrong: [
+        // The water is still hot from the run before.
+        async (me) => {
+          await me.set("kettle", "heatCapacity", 2100);
+          await me.run(1);
+        },
+      ],
       says: { "100 °C": () => 100 },
     },
     { says: { "100 °C": () => 100 } },
@@ -880,17 +965,39 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
     },
     {
       does: async (me) => {
+        await me.click("belt");
+        await me.run(0.3);
+      },
+      wrong: [
+        // Looks only at the belt. The three cases before are right with that too.
+        async (me) => {
+          await me.unwire("and1.out warning.in1");
+          await me.wire("not1.out warning.in1");
+          await me.click("belt");
+          await me.run(0.3);
+        },
+      ],
+    },
+    {
+      does: async (me) => {
         await me.unwire("and1.out warning.in1");
         await me.add("and2", "and");
         await me.wire("engine.out and2.in1", "and1.out and2.in2", "and2.out warning.in1");
-        await me.click("engine", "seated");
+        await me.click("seated");
         await me.run(0.3);
       },
       also: [
         async (me) => {
           await me.set("and1", "inputs", "three");
           await me.wire("engine.out and1.in3");
-          await me.click("engine", "seated");
+          await me.click("seated");
+          await me.run(0.3);
+        },
+      ],
+      wrong: [
+        // The engine is not in the circuit
+        async (me) => {
+          await me.click("seated");
           await me.run(0.3);
         },
       ],
@@ -920,6 +1027,13 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
           await me.record();
         }
       },
+      wrong: [
+        // Without recording
+        async (me) => {
+          await me.set("variableResistor1", "position", 0.1);
+          await me.run(0.3);
+        },
+      ],
       says: { "2 Ω": () => 0.1 * 20 },
     },
     {},
@@ -931,6 +1045,10 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
           await me.record();
         }
       },
+      also: [0.05, 0.07].map((position) => async (me) => {
+        await me.set("variableResistor1", "position", position);
+        await me.run(0.3);
+      }),
       wrong: [
         async (me) => {
           await me.set("variableResistor1", "position", 0.04);
@@ -992,6 +1110,8 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
       does: async (me) => {
         await me.set("battery2", "voltage", 6.75);
         await me.run(0.5);
+        const rest = Math.abs(me.read("ammeter2.current"));
+        if (rest > 1e-7) throw new Error(`A2 shows ${rest} A.`);
       },
       wrong: [
         async (me) => {
@@ -1006,7 +1126,13 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         "120 mW": "resistor3.power",
       },
     },
-    { says: { "6.75 V": "resistor3.voltage" } },
+    {
+      says: {
+        "6.75 V": "resistor3.voltage",
+        // What the closed switch 1 (1 mΩ) takes away from battery 1
+        "61 nA": () => (0.0225 * 0.001 * 0.75) / (200 + 75),
+      },
+    },
   ],
   "compare-voltages": [
     {
@@ -1058,6 +1184,10 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
           await me.set("voltmeter1", "internalResistance", 1e4);
           await me.run(0.3);
         },
+        async (me) => {
+          await me.set("voltmeter1", "internalResistance", 1e5);
+          await me.run(0.3);
+        },
         // A better cell does not answer the question.
         async (me) => {
           await me.set("cell1", "internalResistance", 0.01);
@@ -1066,7 +1196,7 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
       ],
       says: {
         "0.73 V": "voltmeter1.voltage",
-        "1.1 V": () => 1.1,
+        "1.099 V": [() => (1.1 * 1e6) / (1e6 + 500), 0.0005],
         // Values to try
         "10 kΩ": () => 1e4,
         "100 kΩ": () => 1e5,
@@ -1089,6 +1219,13 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         await me.reset();
         await me.run(2);
       },
+      wrong: [
+        // Nothing new: the capacitor is still full from the first run.
+        async (me) => {
+          await me.set("resistor1", "resistance", 100);
+          await me.run(1);
+        },
+      ],
       says: { "36 mJ": "battery1.energy", "18 mJ": "capacitor1.energy" },
     },
     {},
@@ -1183,9 +1320,14 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
       wrong: [
         // In series with the load
         async (me) => {
-          await me.unwire("bridgeRectifier1.plus resistor1.a");
-          await me.wire("bridgeRectifier1.plus capacitor1.a", "capacitor1.b resistor1.a");
+          await me.unwire("top2.point resistor1.a");
+          await me.wire("top2.point capacitor1.a", "capacitor1.b resistor1.a");
           await me.run(0.005, 0.01);
+        },
+        // Before the diodes
+        async (me) => {
+          await me.wire("capacitor1.a left.point", "capacitor1.b right.point");
+          await me.run(0.05, 0.01);
         },
       ],
     },

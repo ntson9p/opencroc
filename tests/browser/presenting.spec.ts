@@ -9,6 +9,7 @@ import {
   clickAt,
   closeAreas,
   downloaded,
+  drag,
   expect,
   LOOP,
   labOf,
@@ -197,6 +198,34 @@ test("WB-50, WB-51, WB-53: an activity leads through a lab and checks what was d
   await expect(activity.getByRole("heading")).toHaveText(`Step ${steps.length} of ${steps.length}`);
 });
 
+test("whoever presses on the bench goes on there with the keyboard too", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "phones have no keyboard");
+  await openLabIn(
+    page,
+    labOf(LOOP.parts, LOOP.connections, {
+      lab: { activity: { steps: [{ text: { en: "One" } }, { text: { en: "Two" } }] } },
+    }),
+  );
+  const count = async () => (await sceneIn(page)).connections.length;
+  const all = await count();
+  // The step that was reached is read aloud, so it has the focus.
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page.getByRole("heading", { name: "Step 2 of 2" })).toBeFocused();
+  // Between the battery and the switch
+  await clickAt(page, [-65, 20]);
+  await expect(page.getByRole("toolbar", { name: "Selected wire" })).toBeVisible();
+  await page.keyboard.press("Delete");
+  await expect.poll(count).toBe(all - 1);
+  // The same after something in the library had the focus.
+  await page.getByRole("searchbox").first().click();
+  await clickAt(page, [40, -20]);
+  await page.keyboard.press("Delete");
+  await expect(partsOn(page, /lamp/i)).toHaveCount(0);
+});
+
 test("WB-52: an activity can be written in the app, and then does its work", async ({ page }) => {
   await openLabIn(
     page,
@@ -315,6 +344,40 @@ test("WB-50, WB-51: a step shows its scene, and only what is done there counts",
   await dialog.getByLabel("Author").fill("Somebody");
   await dialog.locator("form").getByRole("button", { name: "Done" }).click();
   await expect(activity.getByRole("button", { name: /done$/ })).toHaveCount(0);
+});
+
+test("WB-51, WB-52: authors can ask for a loop, for rows in a table, and that nothing breaks", async ({
+  page,
+}) => {
+  await openLabIn(
+    page,
+    labOf(LOOP.parts, LOOP.connections.slice(1), {
+      displays: [{ id: "table1", type: "table", columns: [{ id: "c1", from: "lamp1.current" }] }],
+      lab: { activity: { steps: [{ text: { en: "One" } }] } },
+    }),
+  );
+  await choose(page, "Guided activity");
+  const dialog = page.getByRole("dialog");
+  for (const name of ["These parts form one loop", "A table has rows", "Nothing is broken"]) {
+    await dialog.getByRole("button", { name: "Add a check" }).click();
+    await dialog.getByRole("button", { name }).click();
+  }
+  const loop = dialog.getByRole("group", { name: "These parts form one loop" });
+  const chosen = loop.getByRole("checkbox", { checked: true });
+  // Fewer than two parts are no loop, so none of these can be left out.
+  await expect(chosen).toHaveCount(2);
+  for (const box of await chosen.all()) await expect(box).toBeDisabled();
+  await loop.getByRole("checkbox", { name: "Filament lamp 1" }).check();
+  await expect(chosen).toHaveCount(3);
+  for (const box of await chosen.all()) await expect(box).toBeEnabled();
+  await dialog.locator("form").getByRole("button", { name: "Done" }).click();
+
+  const done = page.getByRole("button", { name: "Step 1, done" });
+  await page.getByRole("button", { name: "Record a row" }).click();
+  await expect(done).toHaveCount(0);
+  // From the battery to the switch
+  await drag(page, [-20, 40], [-60, -20]);
+  await expect(done).toBeVisible();
 });
 
 test("WB-52: the author sees which checks have lost their part, and Escape keeps the text", async ({

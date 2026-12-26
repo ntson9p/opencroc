@@ -1,3 +1,5 @@
+import { PART_LIST } from "./bench.ts";
+
 /**
  * Fields store their text when they lose the focus. Actions that must not miss
  * what was typed last call this first. A click alone is not enough: on iPads,
@@ -7,6 +9,16 @@ export function leaveField(): void {
   const active = document.activeElement;
   if (active instanceof HTMLElement && active.matches("input:not([readonly]), textarea"))
     active.blur();
+}
+
+/**
+ * Whoever presses on the bench goes on there, also with the keyboard. Otherwise "Delete"
+ * would still be meant for the step of an activity that was read before. A part that is
+ * chosen with this press takes the focus itself.
+ */
+export function goToBench(): void {
+  const list = document.getElementById(PART_LIST);
+  if (list && !list.contains(document.activeElement)) list.focus({ preventScroll: true });
 }
 
 /** Without the button that leads to the bench: it would appear on top of others. */

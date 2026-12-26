@@ -1,6 +1,13 @@
 import { createServer, type EngineLink } from "@lab/engine-client";
 import { loadEngines } from "@lab/engine-client/node";
-import { type Command, type Lab, type Part, type Scene, standardParts } from "@lab/model";
+import {
+  type Command,
+  type Lab,
+  type Part,
+  type Scene,
+  standardParts,
+  type Value,
+} from "@lab/model";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { pitchOf } from "../src/logic/pitch.ts";
 import { SeriesSource } from "../src/logic/series.ts";
@@ -282,6 +289,86 @@ describe("temperatures are in °C everywhere", () => {
     ]);
     expect(values("b", "quantity", "l.temperature", 2273.15)[2]).toBeCloseTo(5273.15, 6);
     expect(values("c", "target", "n.temperature")).toEqual(["n.temperature", 273.15, 373.15]);
+  });
+});
+
+describe("WB-51 what was measured before a change does not count after it", () => {
+  const withChecks = (...checks: object[]) =>
+    ({
+      command: "setLab",
+      activity: { steps: [{ text: { en: "Try" }, checks }] },
+    }) as Command;
+  const set = (part: string, name: string, value: Value): Command[] => [
+    { command: "setProp", scene: "scene1", part, name, value },
+  ];
+
+  test("in a circuit that answers at once", async () => {
+    const lab = labOf(
+      add("s", "battery", [0, 0], { voltage: 6, internalResistance: 0 }),
+      add("r", "resistor", [100, 0], { resistance: 6, maxPower: 1000 }),
+      join("s.plus", "r.a"),
+      join("r.b", "s.minus"),
+      withChecks(
+        { type: "property", property: "s.voltage", value: 12 },
+        { type: "value", quantity: "r.current", max: 1.5 },
+      ),
+    );
+    const { workbench, settle, run } = await start(lab);
+    const isDone = () => workbench.getProgress().done[0] === true;
+    await run(0.3);
+    workbench.run(set("s", "voltage", 12));
+    await settle();
+    await run(0.3);
+    expect(workbench.measure("r.current")?.value).toBeCloseTo(2, 3);
+    expect(isDone()).toBe(false);
+    // Also while the lab is paused
+    workbench.runner.pause();
+    workbench.run(set("s", "voltage", 6));
+    await settle();
+    workbench.run(set("s", "voltage", 12));
+    await settle();
+    expect(isDone()).toBe(false);
+    // Nobody has to press "Run" for something that is already right.
+    workbench.run(set("r", "resistance", 12));
+    await settle();
+    expect(isDone()).toBe(true);
+  });
+
+  test("in a circuit that answers after a delay", async () => {
+    const lab = labOf(
+      add("in", "logicInput", [0, 0], { high: true }),
+      add("not", "not", [100, 0]),
+      add("lamp", "logicIndicator", [200, 0]),
+      join("in.out", "not.in1"),
+      join("not.out", "lamp.in1"),
+      withChecks(
+        { type: "property", property: "in.high", value: false },
+        { type: "value", quantity: "lamp.lit", max: 0.1 },
+      ),
+    );
+    const { workbench, settle, run } = await start(lab);
+    const isDone = () => workbench.getProgress().done[0] === true;
+    await run(0.3);
+    for (const running of [true, false]) {
+      if (!running) workbench.runner.pause();
+      workbench.run(set("in", "high", false));
+      await settle();
+      expect(isDone()).toBe(false);
+      await run(0.3);
+      expect(workbench.measure("lamp.lit")?.value).toBe(1);
+      expect(isDone()).toBe(false);
+      workbench.run(set("in", "high", true));
+      await settle();
+      await run(0.3);
+    }
+    workbench.run([
+      { command: "disconnect", scene: "scene1", from: "not.out", to: "lamp.in1" },
+      { command: "connect", scene: "scene1", from: "in.out", to: "lamp.in1" },
+      ...set("in", "high", false),
+    ]);
+    await settle();
+    await run(0.3);
+    expect(isDone()).toBe(true);
   });
 });
 

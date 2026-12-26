@@ -65,6 +65,13 @@ export function setText(
   return Object.keys(next).length > 0 ? next : undefined;
 }
 
+/**
+ * Numbers stay on one line with their units. Short words such as "3 and" do so as well,
+ * which does no harm.
+ */
+export const withUnits = (text: string): string =>
+  text.replace(/(?<=\d) (?=[^\s\d]{1,3}(?![\p{L}\d]))/gu, "\u00a0");
+
 /** Limits around a value that was just measured, so that a teacher only has to show it once. */
 export function around(value: number, share: number): { min: number; max: number } {
   const room = Math.abs(value) * share || share;
@@ -81,6 +88,9 @@ export function newCheck(
     /** With the value that it has at first. */
     property?: { readonly name: string; readonly value: Value } | undefined;
     part?: string | undefined;
+    /** Parts with two connection points. */
+    links: readonly string[];
+    table?: string | undefined;
   },
 ): Check | undefined {
   const [from, to] = first.ends;
@@ -95,6 +105,12 @@ export function newCheck(
         : { type, property: first.property.name, value: first.property.value };
     case "parts":
       return first.part === undefined ? undefined : { type, part: first.part, count: 1 };
+    case "loop":
+      return first.links.length < 2 ? undefined : { type, parts: first.links.slice(0, 2) };
+    case "whole":
+      return { type };
+    case "rows":
+      return first.table === undefined ? undefined : { type, table: first.table, count: 1 };
     default:
       return undefined;
   }

@@ -52,12 +52,12 @@ The order is that of the list in the app.
 Checked by tests:
 
 1. **Every number is true.** Each value with a unit in a text, a hint or a title is a setting of the lab, a result of the engine at that moment, or a calculation. The tests say which, and compare it with all its digits.
-2. Every step with a check can be done, and is not done before the student has done something. A typical wrong attempt does not count. Where there is another right way, it counts as well, for example a lamp or an ammeter that is connected the other way round.
+2. Every step with a check can be done, and is not done before the student has done something. Typical wrong attempts do not count, and neither does what was measured before a change. Where there is another right way, it counts as well, for example a lamp or an ammeter that is connected the other way round.
 3. Nothing breaks and no problem is reported, unless that is the topic.
 4. Starter activities use only parts of the starter level, standard activities none of the advanced level.
 5. English and Vietnamese have the same numbers. Each text uses the decimal sign of its language.
 6. A step has at most 320 characters and a hint at most 220, in both languages. On the reference laptop, every step fits beside the bench without scrolling, even with wide letters such as those of DejaVu Sans. Starter activities have sentences of at most 20 words in English.
-7. Buttons and parts are called what they are called in the app, in both languages. No text on the bench lies on another part or text.
+7. Buttons and parts are called what they are called in the app, in both languages. No text on the bench lies on another part or text, and on the reference laptop all letters there are at least 7 pixels high, also with the lower panel open.
 8. Sections of a syllabus exist ([`data/syllabuses.json`](../../data/syllabuses.json)).
 
 Checked by review:
@@ -65,5 +65,6 @@ Checked by review:
 1. **Predict, try, explain.** The student decides what will happen before trying it. The explanation comes after the observation, never before.
 2. The last step says what was found, and asks something that goes further.
 3. What the model leaves out is said where it matters, such as boiling water.
-4. **Safety.** Circuits with mains voltage say that they must never be tried in reality.
-5. All texts are our own. No task is taken from a book, an exam or another program.
+4. **Safety.** Circuits with mains voltage say that they must never be tried in reality. The same holds for other things that students could try at home: charging ordinary batteries, or opening a camera flash.
+5. Formulas use the letter that schools use: V for voltage in English, U in Vietnamese.
+6. All texts are our own. No task is taken from a book, an exam or another program.

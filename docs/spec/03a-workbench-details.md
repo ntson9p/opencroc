@@ -39,8 +39,8 @@ Graphs and tables are not on the bench but in a panel below it, which opens when
 | Library | Shows the parts up to the level of the lab. "Show parts of all levels" and a search show all of them |
 | Names | Parts are numbered by the letter of their symbol, such as R1 and R2. A name counts within one scene |
 | Grid | 5 mm. Holding Alt switches all snapping off |
-| Connection points | If a free connection point of a moved part comes within 6 mm of a point of another part, the part jumps so that both meet. On release they are connected |
-| Dropping on a wire | A part is inserted if its centre is within 6 mm of the wire. A part with two connection points turns to the direction of the wire. Any other part is inserted only if exactly two of its points lie on the wire |
+| Connection points | If a free connection point of a moved part comes within 6 mm of a point of another part, the part jumps so that both meet. On release they are connected. If the part has two points and lies on a wire that begins there, it goes into that wire instead of only touching |
+| Dropping on a wire | A part is inserted if its centre is within 6 mm of the wire. A part with two connection points turns to the direction of the wire. Any other part is inserted only if exactly two of its points lie on the wire. Two wires from the same point look like one as long as they lie on top of each other, so the part goes into both |
 | Dropping on a part | If the centres are within 8 mm and the new part fits, the app asks whether to replace the old one. It fits if every connected point has a partner: the point of the same name, or, if both parts have two points, the one in the same place of the order. The new part keeps its own name, and what shows or controls it. A new part never asks about an equal one: somebody who puts a second one there has another reason |
 | Several parts | Shift + click adds or removes one. Shift + drag on the empty bench draws a frame. On touch screens, "Select several" does both |
 | Align | Left, centre, right, top, middle, bottom. Needs two or more parts |
@@ -115,7 +115,7 @@ What the user typed is never rounded. At every level, a reading with the grade "
 | Reset | Time returns to zero, and with it charges, temperatures, broken parts and graphs, exactly as before the first run. Edits stay, such as a switch that was closed meanwhile. Undo takes them back |
 | Operating parts | A click switches a switch, a logic input or a circuit breaker. Push buttons act while they are held down. Parts with an adjustable value, such as a potentiometer, or the light on a light-dependent resistor, show a slider while they are selected. Whoever only uses a part, for example moves a slider, sees no buttons for editing it |
 | Problems | Shown next to the part, in plain words, with a suggestion. At most three at once, the most important ones first, and how many more there are. They never cover each other. A short circuit stays visible for at least one second, because with alternating voltage it comes and goes. After a part has broken, the open circuit that follows is not explained as well |
-| Motors | Turn on the screen in the right direction. Slow turning is shown as it is; faster turning approaches 1.5 turns per second, because more would only flicker |
+| Motors | Turn on the screen in the right direction. Slow turning is shown as it is; faster turning is shown in proportion: the fastest motor of the scene since the last reset turns 1.5 times per second, because more would only flicker |
 
 ### Moving dots
 
@@ -159,7 +159,7 @@ Pictures of resistors show the colour rings of their value if it has at most two
 | Cursor | Shows the values of all lines at one moment. It moves with the pointer, the arrow keys, or Page Up and Page Down for larger steps. The keys A and B set the marks |
 | Gradient | Of the straight line through the recorded points just before and after the cursor, 1% of the visible width apart. Next to a jump, only the side of the cursor counts |
 | Area | Between one chosen line and zero, from mark A to mark B. Trapezium rule. Above zero counts as positive and below zero as negative, whether x grows or falls with time. None for temperatures, because 0 °C is nothing special |
-| Best fit | Least squares for y = mx + c or y = mx, over the visible points of one line. Shows m and c with units, and R², which compares the line with a level one through the mean |
+| Best fit | Least squares for y = mx + c or y = mx, over the visible points of one line. Shows m and c with units, and R², which compares the line with a level one through the mean. The axis across then begins at zero, so that people see where the line meets the other axis, unless the points would take less than half of it |
 | Theory curve | A formula in x, in SI units without prefixes, but temperatures in °C as on the axes |
 
 **Temperatures** are in °C in graphs, tables, formulas, gradients, fits and CSV files, because these are the numbers that people see. Files store kelvin.
@@ -201,14 +201,19 @@ An activity belongs to a lab. Each step has a text and may have a picture, a sce
 
 | Check | True if |
 |---|---|
-| `value` | A quantity lies between a lower and an upper limit. At least one limit is needed |
+| `value` | A quantity, or the time since the last reset, lies between a lower and an upper limit. At least one limit is needed |
 | `connected` | Wires join two connection points, directly or through others |
+| `loop` | These parts, with nothing but wires between them, form one closed loop, in any order and either way round. Two parts side by side are a loop as well. Only for parts with two connection points |
 | `property` | A property has a given value |
 | `parts` | At least so many parts of a type are in the scene |
+| `rows` | A table has at least so many rows that are not empty |
+| `whole` | Nothing is broken, and no fuse has blown |
+
+After a change, a check of a `value` waits for new measurements. While the lab is running, and always in scenes with logic, comparators or relays, that means a later time, because these parts answer with a delay.
 
 Checks are looked at ten times per second. What a student has done is not stored in the lab.
 
-The app brings its own activities along, see [03b](03b-activities.md). "Examples" in the top bar lists them by level, with their syllabus sections.
+The app brings its own activities along, see [03b](03b-activities.md). "Examples" in the menu lists them by level, with their syllabus sections.
 
 A lab opens with its first graph or table. One that is added later comes to the front.
 
@@ -246,7 +251,7 @@ Tab moves between the parts in the list of the bench. The part with the focus ha
 | Ctrl + Z, Y | Undo, redo. Work everywhere |
 | Escape | Give up the present action, or select nothing. In the properties: back to the part. In a field: the old value; long texts keep what was typed |
 
-The first Tab of the page leads to a button "Go to the bench", so nobody has to go through the library each time. **The focus is never lost**: if the button or field with the focus disappears, what stands in its place gets it, or else the nearest neighbour. After a dialog has closed, it returns to where it was.
+The first Tab of the page leads to a button "Go to the bench", so nobody has to go through the library each time. **The focus is never lost**: if the button or field with the focus disappears, what stands in its place gets it, or else the nearest neighbour. After a dialog has closed, it returns to where it was. Pressing on the bench moves it there, so that Delete and the arrows are meant for what was just chosen.
 
 ## Text description
 

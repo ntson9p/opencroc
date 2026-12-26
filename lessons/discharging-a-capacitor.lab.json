@@ -14,21 +14,21 @@
     "steps": [
       {
         "text": {
-          "en": "The capacitor of 1 mF is charged to 6 V. As soon as time runs, it discharges through the resistor of 1 kΩ. Sketch how you expect its voltage to change. Then press “Run”, and compare.",
-          "vi": "Tụ điện 1 mF đã được tích điện đến 6 V. Ngay khi thời gian bắt đầu chạy, tụ phóng điện qua điện trở 1 kΩ. Hãy phác hoạ hiệu điện thế của tụ sẽ thay đổi như thế nào. Sau đó bấm “Chạy” và so sánh."
+          "en": "The capacitor of 1 mF is charged to 6 V. As soon as time runs, it discharges through the resistor of 1 kΩ. Sketch how you expect its voltage to change. Then press “Run”, wait until almost nothing is left, and compare.",
+          "vi": "Tụ điện 1 mF đã được tích điện đến 6 V. Ngay khi thời gian bắt đầu chạy, tụ phóng điện qua điện trở 1 kΩ. Hãy phác hoạ hiệu điện thế của tụ sẽ thay đổi như thế nào. Sau đó bấm “Chạy”, đợi đến khi gần như không còn gì rồi so sánh."
         },
         "checks": [
           {
             "type": "value",
             "quantity": "capacitor1.voltage",
-            "max": 1
+            "max": 0.05
           }
         ]
       },
       {
         "text": {
-          "en": "Press “Pause”. Point at the curve of the voltage, and find the time at which 37% of the first value is left, that is 2.2 V. This is the time constant. Compare it with the product R·C.",
-          "vi": "Bấm “Tạm dừng”. Trỏ vào đường hiệu điện thế và tìm thời điểm còn lại 37% giá trị ban đầu, tức là 2,2 V. Đó là hằng số thời gian. Hãy so sánh với tích R·C."
+          "en": "Press “Pause”. The dashed line shows what theory says.\n\nPoint at the curve of the voltage, and find the time at which 37% of the first value is left, that is 2.2 V. This is the time constant. Compare it with the product R·C.",
+          "vi": "Bấm “Tạm dừng”. Đường nét đứt là đường lí thuyết.\n\nTrỏ vào đường hiệu điện thế và tìm thời điểm còn lại 37% giá trị ban đầu, tức là 2,2 V. Đó là hằng số thời gian. Hãy so sánh với tích R·C."
         },
         "hint": {
           "en": "After the time R·C, a share of 1/e ≈ 0.37 is left. Zooming in helps to read the time.",
@@ -37,12 +37,12 @@
       },
       {
         "text": {
-          "en": "The voltage falls quickly at first, then more slowly. Why does the current in the lower strip fall with it?\n\nThe area under the current is the charge that has flowed. Set mark A at the beginning and mark B at the end, choose the current, and compare the area with Q = C·U.",
+          "en": "The voltage falls quickly at first, then more slowly. Why does the current in the lower strip fall with it?\n\nThe area under the current is the charge that has flowed. Set mark A at the beginning and mark B at the end, choose the current, and compare the area with Q = C·V.",
           "vi": "Lúc đầu hiệu điện thế giảm nhanh, sau đó chậm dần. Vì sao dòng điện ở phần dưới giảm cùng với nó?\n\nDiện tích dưới đường dòng điện là điện lượng đã chạy qua. Đặt mốc A ở đầu và mốc B ở cuối, chọn đường của dòng điện, rồi so sánh diện tích với Q = C·U."
         },
         "hint": {
-          "en": "C·U = 0.001 F · 6 V = 6 mC. The graph shows the current through the resistor, which is positive here.",
-          "vi": "C·U = 0,001 F · 6 V = 6 mC. Đồ thị cho thấy dòng điện qua điện trở, ở đây có giá trị dương."
+          "en": "C·V = 0.001 F · 6 V = 6 mC. The graph gives the area in ampere-seconds: 1 A·s is the same as 1 C.",
+          "vi": "C·U = 0,001 F · 6 V = 6 mC. Đồ thị cho diện tích theo đơn vị ampe giây: 1 A·s bằng 1 C."
         }
       },
       {
@@ -66,8 +66,8 @@
       },
       {
         "text": {
-          "en": "The dashed line is the theory for the first circuit: 6*exp(-t/1). It no longer fits. Open “What the graph shows”, and change the formula so that it describes the new circuit.\n\nU = U₀ · e^(−t/(R·C))",
-          "vi": "Đường nét đứt là đường lí thuyết của mạch đầu tiên: 6*exp(-t/1). Nó không còn khớp nữa. Hãy mở “Nội dung đồ thị” và sửa công thức để mô tả mạch mới.\n\nU = U₀ · e^(−t/(R·C))"
+          "en": "Twice the resistance needs twice the time. The dashed line is still the theory for the first circuit: 6*exp(-t/1). Open “What the graph shows”, and change the formula so that it describes the new circuit.\n\nV = V₀ · e^(−t/(R·C))",
+          "vi": "Điện trở gấp đôi thì thời gian cũng gấp đôi. Đường nét đứt vẫn là đường lí thuyết của mạch đầu tiên: 6*exp(-t/1). Hãy mở “Nội dung đồ thị” và sửa công thức để mô tả mạch mới.\n\nU = U₀ · e^(−t/(R·C))"
         },
         "hint": {
           "en": "R·C = 2000 Ω · 0.001 F = 2 s",

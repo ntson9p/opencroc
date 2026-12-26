@@ -18,7 +18,7 @@
     "a": [-20, 0],
     "b": [20, 0]
   },
-  "labels": ["maxResistance"],
+  "labels": ["resistance"],
   "operate": "position",
   "props": {
     "maxResistance": {

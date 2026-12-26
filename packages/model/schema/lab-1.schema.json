@@ -111,8 +111,16 @@
                       "maxLength": 50
                     },
                     "quantity": {
-                      "type": "string",
-                      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}\\.[a-z][A-Za-z0-9]{0,63}$"
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "time"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}\\.[a-z][A-Za-z0-9]{0,63}$"
+                        }
+                      ]
                     },
                     "min": {
                       "type": "number"
@@ -150,6 +158,19 @@
                       "type": "string",
                       "maxLength": 100,
                       "pattern": "^[a-z][A-Za-z0-9]*(\\.[A-Za-z0-9]+)+$"
+                    },
+                    "parts": {
+                      "readOnly": true,
+                      "maxItems": 500,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                      }
+                    },
+                    "table": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
                     },
                     "count": {
                       "type": "integer",

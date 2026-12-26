@@ -15,7 +15,14 @@ import {
   splitEnd,
   standardParts,
 } from "../../packages/model/src/index.ts";
-import { type Box, boxOf, LABEL_SIZE, prepare } from "../../packages/render/src/index.ts";
+import {
+  type Box,
+  boundsOf,
+  boxOf,
+  fit as fitInto,
+  LABEL_SIZE,
+  prepare,
+} from "../../packages/render/src/index.ts";
 import { numbersIn, type Quantity, quantitiesIn, quotesIn } from "../lessons/numbers.ts";
 import { type Fact, SOLUTIONS } from "../lessons/solutions.ts";
 import { Student } from "../lessons/student.ts";
@@ -61,6 +68,21 @@ function textsOf({ title, activity, scenes }: Lab): [string, LocalText][] {
   ];
   return all.filter((one): one is [string, LocalText] => one[1] !== undefined);
 }
+
+/** A scene as the app draws it. Words are about as long as there: the longest texts count. */
+const drawingOf = (scene: Scene, language: string) =>
+  prepare(scene, standardParts, {
+    style: "iec",
+    words: {
+      title: ({ id, text }) => text?.[language] ?? id.replace(/[a-z]+/gi, "R"),
+      text: ({ text }) => text?.[language] ?? "",
+      setting: () => "1,000 kΩ",
+      reading: () => "-0,0000 mA",
+      quantity: () => "",
+      time: () => "00:00.00",
+      width: (text, size) => text.length * size * 0.6,
+    },
+  });
 
 /** Everything that the app writes on the screen, from English to Vietnamese. */
 const words = new Map<string, Set<string>>();
@@ -202,22 +224,22 @@ describe.each(names)("%s", (name) => {
   });
 
   test.each(lab.scenes.map((scene) => [scene.id, scene] as const))(
+    "in %s, all letters can be read on the reference laptop",
+    (_, scene) => {
+      // The bench without library, activity and properties, with and without the lower panel
+      const room = { width: 767, height: scene.displays.length > 0 ? 287 : 510 };
+      for (const language of ["en", "vi"]) {
+        const { scale } = fitInto(boundsOf(drawingOf(scene, language)), room);
+        expect(scale * LABEL_SIZE).toBeGreaterThanOrEqual(7);
+      }
+    },
+  );
+
+  test.each(lab.scenes.map((scene) => [scene.id, scene] as const))(
     "in %s, no text lies on another part or text",
     (_, scene) => {
       for (const language of ["en", "vi"]) {
-        const drawing = prepare(scene, standardParts, {
-          style: "iec",
-          // About as long as in the app. The longest texts count.
-          words: {
-            title: ({ id, text }) => text?.[language] ?? id.replace(/[a-z]+/gi, "R"),
-            text: ({ text }) => text?.[language] ?? "",
-            setting: () => "1,000 kΩ",
-            reading: () => "-0,0000 mA",
-            quantity: () => "",
-            time: () => "00:00.00",
-            width: (text, size) => text.length * size * 0.6,
-          },
-        });
+        const drawing = drawingOf(scene, language);
         const boxes: [string, Box][] = drawing.parts.flatMap((part) => [
           [part.id, boxOf(part)] as [string, Box],
           ...part.labels.map(({ at: [x, y], align, width }): [string, Box] => {

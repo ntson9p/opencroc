@@ -306,6 +306,19 @@ describe("a recording", () => {
     expect(recording.values("c")).toEqual([]);
   });
 
+  test("what was changed before the first run was never there", () => {
+    const recording = new Recording();
+    recording.choose(["a"]);
+    recording.add(new Float64Array([0, 6]), ["a"]);
+    recording.add(new Float64Array([0, 3]), ["a"]);
+    recording.add(new Float64Array([1e9, 2]), ["a"]);
+    expect(recording.times).toEqual([0, 1]);
+    expect(recording.values("a")).toEqual([3, 2]);
+    // Later, a jump is a jump.
+    recording.add(new Float64Array([1e9, 5]), ["a"]);
+    expect(recording.values("a")).toEqual([3, 2, 5]);
+  });
+
   test("keeps the shape of a long course, and the newest part completely", () => {
     const recording = new Recording();
     const names = ["charge", "spike"];

@@ -14,7 +14,7 @@ const SLOWEST = 1;
 const SETTLED = 0.5;
 /** Smaller currents are within the error of the calculation, in amperes. */
 const NO_CURRENT = 1e-9;
-/** Things that turn never turn faster than this on the screen, in radians per second. */
+/** The fastest thing of its kind turns like this on the screen, in radians per second. */
 const FASTEST_TURN = 3 * Math.PI;
 
 export const currentIn = ({ flow }: DrawnWire, values: Float64Array): number =>
@@ -47,6 +47,8 @@ export class Motion {
   #lately = 0;
   readonly #phases = new Map<string, number>();
   readonly #angles = new Map<string, number>();
+  /** By type of part, the fastest turning since the start, in radians per simulated second. */
+  readonly #fastest = new Map<string, number>();
 
   /** How far the dots of a wire have moved, as a part of the distance between them. */
   phase({ from, to }: DrawnWire): number {
@@ -64,6 +66,7 @@ export class Motion {
     this.highest = 0;
     this.#phases.clear();
     this.#angles.clear();
+    this.#fastest.clear();
   }
 
   /**
@@ -124,8 +127,12 @@ export class Motion {
         if (spin?.effect.kind !== "spin") continue;
         const { index, fixed } = spin.source;
         const speed = (index < 0 ? fixed : (values[index] ?? 0)) * spin.effect.scale;
-        // Slow turning is shown as it is. Faster turning would only flicker.
-        const turned = FASTEST_TURN * real * Math.tanh((speed * simulated) / (FASTEST_TURN * real));
+        const fastest = Math.max(this.#fastest.get(part.type) ?? 0, Math.abs(speed));
+        this.#fastest.set(part.type, fastest);
+        // Slow turning is shown as it is. Faster turning would only flicker, so it is slowed
+        // down in proportion. People can still compare speeds.
+        const slower = Math.min(1, (FASTEST_TURN * real) / (fastest * simulated));
+        const turned = speed === 0 ? 0 : speed * simulated * slower;
         this.#angles.set(part.id, (this.angle(part.id) + turned) % (2 * Math.PI));
         break;
       }

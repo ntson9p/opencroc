@@ -126,7 +126,7 @@ export const sceneSchema = z.looseObject({
 const checkSchema = z
   .looseObject({
     type: z.string().max(50),
-    quantity: endSchema.optional(),
+    quantity: sourceSchema.optional(),
     min: z.number().optional(),
     max: z.number().optional(),
     from: endSchema.optional(),
@@ -134,6 +134,10 @@ const checkSchema = z
     property: endSchema.optional(),
     value: valueSchema.optional(),
     part: typeSchema.optional(),
+    /** Names of parts in the scene. */
+    parts: z.array(idSchema).max(LIMITS.parts).readonly().optional(),
+    /** The name of a table. */
+    table: idSchema.optional(),
     count: z.int().min(1).max(LIMITS.parts).optional(),
   })
   .refine((check) => {
@@ -146,6 +150,10 @@ const checkSchema = z
         return check.property && check.value !== undefined;
       case "parts":
         return check.part && check.count;
+      case "loop":
+        return check.parts && check.parts.length >= 2;
+      case "rows":
+        return check.table && check.count;
       default:
         // From a newer app. It is kept, and never true here.
         return true;

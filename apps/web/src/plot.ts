@@ -13,6 +13,7 @@ import {
   type Span,
   thinned,
   ticks,
+  withZero,
 } from "./logic/graph.ts";
 
 import { type GraphData, type Series, SeriesSource } from "./logic/series.ts";
@@ -281,7 +282,7 @@ export class Plot {
     const extent = extentOf(x.values);
     if (!extent) return [0, x.name === "time" ? 1 : 0];
     if (x.name === "time") return [Math.min(0, extent[0]), Math.max(extent[1], 1e-9)];
-    return roomy(extent);
+    return roomy(this.#showing.display.fit ? withZero(extent) : extent);
   }
 
   /** The visible part of the axis across. */
@@ -338,6 +339,7 @@ export class Plot {
     const units = [...new Set(data.lines.map(({ unit }) => unit))];
     const each = (height - TOP - BOTTOM - GAP * (units.length - 1)) / Math.max(units.length, 1);
     const span = this.#visible(data, range);
+    const fit = this.#fit(data);
     return units.map((unit, place) => {
       const lines = data.lines.flatMap((series, index) =>
         series.unit === unit ? [{ series, index }] : [],
@@ -348,6 +350,10 @@ export class Plot {
         const inside = series.values.filter((_, i) => within(xs[i], range));
         return [extentOf(inside)];
       });
+      // The best fit is a line of its own, which may go farther than the points.
+      if (fit && lines.some(({ index }) => index === 0)) {
+        extents.push(extentOf([range.from, range.to].map((x) => fit.m * x + fit.c)));
+      }
       const known = extents.filter((extent) => extent !== undefined);
       const [low, high] =
         known.length === 0

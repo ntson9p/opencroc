@@ -146,6 +146,10 @@ export class Workbench {
   #savedAssets: LabFile["assets"] = this.#assets;
   #state: WorkbenchState;
   #shown: Shown = { time: 0, notices: [], version: 0 };
+  /** What was measured before the last change, until the engine has answered to it. */
+  #outdated: Float64Array | undefined;
+  /** When the last change was made, in simulated seconds. */
+  #changedAt = 0;
   #progress: Progress = { step: 0, done: [] };
   #explanations:
     | {
@@ -502,6 +506,10 @@ export class Workbench {
     this.runs.notify();
     const { runner, readings } = this;
     const { state } = runner;
+    if (this.#outdated && state.averages !== this.#outdated) {
+      this.#outdated = undefined;
+      this.#changedAt = state.time / 1e9;
+    }
     const now = performance.now();
     const before = readings.time;
     if (!readings.take(state, now)) return;
@@ -587,14 +595,28 @@ export class Workbench {
     if (scene) this.#state = this.#describe({ ...this.#state, scene });
   }
 
+  /** Whether the readings tell what the last change has done. */
+  get #isMeasured(): boolean {
+    if (this.#outdated) return false;
+    if (this.readings.time > this.#changedAt) return true;
+    // Gates and relays answer a moment later, so time has to go on.
+    const isSlow = this.#state.scene.parts.some(({ type }) => {
+      const { group = "", props = {} } = this.parts.find(type) ?? {};
+      return group === "logic" || group === "blocks" || Object.hasOwn(props, "delay");
+    });
+    return !isSlow && !this.runner.state.running;
+  }
+
   #checkActivity(): void {
     const { lab, scene } = this.#state;
     const { step, done } = this.#progress;
     const checks = lab.activity?.steps[step]?.checks ?? [];
     if (checks.length === 0 || done[step]) return;
     if ((sceneOfStep(lab, step) ?? scene).id !== scene.id) return;
+    if (!this.#isMeasured && checks.some(({ type }) => type === "value")) return;
     // Errors of instruments must not decide whether somebody has succeeded.
-    const measure = (quantity: string) => this.readings.exact(quantity);
+    const measure = (quantity: string) =>
+      quantity === "time" ? this.readings.time : this.readings.exact(quantity);
     if (!checks.every((check) => checkHolds(check, scene, this.parts, measure))) return;
     const next = [...done];
     for (let index = 0; index <= step; index += 1) next[index] ??= false;
@@ -728,6 +750,7 @@ export class Workbench {
         return;
       }
       this.#engineScene = text;
+      this.#outdated = this.runner.state.averages;
       await send(input, this.#selection());
       this.#explainSoon();
     } catch (error) {

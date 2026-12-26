@@ -46,8 +46,10 @@ export class Recording {
   add(rows: Float64Array, names: readonly string[]): void {
     const width = names.length + 1;
     if (this.#names.length === 0 || rows.length < width) return;
-    // Another run has begun.
-    if ((rows[0] ?? 0) / 1e9 < (this.#times.at(-1) ?? 0)) this.clear();
+    const [begin = 0] = rows;
+    const last = this.#times.at(-1) ?? 0;
+    // Another run has begun, or something was changed before the first one.
+    if (begin / 1e9 < last || (begin === 0 && last === 0)) this.clear();
     // The list may have changed while the answer was on its way.
     const places = this.#names.map((name) => names.indexOf(name) + 1);
     const columns = this.#names.map((name) => this.#columns.get(name) ?? []);

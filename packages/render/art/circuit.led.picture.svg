@@ -10,4 +10,5 @@
     <path d="M-3 -4.5H2A4.5 4.5 0 0 1 2 4.5H-3Z" fill="var(--white, #f4f4ec)" opacity="0.6"/>
   </g>
   <path d="M-4.5 -2.2H1M-4.5 2.2H-1" fill="none" stroke="var(--metal, #b4bfc4)" stroke-width="1"/>
+  <text x="-13" y="-4" font-size="5" fill="var(--ink, #1f2a2e)" font-family="sans-serif" text-anchor="middle" dy="0.35em">+</text>
 </svg>

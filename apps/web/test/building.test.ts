@@ -117,6 +117,43 @@ describe("WB-06 dropping a part on a wire", () => {
     expect(netlist(sceneOf(across.lab))).toEqual(["l.b m.a"]);
   });
 
+  test("goes into all wires that lie on top of each other there and begin at the same point", () => {
+    // From + of the battery, both wires go to the left and up. People see one wire.
+    const lab = labOf(
+      add("b", "battery", [0, 70]),
+      add("s", "switch", [-50, 0]),
+      add("t", "switch", [-50, -80]),
+      join("b.plus", "s.a"),
+      join("t.a", "b.plus"),
+    );
+    for (const { points } of drawingOf(sceneOf(lab)).wires) {
+      expect(points).toContainEqual([-75, 70]);
+    }
+    const both = drop(lab, "switch", [-75, 40]);
+    expect(netlist(sceneOf(both.lab))).toEqual(["b.plus new.b", "new.a s.a t.a"]);
+    const level = drop(lab, "switch", [-45, 72]);
+    expect(netlist(sceneOf(level.lab))).toEqual(["b.plus new.b", "new.a s.a t.a"]);
+    // Farther on, there is only one.
+    const alone = drop(lab, "switch", [-75, -40]);
+    expect(netlist(sceneOf(alone.lab))).toEqual(["b.plus new.b s.a", "new.a t.a"]);
+  });
+
+  test("also if one of its ends jumps to the point where the wire begins", () => {
+    const lab = labOf(add("c", "cell", [0, 0]), add("l", "lamp", [150, 0]), join("c.minus", "l.a"));
+    // It lies on the wire, so it must not only touch the cell.
+    for (const at of [
+      [40, 0],
+      [43, 3],
+    ] as const) {
+      const { lab: next, id } = drop(lab, "cell", at);
+      expect(partOf(next, id).at).toEqual([40, 0]);
+      expect(netlist(sceneOf(next))).toEqual(["c.minus new.plus", "l.a new.minus"]);
+    }
+    // Beside the wire, it only joins.
+    const beside = drop(lab, "cell", [20, 20], { rotation: 90 });
+    expect(netlist(sceneOf(beside.lab))).toEqual(["c.minus l.a new.plus"]);
+  });
+
   test("is one edit that changes nothing else", () => {
     const { lab } = drop(loop, "resistor", [55, 5]);
     expect(partOf(lab, "l")).toBe(partOf(loop, "l"));

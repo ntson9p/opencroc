@@ -146,8 +146,8 @@
       },
       {
         "text": {
-          "en": "Four full adders in a row add numbers with four digits. In scene 3 they are in one chip. The number in brackets is the value of each place.\n\nSet A to 6 and B to 7. Which lamps must shine for 13?",
-          "vi": "Bốn mạch cộng toàn phần nối nhau cộng được số có bốn chữ số. Trong cảnh 3, chúng nằm trong một con chip. Số trong ngoặc là giá trị của mỗi hàng.\n\nĐặt A là 6 và B là 7. Những đèn nào phải sáng để được 13?"
+          "en": "A binary digit is called a bit. Four full adders in a row add numbers with four bits. In scene 3 they are in one chip. The number in brackets is the value of each place.\n\nSet A to 6 and B to 7. Which lamps must shine for 13?",
+          "vi": "Một chữ số nhị phân gọi là một bit. Bốn mạch cộng toàn phần nối nhau cộng được số có bốn bit. Trong cảnh 3, chúng nằm trong một con chip. Số trong ngoặc là giá trị của mỗi hàng.\n\nĐặt A là 6 và B là 7. Những đèn nào phải sáng để được 13?"
         },
         "hint": {
           "en": "6 = 4 + 2 and 7 = 4 + 2 + 1.",
@@ -220,8 +220,8 @@
       },
       {
         "text": {
-          "en": "The four lamps show 1, and the carry stands for the missing 16. Four digits reach only to 15. If a program ignores the carry, its result is wrong: an overflow.\n\nWhich is the largest number with 8 digits? How many full adders does a computer need for numbers with 64 digits?",
-          "vi": "Bốn đèn cho thấy số 1: số nhớ, có giá trị 16, bị thiếu. Với bốn chữ số, ta chỉ viết được đến 15. Nếu một chương trình bỏ qua số nhớ thì kết quả sai: hiện tượng tràn số.\n\nSố lớn nhất có 8 chữ số nhị phân là bao nhiêu? Máy tính cần bao nhiêu mạch cộng toàn phần cho số có 64 chữ số nhị phân?"
+          "en": "The four lamps show 1, and the carry stands for the missing 16. Four bits reach only to 15. If a program ignores the carry, its result is wrong: an overflow.\n\nWhich is the largest number with 8 bits? How many full adders does a computer need for numbers with 64 bits?",
+          "vi": "Bốn đèn cho thấy số 1: số nhớ, có giá trị 16, bị thiếu. Với bốn bit, ta chỉ viết được đến 15. Nếu một chương trình bỏ qua số nhớ thì kết quả sai: hiện tượng tràn số.\n\nSố lớn nhất có 8 bit là bao nhiêu? Máy tính cần bao nhiêu mạch cộng toàn phần cho số có 64 bit?"
         },
         "scene": "scene3"
       }

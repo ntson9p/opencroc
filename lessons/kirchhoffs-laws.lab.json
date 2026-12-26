@@ -32,8 +32,8 @@
       },
       {
         "text": {
-          "en": "22.5 mA. Now battery 2 will help. Junction: I1 + I2 = I3. Left loop: 9 V = 100 Ω·I1 + 300 Ω·I3. Right loop: 4 V = 200 Ω·I2 + 300 Ω·I3.\n\nSolve the three equations on paper. Then close switch 2 and compare.",
-          "vi": "22,5 mA. Bây giờ thêm bộ pin 2. Tại nút: I1 + I2 = I3. Vòng bên trái: 9 V = 100 Ω·I1 + 300 Ω·I3. Vòng bên phải: 4 V = 200 Ω·I2 + 300 Ω·I3.\n\nHãy giải ba phương trình trên giấy. Sau đó đóng công tắc 2 và so sánh."
+          "en": "22.5 mA. What will battery 2 change? Junction: I1 + I2 = I3. Left loop: 9 V = 100 Ω·I1 + 300 Ω·I3. Right loop: 4 V = 200 Ω·I2 + 300 Ω·I3.\n\nSolve the three equations on paper. Then close switch 2 and compare.",
+          "vi": "22,5 mA. Bộ pin 2 sẽ làm thay đổi điều gì? Tại nút: I1 + I2 = I3. Vòng bên trái: 9 V = 100 Ω·I1 + 300 Ω·I3. Vòng bên phải: 4 V = 200 Ω·I2 + 300 Ω·I3.\n\nHãy giải ba phương trình trên giấy. Sau đó đóng công tắc 2 và so sánh."
         },
         "hint": {
           "en": "Take I1 and I2 from the loop equations, and put them into the junction equation. Only I3 is left.",
@@ -56,18 +56,18 @@
       },
       {
         "text": {
-          "en": "I1 = 30 mA, I2 = −10 mA and I3 = 20 mA. The minus sign means that this current flows the other way: battery 1 is charging battery 2!\n\nCalculate the power of both batteries and of the three resistors. Where do the 270 mW of battery 1 go?",
-          "vi": "I1 = 30 mA, I2 = −10 mA và I3 = 20 mA. Dấu trừ nghĩa là dòng điện này chạy theo chiều ngược lại: bộ pin 1 đang nạp điện cho bộ pin 2!\n\nHãy tính công suất của hai bộ pin và của ba điện trở. 270 mW của bộ pin 1 đi đâu?"
+          "en": "I1 = 30 mA, I2 = −10 mA and I3 = 20 mA. The minus sign means that this current flows the other way: battery 1 is charging battery 2! (Never charge ordinary batteries: they can leak or burst.)\n\nCalculate the power of both batteries and of the three resistors. Where do the 270 mW of battery 1 go?",
+          "vi": "I1 = 30 mA, I2 = −10 mA và I3 = 20 mA. Dấu trừ nghĩa là dòng điện này chạy theo chiều ngược lại: bộ pin 1 đang nạp điện cho bộ pin 2! (Đừng bao giờ nạp điện cho pin thường: pin có thể chảy hoặc nổ.)\n\nHãy tính công suất của hai bộ pin và của ba điện trở. 270 mW của bộ pin 1 đi đâu?"
         },
         "hint": {
-          "en": "P = U·I for a battery, and P = I²·R for a resistor.",
+          "en": "P = V·I for a battery, and P = I²·R for a resistor.",
           "vi": "P = U·I đối với bộ pin, và P = I²·R đối với điện trở."
         }
       },
       {
         "text": {
-          "en": "40 mW charge battery 2, and the resistors take 90 mW, 20 mW and 120 mW. Nothing is missing.\n\nWith which voltage of battery 2 does A2 show exactly zero, although both switches are closed? Calculate it, then set it.",
-          "vi": "40 mW nạp cho bộ pin 2, còn các điện trở nhận 90 mW, 20 mW và 120 mW. Không thiếu gì cả.\n\nVới hiệu điện thế nào của bộ pin 2 thì A2 chỉ đúng bằng không, dù cả hai công tắc đều đóng? Hãy tính rồi đặt giá trị đó."
+          "en": "40 mW charge battery 2, and the resistors take 90 mW, 20 mW and 120 mW. Nothing is missing.\n\nWith which voltage of battery 2 does practically no current flow through A2, although both switches are closed? Calculate it, then set it.",
+          "vi": "40 mW nạp cho bộ pin 2, còn các điện trở nhận 90 mW, 20 mW và 120 mW. Không thiếu gì cả.\n\nVới hiệu điện thế nào của bộ pin 2 thì hầu như không có dòng điện qua A2, dù cả hai công tắc đều đóng? Hãy tính rồi đặt giá trị đó."
         },
         "hint": {
           "en": "Without a current in R2, battery 2 must have the same voltage as R3.",
@@ -100,8 +100,8 @@
       },
       {
         "text": {
-          "en": "At 6.75 V, battery 2 neither gives nor takes anything. Above that, it helps.\n\nWhich quantity stays the same at a junction, and which one if you go once around a loop? Kirchhoff's two laws express exactly that.",
-          "vi": "Ở 6,75 V, bộ pin 2 không cho cũng không nhận gì. Trên mức đó, nó mới giúp thêm.\n\nĐại lượng nào được bảo toàn tại một nút, và đại lượng nào khi đi hết một vòng kín? Hai định luật Kirchhoff nói lên chính điều đó."
+          "en": "At 6.75 V, battery 2 neither gives nor takes anything. (A2 still shows 61 nA, because closed switches have a tiny resistance, as real ones do.) Above that, it helps.\n\nWhich quantity stays the same at a junction, and which one if you go once around a loop? Kirchhoff's two laws express exactly that.",
+          "vi": "Ở 6,75 V, bộ pin 2 không cho cũng không nhận gì. (A2 vẫn chỉ 61 nA vì công tắc đóng có điện trở rất nhỏ, như công tắc thật.) Trên mức đó, nó mới giúp thêm.\n\nĐại lượng nào được bảo toàn tại một nút, và đại lượng nào khi đi hết một vòng kín? Hai định luật Kirchhoff nói lên chính điều đó."
         }
       }
     ]
@@ -158,7 +158,9 @@
             "en": "A1",
             "vi": "A1"
           },
-          "props": {}
+          "props": {
+            "internalResistance": 0
+          }
         },
         {
           "id": "battery2",
@@ -206,7 +208,9 @@
             "en": "A2",
             "vi": "A2"
           },
-          "props": {}
+          "props": {
+            "internalResistance": 0
+          }
         },
         {
           "id": "ammeter3",
@@ -217,7 +221,9 @@
             "en": "A3",
             "vi": "A3"
           },
-          "props": {}
+          "props": {
+            "internalResistance": 0
+          }
         },
         {
           "id": "resistor3",

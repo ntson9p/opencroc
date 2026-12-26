@@ -14,8 +14,8 @@
     "steps": [
       {
         "text": {
-          "en": "A battery, a resistor, an ammeter and an LED form one closed loop. Press “Run”. The LED stays dark. What could be the reason?\n\nLook for parts that have a + and a −, or an arrow.",
-          "vi": "Bộ pin, điện trở, ampe kế và đèn LED tạo thành một vòng kín. Bấm “Chạy”. Đèn LED vẫn tối. Nguyên nhân có thể là gì?\n\nHãy tìm những linh kiện có cực + và cực −, hoặc có mũi tên."
+          "en": "A battery, a resistor, an ammeter and an LED form one closed loop. Press “Run”. The LED stays dark. What could be the reason?\n\nLook for the + on the parts.",
+          "vi": "Bộ pin, điện trở, ampe kế và đèn LED tạo thành một vòng kín. Bấm “Chạy”. Đèn LED vẫn tối. Nguyên nhân có thể là gì?\n\nHãy tìm dấu + trên các linh kiện."
         }
       },
       {
@@ -67,7 +67,10 @@
             "type": "value",
             "quantity": "battery1.power",
             "min": 0.02,
-            "max": 0.14
+            "max": 0.135
+          },
+          {
+            "type": "whole"
           }
         ]
       },

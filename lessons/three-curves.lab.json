@@ -45,8 +45,8 @@
       },
       {
         "text": {
-          "en": "Read the current at 2 V and at 6 V, and calculate the resistance R = U/I each time.\n\nYou should get about 18 Ω and 30 Ω. What happens inside the lamp that makes the curve flatter and flatter?",
-          "vi": "Hãy đọc cường độ dòng điện ở 2 V và ở 6 V, rồi mỗi lần tính điện trở R = U/I.\n\nEm sẽ được khoảng 18 Ω và 30 Ω. Điều gì xảy ra bên trong bóng đèn khiến đường cong càng lúc càng thoải?"
+          "en": "Read the current at 2 V and at 6 V, and calculate the resistance R = V/I each time. Is it the same?\n\nWhat happens inside the lamp that makes the curve flatter and flatter?",
+          "vi": "Hãy đọc cường độ dòng điện ở 2 V và ở 6 V, rồi mỗi lần tính điện trở R = U/I. Kết quả có như nhau không?\n\nĐiều gì xảy ra bên trong bóng đèn khiến đường cong càng lúc càng thoải?"
         },
         "hint": {
           "en": "Think of what the filament looks like at 2 V and at 6 V.",
@@ -56,8 +56,8 @@
       },
       {
         "text": {
-          "en": "Scene 3: a diode. The resistor beside it only limits the current. The voltmeter measures the diode alone.\n\nPress “Run”. In which direction does a current flow, and from which voltage on?",
-          "vi": "Cảnh 3: một đi-ốt. Điện trở bên cạnh chỉ để hạn chế dòng điện. Vôn kế chỉ đo riêng đi-ốt.\n\nBấm “Chạy”. Dòng điện chạy theo chiều nào, và từ hiệu điện thế bao nhiêu trở lên?"
+          "en": "It is about 18 Ω at 2 V and 30 Ω at 6 V: the hotter the filament, the larger its resistance.\n\nScene 3: a diode. The resistor beside it only limits the current. The voltmeter measures the diode alone. Press “Run”. In which direction does a current flow, and from which voltage on?",
+          "vi": "Điện trở khoảng 18 Ω ở 2 V và 30 Ω ở 6 V: dây tóc càng nóng thì điện trở càng lớn.\n\nCảnh 3: một đi-ốt. Điện trở bên cạnh chỉ để hạn chế dòng điện. Vôn kế chỉ đo riêng đi-ốt. Bấm “Chạy”. Dòng điện chạy theo chiều nào, và từ hiệu điện thế bao nhiêu trở lên?"
         },
         "scene": "scene3",
         "checks": [
@@ -70,8 +70,8 @@
       },
       {
         "text": {
-          "en": "In the other direction, no current flows, and in this one only from about 0.7 V on.\n\nDrag a red LED from the list onto the diode and press “Run” again. What is the same, and what is different?",
-          "vi": "Theo chiều ngược lại không có dòng điện, còn theo chiều này thì chỉ từ khoảng 0,7 V trở lên.\n\nHãy kéo một đèn LED đỏ từ danh sách thả lên đi-ốt rồi lại bấm “Chạy”. Điều gì giống, điều gì khác?"
+          "en": "In the other direction, no current flows, and in this one only from about 0.7 V on.\n\nDrag a red LED from the list onto the diode, and let the lab run for another 20 s. What is the same, and what is different?",
+          "vi": "Theo chiều ngược lại không có dòng điện, còn theo chiều này thì chỉ từ khoảng 0,7 V trở lên.\n\nHãy kéo một đèn LED đỏ từ danh sách thả lên đi-ốt rồi để chạy thêm 20 s. Điều gì giống, điều gì khác?"
         },
         "scene": "scene3",
         "checks": [
@@ -173,7 +173,7 @@
           "type": "circuit.lamp",
           "at": [45, -15],
           "props": {
-            "heatingTime": 0.02
+            "heatingTime": 0.001
           }
         },
         {

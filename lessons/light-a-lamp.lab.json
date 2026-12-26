@@ -23,19 +23,8 @@
         },
         "checks": [
           {
-            "type": "connected",
-            "from": "battery1.plus",
-            "to": "switch1.a"
-          },
-          {
-            "type": "connected",
-            "from": "switch1.b",
-            "to": "lamp1.a"
-          },
-          {
-            "type": "connected",
-            "from": "lamp1.b",
-            "to": "battery1.minus"
+            "type": "loop",
+            "parts": ["battery1", "switch1", "lamp1"]
           }
         ]
       },
@@ -81,8 +70,8 @@
       },
       {
         "text": {
-          "en": "Drag a second lamp from the list onto a wire. It becomes part of the loop. Close the switch. Are the two lamps as bright as the single lamp was?",
-          "vi": "Kéo bóng đèn thứ hai từ danh sách thả vào một đoạn dây. Nó trở thành một phần của vòng. Đóng công tắc. Hai bóng đèn có sáng bằng lúc chỉ có một bóng không?"
+          "en": "They stop everywhere at once. Without a closed loop, no current flows anywhere.\n\nDrag a second lamp from the list onto a wire. It becomes part of the loop. Close the switch. Are the two lamps as bright as the single lamp was?",
+          "vi": "Các chấm dừng lại cùng lúc ở mọi nơi. Khi mạch hở, không nơi nào có dòng điện.\n\nKéo bóng đèn thứ hai từ danh sách thả vào một đoạn dây. Nó trở thành một phần của vòng. Đóng công tắc. Hai bóng đèn có sáng bằng lúc chỉ có một bóng không?"
         },
         "hint": {
           "en": "You can also click the lamp in the list, and then the wire. Lamps one behind the other in the same loop are connected in series.",

@@ -9,6 +9,7 @@ import {
   roomy,
   thinned,
   ticks,
+  withZero,
 } from "../src/logic/graph.ts";
 
 const range = (count: number, of: (index: number) => number) =>
@@ -117,6 +118,18 @@ describe("WB-32 cursor, gradient and area", () => {
 });
 
 describe("WB-33 best fit", () => {
+  test("the axis begins at zero, unless the points would take less than half of it", () => {
+    expect(withZero([2, 10])).toEqual([0, 10]);
+    expect(withZero([5, 10])).toEqual([0, 10]);
+    expect(withZero([5.1, 10])).toEqual([5.1, 10]);
+    expect(withZero([-3, -1])).toEqual([-3, 0]);
+    expect(withZero([-3, -2])).toEqual([-3, -2]);
+    expect(withZero([-1, 4])).toEqual([-1, 4]);
+    expect(withZero([0, 4])).toEqual([0, 4]);
+    // A single point has no width.
+    expect(withZero([4, 4])).toEqual([4, 4]);
+  });
+
   // Worked by hand: means 2.5 and 5, sums of products 9.8 and squares 5.
   const xs = [1, 2, 3, 4];
   const ys = [2.1, 3.9, 6.2, 7.8];

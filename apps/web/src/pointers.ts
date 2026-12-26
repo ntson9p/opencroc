@@ -16,7 +16,7 @@ import {
   zoom,
 } from "@lab/render";
 import { type Bench, type Hover, partButtonId } from "./bench.ts";
-import { leaveField } from "./focus.ts";
+import { goToBench, leaveField } from "./focus.ts";
 import { type Plan, planDrop, snap } from "./logic/building.ts";
 
 import {
@@ -168,6 +168,7 @@ export class Pointers {
     const { workbench } = bench;
     // Leaving a field stores what was typed, before another part is selected.
     leaveField();
+    goToBench();
     bench.edit();
     bench.setHover(undefined);
     const point = this.#pointOf(event);

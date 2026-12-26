@@ -63,8 +63,8 @@
       },
       {
         "text": {
-          "en": "Nobody changes wires in a moving toy car. In scene 2, two two-way switches do it. Press “Run” and follow the current through the wires.\n\nThen make the motor turn the other way.",
-          "vi": "Không ai đổi dây khi xe đồ chơi đang chạy. Trong cảnh 2, hai công tắc hai ngả làm việc đó. Bấm “Chạy” và lần theo dòng điện trong các dây.\n\nSau đó hãy làm cho động cơ quay ngược lại."
+          "en": "With half the voltage, the motor turns half as fast, but in the same direction.\n\nNobody changes wires in a moving toy car. In scene 2, two two-way switches do it. Press “Run” and follow the current through the wires.\n\nThen make the motor turn the other way.",
+          "vi": "Với một nửa hiệu điện thế, động cơ quay chậm đi một nửa nhưng vẫn theo chiều cũ.\n\nKhông ai đổi dây khi xe đồ chơi đang chạy. Trong cảnh 2, hai công tắc hai ngả làm việc đó. Bấm “Chạy” và lần theo dòng điện trong các dây.\n\nSau đó hãy làm cho động cơ quay ngược lại."
         },
         "hint": {
           "en": "Click both switches, one after the other.",

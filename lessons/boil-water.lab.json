@@ -27,8 +27,8 @@
       },
       {
         "text": {
-          "en": "Each kilogram of water needs 4200 J for each degree. Calculate the energy that is needed to reach 100 °C, and the time at 2000 W.\n\nPress “Reset”, choose “Speed” 10×, and pause at 100 °C. Were you right?",
-          "vi": "Mỗi kilôgam nước cần 4200 J để nóng thêm một độ. Hãy tính năng lượng cần để đạt 100 °C, và thời gian khi công suất là 2000 W.\n\nBấm “Đặt lại”, chọn “Tốc độ” 10× và tạm dừng ở 100 °C. Em tính có đúng không?"
+          "en": "Each kilogram of water needs 4200 J for each degree. Calculate the energy that is needed to reach 100 °C, and the time at 2000 W.\n\nPress “Reset”, choose “Speed” 10×, press “Run”, and pause at 100 °C. Were you right?",
+          "vi": "Mỗi kilôgam nước cần 4200 J để nóng thêm một độ. Hãy tính năng lượng cần để đạt 100 °C, và thời gian khi công suất là 2000 W.\n\nBấm “Đặt lại”, chọn “Tốc độ” 10×, bấm “Chạy” và tạm dừng ở 100 °C. Em tính có đúng không?"
         },
         "hint": {
           "en": "E = m·c·ΔT with ΔT = 80 °C, and t = E/P.",
@@ -69,6 +69,12 @@
             "quantity": "kettle.temperature",
             "min": 372.15,
             "max": 374.65
+          },
+          {
+            "type": "value",
+            "quantity": "joulemeter1.energy",
+            "min": 160000,
+            "max": 176000
           }
         ]
       },

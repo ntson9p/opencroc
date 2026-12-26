@@ -8,6 +8,7 @@ import {
   removeStep,
   sceneOfStep,
   setText,
+  withUnits,
 } from "../src/logic/activities.ts";
 import { run } from "./helpers.ts";
 
@@ -63,19 +64,35 @@ test("WB-51 every kind of check begins complete, so the lab takes it", () => {
     ends: ["lamp1.a", "lamp1.b"],
     property: { name: "battery1.voltage", value: 6 },
     part: "circuit.lamp",
+    links: ["battery1", "lamp1", "lamp2"],
+    table: "table1",
   };
-  const checks = ["value", "connected", "property", "parts"].map((type) => newCheck(type, first));
+  const types = ["value", "connected", "loop", "property", "parts", "rows", "whole"];
+  const checks = types.map((type) => newCheck(type, first));
   expect(checks).toEqual([
     { type: "value", quantity: "lamp1.current", min: 0 },
     { type: "connected", from: "lamp1.a", to: "lamp1.b" },
+    { type: "loop", parts: ["battery1", "lamp1"] },
     { type: "property", property: "battery1.voltage", value: 6 },
     { type: "parts", part: "circuit.lamp", count: 1 },
+    { type: "rows", table: "table1", count: 1 },
+    { type: "whole" },
   ]);
   const steps = [{ text: { en: "" }, checks: checks.flatMap((check) => check ?? []) }];
   expect(run(lab, { command: "setLab", activity: { steps } }).activity?.steps).toEqual(steps);
   // Where there is nothing to check, no check is offered.
-  expect(newCheck("value", { ends: [] })).toBeUndefined();
-  expect(newCheck("connected", { ends: ["lamp1.a"] })).toBeUndefined();
+  expect(newCheck("value", { ends: [], links: [] })).toBeUndefined();
+  expect(newCheck("connected", { ends: ["lamp1.a"], links: [] })).toBeUndefined();
+  expect(newCheck("loop", { ends: [], links: ["lamp1"] })).toBeUndefined();
+  expect(newCheck("rows", { ends: [], links: [] })).toBeUndefined();
+});
+
+test("numbers stay on one line with their units", () => {
+  const shown = (text: string) => withUnits(text).replaceAll("\u00a0", "~");
+  expect(shown("It takes 4.2 W, 15 kΩ or −3 °C (2 V). So 100 times, 50 Hz.")).toBe(
+    "It takes 4.2~W, 15~kΩ or −3~°C (2~V). So 100 times, 50~Hz.",
+  );
+  expect(shown("4200 J/kg, 1 V·s")).toBe("4200~J/kg, 1~V·s");
 });
 
 test("a text in one language keeps the others", () => {

@@ -33,7 +33,7 @@
       },
       {
         "text": {
-          "en": "8 V are two thirds of 12 V. The same current flows through both resistors, so the larger one needs the larger share: U2/U = R2/(R1 + R2).\n\nNow the voltmeter should show 9 V. Calculate which resistors you need, then try.",
+          "en": "8 V are two thirds of 12 V. The same current flows through both resistors, so the larger one needs the larger share: V2/V = R2/(R1 + R2).\n\nNow the voltmeter should show 9 V. Calculate which resistors you need, then try.",
           "vi": "8 V là hai phần ba của 12 V. Cùng một dòng điện chạy qua cả hai điện trở nên điện trở lớn hơn nhận phần lớn hơn: U2/U = R2/(R1 + R2).\n\nBây giờ vôn kế phải chỉ 9 V. Hãy tính xem cần những điện trở nào rồi thử."
         },
         "hint": {

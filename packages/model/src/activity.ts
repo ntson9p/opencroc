@@ -40,7 +40,46 @@ export function checkHolds(
       const found = scene.parts.filter(({ type }) => (parts.find(type)?.type ?? type) === wanted);
       return found.length >= count;
     }
+    case "loop":
+      return isLoop(check.parts ?? [], scene, parts);
+    case "whole":
+      return scene.parts.every(({ id, type }) => {
+        const canBreak = parts.find(type)?.quantities.broken !== undefined;
+        return !canBreak || !((measure(`${id}.broken`) ?? 0) > 0);
+      });
+    case "rows": {
+      const { table, count = 1 } = check;
+      const { rows = [] } = scene.displays.find(({ id }) => id === table) ?? {};
+      return rows.filter((row) => row.some((cell) => cell !== null)).length >= count;
+    }
     default:
       return false;
   }
+}
+
+/** Whether these parts, and only wires between them, form one closed loop. */
+function isLoop(ids: readonly string[], scene: Scene, parts: Registry): boolean {
+  const nets = netsOf(scene);
+  /** The two nets that each part joins. */
+  const links = ids.map((id) => {
+    const part = scene.parts.find((one) => one.id === id);
+    const definition = part && parts.find(part.type);
+    const ports = definition ? Object.keys(definition.ports) : [];
+    return ports.map((port) => nets.get(`${id}.${port}`));
+  });
+  const whole = links.every(
+    ([a, b, ...more]) => a !== undefined && b !== undefined && a !== b && more.length === 0,
+  );
+  if (!whole || links.length < 2) return false;
+  // Go from part to part until the beginning is reached. Each part is passed once.
+  const left = new Set(links.slice(1));
+  const [start, first] = links[0] ?? [];
+  let at = first;
+  while (left.size > 0) {
+    const [next, ...others] = [...left].filter((link) => link.includes(at));
+    if (!next || others.length > 0) return false;
+    left.delete(next);
+    at = next[0] === at ? next[1] : next[0];
+  }
+  return at === start;
 }

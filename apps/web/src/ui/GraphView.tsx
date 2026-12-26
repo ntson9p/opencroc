@@ -219,6 +219,25 @@ function Numbers({ plot, display }: { plot: Plot; display: Display }) {
           </li>
         ))}
       </ul>
+      {display.fit && first && (
+        <p>
+          {fit ? (
+            <>
+              <strong>{display.fit === "line" ? "y = m x + c" : "y = m x"}</strong>
+              <br />m = {number(fit.m, per(first.unit))}
+              {display.fit === "line" && (
+                <>
+                  <br />c = {number(fit.c, first.unit)}
+                </>
+              )}
+              <br />
+              R² = {translator.fixed(fit.r2, 4)}
+            </>
+          ) : (
+            translator.text("graph.noFit")
+          )}
+        </p>
+      )}
       <div className="row">
         {(["a", "b"] as const).map((which) => (
           <button
@@ -234,21 +253,6 @@ function Numbers({ plot, display }: { plot: Plot; display: Display }) {
       </div>
       {a !== undefined && b !== undefined && (
         <p>{translator.text("graph.between", { value: number(Math.abs(b - a), xUnit) })}</p>
-      )}
-      {display.fit && first && (
-        <p>
-          {fit ? (
-            <>
-              <strong>{display.fit === "line" ? "y = m x + c" : "y = m x"}</strong>
-              <br />m = {number(fit.m, per(first.unit))}
-              {display.fit === "line" && `, c = ${number(fit.c, first.unit)}`}
-              <br />
-              R² = {translator.fixed(fit.r2, 4)}
-            </>
-          ) : (
-            translator.text("graph.noFit")
-          )}
-        </p>
       )}
     </>
   );

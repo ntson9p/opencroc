@@ -72,8 +72,8 @@
       },
       {
         "text": {
-          "en": "The LED comes on below 5.6 lx, at 2 V, but it goes out only above 17.8 lx, at 3 V. This gap is called hysteresis. Without it, the LED would flicker at dusk.\n\nNow the LED should already shine at 20 lx. Set the light to 20 lx, then change R1.",
-          "vi": "Đèn LED sáng khi dưới 5,6 lx, ở 2 V, nhưng chỉ tắt khi trên 17,8 lx, ở 3 V. Khoảng chênh lệch này gọi là độ trễ. Nếu không có nó, đèn LED sẽ nhấp nháy lúc chạng vạng.\n\nBây giờ đèn LED phải sáng ngay ở 20 lx. Hãy đặt độ rọi 20 lx rồi thay đổi R1."
+          "en": "The LED comes on below about 5.5 lx, at 2 V, but it goes out only above about 17.7 lx, at 3 V. This gap is called hysteresis. Without it, the LED would flicker at dusk.\n\nNow the LED should already shine at 20 lx. Set the light to 20 lx, then change R1.",
+          "vi": "Đèn LED sáng khi dưới khoảng 5,5 lx, ở 2 V, nhưng chỉ tắt khi trên khoảng 17,7 lx, ở 3 V. Khoảng chênh lệch này gọi là độ trễ. Nếu không có nó, đèn LED sẽ nhấp nháy lúc chạng vạng.\n\nBây giờ đèn LED phải sáng ngay ở 20 lx. Hãy đặt độ rọi 20 lx rồi thay đổi R1."
         },
         "hint": {
           "en": "The voltmeter must fall to 2 V. Should the share of R1 be larger or smaller?",

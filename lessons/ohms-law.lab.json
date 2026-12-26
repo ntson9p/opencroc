@@ -41,6 +41,11 @@
             "quantity": "voltmeter1.voltage",
             "min": 9.9,
             "max": 10.1
+          },
+          {
+            "type": "rows",
+            "table": "table1",
+            "count": 5
           }
         ]
       },
@@ -60,7 +65,7 @@
           "vi": "Nếu điện trở lớn gấp đôi thì cường độ dòng điện ở 6 V bằng bao nhiêu? Hãy viết câu trả lời trước. Sau đó đổi điện trở thành 240 Ω, đặt nguồn ở 6 V và đo."
         },
         "hint": {
-          "en": "I = U/R",
+          "en": "I = V/R",
           "vi": "I = U/R"
         },
         "checks": [
@@ -79,8 +84,8 @@
       },
       {
         "text": {
-          "en": "At a constant temperature, the resistance of this part does not depend on the voltage. Such parts obey Ohm's law.\n\nReplace the resistor with a filament lamp and record a few rows. Is its resistance constant too? What could be the reason?",
-          "vi": "Ở nhiệt độ không đổi, điện trở của linh kiện này không phụ thuộc vào hiệu điện thế. Những linh kiện như vậy tuân theo định luật Ohm.\n\nHãy thay điện trở bằng bóng đèn sợi đốt và ghi vài hàng. Điện trở của nó có không đổi không? Nguyên nhân có thể là gì?"
+          "en": "At a constant temperature, the resistance of this part does not depend on the voltage. Such parts obey Ohm's law.\n\nReplace the resistor with a filament lamp and record a few rows up to 8 V. Is its resistance constant too? What could be the reason?",
+          "vi": "Ở nhiệt độ không đổi, điện trở của linh kiện này không phụ thuộc vào hiệu điện thế. Những linh kiện như vậy tuân theo định luật Ohm.\n\nHãy thay điện trở bằng bóng đèn sợi đốt và ghi vài hàng, đến 8 V. Điện trở của nó có không đổi không? Nguyên nhân có thể là gì?"
         }
       }
     ]
@@ -94,7 +99,7 @@
         {
           "id": "dcSupply1",
           "type": "circuit.dcSupply",
-          "at": [0, 50],
+          "at": [0, 40],
           "props": {
             "voltage": 0
           }
@@ -122,7 +127,7 @@
         {
           "id": "slider1",
           "type": "common.slider",
-          "at": [0, 105],
+          "at": [125, 30],
           "props": {
             "target": "dcSupply1.voltage",
             "min": 0,

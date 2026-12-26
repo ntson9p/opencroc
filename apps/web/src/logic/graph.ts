@@ -65,6 +65,16 @@ export function roomy([low, high]: readonly [number, number]): [number, number] 
 }
 
 /**
+ * With a straight line through the points, people look for the place where it meets an
+ * axis. So the axis begins at zero, unless the points would take less than half of it.
+ */
+export function withZero([low, high]: readonly [number, number]): [number, number] {
+  if (low > 0 && low <= high / 2) return [0, high];
+  if (high < 0 && high >= low / 2) return [low, 0];
+  return [low, high];
+}
+
+/**
  * The place of the moment that is nearest to `value`. When something jumps, there are
  * two values for the same moment. The later one counts.
  */

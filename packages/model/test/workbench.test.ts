@@ -371,6 +371,115 @@ describe("WB-51 checks of an activity", () => {
     expect(holds({ type: "parts", part: "circuit.lamp", count: 2 })).toBe(false);
   });
 
+  test("time since the start counts like a quantity", () => {
+    const check = { type: "value", quantity: "time", max: 4 };
+    expect(holds(check, { time: 3 })).toBe(true);
+    expect(holds(check, { time: 5 })).toBe(false);
+  });
+
+  test("parts form a loop, in any order and either way round", () => {
+    const loop = (lab: Lab, ...parts: string[]) => holds({ type: "loop", parts }, {}, lab);
+    expect(loop(lampCircuit, "b1", "s", "l1")).toBe(true);
+    expect(loop(lampCircuit, "l1", "b1", "s")).toBe(true);
+    // Something in between is missing in the list, or in the circuit.
+    expect(loop(lampCircuit, "b1", "s")).toBe(false);
+    expect(loop(lampCircuit, "b1", "ghost")).toBe(false);
+    const cut = (from: string, to: string): Command => ({
+      command: "disconnect",
+      ...in1,
+      from,
+      to,
+    });
+    const open = run(lampCircuit, cut("l1.b", "b1.minus")).lab;
+    expect(loop(open, "b1", "s", "l1")).toBe(false);
+    const turned = run(lampCircuit, cut("b1.plus", "s.a"), cut("s.b", "l1.a")).lab;
+    const other = run(turned, join("b1.plus", "s.b"), join("s.a", "l1.a")).lab;
+    expect(loop(other, "b1", "s", "l1")).toBe(true);
+    // The wire to the lamp begins before the switch.
+    const past = run(turned, join("b1.plus", "s.a"), join("s.a", "l1.a")).lab;
+    expect(loop(past, "b1", "s", "l1")).toBe(false);
+    // Both ends of the lamp are at the same place.
+    const short = run(lampCircuit, join("l1.a", "l1.b")).lab;
+    expect(loop(short, "b1", "s", "l1")).toBe(false);
+    // Two parts side by side are a loop as well.
+    const more = run(lampCircuit, add("l2", "lamp"), join("l2.a", "l1.b"), join("l2.b", "l1.a"));
+    expect(loop(more.lab, "l1", "l2")).toBe(true);
+    expect(loop(more.lab, "b1", "s", "l2")).toBe(true);
+    expect(loop(more.lab, "b1", "s", "l1", "l2")).toBe(false);
+    // Two loops are not one.
+    const pairs = run(more.lab, add("r1", "resistor"), add("r2", "resistor"));
+    const two = run(pairs.lab, join("r1.a", "r2.a"), join("r1.b", "r2.b")).lab;
+    expect(loop(two, "l1", "l2", "r1", "r2")).toBe(false);
+    // Parts with three points have no two sides.
+    const three = run(lampCircuit, add("p", "potentiometer")).lab;
+    expect(loop(three, "p", "l1")).toBe(false);
+  });
+
+  test("nothing is broken", () => {
+    expect(holds({ type: "whole" }, { "l1.broken": 0, "s.broken": 0 })).toBe(true);
+    expect(holds({ type: "whole" }, { "l1.broken": 1 })).toBe(false);
+    // Instruments show averages. It has just broken.
+    expect(holds({ type: "whole" }, { "l1.broken": 0.1 })).toBe(false);
+  });
+
+  test("a table has enough rows", () => {
+    const table = (rows: (number | null)[][]) =>
+      run(circuit, {
+        command: "addDisplay",
+        ...in1,
+        display: { id: "table1", type: "table", columns: [{ id: "c1" }, { id: "c2" }], rows },
+      }).lab;
+    const check = { type: "rows", table: "table1", count: 2 };
+    expect(holds(check, {}, table([[1, 2]]))).toBe(false);
+    expect(
+      holds(
+        check,
+        {},
+        table([
+          [1, 2],
+          [3, null],
+        ]),
+      ),
+    ).toBe(true);
+    // Empty rows do not count.
+    expect(
+      holds(
+        check,
+        {},
+        table([
+          [1, 2],
+          [null, null],
+        ]),
+      ),
+    ).toBe(false);
+    expect(
+      holds(
+        { ...check, table: "table2" },
+        {},
+        table([
+          [1, 2],
+          [3, 4],
+        ]),
+      ),
+    ).toBe(false);
+  });
+
+  test("a check that lacks something is refused", () => {
+    const lab = (check: Check): Lab => ({
+      ...circuit,
+      activity: { steps: [{ text: { en: "" }, checks: [check] }] },
+    });
+    for (const check of [
+      { type: "loop" },
+      { type: "loop", parts: ["l1"] },
+      { type: "rows", count: 1 },
+      { type: "rows", table: "table1" },
+    ]) {
+      expectError("file.invalid", () => checkLab(lab(check)));
+    }
+    expect(checkLab(lab({ type: "whole" }))).toEqual(lab({ type: "whole" }));
+  });
+
   test("a check from a newer app is never true", () => {
     expect(holds({ type: "smell" })).toBe(false);
   });

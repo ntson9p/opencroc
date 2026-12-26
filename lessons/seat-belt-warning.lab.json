@@ -79,8 +79,8 @@
       },
       {
         "text": {
-          "en": "There is a third case. Somebody has fastened the belt over the empty seat. What should the lamp do? Set the inputs and test your circuit.",
-          "vi": "Còn trường hợp thứ ba. Có người đã cài dây an toàn qua chiếc ghế trống. Đèn phải thế nào? Hãy đặt các đầu vào và kiểm tra mạch của em."
+          "en": "There are two more cases. First: somebody has fastened the belt over the empty seat. What should the lamp do? Set the inputs and test your circuit.",
+          "vi": "Còn hai trường hợp nữa. Thứ nhất: có người đã cài dây an toàn qua chiếc ghế trống. Đèn phải thế nào? Hãy đặt các đầu vào và kiểm tra mạch của em."
         },
         "scene": "scene2",
         "checks": [
@@ -103,24 +103,15 @@
       },
       {
         "text": {
-          "en": "In scene 3 the lamp should only warn while the engine is running. Extend the circuit so that all three inputs count. Then set the inputs so that the lamp warns.",
-          "vi": "Trong cảnh 3, đèn chỉ được nhắc khi động cơ đang chạy. Hãy mở rộng mạch để cả ba đầu vào đều có tác dụng. Sau đó đặt các đầu vào sao cho đèn nhắc."
+          "en": "The last case is the most common one: nobody sits there, and the belt is open. The lamp must not disturb anybody then. Does your circuit do that?",
+          "vi": "Trường hợp cuối cùng là thường gặp nhất: không có ai ngồi và dây an toàn không được cài. Khi đó đèn không được làm phiền ai. Mạch của em có làm đúng như vậy không?"
         },
-        "hint": {
-          "en": "Put a second AND gate behind the first one. Or give the gate three inputs.",
-          "vi": "Đặt thêm một cổng AND thứ hai sau cổng thứ nhất. Hoặc cho cổng ba đầu vào."
-        },
-        "scene": "scene3",
+        "scene": "scene2",
         "checks": [
           {
             "type": "property",
-            "property": "engine.high",
-            "value": true
-          },
-          {
-            "type": "property",
             "property": "seated.high",
-            "value": true
+            "value": false
           },
           {
             "type": "property",
@@ -130,14 +121,18 @@
           {
             "type": "value",
             "quantity": "warning.lit",
-            "min": 0.9
+            "max": 0.1
           }
         ]
       },
       {
         "text": {
-          "en": "Switch the engine off. The lamp must go out, whatever the other two inputs are.",
-          "vi": "Hãy tắt động cơ. Đèn phải tắt, dù hai đầu vào kia thế nào."
+          "en": "In scene 3 the lamp should only warn while the engine is running. Extend the circuit so that all three inputs count.\n\nThen let somebody sit down without a belt while the engine is off. The lamp must stay dark.",
+          "vi": "Trong cảnh 3, đèn chỉ được nhắc khi động cơ đang chạy. Hãy mở rộng mạch để cả ba đầu vào đều có tác dụng.\n\nSau đó cho một người ngồi vào mà chưa thắt dây an toàn, còn động cơ thì tắt. Đèn không được sáng."
+        },
+        "hint": {
+          "en": "Put a second AND gate behind the first one. Or give the gate three inputs.",
+          "vi": "Đặt thêm một cổng AND thứ hai sau cổng thứ nhất. Hoặc cho cổng ba đầu vào."
         },
         "scene": "scene3",
         "checks": [
@@ -160,6 +155,35 @@
             "type": "value",
             "quantity": "warning.lit",
             "max": 0.1
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Now start the engine. The lamp must warn.",
+          "vi": "Bây giờ hãy cho động cơ chạy. Đèn phải nhắc."
+        },
+        "scene": "scene3",
+        "checks": [
+          {
+            "type": "property",
+            "property": "engine.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "seated.high",
+            "value": true
+          },
+          {
+            "type": "property",
+            "property": "belt.high",
+            "value": false
+          },
+          {
+            "type": "value",
+            "quantity": "warning.lit",
+            "min": 0.9
           }
         ]
       },

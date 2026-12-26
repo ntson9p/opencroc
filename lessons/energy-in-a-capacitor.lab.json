@@ -17,7 +17,7 @@
     "steps": [
       {
         "text": {
-          "en": "The battery will charge the capacitor to 6 V. Calculate the charge Q = C·U that it moves, and the energy Q·U that it delivers for this.\n\nThen press “Run”, close the switch and wait until the current has almost stopped.",
+          "en": "The battery will charge the capacitor to 6 V. Calculate the charge Q = C·V that it moves, and the energy Q·V that it delivers for this.\n\nThen press “Run”, close the switch and wait until the current has almost stopped.",
           "vi": "Bộ pin sẽ nạp tụ điện đến 6 V. Hãy tính điện tích Q = C·U mà nó dịch chuyển, và năng lượng Q·U mà nó cung cấp cho việc đó.\n\nSau đó bấm “Chạy”, đóng công tắc và đợi đến khi dòng điện gần như ngừng."
         },
         "hint": {
@@ -53,13 +53,18 @@
             "quantity": "battery1.energy",
             "min": 0.0355,
             "max": 0.0365
+          },
+          {
+            "type": "value",
+            "quantity": "time",
+            "max": 4
           }
         ]
       },
       {
         "text": {
-          "en": "Half again! A smaller resistor only makes it faster.\n\n“Graph 1” shows why the capacitor gets half: charge against voltage is a straight line. What does the area between the line and the voltage axis mean? Which part of Q·U is it?",
-          "vi": "Lại một nửa! Điện trở nhỏ hơn chỉ làm cho nhanh hơn.\n\n“Đồ thị 1” cho thấy vì sao tụ điện chỉ nhận một nửa: điện tích theo hiệu điện thế là một đường thẳng. Diện tích giữa đường thẳng và trục hiệu điện thế có ý nghĩa gì? Nó là bao nhiêu phần của Q·U?"
+          "en": "Half again! A smaller resistor only makes it faster.\n\n“Graph 1” shows why the capacitor gets half: voltage against charge is a straight line. What does the area between the line and the charge axis mean? Which part of Q·V is it?",
+          "vi": "Lại một nửa! Điện trở nhỏ hơn chỉ làm cho nhanh hơn.\n\n“Đồ thị 1” cho thấy vì sao tụ điện chỉ nhận một nửa: hiệu điện thế theo điện tích là một đường thẳng. Diện tích giữa đường thẳng và trục điện tích có ý nghĩa gì? Nó là bao nhiêu phần của Q·U?"
         },
         "hint": {
           "en": "The first charge arrives when the capacitor still has 0 V, and the last one at 6 V. How large is the voltage on average?",
@@ -68,7 +73,7 @@
       },
       {
         "text": {
-          "en": "The area is a triangle: W = ½·Q·U = ½·C·U².\n\nHow much energy will the capacitor store at 12 V: 18 mJ, 36 mJ or 72 mJ? Decide, set the battery to 12 V, press “Reset” and “Run”.",
+          "en": "The area is a triangle: W = ½·Q·V = ½·C·V².\n\nHow much energy will the capacitor store at 12 V: 18 mJ, 36 mJ or 72 mJ? Decide, set the battery to 12 V, press “Reset” and “Run”.",
           "vi": "Phần diện tích đó là một hình tam giác: W = ½·Q·U = ½·C·U².\n\nỞ 12 V, tụ điện sẽ tích trữ bao nhiêu năng lượng: 18 mJ, 36 mJ hay 72 mJ? Hãy dự đoán, đặt bộ pin ở 12 V, bấm “Đặt lại” rồi “Chạy”."
         },
         "checks": [
@@ -87,8 +92,8 @@
       },
       {
         "text": {
-          "en": "Twice the voltage gives four times the energy, because charge and voltage both double.\n\nA camera flash takes seconds to charge its capacitor, but only a thousandth of a second to empty it. What is that good for?",
-          "vi": "Hiệu điện thế gấp đôi thì năng lượng gấp bốn, vì cả điện tích và hiệu điện thế đều gấp đôi.\n\nĐèn flash máy ảnh cần vài giây để nạp tụ điện, nhưng chỉ một phần nghìn giây để phóng hết. Điều đó có ích gì?"
+          "en": "Twice the voltage gives four times the energy, because charge and voltage both double.\n\nA camera flash takes seconds to charge its capacitor, but only a thousandth of a second to empty it. What is that good for? (Never open one: its capacitor can hold a dangerous voltage.)",
+          "vi": "Hiệu điện thế gấp đôi thì năng lượng gấp bốn, vì cả điện tích và hiệu điện thế đều gấp đôi.\n\nĐèn flash máy ảnh cần vài giây để nạp tụ điện, nhưng chỉ một phần nghìn giây để phóng hết. Điều đó có ích gì? (Đừng bao giờ mở đèn flash: tụ điện của nó có thể còn hiệu điện thế nguy hiểm.)"
         }
       }
     ]
@@ -187,8 +192,8 @@
         {
           "id": "graph1",
           "type": "graph",
-          "x": "capacitor1.voltage",
-          "y": ["capacitor1.charge"]
+          "x": "capacitor1.charge",
+          "y": ["capacitor1.voltage"]
         }
       ]
     }

@@ -27,7 +27,7 @@
       },
       {
         "text": {
-          "en": "The current also flows through the battery itself, which has a resistance r. This takes the voltage I·r, so less is left outside: U = E − I·r.\n\nPress “Record a row” in “Table 1”. Then lower the load step by step to 2 Ω, and record at least four more rows.",
+          "en": "The current also flows through the battery itself, which has a resistance r. This takes the voltage I·r, so less is left outside: V = E − I·r.\n\nPress “Record a row” in “Table 1”. Then lower the load step by step to 2 Ω, and record at least four more rows.",
           "vi": "Dòng điện cũng chạy qua chính bộ pin, và bộ pin có điện trở trong r. Nó chiếm hiệu điện thế I·r nên bên ngoài còn lại ít hơn: U = E − I·r.\n\nTrong “Bảng 1”, bấm “Ghi một hàng”. Sau đó giảm dần tải đến 2 Ω và ghi thêm ít nhất bốn hàng."
         },
         "hint": {
@@ -39,12 +39,17 @@
             "type": "value",
             "quantity": "ammeter1.current",
             "min": 1.35
+          },
+          {
+            "type": "rows",
+            "table": "table1",
+            "count": 5
           }
         ]
       },
       {
         "text": {
-          "en": "Open “Graph 1”: voltage against current, with the best straight line y = m x + c.\n\nCompare this with U = E − I·r. Which of the two numbers gives you E, and which gives you r?",
+          "en": "Open “Graph 1”: voltage against current, with the best straight line y = m x + c.\n\nCompare this with V = E − I·r. Which of the two numbers gives you E, and which gives you r?",
           "vi": "Mở “Đồ thị 1”: hiệu điện thế theo cường độ dòng điện, kèm đường thẳng khớp nhất y = m x + c.\n\nHãy so sánh với U = E − I·r. Số nào trong hai số cho em E, và số nào cho em r?"
         },
         "hint": {
@@ -65,7 +70,7 @@
           {
             "type": "value",
             "quantity": "variableResistor1.power",
-            "min": 4.2
+            "min": 4.17
           }
         ]
       },

@@ -17,8 +17,8 @@
     "steps": [
       {
         "text": {
-          "en": "A battery drives a steady current through a long wire, so the voltage grows evenly along it. The contact picks up a part of it, against a standard cell of 1.5 V.\n\nMove the contact until the galvanometer shows zero.",
-          "vi": "Một bộ pin tạo dòng điện không đổi qua một dây trở dài, nên hiệu điện thế tăng đều dọc theo dây. Con chạy lấy ra một phần, đối lại với một pin chuẩn 1,5 V.\n\nHãy dịch con chạy đến khi điện kế chỉ số không."
+          "en": "A battery drives a steady current through a long wire, so the voltage grows evenly along it. The contact picks up a part of it, against a standard cell of 1.5 V.\n\nPress “Run”, then move the contact until the galvanometer shows zero.",
+          "vi": "Một bộ pin tạo dòng điện không đổi qua một dây trở dài, nên hiệu điện thế tăng đều dọc theo dây. Con chạy lấy ra một phần, đối lại với một pin chuẩn 1,5 V.\n\nBấm “Chạy” rồi dịch con chạy đến khi điện kế chỉ số không."
         },
         "hint": {
           "en": "The slider moves the contact. In which direction does the needle move?",
@@ -40,8 +40,8 @@
       },
       {
         "text": {
-          "en": "The balance is at 0.6 of the wire. So 0.6 of the wire has 1.5 V, and the whole wire has 2.5 V.\n\nScene 2: an old cell still has an e.m.f. of 1.1 V, but an internal resistance of 500 Ω. Where will it balance? Calculate first, then try.",
-          "vi": "Vị trí cân bằng ở 0,6 chiều dài dây. Vậy 0,6 chiều dài dây có 1,5 V, và cả dây có 2,5 V.\n\nCảnh 2: một pin cũ vẫn có suất điện động 1,1 V nhưng điện trở trong là 500 Ω. Nó cân bằng ở đâu? Hãy tính trước rồi thử."
+          "en": "The balance is at 0.6 of the wire. So 0.6 of the wire has 1.5 V, and the whole wire has 2.5 V.\n\nScene 2: an old cell still has an e.m.f. of 1.1 V, but an internal resistance of 500 Ω. Where will it balance? Calculate first, then press “Run” and try.",
+          "vi": "Vị trí cân bằng ở 0,6 chiều dài dây. Vậy 0,6 chiều dài dây có 1,5 V, và cả dây có 2,5 V.\n\nCảnh 2: một pin cũ vẫn có suất điện động 1,1 V nhưng điện trở trong là 500 Ω. Nó cân bằng ở đâu? Hãy tính trước, rồi bấm “Chạy” và thử."
         },
         "hint": {
           "en": "Which part of 2.5 V is 1.1 V?",
@@ -83,8 +83,8 @@
       },
       {
         "text": {
-          "en": "Only 0.73 V, because the voltmeter draws a current through the cell, and voltage is lost inside.\n\nWhich internal resistance does a voltmeter need to show 1.1 V? Change it in the properties until it does.",
-          "vi": "Chỉ 0,73 V, vì vôn kế lấy dòng điện qua pin, và một phần hiệu điện thế bị mất bên trong.\n\nVôn kế cần điện trở trong bao nhiêu để chỉ 1,1 V? Hãy thay đổi nó trong phần thuộc tính đến khi đạt được."
+          "en": "Only 0.73 V, because the voltmeter draws a current through the cell, and voltage is lost inside.\n\nWhich internal resistance does a voltmeter need to show at least 1.099 V? Change it in the properties until it does.",
+          "vi": "Chỉ 0,73 V, vì vôn kế lấy dòng điện qua pin, và một phần hiệu điện thế bị mất bên trong.\n\nVôn kế cần điện trở trong bao nhiêu để chỉ ít nhất 1,099 V? Hãy thay đổi nó trong phần thuộc tính đến khi đạt được."
         },
         "hint": {
           "en": "Try 10 kΩ, then 100 kΩ, and so on.",
@@ -100,7 +100,7 @@
           {
             "type": "value",
             "quantity": "voltmeter1.voltage",
-            "min": 1.095,
+            "min": 1.099,
             "max": 1.105
           }
         ]

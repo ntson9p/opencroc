@@ -808,9 +808,15 @@ describe("parts at work", () => {
     };
     expect(turn(1)).toBeCloseTo(0.01, 4);
     expect(turn(-1)).toBeCloseTo(-0.01, 4);
-    // Fast motors turn faster than slow ones, but never so fast that they flicker.
-    expect(turn(300)).toBeGreaterThan(turn(5));
-    expect(turn(1e6)).toBeLessThanOrEqual(3 * Math.PI * 0.01 + 1e-12);
+    // The fastest speed so far turns 1.5 times per second, and others in proportion to it.
+    const most = 3 * Math.PI * 0.01;
+    expect(turn(600)).toBeCloseTo(most, 12);
+    expect(turn(300)).toBeCloseTo(most / 2, 12);
+    expect(turn(-300)).toBeCloseTo(-most / 2, 12);
+    expect(turn(1200)).toBeCloseTo(most, 12);
+    expect(turn(300)).toBeCloseTo(most / 4, 12);
+    motion.reset();
+    expect(turn(300)).toBeCloseTo(most, 12);
   });
 
   test("marks for building are drawn in the colour of the selection", () => {

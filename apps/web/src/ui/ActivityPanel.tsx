@@ -2,6 +2,7 @@ import type { Step } from "@lab/model";
 import { useEffect, useRef, useState } from "react";
 import { useProgress, useTools, useWorkbench } from "../hooks.ts";
 import { useTranslator } from "../i18n.ts";
+import { withUnits } from "../logic/activities.ts";
 import { Button } from "./controls.tsx";
 import { Icon } from "./icons.tsx";
 
@@ -111,14 +112,14 @@ function StepView({ step }: { step: Step }) {
   const address = step.image === undefined ? undefined : pictures.address(step.image);
   return (
     <>
-      <p className="step-text">{translator.local(step.text)}</p>
+      <p className="step-text">{withUnits(translator.local(step.text))}</p>
       {address !== undefined && (
         <img src={address} alt={step.imageText ? translator.local(step.imageText) : ""} />
       )}
       {step.hint && (
         <details>
           <summary>{translator.text("activity.hint")}</summary>
-          <p className="step-text">{translator.local(step.hint)}</p>
+          <p className="step-text">{withUnits(translator.local(step.hint))}</p>
         </details>
       )}
     </>

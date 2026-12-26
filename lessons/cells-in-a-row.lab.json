@@ -20,12 +20,12 @@
       },
       {
         "text": {
-          "en": "Drag a second cell from the list onto the wire beside the first cell. The + of one cell must meet the − of the other. What does the voltmeter show?",
-          "vi": "Kéo pin thứ hai từ danh sách thả vào đoạn dây bên cạnh pin thứ nhất. Cực + của pin này phải gặp cực − của pin kia. Vôn kế chỉ bao nhiêu?"
+          "en": "Drag a second cell from the list onto the wire beside the first cell. It must become part of the loop. The + of one cell must point to the − of the other. What does the voltmeter show?",
+          "vi": "Kéo pin thứ hai từ danh sách thả vào đoạn dây bên cạnh pin thứ nhất. Nó phải trở thành một phần của vòng. Cực + của pin này phải hướng về cực − của pin kia. Vôn kế chỉ bao nhiêu?"
         },
         "hint": {
-          "en": "Does the voltmeter show 0 V? Then the second cell is the wrong way round. Undo that, and put it beside the first cell at the bottom.",
-          "vi": "Vôn kế chỉ 0 V phải không? Vậy là pin thứ hai bị mắc ngược. Hãy hoàn tác rồi đặt nó bên cạnh pin thứ nhất ở phía dưới."
+          "en": "Does the voltmeter show 0 V? Then the second cell is the wrong way round. Undo that, and put it beside the first cell at the bottom. Is it still 1.5 V? Then the second cell is not in the loop.",
+          "vi": "Vôn kế chỉ 0 V phải không? Vậy là pin thứ hai bị mắc ngược. Hãy hoàn tác và đặt nó cạnh pin thứ nhất ở phía dưới. Vẫn là 1,5 V? Vậy là pin thứ hai chưa nằm trong vòng."
         },
         "checks": [
           {

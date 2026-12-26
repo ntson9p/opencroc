@@ -36,6 +36,14 @@
         },
         "checks": [
           {
+            "type": "loop",
+            "parts": ["battery1", "switch1", "lamp1"]
+          },
+          {
+            "type": "loop",
+            "parts": ["battery1", "switch2", "lamp2"]
+          },
+          {
             "type": "value",
             "quantity": "lamp1.brightness",
             "min": 0.8

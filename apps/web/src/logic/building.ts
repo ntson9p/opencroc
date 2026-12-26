@@ -22,6 +22,8 @@ const JOIN = 6;
 const INSERT = 6;
 /** How close the centres of two parts must come. */
 const REPLACE = 8;
+/** Places that are so near to each other look like one, in millimetres. */
+const SAME_PLACE = 0.5;
 
 export function snap([x, y]: Point, free: boolean): Point {
   // Dividing by a whole number keeps files tidy: 0.3, not 0.30000000000000004.
@@ -103,22 +105,26 @@ export function planDrop(
   if (shift) {
     const joined = parts.map((part) => moved(part, shift));
     const others = pointsOf(bench.drawing, new Set(parts.map(({ id }) => id)));
-    const connections = joined.flatMap((part) =>
+    const pairs = joined.flatMap((part) =>
       freePorts(bench, part).flatMap(({ name, at }) =>
         others
           .filter((other) => distance(at, other.at) < 0.01)
           .slice(0, 1)
-          .map(
-            ({ end }): Command => ({
-              command: "connect",
-              scene: scene.id,
-              from: `${part.id}.${name}`,
-              to: end,
-            }),
-          ),
+          .map(({ end }) => ({ part, name, end })),
       ),
     );
-    return { parts: joined, commands: [...toCommands(joined), ...connections] };
+    const [only] = pairs;
+    const commands =
+      (parts.length === 1 && pairs.length === 1 && only && planThrough(bench, only)) ||
+      pairs.map(
+        ({ part, name, end }): Command => ({
+          command: "connect",
+          scene: scene.id,
+          from: `${part.id}.${name}`,
+          to: end,
+        }),
+      );
+    return { parts: joined, commands: [...toCommands(joined), ...commands] };
   }
 
   if (parts.length === 1) {
@@ -261,17 +267,60 @@ function planInsert(
     };
   }
   const on = freePorts(bench, part)
-    .map(({ name, at }) => ({ name, ...along(near.wire, at) }))
+    .map(({ name, at }) => ({ name, at, ...along(near.wire, at) }))
     .filter(({ far }) => all === 2 || far < GRID / 2)
     .sort((a, b) => a.way - b.way);
   const [first, second] = on;
   if (on.length !== 2 || !first || !second) return undefined;
-  const wiring = new Wiring(scene, parts);
   const { from, to } = near.wire;
-  wiring.cut([from, to]);
-  wiring.join(from, `${part.id}.${first.name}`);
-  wiring.join(`${part.id}.${second.name}`, to);
-  return { part, commands: wiring.commands };
+  const [before, behind] = [from, to].map((end) => wiresFrom(wires, end, [first.at, second.at]));
+  const isBehind = (behind?.length ?? 0) > (before?.length ?? 0);
+  const commands = isBehind
+    ? intoWires(bench, part, to, [second.name, first.name], behind ?? [])
+    : intoWires(bench, part, from, [first.name, second.name], before ?? []);
+  return { part, commands };
+}
+
+/**
+ * All wires that begin or end at a connection point and pass through these places. They lie
+ * on top of each other there, so people see one wire.
+ */
+const wiresFrom = (wires: readonly DrawnWire[], end: string, places: readonly Point[]) =>
+  wires.filter(
+    (wire) =>
+      (wire.from === end || wire.to === end) &&
+      places.every((at) => along(wire, at).far < SAME_PLACE),
+  );
+
+/** Puts a part between a connection point and all these wires, which begin or end there. */
+function intoWires(
+  { scene, parts }: Bench,
+  { id }: Part,
+  start: string,
+  [near, far]: readonly [string, string],
+  wires: readonly DrawnWire[],
+): readonly Command[] {
+  const wiring = new Wiring(scene, parts);
+  for (const { from, to } of wires) wiring.cut([from, to]);
+  wiring.join(start, `${id}.${near}`);
+  for (const { from, to } of wires) wiring.join(`${id}.${far}`, from === start ? to : from);
+  return wiring.commands;
+}
+
+/**
+ * A part whose one end was put on a connection point may lie on a wire that begins there.
+ * Then it goes into that wire. Otherwise it would only touch, but look as if it were part
+ * of the circuit.
+ */
+function planThrough(
+  bench: Bench,
+  { part, name, end }: { readonly part: Part; readonly name: string; readonly end: string },
+): readonly Command[] | undefined {
+  const free = freePorts(bench, part);
+  const far = free.find((one) => one.name !== name);
+  if (free.length !== 2 || !far) return undefined;
+  const wires = wiresFrom(bench.drawing.wires, end, [far.at]);
+  return wires.length > 0 ? intoWires(bench, part, end, [name, far.name], wires) : undefined;
 }
 
 /** The nearest place around `at` where nothing lies yet. Of two equally near ones, the right or lower. */

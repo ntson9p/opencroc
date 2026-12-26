@@ -9,7 +9,14 @@ export interface Quantity {
   readonly tolerance: number;
 }
 
-const PREFIXES: Readonly<Record<string, number>> = { "": 1, m: 1e-3, µ: 1e-6, k: 1e3, M: 1e6 };
+const PREFIXES: Readonly<Record<string, number>> = {
+  "": 1,
+  n: 1e-9,
+  m: 1e-3,
+  µ: 1e-6,
+  k: 1e3,
+  M: 1e6,
+};
 const UNITS: Readonly<Record<string, readonly [string, number]>> = {
   "%": ["%", 0.01],
   "°C": ["°C", 1],

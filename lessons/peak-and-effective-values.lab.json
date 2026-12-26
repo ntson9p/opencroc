@@ -55,7 +55,7 @@
       },
       {
         "text": {
-          "en": "12 V is the effective value: this direct voltage gives the same power. Scene 2 shows why it is not the average, which would be zero.\n\nUse “Speed” 0.01× again. How does the power of the resistor change? Compare its peak with its mean.",
+          "en": "12 V is the effective value, also called root-mean-square (r.m.s.): this direct voltage gives the same power. Scene 2 shows why it is not the average, which would be zero.\n\nUse “Speed” 0.01× again. How does the power of the resistor change? Compare its peak with its mean.",
           "vi": "12 V là giá trị hiệu dụng: hiệu điện thế một chiều này cho cùng công suất. Cảnh 2 cho thấy vì sao đó không phải là giá trị trung bình, vốn bằng không.\n\nLại dùng “Tốc độ” 0,01×. Công suất của điện trở thay đổi thế nào? Hãy so sánh giá trị cực đại với giá trị trung bình của nó."
         },
         "scene": "scene2",
@@ -69,7 +69,7 @@
       },
       {
         "text": {
-          "en": "The power swings between 0 W and 12 W, twice in each period, and is never negative. Its mean is exactly half, 6 W. So U²/R must be half of the peak: the effective voltage is the peak divided by √2.\n\nWhat would it be for a square wave with the same peak? Try it in scene 3.",
+          "en": "The power swings between 0 W and 12 W, twice in each period, and is never negative. Its mean is exactly half, 6 W. So V²/R must be half of the peak: the effective voltage is the peak divided by √2.\n\nWhat would it be for a square wave with the same peak? Try it in scene 3.",
           "vi": "Công suất dao động giữa 0 W và 12 W, hai lần trong mỗi chu kì, và không bao giờ âm. Trung bình đúng bằng một nửa, 6 W. Vậy U²/R phải bằng nửa giá trị cực đại: hiệu điện thế hiệu dụng là giá trị cực đại chia cho √2.\n\nVới sóng vuông có cùng giá trị cực đại thì sao? Hãy thử ở cảnh 3."
         },
         "hint": {
@@ -176,7 +176,7 @@
           "props": {
             "target": "dcSupply1.voltage",
             "min": 0,
-            "max": 20
+            "max": 18
           }
         },
         {

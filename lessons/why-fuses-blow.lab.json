@@ -40,8 +40,8 @@
       },
       {
         "text": {
-          "en": "Together they need 13.9 A. That is too much for the fuse, so its wire melts and stops the current.\n\nIn scene 2, the cable to the kettle has a damaged place: closing the switch “Damage” lets both wires touch. Press “Run” and do it. What blows, and how fast?",
-          "vi": "Cả hai cùng cần 13,9 A. Mức đó quá lớn đối với cầu chì nên dây chì nóng chảy và ngắt dòng điện.\n\nTrong cảnh 2, dây cáp dẫn đến ấm nước có một chỗ bị hỏng: đóng công tắc “Chỗ hỏng” thì hai dây chạm nhau. Bấm “Chạy” và thử. Cái gì bị đứt, và nhanh đến mức nào?"
+          "en": "Together they need 13.9 A, so the wire in the fuse melts. Here this takes about a second. A real fuse can need many minutes for so small an overload.\n\nIn scene 2, the cable to the kettle has a damaged place: closing the switch “Damage” lets both wires touch. Press “Run” and do it. What blows, and how fast?",
+          "vi": "Cả hai cùng cần 13,9 A nên dây chì nóng chảy. Ở đây, việc đó mất khoảng một giây. Cầu chì thật có thể cần nhiều phút khi chỉ quá tải ít như vậy.\n\nTrong cảnh 2, dây cáp dẫn đến ấm nước có một chỗ bị hỏng: đóng công tắc “Chỗ hỏng” thì hai dây chạm nhau. Bấm “Chạy” và thử. Cái gì bị đứt, và nhanh đến mức nào?"
         },
         "scene": "scene2",
         "checks": [
@@ -54,8 +54,8 @@
       },
       {
         "text": {
-          "en": "The fuse was faster than the damage, and the cable is still whole.\n\nPress “Reset”. Now somebody replaces the wire in the fuse with a thick one: set its rated current to 500 A. Then close the switch once more. What happens?",
-          "vi": "Cầu chì nhanh hơn sự cố, và dây cáp vẫn còn nguyên.\n\nBấm “Đặt lại”. Bây giờ có người thay dây chì bằng một sợi dây dày: hãy đặt dòng điện định mức của nó thành 500 A. Sau đó đóng công tắc lần nữa. Điều gì xảy ra?"
+          "en": "The fuse was fast enough: the cable is still whole.\n\nOpen “Damage” and press “Reset”. Now somebody replaces the wire in the fuse with a thick one: set its rated current to 500 A. Press “Run”, and close “Damage” again. What happens?",
+          "vi": "Cầu chì đủ nhanh: dây cáp vẫn còn nguyên.\n\nMở “Chỗ hỏng” và bấm “Đặt lại”. Bây giờ có người thay dây chì bằng một sợi dây dày: hãy đặt dòng điện định mức của nó thành 500 A. Bấm “Chạy” rồi lại đóng “Chỗ hỏng”. Điều gì xảy ra?"
         },
         "scene": "scene2",
         "checks": [

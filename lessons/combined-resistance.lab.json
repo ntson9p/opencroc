@@ -123,7 +123,7 @@
         {
           "id": "resistor1",
           "type": "circuit.resistor",
-          "at": [-40, -60],
+          "at": [-35, -80],
           "text": {
             "en": "R1",
             "vi": "R1"
@@ -135,7 +135,7 @@
         {
           "id": "resistor2",
           "type": "circuit.resistor",
-          "at": [40, -60],
+          "at": [35, -45],
           "text": {
             "en": "R2",
             "vi": "R2"
@@ -147,7 +147,7 @@
         {
           "id": "resistor3",
           "type": "circuit.resistor",
-          "at": [0, -10],
+          "at": [-35, -10],
           "text": {
             "en": "R3",
             "vi": "R3"
@@ -159,7 +159,7 @@
         {
           "id": "ohmmeter1",
           "type": "circuit.ohmmeter",
-          "at": [0, 50],
+          "at": [0, 45],
           "props": {}
         }
       ],
@@ -175,7 +175,7 @@
         {
           "id": "resistor1",
           "type": "circuit.resistor",
-          "at": [-40, -60],
+          "at": [-35, -80],
           "text": {
             "en": "R1",
             "vi": "R1"
@@ -187,7 +187,7 @@
         {
           "id": "resistor2",
           "type": "circuit.resistor",
-          "at": [40, -60],
+          "at": [35, -45],
           "text": {
             "en": "R2",
             "vi": "R2"
@@ -199,7 +199,7 @@
         {
           "id": "resistor3",
           "type": "circuit.resistor",
-          "at": [0, -10],
+          "at": [-35, -10],
           "text": {
             "en": "R3",
             "vi": "R3"
@@ -211,7 +211,7 @@
         {
           "id": "ohmmeter1",
           "type": "circuit.ohmmeter",
-          "at": [0, 50],
+          "at": [0, 45],
           "props": {}
         }
       ],

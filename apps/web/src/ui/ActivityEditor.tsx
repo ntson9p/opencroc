@@ -28,6 +28,7 @@ import {
   withStep,
 } from "../logic/activities.ts";
 import { Button, Check, Choice, Dialog, Field, Menu, TextField, useDraft } from "./controls.tsx";
+import { displayName } from "./Panel.tsx";
 import { ReferenceChoice, referencesIn } from "./PropInput.tsx";
 import { sceneName } from "./SceneTabs.tsx";
 
@@ -182,6 +183,8 @@ function StepEditor({
         : { name: property, value: defaultOf(scene, workbench.parts, property) },
     ends: endsIn(scene, workbench.parts),
     part: known[0]?.type,
+    links: linksIn(scene, workbench.parts),
+    table: scene.displays.find(({ type }) => type === "table")?.id,
   };
   const addImage = async () => {
     try {
@@ -265,7 +268,7 @@ function StepEditor({
       ))}
       {checks.length < 10 && (
         <Menu icon="add" label="activity.addCheck" wide>
-          {(["value", "connected", "property", "parts"] as const).map((type) => {
+          {CHECKS.map((type) => {
             const check = newCheck(type, first);
             return (
               <button
@@ -284,6 +287,14 @@ function StepEditor({
     </div>
   );
 }
+
+const CHECKS = ["value", "connected", "loop", "property", "parts", "rows", "whole"] as const;
+
+/** Parts with two connection points. Only they can stand in a loop. */
+const linksIn = (scene: Scene, parts: Registry): readonly string[] =>
+  scene.parts
+    .filter(({ type }) => Object.keys(parts.find(type)?.ports ?? {}).length === 2)
+    .map(({ id }) => id);
 
 /** What a property like "switch1.closed" is as long as nobody has set it. */
 function defaultOf(scene: Scene, parts: Registry, property: string): Value {
@@ -329,6 +340,7 @@ function CheckEditor({
             label={translator.text("check.value")}
             kind="quantity"
             scene={scene}
+            extra={[{ value: "time", text: translator.text("quantity.time") }]}
             value={quantity}
             onChange={(next) => onChange({ type: "value", quantity: next, min: 0 })}
           />
@@ -449,6 +461,65 @@ function CheckEditor({
           />
         </div>
       );
+    case "loop": {
+      const { parts = [] } = check;
+      const links = linksIn(scene, workbench.parts);
+      const gone = parts.filter((id) => !links.includes(id));
+      return (
+        <fieldset className="tray">
+          <legend>{translator.text("check.loop")}</legend>
+          {[...gone, ...links].map((id) => (
+            <Check
+              key={id}
+              label={words.nameOf(id)}
+              checked={parts.includes(id)}
+              // One part alone is no loop.
+              disabled={parts.includes(id) && parts.length <= 2}
+              onChange={(next) =>
+                onChange({
+                  ...check,
+                  parts: next ? [...parts, id] : parts.filter((one) => one !== id),
+                })
+              }
+            />
+          ))}
+          {gone.length > 0 && <p className="field-problem">{translator.text("properties.gone")}</p>}
+        </fieldset>
+      );
+    }
+    case "rows": {
+      const tables = scene.displays.filter(({ type }) => type === "table");
+      const { table = "", count = 1 } = check;
+      return (
+        <div className="columns">
+          <Choice
+            label={translator.text("check.rows")}
+            value={table}
+            options={[
+              ...tables.map((one) => ({
+                value: one.id,
+                text: displayName(translator, scene.displays, one),
+              })),
+              ...(tables.some(({ id }) => id === table) ? [] : [{ value: table, text: table }]),
+            ]}
+            onChange={(next) => onChange({ ...check, table: next })}
+          />
+          <Limit
+            label={translator.text("check.atLeast")}
+            value={count}
+            unit=""
+            onChange={(next) =>
+              next !== undefined &&
+              Number.isInteger(next) &&
+              next >= 1 &&
+              onChange({ ...check, count: next })
+            }
+          />
+        </div>
+      );
+    }
+    case "whole":
+      return <p>{translator.text("check.whole")}</p>;
     default:
       return <p>{translator.text("check.unknown")}</p>;
   }
