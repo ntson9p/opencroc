@@ -9,17 +9,17 @@ This is the [acceptance test](../../docs/spec/10-mcp.md#acceptance-test) of the 
 | Task | Mid-size model | Small model |
 |---|---|---|
 | Two lamps in parallel | 10 of 10 | 10 of 10 |
-| A resistor for an LED | 9 of 10 | 10 of 10 |
-| The time constant of an RC circuit | 10 of 10 | 10 of 10 |
+| A resistor for an LED | 10 of 10 | 10 of 10 |
+| The time constant of an RC circuit | 9 of 10 | 10 of 10 |
 | A broken circuit | 10 of 10 | 10 of 10 |
 
-An attempt took 4 to 9 calls and 8 to 16 seconds on average. Of all 528 calls, 6 were refused, and the agents then corrected them. In the attempt that failed, the agent had found the right resistor and saved it, but ended the conversation without its last line. The mid-size model did that once in each of its last three runs.
+An attempt took 4 to 9 calls and 8 to 16 seconds on average. Of all 526 calls, 3 were refused, and the agents then corrected them. In the attempt that failed, the agent had measured the right time and saved the circuit, but ended the conversation without its last two lines. The mid-size model did such a thing once in each of its last four runs.
 
 The judge looks only for certain words in explanations, so all 20 of the broken circuits were also read. Each names the right cause.
 
 ### Earlier runs, and what they changed
 
-There were five more runs on the same day, with changes after them. Their worst result was 8 of 10, for the broken circuit. The tools were at fault three times:
+There were more runs on the same day, with changes after them. Their worst result was 8 of 10, for the broken circuit. The tools were at fault three times:
 
 - A new lamp in the place of a broken one had the usual rating, not that of the old one. The agent did not notice, and reported a wrong rating. Now it is like the old one.
 - The description of a lab said what is joined, but not by which wires. So the agent had to guess which wire to remove. Now it says both, and warns about a part whose points are joined.
