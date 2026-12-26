@@ -127,6 +127,80 @@ describe("going up and down", () => {
   });
 });
 
+describe("what does not go up and down again and again", () => {
+  test("something that swings and dies out", async () => {
+    // About 16 times per second, and each time a little less.
+    const { lab } = await build([
+      add("b1", "battery", { voltage: 10, internalResistance: 0 }),
+      add("l1", "inductor", { inductance: 1, resistance: 2 }),
+      add("c1", "capacitor", { capacitance: "100 µF" }),
+      ...wires("b1.plus - l1.a", "l1.b - c1.a", "c1.b - b1.minus"),
+    ]);
+    const { warnings } = await ask("measure", { lab, quantities: ["c1.voltage"] });
+    expect(warnings.join()).toMatch(
+      /c1\.voltage is still changing: 1 s later it will be .* and 10 s later 10 V/,
+    );
+    expect(warnings.join()).not.toMatch(/up and down/);
+    expect((await ask("draw_lab", { lab })).description).not.toMatch(/up and down/);
+  });
+
+  test("something that settles with a small ripple", async () => {
+    // A fast square wave charges a large capacitor from 0 V.
+    const { lab } = await build([
+      add("k1", "clock", { frequency: 200 }),
+      add("r1", "resistor", { resistance: "10 kΩ" }),
+      add("c1", "capacitor", { capacitance: "300 µF" }),
+      add("g1", "ground"),
+      ...wires("k1.out - r1.a", "r1.b - c1.a", "c1.b - g1.point"),
+    ]);
+    const { warnings } = await ask("measure", { lab, quantities: ["c1.voltage"] });
+    expect(warnings.join()).toMatch(/c1\.voltage is still changing: 1 s later/);
+    expect(warnings.join()).not.toMatch(/c1\.voltage goes up and down/);
+  });
+});
+
+describe("instruments with errors", () => {
+  const WITH_ERROR = { command: "setScene", settings: { systematicError: 0.1 } };
+
+  test("a warning tells what they will show", async () => {
+    const { lab } = await build([...CHARGING, WITH_ERROR]);
+    const quantities = ["c1.voltage"];
+    const { warnings } = await ask("measure", { lab, quantities, wait: 1 });
+    const [, ten] = /10 s later ([\d.]+) V/.exec(warnings.join()) ?? [];
+    const later = await ask("measure", { lab, quantities, wait: 10 });
+    expect(Number(ten)).toBeCloseTo(later.quantities["c1.voltage"].value, 3);
+    expect(Number(ten)).toBeCloseTo(11, 1);
+  });
+
+  test("and how it goes up and down", async () => {
+    const { lab } = await build([
+      add("k1", "clock", { frequency: 3 }),
+      add("r1", "resistor", { resistance: "1 kΩ" }),
+      add("g1", "ground"),
+      ...wires("k1.out - r1.a", "r1.b - g1.point"),
+      WITH_ERROR,
+    ]);
+    const quantities = ["r1.voltage"];
+    const { warnings } = await ask("measure", { lab, quantities });
+    const [, most] = /between 0 V and ([\d.]+) V/.exec(warnings.join()) ?? [];
+    const run = await ask("run_lab", { lab, seconds: 1, quantities });
+    expect(Number(most)).toBeCloseTo(run.quantities["r1.voltage"].max, 3);
+    expect(Math.abs(Number(most) - 5)).toBeGreaterThan(0.01);
+  });
+
+  test("nothing is more exact than it can be", async () => {
+    // The voltage of the coil dies out. What is left is less than its tolerance.
+    const { lab } = await build([
+      add("b1", "battery", { voltage: 10, internalResistance: 0 }),
+      add("r1", "resistor", { resistance: 20 }),
+      add("l1", "inductor", { inductance: 1, resistance: 0 }),
+      ...wires("b1.plus - r1.a", "r1.b - l1.a", "l1.b - b1.minus"),
+    ]);
+    const { warnings } = await ask("measure", { lab, quantities: ["l1.voltage"] });
+    expect(warnings.join()).toMatch(/l1\.voltage is still changing: 1 s later it will be 0 V\./);
+  });
+});
+
 describe("messages", () => {
   test("temperatures are in kelvin there too", async () => {
     const { lab } = await build(LAMP);

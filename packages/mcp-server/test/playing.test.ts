@@ -298,11 +298,12 @@ describe("play_lab", () => {
       add("s1", "acSupply", { rmsVoltage: 10 }),
       ...Array.from({ length: 20 }, (_, i) => add(`o${i}`, "oscilloscope")),
     ]);
-    const recorded = Array.from({ length: 20 }, (_, i) => [`o${i}.voltage1`, `o${i}.voltage2`]);
+    const recorded = Array.from({ length: 20 }, (_, i) => [`o${i}.channel1`, `o${i}.channel2`]);
     const quantities = ["s1.voltage"];
     const input = { lab, version, quantities, recorded: recorded.flat(), seconds: 1 };
     const reply = await ask("play_lab", input);
     expect(reply.recorded.channels).toHaveLength(40);
+    expect(reply.recorded.channels[39].length).toBeGreaterThan(100);
     expect(JSON.stringify(reply).length).toBeLessThan(500_000);
   });
 
@@ -383,18 +384,57 @@ describe("play_lab", () => {
   test("only the view that has used the clock last can set it back", async () => {
     const { ask, build } = desk();
     const { lab, version } = await build(CHARGING);
-    const input = { lab, version, quantities: ["c1.voltage"] };
-    const first = await ask("play_lab", { ...input, seconds: 1 });
-    const second = await ask("play_lab", { ...input, now: endOf(first), seconds: 1 });
-    expect(second.turn).not.toBe(first.turn);
-    const { time } = await ask("play_lab", { ...input, now: 0.5e9, turn: first.turn });
+    const [one, other] = ["one", "other"].map((view) => ({
+      ...{ lab, version, view },
+      quantities: ["c1.voltage"],
+    }));
+    const first = await ask("play_lab", { ...one, seconds: 1 });
+    const second = await ask("play_lab", { ...other, now: endOf(first), seconds: 1 });
+    const { time } = await ask("play_lab", { ...one, now: 0.5e9 });
     expect(time).toBe(endOf(second));
     // More of what is not its own any more.
-    const more = await ask("play_lab", { ...input, turn: first.turn, seconds: 1 });
+    const more = await ask("play_lab", { ...one, now: endOf(first), goesOn: true, seconds: 1 });
     expect(more).toMatchObject({ taken: true, time });
     expect(more).not.toHaveProperty("values");
-    const back = await ask("play_lab", { ...input, now: 1.2e9, turn: second.turn });
+    const back = await ask("play_lab", { ...other, now: 1.2e9 });
     expect(back.time).toBe(1.2e9);
+  });
+
+  test("the same question has the same answer, in case that the first one was lost", async () => {
+    const { ask, build } = desk();
+    const { lab, version } = await build([
+      ...CHARGING,
+      add("k1", "clock", { frequency: 7 }),
+      add("n1", "binaryCounter"),
+      ...wires("k1.out - n1.clock"),
+    ]);
+    const quantities = ["c1.voltage", "n1.count"];
+    const input = { lab, version, view: "one", quantities, seconds: 1 };
+    const begin = await ask("play_lab", input);
+    const more = { ...input, now: endOf(begin), goesOn: true };
+    const first = await ask("play_lab", more);
+    expect(first.time).toBe(endOf(begin));
+    expect(await ask("play_lab", { ...more, again: true })).toEqual(first);
+    // The same with a change in the middle of what was calculated.
+    const commands = [{ command: "setProp", part: "r1", name: "resistance", value: 1000 }];
+    const change = { ...input, now: endOf(begin) + 0.3e9, commands };
+    const changed = await ask("play_lab", change);
+    const repeated = await ask("play_lab", { ...change, again: true });
+    expect(repeated.values).toEqual(changed.values);
+    expect(repeated.time).toBe(change.now);
+  });
+
+  test("a change that comes late does not undo a newer one", async () => {
+    const { ask, build } = desk();
+    const { lab, version } = await build(LOOP);
+    const set = (value: number) => [{ command: "setProp", part: "r1", name: "resistance", value }];
+    const input = { lab, version, view: "one", quantities: ["r1.current"] };
+    await ask("edit_lab", { lab, commands: set(300) });
+    const late = await ask("play_lab", { ...input, commands: set(200), again: true });
+    expect(late.scene.parts[1].props.resistance).toBe(300);
+    // Two people at the same time: the last one counts.
+    const now = await ask("play_lab", { ...input, commands: set(200) });
+    expect(now.scene.parts[1].props.resistance).toBe(200);
   });
 
   test("says so if the lab is not there any more", async () => {

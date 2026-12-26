@@ -47,8 +47,12 @@ async function scene(commands: readonly Input[], delay = 0) {
   const world = {
     delay,
     alarms: [] as { at: number; ring: () => void }[],
-    /** So many calls get no answer. */
+    /** So many calls fail before the program knows of them. */
     failures: 0,
+    /** So many calls are carried out, but then something happens to the answer. */
+    lost: 0,
+    /** Whether the chat app says that something has failed. */
+    tells: true,
   };
   const calls: PlayInput[] = [];
   let busy = 0;
@@ -61,20 +65,32 @@ async function scene(commands: readonly Input[], delay = 0) {
   const players: Player[] = [];
   /** One more view of the same lab. */
   const view = () => {
-    const one = new Player({ parts: standardParts, clock: () => now, changed: () => {}, call });
+    const one = new Player({
+      ...{ parts: standardParts, changed: () => {}, call },
+      clock: () => now,
+      wait: (time) => new Promise((ring) => world.alarms.push({ at: now + time, ring })),
+    });
     players.push(one);
     return one;
   };
   async function call(input: PlayInput): Promise<PlayReply> {
     calls.push(input);
+    const fail = (): Promise<PlayReply> => {
+      if (world.tells) throw new Error("The chat app is busy.");
+      return new Promise(() => {});
+    };
     if (world.failures > 0) {
       world.failures -= 1;
-      throw new Error("The chat app is busy.");
+      return fail();
     }
     busy += 1;
     const reply = (await ask("play_lab", { lab, ...input }).finally(() => {
       busy -= 1;
     })) as PlayReply;
+    if (world.lost > 0) {
+      world.lost -= 1;
+      return fail();
+    }
     const { delay } = world;
     if (delay > 0) {
       await new Promise<void>((ring) => world.alarms.push({ at: now + delay, ring }));
@@ -301,6 +317,96 @@ describe("the player of the live view", () => {
     expect(player.time).toBe(time);
     // What the user has done is not forgotten.
     expect(value("r1.current")).toBeCloseTo(0.06, 4);
+  });
+
+  /** The lab runs, then something is lost, and the user sees all of what follows. */
+  const LOST = [
+    ["the question fails", { failures: 1 }],
+    ["the question gets lost", { failures: 1, tells: false }],
+    ["the answer fails", { lost: 1 }],
+    ["the answer gets lost", { lost: 1, tells: false }],
+  ] as const;
+
+  test.each(LOST)("nothing jumps if %s", async (_, trouble) => {
+    const { player, pass, world, measured } = await scene(SWITCHED, 60);
+    player.play();
+    const seen = await pass(300);
+    Object.assign(world, trouble);
+    seen.push(...(await pass(20_000)));
+    expect([player.silent, player.running]).toEqual([false, true]);
+    const steps = seen.slice(1).map(({ time }, i) => time - (seen[i]?.time ?? 0));
+    expect(Math.min(...steps)).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...steps)).toBeLessThanOrEqual(0.0201);
+    // It has waited for the answer, but not longer.
+    const waited = "tells" in trouble ? 15 : 0;
+    expect(player.time / 1e9).toBeGreaterThan(20.2 - waited - 0.2);
+    await Promise.all([player.pause(), pass(300)]);
+    expect((await measured()).time).toBeCloseTo(player.time / 1e9, 9);
+  });
+
+  test.each(LOST)("a switch acts at its moment if %s", async (_, trouble) => {
+    const { player, pass, world, measured, calls } = await scene(SWITCHED, 60);
+    player.play();
+    await pass(500);
+    const before = player.time / 1e9;
+    Object.assign(world, trouble);
+    player.change([set("sw", "closed", true)]);
+    const seen = await pass(20_000);
+    const steps = seen.slice(1).map(({ time }, i) => time - (seen[i]?.time ?? 0));
+    expect(Math.min(...steps)).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...steps)).toBeLessThanOrEqual(0.0201);
+    const sent = calls.filter(({ commands }) => commands);
+    expect(sent).toHaveLength(2);
+    expect(sent[1]).toEqual({ ...sent[0], again: true });
+    // It acts exactly when the view has said. There, the picture waits for the answer.
+    const moment = (sent[0]?.now ?? 0) / 1e9;
+    expect(moment - before).toBeLessThan(0.1);
+    for (const { time, current } of seen.filter((one) => one.time !== moment)) {
+      expect(current, `${time} s`).toBeCloseTo(time < moment ? 0 : 0.06, 4);
+    }
+    await Promise.all([player.pause(), pass(300)]);
+    expect((await measured()).time).toBeCloseTo(player.time / 1e9, 9);
+  });
+
+  test("a change that was never answered does not undo what the agent has done since", async () => {
+    const { player, pass, world, ask, lab } = await scene(SWITCHED);
+    const change = async () => {
+      player.change([set("r1", "resistance", 200)]);
+      await pass(100);
+      expect(player.silent).toBe(true);
+      expect(player.scene?.parts[2]?.props.resistance).toBe(200);
+    };
+    const again = async () => {
+      world.failures = 0;
+      world.lost = 0;
+      player.refresh();
+      await pass(100);
+      expect(player.silent).toBe(false);
+      return player.scene?.parts[2]?.props.resistance;
+    };
+    world.failures = 2;
+    await change();
+    const commands = [{ command: "setProp", part: "r1", name: "resistance", value: 300 }];
+    await ask("edit_lab", { lab, commands });
+    expect(await again()).toBe(300);
+    // But if there is nothing newer, it counts, whether the program knows it or not.
+    world.failures = 2;
+    await change();
+    expect(await again()).toBe(200);
+    await ask("edit_lab", { lab, commands });
+    player.refresh();
+    await pass(100);
+    world.lost = 2;
+    await change();
+    expect(await again()).toBe(200);
+    // What is done afterwards is new.
+    world.failures = 2;
+    await change();
+    await ask("edit_lab", { lab, commands });
+    world.failures = 0;
+    player.change([set("r1", "resistance", 250)]);
+    await pass(100);
+    expect(player.scene?.parts[2]?.props.resistance).toBe(250);
   });
 
   test("nothing is asked before the chat app has told which lab it is", async () => {

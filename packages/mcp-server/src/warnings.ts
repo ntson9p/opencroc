@@ -9,18 +9,27 @@ import {
   type Scene,
   splitEnd,
 } from "@lab/model";
-import type { Breaking } from "./looking.ts";
+import type { Ahead } from "./looking.ts";
 import { shown } from "./values.ts";
 
-/** What has broken or will break, and when. */
-export function breakingText(
-  { within, notices }: Breaking,
+const NOT_BROKEN = "A real part would break. Here it does not, because protectParts is on.";
+
+/** What will happen, if nobody has noticed it yet. */
+export function comingTexts(
+  { breaking, overloads }: Pick<Ahead, "breaking" | "overloads">,
+  known: readonly EngineNotice[],
   scene: Scene,
   parts: Registry,
 ): string[] {
-  return notices.map(
-    (notice) =>
-      `Within the next ${shown(within, "s")}, ${brokenBecause(notice, scene, parts, true)}. All values are those before that.`,
+  const keys = new Set(known.map(keyOf));
+  return [...(breaking ? [breaking] : []), ...overloads].flatMap(({ within, notices }) =>
+    notices
+      .filter((notice) => !keys.has(keyOf(notice)))
+      .map((notice) => {
+        const after =
+          notice.code === "circuit.overloaded" ? NOT_BROKEN : "All values are those before that.";
+        return `Within the next ${shown(within, "s")}, ${brokenBecause(notice, scene, parts, true)}. ${after}`;
+      }),
   );
 }
 
@@ -183,20 +192,23 @@ function limitOf(part: Part | undefined, limit: string | undefined, parts: Regis
   return `${limit} (${shown(typeof value === "number" ? value : prop.default, prop.unit)})`;
 }
 
-/** Why a part has broken, or will break, without the full stop. */
+/** Why a part has broken, or will break or trip, without the full stop. */
 export function brokenBecause(
-  { part: id, limit }: EngineNotice,
+  { code, part: id, limit }: EngineNotice,
   scene: Scene,
   parts: Registry,
   soon = false,
 ): string {
   const part = scene.parts.find((one) => one.id === id);
   const [is, long] = soon ? ["is", ""] : ["was", " for too long"];
-  if (part?.type === "circuit.fuse") {
-    const verb = soon ? "will blow" : "blew";
+  if (part?.type === "circuit.fuse" || code === "circuit.tripped") {
+    const [will, has] = code === "circuit.tripped" ? ["trip", "has tripped"] : ["blow", "blew"];
+    const verb = soon ? `will ${will}` : has;
     return `${id} ${verb}, because the current ${is} larger than ${limitOf(part, limit, parts)}`;
   }
-  const verb = soon ? "will break" : "broke";
+  const [will, has] =
+    code === "circuit.overloaded" ? ["be overloaded", "is overloaded"] : ["break", "broke"];
+  const verb = soon ? `will ${will}` : has;
   if (limit === "maxOverload") {
     const rated = limitOf(part, "ratedPower", parts);
     return `${id} ${verb}, because its power ${is} more than ${limitOf(part, limit, parts)} times its ${rated}${long}`;
@@ -217,13 +229,13 @@ export function noticeText(
     case "circuit.broken":
       return `${brokenBecause(notice, scene, parts)}. No current flows through it now. Change the cause first. Then replace it (replacePart), or begin again (run_lab with "restart": true).`;
     case "circuit.overloaded":
-      return `${id} is overloaded: ${limitOf(part, limit, parts)} is exceeded. A real part would break. Here it does not, because protectParts is on. Change the circuit so that it stays within the limit.`;
+      return `${id} is overloaded: ${limitOf(part, limit, parts)} is exceeded. ${NOT_BROKEN} Change the circuit so that it stays within the limit.`;
     case "circuit.shortCircuit":
       return `${id} is short-circuited: almost nothing limits its current. Put something that uses energy between its points, such as a resistor or a lamp.`;
     case "circuit.noGround":
       return `${id} works from 0 V, but nothing in its circuit says where 0 V is. Add a circuit.ground and connect it, usually to the minus of the supply.`;
     case "circuit.tripped":
-      return `${id} has tripped, because the current was larger than ${limitOf(part, limit, parts)}. Change the cause first. Then switch it off and on: setProp "closed" to false, let some time pass, and set it to true. Or begin again (run_lab with "restart": true).`;
+      return `${brokenBecause(notice, scene, parts)}. Change the cause first. Then switch it off and on: setProp "closed" to false, let some time pass, and set it to true. Or begin again (run_lab with "restart": true).`;
     case "circuit.incomplete": {
       const reasons = circuitOf(scene, id)
         .map((one) => {

@@ -1,7 +1,8 @@
 import { EngineFailure, type EngineNotice, type Explanation } from "@lab/engine-client";
 import { LONGEST_PERIOD, periodsFor, shortened } from "./rhythm.ts";
-import { type Simulation, seconds, type Visit, worse } from "./simulation.ts";
+import { type Simulation, seconds, TRIPPED, type Visitor, worse } from "./simulation.ts";
 import { type Average, Sum, Swing } from "./sums.ts";
+import { keyOf } from "./warnings.ts";
 import { TooLong, type Work } from "./work.ts";
 
 type Numbers = Float64Array<ArrayBuffer>;
@@ -9,6 +10,8 @@ type Numbers = Float64Array<ArrayBuffer>;
 const SECOND = 1e9;
 /** When to look what has become of a value, in nanoseconds. */
 const LATER = [SECOND, 10 * SECOND] as const;
+/** Seconds that this looks ahead, if that does not take too long. */
+export const FURTHEST = 10;
 /** Steps that averages may take. The same on every computer, so that replies are too. */
 const STEPS = 400_000;
 /** With more parts than this, each step takes longer, so that fewer have to do. */
@@ -36,13 +39,16 @@ export interface Ahead extends Meters {
   readonly later: readonly Later[];
   /** How values have moved during the second half of this time. */
   readonly swings: readonly Swing[];
-  /** What breaks first. Nothing after that is known. */
-  readonly breaking?: Breaking;
+  /** What breaks or trips first. Nothing after that is known. */
+  readonly breaking?: Coming;
+  /** Protected parts that will be overloaded. Everything goes on all the same. */
+  readonly overloads: readonly Coming[];
   /** Seconds that this has looked ahead. */
   readonly reach: number;
 }
 
-export interface Breaking {
+/** Something that is not so yet. */
+export interface Coming {
   /** Seconds from now, as a round number that is not too small. */
   readonly within: number;
   readonly notices: readonly EngineNotice[];
@@ -55,9 +61,11 @@ export interface Looking {
   readonly steps?: number;
 }
 
-const isBroken = ({ code }: EngineNotice) => code === "circuit.broken";
+/** After that, nothing is as it was before. */
+const isBroken = ({ code }: EngineNotice) => code === "circuit.broken" || code === TRIPPED;
+const isOverloaded = ({ code }: EngineNotice) => code === "circuit.overloaded";
 
-/** Moments at which to look whether something has broken: ten in the first second. */
+/** Moments at which to look whether something has happened: ten in the first second. */
 const between = (after: number) => (after < SECOND * (1 - 1e-9) ? SECOND / 10 : SECOND);
 const nextLook = (after: number) =>
   (Math.floor(after / between(after) + 1e-6) + 1) * between(after);
@@ -66,10 +74,10 @@ const roundedUp = (after: number) => {
   return Math.ceil(after / step - 1e-6) * step;
 };
 
-/** 0.5 for 0.57. */
-function roundedDown(value: number): number {
-  const power = 10 ** Math.floor(Math.log10(value));
-  return Math.floor(value / power) * power;
+/** 0.5 for 0.57, or 0.57 for 0.578 with two digits. */
+export function roundedDown(value: number, digits = 1): number {
+  const power = 10 ** (Math.floor(Math.log10(value)) - digits + 1);
+  return Math.floor(value / power + 1e-9) * power;
 }
 
 /** One look into the future of a scene. It has to end where it began, see `Simulation.ahead`. */
@@ -78,11 +86,13 @@ class Look {
   readonly #work: Work;
   readonly #begin: number;
   readonly #count: number;
-  readonly #broken: ReadonlySet<string>;
-  #values: Numbers;
+  /** What was so before, or has been noticed. */
+  readonly #known: Set<string>;
+  readonly #values: Numbers;
   #sums: Sum[] = [];
   swings: Swing[] = [];
-  breaking: Breaking | undefined;
+  breaking: Coming | undefined;
+  readonly overloads: Coming[] = [];
   /** Steps that are left, and those that were made. */
   left = 0;
   taken = 0;
@@ -94,21 +104,22 @@ class Look {
     this.#work = work;
     this.#begin = simulation.time;
     this.#count = present.length;
-    this.#values = present;
-    this.#broken = new Set(
-      simulation
-        .notices()
-        .filter(isBroken)
-        .map(({ part }) => part),
-    );
+    this.#values = present.slice();
+    this.#known = new Set(simulation.troubles().map(keyOf));
   }
 
-  readonly #visit: Visit = (time, row) => {
-    const after = time - this.#begin;
-    for (const [i, sum] of this.#sums.entries()) sum.add(row[i] ?? Number.NaN, after - this.after);
-    for (const [i, swing] of this.swings.entries()) swing.add(row[i] ?? Number.NaN);
-    this.after = after;
-    this.#values = row;
+  readonly #visitor: Visitor = {
+    see: (time, row) => {
+      for (const [i, sum] of this.#sums.entries()) sum.see(row[i] ?? Number.NaN);
+      for (const [i, swing] of this.swings.entries()) swing.add(row[i] ?? Number.NaN);
+      this.after = time - this.#begin;
+      this.#values.set(row);
+    },
+    add: (nanos, means, squares) => {
+      for (const [i, sum] of this.#sums.entries()) {
+        sum.add(nanos, means[i] ?? Number.NaN, squares[i] ?? Number.NaN);
+      }
+    },
   };
 
   /** Tells whether it has got there: not if something breaks, or if there are no steps left. */
@@ -121,19 +132,18 @@ class Look {
         next,
         this.#count,
         this.#work,
-        this.#visit,
+        this.#visitor,
         this.left,
       );
       this.left -= taken;
       this.taken += taken;
-      // The engine uses its memory again.
-      this.#values = this.#values.slice();
-      const notices = this.#simulation
-        .notices()
-        .filter((notice) => isBroken(notice) && !this.#broken.has(notice.part));
-      if (notices.length > 0) {
-        this.breaking = { notices, within: seconds(roundedUp(this.after)) };
-      }
+      const fresh = this.#simulation.troubles().filter((one) => !this.#known.has(keyOf(one)));
+      const within = seconds(roundedUp(this.after));
+      const broken = fresh.filter(isBroken);
+      const overloaded = fresh.filter(isOverloaded);
+      if (broken.length > 0) this.breaking = { within, notices: broken };
+      if (overloaded.length > 0) this.overloads.push({ within, notices: overloaded });
+      for (const notice of [...broken, ...overloaded]) this.#known.add(keyOf(notice));
     }
     return !this.breaking;
   }
@@ -155,7 +165,7 @@ class Look {
   }
 
   get present(): Numbers {
-    return this.#values.slice(0, this.#count);
+    return this.#values.slice();
   }
 }
 
@@ -177,7 +187,10 @@ export async function look(
   const explanations = explainAll();
   const rhythm = shortened(simulation.rhythm, longest);
   const uneven = rhythm?.fits === false;
-  const now: Ahead = { present, explanations, uneven, later: [], swings: [], reach: 0 };
+  const now: Ahead = {
+    ...{ present, explanations, uneven },
+    ...{ later: [], swings: [], overloads: [], reach: 0 },
+  };
   if (!rhythm && steps === 0) return now;
 
   return simulation.ahead(async () => {
@@ -199,6 +212,7 @@ export async function look(
     const shown: Ahead = {
       ...now,
       ...(averages ? { averages } : {}),
+      overloads: one.overloads,
       // At the first moment, the engine has not seen the largest values yet.
       explanations: explainAll().map((after, i) => worse(explanations[i] ?? after, after)),
     };
@@ -218,7 +232,7 @@ async function whatFollows(
   one: Look,
   span: number,
   possible: number,
-): Promise<Pick<Ahead, "later" | "swings" | "breaking" | "reach">> {
+): Promise<Pick<Ahead, "later" | "swings" | "breaking" | "overloads" | "reach">> {
   const later: Later[] = [];
   const note = () => {
     const averages = span > 0 ? { averages: one.averages } : {};
@@ -248,6 +262,6 @@ async function whatFollows(
   }
   // A quick circuit without a rhythm of its own: better a shorter look than none.
   if (later.length === 0 && !one.breaking && span === 0 && one.after > 0) note();
-  const { breaking, swings, after } = one;
-  return { later, swings, reach: seconds(after), ...(breaking ? { breaking } : {}) };
+  const { breaking, overloads, swings, after } = one;
+  return { later, swings, overloads, reach: seconds(after), ...(breaking ? { breaking } : {}) };
 }

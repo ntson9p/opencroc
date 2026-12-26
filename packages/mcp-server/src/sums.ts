@@ -12,7 +12,7 @@ export interface Average {
   readonly alternates: boolean;
 }
 
-/** Follows one quantity, step by step of the engine. */
+/** Follows one quantity. The engine adds up the values, because it knows how they bend. */
 export class Sum {
   min: number;
   max: number;
@@ -27,15 +27,18 @@ export class Sum {
     this.last = first;
   }
 
-  /** `nanos` is the time since the last value. */
-  add(value: number, nanos: number): void {
-    // The trapezium rule is nearly exact for whole periods, see `crates/wasm/src/meter.rs`.
-    this.#area += (nanos * (this.last + value)) / 2;
-    this.#squares += (nanos * (this.last ** 2 + value ** 2)) / 2;
-    this.#nanos += nanos;
+  /** The value after one more step of the engine. */
+  see(value: number): void {
     this.last = value;
     if (value < this.min) this.min = value;
     if (value > this.max) this.max = value;
+  }
+
+  /** What the engine has found for so many nanoseconds more. */
+  add(nanos: number, mean: number, square: number): void {
+    this.#nanos += nanos;
+    this.#area += nanos * mean;
+    this.#squares += nanos * square;
   }
 
   get average(): Average {
@@ -52,38 +55,60 @@ export class Sum {
 
 /** Going back by this share of the whole range is a change of direction, not a ripple. */
 const TURN = 0.3;
+/** Something dies out if no way in the second half reaches this share of the longest one. */
+const LASTS = 0.7;
 
 /** Notices whether a value goes up and down again and again. */
 export class Swing {
   low: number;
   high: number;
-  #turns = 0;
+  /** Where it began, and all places where it has changed its direction. */
+  readonly #turns: number[];
+  #last: number;
   #rises: boolean | undefined;
-  /** The furthest value in this direction. */
-  #mark: number;
 
   constructor(first: number) {
     this.low = first;
     this.high = first;
-    this.#mark = first;
+    this.#turns = [first];
+    this.#last = first;
   }
 
   add(value: number): void {
     if (value < this.low) this.low = value;
     if (value > this.high) this.high = value;
-    const way = value - this.#mark;
-    if (way === 0) return;
-    this.#rises ??= way > 0;
-    if (way > 0 === this.#rises) {
-      this.#mark = value;
-    } else if (Math.abs(way) > TURN * (this.high - this.low)) {
-      this.#turns += 1;
-      this.#rises = !this.#rises;
-      this.#mark = value;
+    if (value === this.#last) return;
+    const rises = value > this.#last;
+    if (this.#rises === !rises) this.#turns.push(this.#last);
+    this.#rises = rises;
+    this.#last = value;
+  }
+
+  /** How far it went each time, without ripples and without the last, unfinished way. */
+  get #ways(): number[] {
+    const least = TURN * (this.high - this.low);
+    const ways: number[] = [];
+    let begin = this.#turns[0] ?? 0;
+    let end = begin;
+    for (const value of [...this.#turns, this.#last]) {
+      const isFar = Math.abs(value - end) > least;
+      if (begin === end) {
+        if (isFar) end = value;
+      } else if (value > end === end > begin) {
+        end = value;
+      } else if (isFar) {
+        ways.push(Math.abs(end - begin));
+        [begin, end] = [end, value];
+      }
     }
+    return ways;
   }
 
   get repeats(): boolean {
-    return this.#turns >= 2;
+    const ways = this.#ways;
+    const longest = (some: readonly number[]) => some.reduce((most, way) => Math.max(most, way), 0);
+    return (
+      ways.length >= 2 && longest(ways.slice(Math.ceil(ways.length / 2))) >= LASTS * longest(ways)
+    );
   }
 }

@@ -101,6 +101,7 @@ const player = new Player({
     schedule();
   },
   clock: () => performance.now(),
+  wait: (milliseconds) => new Promise((ring) => setTimeout(ring, milliseconds)),
 });
 const bench = new Bench({
   canvas,

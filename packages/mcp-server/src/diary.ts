@@ -28,8 +28,12 @@ export type Notices = ReadonlyMap<string, EngineNotice>;
 /** What was noticed at some moment, in nanoseconds. */
 interface Look {
   readonly time: number;
-  readonly notices: Notices;
+  readonly notices: Map<string, EngineNotice>;
 }
+
+const OVERLOADED = "circuit.overloaded";
+/** With alternating current, these come and go although their cause does not. */
+const FLICKERING: readonly string[] = ["circuit.shortCircuit", OVERLOADED];
 
 /** That a circuit is no longer complete only follows from something else. */
 const isEvent = ({ code }: EngineNotice) => code !== "circuit.incomplete";
@@ -77,6 +81,13 @@ export class Diary {
           if (!(error instanceof EngineFailure || error instanceof TooLong)) throw error;
         }
       });
+      // A part that is overloaded at the end of that period, but not now, only begins to be so.
+      const [now, last] = [listed(simulation.troubles()), looks.at(-1)?.notices];
+      for (const { notices } of looks) {
+        for (const [key, { code }] of notices) {
+          if (code === OVERLOADED && last?.has(key) && !now.has(key)) notices.delete(key);
+        }
+      }
     }
     return new Diary(simulation, period, looks);
   }
@@ -138,21 +149,16 @@ export class Diary {
 }
 
 /**
- * What counts after several looks during one period: a short circuit even if it was only
- * seen once, an overload if it was there most of the time, and otherwise the last look.
+ * What counts after several looks during one period: a short circuit or an overload even
+ * if it was only seen once, and otherwise the last look.
  */
 export function counting(looks: readonly Notices[]): Notices {
   const counts = new Map(looks.at(-1));
-  const all = new Map(looks.flatMap((notices) => [...notices]));
-  for (const [key, notice] of all) {
-    const share = looks.filter((notices) => notices.has(key)).length;
-    // For a resistor, this is so if its average power is too large.
-    const isOverloaded = notice.code === "circuit.overloaded" && 2 * share >= looks.length;
-    if (notice.code === "circuit.shortCircuit" || isOverloaded) counts.set(key, notice);
-    else if (notice.code === "circuit.overloaded") counts.delete(key);
+  for (const [key, notice] of looks.flatMap((notices) => [...notices])) {
+    if (FLICKERING.includes(notice.code)) counts.set(key, notice);
   }
   return counts;
 }
 
-export const listed = (notices: readonly EngineNotice[]): Notices =>
+export const listed = (notices: readonly EngineNotice[]): Map<string, EngineNotice> =>
   new Map(notices.map((notice) => [keyOf(notice), notice]));

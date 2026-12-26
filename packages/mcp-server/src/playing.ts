@@ -59,6 +59,8 @@ interface Noticed {
 }
 
 export interface PlayInput {
+  /** The view that uses the clock now. */
+  readonly view?: string | undefined;
   readonly quantities: readonly string[];
   readonly sums: readonly Sum[];
   readonly recorded: readonly string[];
@@ -130,7 +132,10 @@ export async function play(job: Job, input: PlayInput): Promise<Piece> {
   return { ...(await piecePlayed(job, input)), recorded };
 }
 
-async function piecePlayed(job: Job, { quantities, sums, seconds }: PlayInput): Promise<Piece> {
+async function piecePlayed(
+  job: Job,
+  { view, quantities, sums, seconds }: PlayInput,
+): Promise<Piece> {
   const { lab, scene, parts, simulation, work } = job;
   const units = [
     ...quantities.map((name) => unitIn(name, scene, parts)),
@@ -156,6 +161,7 @@ async function piecePlayed(job: Job, { quantities, sums, seconds }: PlayInput): 
   const every = count > MANY ? LONG_FRAME : FRAME;
   const start = work.now();
   const film = await simulation.play(
+    view,
     { averages: quantities, combined: sums },
     every,
     Math.max(Math.round((seconds * SECOND) / every), 1),

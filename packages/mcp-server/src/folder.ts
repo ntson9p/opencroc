@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { mkdir, open, realpath, rename, rm, stat } from "node:fs/promises";
+import { lstat, mkdir, open, readdir, realpath, rename, rm, stat } from "node:fs/promises";
 import { basename, dirname, join, relative, sep } from "node:path";
 import { MAX_FILE_BYTES } from "@lab/model";
 import { fail } from "./problem.ts";
@@ -45,6 +45,10 @@ function piecesOf(file: string, endings: readonly string[]): string[] {
   return pieces;
 }
 
+/** Windows and macOS find a file also if its name was written a little differently. */
+const isSame = (one: string, other: string) =>
+  one.normalize().toLowerCase() === other.normalize().toLowerCase();
+
 /** Writes a new file, or nothing at all. */
 async function create(place: string, data: Uint8Array | string): Promise<void> {
   const handle = await open(place, "wx");
@@ -70,16 +74,42 @@ export async function openFolder(path: string): Promise<Folder> {
   const inside = async (place: string, file: string): Promise<string> => {
     const real = await realpath(place);
     const way = relative(root, real);
-    if (way === ".." || way.startsWith(`..${sep}`) || join(root, way) !== real || real !== place) {
+    if (
+      way === ".." ||
+      way.startsWith(`..${sep}`) ||
+      join(root, way) !== real ||
+      !isSame(real, place)
+    ) {
       fail(`"${file}" leads out of the chosen folder, or through a link. Use another name.`);
     }
     return real;
   };
 
+  /**
+   * Where a file is, or would be. An "à" may be stored as one character or as two, which
+   * nobody can see, and most systems take these for different names.
+   */
+  const placeOf = async (file: string, endings: readonly string[]): Promise<string> => {
+    let at = root;
+    for (const piece of piecesOf(file, endings)) {
+      const next = join(at, piece);
+      const isThere = await lstat(next).then(
+        () => true,
+        () => false,
+      );
+      const names = isThere ? [] : await readdir(at).catch(() => []);
+      const twin = names.find((name) => name.normalize() === piece.normalize());
+      at = twin === undefined ? next : join(at, twin);
+      // Nothing behind a link is even looked at.
+      if (isThere || twin !== undefined) await inside(at, file);
+    }
+    return at;
+  };
+
   return {
     async read(file) {
-      const place = join(root, ...piecesOf(file, LABS));
       try {
+        const place = await placeOf(file, LABS);
         const real = await inside(place, file);
         const handle = await open(real, "r");
         try {
@@ -101,9 +131,9 @@ export async function openFolder(path: string): Promise<Folder> {
     },
 
     async write(file, data, { endings, overwrite }) {
-      const place = join(root, ...piecesOf(file, endings));
-      const folder = dirname(place);
       try {
+        const place = await placeOf(file, endings);
+        const folder = dirname(place);
         // Step by step, so that no folder is made behind a link.
         let at = root;
         for (const piece of relative(root, folder).split(sep).filter(Boolean)) {

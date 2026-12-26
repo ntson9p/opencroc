@@ -10,16 +10,14 @@ import {
 } from "@lab/model";
 import { withValue } from "./commands.ts";
 import { Diary } from "./diary.ts";
-import { type Ahead, look, type Meters } from "./looking.ts";
+import { type Ahead, FURTHEST, look, type Meters, roundedDown } from "./looking.ts";
 import { explain, fail } from "./problem.ts";
 import { type Certainty, certaintyOf, differ, type Quantity, Reader, rounder } from "./readings.ts";
-import { type Simulation, seconds, worse } from "./simulation.ts";
+import { type Simulation, seconds, type Visitor, worse } from "./simulation.ts";
 import { type Average, Sum } from "./sums.ts";
-import { quantity, rounded, shown, shownValue } from "./values.ts";
-import { breakingText, brokenBecause, circuitWarnings, limited, noticeText } from "./warnings.ts";
+import { quantity, shown, shownValue } from "./values.ts";
+import { brokenBecause, circuitWarnings, comingTexts, limited, noticeText } from "./warnings.ts";
 import { TooLong, type Work } from "./work.ts";
-
-type Numbers = Float64Array<ArrayBuffer>;
 
 const SECOND = 1e9;
 /** How often to look for events if the agent does not see the time in between. */
@@ -48,6 +46,20 @@ export const filled = <Item>(name: string, items: readonly Item[]) =>
 /** For supplies without a common period. */
 const UNEVEN =
   "The supplies have frequencies that do not fit together, so averages and effective values depend on the moment. For better ones, use run_lab over a longer time.";
+/** The same for pictures, which wait less long than `measure`. */
+export const UNEVEN_HERE =
+  "The supplies have frequencies that only fit together after a long time. The averages and effective values here do not wait for that, so they depend on the moment. For better ones, use measure.";
+
+/** What is not known about the future, if anything. */
+export function limitsOf({ reach, breaking }: Ahead): string[] {
+  if (breaking || reach > FURTHEST * (1 - 1e-6)) return [];
+  const later = "What breaks or changes after that is not known.";
+  return [
+    reach > 0
+      ? `This looks only ${shown(roundedDown(reach, 2), "s")} ahead, because so much happens in this circuit that more would take too long. ${later}`
+      : `So much happens in this circuit that looking ahead would take too long. ${later}`,
+  ];
+}
 
 // ---- run_lab ----
 
@@ -75,13 +87,20 @@ export async function run(job: Job, { quantities, samples, ...input }: RunInput)
   const times = [start];
   const values = quantities.map((one, i) => [reader.read(one, first[i] ?? Number.NaN, start)]);
   let last = start;
-  const visit = (time: number, row: Numbers) => {
-    for (const [i, sum] of sums.entries()) sum.add(row[i] ?? Number.NaN, time - last);
-    last = time;
+  const visitor: Visitor = {
+    see: (time, row) => {
+      for (const [i, sum] of sums.entries()) sum.see(row[i] ?? Number.NaN);
+      last = time;
+    },
+    add: (nanos, means, squares) => {
+      for (const [i, sum] of sums.entries()) {
+        sum.add(nanos, means[i] ?? Number.NaN, squares[i] ?? Number.NaN);
+      }
+    },
   };
   const goTo = async (goal: number) => {
     if (goal > simulation.time) {
-      await simulation.advance(goal - simulation.time, names.length, work, visit);
+      await simulation.advance(goal - simulation.time, names.length, work, visitor);
     }
   };
 
@@ -322,10 +341,12 @@ export async function measure(job: Job, input: MeasureInput) {
   });
 
   const events = diary.events(scene, parts);
-  const { breaking, reach } = ahead;
-  const changing = quantities.flatMap(({ name, unit }, i) => {
-    const { next, range } = measured[i] as Measured;
-    const show = (value: number) => shown(rounded(value, unit), unit);
+  const { breaking } = ahead;
+  const changing = quantities.flatMap((quantity, i) => {
+    const { name, unit } = quantity;
+    const { next, range, explanation } = measured[i] as Measured;
+    const round = rounder(quantity, explanation);
+    const show = (value: number) => shown(round(reader.read(quantity, value, nanos)), unit);
     if (range) return `${name} goes up and down between ${show(range[0])} and ${show(range[1])}.`;
     const [one, other] = next;
     if (!one) return [];
@@ -333,7 +354,7 @@ export async function measure(job: Job, input: MeasureInput) {
     return `${name} is still changing: ${shown(one.after, "s")} later it will be ${show(one.value)}${further}.`;
   });
   const warnings = [
-    ...(breaking ? breakingText(breaking, scene, parts) : []),
+    ...comingTexts(ahead, diary.lasting, scene, parts),
     // Everything changes then, which is nothing to wait for.
     ...(changing.length > 0 && !breaking
       ? [`${changing.join(" ")} Use "wait" to measure later, or run_lab to see how values change.`]
@@ -341,17 +362,7 @@ export async function measure(job: Job, input: MeasureInput) {
     ...(ahead.uneven ? [UNEVEN] : []),
     ...circuitWarnings(scene, parts, diary.lasting).warnings,
   ];
-  const isShort = !breaking && reach < 1;
-  const notes = [
-    ...reader.notes,
-    ...(isShort
-      ? [
-          reach > 0
-            ? `This looks only ${shown(reach, "s")} ahead, because the frequency is so high. What breaks or changes later is not known.`
-            : "The frequency is so high that this cannot look ahead. What breaks or changes later is not known.",
-        ]
-      : []),
-  ];
+  const notes = [...reader.notes, ...limitsOf(ahead)];
   return {
     time: seconds(nanos),
     quantities: Object.fromEntries(results),
@@ -418,8 +429,13 @@ export async function sweep(job: Job, input: SweepInput) {
   const events: string[] = [];
   const problems: string[] = [];
   const rows: (Value | null)[][] = [];
-  /** Warnings, and where they are true. */
+  /** Warnings and notes, and where they are true. */
   const told = new Map<string, string[]>();
+  const limits = new Map<string, string[]>();
+  const placed = (texts: ReadonlyMap<string, readonly string[]>) =>
+    [...texts].map(([text, places]) =>
+      places.length === values.length ? text : `At ${some(places)}: ${text}`,
+    );
   for (const value of values) {
     const changed = withValue(lab, scene, property.part, property.prop, value);
     const copy = changed.scenes.find(({ id }) => id === scene.id) ?? scene;
@@ -450,11 +466,14 @@ export async function sweep(job: Job, input: SweepInput) {
         events.push(`At ${at(value)}: ${message}`);
       }
       for (const text of [
-        ...(breaking ? breakingText(breaking, copy, parts) : []),
+        ...comingTexts(ahead, diary.lasting, copy, parts),
         ...(ahead.uneven ? [UNEVEN] : []),
         ...circuitWarnings(copy, parts, diary.lasting).warnings,
       ]) {
         told.set(text, [...(told.get(text) ?? []), at(value)]);
+      }
+      for (const text of limitsOf(ahead)) {
+        limits.set(text, [...(limits.get(text) ?? []), at(value)]);
       }
     } catch (error) {
       if (!(error instanceof EngineFailure)) throw error;
@@ -470,9 +489,7 @@ export async function sweep(job: Job, input: SweepInput) {
           places.length === values.length ? "all values" : some(places)
         }. Use a longer "wait", or run_lab to see how it changes.`,
     ),
-    ...[...told].map(([text, places]) =>
-      places.length === values.length ? text : `At ${some(places)}: ${text}`,
-    ),
+    ...placed(told),
   ];
   const mixed = quantities.filter((_, i) => (kinds[i]?.size ?? 0) > 1).map(({ name }) => name);
   const notes = [
@@ -482,6 +499,7 @@ export async function sweep(job: Job, input: SweepInput) {
           `${mixed.join(", ")}: effective values where the direction changes all the time, otherwise averages.`,
         ]
       : []),
+    ...placed(limits),
   ];
   return {
     columns: [

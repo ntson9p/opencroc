@@ -169,18 +169,20 @@ Averages and effective values cover whole periods, at least one and about 0.1 s.
 - With several supplies or clocks, the period is the time after which all of them are where they were: 0.5 s for 50 Hz and 52 Hz.
 - If there is no such time within 10 s, or within 3,000 periods of the fastest one, the averages depend on the moment. A warning says so, and proposes `run_lab` over a longer time.
 - A period longer than 10 s is not waited for. Then all values are those of this moment.
-- A picture and its description show what the app shows. It does not wait for periods longer than 0.15 s.
+- A picture and its description show what the app shows. It does not wait for periods longer than 0.15 s. If averages depend on the moment for that reason, as with 50 Hz and 52 Hz, a warning says so and proposes `measure`.
 
-Notices about short circuits come and go within each period. So the program looks during one whole period. A short circuit counts if it is there at any moment of it, and an overloaded protected part if it is there at least half of the time: for an alternating current through a resistor, this is so if its average power is too large.
+Notices about short circuits come and go within each period. So the program looks during one whole period, and a short circuit counts if it is there at any moment of it. The same holds for a protected part that is hardly overloaded, which cools down a little between two peaks.
 
 ## Looking ahead
 
 Nobody should take the first moment for the usual state: a cold lamp takes several times its usual current, and an LED without a resistor works for a moment. So `measure`, `sweep`, and the tools that describe or change a lab, calculate what comes next, and then go back to the present moment.
 
-- They look 10 s ahead. If that takes too many steps, because the frequency is high, it is only 1 s, or even less. Then a note says how far.
-- **Breaking soon.** If a part will break in this time, a warning says which one, why, and within which time. The values are those before that. Nothing after that is looked at.
+- They look 10 s ahead. If that takes too many steps, for example because a frequency is high, it is only 1 s, or even less. Then a note says how far, and that nothing is known about what comes after that.
+- **Breaking soon.** If a part will break in this time, or a circuit breaker will trip, a warning says which one, why, and within which time. The values are those before that. Nothing after that is looked at.
+- **Overloaded soon.** The same for a protected part. It does not break, so everything goes on.
 - **Still changing.** If a value will be different after 1 s or after 10 s, a warning gives these later values, and proposes `wait` or `run_lab`. Different means: by more than 1%, and by more than its tolerance. For temperatures: by more than 1% of the distance to 20 °C, and by more than 0.5 K.
-- **Going up and down.** If a value repeats itself without an alternating supply, as in a flashing circuit, a warning gives its least and greatest value instead. Only the second half of the time counts for that, so that the beginning does not disturb.
+- **Going up and down.** If a value repeats itself without an alternating supply, as in a flashing circuit, a warning gives its least and greatest value instead. Only the second half of the time counts for that, so that the beginning does not disturb. A swing that dies out is still changing: it must still reach 70% of its largest range at the end.
+- These warnings give values as instruments show them: with their errors, and not more exactly than the tolerance allows.
 - A description gives the later value in brackets: "current 6.9 A (1 s later 500 mA)".
 
 ## Warnings about circuits
@@ -227,6 +229,7 @@ A lab with images, or one that is too large for a link, has none. The reply says
 ## Files
 
 - Only names inside of the folder, such as `week 3/lamps.lab.json`. Names that begin with `/` or a drive letter, or contain `..`, are refused. So is everything that leads out of the folder through a symbolic link.
+- A name is found however its letters with marks are stored: "à" can be one character or two, which nobody can see. Whether small and capital letters are the same depends on the system.
 - Only the endings `.lab` and `.lab.json` for labs, `.png` and `.svg` for pictures.
 - A file that exists is only replaced with `overwrite: true`. The message says so. It is replaced as a whole, or not at all. Two calls at the same time cannot both write a new file with the same name.
 - Missing folders inside of the folder are created.
@@ -263,15 +266,16 @@ For chat apps that support [MCP Apps](https://modelcontextprotocol.io/extensions
 - Chat apps do not allow WebAssembly in such views. So the program calculates, and the view asks it for short pieces ahead of time, with a tenth tool, `play_lab` ([below](#play_lab)). That tool is only offered to chat apps that support views, and is marked as "for the view only", so that the agent does not see it.
 - It loads nothing from the network.
 - If the program does not know the lab any more, for example in an old chat, the view says so and shows the last picture. So does a chat app that does not let views call tools.
-- If a call gets no answer, the view tries once more. Then it stops, says so, and tries again whenever the user does something. Nothing that the user has done is lost.
+- If a call fails, or gets no answer within 15 s, the view asks the same once more. Then it stops, says so, and tries again whenever the user does something. Nothing that the user has done is lost, unless somebody else has changed the lab since then.
 - If `draw_lab` has failed or was cancelled, the view stays empty.
 
 ### play_lab
 
-Input: `lab`, `scene`; `version` that the view knows; `now`, the simulated nanoseconds that it shows; `turn` from the last reply; `quantities` and `sums` of them that it needs; `recorded` for oscilloscopes; `commands` for what the user has used; `restart`; `seconds` (0 to 5); `link`.
+Input: `lab`, `scene`; `version` that the view knows; `view`, a name that the view has made up; `now`, the simulated nanoseconds that it shows; `goesOn`; `again`; `quantities` and `sums` of them that it needs; `recorded` for oscilloscopes; `commands` for what the user has used; `restart`; `seconds` (0 to 5); `link`.
 
 - **The clock goes back** to `now` first, because pieces are calculated ahead of what the user sees. So a switch acts at the moment that the user saw, and a paused lab stands at the moment that is shown. If the agent has used the clock since then, its moment counts, and the view follows.
-- **`turn`** counts how often a view has moved the clock. If it is not the one that the view knows, another view has used the clock. Then the clock does not go back. A view that asks for more without `now` gets `taken` instead of a piece, and stops.
+- **`view`** tells the program which view has used the clock last. If that was another one, the clock does not go back. A view that only `goesOn` with what it plays then gets `taken` instead of a piece, and stops.
+- **The same question can be asked twice.** Nobody knows whether a question without an answer was carried out. Because the clock goes back to `now`, the second answer is the same as the first. With `again`, `commands` only count if nobody else has changed the lab since `version`.
 - Then come `restart` and `commands`: only `setProp`, because nothing can be built in the view. Commands that are not possible any more, because the agent has just removed that part, are left out.
 - A lab that the program does not know gives `gone`, not an error. Everything else that fails may pass.
 - If the lab is not the `version` that the view knows, the reply holds the scene. If somebody else has changed it, the view does not know its names yet, so the reply holds nothing else.

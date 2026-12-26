@@ -13,9 +13,12 @@ import type { Work } from "./work.ts";
 
 type Numbers = Float64Array<ArrayBuffer>;
 
-/** Milliseconds of calculation without a pause for other calls. */
-const SLICE = 25;
-const FIRST_STEPS = 16;
+/**
+ * Steps of calculation without a pause for other calls. Always the same number, because
+ * no result may depend on the speed of the computer. They take a few milliseconds, or
+ * about 50 with hundreds of parts.
+ */
+const SLICE = 256;
 const SECOND = 1e9;
 export const seconds = (nanos: number): number => nanos / SECOND;
 
@@ -52,8 +55,13 @@ const LOOKS = [0.21, 0.47, 0.78, 1] as const;
 /** Moments that the live view can go back to. */
 const MARKS = 8;
 
-/** One moment of a run, for everything that adds up values over time. */
-export type Visit = (nanos: number, values: Numbers) => void;
+/** Follows a run, which is recorded. */
+export interface Visitor {
+  /** What everything was at the end of a step. Before and after a jump, both are told. */
+  see(nanos: number, values: Numbers): void;
+  /** During the last nanoseconds: means, and means of the squares. */
+  add?(nanos: number, means: Numbers, squares: Numbers): void;
+}
 
 /** One scene with its own clock. It goes on from call to call. */
 export class Simulation {
@@ -68,7 +76,7 @@ export class Simulation {
   /** Where pieces of the live view began, and where the clock stands after them. */
   #marks: { readonly time: number; readonly state: Uint8Array }[] = [];
   #played = -1;
-  #turn = 0;
+  #player: string | undefined;
 
   constructor(load: () => Promise<EngineModule>, parts: Registry) {
     this.#load = load;
@@ -80,9 +88,9 @@ export class Simulation {
     return this.#session?.time ?? 0;
   }
 
-  /** Counts how often a live view has moved the clock. So each of them can tell whether another has. */
-  get turn(): number {
-    return this.#turn;
+  /** The live view that has used the clock last. */
+  get player(): string | undefined {
+    return this.#player;
   }
 
   /** Back to 0. */
@@ -176,11 +184,11 @@ export class Simulation {
   }
 
   /**
-   * Moves the clock on, and visits every step of the engine and the end. `count` is the
-   * number of quantities for which `read` or `record` was called last.
+   * Moves the clock on, and shows every step of the engine and the end to the visitor,
+   * if `record` was called last, with `count` quantities.
    */
-  async advance(nanos: number, count: number, work: Work, visit?: Visit): Promise<void> {
-    await this.walk(this.time + nanos, count, work, visit);
+  async advance(nanos: number, count: number, work: Work, visitor?: Visitor): Promise<void> {
+    await this.walk(this.time + nanos, count, work, visitor);
   }
 
   /** The same, up to this time, but with at most `most` steps. Tells how many it took. */
@@ -188,27 +196,32 @@ export class Simulation {
     goal: number,
     count: number,
     work: Work,
-    visit?: Visit,
+    visitor?: Visitor,
     most = Number.POSITIVE_INFINITY,
   ): Promise<number> {
     const session = this.#running();
-    let steps = FIRST_STEPS;
     let taken = 0;
     while (session.time < goal && taken < most) {
-      const before = work.now();
-      const values = this.#guard(() =>
-        session.advance(goal - session.time, Math.min(steps, most - taken)),
-      );
-      if (visit) {
+      let last = session.time;
+      const values = this.#guard(() => session.advance(goal - last, Math.min(SLICE, most - taken)));
+      if (visitor) {
+        visitor.add?.(
+          session.time - last,
+          values.subarray(count, 2 * count),
+          values.subarray(2 * count, 3 * count),
+        );
         const rows = session.rows();
         for (let at = 0; at < rows.length; at += count + 1) {
-          visit(rows[at] ?? 0, rows.subarray(at + 1, at + 1 + count));
+          const time = rows[at] ?? 0;
+          visitor.see(time, rows.subarray(at + 1, at + 1 + count));
+          // A jump has two rows, but it is only one step.
+          if (time > last) taken += 1;
+          last = time;
         }
-        visit(session.time, values.subarray(0, count));
-        // Steps, not calls: how many calls it takes depends on the computer.
-        taken += Math.max(rows.length / (count + 1), 1);
+        // The end can lie within a step.
+        if (session.time > last) taken += 1;
+        visitor.see(session.time, values.subarray(0, count));
       }
-      steps = nextSteps(steps, work.now() - before);
       await work.breathe();
     }
     return taken;
@@ -216,7 +229,12 @@ export class Simulation {
 
   /** Records what follows from this moment on. */
   record(quantities: readonly string[]): Numbers {
-    return this.#select({ quantities, recorded: quantities });
+    return this.#select({
+      quantities,
+      averages: quantities,
+      squares: true,
+      recorded: quantities,
+    }).subarray(0, quantities.length);
   }
 
   /**
@@ -236,11 +254,11 @@ export class Simulation {
 
   /**
    * Goes back to a moment that the live view shows, because pieces are calculated ahead
-   * of it. Does nothing if somebody else has used the clock since its `turn`.
+   * of it. Does nothing if somebody else has used the clock since then.
    */
-  async back(nanos: number, turn: number, work: Work): Promise<void> {
+  async back(nanos: number, view: string | undefined, work: Work): Promise<void> {
     const session = this.#running();
-    if (turn !== this.#turn || session.time !== this.#played || nanos >= session.time) return;
+    if (view !== this.#player || session.time !== this.#played || nanos >= session.time) return;
     // Not to before the last change, because the lab was another one then.
     const mark = this.#marks.findLast(({ time }) => time <= nanos) ?? this.#marks[0];
     if (!mark) return;
@@ -251,14 +269,14 @@ export class Simulation {
       await this.advance(nanos - mark.time, 0, work);
     }
     this.#played = session.time;
-    this.#turn += 1;
   }
 
   /**
-   * Moves the clock on for the live view, frame by frame. `goesOn` may stop it earlier,
+   * Moves the clock on for a live view, frame by frame. `goesOn` may stop it earlier,
    * because it is better to play slowly than to wait.
    */
   async play(
+    view: string | undefined,
     selection: Pick<Selection, "combined"> & { readonly averages: readonly string[] },
     frame: number,
     count: number,
@@ -275,8 +293,7 @@ export class Simulation {
     const meters: Shown[] = [];
     const looks: Film["looks"] = [];
     let latest: (readonly EngineNotice[])[] = [];
-    this.#turn += 1;
-    let steps = FIRST_STEPS;
+    this.#player = view;
     for (let isLast = false; !isLast; ) {
       const begin = session.time;
       const sums = new Float64Array(size);
@@ -284,12 +301,11 @@ export class Simulation {
       for (const part of LOOKS) {
         const goal = begin + Math.round(part * frame);
         while (session.time < goal) {
-          const [before, from] = [work.now(), session.time];
-          packed = this.#guard(() => session.advance(goal - from, steps, READING));
+          const from = session.time;
+          packed = this.#guard(() => session.advance(goal - from, SLICE, READING));
           // Averages are those of each call.
           const share = (session.time - from) / frame;
           for (let i = 0; i < size; i += 1) sums[i] = (sums[i] ?? 0) + share * (packed[i] ?? 0);
-          steps = nextSteps(steps, work.now() - before);
           await work.breathe();
         }
         latest.push(this.notices());
@@ -308,13 +324,13 @@ export class Simulation {
   }
 
   /** What an oscilloscope sees from this moment on, step by step. The clock does not move. */
-  async watch(quantities: readonly string[], work: Work, visit: Visit): Promise<void> {
+  async watch(quantities: readonly string[], work: Work, see: Visitor["see"]): Promise<void> {
     const period = this.rhythm?.slowest ?? LONGEST_PERIOD;
     const nanos =
       period < LONGEST_PERIOD ? Math.ceil(SCOPE_PERIODS * period) : SCOPE_SECONDS * SECOND;
     await this.ahead(async () => {
       this.record(quantities);
-      await this.walk(this.time + nanos, quantities.length, work, visit, SCOPE_MOMENTS);
+      await this.walk(this.time + nanos, quantities.length, work, { see }, SCOPE_MOMENTS);
     });
   }
 
@@ -337,10 +353,6 @@ export class Simulation {
     return this.#scene?.parts.length ?? 0;
   }
 }
-
-/** So many steps that the next piece takes about as long as a slice should. */
-const nextSteps = (steps: number, took: number): number =>
-  Math.ceil((steps * SLICE) / Math.max(took, SLICE / 8));
 
 /** The explanation that promises less. */
 export function worse(one: Explanation, other: Explanation): Explanation {

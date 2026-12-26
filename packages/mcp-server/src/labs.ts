@@ -18,6 +18,8 @@ export class OpenLab {
   readonly #create: () => Simulation;
   lab: Lab;
   version = 1;
+  /** Which view has made each change, beginning with version 2. Nothing if it was the agent. */
+  readonly #authors: (string | undefined)[] = [];
   loose: LooseParts = new Map();
 
   constructor(
@@ -48,8 +50,16 @@ export class OpenLab {
     return this.#create();
   }
 
+  /** Whether nobody except this view has changed the lab since this version. */
+  isKnown(version: number | undefined, view: string | undefined): boolean {
+    if (version === undefined || version < 1) return false;
+    const authors = this.#authors.slice(version - 1);
+    return authors.every((author) => author !== undefined && author === view);
+  }
+
   /** Takes over what an edit has made. */
-  change(lab: Lab, loose: LooseParts): void {
+  change(lab: Lab, loose: LooseParts, view?: string): void {
+    this.#authors.push(view);
     this.lab = lab;
     this.loose = loose;
     this.version += 1;

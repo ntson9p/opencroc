@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { hashToLab } from "@lab/model";
@@ -45,6 +45,39 @@ describe("files", () => {
     await tools.ask("export_lab", { lab, file: "once.lab.json", overwrite: true });
     expect(await readFile(join(folder, "once.lab.json"), "utf8")).not.toBe(before);
     expect((await readdir(folder)).filter((name) => name.includes("tmp"))).toEqual([]);
+  });
+
+  // "à" is one character, or "a" and a mark above it. Files from a Mac often have the latter.
+  const [ONE, TWO] = ["Bài thực hành/đèn.lab.json", "ba\u0300i 2/đe\u0300n.lab.json"] as const;
+
+  test("a name is found however its letters with marks are stored", async () => {
+    const { lab } = await tools.build(LOOP);
+    await mkdir(join(folder, "ba\u0300i 2"));
+    await writeFile(join(folder, TWO), JSON.stringify(example));
+    const file = TWO.normalize("NFC");
+    expect(file).not.toBe(TWO);
+    const { lab: other } = await tools.ask("create_lab", { file });
+    expect((await tools.ask("export_lab", { lab: other })).json).toEqual(example);
+    // There are never two files whose names look the same.
+    expect(await tools.refused("export_lab", { lab, file })).toMatch(/exists already/);
+    await tools.ask("export_lab", { lab, file, overwrite: true });
+    expect(await readdir(join(folder, "ba\u0300i 2"))).toHaveLength(1);
+    expect((await readdir(folder)).filter((name) => name.normalize() === "bài 2")).toHaveLength(1);
+
+    await tools.ask("export_lab", { lab, file: ONE });
+    await tools.ask("create_lab", { file: ONE.normalize("NFD") });
+  });
+
+  test("small and capital letters count as much as the system says", async () => {
+    const { lab } = await tools.build(LOOP);
+    await tools.ask("export_lab", { lab, file: "Lamps.lab.json" });
+    const isSame = await stat(join(folder, "lamps.lab.json")).then(
+      () => true,
+      () => false,
+    );
+    const file = "lamps.lab.json";
+    if (isSame) await tools.ask("create_lab", { file });
+    else expect(await tools.refused("create_lab", { file })).toMatch(/There is no file/);
   });
 
   test("two calls at the same time never write the same file", async () => {

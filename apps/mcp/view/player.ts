@@ -12,6 +12,11 @@ const MOST_PASSED = 100;
 const PER_READING = 3;
 /** A question that was not answered is asked once more. */
 const TRIES = 2;
+/**
+ * Milliseconds that this waits for an answer. The program may still be busy with
+ * something that the agent wants, or the chat app has lost the question or the answer.
+ */
+const PATIENCE = 15_000;
 /** The speed is an average over about so many milliseconds. */
 const SPEED_TIME = 2000;
 
@@ -32,8 +37,10 @@ export interface Recorded {
 /** What `play_lab` takes and gives. See docs/spec/10a-mcp-details.md. */
 export interface PlayInput {
   readonly version?: number;
+  readonly view?: string;
   readonly now?: number;
-  readonly turn?: number;
+  readonly goesOn?: boolean;
+  readonly again?: boolean;
   readonly quantities?: readonly string[];
   readonly sums?: Measurable["combined"];
   readonly recorded?: readonly string[];
@@ -46,7 +53,6 @@ export interface PlayReply {
   readonly gone?: boolean;
   /** Another view has used the clock since then. */
   readonly taken?: boolean;
-  readonly turn?: number;
   readonly version: number;
   readonly level?: Level;
   readonly seed?: number;
@@ -148,6 +154,9 @@ export class Player {
   readonly #call: (input: PlayInput) => Promise<PlayReply>;
   readonly #changed: () => void;
   readonly #clock: () => number;
+  readonly #wait: (milliseconds: number) => Promise<void>;
+  /** By this, the program knows which view has used the clock. */
+  readonly #name = Math.random().toString(36).slice(2);
   #about: About | undefined;
   #version: number | undefined;
   #plan: Plan | undefined;
@@ -165,10 +174,10 @@ export class Player {
   #sync = true;
   /** Except if it is that of the program that counts. */
   #follow = true;
-  /** Which view has used the clock, as the program has said last. */
-  #turn: number | undefined;
   /** Changes that the program does not know yet, those of one moment together. */
   #waiting: SetProp[][] = [];
+  /** How many of them are older than the last question without an answer. */
+  #old = 0;
   /** Time stands still here, until the program has answered. */
   #limit = Number.POSITIVE_INFINITY;
   /** Milliseconds that an answer usually takes. */
@@ -185,11 +194,13 @@ export class Player {
     readonly call: (input: PlayInput) => Promise<PlayReply>;
     readonly changed: () => void;
     readonly clock: () => number;
+    readonly wait: (milliseconds: number) => Promise<void>;
   }) {
     this.#parts = options.parts;
     this.#call = options.call;
     this.#changed = options.changed;
     this.#clock = options.clock;
+    this.#wait = options.wait;
   }
 
   // ---- What there is to see ----
@@ -332,6 +343,7 @@ export class Player {
       last !== this.#sent &&
       last.every(({ part, name }, i) => changes[i]?.part === part && changes[i]?.name === name);
     if (isSame) this.#waiting.pop();
+    this.#old = Math.min(this.#old, this.#waiting.length);
     this.#waiting.push(changes);
     this.#scene = undefined;
     void this.#work();
@@ -394,22 +406,14 @@ export class Player {
   #idle: Promise<void> = Promise.resolve();
 
   async #ask(): Promise<void> {
-    let tries = 0;
     for (let kind = this.#next(); kind; kind = this.#next()) {
       const input = this.#question(kind);
       const begin = this.#clock();
-      let reply: PlayReply;
-      try {
-        reply = await this.#call(input);
-      } catch {
-        this.#again(input);
-        tries += 1;
-        if (tries < TRIES) continue;
-        this.#silent = true;
-        this.#running = false;
+      const reply = await this.#answer(input);
+      if (!reply) {
+        this.#giveUp(input);
         return;
       }
-      tries = 0;
       this.#silent = false;
       if (reply.gone) {
         this.#gone = true;
@@ -422,13 +426,34 @@ export class Player {
     }
   }
 
-  /** Nobody knows whether the program has got this. All of it can be said twice. */
-  #again({ now, turn, restart }: PlayInput): void {
+  /**
+   * Nobody knows whether a question without an answer has reached the program. So the
+   * same one is asked again, about the same moment: all of it can be said twice.
+   */
+  async #answer(input: PlayInput): Promise<PlayReply | undefined> {
+    for (let i = 0; i < TRIES; i += 1) {
+      try {
+        const reply = await Promise.race([
+          this.#call(i === 0 ? input : { ...input, again: true }),
+          this.#wait(PATIENCE),
+        ]);
+        if (reply) return reply;
+      } catch {
+        // Whatever the reason was, it may have passed.
+      }
+    }
+    return undefined;
+  }
+
+  /** Waits until somebody does something. */
+  #giveUp({ now, restart }: PlayInput): void {
+    this.#silent = true;
+    this.#running = false;
     this.#sent = undefined;
+    this.#old = this.#waiting.length;
     this.#sync = true;
     this.#restart ||= restart ?? false;
-    // A question for more has no `now` either, but the view knows its moment.
-    this.#follow ||= now === undefined && turn === undefined;
+    this.#follow ||= now === undefined;
   }
 
   #next(): "change" | "more" | undefined {
@@ -446,16 +471,16 @@ export class Player {
       sums: combined,
       recorded,
       seconds,
-      ...(this.#turn === undefined || this.#follow ? {} : { turn: this.#turn }),
+      view: this.#name,
     };
-    if (kind === "more") return usual;
+    const end = this.#pieces.at(-1)?.end ?? this.#time;
+    if (kind === "more") return { ...usual, now: end, goesOn: true };
     const [commands] = this.#waiting;
     this.#sent = commands;
     const restart = this.#restart;
     this.#restart = false;
     this.#sync = false;
     // The user sees time going on until the answer comes.
-    const end = this.#pieces.at(-1)?.end ?? this.#time;
     const wait = this.#running ? 1.2 * this.#delay * 1e6 : 0;
     const now = Math.round(Math.max(Math.min(this.#time + wait, end), this.#time));
     const follow = this.#follow;
@@ -465,6 +490,7 @@ export class Player {
       ...usual,
       ...(follow ? {} : { now }),
       ...(commands ? { commands } : {}),
+      ...(commands && this.#old > 0 ? { again: true } : {}),
       ...(restart ? { restart } : {}),
     };
   }
@@ -473,11 +499,11 @@ export class Player {
     this.#limit = Number.POSITIVE_INFINITY;
     if (commands) {
       this.#waiting.shift();
+      this.#old = Math.max(this.#old - 1, 0);
       this.#sent = undefined;
       this.#scene = undefined;
     }
     this.#version = reply.version;
-    this.#turn = reply.turn;
     const asked = this.#plan;
     if (reply.scene) {
       const { scene, level = "standard", images = {}, hasLink = false } = reply;
@@ -523,7 +549,7 @@ export class Player {
       notices,
       recorded: reply.recorded && { names: asked.recorded, data: reply.recorded },
     };
-    const goesOn = begin === (now ?? this.#pieces.at(-1)?.end) && begin >= this.#time;
+    const goesOn = begin === now && begin >= this.#time;
     if (!goesOn || restart || seconds === 0) {
       this.#jump(begin);
     } else {

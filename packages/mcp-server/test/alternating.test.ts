@@ -33,6 +33,13 @@ describe("whole periods", () => {
     const run = await ask("run_lab", { lab, seconds: 0.7, quantities: ["r1.current"] });
     expect(run.quantities["r1.current"].effective).toBeCloseTo(0.1697056, 4);
     expect(run.notes.join()).toMatch(/500 ms/);
+    // The app does not wait so long, and a picture shows the same as the app.
+    const { warnings, description } = await ask("draw_lab", { lab });
+    expect(description).toMatch(/\(effective\)/);
+    expect(warnings.join()).toMatch(/depend on the moment.*measure/);
+    // Nothing that is shown depends on it here.
+    const commands = [{ command: "setProp", part: "r1", name: "resistance", value: 100 }];
+    expect((await ask("edit_lab", { lab, commands })).warnings).toBeUndefined();
   });
 
   test("says if there is no such period", async () => {
@@ -155,38 +162,124 @@ describe("notices", () => {
     expect(run.warnings.filter((text: string) => /short/.test(text))).toHaveLength(1);
   });
 
-  test("one that begins later is one event", async () => {
-    const { lab } = await build([
-      add("s1", "acSupply", { frequency: 50 }),
-      add("p1", "clock", { frequency: 1 }),
-      add("n1", "nmos"),
-      add("a1", "ammeter"),
-      add("g1", "ground"),
-      add("sw1", "switch"),
+  test("one that is over soon after a switch has been closed", async () => {
+    const { lab } = await build([...SHORT.slice(0, 2), add("sw1", "switch")]);
+    const commands = [
       ...wires("s1.plus - sw1.a", "sw1.b - a1.a", "a1.b - s1.minus"),
-    ]);
+      { command: "setProp", part: "sw1", name: "closed", value: true },
+    ];
     await ask("run_lab", { lab, seconds: 0.5, quantities: ["a1.current"] });
-    const shut = { command: "setProp", part: "sw1", name: "closed", value: true };
-    await ask("edit_lab", { lab, commands: [shut] });
+    await ask("edit_lab", { lab, commands });
     const run = await ask("run_lab", { lab, seconds: 0.5, samples: 6, quantities: ["a1.current"] });
     expect(run.warnings.filter((text: string) => /short/.test(text))).toHaveLength(1);
     expect(run.events).toBeUndefined();
   });
 
-  test.each([
-    [2, true],
-    [0.8, false],
-  ])("a protected part with %s times its power", async (load, isTooMuch) => {
-    // 12 V at 12 Ω are 12 W on average, and twice that at times.
+  test("one that begins and ends during a run is one event", async () => {
+    // A clock closes a relay after half a second, for half a second.
     const { lab } = await build([
-      ...mains({}, { resistance: 12, maxPower: 12 / load }),
-      { command: "setScene", settings: { protectParts: true } },
+      ...SHORT.slice(0, 2),
+      add("k1", "clock", { frequency: 1 }),
+      add("rl1", "relaySpdt", { ratedVoltage: 5, coilResistance: 1000 }),
+      add("g1", "ground"),
+      ...wires("k1.out - rl1.coilA", "rl1.coilB - g1.point"),
+      ...wires("s1.plus - rl1.common", "rl1.b - a1.a", "a1.b - s1.minus"),
     ]);
-    const { warnings = [] } = await ask("measure", { lab, wait: 0.1, quantities: ["r1.power"] });
-    expect(warnings.some((text: string) => /r1 is overloaded/.test(text))).toBe(isTooMuch);
-    const run = await ask("run_lab", { lab, seconds: 0.1, quantities: ["r1.power"] });
+    const quantities = ["a1.current"];
+    await ask("run_lab", { lab, seconds: 0.2, quantities });
+    const { events, warnings } = await ask("run_lab", { lab, seconds: 1, quantities });
+    expect(warnings.join()).not.toMatch(/short/);
+    const [short, ...others] = events.filter(({ part }: Data) => part === "s1");
+    expect(others).toHaveLength(0);
+    expect(short.message).toMatch(/s1 is short-circuited/);
+    // The first half of each period is high. The zeros of the supply do not count.
+    expect(short.time).toBeGreaterThan(0.49);
+    expect(short.time).toBeLessThan(0.55);
+    expect(short.until).toBeGreaterThan(0.99);
+    expect(short.until).toBeLessThan(1.05);
+  });
+
+  // 12 V at 12 Ω are 12 W on average, and twice that at times.
+  const PROTECTED = (load: number, frequency: number) => [
+    ...mains({ frequency }, { resistance: 12, maxPower: 12 / load }),
+    { command: "setScene", settings: { protectParts: true } },
+  ];
+  const about = (list: string[] = []) => list.filter((text) => /overloaded/.test(text));
+
+  test.each([
+    [0.95, 50],
+    [0.6, 50],
+    [0.7, 400],
+  ])("a protected part with %s times its power at %s Hz", async (load, frequency) => {
+    const { lab, version, warnings } = await build(PROTECTED(load, frequency));
+    expect(about(warnings)).toHaveLength(0);
+    const quantities = ["r1.power"];
+    // At different moments of a period.
+    for (const wait of [0, 0.0031, 0.0052, 2, 0.0025]) {
+      const measured = await ask("measure", { lab, wait, quantities });
+      expect(measured.warnings).toBeUndefined();
+      expect(measured.events).toBeUndefined();
+      expect(about((await ask("draw_lab", { lab })).warnings)).toHaveLength(0);
+    }
+    const run = await ask("run_lab", { lab, seconds: 0.1, quantities });
     expect(run.events).toBeUndefined();
-    expect(run.warnings?.length ?? 0).toBe(isTooMuch ? 1 : 0);
+    expect(run.warnings).toBeUndefined();
+    const { notices } = await ask("play_lab", { lab, version, quantities, seconds: 1 });
+    expect(notices).toEqual([{ after: notices[0].after, notices: [] }]);
+  });
+
+  test.each([
+    [1.25, 50],
+    [2, 50],
+    [2, 400],
+    [2, 2000],
+  ])("a protected part with %s times its power at %s Hz: too much", async (load, frequency) => {
+    const { lab, version, warnings } = await build(PROTECTED(load, frequency));
+    const quantities = ["r1.power"];
+    const soon =
+      /^Within the next (2 s|700 ms), r1 will be overloaded, because maxPower \([\d.]+ W\) is exceeded\..*protectParts/;
+    expect(about(warnings)).toEqual([expect.stringMatching(soon)]);
+    const measured = await ask("measure", { lab, quantities });
+    expect(about(measured.warnings)).toEqual([expect.stringMatching(soon)]);
+    // The average goes on, because nothing breaks.
+    within(measured.quantities["r1.power"], 12);
+    expect(about((await ask("draw_lab", { lab })).warnings)).toHaveLength(1);
+    // It would break after τ ln(x / (x - 1)).
+    const run = await ask("run_lab", { lab, seconds: 2, samples: 201, quantities });
+    const [event, ...others] = run.events;
+    expect(others).toHaveLength(0);
+    expect(event.message).toMatch(/r1 is overloaded/);
+    expect(Math.abs(event.time - Math.log(load / (load - 1)))).toBeLessThan(0.02);
+    // Now it lasts, at each moment of a period.
+    for (const wait of [0, 0.0031, 0.0052]) {
+      const later = await ask("measure", { lab, wait, quantities });
+      expect(about(later.warnings)).toEqual([expect.stringMatching(/^r1 is overloaded/)]);
+      expect(later.events).toBeUndefined();
+    }
+    const { notices } = await ask("play_lab", { lab, version, quantities, seconds: 1 });
+    expect(notices).toHaveLength(1);
+    expect(notices[0].notices).toMatchObject([{ code: "circuit.overloaded", part: "r1" }]);
+  });
+
+  test("a circuit breaker that will trip", async () => {
+    const { lab, warnings } = await build([
+      ...mains({}, { resistance: 5 }).slice(0, 2),
+      add("cb1", "circuitBreaker"),
+      ...wires("s1.plus - cb1.a", "cb1.b - r1.a", "r1.b - s1.minus"),
+    ]);
+    const soon =
+      /^Within the next 100 ms, cb1 will trip, because the current is larger than tripCurrent \(2 A\)\. All values are those before that\./;
+    expect(warnings).toEqual([expect.stringMatching(soon)]);
+    const quantities = ["r1.current", "cb1.tripped"];
+    const measured = await ask("measure", { lab, quantities });
+    expect(measured.warnings).toEqual(warnings);
+    // There is no whole period before that.
+    expect(measured.quantities["r1.current"]).toMatchObject({ shows: "now", value: 0 });
+    const run = await ask("run_lab", { lab, seconds: 0.1, quantities });
+    expect(run.events.map(({ message }: Data) => message).join()).toMatch(/cb1 has tripped/);
+    const after = await ask("measure", { lab, quantities });
+    expect(after.warnings.join()).toMatch(/cb1 has tripped/);
+    expect(after.warnings.join()).not.toMatch(/will trip/);
   });
 });
 
@@ -204,6 +297,34 @@ describe("high frequencies", () => {
       /l1\.current is still changing: \d+ ms later it will be 5\d\d mA/,
     );
     expect(notes.join()).toMatch(/only \d+ ms ahead/);
+  });
+
+  test("whoever cannot look far says so", async () => {
+    // It breaks after 2.5 s: the engine makes too many steps until then.
+    const commands = mains({ frequency: 400 }, { resistance: 12, maxPower: 11 });
+    const { lab, warnings, notes } = await build(commands);
+    const isTold = (reply: Data) => {
+      const breaks = /r1 will break/.test(reply.warnings?.join());
+      const says = /looks only 1 s ahead.*breaks.*not known/.test(reply.notes?.join());
+      expect(breaks !== says, JSON.stringify(reply)).toBe(true);
+    };
+    isTold({ warnings, notes });
+    isTold(await ask("measure", { lab, quantities: ["r1.power"] }));
+    isTold(await ask("draw_lab", { lab }));
+    const sweep = { lab, property: "r1.maxPower", values: [11, 11.5], quantities: ["r1.power"] };
+    isTold(await ask("sweep", { ...sweep, wait: 0 }));
+    const { json } = await ask("export_lab", { lab });
+    isTold(await ask("create_lab", { lab: json }));
+    // Usually, there is nothing to say.
+    const { lab: other, ...usual } = await build(mains({}, { resistance: 12 }));
+    expect(usual.notes).toBeUndefined();
+    for (const [tool, input] of [
+      ["measure", { quantities: ["r1.power"] }],
+      ["draw_lab", {}],
+      ["sweep", { ...sweep, property: "r1.resistance" }],
+    ] as const) {
+      expect((await ask(tool, { ...input, lab: other })).notes).toBeUndefined();
+    }
   });
 
   test("something that breaks as well", async () => {
