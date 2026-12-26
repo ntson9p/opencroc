@@ -129,6 +129,8 @@ export class Shelf {
 
   /** Opens the storage. With `restore`, this tab goes on with the lab it had before. */
   async start(restore: boolean): Promise<void> {
+    // People can begin to work before the storage is open.
+    const before = this.#workbench.file;
     try {
       await this.#connect();
     } catch {
@@ -136,7 +138,7 @@ export class Shelf {
     }
     this.#set({ available: true });
     const last = readTab();
-    if (restore && last !== undefined) await this.#restore(last);
+    if (restore && last !== undefined) await this.#restore(last, before);
     else storeTab(undefined);
     this.#workbench.changes.subscribe(() => this.#changed());
     this.#changed();
@@ -146,8 +148,7 @@ export class Shelf {
     };
   }
 
-  async #restore(id: string): Promise<void> {
-    const before = this.#workbench.file;
+  async #restore(id: string, before: LabFile): Promise<void> {
     const file = await this.#read(id).catch(() => undefined);
     // Somebody who has begun to work in the meantime keeps that. The other lab is in the list.
     const untouched = () => sameLab(before, this.#workbench.file);

@@ -348,32 +348,52 @@ test("two quick clicks open a lab once, and not as a copy", async ({ page }) => 
   await expect(entries(page)).toHaveText(["Old", "Work"]);
 });
 
-test("whoever begins to work before a lab is restored keeps that work", async ({
-  page,
-  context,
-}) => {
-  await page.goto("/");
-  await addPart(page, "Battery");
-  await saved(page);
-  const copied = await page.evaluate(() => ({ ...sessionStorage }));
-  // A tab that was duplicated: the lab is still open in the first one.
-  const second = await context.newPage();
-  await second.addInitScript((copied) => {
-    Object.assign(sessionStorage, copied);
-    // Restoring waits for this lock, here until the work has begun, however slow that is.
-    const { locks } = navigator;
-    const request = locks.request.bind(locks) as (...all: unknown[]) => Promise<unknown>;
-    const begun = new Promise((resolve) => addEventListener("begun", resolve, { once: true }));
-    locks.request = (...all: unknown[]) => begun.then(() => request(...all));
-  }, copied);
-  await second.goto("/");
-  await addPart(second, "Buzzer");
-  await second.evaluate(() => dispatchEvent(new Event("begun")));
-  // Nothing is saved before the lab has been restored, or not.
-  await saved(second);
-  await expect(partsOn(second)).toHaveCount(1);
-  await expect(partsOn(second, /^Buzzer/)).toHaveCount(1);
-});
+for (const slow of ["storage", "lock"] as const) {
+  test(`whoever begins to work before a lab is restored keeps that work (slow ${slow})`, async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/");
+    await addPart(page, "Battery");
+    await saved(page);
+    const copied = await page.evaluate(() => ({ ...sessionStorage }));
+    // A tab that was duplicated: the lab is still open in the first one.
+    const second = await context.newPage();
+    await second.addInitScript(
+      ({ copied, slow }) => {
+        Object.assign(sessionStorage, copied);
+        // Restoring waits for this, here until the work has begun, however slow that is. The
+        // prototypes are changed, because Safari may forget what was done to a single object.
+        const begun = new Promise((resolve) => addEventListener("begun", resolve, { once: true }));
+        if (slow === "lock") {
+          const { request } = LockManager.prototype;
+          LockManager.prototype.request = async function (...all: unknown[]) {
+            await begun;
+            return Reflect.apply(request, this, all);
+          };
+        } else {
+          const { open } = IDBFactory.prototype;
+          IDBFactory.prototype.open = function (...all) {
+            const real = Reflect.apply(open, this, all) as IDBOpenDBRequest;
+            const late = new EventTarget() as IDBOpenDBRequest;
+            Object.defineProperty(late, "result", { get: () => real.result });
+            real.onupgradeneeded = (event) => late.onupgradeneeded?.(event);
+            real.onsuccess = (event) => void begun.then(() => late.onsuccess?.(event));
+            return late;
+          };
+        }
+      },
+      { copied, slow },
+    );
+    await second.goto("/");
+    await addPart(second, "Buzzer");
+    await second.evaluate(() => dispatchEvent(new Event("begun")));
+    // Nothing is saved before the lab has been restored, or not.
+    await saved(second);
+    await expect(partsOn(second)).toHaveCount(1);
+    await expect(partsOn(second, /^Buzzer/)).toHaveCount(1);
+  });
+}
 
 test("what is being typed is stored when the page is hidden", async ({ page, context }) => {
   await page.goto("/");
