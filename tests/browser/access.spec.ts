@@ -186,7 +186,7 @@ test("WB-70: whoever wires with the keyboard hears that it has worked", async ({
   await expect(news).toBeEmpty();
   const points = page.getByLabel("Connection point +");
   await points.selectOption({ label: "Switch 1 a" });
-  await page.keyboard.press("Tab");
+  await pressTab(page);
   await page.keyboard.press("Enter");
   await expect(points).toBeFocused();
   await expect(news).toHaveText("Connected to Switch 1 a");

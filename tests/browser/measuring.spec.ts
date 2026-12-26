@@ -165,15 +165,20 @@ test("WB-33: the best line through current against voltage gives the resistance"
 test("WB-33: a theory curve over time does not give anything away before the lab has run", async ({
   page,
 }) => {
-  const pictures: Buffer[] = [];
+  const pictures: string[] = [];
   for (const theory of [["6*exp(-t)"], []]) {
     const [graph] = graphOf("resistor1.voltage");
     await openLabIn(page, ohm("battery1", { voltage: 6 }, { displays: [{ ...graph, theory }] }));
     await expect(plot(page)).toBeVisible();
     await page.waitForTimeout(300);
-    pictures.push(await plot(page).screenshot());
+    pictures.push(
+      await plot(page)
+        .locator("canvas")
+        .evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL()),
+    );
   }
-  expect(pictures[0]?.equals(pictures[1] ?? Buffer.alloc(0))).toBe(true);
+  expect(pictures[0]?.length).toBeGreaterThan(1000);
+  expect(pictures[0] === pictures[1]).toBe(true);
 });
 
 test("WB-34: a table with measured, typed and calculated columns, saved as CSV", async ({
