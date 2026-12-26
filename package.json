@@ -9,10 +9,11 @@
   "workspaces": ["packages/*", "apps/*"],
   "scripts": {
     "dev": "npm run build:wasm && npm run dev -w @lab/web",
-    "build": "npm run build:wasm && npm run build:web",
+    "build": "npm run build:wasm && npm run build:web && npm run build:mcp",
     "build:wasm": "node tools/build-wasm.ts",
     "build:schema": "node tools/build-schema.ts && biome format --write packages/model/schema",
     "build:web": "npm run build -w @lab/web",
+    "build:mcp": "npm run build -w @lab/mcp",
     "check": "node tools/run-all.ts 'npm run check:types' 'npm run check:style' 'npm run check:repo' 'npm run check:chemistry' 'npm run check:size'",
     "check:types": "node tools/run-all.ts 'tsc -p packages/model' 'tsc -p packages/model/test' 'tsc -p packages/engine-client' 'tsc -p packages/engine-client/test' 'tsc -p packages/render' 'tsc -p packages/bench' 'tsc -p packages/mcp-server' 'tsc -p packages/mcp-server/test' 'tsc -p apps/web' 'tsc -p apps/mcp' 'tsc -p tests'",
     "check:style": "biome ci .",
