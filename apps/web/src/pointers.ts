@@ -1,3 +1,4 @@
+import { mayChange, mayOperate, operationOf, type Slide, slideTo } from "@lab/bench";
 import { type Command, JUNCTION, type Part, type Point, splitEnd } from "@lab/model";
 import {
   type Box,
@@ -17,7 +18,7 @@ import {
 import { type Bench, type Hover, partButtonId } from "./bench.ts";
 import { leaveField } from "./focus.ts";
 import { type Plan, planDrop, snap } from "./logic/building.ts";
-import { mayChange, mayOperate, operationOf, type Slide, slideTo } from "./logic/operating.ts";
+
 import {
   addWire,
   cornersBetween,

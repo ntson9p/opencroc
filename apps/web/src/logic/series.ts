@@ -1,9 +1,9 @@
+import { unitOf } from "@lab/bench";
 import type { Recording } from "@lab/engine-client";
 import {
   cellsOf,
   type Display,
   hasErrors,
-  KELVINS,
   type Registry,
   readingOf,
   type Scene,
@@ -32,20 +32,6 @@ export interface GraphData {
 }
 
 const NOTHING: readonly number[] = [];
-
-/** The unit in which a quantity or a column of a table is stored. */
-export function unitOf(scene: Scene, parts: Registry, name: string): string {
-  if (name === "time") return "s";
-  const [id, key] = splitEnd(name);
-  const column = scene.displays
-    .find((display) => display.id === id)
-    ?.columns?.find((one) => one.id === key);
-  // Somebody who writes "K" above a column means kelvin.
-  const typed = column?.unit === "K" ? KELVINS : (column?.unit ?? "");
-  if (column) return column.from ? unitOf(scene, parts, column.from) : typed;
-  const part = scene.parts.find((one) => one.id === id);
-  return (part && parts.find(part.type)?.quantities[key]?.unit) ?? "";
-}
 
 /** The units in which the columns of a table are stored. */
 export const unitsIn = (scene: Scene, parts: Registry, { id, columns = [] }: Display): string[] =>

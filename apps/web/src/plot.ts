@@ -1,5 +1,6 @@
+import { FONT, lowerBound, onThemeChange, type SceneWords, type Translator } from "@lab/bench";
 import { type Display, type Level, parseFormula, scaled } from "@lab/model";
-import type { Translator } from "./i18n.ts";
+
 import {
   areaBetween,
   bestFit,
@@ -13,10 +14,9 @@ import {
   thinned,
   ticks,
 } from "./logic/graph.ts";
-import { lowerBound } from "./logic/scope.ts";
+
 import { type GraphData, type Series, SeriesSource } from "./logic/series.ts";
-import { onThemeChange } from "./theme.ts";
-import { FONT, type SceneWords } from "./words.ts";
+
 import { Listeners, type Workbench } from "./workbench.ts";
 
 /** The part of the axis across that is visible. It can move along with time. */

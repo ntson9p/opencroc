@@ -1,4 +1,4 @@
-import { lowerBound } from "./scope.ts";
+import { lowerBound } from "@lab/bench";
 
 /** Which moments are visible. `to` is not included. */
 export interface Span {

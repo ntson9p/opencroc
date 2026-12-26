@@ -1,6 +1,6 @@
 # 10 · MCP server (R1)
 
-Lets an AI agent build a lab, run it and read the results, using the same engines as the app.
+Lets an AI agent build a lab, run it and read the results, using the same engines as the app. The exact behaviour is in [10a](10a-mcp-details.md).
 
 ## How it runs
 
@@ -48,3 +48,5 @@ An agent that has only the tool descriptions must complete these tasks in at lea
 2. Find the resistor that gives an LED 15 mA from 9 V.
 3. Measure the time constant of an RC circuit and compare it with theory.
 4. Explain why a given broken circuit does not work, and fix it.
+
+A program judges the attempts, not an agent: it reads the final number, runs the saved lab again, and checks that the circuit is what was asked for. Each attempt is a new conversation. The agent has no other tools and no other text from us. AI models are not repeatable and need an account, so this test runs by hand before a release and after changes to the tools. [Results](../../tests/agents/README.md).

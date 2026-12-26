@@ -1,10 +1,11 @@
+import { onThemeChange, readTheme, type TextKey } from "@lab/bench";
 import { COMMON, findParts, GROUPS, type PartDefinition, settingOf } from "@lab/model";
 import type { Style } from "@lab/render";
 import { type PointerEvent, useEffect, useId, useRef, useState } from "react";
 import { useTools, useWorkbench } from "../hooks.ts";
-import { type TextKey, useTranslator } from "../i18n.ts";
+import { useTranslator } from "../i18n.ts";
 import { usePreferences } from "../preferences.ts";
-import { onThemeChange, readTheme } from "../theme.ts";
+
 import { drawThumbnail } from "../thumbnail.ts";
 import { Check } from "./controls.tsx";
 

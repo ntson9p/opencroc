@@ -1,7 +1,7 @@
 import { metersOf, type RunnerState, type Selection } from "@lab/engine-client";
 import { hasErrors, type Registry, readingOf, type Scene } from "@lab/model";
 import { quantitiesOf, wiringOf } from "@lab/render";
-import { unitOf } from "./series.ts";
+import { unitOf } from "./units.ts";
 
 /** How long numbers on the screen stay the same, in milliseconds. */
 const WINDOW = 100;

@@ -47,12 +47,15 @@ Measured on one cloud machine, Rust compared with JavaScript for the same calcul
 | `crates/engine` | The engine interface, and tests that every engine must pass | Apache-2.0 |
 | `crates/placeholder` | A minimal engine for testing everything around it | Apache-2.0 |
 | `crates/circuit`, `optics`, `mechanics`, `waves`, `chemistry` | One engine each | Apache-2.0 |
-| `crates/wasm` | The only crate that talks to JavaScript | Apache-2.0 |
+| `crates/wasm` | The engines as one WebAssembly file, for the app and the MCP server | Apache-2.0 |
+| `crates/picture` | Turns drawings into PNG pictures, as a WebAssembly file of its own. Only the MCP server needs it | Apache-2.0 |
 | `packages/model` | Lab file schema, commands, undo, validation | Apache-2.0 |
 | `packages/engine-client` | Starts engines, passes messages | Apache-2.0 |
 | `packages/mcp-server` | MCP tools | Apache-2.0 |
 | `packages/render` | Draws parts and scenes | AGPL-3.0 |
+| `packages/bench` | Words, readings and switches of the bench, for the app and the live view | AGPL-3.0 |
 | `apps/web` | The application | AGPL-3.0 |
+| `apps/mcp` | The MCP server as a program: tools, drawing and live view ([why](../decisions/0004-mcp-server.md)) | AGPL-3.0 |
 | `data/` | Part definitions with their names in every language, chemistry data with sources | Apache-2.0 |
 | `lessons/` | Example labs and activities | CC BY-SA 4.0 |
 | `i18n/` | Translations of the app. Part names are in `data/`, so that MCP can use them too | AGPL-3.0 |

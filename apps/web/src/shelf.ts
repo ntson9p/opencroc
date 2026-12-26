@@ -1,7 +1,8 @@
+import type { Translator } from "@lab/bench";
 import { checkLab, type LabFile, type LocalText, packLab, withUsedImages, zip } from "@lab/model";
 import { forgetLink } from "./address.ts";
 import { download, fileNameFor } from "./files.ts";
-import type { Translator } from "./i18n.ts";
+
 import { Listeners, type Workbench } from "./workbench.ts";
 
 /** One line in the list "My labs". */

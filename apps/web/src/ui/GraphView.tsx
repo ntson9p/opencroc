@@ -1,3 +1,4 @@
+import { MOMENTS, speedForGraphs } from "@lab/bench";
 import { type Display, parseFormula, shownUnit } from "@lab/model";
 import {
   type KeyboardEvent,
@@ -11,7 +12,7 @@ import { download, fileNameFor } from "../files.ts";
 import { useNumbers, useOptional, useRun, useTools, useWords, useWorkbench } from "../hooks.ts";
 import { useTranslator } from "../i18n.ts";
 import { tableOf, toCsv, withAcross, withLine, withoutLine } from "../logic/displays.ts";
-import { MOMENTS, speedForGraphs } from "../logic/scope.ts";
+
 import { SeriesSource } from "../logic/series.ts";
 import { Plot, type PlotShowing, STRIP_HEIGHT } from "../plot.ts";
 import { Button, Choice, ChooseAndDo, Field, useDraft } from "./controls.tsx";

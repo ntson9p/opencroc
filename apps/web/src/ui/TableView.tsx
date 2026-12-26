@@ -1,3 +1,4 @@
+import type { Translator } from "@lab/bench";
 import {
   type Column,
   cellsOf,
@@ -10,7 +11,7 @@ import {
 import { memo, useMemo, useState } from "react";
 import { download, fileNameFor } from "../files.ts";
 import { useTools, useWords, useWorkbench } from "../hooks.ts";
-import { type Translator, useTranslator } from "../i18n.ts";
+import { useTranslator } from "../i18n.ts";
 import {
   freeColumn,
   toCsv,

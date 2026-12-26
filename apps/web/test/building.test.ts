@@ -1,3 +1,4 @@
+import { reachedFrom } from "@lab/bench";
 // Written from docs/spec/03a-workbench-details.md, "Building".
 import { type Command, JUNCTION, type Lab, type Part, type Point, standardParts } from "@lab/model";
 import * as fc from "fast-check";
@@ -15,7 +16,6 @@ import {
 import {
   addWire,
   cornersBetween,
-  reachedFrom,
   removeParts,
   removeWire,
   wholeWire,

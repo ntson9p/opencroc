@@ -1,7 +1,6 @@
+import type { SceneWords, TextKey, Translator } from "@lab/bench";
 import type { EngineNotice } from "@lab/engine-client";
 import type { Registry } from "@lab/model";
-import type { TextKey, Translator } from "../i18n.ts";
-import type { SceneWords } from "../words.ts";
 
 /** Explains in plain words what is wrong with a part, and what to do about it. */
 export function noticeText(

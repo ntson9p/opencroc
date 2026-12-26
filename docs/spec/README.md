@@ -20,6 +20,7 @@ This is the source of truth for what we build and how we know it is correct. If 
 | 08 | [Chemistry](08-chemistry.md) | Reactions, titration, electrolysis |
 | 09 | [File format](09-file-format.md) | How a lab is saved and shared |
 | 10 | [MCP](10-mcp.md) | How AI agents use the lab |
+| 10a | [MCP details](10a-mcp-details.md) | How does each tool for AI agents behave, exactly? |
 | 11 | [Accuracy](11-accuracy.md) | How we prove results are right |
 | 12 | [Coverage](12-coverage.md) | Every public Crocodile/Yenka feature, mapped to our plan |
 | 13 | [Delivery](13-delivery.md) | Build order, acceptance tests, risks |

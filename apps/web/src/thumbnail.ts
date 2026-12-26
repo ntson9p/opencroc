@@ -1,3 +1,4 @@
+import { FONT } from "@lab/bench";
 import type { Registry } from "@lab/model";
 import {
   boundsOf,
@@ -10,7 +11,6 @@ import {
   type View,
   type Words,
 } from "@lab/render";
-import { FONT } from "./words.ts";
 
 /** Small pictures have no room for letters. */
 const NO_WORDS: Words = {

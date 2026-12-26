@@ -1,5 +1,6 @@
+import type { Language } from "@lab/bench";
 import brand from "../../../../brand.json" with { type: "json" };
-import { type Language, useTranslator } from "../i18n.ts";
+import { useTranslator } from "../i18n.ts";
 import { SYMBOLS, usePreferences } from "../preferences.ts";
 import { Check, Choice, Dialog } from "./controls.tsx";
 import { LanguageChoice } from "./Header.tsx";

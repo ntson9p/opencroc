@@ -1,0 +1,17 @@
+{
+  "name": "@lab/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "build": "vite build --config vite.view.config.ts && vite build"
+  },
+  "dependencies": {
+    "@lab/bench": "0.0.0",
+    "@lab/engine-client": "0.0.0",
+    "@lab/mcp-server": "0.0.0",
+    "@lab/model": "0.0.0",
+    "@lab/render": "0.0.0"
+  }
+}

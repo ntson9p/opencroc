@@ -1,3 +1,4 @@
+import { niceAbove } from "@lab/bench";
 import {
   type Command,
   fromShown,
@@ -10,7 +11,6 @@ import {
   toShown,
   type Value,
 } from "@lab/model";
-import { niceAbove } from "./scope.ts";
 
 /**
  * Volts at 20 mA that are typical for the colour of an LED. They lie in the

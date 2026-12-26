@@ -1,3 +1,4 @@
+import { FONT, readTheme } from "@lab/bench";
 import {
   type Box,
   boundsOf,
@@ -10,8 +11,6 @@ import {
 } from "@lab/render";
 import type { Bench } from "./bench.ts";
 import type { Pictures } from "./pictures.ts";
-import { readTheme } from "./theme.ts";
-import { FONT } from "./words.ts";
 
 /** Around everything, in millimetres. */
 const MARGIN = 8;

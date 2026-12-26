@@ -1,3 +1,4 @@
+import type { TextKey } from "@lab/bench";
 import {
   type KeyboardEvent,
   type ReactNode,
@@ -8,7 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { type TextKey, useTranslator } from "../i18n.ts";
+import { useTranslator } from "../i18n.ts";
 import { Icon, type IconName } from "./icons.tsx";
 
 /** A button with an icon. The text is also its name, because narrow screens hide it. */

@@ -109,7 +109,9 @@ function checkTranslations(): void {
     }
   }
 
-  const source = files.filter((file) => /^apps\/web\/src\/.*\.tsx?$/.test(file)).map(read);
+  const source = files
+    .filter((file) => /^(apps\/(web|mcp)|packages\/bench)\/.*\.tsx?$/.test(file))
+    .map(read);
   const codes = [...LAB_ERROR_CODES, ...json("data/engine-errors.json"), "unexpected"];
   const errors = new Set(codes.map((code) => `error.${code}`));
   for (const key of errors) {

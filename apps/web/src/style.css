@@ -1,117 +1,12 @@
-/*
- * Canvases read all colours from here. See theme.ts. The names after "accent"
- * belong to pictures of parts: "dark" is black plastic, "tan" a resistor.
- * Exported pictures always use the light colours, because they are for paper.
- */
+@import "@lab/bench/colours.css";
+
 :root,
 .on-paper {
-  color-scheme: light;
-  --ink: #1f2a2e;
-  --soft: #57656a;
-  --paper: #ffffff;
-  --accent: #0b6b61;
-  --metal: #b7c1c5;
-  --dark: #3b464b;
-  --glass: #dcedf2;
-  --copper: #b2632f;
-  --tan: #e2cda0;
-  --glow: #ffd23d;
-  --hot: #ff6a2a;
-  --white: #ffffff;
-  --red: #cf3029;
-  --orange: #d9700f;
-  --yellow: #e3b000;
-  --green: #26914a;
-  --blue: #2b69c9;
-  /* Lines in graphs. The order keeps neighbours apart for colour-blind people. */
-  --series-1: #257de0;
-  --series-2: #f47230;
-  --series-3: #00b894;
-  --series-4: #f2a600;
-  --series-5: #ee7fac;
-  --series-6: #008a17;
-  --series-7: #6a4ce2;
-  --series-8: #ec4647;
-  --on-accent: #ffffff;
-  --surface: #fbfaf6;
-  --bench: #eef1ea;
-  --grid: #c3ccc0;
-  --line: #d8d9d0;
-  --edge: #7f8a86;
-  --warn-ink: #7a2e0b;
-  --warn: #fdeadd;
-  --shadow: 0 0.2rem 0.8rem rgb(20 30 30 / 18%);
   font-family: system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   font-size: 100%;
   line-height: 1.4;
   color: var(--ink);
   background: var(--surface);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --ink: #e8ede9;
-    --soft: #9dabab;
-    --paper: #26302f;
-    --accent: #5fd0bf;
-    --metal: #76848a;
-    --dark: #0b1010;
-    --glass: #34484e;
-    --copper: #d08450;
-    --tan: #94804f;
-    --glow: #ffdf6b;
-    --hot: #ff8b52;
-    --white: #f3f6f4;
-    --red: #ef6a61;
-    --orange: #f29a45;
-    --yellow: #ecc63f;
-    --green: #56bd76;
-    --blue: #74a5f2;
-    --series-1: #338ced;
-    --series-2: #e76624;
-    --series-3: #00a888;
-    --series-4: #d28e05;
-    --series-5: #e24d8b;
-    --series-6: #0aac23;
-    --series-7: #9887ef;
-    --series-8: #eb6263;
-    --on-accent: #0c2521;
-    --surface: #1a2121;
-    --bench: #141a1a;
-    --grid: #35403e;
-    --line: #323c3b;
-    --edge: #7c8a87;
-    --warn-ink: #ffd2b8;
-    --warn: #4a2513;
-    --shadow: 0 0.2rem 0.8rem rgb(0 0 0 / 50%);
-  }
-}
-
-@media (forced-colors: active) {
-  :root {
-    --ink: CanvasText;
-    --soft: GrayText;
-    --paper: Canvas;
-    --accent: Highlight;
-    --metal: Canvas;
-    --dark: Canvas;
-    --glass: Canvas;
-    --copper: CanvasText;
-    --tan: Canvas;
-    --glow: Highlight;
-    --hot: Highlight;
-    --white: Canvas;
-    --on-accent: HighlightText;
-    --surface: Canvas;
-    --bench: Canvas;
-    --grid: GrayText;
-    --line: CanvasText;
-    --edge: CanvasText;
-    --warn-ink: CanvasText;
-    --warn: Canvas;
-    --shadow: none;
-  }
 }
 
 *,

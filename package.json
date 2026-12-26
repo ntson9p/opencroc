@@ -14,7 +14,7 @@
     "build:schema": "node tools/build-schema.ts && biome format --write packages/model/schema",
     "build:web": "npm run build -w @lab/web",
     "check": "node tools/run-all.ts 'npm run check:types' 'npm run check:style' 'npm run check:repo' 'npm run check:chemistry' 'npm run check:size'",
-    "check:types": "node tools/run-all.ts 'tsc -p packages/model' 'tsc -p packages/model/test' 'tsc -p packages/engine-client' 'tsc -p packages/engine-client/test' 'tsc -p packages/render' 'tsc -p apps/web' 'tsc -p tests'",
+    "check:types": "node tools/run-all.ts 'tsc -p packages/model' 'tsc -p packages/model/test' 'tsc -p packages/engine-client' 'tsc -p packages/engine-client/test' 'tsc -p packages/render' 'tsc -p packages/bench' 'tsc -p apps/web' 'tsc -p tests'",
     "check:style": "biome ci .",
     "check:repo": "node tools/check-repo.ts",
     "check:chemistry": "node tools/check-chemistry.ts",
@@ -28,6 +28,8 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.12",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/ext-apps": "2.2.0",
     "@playwright/test": "1.63.0",
     "@types/node": "22.20.8",
     "@types/react": "19.3.4",

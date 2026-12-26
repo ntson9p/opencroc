@@ -1,6 +1,7 @@
+import { LANGUAGES, type Language } from "@lab/bench";
 import brand from "../../../../brand.json" with { type: "json" };
 import { useShelf, useTools, useWorkbench } from "../hooks.ts";
-import { LANGUAGES, type Language, useTranslator } from "../i18n.ts";
+import { useTranslator } from "../i18n.ts";
 import type { Window } from "./App.tsx";
 import { Button, Menu, useDraft } from "./controls.tsx";
 import { Icon } from "./icons.tsx";

@@ -1,7 +1,8 @@
+import type { Translator } from "@lab/bench";
 import { type Scene, standardParts } from "@lab/model";
 import { useState } from "react";
 import { useTools, useWorkbench } from "../hooks.ts";
-import { type Translator, useTranslator } from "../i18n.ts";
+import { useTranslator } from "../i18n.ts";
 import { Button, Check, Dialog, TextField } from "./controls.tsx";
 
 /** Its title, or "Scene 2". */

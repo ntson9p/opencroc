@@ -1,3 +1,4 @@
+import { mayChange, reachedFrom, type TextKey } from "@lab/bench";
 import {
   type Command,
   JUNCTION,
@@ -15,10 +16,10 @@ import {
 import { useId, useState } from "react";
 import brand from "../../../../brand.json" with { type: "json" };
 import { useNumbers, useTools, useWords, useWorkbench } from "../hooks.ts";
-import { type TextKey, useTranslator } from "../i18n.ts";
+import { useTranslator } from "../i18n.ts";
 import { graphOf } from "../logic/displays.ts";
-import { mayChange } from "../logic/operating.ts";
-import { reachedFrom, removeWire, type Wire } from "../logic/wiring.ts";
+
+import { removeWire, type Wire } from "../logic/wiring.ts";
 import { Button, Check, Choice, ChooseAndDo, TextField } from "./controls.tsx";
 import { Icon } from "./icons.tsx";
 import { NumberInput, PropInput } from "./PropInput.tsx";

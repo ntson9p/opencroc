@@ -1,7 +1,8 @@
+import type { Translator } from "@lab/bench";
 import type { Display } from "@lab/model";
 import { useState } from "react";
 import { useTools, useWorkbench } from "../hooks.ts";
-import { type Translator, useTranslator } from "../i18n.ts";
+import { useTranslator } from "../i18n.ts";
 import { isGraph, newTable } from "../logic/displays.ts";
 import { Button } from "./controls.tsx";
 import { GraphView } from "./GraphView.tsx";

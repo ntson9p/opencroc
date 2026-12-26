@@ -1,3 +1,4 @@
+import type { SceneWords, Translator } from "@lab/bench";
 import {
   type Part,
   type PartDefinition,
@@ -11,9 +12,9 @@ import {
 import { useRef } from "react";
 import { chooseImage } from "../files.ts";
 import { useTools, useWords, useWorkbench } from "../hooks.ts";
-import { type Translator, useTranslator } from "../i18n.ts";
+import { useTranslator } from "../i18n.ts";
 import { limitsOf, setting } from "../logic/setting.ts";
-import type { SceneWords } from "../words.ts";
+
 import { Button, Check, Choice, Field, useDraft } from "./controls.tsx";
 
 type NumberProp = Extract<PropDefinition, { kind: "number" }>;

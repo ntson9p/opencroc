@@ -1,7 +1,8 @@
+import type { TextKey } from "@lab/bench";
 import { labToHash } from "@lab/model";
 import { useId, useMemo, useRef, useState } from "react";
 import { useTools, useWorkbench } from "../hooks.ts";
-import { type TextKey, useTranslator } from "../i18n.ts";
+import { useTranslator } from "../i18n.ts";
 import { Button, Dialog } from "./controls.tsx";
 
 /** A link that holds the whole lab, and the text that shows it inside another page. */

@@ -1,3 +1,4 @@
+import { autoScope, FONT, onThemeChange, readTheme, SceneWords, type Translator } from "@lab/bench";
 import {
   applyCommands,
   type Command,
@@ -29,15 +30,14 @@ import {
   type View,
   zoom,
 } from "@lab/render";
-import type { Translator } from "./i18n.ts";
+
 import { freePlace } from "./logic/building.ts";
-import { autoScope } from "./logic/scope.ts";
+
 import { isSameWire, type Wire } from "./logic/wiring.ts";
 import type { Pictures } from "./pictures.ts";
 import { Pointers } from "./pointers.ts";
 import type { Symbols } from "./preferences.ts";
-import { onThemeChange, readTheme } from "./theme.ts";
-import { FONT, SceneWords } from "./words.ts";
+
 import { Listeners, type Workbench } from "./workbench.ts";
 
 /** The button that stands for a part in the list for keyboards and screen readers. */

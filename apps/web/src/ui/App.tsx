@@ -1,3 +1,4 @@
+import type { Language } from "@lab/bench";
 import { hashToLab, type LabFile } from "@lab/model";
 import { useCallback, useEffect, useRef, useState } from "react";
 import brand from "../../../../brand.json" with { type: "json" };
@@ -7,7 +8,7 @@ import { printScene, toPng, toSvg } from "../export.ts";
 import { chooseFile, download, fileNameFor, saveFile } from "../files.ts";
 import { focusButtons, keepFocus, leaveField } from "../focus.ts";
 import { useRun, useTools, useWords, useWorkbench } from "../hooks.ts";
-import { type Language, useTranslator } from "../i18n.ts";
+import { useTranslator } from "../i18n.ts";
 import { emptyLab } from "../labs.ts";
 import { usePreferences } from "../preferences.ts";
 import { Sound } from "../sound.ts";

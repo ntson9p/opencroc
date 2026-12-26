@@ -1,9 +1,10 @@
+import { Translator } from "@lab/bench";
 import { WorkerLink } from "@lab/engine-client";
 import { hashToLab, standardParts } from "@lab/model";
 import { StrictMode, useCallback, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { type Tools, ToolsContext } from "./hooks.ts";
-import { firstLanguage, saveLanguage, Translator, TranslatorContext } from "./i18n.ts";
+import { firstLanguage, saveLanguage, TranslatorContext } from "./i18n.ts";
 import { emptyLab } from "./labs.ts";
 import { Pictures } from "./pictures.ts";
 import {

@@ -1,3 +1,4 @@
+import { parseNumber, SceneWords, Translator } from "@lab/bench";
 import { createServer, EngineFailure, type EngineLink } from "@lab/engine-client";
 import { loadEngines } from "@lab/engine-client/node";
 import {
@@ -10,9 +11,9 @@ import {
 } from "@lab/model";
 import { describe, expect, test } from "vitest";
 import { fileNameFor } from "../src/files.ts";
-import { parseNumber, Translator } from "../src/i18n.ts";
+
 import { emptyLab } from "../src/labs.ts";
-import { SceneWords } from "../src/words.ts";
+
 import { Workbench } from "../src/workbench.ts";
 
 const [emptyScene] = emptyLab({ en: "Test" }).scenes as [Scene];

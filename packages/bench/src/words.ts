@@ -11,10 +11,10 @@ import {
 } from "@lab/model";
 import type { Words } from "@lab/render";
 import ports from "../../../data/ports.json" with { type: "json" };
-import type { Translator } from "./i18n.ts";
-import type { Measurement } from "./logic/readings.ts";
-import { unitOf } from "./logic/series.ts";
-import { reachedFrom } from "./logic/wiring.ts";
+import type { Measurement } from "./readings.ts";
+import type { Translator } from "./translator.ts";
+import { unitOf } from "./units.ts";
+import { reachedFrom } from "./wires.ts";
 
 /** Quantities that are 1 for yes and 0 for no. */
 const YES_NO: ReadonlySet<string> = new Set([

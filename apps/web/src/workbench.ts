@@ -1,4 +1,12 @@
 import {
+  type Measurement,
+  MOMENTS,
+  MOMENTS_FOR_SOUND,
+  mayOperate,
+  operationOf,
+  Readings,
+} from "@lab/bench";
+import {
   EngineFailure,
   type EngineLink,
   type EngineNotice,
@@ -34,9 +42,7 @@ import { artFor } from "@lab/render";
 import { sceneOfStep } from "./logic/activities.ts";
 import { type Clip, copy, type Plan, paste, wayTo } from "./logic/building.ts";
 import { NoticeBoard } from "./logic/notices.ts";
-import { mayOperate, operationOf } from "./logic/operating.ts";
-import { type Measurement, Readings } from "./logic/readings.ts";
-import { MOMENTS, MOMENTS_FOR_SOUND } from "./logic/scope.ts";
+
 import { removeParts, removeWire, type Wire, type WireEnd } from "./logic/wiring.ts";
 
 /** What a click on the bench does. */

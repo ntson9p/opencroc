@@ -1,13 +1,14 @@
+import { mayOperate, operationOf, type SceneWords, slideTo, type Translator } from "@lab/bench";
 import { type Command, JUNCTION, type Part } from "@lab/model";
 import { sliderScale } from "@lab/render";
 import { type KeyboardEvent, useEffect, useRef } from "react";
 import { PART_LIST, partButtonId } from "../bench.ts";
 import { useNumbers, useTools, useWords, useWorkbench } from "../hooks.ts";
-import { type Translator, useTranslator } from "../i18n.ts";
+import { useTranslator } from "../i18n.ts";
 import { flip, GRID, turn } from "../logic/building.ts";
-import { mayOperate, operationOf, slideTo } from "../logic/operating.ts";
+
 import { cornersBetween } from "../logic/wiring.ts";
-import type { SceneWords } from "../words.ts";
+
 import { noticeText } from "./notices.ts";
 
 const ARROWS: Readonly<Record<string, readonly [number, number]>> = {

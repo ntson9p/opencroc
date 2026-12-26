@@ -1,3 +1,4 @@
+import { SceneWords } from "@lab/bench";
 import type { RunnerState } from "@lab/engine-client";
 import type { Scene } from "@lab/model";
 import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
@@ -5,7 +6,7 @@ import type { Bench } from "./bench.ts";
 import { useTranslator } from "./i18n.ts";
 import type { Pictures } from "./pictures.ts";
 import type { Shelf } from "./shelf.ts";
-import { SceneWords } from "./words.ts";
+
 import type { Listeners, Workbench } from "./workbench.ts";
 
 export interface Tools {

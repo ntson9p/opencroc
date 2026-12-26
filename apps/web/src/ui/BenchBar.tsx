@@ -1,15 +1,11 @@
+import { mayOperate, operationOf, type Slide as SlideOperation, slideTo } from "@lab/bench";
 import { type Command, JUNCTION, type Part, type Scene } from "@lab/model";
 import { sliderScale } from "@lab/render";
 import { useEffect, useRef } from "react";
 import { useTools, useWords, useWorkbench } from "../hooks.ts";
 import { useTranslator } from "../i18n.ts";
 import { align, flip, type Plan, type Side, turn } from "../logic/building.ts";
-import {
-  mayOperate,
-  operationOf,
-  type Slide as SlideOperation,
-  slideTo,
-} from "../logic/operating.ts";
+
 import type { Workbench } from "../workbench.ts";
 import { Button } from "./controls.tsx";
 import type { IconName } from "./icons.tsx";
