@@ -256,20 +256,28 @@ For chat apps that support [MCP Apps](https://modelcontextprotocol.io/extensions
 - Buttons: play or pause, start again, open in the app (if there is an address and the chat app allows it).
 - Switches, sliders, buttons and other parts that are used by clicking work as in the app, also with the keyboard. Nothing can be built or removed.
 - It starts **paused**, so that the clock does not run away from the agent. It pauses if it cannot be seen.
-- It is the **same lab** as that of the agent: the same clock and the same switches. After the user has changed something, the view tells the agent what it was.
+- It is the **same lab** as that of the agent: the same clock and the same switches. After the user has changed something, the view tells the agent what it was, as long as it is still so.
+- A chat may hold many views of one lab. **Only one of them lets the clock run**: if another one starts, the first one stops. A view that was not used for a while never sets the clock back; it goes on from where the lab stands.
+- The charge of one dot, measurement errors and protected parts are written beside it in words, because a picture without them would be wrong.
+- For people who do not see it: what each part does is a list, which is brought up to date once per second while the lab runs. Messages are read out once.
 - Chat apps do not allow WebAssembly in such views. So the program calculates, and the view asks it for short pieces ahead of time, with a tenth tool, `play_lab` ([below](#play_lab)). That tool is only offered to chat apps that support views, and is marked as "for the view only", so that the agent does not see it.
 - It loads nothing from the network.
 - If the program does not know the lab any more, for example in an old chat, the view says so and shows the last picture. So does a chat app that does not let views call tools.
+- If a call gets no answer, the view tries once more. Then it stops, says so, and tries again whenever the user does something. Nothing that the user has done is lost.
+- If `draw_lab` has failed or was cancelled, the view stays empty.
 
 ### play_lab
 
-Input: `lab`, `scene`; `version` that the view knows; `now`, the simulated nanoseconds that it shows; `quantities` and `sums` of them that it needs; `recorded` for oscilloscopes; `commands` for what the user has used; `restart`; `seconds` (0 to 5); `link`.
+Input: `lab`, `scene`; `version` that the view knows; `now`, the simulated nanoseconds that it shows; `turn` from the last reply; `quantities` and `sums` of them that it needs; `recorded` for oscilloscopes; `commands` for what the user has used; `restart`; `seconds` (0 to 5); `link`.
 
 - **The clock goes back** to `now` first, because pieces are calculated ahead of what the user sees. So a switch acts at the moment that the user saw, and a paused lab stands at the moment that is shown. If the agent has used the clock since then, its moment counts, and the view follows.
-- Then come `restart` and `commands`: only `setProp`, because nothing can be built in the view.
+- **`turn`** counts how often a view has moved the clock. If it is not the one that the view knows, another view has used the clock. Then the clock does not go back. A view that asks for more without `now` gets `taken` instead of a piece, and stops.
+- Then come `restart` and `commands`: only `setProp`, because nothing can be built in the view. Commands that are not possible any more, because the agent has just removed that part, are left out.
+- A lab that the program does not know gives `gone`, not an error. Everything else that fails may pass.
 - If the lab is not the `version` that the view knows, the reply holds the scene. If somebody else has changed it, the view does not know its names yet, so the reply holds nothing else.
-- `seconds` 0 shows this moment. Otherwise the reply holds 25 frames per second (10 if there are more than 500 values): the average of each value during each frame, and every third frame what instruments show. A value that stays the same is one number.
-- `recorded` holds what oscilloscopes see from the end of the piece on, with at most 500 moments. So their screens change about once per second.
+- `seconds` 0 shows this moment. Otherwise the reply holds frames of 45 ms (90 ms if there are more than 500 values): the average of each value during each frame, and after every third frame what instruments show. In 40 ms, there would be whole periods of 50 Hz, so the dots of alternating currents would stand still. A value that stays the same is one number.
+- `notices` holds what is wrong, each time that it changes, with the moment (`after`, in nanoseconds from the beginning of the piece). So the view tells it when it happens. With alternating current, what comes and goes with each period counts as lasting.
+- `recorded` holds what oscilloscopes see from the beginning of the piece on: at most the last 12 periods, with at most 1,000 moments for each channel and 16,000 for all. So their screens change about once per second, and never show a wave that does not exist.
 - If the calculation is slower than the time, the piece is shorter, and the view plays slowly. Accuracy never changes.
 - A scene that cannot be calculated has a `problem` with its code, for which the view has words in its language. The user can still change settings, because one of them may be the reason.
 

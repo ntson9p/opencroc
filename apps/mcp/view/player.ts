@@ -10,6 +10,10 @@ const AHEAD = 0.6e9;
 const MOST_PASSED = 100;
 /** Pictures between two readings, see `play_lab`. */
 const PER_READING = 3;
+/** A question that was not answered is asked once more. */
+const TRIES = 2;
+/** The speed is an average over about so many milliseconds. */
+const SPEED_TIME = 2000;
 
 type Course = number | readonly number[];
 type SetProp = Extract<Command, { command: "setProp" }>;
@@ -29,6 +33,7 @@ export interface Recorded {
 export interface PlayInput {
   readonly version?: number;
   readonly now?: number;
+  readonly turn?: number;
   readonly quantities?: readonly string[];
   readonly sums?: Measurable["combined"];
   readonly recorded?: readonly string[];
@@ -37,6 +42,11 @@ export interface PlayInput {
   readonly seconds?: number;
 }
 export interface PlayReply {
+  /** The program does not know this lab any more. Then, there is nothing else. */
+  readonly gone?: boolean;
+  /** Another view has used the clock since then. */
+  readonly taken?: boolean;
+  readonly turn?: number;
   readonly version: number;
   readonly level?: Level;
   readonly seed?: number;
@@ -52,8 +62,13 @@ export interface PlayReply {
   readonly readings?: readonly Course[];
   readonly alternating?: readonly Course[];
   readonly trends?: readonly number[];
-  readonly notices?: readonly EngineNotice[];
+  readonly notices?: readonly Noticed[];
   readonly recorded?: Recorded;
+}
+interface Noticed {
+  /** Nanoseconds after the beginning of the piece. */
+  readonly after: number;
+  readonly notices: readonly EngineNotice[];
 }
 
 /** The lab as the program has it. */
@@ -79,7 +94,7 @@ interface Piece {
   readonly values: readonly Course[];
   readonly readings: readonly Course[];
   readonly alternating: readonly Course[];
-  readonly notices: readonly EngineNotice[];
+  readonly notices: readonly Noticed[];
   readonly recorded: { readonly names: readonly string[]; readonly data: Recorded } | undefined;
 }
 
@@ -95,6 +110,10 @@ const NO_NUMBERS: Numbers = { names: [], values: [], readings: [], alternating: 
 
 const at = (course: Course | undefined, place: number): number =>
   typeof course === "object" ? (course[place] ?? course.at(-1) ?? 0) : (course ?? 0);
+
+/** What was wrong at this moment, as far as this piece knows. */
+const noticedIn = ({ begin, notices }: Piece, time: number) =>
+  notices.findLast(({ after }) => begin + after <= time)?.notices;
 
 function withProps(scene: Scene, commands: readonly SetProp[]): Scene {
   if (commands.length === 0) return scene;
@@ -137,13 +156,17 @@ export class Player {
   #time = 0;
   #running = false;
   #problem: Problem | undefined;
-  #lost = false;
+  #started = false;
+  #gone = false;
+  #silent = false;
   #busy = false;
   #restart = false;
   /** The clock of the program has to come to the moment that is shown. */
   #sync = true;
   /** Except if it is that of the program that counts. */
   #follow = true;
+  /** Which view has used the clock, as the program has said last. */
+  #turn: number | undefined;
   /** Changes that the program does not know yet, those of one moment together. */
   #waiting: SetProp[][] = [];
   /** Time stands still here, until the program has answered. */
@@ -152,7 +175,8 @@ export class Player {
   #delay = 50;
   #last: number | undefined;
   #achieved = 1;
-  #recorded: Piece["recorded"];
+  /** The first piece is still being calculated. */
+  #beginning = false;
   #trends = new Set<string>();
   #scene: { readonly from: unknown; readonly scene: Scene } | undefined;
 
@@ -198,9 +222,19 @@ export class Player {
     return this.#problem;
   }
 
-  /** The program does not answer any more, or no longer knows this lab. */
-  get lost(): boolean {
-    return this.#lost;
+  /** The program does not know this lab any more. */
+  get gone(): boolean {
+    return this.#gone;
+  }
+
+  /** The program has not answered. `refresh` and everything that people do tries it again. */
+  get silent(): boolean {
+    return this.#silent;
+  }
+
+  /** The program knows everything that people have done. */
+  get settled(): boolean {
+    return !this.#busy && this.#next() === undefined;
   }
 
   /** Share of the normal speed that the program manages. */
@@ -226,14 +260,18 @@ export class Player {
     };
   }
 
+  /** Nothing is told before it has happened. */
   get notices(): readonly EngineNotice[] {
-    // What is so at the end of a piece must not be told before.
-    return this.#pieces.findLast(({ end }) => end <= this.#time)?.notices ?? this.#notices;
+    for (const piece of [...this.#pieces].reverse()) {
+      const found = noticedIn(piece, this.#time);
+      if (found) return found;
+    }
+    return this.#notices;
   }
   #notices: readonly EngineNotice[] = [];
 
   get recorded(): Piece["recorded"] {
-    return this.#pieces.findLast(({ end }) => end <= this.#time)?.recorded ?? this.#recorded;
+    return this.#piece?.recorded;
   }
 
   isTrend(name: string): boolean {
@@ -243,12 +281,16 @@ export class Player {
   // ---- What people do ----
 
   start(): void {
+    this.#started = true;
     void this.#work();
   }
 
   play(): void {
-    if (this.#running || this.#problem || this.#lost || !this.#about) return;
+    if (this.#running || this.#problem || this.#gone || !this.#about) return;
     this.#running = true;
+    this.#beginning = true;
+    // If another view has used the clock, this one goes on from there.
+    this.#sync = true;
     this.#last = undefined;
     this.#achieved = 1;
     void this.#work();
@@ -274,7 +316,7 @@ export class Player {
 
   /** Looks whether the agent has changed something. */
   refresh(): void {
-    if (this.#running || this.#busy || this.#lost) return;
+    if (!this.#started || this.#running || this.#busy || this.#gone) return;
     this.#sync = true;
     void this.#work();
   }
@@ -282,7 +324,7 @@ export class Player {
   /** `glides`: only the newest value counts, because a slider is being moved. */
   change(commands: readonly Command[], glides = false): void {
     const changes = commands.filter((one): one is SetProp => one.command === "setProp");
-    if (changes.length === 0 || this.#lost) return;
+    if (changes.length === 0 || this.#gone) return;
     const last = this.#waiting.at(-1);
     const isSame =
       glides &&
@@ -310,11 +352,15 @@ export class Player {
     const before = this.#time;
     const real = Math.min(passed, MOST_PASSED);
     const end = this.#pieces.at(-1)?.end ?? before;
-    const goal = Math.max(Math.min(before + real * 1e6, end, this.#limit), before);
+    // Whole nanoseconds, as the program counts them, or it would seem to go back a little.
+    const goal = Math.round(Math.max(Math.min(before + real * 1e6, end, this.#limit), before));
     this.#time = goal;
     this.#forget();
-    const share = Math.min(real / 500, 1);
-    this.#achieved += ((goal - before) / (real * 1e6) - this.#achieved) * share;
+    if (goal > before) this.#beginning = false;
+    if (!this.#beginning) {
+      const share = Math.min(real / SPEED_TIME, 1);
+      this.#achieved += ((goal - before) / (real * 1e6) - this.#achieved) * share;
+    }
     void this.#work();
     return { simulated: (goal - before) / 1e9, real: real / 1000 };
   }
@@ -323,8 +369,7 @@ export class Player {
   #forget(): void {
     while (this.#pieces.length > 1 && (this.#pieces[1]?.begin ?? 0) <= this.#time) {
       const [old] = this.#pieces.splice(0, 1);
-      this.#notices = old?.notices ?? this.#notices;
-      this.#recorded = old?.recorded ?? this.#recorded;
+      if (old) this.#notices = noticedIn(old, old.end) ?? this.#notices;
     }
   }
 
@@ -337,7 +382,7 @@ export class Player {
       await this.#idle;
       return;
     }
-    if (this.#lost || !this.#next()) return;
+    if (this.#gone || !this.#next()) return;
     this.#busy = true;
     this.#idle = this.#ask().finally(() => {
       this.#busy = false;
@@ -349,19 +394,41 @@ export class Player {
   #idle: Promise<void> = Promise.resolve();
 
   async #ask(): Promise<void> {
-    try {
-      for (let kind = this.#next(); kind; kind = this.#next()) {
-        const input = this.#question(kind);
-        const begin = this.#clock();
-        const reply = await this.#call(input);
-        this.#delay += (Math.min(this.#clock() - begin, 1000) - this.#delay) / 4;
-        this.#take(reply, input);
-        this.#changed();
+    let tries = 0;
+    for (let kind = this.#next(); kind; kind = this.#next()) {
+      const input = this.#question(kind);
+      const begin = this.#clock();
+      let reply: PlayReply;
+      try {
+        reply = await this.#call(input);
+      } catch {
+        this.#again(input);
+        tries += 1;
+        if (tries < TRIES) continue;
+        this.#silent = true;
+        this.#running = false;
+        return;
       }
-    } catch {
-      this.#lost = true;
-      this.#running = false;
+      tries = 0;
+      this.#silent = false;
+      if (reply.gone) {
+        this.#gone = true;
+        this.#running = false;
+        return;
+      }
+      this.#delay += (Math.min(this.#clock() - begin, 1000) - this.#delay) / 4;
+      this.#take(reply, input);
+      this.#changed();
     }
+  }
+
+  /** Nobody knows whether the program has got this. All of it can be said twice. */
+  #again({ now, turn, restart }: PlayInput): void {
+    this.#sent = undefined;
+    this.#sync = true;
+    this.#restart ||= restart ?? false;
+    // A question for more has no `now` either, but the view knows its moment.
+    this.#follow ||= now === undefined && turn === undefined;
   }
 
   #next(): "change" | "more" | undefined {
@@ -379,6 +446,7 @@ export class Player {
       sums: combined,
       recorded,
       seconds,
+      ...(this.#turn === undefined || this.#follow ? {} : { turn: this.#turn }),
     };
     if (kind === "more") return usual;
     const [commands] = this.#waiting;
@@ -409,6 +477,7 @@ export class Player {
       this.#scene = undefined;
     }
     this.#version = reply.version;
+    this.#turn = reply.turn;
     const asked = this.#plan;
     if (reply.scene) {
       const { scene, level = "standard", images = {}, hasLink = false } = reply;
@@ -417,6 +486,13 @@ export class Player {
       if (JSON.stringify(next) !== JSON.stringify(asked)) this.#plan = next;
     }
 
+    if (reply.taken) {
+      // Only one view at a time lets the clock run.
+      this.#running = false;
+      this.#sync = true;
+      this.#follow = true;
+      return;
+    }
     this.#problem = reply.problem;
     if (reply.problem) {
       this.#running = false;
@@ -435,9 +511,7 @@ export class Player {
       this.#sync = true;
       return;
     }
-    if (reply.trends) {
-      this.#trends = new Set(reply.trends.map((place) => asked.names[place] ?? ""));
-    }
+    this.#trends = new Set(reply.trends?.map((place) => asked.names[place] ?? ""));
     const piece: Piece = {
       names: asked.names,
       begin,
@@ -465,6 +539,5 @@ export class Player {
     this.#time = time;
     this.#pieces = [];
     this.#notices = [];
-    this.#recorded = undefined;
   }
 }

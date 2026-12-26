@@ -14,8 +14,11 @@ declare const VERSION: string;
 /** Height of the bench if the chat app sets no limit, in CSS pixels. */
 const USUAL_HEIGHT = 520;
 const LEAST_HEIGHT = 120;
-/** Below this share of the normal speed, a message says so. */
+/** Below this share of the normal speed, a message says so, until it is really better. */
 const SLOW = 0.9;
+const FAST_AGAIN = 0.97;
+/** While the lab is running, screen readers get new values so often, in milliseconds. */
+const READING = 1000;
 /** The agent is told what the user has changed when nothing more follows, in milliseconds. */
 const QUIET = 400;
 
@@ -35,8 +38,16 @@ const playButton = find<HTMLButtonElement>("play");
 const resetButton = find<HTMLButtonElement>("reset");
 const openButton = find<HTMLButtonElement>("open");
 const timeText = find("time");
+const slowText = find("slow");
+const dotText = find("dot");
 const messages = find("messages");
 const list = find("parts");
+
+/**
+ * What the chat app has told so far: nothing, that nothing was drawn, that only the
+ * picture can be shown, or that the lab is there.
+ */
+let stage: "waiting" | "failed" | "picture" | "live" = "waiting";
 
 let context: HostContext = {};
 let input: { readonly lab?: unknown; readonly scene?: unknown; readonly language?: unknown } = {};
@@ -49,7 +60,11 @@ const host = new Host({
     input = given;
     restyle();
   },
-  onResult: (result) => void begin(result),
+  onResult: begin,
+  onCancel() {
+    stage = "failed";
+    schedule();
+  },
   onContext(next) {
     context = { ...context, ...next };
     restyle();
@@ -60,21 +75,31 @@ const host = new Host({
   },
 });
 
-async function callPlay(question: PlayInput & { readonly link?: boolean }): Promise<PlayReply> {
+interface LinkReply {
+  readonly link?: string;
+  readonly linkProblem?: Problem;
+}
+
+async function callPlay(
+  question: PlayInput & { readonly link?: boolean },
+): Promise<PlayReply & LinkReply> {
   const { lab, scene } = input;
   const { isError, structuredContent } = await host.callTool("play_lab", {
     lab,
     ...(scene === undefined ? {} : { scene }),
     ...question,
   });
-  if (isError || !structuredContent) throw new Error("The program does not know this lab.");
-  return structuredContent as unknown as PlayReply;
+  if (isError || !structuredContent) throw new Error("There is no answer.");
+  return structuredContent as unknown as PlayReply & LinkReply;
 }
 
 const player = new Player({
   parts: standardParts,
   call: callPlay,
-  changed: () => schedule(),
+  changed() {
+    tell();
+    schedule();
+  },
   clock: () => performance.now(),
 });
 const bench = new Bench({
@@ -97,6 +122,8 @@ const controls = new Controls(find("controls"), standardParts, {
     }
     tellLater();
   },
+  // Whoever uses the keyboard goes on with the next thing that is always there.
+  removed: () => playButton.focus(),
 });
 
 // ---- What the agent should know ----
@@ -104,15 +131,27 @@ const controls = new Controls(find("controls"), standardParts, {
 const changes = new Map<string, Value>();
 let hasPlayed = false;
 let telling: ReturnType<typeof setTimeout> | undefined;
+let mustTell = false;
 
 function tellLater(): void {
   clearTimeout(telling);
-  telling = setTimeout(tell, QUIET);
+  telling = setTimeout(() => {
+    mustTell = true;
+    tell();
+  }, QUIET);
 }
 
-/** While the lab is running, the time would be wrong at once. */
+/** Only what the program knows as well. While the lab is running, the time would be wrong at once. */
 function tell(): void {
-  if (player.running || (changes.size === 0 && !hasPlayed)) return;
+  if (!mustTell || player.running || !player.settled) return;
+  mustTell = false;
+  // What the agent has changed since then is not from the user any more.
+  for (const [name, value] of changes) {
+    const [part, prop = ""] = name.split(".");
+    const props = player.scene?.parts.find(({ id }) => id === part)?.props;
+    if (props?.[prop] !== value) changes.delete(name);
+  }
+  if (changes.size === 0 && !hasPlayed) return;
   // A text could be one that somebody has written into the lab, so it is not repeated.
   const shown = (value: Value) =>
     typeof value === "string" && !/^[\w.-]{1,64}$/.test(value) ? "another text" : String(value);
@@ -146,9 +185,9 @@ function restyle(): void {
       .find((one) => one !== undefined) ?? "en";
   if (language !== translator.language) translator = new Translator(language);
   document.documentElement.lang = language;
-  canvas.ariaLabel = translator.text("app.bench");
-  bar.ariaLabel = translator.text("run.controls");
-  timeText.ariaLabel = translator.text("run.time");
+  canvas.setAttribute("aria-label", translator.text("app.bench"));
+  bar.setAttribute("aria-label", translator.text("run.controls"));
+  timeText.setAttribute("aria-label", translator.text("run.time"));
   label(resetButton, "reset", translator.text("run.reset"));
   label(openButton, "open", translator.text("view.open"));
   shownPlay = undefined;
@@ -170,17 +209,26 @@ function label(button: HTMLButtonElement, icon: keyof typeof ICONS, text: string
 
 let shownPlay: boolean | undefined;
 
+interface Room {
+  readonly width: number;
+  readonly height: number;
+  /** All of it must be filled. */
+  readonly fixed: boolean;
+}
+/** The one for which the bench was drawn. */
+let used: Room | undefined;
+
 /** How much room the bench has. */
-function room(): { size: { width: number; height: number }; fixed: boolean } {
+function room(): Room {
   const { height, maxHeight } = context.containerDimensions ?? {};
   const width = document.documentElement.clientWidth;
   const around = document.body.scrollHeight - canvas.clientHeight;
   if (height !== undefined) {
     const free = document.documentElement.clientHeight - around;
-    return { size: { width, height: Math.max(free, LEAST_HEIGHT) }, fixed: true };
+    return { width, height: Math.max(free, LEAST_HEIGHT), fixed: true };
   }
   const most = Math.min(maxHeight ?? Number.POSITIVE_INFINITY, USUAL_HEIGHT + around);
-  return { size: { width, height: Math.max(most - around, LEAST_HEIGHT) }, fixed: false };
+  return { width, height: Math.max(most - around, LEAST_HEIGHT), fixed: false };
 }
 
 // ---- Showing ----
@@ -193,17 +241,30 @@ function schedule(resize = false): void {
   if (frame === 0) frame = requestAnimationFrame(show);
 }
 
-/** Texts change only if there is something new, or screen readers would talk all the time. */
-function fill(place: HTMLElement, texts: readonly string[], quiet: ReadonlySet<string>): void {
-  if ([...place.children].map((one) => one.textContent).join("\n") === texts.join("\n")) return;
+/**
+ * Texts change only if there is something new, or screen readers would talk all the time.
+ * Tells whether they have changed.
+ */
+function fill(place: HTMLElement, texts: readonly string[], isQuiet = false): boolean {
+  if ([...place.children].map((one) => one.textContent).join("\n") === texts.join("\n")) {
+    return false;
+  }
   place.replaceChildren(
     ...texts.map((text) => {
       const item = document.createElement("li");
       item.textContent = text;
-      item.classList.toggle("quiet", quiet.has(text));
+      item.classList.toggle("quiet", isQuiet);
       return item;
     }),
   );
+  return true;
+}
+
+/** Texts in the bar come and go, so it may need another line for them. */
+function write(place: HTMLElement, text: string): void {
+  if (place.textContent === text) return;
+  mustResize ||= (place.textContent === "") !== (text === "");
+  place.textContent = text;
 }
 
 function errorText(problem: Problem): string {
@@ -217,18 +278,31 @@ function errorText(problem: Problem): string {
   });
 }
 
+let isSlow = false;
+let listed = Number.NEGATIVE_INFINITY;
+
 function show(): void {
   frame = 0;
+  if (stage === "waiting") {
+    fill(messages, [translator.text("view.loading")], true);
+    return;
+  }
+  if (stage === "failed") {
+    // The agent will try again. There is nothing to see.
+    fill(messages, []);
+    return;
+  }
   const passed = player.tick();
-  const { about, running, problem, lost } = player;
-  if (lost) {
-    showPicture();
+  const { about, running, problem, gone, silent } = player;
+  if (stage === "picture" || gone) {
+    showPicture(translator.text("view.gone"));
     return;
   }
   const placed = bench.draw(passed);
   const words = bench.words;
   if (!placed || !words || !about) {
-    fill(messages, [translator.text("view.loading")], new Set([translator.text("view.loading")]));
+    if (silent) showPicture(translator.text("view.silent"));
+    else fill(messages, [translator.text("view.loading")], true);
     return;
   }
   picture.hidden = true;
@@ -246,28 +320,34 @@ function show(): void {
   playButton.disabled = problem !== undefined;
   openButton.hidden = !(about.hasLink && host.can("openLinks"));
   timeText.textContent = words.time(player.time / 1e9);
+  isSlow = running && player.achieved < (isSlow ? FAST_AGAIN : SLOW);
+  const speed = translator.number(player.achieved, 1);
+  const wanted = translator.number(1);
+  write(slowText, isSlow ? translator.text("run.behind", { speed, wanted }) : "");
+  const charge = bench.dotCharge;
+  write(
+    dotText,
+    charge > 0 ? translator.text("bench.dot", { charge: translator.exact(charge, "C") }) : "",
+  );
 
-  const slow =
-    running && player.achieved < SLOW
-      ? [
-          translator.text("run.behind", {
-            speed: translator.number(player.achieved, 1),
-            wanted: translator.number(1),
-          }),
-        ]
-      : [];
   const texts = [
+    ...bench.banners,
+    ...(silent ? [translator.text("view.silent")] : []),
     ...(problem ? [errorText(problem)] : bench.messages),
     ...(linkProblem ? [errorText(linkProblem)] : []),
-    ...slow,
   ];
-  fill(messages, texts, new Set(slow));
-  if (!running) fill(list, bench.describe(), new Set());
+  // Messages need room.
+  if (fill(messages, texts)) mustResize = true;
+  const now = performance.now();
+  if (!running || now - listed > READING) {
+    listed = running ? now : Number.NEGATIVE_INFINITY;
+    fill(list, bench.describe());
+  }
 
   if (placed.hasMoved || mustResize) {
     mustResize = false;
-    const { size, fixed } = room();
-    bench.resize(size, fixed);
+    used = room();
+    bench.resize(used, used.fixed);
     const next = bench.draw({ simulated: 0, real: 0 });
     if (next) controls.update(next, words);
   } else {
@@ -276,32 +356,26 @@ function show(): void {
   if (running) schedule();
 }
 
-/** The last picture of the agent, if the lab itself is not there any more. */
-function showPicture(): void {
+/** The last picture of the agent, if the lab itself cannot be shown. */
+function showPicture(text: string): void {
   canvas.hidden = true;
   bar.hidden = true;
+  dotText.textContent = "";
   find("controls").replaceChildren();
   picture.hidden = picture.src === "";
-  const text = translator.text("view.gone");
-  fill(messages, [text], new Set([text]));
+  fill(messages, [text], true);
 }
 
 // ---- Beginning ----
 
-async function begin(result: ToolResult): Promise<void> {
+function begin(result: ToolResult): void {
   const image = result.content?.find(({ type }) => type === "image");
   if (image) picture.src = `data:${image.mimeType};base64,${image.data}`;
   picture.alt = String(result.structuredContent?.description ?? "");
-  if (result.isError || typeof input.lab !== "string") {
-    // The agent has made a mistake and will try again. There is nothing to see.
-    fill(messages, [], new Set());
-    return;
-  }
-  if (!host.can("serverTools")) {
-    showPicture();
-    return;
-  }
-  player.start();
+  if (result.isError || typeof input.lab !== "string") stage = "failed";
+  else stage = host.can("serverTools") ? "live" : "picture";
+  if (stage === "live") player.start();
+  schedule();
 }
 
 playButton.addEventListener("click", () => {
@@ -322,12 +396,15 @@ resetButton.addEventListener("click", () => {
 });
 openButton.addEventListener("click", async () => {
   linkProblem = undefined;
-  const { link, linkProblem: reason } = (await callPlay({ link: true })) as {
-    readonly link?: string;
-    readonly linkProblem?: Problem;
-  };
-  linkProblem = reason;
-  if (link) await host.openLink(link).catch(() => {});
+  try {
+    const { link, linkProblem: reason } = await callPlay({ link: true });
+    linkProblem = reason;
+    // The chat app may ask the user, who may say no.
+    if (link) await host.openLink(link).catch(() => {});
+  } catch {
+    // Finds out what is wrong, and says it.
+    player.refresh();
+  }
   schedule();
 });
 
@@ -355,14 +432,11 @@ new ResizeObserver(() => {
   if (next !== told) host.tellSize(width, height);
   told = next;
 }).observe(document.body);
-let widthBefore = 0;
 window.addEventListener("resize", () => {
-  // Our own message about the height comes back as another size.
-  const { clientWidth, clientHeight } = document.documentElement;
-  const isFixed = context.containerDimensions?.height !== undefined;
-  const size = isFixed ? clientWidth + clientHeight / 1e5 : clientWidth;
-  if (size !== widthBefore) schedule(true);
-  widthBefore = size;
+  // Our own message about the height comes back as another size. It may have been measured
+  // beside a scroll bar, which is not there any more.
+  const { width, height } = room();
+  if (width !== used?.width || (used.fixed && height !== used.height)) schedule(true);
 });
 
 restyle();

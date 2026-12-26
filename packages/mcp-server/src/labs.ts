@@ -80,6 +80,10 @@ export class Labs {
     return open;
   }
 
+  has(handle: string): boolean {
+    return this.#labs.has(handle);
+  }
+
   find(handle: string): OpenLab {
     const open = this.#labs.get(handle);
     if (!open) {

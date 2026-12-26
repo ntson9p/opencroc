@@ -8,7 +8,7 @@ import {
   scopeTrace,
   type Translator,
 } from "@lab/bench";
-import { type Registry, type Scene, settingOf } from "@lab/model";
+import { hasErrors, type Registry, type Scene, settingOf } from "@lab/model";
 import {
   type Drawing,
   fit,
@@ -90,6 +90,23 @@ export class Bench {
     return this.#prepared?.words;
   }
 
+  /** Whatever makes the numbers different from reality. */
+  get banners(): string[] {
+    const { scene } = this.#player;
+    if (!scene) return [];
+    return [
+      ...(hasErrors(scene) ? [this.#translator.text("bench.errorsOn")] : []),
+      ...(scene.settings.protectParts === true ? [this.#translator.text("bench.protected")] : []),
+    ];
+  }
+
+  /** The charge for which one moving dot stands, in coulombs. 0 if there are no dots. */
+  get dotCharge(): number {
+    const { scene } = this.#player;
+    const shown = scene && settingOf(scene, "current") !== "none" && !this.#stillness.matches;
+    return shown ? this.#motion.charge : 0;
+  }
+
   /** What is wrong, in words. The most important first. */
   get messages(): string[] {
     const words = this.words;
@@ -126,6 +143,8 @@ export class Bench {
       y: middle[1] - height / least / 2,
       scale: least,
     };
+    // Never stretched, not even while a scroll bar comes and goes.
+    this.#canvas.style.width = `${room.width}px`;
     this.#canvas.style.height = `${height}px`;
     const ratio = Math.min(devicePixelRatio, 2);
     const pixels = [Math.round(room.width * ratio), Math.round(height * ratio)] as const;

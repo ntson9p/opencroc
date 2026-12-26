@@ -31,6 +31,8 @@ export interface Film {
   readonly frames: Numbers[];
   /** What instruments show after every third frame, and after the last one. */
   readonly meters: Shown[];
+  /** What the engine has noticed until then, look by look. */
+  readonly looks: (readonly EngineNotice[])[][];
 }
 
 /** What the meters of the engine show, see `metersOf`. */
@@ -43,6 +45,10 @@ interface Shown {
 /** Nanoseconds that instruments of the live view cover: people read numbers that slowly. */
 export const READING = SECOND / 10;
 const BREAKER = "circuit.circuitBreaker";
+/** Not a notice of the engine: the part itself shows it. But agents do not see that. */
+export const TRIPPED = "circuit.tripped";
+/** Parts of a frame at which to look for notices. Uneven, because a supply could fit. */
+const LOOKS = [0.21, 0.47, 0.78, 1] as const;
 /** Moments that the live view can go back to. */
 const MARKS = 8;
 
@@ -62,6 +68,7 @@ export class Simulation {
   /** Where pieces of the live view began, and where the clock stands after them. */
   #marks: { readonly time: number; readonly state: Uint8Array }[] = [];
   #played = -1;
+  #turn = 0;
 
   constructor(load: () => Promise<EngineModule>, parts: Registry) {
     this.#load = load;
@@ -71,6 +78,11 @@ export class Simulation {
   /** Simulated nanoseconds since the start. */
   get time(): number {
     return this.#session?.time ?? 0;
+  }
+
+  /** Counts how often a live view has moved the clock. So each of them can tell whether another has. */
+  get turn(): number {
+    return this.#turn;
   }
 
   /** Back to 0. */
@@ -154,7 +166,7 @@ export class Simulation {
     this.#select(before);
     return [
       ...found.map(({ id: part }) => ({
-        code: "circuit.tripped",
+        code: TRIPPED,
         part,
         limit: "tripCurrent",
         message: `'${part}' has tripped.`,
@@ -224,11 +236,11 @@ export class Simulation {
 
   /**
    * Goes back to a moment that the live view shows, because pieces are calculated ahead
-   * of it. Does nothing if somebody else has used the clock since then.
+   * of it. Does nothing if somebody else has used the clock since its `turn`.
    */
-  async back(nanos: number, work: Work): Promise<void> {
+  async back(nanos: number, turn: number, work: Work): Promise<void> {
     const session = this.#running();
-    if (session.time !== this.#played || nanos >= session.time) return;
+    if (turn !== this.#turn || session.time !== this.#played || nanos >= session.time) return;
     // Not to before the last change, because the lab was another one then.
     const mark = this.#marks.findLast(({ time }) => time <= nanos) ?? this.#marks[0];
     if (!mark) return;
@@ -239,6 +251,7 @@ export class Simulation {
       await this.advance(nanos - mark.time, 0, work);
     }
     this.#played = session.time;
+    this.#turn += 1;
   }
 
   /**
@@ -260,28 +273,38 @@ export class Simulation {
     this.#guard(() => session.select({ quantities: [], ...selection }));
     const frames: Numbers[] = [];
     const meters: Shown[] = [];
+    const looks: Film["looks"] = [];
+    let latest: (readonly EngineNotice[])[] = [];
+    this.#turn += 1;
     let steps = FIRST_STEPS;
-    while (frames.length < count && (frames.length === 0 || goesOn())) {
+    for (let isLast = false; !isLast; ) {
       const begin = session.time;
       const sums = new Float64Array(size);
       let packed: Numbers = new Float64Array();
-      while (session.time < begin + frame) {
-        const [before, from] = [work.now(), session.time];
-        packed = this.#guard(() => session.advance(begin + frame - from, steps, READING));
-        // Averages are those of each call.
-        const share = (session.time - from) / frame;
-        for (let i = 0; i < size; i += 1) sums[i] = (sums[i] ?? 0) + share * (packed[i] ?? 0);
-        steps = nextSteps(steps, work.now() - before);
-        await work.breathe();
+      for (const part of LOOKS) {
+        const goal = begin + Math.round(part * frame);
+        while (session.time < goal) {
+          const [before, from] = [work.now(), session.time];
+          packed = this.#guard(() => session.advance(goal - from, steps, READING));
+          // Averages are those of each call.
+          const share = (session.time - from) / frame;
+          for (let i = 0; i < size; i += 1) sums[i] = (sums[i] ?? 0) + share * (packed[i] ?? 0);
+          steps = nextSteps(steps, work.now() - before);
+          await work.breathe();
+        }
+        latest.push(this.notices());
       }
       frames.push(sums);
-      if (frames.length % 3 === 0 || frames.length === count) {
+      isLast = frames.length >= count || !goesOn();
+      if (frames.length % 3 === 0 || isLast) {
         const { present, means, effective } = metersOf(packed.slice(size), size);
         meters.push(means.length === size ? { present, means, effective } : { present });
+        looks.push(latest);
+        latest = [];
       }
     }
     this.#played = session.time;
-    return { frames, meters };
+    return { frames, meters, looks };
   }
 
   /** What an oscilloscope sees from this moment on, step by step. The clock does not move. */

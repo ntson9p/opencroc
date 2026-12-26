@@ -23,9 +23,6 @@ main {
   overflow: hidden;
   background: var(--bench);
 }
-canvas {
-  width: 100%;
-}
 canvas:not([hidden]),
 #picture:not([hidden]) {
   display: block;
@@ -140,6 +137,15 @@ canvas:not([hidden]),
 }
 .gap {
   flex: 1;
+}
+#slow:not(:empty) {
+  flex-basis: 100%;
+  padding: 0 0.4rem;
+  color: var(--soft);
+}
+#dot:not(:empty) {
+  padding: 0 0.4rem;
+  color: var(--soft);
 }
 
 #messages {

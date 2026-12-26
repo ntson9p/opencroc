@@ -611,6 +611,7 @@ export function createTools(options: ToolOptions): Tools {
           .min(0)
           .optional()
           .describe("Simulated nanoseconds that the view shows. The clock goes back to it"),
+        turn: z.int().optional().describe("From the last reply: which view has used the clock"),
         quantities: z.array(z.string()).max(limits.playedQuantities).default([]),
         sums: z
           .array(z.array(z.tuple([z.int().min(0), z.number()])))
@@ -620,20 +621,24 @@ export function createTools(options: ToolOptions): Tools {
           .array(z.string())
           .max(limits.recordedQuantities)
           .default([])
-          .describe("For oscilloscopes: what follows at the end of the piece"),
+          .describe("For oscilloscopes: what follows at the beginning of the piece"),
         commands: z.array(z.record(z.string(), z.unknown())).max(20).default([]),
         restart: z.boolean().default(false),
         seconds: z.number().min(0).max(5).default(0).describe("0 shows this moment"),
         link: z.boolean().default(false).describe("Also the link that opens the lab in the app"),
       }),
-      run: (input, work) =>
-        inLab(input.lab, work, async (open) => {
+      run: async (input, work) => {
+        // An error would be something that passes. This does not.
+        if (!labs.has(input.lab)) return { data: { gone: true } };
+        return inLab(input.lab, work, async (open) => {
           const known = open.version;
-          const id = sceneCalled(open.lab, input.scene).id;
-          const { commands, now, quantities, sums, recorded, seconds } = input;
+          const { scenes } = open.lab;
+          const id = (scenes.find((one) => one.id === input.scene) ?? scenes[0])?.id;
+          const { commands, now, turn, quantities, sums, recorded, seconds } = input;
           let job = jobFor(open, id, work);
           const about = () => ({
             version: open.version,
+            turn: job.simulation.turn,
             ...(input.version === open.version
               ? {}
               : {
@@ -643,15 +648,17 @@ export function createTools(options: ToolOptions): Tools {
             ...(input.link ? linkFor(open) : {}),
           });
           try {
-            if (now !== undefined && !(await problemIn(job))) {
-              await job.simulation.back(now, work);
+            const { simulation } = job;
+            if (now === undefined && turn !== undefined && turn !== simulation.turn) {
+              return { data: { ...about(), time: simulation.time, taken: true } };
             }
-            if (input.restart) job.simulation.restart();
+            if (now !== undefined && !(await problemIn(job))) {
+              await simulation.back(now, turn ?? simulation.turn, work);
+            }
+            if (input.restart) simulation.restart();
             if (commands.length > 0) {
               checkOperation(commands);
-              const edited = edit(open.lab, commands, parts, open.loose);
-              open.change(edited.lab, edited.loose);
-              job = jobFor(open, id, work);
+              if (operate(open, commands)) job = jobFor(open, id, work);
             }
             // The view does not know the names of a scene that somebody else has changed.
             const isOld = input.version !== known;
@@ -665,9 +672,25 @@ export function createTools(options: ToolOptions): Tools {
             const { time } = job.simulation;
             return { data: { ...about(), time, problem: problemOf(error) } };
           }
-        }),
+        });
+      },
     }),
   };
+
+  /**
+   * Carries out what the user has done in the view. That may be impossible, because the
+   * agent has just removed that part. Then the view gets to know the new scene.
+   */
+  function operate(open: OpenLab, commands: readonly Record<string, unknown>[]): boolean {
+    try {
+      const { lab, loose } = edit(open.lab, commands, parts, open.loose);
+      open.change(lab, loose);
+      return true;
+    } catch (error) {
+      if (error instanceof Problem || error instanceof LabError) return false;
+      throw error;
+    }
+  }
 
   /** A scene that cannot be calculated has no past, but people can still change it. */
   async function problemIn({ simulation, lab, scene }: Job): Promise<boolean> {

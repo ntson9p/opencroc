@@ -25,6 +25,8 @@ export interface HostEvents {
   /** With what the agent has called the tool that this view belongs to. */
   onInput(input: Readonly<Record<string, unknown>>): void;
   onResult(result: ToolResult): void;
+  /** There will be no result. */
+  onCancel(): void;
   onContext(context: HostContext): void;
   /** The chat app will remove the view as soon as this is done. */
   onEnd(): Promise<void>;
@@ -127,6 +129,9 @@ export class Host {
         break;
       case "ui/notifications/tool-result":
         this.#events.onResult(params as ToolResult);
+        break;
+      case "ui/notifications/tool-cancelled":
+        this.#events.onCancel();
         break;
       case "ui/notifications/host-context-changed":
         this.#events.onContext(params as HostContext);

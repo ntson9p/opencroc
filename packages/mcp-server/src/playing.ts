@@ -1,23 +1,34 @@
 import { EngineFailure, type EngineNotice } from "@lab/engine-client";
-import { type Lab, LabError, type LabFile, type Scene } from "@lab/model";
+import { hasAverage, type Lab, LabError, type LabFile, type Scene } from "@lab/model";
+import { counting, Diary, listed } from "./diary.ts";
 import type { Recorded, Sum } from "./drawing.ts";
 import type { Job } from "./measuring.ts";
 import { explain, fail } from "./problem.ts";
 import { Reader } from "./readings.ts";
 import { recordFor, shownFor, unitIn } from "./showing.ts";
-import type { Film } from "./simulation.ts";
+import { type Film, TRIPPED } from "./simulation.ts";
 import { rounded } from "./values.ts";
+import { keyOf } from "./warnings.ts";
 
-/** Frames per second. Less if there is a lot to send. Both give whole milliseconds. */
-const RATE = 25;
-const SLOW_RATE = 10;
+/**
+ * Nanoseconds of a frame, and if there is a lot to send. Whole periods of 50 or 60 Hz do
+ * not fit, because then the dots would stand still.
+ */
+const FRAME = 45e6;
+const LONG_FRAME = 90e6;
 const MANY = 500;
 const SECOND = 1e9;
+/** Frames for each reading. */
+const PER_READING = 3;
 /** Milliseconds of calculation per piece. Then the view plays what there is. */
 const PATIENCE = 1500;
 
 /** More points than this cannot be seen on the small screen of an oscilloscope. */
-const SCREEN_POINTS = 500;
+const SCREEN_POINTS = 1000;
+/** All oscilloscopes together. */
+const ALL_POINTS = 16_000;
+/** An oscilloscope shows less than eight periods, and looks at some more for its trigger. */
+const SCREEN_PERIODS = 12;
 
 /** One number if it stays the same, otherwise one for each frame. */
 type Course = number | readonly number[];
@@ -34,11 +45,17 @@ export interface Piece {
   /** For numbers that people read. A new one after every third frame. */
   readonly readings: readonly Course[];
   readonly alternating: readonly Course[];
-  /** Places of quantities of which only the trend is right. Missing if it is as before. */
-  readonly trends?: readonly number[];
-  readonly notices: readonly EngineNotice[];
-  /** What oscilloscopes see from the end of this piece on. */
+  /** Places of quantities of which only the trend is right. */
+  readonly trends: readonly number[];
+  /** What is wrong, whenever that changes, and how many nanoseconds after the beginning. */
+  readonly notices: readonly Noticed[];
+  /** What oscilloscopes see from the beginning of this piece on. */
   readonly recorded?: Recorded;
+}
+
+interface Noticed {
+  readonly after: number;
+  readonly notices: readonly EngineNotice[];
 }
 
 export interface PlayInput {
@@ -56,13 +73,43 @@ function courses(rows: readonly ArrayLike<number>[], units: readonly string[]): 
   });
 }
 
-/** At most so many moments, at equal distances. */
-function thinned({ times, channels }: Recorded): Recorded {
-  const [first = 0, last = 0] = [times[0], times.at(-1)];
-  if (times.length <= SCREEN_POINTS) return tidy(times, channels);
-  const step = (last - first) / (SCREEN_POINTS - 1);
-  let at = 0;
-  const places = Array.from({ length: SCREEN_POINTS }, (_, i) => {
+/** Where the first line that changes at all rises through its middle, latest first. */
+function rises(channels: Recorded["channels"], most: number): number[] {
+  for (const values of channels) {
+    const [low, high] = values.reduce(
+      ([least, largest], one) => [Math.min(least, one), Math.max(largest, one)],
+      [Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY],
+    );
+    if (!(high - low > 1e-9)) continue;
+    const found: number[] = [];
+    // Small ripples do not count: before each rise, the line has to be clearly above.
+    let isHigh = true;
+    for (let i = values.length - 1; i > 0 && found.length < most; i -= 1) {
+      const [before = 0, now = 0] = [values[i - 1], values[i]];
+      const middle = (low + high) / 2;
+      if (now > middle + (high - low) / 10) isHigh = true;
+      if (!isHigh || !(before <= middle && now > middle)) continue;
+      found.push(i);
+      isHigh = false;
+    }
+    return found;
+  }
+  return [];
+}
+
+/**
+ * At most so many moments, at equal distances. They must be close enough for each period
+ * that is shown, or the screen would show a wave that does not exist.
+ */
+export function thinned({ times, channels }: Recorded): Recorded {
+  const points = Math.max(Math.min(SCREEN_POINTS, Math.floor(ALL_POINTS / channels.length)), 100);
+  if (times.length <= points) return tidy(times, channels);
+  const found = rises(channels, SCREEN_PERIODS + 1);
+  const begin = found.length > SCREEN_PERIODS ? (found.at(-1) ?? 0) : 0;
+  const [first = 0, last = 0] = [times[begin], times.at(-1)];
+  const step = (last - first) / (points - 1);
+  let at = begin;
+  const places = Array.from({ length: points }, (_, i) => {
     while ((times[at + 1] ?? Number.POSITIVE_INFINITY) <= first + i * step) at += 1;
     return at;
   });
@@ -78,9 +125,9 @@ const tidy = (times: readonly number[], channels: readonly (readonly number[])[]
 
 /** Calculates what the live view plays next. */
 export async function play(job: Job, input: PlayInput): Promise<Piece> {
-  const piece = await piecePlayed(job, input);
-  if (input.recorded.length === 0) return piece;
-  return { ...piece, recorded: thinned(await recordFor(job, input.recorded)) };
+  if (input.recorded.length === 0) return piecePlayed(job, input);
+  const recorded = thinned(await recordFor(job, input.recorded));
+  return { ...(await piecePlayed(job, input)), recorded };
 }
 
 async function piecePlayed(job: Job, { quantities, sums, seconds }: PlayInput): Promise<Piece> {
@@ -103,16 +150,15 @@ async function piecePlayed(job: Job, { quantities, sums, seconds }: PlayInput): 
       readings: courses([readings], units),
       alternating: courses([alternating], units),
       trends: [...trends.keys()].filter((i) => trends[i] === 1),
-      notices: simulation.notices(),
+      notices: [{ after: 0, notices: await noticesNow() }],
     };
   }
-  const rate = count > MANY ? SLOW_RATE : RATE;
-  const every = Math.round(SECOND / rate);
+  const every = count > MANY ? LONG_FRAME : FRAME;
   const start = work.now();
   const film = await simulation.play(
     { averages: quantities, combined: sums },
     every,
-    Math.max(Math.round(seconds * rate), 1),
+    Math.max(Math.round((seconds * SECOND) / every), 1),
     work,
     () => work.now() - start < PATIENCE,
   );
@@ -124,24 +170,44 @@ async function piecePlayed(job: Job, { quantities, sums, seconds }: PlayInput): 
     values: courses(film.frames, units),
     readings: courses(readings, units),
     alternating: courses(alternating, units),
-    notices: simulation.notices(),
+    trends: quantities.flatMap((name, i) =>
+      simulation.explain(name).grade === "trendOnly" ? [i] : [],
+    ),
+    notices: noticesIn(film),
   };
+
+  /** While the clock stands still, an alternating supply may just give no voltage. */
+  async function noticesNow(): Promise<readonly EngineNotice[]> {
+    const { lasting } = await Diary.begin(simulation, work);
+    // The breaker itself shows that it is open.
+    return lasting.filter(({ code }) => code !== TRIPPED);
+  }
+
+  function noticesIn({ frames, looks }: Film): Noticed[] {
+    const all = looks.map((some, k) => ({
+      after: Math.min(PER_READING * (k + 1), frames.length) * every,
+      notices: [...counting(some.map(listed)).values()],
+    }));
+    const keys = all.map(({ notices }) => notices.map(keyOf).join());
+    return all.filter((_, k) => k === 0 || keys[k] !== keys[k - 1]);
+  }
 
   /** The same rules as in the app: effective values for voltages and currents. */
   function readingsIn({ frames, meters }: Film, { scene }: Job, begin: number, step: number) {
     const reader = new Reader(lab, scene);
     const alternating: Uint8Array[] = [];
-    const readings = meters.map(({ means, effective }, k) => {
-      const at = Math.min(3 * k + 2, frames.length - 1);
+    const readings = meters.map(({ present, means, effective }, k) => {
+      const at = Math.min(PER_READING * (k + 1), frames.length) - 1;
       const isAlternating = Uint8Array.from({ length: count }, (_, i) =>
         effective && /^[VA]$/.test(units[i] ?? "") && !Number.isNaN(effective[i]) ? 1 : 0,
       );
       alternating.push(isAlternating);
       return Float64Array.from({ length: count }, (_, i) => {
-        const value = (isAlternating[i] ? effective?.[i] : means?.[i]) ?? frames[at]?.[i] ?? 0;
+        const average = (isAlternating[i] ? effective?.[i] : means?.[i]) ?? frames[at]?.[i] ?? 0;
         const [name, unit] = [quantities[i], units[i]];
         // Wires have no instrument.
-        if (name === undefined || unit === undefined) return value;
+        if (name === undefined || unit === undefined) return average;
+        const value = hasAverage(name, unit) ? average : (present[i] ?? average);
         return reader.read({ name, unit }, value, begin + (at + 1) * step);
       });
     });

@@ -356,6 +356,7 @@
   "view.gone": "Bài thí nghiệm này không còn chạy trực tiếp được nữa. Đây là hình ảnh cuối cùng của nó.",
   "view.loading": "Đang tải bài thí nghiệm…",
   "view.open": "Mở trong ứng dụng",
+  "view.silent": "Bài thí nghiệm không trả lời. Hãy đưa con trỏ vào đây hoặc chạm để thử lại.",
   "wire.current": "Cường độ dòng điện",
   "wire.voltage": "Điện áp so với 0 V"
 }

@@ -23,7 +23,7 @@ interface Seen {
   readonly until?: number;
 }
 
-type Notices = ReadonlyMap<string, EngineNotice>;
+export type Notices = ReadonlyMap<string, EngineNotice>;
 
 /** What was noticed at some moment, in nanoseconds. */
 interface Look {
@@ -107,17 +107,8 @@ export class Diary {
 
   /** What counts at this moment. */
   #lasting(): Notices {
-    const counts = new Map(this.#looks.at(-1)?.notices);
-    if (this.#period === 0) return counts;
-    const all = new Map(this.#looks.flatMap(({ notices }) => [...notices]));
-    for (const [key, notice] of all) {
-      const share = this.#looks.filter(({ notices }) => notices.has(key)).length;
-      // For a resistor, this is so if its average power is too large.
-      const isOverloaded = notice.code === "circuit.overloaded" && 2 * share >= this.#looks.length;
-      if (notice.code === "circuit.shortCircuit" || isOverloaded) counts.set(key, notice);
-      else if (notice.code === "circuit.overloaded") counts.delete(key);
-    }
-    return counts;
+    const looks = this.#period === 0 ? this.#looks.slice(-1) : this.#looks;
+    return counting(looks.map(({ notices }) => notices));
   }
 
   /**
@@ -146,5 +137,22 @@ export class Diary {
   }
 }
 
-const listed = (notices: readonly EngineNotice[]): Notices =>
+/**
+ * What counts after several looks during one period: a short circuit even if it was only
+ * seen once, an overload if it was there most of the time, and otherwise the last look.
+ */
+export function counting(looks: readonly Notices[]): Notices {
+  const counts = new Map(looks.at(-1));
+  const all = new Map(looks.flatMap((notices) => [...notices]));
+  for (const [key, notice] of all) {
+    const share = looks.filter((notices) => notices.has(key)).length;
+    // For a resistor, this is so if its average power is too large.
+    const isOverloaded = notice.code === "circuit.overloaded" && 2 * share >= looks.length;
+    if (notice.code === "circuit.shortCircuit" || isOverloaded) counts.set(key, notice);
+    else if (notice.code === "circuit.overloaded") counts.delete(key);
+  }
+  return counts;
+}
+
+export const listed = (notices: readonly EngineNotice[]): Notices =>
   new Map(notices.map((notice) => [keyOf(notice), notice]));

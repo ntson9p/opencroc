@@ -356,6 +356,7 @@
   "view.gone": "The live lab is no longer available. This is the last picture of it.",
   "view.loading": "Loading the lab…",
   "view.open": "Open in the app",
+  "view.silent": "The lab does not answer. Move the pointer here or tap to try again.",
   "wire.current": "Current",
   "wire.voltage": "Voltage against 0 V"
 }

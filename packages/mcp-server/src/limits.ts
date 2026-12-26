@@ -12,10 +12,10 @@ export const LIMITS = {
   usualSamples: 51,
   runQuantities: 20,
   measuredQuantities: 50,
-  /** What the live view asks for: up to ten for each part. */
-  playedQuantities: 5000,
-  /** Two channels for each of some oscilloscopes. */
-  recordedQuantities: 16,
+  /** What the live view asks for: up to forty for each part, with its points. */
+  playedQuantities: 20_000,
+  /** Two channels for each oscilloscope, if there is nothing else. */
+  recordedQuantities: 1000,
   sweepValues: 100,
   sweepQuantities: 10,
   describedTypes: 20,

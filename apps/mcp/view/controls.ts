@@ -8,6 +8,8 @@ interface Source {
   readonly scene: Scene | undefined;
   /** `glides` while a slider is being moved. */
   change(commands: readonly Command[], glides?: boolean): void;
+  /** What had the focus of the keyboard is not there any more. */
+  removed(): void;
 }
 
 /**
@@ -58,8 +60,10 @@ export class Controls {
     }
     for (const [key, element] of this.#elements) {
       if (seen.has(key)) continue;
+      const hadFocus = document.activeElement === element;
       element.remove();
       this.#elements.delete(key);
+      if (hadFocus) this.#source.removed();
     }
   }
 
@@ -82,13 +86,14 @@ export class Controls {
   #name(element: HTMLElement, part: Part, operation: Operation, words: SceneWords): void {
     if (operation.kind === "slide") {
       const { min, max, value, name, prop, part: target } = operation;
-      element.ariaLabel = words.quantity(`${target.id}.${name}`);
-      element.ariaValueText = words.value(target.props[name] ?? prop.default, prop);
+      element.setAttribute("aria-label", words.quantity(`${target.id}.${name}`));
+      element.setAttribute("aria-valuetext", words.value(target.props[name] ?? prop.default, prop));
       const place = String(Math.round(sliderScale(min, max).toFraction(value) * 100));
       const input = element as HTMLInputElement;
       if (input.value !== place) input.value = place;
     } else {
-      element.ariaLabel = [words.name(part), words.state(part)].filter(Boolean).join(". ");
+      const label = [words.name(part), words.state(part)].filter(Boolean).join(". ");
+      element.setAttribute("aria-label", label);
     }
   }
 

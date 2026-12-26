@@ -45,9 +45,9 @@ describe("play_lab", () => {
     const { lab, version } = await build(CHARGING);
     const quantities = ["c1.voltage", "r1.broken"];
     const piece = await ask("play_lab", { lab, version, quantities, seconds: 1 });
-    expect(piece).toMatchObject({ time: 0, frames: 25 });
-    expect(piece.values[0]).toHaveLength(25);
-    expect(piece.readings[0]).toHaveLength(9);
+    expect(piece).toMatchObject({ time: 0, every: 45e6, frames: 22 });
+    expect(piece.values[0]).toHaveLength(22);
+    expect(piece.readings[0]).toHaveLength(8);
     // What does not change is one number.
     expect(piece.values[1]).toBe(0);
     const rises = piece.values[0].every((v: number, i: number, all: number[]) =>
@@ -90,10 +90,15 @@ describe("play_lab", () => {
   test("the clock of the agent counts, if it was used meanwhile", async () => {
     const { ask, build } = desk();
     const { lab, version } = await build(CHARGING);
-    await ask("play_lab", { lab, version, quantities: ["c1.voltage"], seconds: 1 });
+    const first = await ask("play_lab", {
+      lab,
+      version,
+      quantities: ["c1.voltage"],
+      seconds: 1,
+    });
     await ask("run_lab", { lab, seconds: 2, quantities: ["c1.voltage"] });
     const next = await ask("play_lab", { lab, version, quantities: ["c1.voltage"], now: 0.5e9 });
-    expect(next.time).toBeCloseTo(3 * SECOND, 0);
+    expect(next.time).toBeCloseTo(endOf(first) + 2 * SECOND, 0);
   });
 
   test("a switch acts at the moment that the user sees", async () => {
@@ -114,7 +119,8 @@ describe("play_lab", () => {
     expect(next.values[0]).toBeCloseTo(0.06, 4);
     // The agent measures the same lab.
     const measured = await ask("measure", { lab, quantities });
-    expect(measured.time).toBeCloseTo(0.65, 9);
+    expect(measured.time).toBeCloseTo(endOf(next) / SECOND, 9);
+    expect(measured.time).toBeCloseTo(0.65, 1);
     expect(measured.quantities["r1.current"].value).toBeCloseTo(0.06, 4);
   });
 
@@ -214,20 +220,32 @@ describe("play_lab", () => {
 
   test("a slow calculation gives a shorter piece", async () => {
     let now = 0;
+    let step = 0;
     const slow = desk({
       clock: () => {
-        now += 100;
+        now += step;
         return now;
       },
     });
     const { lab, version } = await slow.build(CHARGING);
-    const input = { lab, version, quantities: ["c1.voltage"], seconds: 1 };
-    const piece = await slow.ask("play_lab", input);
-    expect(piece.frames).toBeGreaterThan(0);
-    expect(piece.frames).toBeLessThan(25);
+    const input = { lab, version, quantities: ["c1.voltage", "b1.voltage"], seconds: 1 };
+    const lengths = new Set<number>();
+    for (step of [15, 20, 25, 30, 40, 60, 100, 150]) {
+      const { frames, values, readings, notices } = await slow.ask("play_lab", input);
+      lengths.add(frames);
+      expect(frames).toBeLessThan(22);
+      expect(notices.length).toBeGreaterThan(0);
+      // Instruments never wait for a third frame that does not come.
+      expect(readings[1]).toBe(10);
+      const [shown, last] = [readings[0], values[0]].map((one) => [one].flat().at(-1));
+      expect(shown).toBeGreaterThan(0);
+      // The voltage rises by up to 10 V/s, and they show the average of a tenth of a second.
+      expect(Math.abs(shown - last)).toBeLessThan(0.5);
+    }
+    expect([...lengths].some((one) => one < 3)).toBe(true);
   });
 
-  test("gives what an oscilloscope sees at the end of a piece", async () => {
+  test("gives what an oscilloscope sees from the beginning of a piece on", async () => {
     const { ask, build } = desk();
     const { lab, version } = await build([
       add("s1", "acSupply", { rmsVoltage: 10, frequency: 50 }),
@@ -237,9 +255,9 @@ describe("play_lab", () => {
     const input = { lab, version, quantities: ["r1.voltage"], recorded: ["r1.voltage"] };
     const { recorded, time, every, frames } = await ask("play_lab", { ...input, seconds: 1 });
     const [voltages = []] = recorded.channels;
-    expect(recorded.times.length).toBeLessThanOrEqual(500);
+    expect(recorded.times.length).toBeLessThanOrEqual(1000);
     expect(voltages).toHaveLength(recorded.times.length);
-    expect(recorded.times[0]).toBeGreaterThanOrEqual((time + every * frames) / SECOND);
+    expect(recorded.times[0]).toBeLessThan(time / SECOND + 0.01);
     expect(Math.max(...voltages)).toBeCloseTo(10 * Math.SQRT2, 1);
     for (const [i, t] of recorded.times.entries()) {
       expect(voltages[i]).toBeCloseTo(10 * Math.SQRT2 * Math.sin(2 * Math.PI * 50 * t), 0);
@@ -247,6 +265,151 @@ describe("play_lab", () => {
     // Looking ahead does not move the clock.
     const { time: after } = await ask("measure", { lab, quantities: ["r1.voltage"] });
     expect(after).toBeCloseTo((time + every * frames) / SECOND, 9);
+  });
+
+  test("an oscilloscope never shows a wave that is not there", async () => {
+    const { ask, build } = desk();
+    // 5 kHz, which 1,000 points in 0.4 s could not show.
+    const fast = add("s1", "signalGenerator", { amplitude: 2, frequency: 5000 });
+    for (const others of [[], [add("s2", "acSupply", { frequency: 50 })]]) {
+      const { lab, version } = await build([
+        fast,
+        add("r1", "resistor", { resistance: 1000 }),
+        ...wires("s1.plus - r1.a", "r1.b - s1.minus"),
+        ...others,
+      ]);
+      const input = { lab, version, quantities: ["r1.voltage"], recorded: ["r1.voltage"] };
+      const { recorded } = await ask("play_lab", input);
+      const [voltages = []] = recorded.channels;
+      const rises = voltages.flatMap((now: number, i: number) => {
+        const before = voltages[i - 1] ?? now;
+        const step = recorded.times[i] - recorded.times[i - 1];
+        return before <= 0 && now > 0 ? [recorded.times[i] - (step * now) / (now - before)] : [];
+      });
+      expect(rises.length).toBeGreaterThan(5);
+      const period = (rises.at(-1) - rises[0]) / (rises.length - 1);
+      expect(period).toBeCloseTo(1 / 5000, 8);
+    }
+  });
+
+  test("twenty oscilloscopes are not too many", async () => {
+    const { ask, build } = desk();
+    const { lab, version } = await build([
+      add("s1", "acSupply", { rmsVoltage: 10 }),
+      ...Array.from({ length: 20 }, (_, i) => add(`o${i}`, "oscilloscope")),
+    ]);
+    const recorded = Array.from({ length: 20 }, (_, i) => [`o${i}.voltage1`, `o${i}.voltage2`]);
+    const quantities = ["s1.voltage"];
+    const input = { lab, version, quantities, recorded: recorded.flat(), seconds: 1 };
+    const reply = await ask("play_lab", input);
+    expect(reply.recorded.channels).toHaveLength(40);
+    expect(JSON.stringify(reply).length).toBeLessThan(500_000);
+  });
+
+  test("a short circuit with alternating current is told while it runs and while it stands", async () => {
+    const { ask, build } = desk();
+    for (const frequency of [50, 60, 1000, 0.5]) {
+      const { lab, version } = await build([
+        add("s1", "acSupply", { rmsVoltage: 12, frequency }),
+        add("a1", "ammeter"),
+        ...wires("s1.plus - a1.a", "a1.b - s1.minus"),
+      ]);
+      const quantities = ["a1.current"];
+      const codes = ({ notices }: { notices: { notices: { code: string }[] }[] }) =>
+        notices.at(-1)?.notices.map(({ code }) => code);
+      const still = await ask("play_lab", { lab, version, quantities });
+      expect(codes(still), `${frequency} Hz`).toContain("circuit.shortCircuit");
+      const running = await ask("play_lab", { lab, version, quantities, seconds: 1 });
+      expect(codes(running), `${frequency} Hz`).toContain("circuit.shortCircuit");
+      // At 50 Hz, it does not come and go.
+      if (frequency >= 50) expect(running.notices).toHaveLength(1);
+    }
+  });
+
+  test("tells when something happens, not only at the end", async () => {
+    const { ask, build } = desk();
+    const { lab, version } = await build([
+      add("b1", "battery", { voltage: 12 }),
+      add("r1", "resistor", { resistance: 10, maxPower: 10 }),
+      ...wires("b1.plus - r1.a", "r1.b - b1.minus"),
+    ]);
+    const quantities = ["r1.broken"];
+    const { values, every, notices } = await ask("play_lab", {
+      lab,
+      version,
+      quantities,
+      seconds: 5,
+    });
+    const at = values[0].findIndex((broken: number) => broken === 1) * every;
+    const { after } = notices.find((one: { notices: { code: string }[] }) =>
+      one.notices.some(({ code }) => code === "circuit.broken"),
+    );
+    expect(after).toBeGreaterThanOrEqual(at);
+    expect(after - at).toBeLessThan(0.15 * SECOND);
+  });
+
+  test("the dots of alternating current move, at 50 and at 60 Hz", async () => {
+    const { ask, build } = desk();
+    for (const frequency of [50, 60]) {
+      const { lab, version } = await build([
+        add("s1", "acSupply", { rmsVoltage: 10, frequency }),
+        add("r1", "resistor", { resistance: 10, maxPower: 100 }),
+        ...wires("s1.plus - r1.a", "r1.b - s1.minus"),
+      ]);
+      const quantities = ["r1.current"];
+      const { values } = await ask("play_lab", { lab, version, quantities, seconds: 1 });
+      expect(Math.max(...values[0])).toBeGreaterThan(0.05);
+      expect(Math.min(...values[0])).toBeLessThan(-0.05);
+    }
+  });
+
+  test("a counter shows whole numbers, and trends are marked, also while it runs", async () => {
+    const { ask, build } = desk();
+    const { lab, version } = await build([
+      add("s1", "acSupply", { rmsVoltage: 6 }),
+      add("l1", "lamp"),
+      add("k1", "clock", { frequency: 20 }),
+      add("n1", "binaryCounter"),
+      ...wires("s1.plus - l1.a", "l1.b - s1.minus", "k1.out - n1.clock"),
+    ]);
+    const quantities = ["n1.count", "l1.brightness"];
+    const input = { lab, version, quantities, seconds: 1 };
+    const { readings, trends } = await ask("play_lab", input);
+    expect(readings[0].every(Number.isInteger)).toBe(true);
+    expect(new Set(readings[0]).size).toBeGreaterThan(4);
+    expect(trends).toEqual([1]);
+  });
+
+  test("only the view that has used the clock last can set it back", async () => {
+    const { ask, build } = desk();
+    const { lab, version } = await build(CHARGING);
+    const input = { lab, version, quantities: ["c1.voltage"] };
+    const first = await ask("play_lab", { ...input, seconds: 1 });
+    const second = await ask("play_lab", { ...input, now: endOf(first), seconds: 1 });
+    expect(second.turn).not.toBe(first.turn);
+    const { time } = await ask("play_lab", { ...input, now: 0.5e9, turn: first.turn });
+    expect(time).toBe(endOf(second));
+    // More of what is not its own any more.
+    const more = await ask("play_lab", { ...input, turn: first.turn, seconds: 1 });
+    expect(more).toMatchObject({ taken: true, time });
+    expect(more).not.toHaveProperty("values");
+    const back = await ask("play_lab", { ...input, now: 1.2e9, turn: second.turn });
+    expect(back.time).toBe(1.2e9);
+  });
+
+  test("says so if the lab is not there any more", async () => {
+    const { ask } = desk();
+    expect(await ask("play_lab", { lab: "lab-0000000000" })).toEqual({ gone: true });
+  });
+
+  test("leaves out what is impossible since somebody else has changed the lab", async () => {
+    const { ask, build } = desk();
+    const { lab, version } = await build(LOOP);
+    await ask("edit_lab", { lab, commands: [{ command: "removePart", part: "r1" }] });
+    const commands = [{ command: "setProp", part: "r1", name: "resistance", value: 5 }];
+    const next = await ask("play_lab", { lab, version, commands, now: 0 });
+    expect(next).toMatchObject({ version: version + 1, values: [] });
+    expect(next.scene.parts).toHaveLength(1);
   });
 
   test("gives a link that opens the lab in the app", async () => {

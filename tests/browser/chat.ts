@@ -28,6 +28,8 @@ export class ChatApp {
   readonly #script: string;
   /** Every call of the view. */
   readonly calls: Input[] = [];
+  /** The chat app passes on no calls at the moment. */
+  isBroken = false;
 
   constructor(client: Client, page: Page, script: string) {
     this.#client = client;
@@ -76,16 +78,28 @@ export class ChatApp {
       readonly input?: Input;
       /** The program has forgotten the lab. */
       readonly gone?: boolean;
+      /** What the chat app says instead of the result. */
+      readonly instead?: "error" | "cancelled";
     } = {},
   ): Promise<Shown> {
     const page = this.#page;
     const told: { kind: string; data: unknown }[] = [];
     await page.exposeFunction("callTool", (name: string, input: Input) => {
       this.calls.push(input);
+      if (this.isBroken) throw new Error("There is no connection.");
       return this.call(name, options.gone ? { ...input, lab: "lab-0000000000" } : input);
     });
     await page.exposeFunction("tell", (kind: string, data: unknown) => {
       told.push({ kind, data });
+    });
+    // Whatever is written on a canvas can be read again.
+    await page.addInitScript(() => {
+      const { fillText } = CanvasRenderingContext2D.prototype;
+      window.written = new Set();
+      CanvasRenderingContext2D.prototype.fillText = function (text, ...place) {
+        window.written.add(text);
+        fillText.call(this, text, ...place);
+      };
     });
     await page.route("**/chat.html", (route) =>
       route.fulfill({
@@ -100,7 +114,11 @@ export class ChatApp {
       capabilities: options.capabilities ?? { serverTools: {}, openLinks: {} },
       context: options.context ?? { theme: "light", locale: "en-US" },
       input,
-      result: await this.call("draw_lab", input),
+      result:
+        options.instead === undefined
+          ? await this.call("draw_lab", input)
+          : { isError: true, content: [{ type: "text", text: "Something was wrong." }] },
+      isCancelled: options.instead === "cancelled",
     };
     await page.waitForFunction(() => "show" in window);
     await page.evaluate((all) => window.show(JSON.parse(all)), JSON.stringify(chat));

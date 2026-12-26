@@ -44,7 +44,12 @@ async function scene(commands: readonly Input[], delay = 0) {
   await ask("edit_lab", { lab, commands });
 
   let now = 0;
-  const world = { delay, alarms: [] as { at: number; ring: () => void }[] };
+  const world = {
+    delay,
+    alarms: [] as { at: number; ring: () => void }[],
+    /** So many calls get no answer. */
+    failures: 0,
+  };
   const calls: PlayInput[] = [];
   let busy = 0;
   /** Lets everything happen that does not need time in this world. */
@@ -53,23 +58,30 @@ async function scene(commands: readonly Input[], delay = 0) {
     while (busy > 0);
     await setImmediate();
   };
-  const player = new Player({
-    parts: standardParts,
-    clock: () => now,
-    changed: () => {},
-    async call(input) {
-      calls.push(input);
-      busy += 1;
-      const reply = (await ask("play_lab", { lab, ...input }).finally(() => {
-        busy -= 1;
-      })) as PlayReply;
-      const { delay } = world;
-      if (delay > 0) {
-        await new Promise<void>((ring) => world.alarms.push({ at: now + delay, ring }));
-      }
-      return reply;
-    },
-  });
+  const players: Player[] = [];
+  /** One more view of the same lab. */
+  const view = () => {
+    const one = new Player({ parts: standardParts, clock: () => now, changed: () => {}, call });
+    players.push(one);
+    return one;
+  };
+  async function call(input: PlayInput): Promise<PlayReply> {
+    calls.push(input);
+    if (world.failures > 0) {
+      world.failures -= 1;
+      throw new Error("The chat app is busy.");
+    }
+    busy += 1;
+    const reply = (await ask("play_lab", { lab, ...input }).finally(() => {
+      busy -= 1;
+    })) as PlayReply;
+    const { delay } = world;
+    if (delay > 0) {
+      await new Promise<void>((ring) => world.alarms.push({ at: now + delay, ring }));
+    }
+    return reply;
+  }
+  const player = view();
   /** Real time goes on, picture by picture. Gives what was shown. */
   const pass = async (milliseconds: number) => {
     const seen: { time: number; current: number }[] = [];
@@ -81,7 +93,7 @@ async function scene(commands: readonly Input[], delay = 0) {
         alarm.ring();
       }
       await settle();
-      player.tick();
+      for (const one of players) one.tick();
       await settle();
       seen.push({ time: player.time / 1e9, current: value("r1.current") });
     }
@@ -97,7 +109,7 @@ async function scene(commands: readonly Input[], delay = 0) {
   };
   player.start();
   await pass(3 * delay + 20);
-  return { player, pass, value, ask, lab, calls, world, measured };
+  return { player, view, pass, value, ask, lab, calls, world, measured };
 }
 
 describe("the player of the live view", () => {
@@ -258,8 +270,179 @@ describe("the player of the live view", () => {
     await expect(ask("measure", { lab, quantities: ["r1.current"] })).rejects.toThrow();
     player.play();
     await pass(100);
-    expect(player.lost).toBe(true);
+    expect(player.gone).toBe(true);
     expect(player.running).toBe(false);
+  });
+
+  test("a call without an answer is not the end", async () => {
+    const { player, pass, world, value } = await scene(SWITCHED);
+    player.play();
+    await pass(300);
+    world.failures = 1;
+    await pass(3000);
+    expect(player.silent).toBe(false);
+    expect(player.running).toBe(true);
+    expect(player.time / 1e9).toBeGreaterThan(2.5);
+
+    // Now for longer.
+    world.failures = 1000;
+    await pass(3000);
+    expect(player.silent).toBe(true);
+    expect(player.running).toBe(false);
+    const { time } = player;
+    player.change([set("sw", "closed", true)]);
+    await pass(100);
+    expect(player.silent).toBe(true);
+
+    world.failures = 0;
+    player.refresh();
+    await pass(100);
+    expect(player.silent).toBe(false);
+    expect(player.time).toBe(time);
+    // What the user has done is not forgotten.
+    expect(value("r1.current")).toBeCloseTo(0.06, 4);
+  });
+
+  test("nothing is asked before the chat app has told which lab it is", async () => {
+    const { view, pass, calls } = await scene(SWITCHED);
+    const other = view();
+    calls.length = 0;
+    other.refresh();
+    await pass(100);
+    expect(calls).toHaveLength(0);
+    other.start();
+    await pass(100);
+    expect(other.scene?.parts).toHaveLength(3);
+  });
+
+  test("using a part that the agent has removed only shows the new scene", async () => {
+    const { player, pass, ask, lab } = await scene(SWITCHED);
+    await ask("edit_lab", { lab, commands: [{ command: "removePart", part: "sw" }] });
+    player.change([set("sw", "closed", true)]);
+    await pass(200);
+    expect(player.gone || player.silent).toBe(false);
+    expect(player.scene?.parts.map(({ id }) => id)).toEqual(["b1", "r1"]);
+    player.play();
+    await pass(500);
+    expect(player.running).toBe(true);
+  });
+
+  test("an older view never sets the clock back", async () => {
+    const { player: old, view, pass, measured } = await scene(SWITCHED, 60);
+    old.play();
+    await pass(1000);
+    await Promise.all([old.pause(), pass(300)]);
+    const newer = view();
+    newer.start();
+    await pass(300);
+    expect(newer.time).toBe(old.time);
+    newer.play();
+    await pass(3000);
+    await Promise.all([newer.pause(), pass(300)]);
+    const { time } = newer;
+    // Somebody moves the pointer over the older one, and then uses it.
+    old.refresh();
+    await pass(300);
+    expect(old.time).toBe(time);
+    expect((await measured()).time).toBeCloseTo(time / 1e9, 9);
+    old.play();
+    await pass(500);
+    expect(old.time).toBeGreaterThan(time);
+  });
+
+  test("only one view at a time lets the clock run", async () => {
+    const { player: first, view, pass, measured } = await scene(SWITCHED, 60);
+    const second = view();
+    second.start();
+    await pass(300);
+    first.play();
+    await pass(1000);
+    second.play();
+    await pass(3000);
+    expect([first.running, second.running]).toEqual([false, true]);
+    await Promise.all([second.pause(), pass(300)]);
+    // The first piece of the first view was calculated for up to 1.6 s ahead.
+    expect((await measured()).time).toBeLessThan(1 + 1.7 + 3.1);
+    expect(second.time / 1e9).toBeCloseTo((await measured()).time, 9);
+  });
+
+  test("time never goes back by a part of a nanosecond", async () => {
+    const { player, pass } = await scene(SWITCHED, 7);
+    for (let i = 0; i < 8; i += 1) {
+      player.play();
+      await pass(133 + 7.3 * i);
+      const shown = player.time;
+      expect(Number.isInteger(shown)).toBe(true);
+      await Promise.all([player.pause(), pass(40)]);
+      expect(player.time).toBe(shown);
+    }
+  });
+
+  test("the time for the first piece does not make it slow", async () => {
+    const { player, pass } = await scene(SWITCHED, 400);
+    player.play();
+    const speeds: number[] = [];
+    for (let i = 0; i < 40; i += 1) {
+      await pass(50);
+      speeds.push(player.achieved);
+    }
+    expect(Math.min(...speeds)).toBeGreaterThan(0.95);
+  });
+
+  test("tells what is wrong when it happens, neither sooner nor much later", async () => {
+    const { player, pass } = await scene([
+      add("b1", "battery", { voltage: 12 }),
+      add("sw", "switch"),
+      add("r1", "resistor", { resistance: 10, maxPower: 10 }),
+      wire("b1.plus", "sw.a"),
+      wire("sw.b", "r1.a"),
+      wire("r1.b", "b1.minus"),
+    ]);
+    player.play();
+    await pass(300);
+    player.change([set("sw", "closed", true)]);
+    let [broken, told] = [0, 0];
+    for (let i = 0; i < 100 && told === 0; i += 1) {
+      await pass(20);
+      const { names, values } = player.numbers;
+      if (broken === 0 && values[names.indexOf("r1.broken")] === 1) broken = player.time;
+      if (player.notices.some(({ code }) => code === "circuit.broken")) told = player.time;
+    }
+    expect(broken).toBeGreaterThan(0);
+    expect(told).toBeGreaterThanOrEqual(broken - 45e6);
+    expect(told - broken).toBeLessThan(150e6);
+  });
+
+  test("what would have happened without a change is forgotten", async () => {
+    const { player, pass } = await scene([
+      add("b1", "battery", { voltage: 12 }),
+      add("sw", "switch", { closed: true }),
+      // Breaks after about half a second.
+      add("r1", "resistor", { resistance: 10, maxPower: 6 }),
+      wire("b1.plus", "sw.a"),
+      wire("sw.b", "r1.a"),
+      wire("r1.b", "b1.minus"),
+    ]);
+    player.play();
+    await pass(200);
+    player.change([set("sw", "closed", false)]);
+    const codes = new Set<string>();
+    for (let i = 0; i < 100; i += 1) {
+      await pass(20);
+      for (const { code } of player.notices) codes.add(code);
+    }
+    expect([...codes]).not.toContain("circuit.broken");
+  });
+
+  test("knows when the program has heard everything", async () => {
+    const { player, pass } = await scene(SWITCHED, 100);
+    expect(player.settled).toBe(true);
+    player.restart();
+    expect(player.settled).toBe(false);
+    await pass(50);
+    expect(player.settled).toBe(false);
+    await pass(200);
+    expect(player.settled).toBe(true);
   });
 
   test("a circuit that contradicts itself does not run, until it is changed", async () => {
