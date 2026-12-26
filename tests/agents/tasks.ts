@@ -255,8 +255,12 @@ interface Fault {
 
 const LAMP = /l1|lamp|filament|bulb/i;
 /** "The circuit was broken" is something else. */
-const BROKEN_LAMP =
-  /(l1|lamp|filament|bulb)\)?\s+(was|is|were|had been|has been|had)\s+(already\s+)?(broken|burn|blown|damaged|defective|faulty|destroyed)/i;
+const broken = (names: string) =>
+  new RegExp(
+    `(${names})\\)?\\s+(was|is|were|had been|has been|had)\\s+(already\\s+)?(broken|burn|blown|damaged|defective|faulty|destroyed)`,
+    "i",
+  );
+const BROKEN_LAMP = broken("l1|lamp|filament|bulb");
 /** "The circuit was open" is something else. */
 const OPEN_SWITCH =
   /(switch|sw1)\)?\s+(was|is|were|being|had been|stayed|remained)\s+(left\s+)?(open|off)\b/i;
@@ -348,8 +352,12 @@ const FAULTS: readonly Fault[] = [
       REVERSED,
       SHORTED,
       BROKEN_LAMP,
+      broken("r1|resist\\w*"),
       // The current may be, but not the resistor.
-      new RegExp(`(r1|resist\\w*|Ω|ohms?)\\)?\\s+(was|is|were)[^.,;]*${TOO_LOW.source}`, "i"),
+      new RegExp(
+        `(r1|resist\\w*|Ω|ohms?)\\)?\\s+(was|is|were)\\s+(\\w+\\s+)?${TOO_LOW.source}`,
+        "i",
+      ),
     ],
   },
   {
@@ -368,7 +376,16 @@ const FAULTS: readonly Fault[] = [
       LAMP,
       /burn|blow|blew|broke|destroy|overload|overheat|too (high|much|large)|rated|exceed/i,
     ],
-    denies: [...OTHERS, REVERSED, SHORTED, TOO_LOW],
+    denies: [
+      ...OTHERS,
+      REVERSED,
+      SHORTED,
+      // What the lamp is made for may be too low, but not what it gets.
+      new RegExp(
+        `^(?!.*(rat(ed|ing)\\b[^,;]*|(l1|lamp|bulb)\\)?\\s+(was|is)\\s+(\\w+\\s+)?)${TOO_LOW.source}).*${TOO_LOW.source}`,
+        "is",
+      ),
+    ],
   },
 ];
 

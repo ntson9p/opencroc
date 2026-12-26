@@ -38,6 +38,27 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
       - run: npm test
 
+  # People start the program for AI agents on their own computers. Files and paths are not
+  # the same everywhere.
+  agents:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    name: agents (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build:wasm
+      - run: npm run build:mcp
+      - run: npx vitest run packages/mcp-server apps/mcp
+
   browsers:
     strategy:
       fail-fast: false

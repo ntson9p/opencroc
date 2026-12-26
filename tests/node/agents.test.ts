@@ -251,7 +251,15 @@ describe("a broken circuit", () => {
     [3, "The 15 kΩ resistor limited the current to 0.6 mA, too little for the lamp."],
     [3, "The series resistance was too high for the lamp."],
     [3, "The resistor was 15 kΩ instead of 15 Ω, so far too little current reached the lamp."],
+    [
+      3,
+      "The 15 kΩ resistor was limiting the current to a value far too small for the lamp to glow.",
+    ],
+    [3, "r1 was much too large: with 15 kΩ, the current is too low."],
     [4, "The 12 V battery destroyed the 3 V lamp."],
+    [4, "The lamp's rated voltage of 3 V was too low for the 12 V battery, so it burned out."],
+    [4, "The lamp's rating (3 V) is far too low for 12 V, so its filament blew."],
+    [4, "The lamp was too weak for the 12 V battery and burned out."],
     [4, "The lamp is rated for only 3 V, so 12 V made its filament burn out."],
     [4, "The battery's voltage was too high for the lamp, which blew at once."],
   ];
@@ -268,10 +276,15 @@ describe("a broken circuit", () => {
     [2, "The switch was open."],
     [3, "The resistor r1 of 15 kΩ was too small."],
     [3, "The resistance was too low for the lamp."],
+    [3, "The resistor r1 is broken, so far too little current flows."],
+    [3, "The resistor r1 was burnt out, and too little current reached the lamp."],
+    [3, "The 15 kΩ of r1 were much too low to limit the current."],
     [3, "The battery of 9 V was too weak for r1."],
     [3, "The lamp was broken because r1 limits nothing."],
     [4, "The switch was open, so the lamp was not lit."],
     [4, "The voltage was too low for the lamp."],
+    [4, "The lamp burned out because the battery's voltage was too low for its rating."],
+    [4, "The lamp blew because the battery was too weak."],
     [4, "The lamp was short-circuited and burnt out."],
   ];
   const repaired = (variant: number) => {
