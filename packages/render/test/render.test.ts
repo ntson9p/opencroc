@@ -992,6 +992,20 @@ test("WB-45 in the SVG file, texts and pictures have the same size as on the ben
   expect(image).toContain('width="40" height="10" preserveAspectRatio="none"');
 });
 
+test("WB-45 an SVG file can be opened whatever a text contains", () => {
+  const pen = new SvgPen((text, size) => text.length * size);
+  const letters = { size: 4, colour: "#000" };
+  // A bell, half of an emoji, and something that is no character at all.
+  pen.text("a\u0007b\ud83dc\uffff", [0, 0], letters);
+  pen.text("Đèn 💡\tΩ", [0, 0], letters);
+  const box = { left: 0, top: 0, right: 10, bottom: 10 };
+  const svg = pen.finish(box, "#fff", "A\u0000 title");
+  const [, title, , odd, usual] = svg.split("\n");
+  expect(title).toBe("<title>A\ufffd title</title>");
+  expect(odd).toContain(">a\ufffdb\ufffdc\ufffd</text>");
+  expect(usual).toContain(">Đèn 💡\tΩ</text>");
+});
+
 describe("what stands still is painted once", () => {
   /** The same picture in two rounds: what never changes, then what does. */
   function inPieces({ drawing, moment, look }: ReturnType<typeof draw>) {

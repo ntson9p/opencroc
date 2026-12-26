@@ -1,5 +1,5 @@
 import { metersOf, type RunnerState, type Selection } from "@lab/engine-client";
-import { hasErrors, type Registry, readingOf, type Scene } from "@lab/model";
+import { hasAverage, hasErrors, type Registry, readingOf, type Scene } from "@lab/model";
 import { quantitiesOf, wiringOf } from "@lab/render";
 import { unitOf } from "./units.ts";
 
@@ -100,9 +100,11 @@ export class Readings {
         units[i] === "V" || units[i] === "A" ? value : Number.NaN,
       );
       this.alternating = Uint8Array.from(effective, (value) => (Number.isNaN(value) ? 0 : 1));
-      this.values = meters.means.map((mean, i) =>
-        this.alternating[i] ? (effective[i] ?? 0) : mean,
-      );
+      this.values = meters.means.map((mean, i) => {
+        if (this.alternating[i]) return effective[i] ?? 0;
+        // Nobody wants to read that a counter shows 4.6.
+        return hasAverage(averaged[i] ?? "", units[i] ?? "") ? mean : (meters.present[i] ?? mean);
+      });
     } else if (!running || again) {
       this.values = meters?.present ?? averages;
       this.alternating = new Uint8Array(this.values.length);
@@ -127,7 +129,7 @@ export class Readings {
   }
 
   #read(value: number, scene: Scene, seed: number, index: number): number {
-    const [name = "", unit] = [this.#names[index], this.#units.get(this.#names)?.[index]];
+    const [name = "", unit = ""] = [this.#names[index], this.#units.get(this.#names)?.[index]];
     return readingOf(value, scene, seed, name, Math.round(this.time * 1e9), unit);
   }
 

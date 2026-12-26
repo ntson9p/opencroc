@@ -16,7 +16,7 @@ export class Work {
   readonly #clock: () => number;
   readonly #limit: number;
   readonly #signal: AbortSignal | undefined;
-  readonly #start: number;
+  #start: number;
   #pause: number;
 
   constructor(clock: () => number, limit: number, signal?: AbortSignal) {
@@ -24,6 +24,13 @@ export class Work {
     this.#limit = limit;
     this.#signal = signal;
     this.#start = clock();
+    this.#pause = this.#start;
+  }
+
+  /** Call this when it is the turn of this call, which may have waited for others. */
+  begin(): void {
+    if (this.#signal?.aborted) throw new Cancelled();
+    this.#start = this.#clock();
     this.#pause = this.#start;
   }
 

@@ -3,7 +3,7 @@
 
 #![allow(clippy::expect_used)] // Helpers of tests may fail a test.
 
-use lab_picture::Painter;
+use lab_picture::{Failure, Painter};
 use resvg::tiny_skia::{Pixmap, PremultipliedColorU8};
 
 fn drawing(content: &str) -> String {
@@ -69,6 +69,34 @@ fn shows_images_inside_of_the_drawing_and_loads_no_others() {
     }
 }
 
+/// The beginning of a PNG file, which tells its size.
+fn head_of_png(width: u32, height: u32) -> String {
+    let mut data = vec![0x89, b'P', b'N', b'G', 13, 10, 26, 10, 0, 0, 0, 13];
+    data.extend(b"IHDR");
+    data.extend(width.to_be_bytes());
+    data.extend(height.to_be_bytes());
+    data.extend([1, 0, 0, 0, 0, 0, 0, 0, 0]);
+    data.chunks(3).map(base64).collect()
+}
+
+#[test]
+fn refuses_images_that_need_too_much_memory() {
+    let image = |width, height| {
+        let data = head_of_png(width, height);
+        format!(
+            r#"<g opacity="0.5"><image width="20" height="10" href="data:image/png;base64,{data}"/></g>"#
+        )
+    };
+    let draw = |content: String| Painter::default().draw(drawing(&content).as_bytes(), 20);
+    let one = draw(image(20_000, 20_000)).expect_err("no picture");
+    assert!(matches!(&one, Failure::TooLarge(text) if text.contains("400 million")));
+    // It counts what has to be read, not what is different.
+    let many = image(4_000, 3_000).repeat(9);
+    assert!(matches!(draw(many), Err(Failure::TooLarge(_))));
+    // Damaged images are left out, as before.
+    assert!(draw(image(4_000, 3_000).repeat(8)).is_ok());
+}
+
 /// Three bytes as four letters.
 fn base64(bytes: &[u8]) -> String {
     const LETTERS: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -88,7 +116,10 @@ fn base64(bytes: &[u8]) -> String {
 #[test]
 fn says_why_there_is_no_picture() {
     let painter = Painter::default();
-    let reason = |svg: &str, width| painter.draw(svg.as_bytes(), width).expect_err("no picture");
+    let reason = |svg: &str, width| {
+        let failure = painter.draw(svg.as_bytes(), width);
+        failure.expect_err("no picture").to_string()
+    };
     assert!(reason("<p>Hello</p>", 100).contains("cannot be read"));
     assert!(reason("", 100).contains("cannot be read"));
     assert!(reason(&drawing(LEFT_RED), 0).contains("not possible"));

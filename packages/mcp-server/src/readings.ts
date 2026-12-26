@@ -100,7 +100,8 @@ export interface Certainty {
 
 export const certaintyOf = ({ grade, tolerance }: Explanation): Certainty => ({
   grade,
-  tolerance: tolerance === null ? null : roundedUp(tolerance),
+  // What is counted, or only yes or no, is exact.
+  tolerance: tolerance === null ? (grade === "checked" ? 0 : null) : roundedUp(tolerance),
 });
 
 /** Rounds in the same way for all values of one quantity. */
@@ -109,8 +110,20 @@ export const rounder =
   (value: number): number =>
     rounded(value, unit, tolerance);
 
+/** Temperatures are compared with this one, because 0 K is far away from everything. */
+const ROOM = 293.15;
+
 /** Whether two values differ by more than a person would call "the same". */
-export function differ(one: number, other: number, tolerance: number | null): boolean {
-  const largest = Math.max(Math.abs(one), Math.abs(other));
-  return Math.abs(one - other) > Math.max(largest / 100, tolerance ?? 0, 1e-12);
+export function differ(
+  one: number,
+  other: number,
+  { unit }: Quantity,
+  tolerance: number | null,
+): boolean {
+  const isTemperature = unit === "K";
+  const zero = isTemperature ? ROOM : 0;
+  const largest = Math.max(Math.abs(one - zero), Math.abs(other - zero));
+  // The tolerance of a temperature is a share of its kelvins, which hides slow heating.
+  const least = isTemperature ? 0.5 : (tolerance ?? 0);
+  return Math.abs(one - other) > Math.max(largest / 100, least, 1e-12);
 }

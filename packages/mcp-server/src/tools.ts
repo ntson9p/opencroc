@@ -6,6 +6,7 @@ import {
   LabError,
   type LabFile,
   labToHash,
+  MAX_FILE_BYTES,
   openLab,
   packLab,
   parseLab,
@@ -14,21 +15,23 @@ import {
 } from "@lab/model";
 import { z } from "zod";
 import { commandsInput, edit, propertyCalled, sceneCalled } from "./commands.ts";
-import { describeScene } from "./describe.ts";
+import { describeScene, type Told, toldQuantities } from "./describe.ts";
+import { Diary } from "./diary.ts";
 import type { Drawing } from "./drawing.ts";
 import { type Folder, LAB_ENDINGS, PICTURES } from "./folder.ts";
 import { Labs, type OpenLab } from "./labs.ts";
 import { describeAll, find } from "./library.ts";
 import { LIMITS, type Limits } from "./limits.ts";
+import { look } from "./looking.ts";
 import { filled, type Job, measure, run, sweep } from "./measuring.ts";
 import { checkOperation, play, problemOf, sceneFor } from "./playing.ts";
 import { explain, fail, Problem } from "./problem.ts";
-import { quantitiesCalled } from "./readings.ts";
-import { recordFor, shownFor } from "./showing.ts";
+import { type Quantity, quantitiesCalled } from "./readings.ts";
+import { APP, recordFor, shownFor } from "./showing.ts";
 import { DATA, showsTexts, untrustedTextOf } from "./texts.ts";
 import { quantity } from "./values.ts";
-import { circuitWarnings } from "./warnings.ts";
-import { Work } from "./work.ts";
+import { breakingText, circuitWarnings, limited } from "./warnings.ts";
+import { TooLong, Work } from "./work.ts";
 
 export interface ToolOptions {
   /** Gives a new copy of the engines, with its own memory. */
@@ -200,24 +203,47 @@ export function createTools(options: ToolOptions): Tools {
   };
 
   /** What is probably wrong with a circuit, also if it cannot be calculated at all. */
-  const check = async ({ lab, scene, simulation }: Job) => {
+  const check = async (job: Job, quantities: readonly Quantity[] = []) => {
+    const { lab, scene, simulation, work } = job;
     try {
       await simulation.use(lab, scene);
-      return circuitWarnings(scene, parts, simulation.notices());
+      const { lasting } = await Diary.begin(simulation, work);
+      // As in the app, which does not wait for slow supplies.
+      const ahead = await look(simulation, names(quantities), work, APP);
+      const { warnings, unconnected } = circuitWarnings(scene, parts, lasting);
+      const soon = ahead.breaking ? breakingText(ahead.breaking, scene, parts) : [];
+      const told: Told | undefined =
+        quantities.length > 0 ? { quantities, ahead, time: simulation.time } : undefined;
+      return { warnings: limited([...soon, ...warnings]), unconnected, told };
     } catch (error) {
-      if (!(error instanceof EngineFailure || error instanceof LabError)) throw error;
+      const isKnown = error instanceof EngineFailure || error instanceof LabError;
+      if (!isKnown && !(error instanceof TooLong)) throw error;
       const { warnings, unconnected } = circuitWarnings(scene, parts, []);
-      const reason = `This circuit cannot be calculated as it is now. ${explain(error)}`;
+      const reason = isKnown
+        ? `This circuit cannot be calculated as it is now. ${explain(error)}`
+        : "This circuit takes so long to calculate that nothing is known about it yet.";
       return { warnings: [...warnings, reason], unconnected };
     }
+  };
+  /** The same, and the scene in words. */
+  const describe = async (job: Job) => {
+    const { told, ...found } = await check(job, toldQuantities(job));
+    return { ...found, text: describeScene(job, told) };
   };
 
   const canRun = ({ subject }: Scene) => subject === "circuit";
 
-  const inLab = <Result>(handle: string, action: (open: OpenLab) => Promise<Result>) => {
+  const inLab = <Result>(
+    handle: string,
+    work: Work,
+    action: (open: OpenLab) => Promise<Result>,
+  ) => {
     const open = labs.find(handle);
     // Calls for the same lab wait for each other.
-    return open.queue.run(() => action(open));
+    return open.queue.run(() => {
+      work.begin();
+      return action(open);
+    });
   };
 
   const tools: Record<string, Tool> = {
@@ -302,14 +328,13 @@ export function createTools(options: ToolOptions): Tools {
           if (isEmpty) return {};
           if (!canRun(first)) {
             return {
-              contents: await describeScene({ lab: titled, scene: first, parts }),
+              contents: describeScene({ lab: titled, scene: first, parts }),
               warnings: [`Scene ${first.id} is about ${first.subject}, which cannot run yet.`],
             };
           }
-          const job = jobFor(open, first.id, work);
-          const { warnings, unconnected } = await check(job);
+          const { text, warnings, unconnected } = await describe(jobFor(open, first.id, work));
           return {
-            contents: await describeScene(job),
+            contents: text,
             ...filled("warnings", warnings),
             ...filled("unconnected", unconnected),
           };
@@ -331,7 +356,7 @@ export function createTools(options: ToolOptions): Tools {
         'Builds or changes a circuit: adds parts, connects them, changes settings. Send all commands in one call, for example [{"command":"addPart","id":"b1","type":"circuit.battery","props":{"voltage":6}}, {"command":"addPart","id":"l1","type":"circuit.lamp"}, {"command":"connect","from":"b1.plus","to":"l1.a"}, {"command":"connect","from":"l1.b","to":"b1.minus"}]. Connection points are written "part.point"; find_parts lists them. All commands count, or none. Changes happen at the present moment of the simulation, and everything keeps its state. The reply warns about whatever is not connected, short-circuited or impossible.',
       input: z.strictObject({ lab, commands: commandsInput }),
       run: ({ lab, commands }, work) =>
-        inLab(lab, async (open) => {
+        inLab(lab, work, async (open) => {
           const edited = edit(open.lab, commands, parts, open.loose);
           open.change(edited.lab, edited.loose);
           const warnings: string[] = [];
@@ -367,7 +392,7 @@ export function createTools(options: ToolOptions): Tools {
           .describe('Lets this much simulated time pass first, in seconds or as "20 ms"'),
       }),
       run: (input, work) =>
-        inLab(input.lab, async (open) => {
+        inLab(input.lab, work, async (open) => {
           const job = jobFor(open, input.scene, work);
           const quantities = quantitiesCalled(input.quantities, job.scene, parts);
           const wait = secondsIn(input.wait, "wait", 0);
@@ -393,7 +418,7 @@ export function createTools(options: ToolOptions): Tools {
         restart: z.boolean().default(false).describe("Begin again at time 0, with everything new"),
       }),
       run: (input, work) =>
-        inLab(input.lab, async (open) => {
+        inLab(input.lab, work, async (open) => {
           const job = jobFor(open, input.scene, work);
           const quantities = quantitiesCalled(input.quantities, job.scene, parts);
           const seconds = secondsIn(input.seconds, "seconds", 1e-9);
@@ -422,7 +447,7 @@ export function createTools(options: ToolOptions): Tools {
           .describe("Simulated time before each measurement, in seconds. Default 1"),
       }),
       run: (input, work) =>
-        inLab(input.lab, async (open) => {
+        inLab(input.lab, work, async (open) => {
           const job = jobFor(open, input.scene, work);
           const quantities = quantitiesCalled(input.quantities, job.scene, parts);
           const property = {
@@ -455,19 +480,22 @@ export function createTools(options: ToolOptions): Tools {
         language,
       }),
       run: (input, work) =>
-        inLab(input.lab, async (open) => {
+        inLab(input.lab, work, async (open) => {
           const { format, file, language } = input;
           const { lab, assets } = open;
           if (file !== undefined && !drawing) fail("This program cannot draw, only describe.");
           const place = file === undefined ? undefined : needFolder();
           const scene = sceneCalled(lab, input.scene);
           const job = canRun(scene) ? jobFor(open, scene.id, work) : undefined;
-          const { warnings } = job
-            ? await check(job)
-            : { warnings: [`Scene ${scene.id} is about ${scene.subject}, which cannot run yet.`] };
+          const { text, warnings } = job
+            ? await describe(job)
+            : {
+                text: describeScene({ lab, scene, parts }),
+                warnings: [`Scene ${scene.id} is about ${scene.subject}, which cannot run yet.`],
+              };
           const data = {
             time: (job?.simulation.time ?? 0) / 1e9,
-            description: await describeScene(job ?? { lab, scene, parts }),
+            description: text,
             ...filled("warnings", warnings),
           };
           if (!drawing) return { data };
@@ -529,8 +557,8 @@ export function createTools(options: ToolOptions): Tools {
           ),
         overwrite,
       }),
-      run: (input) =>
-        inLab(input.lab, async ({ lab, assets, foreign }) => {
+      run: (input, work) =>
+        inLab(input.lab, work, async ({ lab, assets, foreign }) => {
           const { file } = input;
           const notes: string[] = [];
           const saved = await (async () => {
@@ -561,7 +589,9 @@ export function createTools(options: ToolOptions): Tools {
               return {};
             }
           })();
-          if (foreign && untrustedTextOf(lab, "en")) notes.push(`The lab has texts. ${DATA}`);
+          // Texts can also hide in fields that this program does not know.
+          if (foreign && file === undefined) notes.push(`"json" is not your own work. ${DATA}`);
+          else if (foreign && untrustedTextOf(lab, "en")) notes.push(`The lab has texts. ${DATA}`);
           return { data: { ...saved, ...link, ...filled("notes", notes) } };
         }),
     }),
@@ -597,7 +627,7 @@ export function createTools(options: ToolOptions): Tools {
         link: z.boolean().default(false).describe("Also the link that opens the lab in the app"),
       }),
       run: (input, work) =>
-        inLab(input.lab, async (open) => {
+        inLab(input.lab, work, async (open) => {
           const known = open.version;
           const id = sceneCalled(open.lab, input.scene).id;
           const { commands, now, quantities, sums, recorded, seconds } = input;
@@ -701,6 +731,8 @@ export function createTools(options: ToolOptions): Tools {
   };
 }
 
+const names = (quantities: readonly Quantity[]) => quantities.map(({ name }) => name);
+
 /** Only where the clock stands and what is wrong. */
 const NOTHING = { quantities: [], sums: [], recorded: [], seconds: 0 };
 
@@ -724,6 +756,8 @@ const emptyLab = (): Lab => ({
 
 function fromInput(lab: string | Record<string, unknown> | undefined): LabFile | undefined {
   if (lab === undefined) return undefined;
+  const text = typeof lab === "string" ? lab : JSON.stringify(lab);
+  if (Buffer.byteLength(text) > MAX_FILE_BYTES) fail("A lab can have at most 20 MB.");
   return { lab: typeof lab === "string" ? parseLab(lab) : checkLab(lab), assets: new Map() };
 }
 

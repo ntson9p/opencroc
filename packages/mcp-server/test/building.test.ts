@@ -34,6 +34,24 @@ describe("create_lab", () => {
     expect(await refused("create_lab", { lab: "{" })).toMatch(/JSON/);
   });
 
+  test("a lab with a part that does not exist can be opened, described and repaired", async () => {
+    const { lab } = await build(LOOP);
+    const { json } = await ask("export_lab", { lab });
+    const [first] = json.scenes;
+    const part = { id: "z1", type: "circuit.warpCoil", at: [200, 200], rotation: 0, props: {} };
+    const newer = { ...json, scenes: [{ ...first, parts: [...first.parts, part] }] };
+    const opened = await ask("create_lab", { lab: newer });
+    expect(opened.contents).toMatch(/z1 .*warpCoil/);
+    expect(opened.warnings.join()).toMatch(/warpCoil/);
+    const drawn = await ask("draw_lab", { lab: opened.lab });
+    expect(drawn.description).toBe(opened.contents);
+    expect(drawn.warnings).toEqual(opened.warnings);
+    const input = { lab: opened.lab, quantities: ["r1.current"] };
+    expect(await refused("measure", input)).toMatch(/warpCoil.*find_parts/);
+    await ask("edit_lab", { lab: opened.lab, commands: [{ command: "removePart", part: "z1" }] });
+    expect((await ask("measure", input)).quantities["r1.current"].value).toBeCloseTo(0.06, 3);
+  });
+
   test("an unknown handle says what to do", async () => {
     expect(await refused("measure", { lab: "lab-00000000", quantities: ["a.b"] })).toMatch(
       /create_lab/,

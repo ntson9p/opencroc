@@ -11,7 +11,11 @@ import {
 } from "./pen.ts";
 import type { Box } from "./view.ts";
 
-const safe = (text: string) => text.replace(/[&<>"]/g, (letter) => `&#${letter.charCodeAt(0)};`);
+/** Characters that XML does not allow at all. One of them would spoil the whole file. */
+const IMPOSSIBLE = /[^\t\n\r\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu;
+
+const safe = (text: string) =>
+  text.replace(IMPOSSIBLE, "\ufffd").replace(/[&<>"]/g, (letter) => `&#${letter.charCodeAt(0)};`);
 
 const round = (value: number) => String(Math.round(value * 1000) / 1000 + 0);
 

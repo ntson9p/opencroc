@@ -201,11 +201,17 @@ export function jsonSchema(): object {
 
 /** Turns the first schema problem into words, such as "scenes[0].parts[2].at: …". */
 export function describeIssue(error: z.ZodError): string {
+  const { place, reason } = issueIn(error);
+  return place ? `${place}: ${reason}` : reason;
+}
+
+/** The first mistake, and where it is, such as "scenes[0].parts[1].at". */
+export function issueIn(error: z.ZodError): { place: string; reason: string } {
   const issue = error.issues[0];
-  if (!issue) return "unknown problem";
-  const path = issue.path
+  if (!issue) return { place: "", reason: "unknown problem" };
+  const place = issue.path
     .map((key) => (typeof key === "number" ? `[${key}]` : `.${String(key)}`))
     .join("")
     .replace(/^\./, "");
-  return path ? `${path}: ${issue.message}` : issue.message;
+  return { place, reason: issue.message };
 }

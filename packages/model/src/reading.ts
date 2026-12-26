@@ -42,10 +42,22 @@ const share = (scene: Scene, name: string): number => {
 export const hasErrors = (scene: Scene): boolean =>
   share(scene, "systematicError") !== 0 || share(scene, "randomError") !== 0;
 
+/** Shares, such as "half as bright as usual". What else has no unit is counted, or yes or no. */
+const SHARES = /\.(brightness|deflection|loudness)$/;
+/** What adds up over time: energy and charge. */
+const TOTALS: ReadonlySet<string> = new Set(["C", "J"]);
+
+const isState = (quantity: string, unit: string) => unit === "" && !SHARES.test(quantity);
+
+/** Whether an average over some time says anything. Otherwise only the present value does. */
+export const hasAverage = (quantity: string, unit: string): boolean =>
+  !TOTALS.has(unit) && !isState(quantity, unit);
+
 /**
  * What an instrument with errors would show. It depends only on the lab, the
  * quantity and the simulated time in nanoseconds, so everybody reads the same.
- * Temperatures are wrong by a share of what the instrument shows, in °C.
+ * Temperatures are wrong by a share of what the instrument shows, in °C. States, such
+ * as "closed", are never wrong.
  */
 export function readingOf(
   value: number,
@@ -53,10 +65,10 @@ export function readingOf(
   seed: number,
   quantity: string,
   time: number,
-  unit = "",
+  unit: string,
 ): number {
   const [systematic, random] = [share(scene, "systematicError"), share(scene, "randomError")];
-  if (systematic === 0 && random === 0) return value;
+  if ((systematic === 0 && random === 0) || isState(quantity, unit)) return value;
   const z = random === 0 ? 0 : normal(hash(`${scene.id} ${quantity}`, seed, time));
   return fromShown(toShown(value, unit) * (1 + systematic + random * z), unit);
 }

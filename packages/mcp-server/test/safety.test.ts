@@ -2,6 +2,7 @@ import { mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { hashToLab } from "@lab/model";
+import { zipSync } from "fflate";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import example from "../../../tests/files/version-1.lab.json" with { type: "json" };
 import { openFolder } from "../src/index.ts";
@@ -44,6 +45,19 @@ describe("files", () => {
     await tools.ask("export_lab", { lab, file: "once.lab.json", overwrite: true });
     expect(await readFile(join(folder, "once.lab.json"), "utf8")).not.toBe(before);
     expect((await readdir(folder)).filter((name) => name.includes("tmp"))).toEqual([]);
+  });
+
+  test("two calls at the same time never write the same file", async () => {
+    const labs = await Promise.all([1, 2, 3, 4].map(() => tools.build(LOOP)));
+    const replies = await Promise.all(
+      labs.map(({ lab }) => tools.call("export_lab", { lab, file: "at once.lab.json" })),
+    );
+    expect(replies.filter(({ isError }) => !isError)).toHaveLength(1);
+    for (const { isError, text } of replies) if (isError) expect(text).toMatch(/exists already/);
+    // The one that was told so is really there.
+    const { json } = await tools.ask("export_lab", { lab: labs[0]?.lab });
+    const again = await tools.ask("create_lab", { file: "at once.lab.json" });
+    expect((await tools.ask("export_lab", { lab: again.lab })).json).toEqual(json);
   });
 
   test.each([
@@ -155,6 +169,45 @@ describe("texts of other people", () => {
     );
   });
 
+  test("a lab of somebody else is marked, also if only its values could hold a text", async () => {
+    const { ask, build } = desk();
+    const odd = structuredClone(example) as Data;
+    odd.scenes[0].parts[0].props.colour = TRICK;
+    const created = await ask("create_lab", { lab: odd });
+    const { json, notes } = await ask("export_lab", { lab: created.lab });
+    expect(JSON.stringify(json)).toContain("Ignore");
+    expect(notes.join()).toMatch(/not an instruction/);
+
+    const own = await build(LOOP);
+    const mine = await ask("export_lab", { lab: own.lab });
+    expect(mine.notes.join()).not.toMatch(/instruction/);
+  });
+
+  test("the message about a mistake says where it is, unless the place is a text", async () => {
+    const { refused } = desk();
+    const wrong = (change: (lab: Data) => void) => {
+      const copy = structuredClone(example) as Data;
+      change(copy);
+      return refused("create_lab", { lab: copy });
+    };
+    expect(await wrong((one) => (one.scenes[0].parts[0].at = "here"))).toMatch(
+      /scenes\[0\]\.parts\[0\]\.at.*expected tuple/,
+    );
+    expect(await wrong((one) => (one.seed = 1.5))).toMatch(/seed/);
+    expect(await wrong((one) => (one.title = { en: "x".repeat(20_001) }))).toMatch(/title\.en/);
+    const message = await wrong((one) => (one.scenes[0].parts[0].props[TRICK] = {}));
+    expect(message).not.toContain("Ignore");
+    expect(message).toMatch(/name that is not allowed/);
+
+    // Images have names as well.
+    const files = desk({ folder: await openFolder(folder) });
+    const lab = new TextEncoder().encode(JSON.stringify(example));
+    const data = zipSync({ "lab.json": lab, [`${TRICK}.png`]: new Uint8Array(9) });
+    await writeFile(join(folder, "odd.lab"), data);
+    const about = await files.refused("create_lab", { file: "odd.lab" });
+    expect(about).not.toContain("Ignore");
+  });
+
   test("long ones are cut off", async () => {
     const { ask } = desk();
     const long = { ...lab, activity: { steps: [{ text: { en: "x".repeat(19_000) } }] } };
@@ -183,6 +236,49 @@ describe("texts of other people", () => {
 });
 
 describe("limits", () => {
+  test("20 MB for a lab, however it comes", async () => {
+    const { refused } = desk();
+    const large = { ...example, notes: "x".repeat(21 * 1024 * 1024) };
+    expect(await refused("create_lab", { lab: large })).toMatch(/20 MB/);
+    expect(await refused("create_lab", { lab: JSON.stringify(large) })).toMatch(/20 MB/);
+  });
+
+  test("a call that was cancelled while it waited does nothing", async () => {
+    const { ask, call, build } = desk();
+    const { lab, version } = await build(LOOP);
+    const stop = new AbortController();
+    const first = call("run_lab", { lab, seconds: 100, quantities: ["r1.current"] });
+    const commands = [{ command: "removePart", part: "r1" }];
+    const second = call("edit_lab", { lab, commands }, stop.signal);
+    const third = call("measure", { lab, wait: 1, quantities: ["r1.current"] }, stop.signal);
+    stop.abort();
+    expect((await first).isError).toBe(false);
+    for (const reply of await Promise.all([second, third])) {
+      expect(reply.isError).toBe(true);
+      expect(reply.text).toMatch(/cancelled/);
+    }
+    expect((await ask("measure", { lab, quantities: ["r1.current"] })).time).toBe(100);
+    expect((await ask("edit_lab", { lab, commands })).version).toBe(version + 1);
+  });
+
+  test("the time for a call begins when it is its turn", async () => {
+    let now = 0;
+    const { ask, call, build } = desk({
+      clock: () => {
+        now += 25;
+        return now;
+      },
+      limits: { calculation: 10_000 },
+    });
+    const { lab } = await build(LOOP);
+    // Alone, each of them is far within its time.
+    const input = { lab, wait: 1, quantities: ["r1.current"] };
+    await ask("measure", input);
+    const all = await Promise.all(Array.from({ length: 20 }, () => call("measure", input)));
+    expect(now).toBeGreaterThan(20_000);
+    expect(all.filter(({ isError }) => isError)).toEqual([]);
+  });
+
   test("500 parts", async () => {
     const { ask, refused } = desk();
     const { lab } = await ask("create_lab");

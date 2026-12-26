@@ -3,12 +3,26 @@ import {
   JUNCTION,
   netsOf,
   type Part,
+  type PartDefinition,
   portsOf,
   type Registry,
   type Scene,
   splitEnd,
 } from "@lab/model";
+import type { Breaking } from "./looking.ts";
 import { shown } from "./values.ts";
+
+/** What has broken or will break, and when. */
+export function breakingText(
+  { within, notices }: Breaking,
+  scene: Scene,
+  parts: Registry,
+): string[] {
+  return notices.map(
+    (notice) =>
+      `Within the next ${shown(within, "s")}, ${brokenBecause(notice, scene, parts, true)}. All values are those before that.`,
+  );
+}
 
 /** More would hide what is important. */
 const MOST_WARNINGS = 20;
@@ -80,6 +94,8 @@ export function looseEnds(scene: Scene, parts: Registry): Loose {
         `Wires join both points of ${part.id}, so no current flows through it. Remove ${which} with disconnect.`,
       );
     }
+    const unused = unusedText(part, definition, ports, scene);
+    if (unused !== undefined) warnings.push(unused);
     if (free.length === 0) continue;
     unconnected.push(...free);
     loose.add(part.id);
@@ -91,6 +107,32 @@ export function looseEnds(scene: Scene, parts: Registry): Loose {
     }
   }
   return { warnings, unconnected, parts: loose };
+}
+
+/** Wires that lead to points which a part does not use with its present settings. */
+function unusedText(
+  part: Part,
+  definition: PartDefinition,
+  ports: readonly string[],
+  scene: Scene,
+): string | undefined {
+  const used = new Set(portsOf(part, definition, { settings: scene.settings, connections: [] }));
+  const unused = ports.filter((end) => !used.has(splitEnd(end)[1]));
+  if (unused.length === 0) return undefined;
+  const reasons = [`${part.id} does not use ${list(unused)}.`];
+  const inputs = unused.map((end) => /\.in([34])$/.exec(end)?.[1]).filter(Boolean);
+  if (inputs.length > 0) {
+    const value = inputs.includes("4") ? "four" : "three";
+    reasons.push(
+      `Give it more inputs (setProp with "part": "${part.id}", "name": "inputs", "value": "${value}"), or remove the wire.`,
+    );
+  }
+  if (inputs.length < unused.length) {
+    reasons.push(
+      'Logic gets its supply by itself (logicVoltage). To connect it yourself, use setScene with "settings": {"wiredLogicSupply": true}, for all logic parts of the scene.',
+    );
+  }
+  return reasons.join(" ");
 }
 
 /** What stops the current in a part that works like a switch, and how to change that. */
@@ -163,7 +205,12 @@ export function brokenBecause(
 }
 
 /** Explains what the engine has noticed, and what to do about it. */
-export function noticeText(notice: EngineNotice, scene: Scene, parts: Registry): string {
+export function noticeText(
+  notice: EngineNotice,
+  scene: Scene,
+  parts: Registry,
+  others: readonly EngineNotice[] = [],
+): string {
   const { code, part: id, limit } = notice;
   const part = scene.parts.find((one) => one.id === id);
   switch (code) {
@@ -175,9 +222,16 @@ export function noticeText(notice: EngineNotice, scene: Scene, parts: Registry):
       return `${id} is short-circuited: almost nothing limits its current. Put something that uses energy between its points, such as a resistor or a lamp.`;
     case "circuit.noGround":
       return `${id} works from 0 V, but nothing in its circuit says where 0 V is. Add a circuit.ground and connect it, usually to the minus of the supply.`;
+    case "circuit.tripped":
+      return `${id} has tripped, because the current was larger than ${limitOf(part, limit, parts)}. Change the cause first. Then switch it off and on: setProp "closed" to false, let some time pass, and set it to true. Or begin again (run_lab with "restart": true).`;
     case "circuit.incomplete": {
       const reasons = circuitOf(scene, id)
-        .map(openSwitch)
+        .map((one) => {
+          const own = others.find((other) => other.part === one.id);
+          if (own?.code === "circuit.tripped") return `${one.id} has tripped.`;
+          if (own?.code === "circuit.broken") return `${one.id} is broken.`;
+          return openSwitch(one);
+        })
         .filter((reason) => reason !== undefined)
         .slice(0, 5);
       return [
@@ -207,7 +261,7 @@ export function circuitWarnings(
   const texts = notices
     // A supply with a free point has a warning already.
     .filter(({ code, part }) => !(code === "circuit.incomplete" && loose.parts.has(part)))
-    .map((notice) => noticeText(notice, scene, parts));
+    .map((notice) => noticeText(notice, scene, parts, notices));
   return {
     warnings: limited([...loose.warnings, ...texts]),
     unconnected: shortened(loose.unconnected),

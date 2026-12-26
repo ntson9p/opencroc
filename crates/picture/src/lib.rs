@@ -3,28 +3,31 @@
 //! WebAssembly file of its own.
 //!
 //! Calls work as in `crates/wasm`: the caller writes a request into memory from
-//! `picture_alloc`, the called function takes it and returns `OK` or `FAILED`, and
-//! the answer or the reason lies at `picture_reply_ptr` until the next call.
+//! `picture_alloc`, the called function takes it and returns `OK`, `FAILED` or
+//! `TOO_LARGE`, and the answer or the reason lies at `picture_reply_ptr` until the next call.
 
 mod painter;
 
-pub use painter::Painter;
+pub use painter::{Failure, Painter};
 use std::cell::RefCell;
 
 /// Raised when the functions below change in a way that breaks callers.
-const ABI_VERSION: u32 = 1;
+const ABI_VERSION: u32 = 2;
 const OK: u32 = 0;
 const FAILED: u32 = 1;
+/// The user can do something about it.
+const TOO_LARGE: u32 = 2;
 
 thread_local! {
     static PAINTER: RefCell<Painter> = RefCell::new(Painter::default());
     static REPLY: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
 }
 
-fn answer(result: Result<Vec<u8>, String>) -> u32 {
+fn answer(result: Result<Vec<u8>, Failure>) -> u32 {
     let (status, reply) = match result {
         Ok(bytes) => (OK, bytes),
-        Err(reason) => (FAILED, reason.into_bytes()),
+        Err(Failure::Wrong(reason)) => (FAILED, reason.into_bytes()),
+        Err(Failure::TooLarge(reason)) => (TOO_LARGE, reason.into_bytes()),
     };
     REPLY.replace(reply);
     status
@@ -67,7 +70,8 @@ pub extern "C" fn picture_reply_len() -> usize {
 #[no_mangle]
 pub unsafe extern "C" fn picture_font(ptr: *mut u8, len: usize) -> u32 {
     let request = unsafe { take(ptr, len) };
-    answer(PAINTER.with_borrow_mut(|painter| painter.add_font(&request).map(|()| Vec::new())))
+    let added = PAINTER.with_borrow_mut(|painter| painter.add_font(&request));
+    answer(added.map(|()| Vec::new()).map_err(Failure::Wrong))
 }
 
 /// Request: an SVG drawing. Reply: a PNG picture, `width` pixels wide.

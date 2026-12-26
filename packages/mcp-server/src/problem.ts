@@ -42,6 +42,8 @@ const LAB_ADVICE: Readonly<Record<string, string>> = {
   "command.unknownType": "find_parts lists the types that exist.",
   "command.noConnection": "Look at the lab with draw_lab to see which wires there are.",
   "command.sameEnds": "Use two different points.",
+  "run.unknownType":
+    "Remove that part, or replace it with another type. find_parts lists the types that exist.",
   "file.damaged": "A lab is JSON in the file format, as export_lab returns it.",
   "file.notALab":
     'A lab is JSON that begins with "format": "lab", as export_lab returns it. To build one, leave out "lab" and use edit_lab.',
@@ -53,14 +55,11 @@ const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 // The engines and the model quote names in their own way.
 const plain = (text: string) => sentence(text.replaceAll("'", ""));
 
-/** Names of fields in a file could be sentences. Those are not repeated. */
-function withoutOddNames(message: string): string {
-  const end = message.lastIndexOf(": ");
-  const place = message.slice(message.indexOf(": ") + 2, end);
-  return end > message.indexOf(": ") && !/^[\w.[\]-]{1,200}$/.test(place)
-    ? "The lab is not valid: it has a field with a name that is not allowed."
-    : message;
-}
+/** Names of fields and images in a file could be sentences. Those are not repeated. */
+const withoutOddNames = ({ message, params: { place = "" } }: LabError) =>
+  /^[\w./[\]-]{0,200}$/.test(place)
+    ? message
+    : "The lab is not valid: it has a field or an image with a name that is not allowed.";
 
 /** Everything that goes wrong, in words that help an agent to go on. */
 export function explain(error: unknown): string {
@@ -74,7 +73,7 @@ export function explain(error: unknown): string {
     return [plain(text) + about, ENGINE_ADVICE[error.code]].filter(Boolean).join(" ");
   }
   if (error instanceof LabError) {
-    const message = error.code === "file.invalid" ? withoutOddNames(error.message) : error.message;
+    const message = error.code === "file.invalid" ? withoutOddNames(error) : error.message;
     return [sentence(message), LAB_ADVICE[error.code]].filter(Boolean).join(" ");
   }
   throw error;

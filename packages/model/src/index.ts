@@ -16,7 +16,7 @@ export { History } from "./history.ts";
 export { hashToLab, labToHash, MAX_LINK_CHARS } from "./link.ts";
 export { checkLab, endsOf, formatLab, parseLab } from "./parse.ts";
 export { JUNCTION, netsOf, portsOf, sizeOf, splitEnd } from "./parts.ts";
-export { hasErrors, readingOf } from "./reading.ts";
+export { hasAverage, hasErrors, readingOf } from "./reading.ts";
 export {
   COMMON,
   circuitParts,

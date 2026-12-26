@@ -1,7 +1,7 @@
-import { EngineFailure } from "@lab/engine-client";
 import {
   COMMON,
   JUNCTION,
+  type Lab,
   type Part,
   type PartDefinition,
   portsOf,
@@ -11,9 +11,9 @@ import {
   splitEnd,
   type Value,
 } from "@lab/model";
-import { type Job, shownBy } from "./measuring.ts";
-import { Reader } from "./readings.ts";
-import { periodOf } from "./simulation.ts";
+import type { Ahead } from "./looking.ts";
+import { type Job, judge } from "./measuring.ts";
+import { type Quantity, Reader } from "./readings.ts";
 import { rounded, shown, shownValue } from "./values.ts";
 import { joinedTo, type Wiring, wiringOf } from "./warnings.ts";
 
@@ -75,59 +75,67 @@ function wiresText(part: Part, definition: PartDefinition, scene: Scene, wiring:
     .join("; ");
 }
 
-/** Everything that is known about each part at this moment. */
-async function measuredTexts(job: Job): Promise<Map<string, string>> {
-  const { lab, scene, parts, simulation, work } = job;
-  const told = scene.parts.flatMap(({ id, type }) =>
+/** What to measure for a description. Nothing if it would make the text too long. */
+export function toldQuantities({ scene, parts }: Pick<Job, "scene" | "parts">): Quantity[] {
+  if (scene.parts.filter(({ type }) => type !== JUNCTION).length > MOST_MEASURED) return [];
+  return scene.parts.flatMap(({ id, type }) =>
     Object.entries(parts.find(type)?.quantities ?? {})
       .filter(([name, { unit }]) => TOLD.includes(name) || (unit === "" && name in STATES))
       .map(([name, { unit }]) => ({ name: `${id}.${name}`, unit })),
   );
-  const names = told.map(({ name }) => name);
-  await simulation.use(lab, scene);
-  const ahead = await simulation.meters(names, work, false);
+}
+
+/** What was measured for a description, and when. */
+export interface Told {
+  readonly quantities: readonly Quantity[];
+  readonly ahead: Ahead;
+  /** Simulated nanoseconds. */
+  readonly time: number;
+}
+
+/** Everything that is known about each part at this moment. */
+function measuredTexts(lab: Lab, scene: Scene, { quantities, ahead, time }: Told) {
   const reader = new Reader(lab, scene);
   const texts = new Map<string, string[]>();
-  for (const [i, quantity] of told.entries()) {
+  for (const [i, one] of judge(ahead, quantities).entries()) {
+    const quantity = quantities[i] as Quantity;
+    const { unit } = quantity;
     const [id, name] = splitEnd(quantity.name);
-    const { value, shows } = shownBy(ahead, quantity, i);
     const list = texts.get(id) ?? [];
     texts.set(id, list);
     const word = STATES[name];
-    if (word !== undefined && quantity.unit === "") {
-      const isSo = (ahead.present[i] ?? 0) > 0.5;
+    if (word !== undefined && unit === "") {
+      const isSo = one.now > 0.5;
       if (name === "closed") list.push(isSo ? "closed" : "open");
       else if (isSo) list.push(word);
       continue;
     }
-    const tolerance = ahead.explanations[i]?.tolerance;
-    const read = reader.read(quantity, value, simulation.time);
-    const number = shown(rounded(read, quantity.unit, tolerance), quantity.unit);
-    list.push(`${name} ${number}${shows === "effective" ? " (effective)" : ""}`);
+    const show = (value: number) => {
+      const read = reader.read(quantity, value, time);
+      return shown(rounded(read, unit, one.explanation.tolerance), unit);
+    };
+    const [next] = one.next;
+    list.push(
+      [
+        `${name} ${show(one.value)}`,
+        one.shows === "effective" ? " (effective)" : "",
+        // After something has broken, everything is different.
+        next && !ahead.breaking ? ` (${shown(next.after, "s")} later ${show(next.value)})` : "",
+        one.range ? ` (goes up and down between ${one.range.map(show).join(" and ")})` : "",
+      ].join(""),
+    );
   }
   return new Map([...texts].map(([id, list]) => [id, list.join(", ")]));
 }
 
-/**
- * One line for each part, for somebody who does not see the picture. Without a
- * simulation, there are no measured values.
- */
-export async function describeScene(
-  about: Job | Pick<Job, "lab" | "scene" | "parts">,
-): Promise<string> {
-  const { lab, scene, parts } = about;
-  const job = "simulation" in about ? about : undefined;
+/** One line for each part, for somebody who does not see the picture. */
+export function describeScene(
+  { lab, scene, parts }: Pick<Job, "lab" | "scene" | "parts">,
+  told?: Told,
+): string {
   const wiring = wiringOf(scene);
   const shownParts = scene.parts.filter(({ type }) => type !== JUNCTION);
-  let measured = new Map<string, string>();
-  if (job && shownParts.length <= MOST_MEASURED && shownParts.length > 0) {
-    try {
-      measured = await measuredTexts(job);
-    } catch (error) {
-      // A warning says why. The description is useful all the same.
-      if (!(error instanceof EngineFailure)) throw error;
-    }
-  }
+  const measured = told ? measuredTexts(lab, scene, told) : new Map<string, string>();
   const lines = shownParts.slice(0, MOST_LINES).map((part) => {
     const definition = parts.find(part.type);
     const isNote = definition?.subject === COMMON;
@@ -151,12 +159,11 @@ export async function describeScene(
     if (!prop || problemWith(prop, value) !== undefined || value === prop.default) return [];
     return `${name} ${shownValue(value, prop.kind === "number" ? prop.unit : "")}`;
   });
-  const time = (job?.simulation.time ?? 0) / 1e9;
-  const alternates = periodOf(scene, parts) !== undefined;
+  const time = (told?.time ?? 0) / 1e9;
   const heading = [
     `Scene ${scene.id} (${scene.subject}, level ${lab.level}) at ${time} s`,
     settings.length > 0 ? `, settings: ${settings.join(", ")}` : "",
-    measured.size > 0 && alternates ? ". Values are averages or effective values" : "",
+    told?.ahead.averages ? ". Values are averages or effective values" : "",
     measured.size === 0 && shownParts.length > MOST_MEASURED
       ? ". So many parts that measured values are left out"
       : "",

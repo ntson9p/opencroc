@@ -1,8 +1,13 @@
 import { EngineFailure } from "@lab/engine-client";
 import { LabError, type Registry, type Scene, splitEnd } from "@lab/model";
 import type { Recorded, Shown, Sum } from "./drawing.ts";
-import { type Job, shownBy } from "./measuring.ts";
+import { look } from "./looking.ts";
+import { type Job, STEPS_AHEAD, shownBy } from "./measuring.ts";
 import { type Quantity, Reader } from "./readings.ts";
+import { READING } from "./simulation.ts";
+
+/** Pictures and their descriptions show what the app shows. It does not wait for slow supplies. */
+export const APP = { longest: 1.5 * READING, steps: STEPS_AHEAD } as const;
 
 /** Runs the action. A scene that cannot be calculated is still worth a picture. */
 async function orElse<Result>(action: () => Promise<Result>, instead: Result): Promise<Result> {
@@ -39,7 +44,7 @@ export function shownFor(
   const { lab, scene, simulation, work } = job;
   const action = async (): Promise<Shown> => {
     await simulation.use(lab, scene);
-    const ahead = await simulation.meters(names, work, false);
+    const ahead = await look(simulation, names, work, { longest: APP.longest });
     const reader = new Reader(lab, scene);
     const values = new Float64Array(count);
     const readings = new Float64Array(count);

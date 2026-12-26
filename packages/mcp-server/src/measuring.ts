@@ -1,5 +1,6 @@
-import { EngineFailure, type EngineNotice, type Explanation } from "@lab/engine-client";
+import { EngineFailure, type Explanation } from "@lab/engine-client";
 import {
+  hasAverage,
   type Lab,
   type PropDefinition,
   problemWith,
@@ -8,11 +9,14 @@ import {
   type Value,
 } from "@lab/model";
 import { withValue } from "./commands.ts";
+import { Diary } from "./diary.ts";
+import { type Ahead, look, type Meters } from "./looking.ts";
 import { explain, fail } from "./problem.ts";
 import { type Certainty, certaintyOf, differ, type Quantity, Reader, rounder } from "./readings.ts";
-import { type Ahead, periodOf, type Simulation, worse } from "./simulation.ts";
+import { type Simulation, seconds, worse } from "./simulation.ts";
+import { type Average, Sum } from "./sums.ts";
 import { quantity, rounded, shown, shownValue } from "./values.ts";
-import { brokenBecause, circuitWarnings, keyOf, limited, noticeText } from "./warnings.ts";
+import { breakingText, brokenBecause, circuitWarnings, limited, noticeText } from "./warnings.ts";
 import { TooLong, type Work } from "./work.ts";
 
 type Numbers = Float64Array<ArrayBuffer>;
@@ -22,8 +26,10 @@ const SECOND = 1e9;
 const LOOKS = 50;
 /** A run hides something if values reach this share of the whole range beyond its samples. */
 const HIDDEN = 0.05;
+/** Steps for looking ahead. About half a second of calculation for `STEPS_AHEAD`. */
+export const STEPS_AHEAD = 100_000;
+const STEPS_FOR_MEASURING = 400_000;
 
-const seconds = (nanos: number) => nanos / SECOND;
 const isElectric = (unit: string) => unit === "V" || unit === "A";
 
 /** What a call is about. */
@@ -35,140 +41,15 @@ export interface Job {
   readonly work: Work;
 }
 
-export interface Event {
-  /** Seconds. The moment at which it was seen first. */
-  readonly time: number;
-  readonly part: string;
-  readonly message: string;
-  /** When it was over. */
-  readonly until?: number;
-}
-
-interface Seen {
-  readonly notice: EngineNotice;
-  readonly time: number;
-  readonly until?: number;
-}
-
-/** That a circuit is no longer complete only follows from something else. */
-const isEvent = ({ code }: EngineNotice) => code !== "circuit.incomplete";
-
-/** Remembers what happens while time goes on. */
-class Diary {
-  readonly #job: Job;
-  readonly #open = new Map<string, { notice: EngineNotice; time: number }>();
-  readonly #before = new Set<string>();
-  readonly #over: Seen[] = [];
-
-  constructor(job: Job) {
-    this.#job = job;
-    for (const notice of job.simulation.notices()) {
-      this.#before.add(keyOf(notice));
-      this.#open.set(keyOf(notice), { notice, time: this.#now });
-    }
-  }
-
-  get #now(): number {
-    return seconds(this.#job.simulation.time);
-  }
-
-  look(): void {
-    const { simulation } = this.#job;
-    const present = new Map(simulation.notices().map((notice) => [keyOf(notice), notice]));
-    for (const [key, { notice, time }] of this.#open) {
-      if (present.has(key)) continue;
-      this.#open.delete(key);
-      if (isEvent(notice)) this.#over.push({ notice, time, until: this.#now });
-    }
-    for (const [key, notice] of present) {
-      if (!this.#open.has(key)) this.#open.set(key, { notice, time: this.#now });
-    }
-  }
-
-  /**
-   * What has changed. What was so all the time is a warning instead. `tell` puts it
-   * into words.
-   */
-  events(tell = noticeText): Event[] {
-    const open = [...this.#open]
-      .filter(([key, { notice }]) => !this.#before.has(key) && isEvent(notice))
-      .map(([, { notice, time }]): Seen => ({ notice, time }));
-    // What lasts, such as a broken part, is more important than what is over.
-    const rank = ({ until }: Seen) => (until === undefined ? 0 : 1);
-    const { scene, parts } = this.#job;
-    return [...open, ...this.#over]
-      .sort((a, b) => rank(a) - rank(b) || a.time - b.time)
-      .map(({ notice, time, until }) => ({
-        time,
-        part: notice.part,
-        message: tell(notice, scene, parts),
-        ...(until === undefined ? {} : { until }),
-      }));
-  }
-
-  /** What was so from the beginning to the end, or is so without any time in between. */
-  get lasting(): EngineNotice[] {
-    return [...this.#open].filter(([key]) => this.#before.has(key)).map(([, { notice }]) => notice);
-  }
-}
-
 /** Leaves out empty lists, so that replies stay small. */
 export const filled = <Item>(name: string, items: readonly Item[]) =>
   items.length > 0 ? { [name]: items } : {};
 
+/** For supplies without a common period. */
+const UNEVEN =
+  "The supplies have frequencies that do not fit together, so averages and effective values depend on the moment. For better ones, use run_lab over a longer time.";
+
 // ---- run_lab ----
-
-/** Adds up one quantity over time. */
-class Sum {
-  min: number;
-  max: number;
-  last: number;
-  /** At the end of the last whole period, or of the run. */
-  #mean: number;
-  #effective: number | undefined;
-  #area = 0;
-  #squares = 0;
-  #low: number;
-  #high: number;
-
-  constructor(first: number) {
-    this.min = first;
-    this.max = first;
-    this.last = first;
-    this.#mean = first;
-    this.#low = first;
-    this.#high = first;
-  }
-
-  add(value: number, nanos: number): void {
-    // The trapezium rule is nearly exact for whole periods, see `crates/wasm/src/meter.rs`.
-    this.#area += (nanos * (this.last + value)) / 2;
-    this.#squares += (nanos * (this.last ** 2 + value ** 2)) / 2;
-    this.last = value;
-    if (value < this.min) this.min = value;
-    if (value > this.max) this.max = value;
-  }
-
-  /** The end of the time that averages cover. */
-  cut(nanos: number, alternates: boolean): void {
-    if (nanos > 0) this.#mean = this.#area / nanos;
-    [this.#low, this.#high] = [this.min, this.max];
-    this.#effective =
-      alternates &&
-      nanos > 0 &&
-      Math.min(this.#high, -this.#low) > 0.01 * Math.max(this.#high, -this.#low)
-        ? Math.sqrt(this.#squares / nanos)
-        : undefined;
-  }
-
-  get average(): number {
-    return this.#mean;
-  }
-
-  get effective(): number | undefined {
-    return this.#effective;
-  }
-}
 
 export interface RunInput {
   readonly quantities: readonly Quantity[];
@@ -186,19 +67,13 @@ export async function run(job: Job, { quantities, samples, ...input }: RunInput)
   const names = quantities.map(({ name }) => name);
   const reader = new Reader(lab, scene);
   const start = simulation.time;
-  const first = simulation.record(names);
+  const diary = await Diary.begin(simulation, work);
+  const first = simulation.record(names).slice(0, names.length);
   const sums = quantities.map((_, i) => new Sum(first[i] ?? Number.NaN));
   const explanations: Explanation[] = names.map((name) => simulation.explain(name));
-  const diary = new Diary(job);
 
   const times = [start];
   const values = quantities.map((one, i) => [reader.read(one, first[i] ?? Number.NaN, start)]);
-
-  // Averages of something that alternates only make sense for whole periods.
-  const period = periodOf(scene, parts);
-  const periods = period === undefined ? 0 : Math.floor(nanos / period + 1e-9);
-  const cut =
-    start + (period === undefined || periods === 0 ? nanos : Math.round(periods * period));
   let last = start;
   const visit = (time: number, row: Numbers) => {
     for (const [i, sum] of sums.entries()) sum.add(row[i] ?? Number.NaN, time - last);
@@ -209,35 +84,57 @@ export async function run(job: Job, { quantities, samples, ...input }: RunInput)
       await simulation.advance(goal - simulation.time, names.length, work, visit);
     }
   };
-  let isCut = false;
-  const finish = () => {
-    for (const sum of sums) sum.cut(last - start, periods > 0);
-    isCut = true;
+
+  // Averages of something that alternates only make sense for whole periods.
+  const { rhythm } = simulation;
+  let averages: readonly Average[] | undefined;
+  /** Whole periods that the averages cover. */
+  let covered = 0;
+  /** Where periods end until `goal`. Not all of them: a run that is stopped keeps at least half. */
+  const cutsUntil = (goal: number) => {
+    const cuts = new Map<number, number>();
+    const all = rhythm ? Math.floor((goal - start) / rhythm.period + 1e-9) : 0;
+    for (let count = covered; rhythm && count < all; ) {
+      count = Math.min(Math.max(2 * count, 1), all);
+      cuts.set(start + Math.round(count * rhythm.period), count);
+    }
+    return cuts;
   };
 
   let stopped: { time: number; reason: string } | undefined;
   try {
     for (let i = 1; i < samples; i += 1) {
       const goal = start + Math.round((nanos * i) / (samples - 1));
-      if (!isCut && cut <= goal) {
-        await goTo(cut);
-        finish();
+      const cuts = cutsUntil(goal);
+      const moments = new Set(diary.moments(goal));
+      for (const stop of [...new Set([...cuts.keys(), ...moments])].sort((a, b) => a - b)) {
+        await goTo(stop);
+        const count = cuts.get(stop);
+        if (count !== undefined) {
+          averages = sums.map(({ average }) => average);
+          covered = count;
+        }
+        if (moments.has(stop)) diary.look();
       }
-      await goTo(goal);
       times.push(goal);
       for (const [k, one] of quantities.entries()) {
         values[k]?.push(reader.read(one, sums[k]?.last ?? Number.NaN, goal));
-        const now = simulation.explain(one.name);
-        explanations[k] = worse(explanations[k] ?? now, now);
       }
-      diary.look();
+      explainAgain();
     }
   } catch (error) {
     if (!(error instanceof EngineFailure || error instanceof TooLong)) throw error;
     // After a crash, the clock is at 0 again.
     stopped = { time: seconds(simulation.time), reason: explain(error) };
+    if (simulation.time > 0) explainAgain();
   }
-  if (!isCut) finish();
+
+  function explainAgain(): void {
+    for (const [k, name] of names.entries()) {
+      const now = simulation.explain(name);
+      explanations[k] = worse(explanations[k] ?? now, now);
+    }
+  }
 
   const hidden: string[] = [];
   const results = quantities.map((one, k): [string, RunResult] => {
@@ -245,6 +142,8 @@ export async function run(job: Job, { quantities, samples, ...input }: RunInput)
     const explanation = explanations[k] as Explanation;
     const round = rounder(one, explanation);
     const read = (value: number) => reader.read(one, value, last);
+    // Both directions cancel each other, but not to the last digit.
+    const balance = rounder(one, { tolerance: 10 * (explanation.tolerance ?? 0) });
     const shownValues = values[k] ?? [];
     const min = Math.min(read(sum.min), ...shownValues);
     const max = Math.max(read(sum.max), ...shownValues);
@@ -252,7 +151,7 @@ export async function run(job: Job, { quantities, samples, ...input }: RunInput)
     if (beyond > HIDDEN * (max - min) && beyond > (explanation.tolerance ?? 0)) {
       hidden.push(one.name);
     }
-    const { effective } = sum;
+    const { mean, strength, alternates } = averages?.[k] ?? sum.average;
     return [
       one.name,
       {
@@ -260,10 +159,10 @@ export async function run(job: Job, { quantities, samples, ...input }: RunInput)
         values: shownValues.map(round),
         min: round(min),
         max: round(max),
-        average: round(read(sum.average)),
+        average: (alternates ? balance : round)(read(mean)),
         final: round(stopped ? read(sum.last) : (shownValues.at(-1) ?? Number.NaN)),
-        ...(effective !== undefined && isElectric(one.unit)
-          ? { effective: round(read(effective)) }
+        ...(averages && alternates && isElectric(one.unit)
+          ? { effective: round(read(strength)) }
           : {}),
         ...certaintyOf(explanation),
       },
@@ -276,11 +175,14 @@ export async function run(job: Job, { quantities, samples, ...input }: RunInput)
           `${hidden.join(", ")} went further between the samples than "values" shows, see "min" and "max". Use more samples or a shorter time to see it.`,
         ]
       : []),
-    ...(periods > 0
+    ...(rhythm
       ? [
-          `"average" and "effective" cover the first ${shown(seconds(cut - start), "s")}: whole periods of the alternating supply.`,
+          averages
+            ? `"average" and "effective" cover the first ${shown(seconds(covered * rhythm.period), "s")}: whole periods of the alternating supply.`
+            : `This run is shorter than one period of the alternating supply (${shown(seconds(rhythm.period), "s")}), so "average" says little.`,
         ]
       : []),
+    ...(rhythm?.fits === false ? [UNEVEN] : []),
   ];
   return {
     from: seconds(start),
@@ -288,7 +190,7 @@ export async function run(job: Job, { quantities, samples, ...input }: RunInput)
     time: { unit: "s", values: times.map(seconds) },
     quantities: Object.fromEntries(results),
     ...(stopped ? { stopped } : {}),
-    ...filled("events", diary.events()),
+    ...filled("events", diary.events(scene, parts)),
     ...filled("warnings", circuitWarnings(scene, parts, diary.lasting).warnings),
     ...filled("notes", notes),
   };
@@ -315,42 +217,54 @@ interface Reading {
 
 /** What an instrument shows, see "measure" in docs/spec/10a-mcp-details.md. */
 export function shownBy(
-  { present, means, effective }: Pick<Ahead, "present" | "means" | "effective">,
-  { unit }: Quantity,
+  { present, averages }: Meters,
+  { name, unit }: Quantity,
   index: number,
+  /** Whether the direction changes at some other time, so that the kind stays the same. */
+  alternates = false,
 ): Reading {
-  const [now = Number.NaN, mean, strength = Number.NaN] = [
-    present[index],
-    means?.[index],
-    effective?.[index],
-  ];
-  if (mean === undefined) return { value: now, shows: "now" };
-  return isElectric(unit) && !Number.isNaN(strength)
-    ? { value: strength, shows: "effective" }
-    : { value: mean, shows: "average" };
+  const average = averages?.[index];
+  if (!average || !hasAverage(name, unit)) {
+    return { value: present[index] ?? Number.NaN, shows: "now" };
+  }
+  return isElectric(unit) && (alternates || average.alternates)
+    ? { value: average.strength, shows: "effective" }
+    : { value: average.mean, shows: "average" };
 }
 
 interface Measured extends Reading {
   readonly now: number;
   readonly explanation: Explanation;
-  /** What it will be, if that is something else. */
-  readonly next?: number;
+  /** What it will be later, if that is something else. */
+  readonly next: readonly { readonly after: number; readonly value: number }[];
   /** Least and greatest value, if it goes up and down. */
   readonly range?: readonly [number, number];
 }
 
-function judge(ahead: Ahead, quantities: readonly Quantity[]): Measured[] {
-  const { present, later, explanations } = ahead;
+/** What instruments show, and how that will change. */
+export function judge(ahead: Ahead, quantities: readonly Quantity[]): Measured[] {
+  const { present, later, explanations, swings } = ahead;
   return quantities.map((one, i): Measured => {
-    const reading = shownBy(ahead, one, i);
+    const alternates = [ahead, ...later].some(({ averages }) => averages?.[i]?.alternates);
+    const reading = shownBy(ahead, one, i, alternates);
     const explanation = explanations[i] as Explanation;
+    const { tolerance } = explanation;
     const measured = { ...reading, now: present[i] ?? Number.NaN, explanation };
-    if (!later) return measured;
-    const { value: next, shows } = shownBy(later, one, i);
-    if (differ(reading.value, next, explanation.tolerance)) return { ...measured, next };
-    const range = [later.low[i] ?? 0, later.high[i] ?? 0] as const;
-    const isUneven = shows === "now" && differ(range[0], range[1], explanation.tolerance);
-    return isUneven ? { ...measured, range } : measured;
+    const swing = swings[i];
+    if (
+      reading.shows === "now" &&
+      swing?.repeats &&
+      differ(swing.low, swing.high, one, tolerance)
+    ) {
+      return { ...measured, next: [], range: [swing.low, swing.high] };
+    }
+    const next: { after: number; value: number }[] = [];
+    for (const moment of later) {
+      const { value } = shownBy(moment, one, i, alternates);
+      const before = next.at(-1)?.value ?? reading.value;
+      if (differ(before, value, one, tolerance)) next.push({ after: moment.after, value });
+    }
+    return { ...measured, next };
   });
 }
 
@@ -361,8 +275,10 @@ async function wait({ simulation, work }: Job, nanos: number, diary: Diary): Pro
   simulation.read([]);
   for (let i = 1; i <= LOOKS; i += 1) {
     const goal = start + Math.round((nanos * i) / LOOKS);
-    if (goal > simulation.time) await simulation.advance(goal - simulation.time, 0, work);
-    diary.look();
+    for (const stop of diary.moments(goal)) {
+      if (stop > simulation.time) await simulation.advance(stop - simulation.time, 0, work);
+      diary.look();
+    }
   }
 }
 
@@ -375,11 +291,16 @@ export async function measure(job: Job, input: MeasureInput) {
   const { lab, scene, parts, simulation, work } = job;
   const { quantities } = input;
   await simulation.use(lab, scene);
-  const diary = new Diary(job);
-  await wait(job, Math.round(input.wait * SECOND), diary);
+  const diary = await Diary.begin(simulation, work);
+  try {
+    await wait(job, Math.round(input.wait * SECOND), diary);
+  } catch (error) {
+    if (!(error instanceof TooLong)) throw error;
+    const time = shown(seconds(simulation.time), "s");
+    fail(`${error.message} The clock stands at ${time} now. Measure again to go on from there.`);
+  }
   const names = quantities.map(({ name }) => name);
-  const lasting = diary.lasting;
-  const ahead = await simulation.meters(names, work, true);
+  const ahead = await look(simulation, names, work, { steps: STEPS_FOR_MEASURING });
   const measured = judge(ahead, quantities);
   const reader = new Reader(lab, scene);
   const nanos = simulation.time;
@@ -400,38 +321,43 @@ export async function measure(job: Job, input: MeasureInput) {
     ];
   });
 
-  const after = shown(ahead.later?.after ?? 1, "s");
-  const told = new Set(lasting.map(keyOf));
-  const happened = new Set(diary.events().map(({ part }) => part));
-  const breaking = (ahead.later?.notices ?? []).filter(
-    (notice) =>
-      notice.code === "circuit.broken" && !told.has(keyOf(notice)) && !happened.has(notice.part),
-  );
+  const events = diary.events(scene, parts);
+  const { breaking, reach } = ahead;
   const changing = quantities.flatMap(({ name, unit }, i) => {
     const { next, range } = measured[i] as Measured;
     const show = (value: number) => shown(rounded(value, unit), unit);
-    if (next !== undefined)
-      return `${name} is still changing: ${after} later it will be ${show(next)}.`;
     if (range) return `${name} goes up and down between ${show(range[0])} and ${show(range[1])}.`;
-    return [];
+    const [one, other] = next;
+    if (!one) return [];
+    const further = other ? `, and ${shown(other.after, "s")} later ${show(other.value)}` : "";
+    return `${name} is still changing: ${shown(one.after, "s")} later it will be ${show(one.value)}${further}.`;
   });
   const warnings = [
-    ...breaking.map(
-      (notice) =>
-        `Within the next ${after}, ${brokenBecause(notice, scene, parts, true)}. These values are those before that.`,
-    ),
+    ...(breaking ? breakingText(breaking, scene, parts) : []),
     // Everything changes then, which is nothing to wait for.
-    ...(changing.length > 0 && breaking.length === 0
+    ...(changing.length > 0 && !breaking
       ? [`${changing.join(" ")} Use "wait" to measure later, or run_lab to see how values change.`]
       : []),
-    ...circuitWarnings(scene, parts, lasting).warnings,
+    ...(ahead.uneven ? [UNEVEN] : []),
+    ...circuitWarnings(scene, parts, diary.lasting).warnings,
+  ];
+  const isShort = !breaking && reach < 1;
+  const notes = [
+    ...reader.notes,
+    ...(isShort
+      ? [
+          reach > 0
+            ? `This looks only ${shown(reach, "s")} ahead, because the frequency is so high. What breaks or changes later is not known.`
+            : "The frequency is so high that this cannot look ahead. What breaks or changes later is not known.",
+        ]
+      : []),
   ];
   return {
     time: seconds(nanos),
     quantities: Object.fromEntries(results),
-    ...filled("events", diary.events()),
+    ...filled("events", events),
     ...filled("warnings", limited(warnings)),
-    ...filled("notes", reader.notes),
+    ...filled("notes", notes),
   };
 }
 
@@ -501,9 +427,11 @@ export async function sweep(job: Job, input: SweepInput) {
     try {
       simulation.restart();
       await simulation.use(changed, copy);
-      const diary = new Diary(own);
+      const diary = await Diary.begin(simulation, work);
       await wait(own, Math.round(input.wait * SECOND), diary);
-      const measured = judge(await simulation.meters(names, work, true), quantities);
+      const ahead = await look(simulation, names, work, { steps: STEPS_AHEAD });
+      const { breaking } = ahead;
+      const measured = judge(ahead, quantities);
       const reader = new Reader(changed, copy);
       const nanos = simulation.time;
       rows.push([
@@ -511,15 +439,21 @@ export async function sweep(job: Job, input: SweepInput) {
         ...quantities.flatMap((one, i) => {
           const { value: exact, shows, explanation, next, range } = measured[i] as Measured;
           kinds[i]?.add(shows);
-          if (next !== undefined || range) {
+          if ((next.length > 0 || range) && !breaking) {
             changing.set(one.name, [...(changing.get(one.name) ?? []), shownValue(value, unit)]);
           }
           const round = rounder(one, explanation);
           return [round(reader.read(one, exact, nanos)), certaintyOf(explanation).tolerance];
         }),
       ]);
-      for (const { message } of diary.events(shortly)) events.push(`At ${at(value)}: ${message}`);
-      for (const text of circuitWarnings(copy, parts, diary.lasting).warnings) {
+      for (const { message } of diary.events(copy, parts, shortly)) {
+        events.push(`At ${at(value)}: ${message}`);
+      }
+      for (const text of [
+        ...(breaking ? breakingText(breaking, copy, parts) : []),
+        ...(ahead.uneven ? [UNEVEN] : []),
+        ...circuitWarnings(copy, parts, diary.lasting).warnings,
+      ]) {
         told.set(text, [...(told.get(text) ?? []), at(value)]);
       }
     } catch (error) {

@@ -244,13 +244,13 @@ describe("WB-36 measurement errors", () => {
 
   test("are off by default", () => {
     expect(hasErrors(scene({}))).toBe(false);
-    expect(readingOf(0.2, scene({}), 1, "a.current", 5)).toBe(0.2);
+    expect(readingOf(0.2, scene({}), 1, "a.current", 5, "A")).toBe(0.2);
   });
 
   test("a systematic error changes every reading by the same share", () => {
     const biased = scene({ systematicError: 0.1 });
     expect(hasErrors(biased)).toBe(true);
-    for (const time of [0, 1e9]) expect(readingOf(2, biased, 1, "a.current", time)).toBe(2.2);
+    for (const time of [0, 1e9]) expect(readingOf(2, biased, 1, "a.current", time, "A")).toBe(2.2);
   });
 
   test("a thermometer is wrong by a share of what it shows", () => {
@@ -258,10 +258,18 @@ describe("WB-36 measurement errors", () => {
     expect(readingOf(293.15, biased, 1, "l.temperature", 0, "K")).toBeCloseTo(273.15 + 22, 10);
   });
 
+  test("states are never wrong, because no instrument reads them", () => {
+    const biased = scene({ systematicError: 0.1 });
+    expect(readingOf(1, biased, 1, "s.closed", 0, "")).toBe(1);
+    expect(readingOf(3, biased, 1, "n.count", 0, "")).toBe(3);
+    // But a galvanometer is an instrument.
+    expect(readingOf(1, biased, 1, "g.deflection", 0, "")).toBeCloseTo(1.1, 10);
+  });
+
   test("random errors have the stated standard deviation and no bias", () => {
     const noisy = scene({ randomError: 0.05 });
     const readings = Array.from({ length: 20_000 }, (_, i) =>
-      readingOf(10, noisy, 1, "a.current", i * 1e6),
+      readingOf(10, noisy, 1, "a.current", i * 1e6, "A"),
     );
     const mean = readings.reduce((sum, x) => sum + x, 0) / readings.length;
     const spread = readings.reduce((sum, x) => sum + (x - mean) ** 2, 0) / readings.length;
@@ -272,10 +280,10 @@ describe("WB-36 measurement errors", () => {
 
   test("the same lab gives the same readings, and each quantity its own", () => {
     const noisy = scene({ randomError: 0.05 });
-    const reading = readingOf(1, noisy, 7, "a.current", 123_456_789_012);
+    const reading = readingOf(1, noisy, 7, "a.current", 123_456_789_012, "A");
     // Recorded once. Every device must give this value.
     expect(reading).toBe(1.0079088587895968);
-    expect(readingOf(1, noisy, 7, "b.current", 123_456_789_012)).not.toBe(reading);
-    expect(readingOf(1, noisy, 8, "a.current", 123_456_789_012)).not.toBe(reading);
+    expect(readingOf(1, noisy, 7, "b.current", 123_456_789_012, "A")).not.toBe(reading);
+    expect(readingOf(1, noisy, 8, "a.current", 123_456_789_012, "A")).not.toBe(reading);
   });
 });

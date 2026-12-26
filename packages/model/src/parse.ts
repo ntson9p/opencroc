@@ -1,5 +1,12 @@
 import { LabError } from "./errors.ts";
-import { type Display, describeIssue, FORBIDDEN_KEYS, type Lab, labSchema } from "./schema.ts";
+import {
+  type Display,
+  describeIssue,
+  FORBIDDEN_KEYS,
+  issueIn,
+  type Lab,
+  labSchema,
+} from "./schema.ts";
 
 const MAX_DEPTH = 16;
 
@@ -17,8 +24,9 @@ function checkPlainData(value: unknown, depth = 0): void {
   }
 }
 
-function invalid(detail: string): LabError {
-  return new LabError("file.invalid", `The lab is not valid: ${detail}`, { detail });
+/** `place` is a name from the file, so it could be any text. */
+export function invalid(detail: string, place = ""): LabError {
+  return new LabError("file.invalid", `The lab is not valid: ${detail}`, { detail, place });
 }
 
 const partOf = (end: string) => end.slice(0, end.indexOf("."));
@@ -72,7 +80,7 @@ export function checkLab(data: unknown): Lab {
     throw new LabError("file.newer", "This lab was made with a newer version of the app.");
   }
   const result = labSchema.safeParse(data);
-  if (!result.success) throw invalid(describeIssue(result.error));
+  if (!result.success) throw invalid(describeIssue(result.error), issueIn(result.error).place);
   const lab = data as Lab;
   checkReferences(lab);
   return lab;

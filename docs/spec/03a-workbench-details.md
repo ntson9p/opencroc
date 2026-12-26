@@ -91,6 +91,7 @@ Prefixes: p, n, u or µ, m, k or K, M, G. `m` and `M` are different. They may st
 **Readings** are calculated by the engine's host, from all steps of the engine, so what they show does not depend on the screen.
 
 - A reading is the average over the last tenth of a real second. Where a supply or a clock has a period that fits into this time, the average covers a whole number of periods, so it stands still.
+- What adds up (energy, charge), what is counted, and what is only yes or no has no average. The value of this moment is shown.
 - If a voltage or a current changes its direction all the time, the effective (root mean square) value over the same time is shown instead, marked with `~`. This also holds for wires. "All the time" means that both directions reach at least 1% of the largest value, and that either whole periods are known or the direction has changed at least three times.
 - In slow motion, a period no longer fits into a tenth of a second, and readings follow the changes.
 - While the lab is paused, readings show the value of this moment, unless whole periods are known. Then the average or effective value stays.
@@ -174,7 +175,7 @@ Pictures of resistors show the colour rings of their value if it has at most two
 - *Systematic*: every reading is too large by this share, from −20% to 20%.
 - *Random*: the standard deviation of a reading as a share of its size, up to 20%.
 
-reading = value × (1 + systematic + random × z), where z is a random number with mean 0 and standard deviation 1, and temperatures are taken in °C. It depends only on the seed of the lab, the quantity and the simulated time, so the same lab gives the same readings everywhere. z is the sum of 12 evenly distributed numbers minus 6, which is close to a normal distribution. While errors are on, the bench says so. They change what displays, graphs and tables show, never the calculation or the checks of an activity.
+reading = value × (1 + systematic + random × z), where z is a random number with mean 0 and standard deviation 1, and temperatures are taken in °C. It depends only on the seed of the lab, the quantity and the simulated time, so the same lab gives the same readings everywhere. What is counted, or is only yes or no, has no error. z is the sum of 12 evenly distributed numbers minus 6, which is close to a normal distribution. While errors are on, the bench says so. They change what displays, graphs and tables show, never the calculation or the checks of an activity.
 
 The accuracy of a reading is asked for again every second while the lab runs, because it depends on what happens, and after every pause, step and edit.
 

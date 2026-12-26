@@ -1,18 +1,52 @@
 use resvg::tiny_skia::{Pixmap, Transform};
 use resvg::usvg::{
-    Font, FontData, FontKey, FontResolver, ImageHrefResolver, Options, Resolvers, Tree,
+    Font, FontData, FontKey, FontResolver, Group, ImageHrefResolver, ImageKind, Node, Options,
+    Resolvers, Tree,
 };
 use skrifa::instance::{LocationRef, Size};
 use skrifa::metrics::GlyphMetrics;
 use skrifa::{FontRef, MetadataProvider};
+use std::fmt;
 use std::sync::Arc;
 
 /// Sides of a picture, in pixels.
 const MOST: u32 = 8000;
+/// Pixels of all images in a drawing, in millions. A million of them needs 4 MB and
+/// about 10 ms.
+const MOST_MILLIONS: f64 = 100.0;
 /// Letters at least this heavy use the bold font.
 const BOLD: u16 = 550;
 
 type Bytes = Arc<dyn AsRef<[u8]> + Send + Sync>;
+
+/// Why there is no picture.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Failure {
+    /// The images have too many pixels. The user can change that.
+    TooLarge(String),
+    /// Something that whoever calls this has done wrong.
+    Wrong(String),
+}
+
+impl fmt::Display for Failure {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let (Self::TooLarge(text) | Self::Wrong(text)) = self;
+        formatter.write_str(text)
+    }
+}
+
+/// How many pixels have to be read for all images. Each use of an image counts.
+fn image_pixels(group: &Group) -> f64 {
+    let pixels = |node: &Node| match node {
+        Node::Group(group) => image_pixels(group),
+        Node::Image(image) => match image.kind() {
+            ImageKind::SVG(tree) => image_pixels(tree.root()),
+            _ => f64::from(image.size().width()) * f64::from(image.size().height()),
+        },
+        _ => 0.0,
+    };
+    group.children().iter().map(pixels).sum()
+}
 
 #[derive(Default)]
 struct Fonts(Vec<Bytes>);
@@ -74,7 +108,7 @@ impl Painter {
 
     /// # Errors
     /// If the drawing cannot be read, or the picture would be too large.
-    pub fn draw(&self, svg: &[u8], width: u32) -> Result<Vec<u8>, String> {
+    pub fn draw(&self, svg: &[u8], width: u32) -> Result<Vec<u8>, Failure> {
         let resolvers = Resolvers {
             image_href: ImageHrefResolver {
                 resolve_data: ImageHrefResolver::default_data_resolver(),
@@ -84,16 +118,21 @@ impl Painter {
             font: &self.fonts,
         };
         let tree = Tree::from_data(svg, &Options::default(), &resolvers)
-            .map_err(|error| format!("The drawing cannot be read: {error}"))?;
+            .map_err(|error| Failure::Wrong(format!("The drawing cannot be read: {error}")))?;
         let scale = width as f32 / tree.size().width();
         let height = (tree.size().height() * scale).ceil();
         if width == 0 || width > MOST || !(1.0..=MOST as f32).contains(&height) {
-            return Err(format!(
-                "A picture of {width} by {height} pixels is not possible."
-            ));
+            let text = format!("A picture of {width} by {height} pixels is not possible.");
+            return Err(Failure::Wrong(text));
+        }
+        let millions = image_pixels(tree.root()) / 1e6;
+        if millions > MOST_MILLIONS {
+            return Err(Failure::TooLarge(format!(
+                "The images have {millions:.0} million pixels together. At most {MOST_MILLIONS} million are possible."
+            )));
         }
         let mut pixels = Pixmap::new(width, height as u32)
-            .ok_or("There is not enough memory for the picture.")?;
+            .ok_or_else(|| Failure::Wrong("There is not enough memory.".to_string()))?;
         resvg::render(
             &tree,
             Transform::from_scale(scale, scale),
@@ -101,7 +140,7 @@ impl Painter {
         );
         pixels
             .encode_png()
-            .map_err(|error| format!("The picture cannot be written: {error}"))
+            .map_err(|error| Failure::Wrong(format!("The picture cannot be written: {error}")))
     }
 
     /// The width of a text whose letters are 1 high. Without a font, a guess.

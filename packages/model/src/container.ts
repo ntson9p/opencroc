@@ -1,5 +1,5 @@
 import { LabError } from "./errors.ts";
-import { formatLab, parseLab } from "./parse.ts";
+import { formatLab, invalid, parseLab } from "./parse.ts";
 import { ASSET_NAME, type Lab } from "./schema.ts";
 import { unzip, zip } from "./zip.ts";
 
@@ -38,8 +38,7 @@ function isImage(name: string, data: Uint8Array): boolean {
 
 function checkAsset(name: string, data: Uint8Array): void {
   if (!ASSET_NAME.test(name) || !isImage(name, data)) {
-    const detail = `"${name}" is not a PNG, JPEG or WebP image`;
-    throw new LabError("file.invalid", `The lab is not valid: ${detail}`, { detail });
+    throw invalid(`"${name}" is not a PNG, JPEG or WebP image`, name);
   }
 }
 

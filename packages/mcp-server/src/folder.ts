@@ -45,6 +45,20 @@ function piecesOf(file: string, endings: readonly string[]): string[] {
   return pieces;
 }
 
+/** Writes a new file, or nothing at all. */
+async function create(place: string, data: Uint8Array | string): Promise<void> {
+  const handle = await open(place, "wx");
+  try {
+    await handle.writeFile(data);
+    await handle.sync();
+  } catch (error) {
+    await rm(place, { force: true });
+    throw error;
+  } finally {
+    await handle.close();
+  }
+}
+
 /** Gives access to the files of one folder, and to nothing else. */
 export async function openFolder(path: string): Promise<Folder> {
   const root = await realpath(path).catch(() => {
@@ -103,27 +117,24 @@ export async function openFolder(path: string): Promise<Folder> {
         if (old !== undefined) {
           await inside(place, file);
           if (!(await stat(place)).isFile()) fail(`"${file}" is not a file.`);
-          if (!overwrite) {
+        }
+        if (!overwrite) {
+          // The system refuses this if there is a file, also one that was not there just now.
+          await create(place, data).catch((error) => {
+            if (codeOf(error) !== "EEXIST") throw error;
             fail(
               `The file "${file}" exists already. Choose another name, or use "overwrite": true if the user agrees.`,
             );
-          }
+          });
+          return;
         }
         // First to another file, so that a full disk never destroys the old one.
         const next = join(folder, `.${basename(place)}.${randomBytes(6).toString("hex")}.tmp`);
-        try {
-          const handle = await open(next, "wx");
-          try {
-            await handle.writeFile(data);
-            await handle.sync();
-          } finally {
-            await handle.close();
-          }
-          await rename(next, place);
-        } catch (error) {
+        await create(next, data);
+        await rename(next, place).catch(async (error) => {
           await rm(next, { force: true });
           throw error;
-        }
+        });
       } catch (error) {
         if (codeOf(error) === undefined) throw error;
         fail(`"${file}" cannot be written (${codeOf(error)}).`);
