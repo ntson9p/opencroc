@@ -47,7 +47,7 @@ A reaction happens in our lab **only if a record or a constant says so**, and "n
 
 - `iupac`: systematic name, such as "copper(II) sulfate pentahydrate" or "sulfuric acid".
 - `en`: the name used in Cambridge syllabuses, which is usually the same.
-- `vi`: the traditional Vietnamese name, such as "Đồng(II) sunfat". The 2018 curriculum uses names like "Copper(II) sulfate" instead; `iupac` already covers those, so the app can show either.
+- `vi`: at present the traditional Vietnamese name, such as "Đồng(II) sunfat". The owner decided that the app shows the names of the 2018 curriculum first, such as "copper(II) sulfate", and that the traditional ones stay searchable ([spec](../../docs/spec/08-chemistry.md#names-of-substances)). The data are changed and checked again before R4.
 
 ## Hazards
 

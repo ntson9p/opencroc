@@ -191,9 +191,21 @@ Universal indicators differ from maker to maker. Ours is a mixture of methyl ora
 
 ## Safety limits
 
-- Only reactions found in the target school syllabuses are included.
+- Only ordinary school chemistry is included. Reactions that no target syllabus names are marked ([below](#beyond-the-syllabus)).
 - No instructions, amounts or routes for explosives, drugs, toxic gases for harm, or other dangerous materials. This applies equally to MCP.
 - Each chemical shows its hazard symbols. Every lab carries the note: "This is a simulation. Follow your school's safety rules for real experiments."
+
+## Beyond the syllabus
+
+A reaction may stay in the data without being named by a target syllabus. A beaker does not know the syllabus, and a wrong "nothing happens" would be worse. The app, the reaction tables and the MCP server then say "beyond the syllabus" next to it.
+
+The mark follows from an empty list of syllabus sections. So before R4, a second look at every syllabus must confirm that no section is missing. Until then, no mark may be shown.
+
+## Names of substances
+
+The Vietnamese interface shows the names of the 2018 curriculum first: "sulfuric acid", "sodium hydroxide", "carbon dioxide". Search also finds the older names, such as "axit sunfuric", with or without accents. The details of a substance show both.
+
+The data holds the older names today. The names of the curriculum are added and checked against its published list before R4.
 
 ## Accuracy targets
 

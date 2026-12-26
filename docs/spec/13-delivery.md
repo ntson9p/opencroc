@@ -62,6 +62,6 @@ These do not block M0. The default applies unless the owner decides otherwise.
 |---|---|
 | Public product name | Decide before R1 launch |
 | May the app also be used under later versions of the AGPL? | No ("AGPL-3.0-only"). Easy to widen now; hard once others have contributed |
-| Where the site is hosted | Any static host; choose during M2 |
+| Where the site is hosted | Decide before the R1 launch. Nothing is hosted until then (D14) |
 | Must contributors sign an agreement allowing later relicensing? | No; contributors certify that the work is theirs |
 | Who confirms the Vietnamese translation? | Marked as machine-translated until a native speaker confirms it |
