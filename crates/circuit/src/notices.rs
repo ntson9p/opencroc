@@ -17,39 +17,29 @@ pub fn all(net: &Network, view: &View) -> Vec<Notice> {
     let mut notices = Vec::new();
     let lost = without_ground(net, view.digital);
     for (index, part) in net.parts.iter().enumerate() {
+        let limit = |rating: u32| part.ratings.get(rating as usize - 1).map(|r| r.limit);
         let broken = view.digital.broken[index];
         if broken > 0 {
-            let limit = part.ratings.get(broken as usize - 1).map(|r| r.limit);
             let mut notice = Notice::new(
                 NoticeCode::CircuitBroken,
                 &part.id,
                 format!("'{}' broke, because it was overloaded.", part.id),
             );
-            notice.limit = limit;
+            notice.limit = limit(broken);
             notices.push(notice);
         }
-        let mut heatings = net.heatings.iter();
-        if heatings.any(|heating| heating.part == index && heating.protected) {
-            let loads = part.ratings.iter().map(|r| ((r.load)(view), r.limit));
-            let worst = loads.fold((1.0, None), |worst, (load, limit)| {
-                if load > worst.0 {
-                    (load, Some(limit))
-                } else {
-                    worst
-                }
-            });
-            if worst.1.is_some() {
-                let mut notice = Notice::new(
-                    NoticeCode::CircuitOverloaded,
-                    &part.id,
-                    format!(
-                        "'{}' is overloaded. Without protection it would break.",
-                        part.id
-                    ),
-                );
-                notice.limit = worst.1;
-                notices.push(notice);
-            }
+        let overloaded = view.digital.overloaded[index];
+        if overloaded > 0 {
+            let mut notice = Notice::new(
+                NoticeCode::CircuitOverloaded,
+                &part.id,
+                format!(
+                    "'{}' is overloaded. Without protection it would break.",
+                    part.id
+                ),
+            );
+            notice.limit = limit(overloaded);
+            notices.push(notice);
         }
         if is_shorted(net, index, view) {
             notices.push(Notice::new(

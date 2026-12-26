@@ -448,13 +448,13 @@ pub struct Heating {
     /// Time in which it heats up and cools down, and one divided by it.
     pub seconds: f64,
     pub decay: f64,
-    /// Never breaks.
+    /// Never breaks, but the user is told that it would have.
     pub protected: bool,
 }
 
 impl Heating {
     pub fn is_idle(&self, digital: &Digital) -> bool {
-        self.protected || digital.broken[self.part] > 0
+        digital.broken[self.part] > 0
     }
 }
 
@@ -558,6 +558,19 @@ pub struct Part {
 }
 
 impl Part {
+    /// The number of the rating that is exceeded most at this moment.
+    pub fn worst(&self, view: &View) -> usize {
+        let loads = self.ratings.iter().map(|rating| (rating.load)(view));
+        let worst = loads.enumerate().fold((0.0, 0), |worst, (number, load)| {
+            if load > worst.0 {
+                (load, number)
+            } else {
+                worst
+            }
+        });
+        worst.1
+    }
+
     /// How many readings it has, see `Network::readings`.
     pub fn readings(&self) -> usize {
         self.quantities.len() + 2 * self.points.len()
@@ -606,6 +619,8 @@ pub struct Digital {
     pub phases: Vec<f64>,
     /// 0, or 1 + the number of the rating that was exceeded.
     pub broken: Vec<u32>,
+    /// The same for protected parts that would have broken, as long as they are hot.
+    pub overloaded: Vec<u32>,
 }
 
 pub struct Network {
@@ -748,6 +763,24 @@ impl Network {
         sines.map(|wave| wave.frequency).fold(0.0, f64::max)
     }
 
+    /// For each wave, how many nanoseconds it goes on without a corner or a jump: before
+    /// the breaks with even and with odd numbers. Endless if nothing in this circuit can
+    /// bend during this time.
+    pub fn sides(&self) -> impl Iterator<Item = [f64; 2]> + '_ {
+        let stores = !self.stores().is_empty();
+        self.waves.iter().map(move |wave| {
+            let bends = wave.has_breaks() && (stores || wave.shape == Shape::Triangle);
+            let first = wave.breaks[1] - wave.breaks[0];
+            [1.0 - first, first].map(|part| {
+                if bends {
+                    part / wave.frequency * 1e9
+                } else {
+                    f64::INFINITY
+                }
+            })
+        })
+    }
+
     pub fn start(&self) -> Digital {
         let waves = &self.waves;
         Digital {
@@ -758,6 +791,7 @@ impl Network {
             breaks: waves.iter().map(|w| w.next_break(w.phase)).collect(),
             phases: waves.iter().map(|w| w.phase).collect(),
             broken: vec![0; self.parts.len()],
+            overloaded: vec![0; self.parts.len()],
         }
     }
 

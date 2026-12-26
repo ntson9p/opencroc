@@ -68,6 +68,14 @@ An implicit method with long steps has a dangerous side: it also rests in states
 - An unstable step is shortened, down to 1 ns. Then the circuit falls: each node gets the same small capacitance, which shrinks in controlled parts until it has no effect any more.
 - A solution far from what the last steps suggest is a jump to another state. Its moment is found in the same way.
 
+## Between the steps
+
+The error estimate only looks at the ends of the steps. Where curves are smooth, the steps are so long that a straight line between their ends is wrong by up to a few percent of the bend. A square wave on a coil, for example, needs only one or two steps per half period.
+
+- What adds up inside the engine (energy, effective values of meters) uses the slopes of each step, so it is right.
+- Averages for the app and for agents only know the values. They use a parabola through each step and the one before it.
+- For both, and for oscilloscopes, the engine makes at least 12 steps between two corners or jumps of a wave if something can bend the curves between them. In our speed tests, this costs no time that we can measure. Effective values and powers of all waves are then right to 0.01%.
+
 ## Result
 
 - All 232 reference circuits are within 40% of their tolerance, nearly all within a tenth.

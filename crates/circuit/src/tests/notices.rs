@@ -188,7 +188,7 @@ fn protected_parts_are_overloaded_but_a_fuse_still_blows() {
         json!([
             ["b", "battery", {"voltage": 6}],
             ["f", "fuse", {"ratedCurrent": 1, "meltingTime": 0.1}],
-            ["r", "resistor", {"resistance": 4, "maxPower": 1}],
+            ["r", "resistor", {"resistance": 4, "maxPower": 0.3}],
             ["s", "switch", {"closed": false}]
         ]),
         &["b.plus f.a", "f.b r.a", "r.b b.minus"],
@@ -197,9 +197,10 @@ fn protected_parts_are_overloaded_but_a_fuse_still_blows() {
         .settings
         .insert("protectParts".into(), Value::Flag(true));
     let mut engine = load(&scene);
-    // The load of the fuse is 2.25, so it blows after 0.1 s × ln(2.25 / 1.25).
-    assert_eq!(notices(&engine), one(Code::CircuitOverloaded, "r"));
-    // An edit elsewhere does not cool it down.
+    // The load of the fuse is 2.25, so it blows after 0.1 s × ln(2.25 / 1.25) = 0.0588 s.
+    // That of the resistor is 30, so it would break after 1 s × ln(30 / 29) = 0.0339 s.
+    assert!(notices(&engine).is_empty());
+    // An edit elsewhere cools neither of them down.
     for step in 1..=8 {
         let whole = step % 2 == 1;
         edit(&mut scene, "s", "closed", Value::Flag(whole));
@@ -207,7 +208,11 @@ fn protected_parts_are_overloaded_but_a_fuse_still_blows() {
         run(&mut engine, 0.01);
         let is_blown = value(&engine, "f.broken") > 0.0;
         assert_eq!(is_blown, step >= 6, "after {step} steps");
+        let is_overloaded = notices(&engine).contains(&(Code::CircuitOverloaded, "r".to_owned()));
+        // It was less than 1.1 times as hot as it may be, so it soon cools down.
+        assert!(is_overloaded == (4..=6).contains(&step) || step > 6);
     }
+    run(&mut engine, 0.1);
     let mut found = notices(&engine);
     found.sort_by_key(|(_, part)| part.clone());
     assert_eq!(
@@ -217,4 +222,131 @@ fn protected_parts_are_overloaded_but_a_fuse_still_blows() {
             (Code::CircuitBroken, "f".to_owned())
         ]
     );
+}
+
+/// A supply with a protected resistor. 12 V at 12 Ω are 12 W on average.
+fn protected(supply: &str, props: &Json, watts: f64) -> SceneInput {
+    let mut scene = short(
+        json!([
+            ["s", supply, props],
+            ["w", "switch", {"closed": true}],
+            ["r", "resistor", {"resistance": 12, "maxPower": watts}]
+        ]),
+        &["s.plus w.a", "w.b r.a", "r.b s.minus"],
+    );
+    scene
+        .settings
+        .insert("protectParts".into(), Value::Flag(true));
+    scene
+}
+
+/// The notice appears when the part would break, and stays.
+#[test]
+fn a_protected_part_is_overloaded_when_it_would_break() {
+    let ac = |frequency: f64| {
+        let props = json!({"rmsVoltage": 12, "frequency": frequency, "internalResistance": 0});
+        ("acSupply", props)
+    };
+    let supplies = [
+        ("battery", json!({"voltage": 12, "internalResistance": 0})),
+        ac(10.0),
+        ac(50.0),
+        ac(400.0),
+    ];
+    for (supply, props) in supplies {
+        for load_now in [0.6, 0.95, 1.25, 2.0, 30.0] {
+            let what = format!("{supply} {props} {load_now}");
+            let mut engine = load(&protected(supply, &props, 12.0 / load_now));
+            // Without protection, it breaks at the same moment.
+            let mut scene = protected(supply, &props, 12.0 / load_now);
+            scene.settings.clear();
+            let mut other = load(&scene);
+            let mut began = None;
+            for step in 1..=3000 {
+                run(&mut engine, 0.001);
+                run(&mut other, 0.001);
+                let found = notices(&engine);
+                let is_broken = value(&other, "r.broken") > 0.5;
+                if is_broken && began.is_none() {
+                    began = Some(step);
+                }
+                let expected = if is_broken {
+                    one(Code::CircuitOverloaded, "r")
+                } else {
+                    Vec::new()
+                };
+                // At first, it is only hot enough at the peaks of 10 Hz.
+                let is_sure = began.is_none_or(|began| step > began + 100);
+                assert!(!is_sure || found == expected, "{what} {step}: {found:?}");
+                assert!(value(&engine, "r.broken") < 0.5);
+            }
+            // The ripple of 10 Hz only matters if the load is very close to 1.
+            assert_eq!(began.is_some(), load_now > 1.0, "{what}");
+        }
+    }
+}
+
+#[test]
+fn an_overloaded_part_cools_down() {
+    let battery = json!({"voltage": 12, "internalResistance": 0});
+    let mut scene = protected("battery", &battery, 1.0);
+    let mut engine = load(&scene);
+    run(&mut engine, 5.0);
+    assert_eq!(notices(&engine), one(Code::CircuitOverloaded, "r"));
+    edit(&mut scene, "w", "closed", Value::Flag(false));
+    engine.apply(&scene).unwrap();
+    assert!(notices(&engine).contains(&(Code::CircuitOverloaded, "r".to_owned())));
+    run(&mut engine, 0.2);
+    assert_eq!(notices(&engine), one(Code::CircuitIncomplete, "s"));
+}
+
+/// A cold lamp takes ten times its usual power for some hundredths of a second.
+#[test]
+fn switching_on_a_protected_lamp_is_no_overload() {
+    let mut scene = short(
+        json!([
+            ["b", "battery", {"voltage": 6}],
+            ["l", "lamp", {"ratedVoltage": 6, "ratedPower": 3}]
+        ]),
+        &["b.plus l.a", "l.b b.minus"],
+    );
+    scene
+        .settings
+        .insert("protectParts".into(), Value::Flag(true));
+    let mut engine = load(&scene);
+    for _ in 0..200 {
+        assert!(notices(&engine).is_empty());
+        run(&mut engine, 0.005);
+    }
+}
+
+/// Both limits of an LED are exceeded in turn. It is always the same one that counts.
+#[test]
+fn an_overloaded_part_has_one_limit() {
+    let mut scene = short(
+        json!([
+            ["s", "acSupply", {"rmsVoltage": 24, "internalResistance": 0}],
+            ["r", "resistor", {"resistance": 100, "maxPower": 100}],
+            ["d", "led"]
+        ]),
+        &["s.plus r.a", "r.b d.anode", "d.cathode s.minus"],
+    );
+    scene
+        .settings
+        .insert("protectParts".into(), Value::Flag(true));
+    let mut engine = load(&scene);
+    run(&mut engine, 2.0);
+    let limit = engine.notices()[0].limit;
+    assert!(limit.is_some());
+    for _ in 0..200 {
+        run(&mut engine, 0.001);
+        let found = engine.notices();
+        assert_eq!(found.len(), 1, "{found:?}");
+        assert_eq!(found[0].limit, limit);
+        assert_eq!(found[0].code, Code::CircuitOverloaded);
+    }
+    // It is still so after a saved state has been loaded.
+    let mut other = load(&scene);
+    other.restore(&engine.snapshot()).unwrap();
+    assert_eq!(other.notices()[0].limit, limit);
 }

@@ -225,7 +225,9 @@ A part with a rating heats up while it is overloaded, and breaks when it gets to
 - τ dθ/dt = load − θ, starting at 0, with τ = 1 s unless stated
 - at θ ≥ 1 the part breaks: it no longer conducts at any of its points, and `broken` becomes 1 until the lab starts again. Its `voltage` is still the difference of the potentials at its points
 
-A steady load *x* > 1 therefore breaks a part after τ ln(x/(x − 1)). This time is an illustration (grade B). Everything after it depends on it, such as the energy that a battery has delivered, so all readings of the same circuit are then "trend only". With `protectParts`, θ stays 0 and a notice says which part is overloaded.
+A steady load *x* > 1 therefore breaks a part after τ ln(x/(x − 1)). This time is an illustration (grade B). Everything after it depends on it, such as the energy that a battery has delivered, so all readings of the same circuit are then "trend only". 
+
+With `protectParts`, a part heats up in the same way, but does not break. A notice says that it is overloaded as long as θ > 1, so it appears when the part would have broken. It is therefore right for alternating currents too, and a cold lamp that takes ten times its usual current for a moment is not overloaded. θ does not rise above 1.1, so the notice goes away soon after its cause: 0.1 s later if nothing flows any more. An edit does not cool a part down. If the protection is switched off, θ starts at 0 again.
 
 | Parts | Ratings |
 |---|---|
@@ -248,7 +250,7 @@ Errors stop the scene. Notices do not.
 | `circuit.tooFast` | The circuit changes faster than one nanosecond can resolve |
 | Notice `circuit.shortCircuit` | A supply with less than 1 Ω inside loses more than half of its voltage there, or delivers more than 100 A. An ideal one counts as 0.01 Ω here. With alternating voltage the notice disappears for a moment at each zero; the app keeps a notice for a second |
 | Notice `circuit.broken` | A part broke; says which rating was exceeded |
-| Notice `circuit.overloaded` | As above, but protected. A fuse is never protected |
+| Notice `circuit.overloaded` | A protected part would have broken; says which rating is exceeded. A fuse is never protected |
 | Notice `circuit.incomplete` | Nothing joins the points of a supply or measures its voltage, so no current flows |
 | Notice `circuit.noGround` | A part that works from 0 V (logic, op-amp, rail) is in a circuit with a supply but without a ground or rail. Or its current has no way back to 0 V |
 

@@ -138,6 +138,14 @@ pub fn first_readings(net: &Network) -> Vec<usize> {
     firsts
 }
 
+/// The part to which each reading belongs.
+pub fn owners(net: &Network) -> Vec<usize> {
+    let parts = net.parts.iter().enumerate();
+    parts
+        .flat_map(|(index, part)| std::iter::repeat_n(index, part.readings()))
+        .collect()
+}
+
 /// Copies the share of one part from an old list to a new one.
 fn copy<T: Clone>(old: &[T], from: Range<usize>, new: &mut [T], to: Range<usize>) {
     new[to].clone_from_slice(&old[from]);
@@ -226,6 +234,7 @@ pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State
         let (from, to) = (a.units..z.units, c.units..d.units);
         copy(&was.memory, from, &mut digital.memory, to);
         digital.broken[index] = was.broken[old_index];
+        digital.overloaded[index] = was.overloaded[old_index];
         for (from, to) in (a.waves..z.waves).zip(c.waves..d.waves) {
             let (before, after) = (&old.waves[from], &new.waves[to]);
             let (phase, next) = follow(before, after, was.phases[from], was.breaks[from], now);
@@ -284,8 +293,15 @@ pub fn carry_over(old: &Network, state: &State, new: &Network, fresh: &mut State
             _ => {}
         }
     }
-    for heating in new.heatings.iter().filter(|heating| heating.protected) {
-        fresh.z[heating.state] = 0.0;
+    // Without its protection, a part begins to heat up from the start.
+    let mut protected = old.heatings.iter().filter(|heating| heating.protected);
+    if protected.next().is_some() {
+        for heating in new.heatings.iter().filter(|heating| !heating.protected) {
+            if new.parts[heating.part].kind != "circuit.fuse" {
+                fresh.z[heating.state] = 0.0;
+                digital.overloaded[heating.part] = 0;
+            }
+        }
     }
     // New parts begin with a new wave now, not at the start of the lab.
     let averaging = Rc::make_mut(&mut fresh.averaging);

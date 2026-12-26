@@ -331,7 +331,7 @@ fn step(engine: &mut CircuitEngine, steps: usize) -> Option<u64> {
         }
     }
     engine.ahead = None;
-    engine.shown = engine.base.clone();
+    engine.between = None;
     engine.time = engine.base.time;
     Some(engine.time)
 }
@@ -412,7 +412,7 @@ fn try_edits(seed: u64, definitions: &BTreeMap<String, Json>, tally: &mut Tally)
             }
             compared += 1;
         }
-        report(wrong(&engine, &engine.shown, definitions));
+        report(wrong(&engine, engine.shown(), definitions));
         // An edit is accepted, or it changes nothing.
         let mut next = scene.clone();
         change(random, &mut next, definitions);
@@ -422,7 +422,7 @@ fn try_edits(seed: u64, definitions: &BTreeMap<String, Json>, tally: &mut Tally)
             if engine.time != time {
                 report(format!(" round {round}: an edit changed the time."));
             }
-            report(wrong(&engine, &engine.shown, definitions));
+            report(wrong(&engine, engine.shown(), definitions));
             tally.solved += 1;
         } else if (engine.snapshot(), all_bits(&engine)) != before {
             report(format!(" round {round}: a failed edit changed something."));
@@ -501,7 +501,7 @@ fn course(scene: &SceneInput, finer: f64) -> Option<Course> {
             };
             points.push(shown.x.clone());
             if moment % READ_EACH == 0 {
-                engine.shown = shown;
+                engine.between = Some(shown);
                 let all = (0..*engine.firsts.last().unwrap()).map(lab_engine::QuantityId);
                 readings.push(all.clone().map(|id| engine.read(id).unwrap()).collect());
                 tolerances.push(if time == moment * GAP {

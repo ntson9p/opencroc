@@ -151,7 +151,7 @@ fn nothing_is_promised_if_energy_is_missing() {
     run(&mut engine, 0.0123);
     let promise = |engine: &CircuitEngine| engine.explain("c.voltage").unwrap().tolerance;
     assert!(promise(&engine).is_some());
-    let balance = &mut engine.shown.balance;
+    let balance = &mut engine.shown_mut().balance;
     balance.missing = 2e-3 * (balance.moved + balance.stored);
     assert_eq!(promise(&engine), None);
 }
@@ -181,7 +181,7 @@ fn values_that_are_no_numbers_are_never_shown() {
     let mut engine = load(&busy());
     let voltage = engine.find("c.voltage").unwrap();
     assert!(engine.read(voltage).is_ok());
-    engine.shown.x.fill(f64::NAN);
+    engine.shown_mut().x.fill(f64::NAN);
     assert_eq!(
         engine.read(voltage).unwrap_err().code,
         ErrorCode::NotModelled

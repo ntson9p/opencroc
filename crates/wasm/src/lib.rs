@@ -134,10 +134,11 @@ pub unsafe extern "C" fn lab_apply(session: u32, ptr: *mut u8, len: usize) -> u3
 }
 
 /// Request: `{"quantities": […], "averages": […], "combined": [[[index, factor], …], …],
-/// "recorded": […], "interval": n}`. Everything may be missing.
+/// "squares": false, "recorded": […], "interval": n}`. Everything may be missing.
 ///
 /// After this call and after every `lab_advance` and `lab_restore`, the values are
-/// those of the quantities at this moment and then the averages over the call. The
+/// those of the quantities at this moment and then the averages over the call. With
+/// `squares`, the means of the squares of everything in `averages` follow. The
 /// rows hold the simulated time in nanoseconds and the recorded quantities at the
 /// end of every step of the engine, but not more often than every `interval`
 /// nanoseconds. When a value jumps, there are two rows for the same moment, before

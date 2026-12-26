@@ -33,7 +33,7 @@ use simulation::{Simulation, Trouble};
 use solver::Failure;
 use state::State;
 
-const SNAPSHOT_VERSION: u8 = 1;
+const SNAPSHOT_VERSION: u8 = 2;
 /// A small value may be off by this part of the largest in the same circuit.
 const ROUNDING: f64 = 1e-3;
 /// Amperes. Currents only have to balance to this.
@@ -52,11 +52,13 @@ pub struct CircuitEngine {
     /// How the circuit was just before a sudden change at the time of `base` or of
     /// `ahead`.
     arrivals: [Option<State>; 2],
-    /// The circuit at `time`.
-    shown: State,
+    /// The circuit at `time`, if that lies between `base` and `ahead`.
+    between: Option<State>,
     time: u64,
     /// Number of the first quantity of each part.
     firsts: Vec<usize>,
+    /// Part of each quantity.
+    owners: Vec<usize>,
     /// The engine before the last edits, because edits at the same moment act
     /// together. A snapshot does not contain it.
     before: Option<Box<Self>>,
@@ -127,10 +129,7 @@ fn explain_trouble(net: &Network, trouble: Trouble) -> EngineError {
 
 impl CircuitEngine {
     fn item(&self, id: QuantityId) -> Option<Item<'_>> {
-        let part = self
-            .firsts
-            .partition_point(|first| *first <= id.0)
-            .checked_sub(1)?;
+        let part = *self.owners.get(id.0)?;
         let part_data = self.simulation.net.parts.get(part)?;
         let mut offset = id.0 - self.firsts[part];
         if let Some(quantity) = part_data.quantities.get(offset) {
@@ -145,8 +144,18 @@ impl CircuitEngine {
         })
     }
 
+    /// The circuit at `time`. Most often this is the end of a step, which needs no copy.
+    fn shown(&self) -> &State {
+        self.between.as_ref().unwrap_or(&self.base)
+    }
+
+    #[cfg(test)]
+    fn shown_mut(&mut self) -> &mut State {
+        self.between.get_or_insert_with(|| self.base.clone())
+    }
+
     fn value(&self, item: &Item) -> f64 {
-        Self::value_in(&self.shown, item)
+        Self::value_in(self.shown(), item)
     }
 
     fn value_in(state: &State, item: &Item) -> f64 {
@@ -168,11 +177,11 @@ impl CircuitEngine {
         let mut steps = 0;
         loop {
             if self.base.time >= time {
-                self.shown = self.base.clone();
+                self.between = None;
                 return Ok(());
             }
             if steps >= most && self.base.time > self.time {
-                self.shown = self.base.clone();
+                self.between = None;
                 return Ok(());
             }
             let ahead = match self.ahead.take() {
@@ -188,7 +197,7 @@ impl CircuitEngine {
                 self.base = ahead;
                 self.arrivals[0] = self.arrivals[1].take();
             } else {
-                self.shown = self.simulation.between(&self.base, &ahead, time);
+                self.between = Some(self.simulation.between(&self.base, &ahead, time));
                 self.ahead = Some(ahead);
                 return Ok(());
             }
@@ -198,7 +207,7 @@ impl CircuitEngine {
     /// Does nothing in this lab change with time?
     fn is_steady(&self) -> bool {
         let net = &self.simulation.net;
-        let state = &self.shown;
+        let state = self.shown();
         net.waves.is_empty()
             && state
                 .digital
@@ -215,18 +224,18 @@ impl CircuitEngine {
     /// balance, a battery is nearly empty, or a part of the same circuit broke,
     /// because the moment of breaking is an illustration.
     fn is_sure(&self, id: QuantityId) -> bool {
-        self.shown.balance.holds() && !self.runs_down() && !self.has_broken_part(id)
+        self.shown().balance.holds() && !self.runs_down() && !self.has_broken_part(id)
     }
 
     fn has_broken_part(&self, id: QuantityId) -> bool {
-        let broken = &self.shown.digital.broken;
+        let broken = &self.shown().digital.broken;
         broken.iter().any(|rating| *rating > 0) && self.neighbours(id).any(|part| broken[part] > 0)
     }
 
     /// All parts of the circuit to which this reading belongs.
     fn neighbours(&self, id: QuantityId) -> impl Iterator<Item = usize> {
         let circuits = self.simulation.net.circuits();
-        let part = self.firsts.partition_point(|first| *first <= id.0) - 1;
+        let part = self.owners[id.0];
         (0..circuits.len()).filter(move |other| circuits[*other] == circuits[part])
     }
 
@@ -262,12 +271,12 @@ impl CircuitEngine {
                     _ => item.unit() == unit,
                 })
             })
-            .fold(value, |most, at| most.max(self.shown.reached[at]));
+            .fold(value, |most, at| most.max(self.shown().reached[at]));
         let least = if unit == "A" { BALANCE } else { 0.0 };
         Some(if self.is_steady() {
             least + 1e-3 * (value + ROUNDING * largest)
         } else {
-            least + 5e-3 * (value.max(self.shown.reached[id.0]) + ROUNDING * largest)
+            least + 5e-3 * (value.max(self.shown().reached[id.0]) + ROUNDING * largest)
         })
     }
 }
@@ -287,8 +296,9 @@ impl Load for CircuitEngine {
         Ok(Self {
             scene: scene.clone(),
             firsts: load::first_readings(&simulation.net),
+            owners: load::owners(&simulation.net),
             simulation,
-            shown: state.clone(),
+            between: None,
             base: state,
             ahead: None,
             arrivals: [None, None],
@@ -318,7 +328,7 @@ impl Engine for CircuitEngine {
         let from = self.before.as_deref().unwrap_or(self);
         let added = load::carry_over(
             &from.simulation.net,
-            &from.shown,
+            from.shown(),
             &simulation.net,
             &mut state,
         );
@@ -328,8 +338,9 @@ impl Engine for CircuitEngine {
         let edited = Self {
             scene: scene.clone(),
             firsts: load::first_readings(&simulation.net),
+            owners: load::owners(&simulation.net),
             simulation,
-            shown: state.clone(),
+            between: None,
             base: state,
             ahead: None,
             arrivals: [None, None],
@@ -352,9 +363,9 @@ impl Engine for CircuitEngine {
         let result = self.catch_up(time, steps);
         if result.is_err() {
             // Shows the last moment that could be calculated.
-            self.shown = self.base.clone();
+            self.between = None;
         }
-        self.time = self.shown.time;
+        self.time = self.shown().time;
         result.map_err(|trouble| self.trouble(trouble))
     }
 
@@ -417,7 +428,7 @@ impl Engine for CircuitEngine {
     }
 
     fn read(&self, quantity: QuantityId) -> Result<f64, EngineError> {
-        self.read_in(&self.shown, quantity)
+        self.read_in(self.shown(), quantity)
     }
 
     fn snapshot(&self) -> Vec<u8> {
@@ -463,10 +474,8 @@ impl Engine for CircuitEngine {
         } else {
             None
         };
-        self.shown = match &ahead {
-            Some(ahead) => self.simulation.between(&base, ahead, time),
-            None => base.clone(),
-        };
+        let ends = ahead.as_ref();
+        self.between = ends.map(|ahead| self.simulation.between(&base, ahead, time));
         self.base = base;
         self.ahead = ahead;
         self.arrivals = [None, arrival];
@@ -506,7 +515,7 @@ impl Engine for CircuitEngine {
     }
 
     fn notices(&self) -> Vec<Notice> {
-        notices::all(&self.simulation.net, &self.shown.view())
+        notices::all(&self.simulation.net, &self.shown().view())
     }
 }
 
@@ -533,7 +542,7 @@ impl CircuitEngine {
         net.elements.iter().any(|element| {
             matches!(&element.kind, network::Kind::Source { charge: Some(charge), level: Level::Constant(_), .. }
                 if charge.limited
-                    && self.shown.z[charge.state] < equations::LOW_CHARGE * charge.capacity)
+                    && self.shown().z[charge.state] < equations::LOW_CHARGE * charge.capacity)
         })
     }
 }

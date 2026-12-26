@@ -61,6 +61,8 @@ export interface Selection {
    * further averages.
    */
   readonly combined?: readonly (readonly (readonly [index: number, factor: number])[])[];
+  /** Whether the means of the squares of all averages and sums follow. */
+  readonly squares?: boolean;
   /** What the averages and sums are called. Only the caller needs to know. */
   readonly names?: readonly string[];
   /** Values at the end of each step of the engine, for graphs. */
@@ -222,7 +224,10 @@ export class EngineSession {
     this.#module.request("apply", this.#number, scene);
   }
 
-  /** Chooses what `advance` and `restore` return: first the quantities, then the averages. */
+  /**
+   * Chooses what `advance` and `restore` return: first the quantities, then the
+   * averages, then the means of their squares.
+   */
   select({ names: _names, ...selection }: Selection): Float64Array<ArrayBuffer> {
     this.#module.request("select", this.#number, selection);
     return this.#module.values();

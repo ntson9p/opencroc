@@ -1,6 +1,6 @@
 //! Keeps the open sessions and turns requests into engine calls.
 
-use crate::meter::{Meter, Sums};
+use crate::meter::{Course, Meter, Moment, Sums};
 use lab_circuit::CircuitEngine;
 use lab_engine::{Engine, EngineError, ErrorCode, Load, Nanos, QuantityId, SceneInput};
 use lab_num::selftest;
@@ -10,8 +10,6 @@ use std::collections::BTreeMap;
 
 const MAX_NANOS: f64 = 9_007_199_254_740_991.0;
 
-/// Averages use the values at every second step, and at both sides of every jump.
-const STEPS: u32 = 2;
 /// Most jumps in a row that are recorded although they come faster than `interval`.
 const MOST_JUMPS: f64 = 16.0;
 /// A jump by this part of a value is only rounding.
@@ -28,6 +26,8 @@ struct Selection {
     /// Sums of some `averages`, each with a factor. They count as further averages.
     /// Such a sum is the current in a wire that joins several others.
     combined: Vec<Vec<(usize, f64)>>,
+    /// Whether the means of the squares of everything that is averaged follow.
+    squares: bool,
     /// Values at the end of the engine's steps, but not more often than every
     /// `interval` nanoseconds. A jump has two rows, unless jumps are too frequent.
     recorded: Vec<String>,
@@ -39,6 +39,7 @@ struct Session {
     quantities: Vec<QuantityId>,
     averages: Vec<QuantityId>,
     combined: Vec<Vec<(usize, f64)>>,
+    squares: bool,
     recorded: Vec<QuantityId>,
     /// Names of the recorded quantities.
     names: Vec<String>,
@@ -49,19 +50,14 @@ struct Session {
     /// Values just before the last edit.
     left: Option<Left>,
     meter: Option<Meter>,
+    /// What everything that is averaged was like until now.
+    course: Option<Course>,
 }
 
 struct Left {
     time: u64,
     names: Vec<String>,
     values: Vec<f64>,
-}
-
-/// The mean of quantities over one call.
-struct Mean {
-    time: u64,
-    values: Vec<f64>,
-    sums: Sums,
 }
 
 fn differ(one: &[f64], other: &[f64]) -> bool {
@@ -163,42 +159,32 @@ impl Session {
         true
     }
 
-    fn mean(&self) -> Result<Mean, EngineError> {
-        let values = self.read_averaged()?;
-        Ok(Mean {
-            time: self.engine.time().0,
-            sums: Sums::new(values.len()),
-            values,
-        })
-    }
-
-    /// Counts the time since the last look.
-    fn add_to(&mut self, mean: &mut Mean) -> Result<(), EngineError> {
+    /// Everything that is averaged, with the values before and after a sudden change.
+    fn arrive(&self) -> Result<(Moment, Option<Moment>), EngineError> {
         let time = self.engine.time().0;
-        let passed = time - mean.time;
-        let now = self.read_averaged()?;
-        let before = if self.engine.has_jumped() {
-            Some(self.combine(self.read_before(&self.averages)?))
-        } else {
-            None
-        };
-        let until = before.as_ref().unwrap_or(&now);
-        if passed > 0 {
-            mean.sums.add(passed, &mean.values, until);
-            if let Some(meter) = &mut self.meter {
-                meter.add(time, passed, &mean.values, until);
-            }
+        let moment = |values| Moment { time, values };
+        let now = moment(self.read_averaged()?);
+        if !self.engine.has_jumped() {
+            return Ok((now, None));
         }
-        mean.values = now;
-        mean.time = time;
-        Ok(())
+        let before = self.combine(self.read_before(&self.averages)?);
+        Ok((moment(before), Some(now)))
     }
 
     /// Step by step, so that nothing between the ends of the call is missed.
-    fn advance(&mut self, by: u64, steps: u32, rows: &mut Vec<f64>) -> Result<Mean, EngineError> {
+    fn advance(&mut self, by: u64, steps: u32, rows: &mut Vec<f64>) -> Result<Sums, EngineError> {
         let start = self.engine.time().0;
-        let mut mean = self.mean()?;
-        let mut unseen = 0;
+        let count = self.averages.len() + self.combined.len();
+        // The call and the meter want the same, but not for the same time.
+        let (mut sums, mut latest) = (Sums::new(count), Sums::new(count));
+        let known = self.course.take();
+        let mut course = match known.filter(|course| course.time() == Some(start)) {
+            Some(course) => course,
+            None => Course::new(Moment {
+                time: start,
+                values: self.read_averaged()?,
+            }),
+        };
         for step in 1.. {
             let now = self.engine.time().0;
             let mut rest = by - (now - start);
@@ -208,25 +194,31 @@ impl Session {
             // The first call also refuses times that are too long.
             self.engine.advance_within(Nanos(rest), 0)?;
             self.record(rows)?;
-            unseen += 1;
             let time = self.engine.time().0;
             let done = time - start >= by || step >= steps;
             let is_full = self
                 .meter
                 .as_ref()
                 .is_some_and(|meter| time >= meter.ends());
-            if done || is_full || unseen >= STEPS || self.engine.has_jumped() {
-                self.add_to(&mut mean)?;
-                unseen = 0;
+            let (until, after) = self.arrive()?;
+            let ends = done || is_full || after.is_some();
+            course.go_on(until, ends, |piece| latest.add(piece));
+            if done || is_full {
+                sums.join(&latest);
+                if let Some(meter) = &mut self.meter {
+                    meter.add(time, &latest);
+                }
+                latest = Sums::new(count);
+            }
+            if let Some(after) = after {
+                course = Course::new(after);
             }
             if done {
                 break;
             }
         }
-        if mean.sums.nanos > 0 {
-            mean.values = mean.sums.means().collect();
-        }
-        Ok(mean)
+        self.course = Some(course);
+        Ok(sums)
     }
 
     /// Meters begin again if they shall look at another length of time.
@@ -242,7 +234,8 @@ impl Session {
 #[derive(Default)]
 pub struct Host {
     pub reply: Vec<u8>,
-    /// First the quantities, then the averages. For meters, there follow:
+    /// First the quantities, then the averages and, if somebody wants to know them,
+    /// the means of their squares. For meters, there follow:
     /// 1. everything that is averaged, at this moment;
     /// 2. 1 if they cover whole periods, otherwise 0;
     /// 3. as soon as they are known, mean values and then effective values.
@@ -303,6 +296,7 @@ impl Host {
                 quantities: Vec::new(),
                 averages: Vec::new(),
                 combined: Vec::new(),
+                squares: false,
                 recorded: Vec::new(),
                 names: Vec::new(),
                 interval: 0,
@@ -310,6 +304,7 @@ impl Host {
                 jumps: (MOST_JUMPS, 0),
                 left: None,
                 meter: None,
+                course: None,
             },
         );
         self.answer(&BTreeMap::from([("session", self.last)]));
@@ -342,9 +337,11 @@ impl Host {
             });
         }
         session.meter = None;
+        session.course = None;
         session.quantities.clear();
         session.averages.clear();
         session.combined.clear();
+        session.squares = false;
         session.recorded.clear();
         self.values.clear();
         self.rows.clear();
@@ -376,27 +373,37 @@ impl Host {
         }
         session.averages = averages;
         session.combined = wanted.combined;
+        session.squares = wanted.squares;
         session.recorded = recorded;
         session.interval = wanted.interval;
         session.names = wanted.recorded;
         session.meter = None;
+        session.course = None;
         self.rows.clear();
         session.record(&mut self.rows)?;
         session.show_edit(&mut self.rows);
         Self::measure(session, None, &mut self.values)
     }
 
-    /// Without a mean, the present values stand for it.
+    /// Without sums over some time, the present values stand for the means.
     fn measure(
         session: &Session,
-        mean: Option<Mean>,
+        sums: Option<Sums>,
         values: &mut Vec<f64>,
     ) -> Result<(), EngineError> {
         values.clear();
         session.read(&session.quantities, values)?;
-        match mean {
-            Some(mean) => values.extend(mean.values),
-            None => values.extend(session.read_averaged()?),
+        if let Some(sums) = sums.filter(|sums| sums.nanos > 0) {
+            values.extend(sums.means());
+            if session.squares {
+                values.extend(sums.squares());
+            }
+        } else {
+            let now = session.read_averaged()?;
+            values.extend(&now);
+            if session.squares {
+                values.extend(now.iter().map(|value| value * value));
+            }
         }
         if let Some(meter) = &session.meter {
             values.extend(session.read_averaged()?);
@@ -425,13 +432,13 @@ impl Host {
         }
         self.rows.clear();
         session.look_over(window as u64);
-        let mean = if session.averages.is_empty() && session.recorded.is_empty() {
+        let sums = if session.averages.is_empty() && session.recorded.is_empty() {
             session.engine.advance_within(Nanos(nanos as u64), steps)?;
             None
         } else {
             Some(session.advance(nanos as u64, steps, &mut self.rows)?)
         };
-        Self::measure(session, mean, &mut self.values)
+        Self::measure(session, sums, &mut self.values)
     }
 
     /// Nanoseconds since the start, or -1 if there is no such session.
@@ -450,6 +457,7 @@ impl Host {
         session.engine.restore(request)?;
         session.last_recorded = None;
         session.meter = None;
+        session.course = None;
         self.rows.clear();
         session.record(&mut self.rows)?;
         Self::measure(session, None, &mut self.values)
@@ -659,6 +667,115 @@ mod tests {
         // At other speeds, the tenth of a second is longer or shorter.
         let (_, _, shown) = pulses(r#""frequency":50,"offset":7"#);
         assert!(shown[2].is_nan() && (shown[0] - 7.0).abs() < 2e-3);
+    }
+
+    /// A generator of 5 V, with a coil of 20 mH and 10 Ω. Returns the recording and what
+    /// meters show after half a second.
+    fn with_coil(signal: &str) -> (Vec<f64>, Vec<f64>) {
+        let scene = format!(
+            r#"{{"subject":"circuit","parts":[
+            {{"id":"g","type":"circuit.signalGenerator","props":{{"waveform":"square",
+                "amplitude":5,"offset":0,"phase":0,"duty":0.5,"internalResistance":0,{signal}}}}},
+            {{"id":"l","type":"circuit.inductor","props":{{"inductance":0.02,"resistance":0,
+                "initialCurrent":0,"maxCurrent":100}}}},
+            {{"id":"r","type":"circuit.resistor","props":{{"resistance":10,"maxPower":100}}}}],
+            "connections":[["g.plus","l.a"],["l.b","r.a"],["r.b","g.minus"]]}}"#
+        );
+        let mut host = Host::default();
+        host.open(scene.as_bytes())
+            .unwrap_or_else(|e| panic!("{e:?}"));
+        let wanted = br#"{"averages":["r.current","r.power"],"recorded":["r.power"]}"#;
+        host.select(1, wanted).unwrap();
+        host.advance(1, 4.9e8, 1_000_000, 1e8).unwrap();
+        host.advance(1, 1e7, 1_000_000, 1e8).unwrap();
+        (host.rows.clone(), host.values[5..].to_vec())
+    }
+
+    /// Meters show the right values however few steps the engine needs.
+    #[test]
+    fn every_wave_has_its_own_effective_value() {
+        let close = |shown: f64, expected: f64, what: &str| {
+            assert!((shown / expected - 1.0).abs() < 1e-4, "{what}: {shown}");
+        };
+        // A triangle: the amplitude by the root of three.
+        for (frequency, offset) in [(50.0, 0.0), (47.0, 0.0), (3000.0, 0.0), (50.0, 2.0)] {
+            let signal =
+                format!(r#""waveform":"triangle","frequency":{frequency},"offset":{offset}"#);
+            let (rows, _, shown) = pulses(&signal);
+            let square: f64 = 25.0 / 3.0 + offset * offset;
+            close(shown[2], square.sqrt(), &signal);
+            close(shown[1], square / 100.0, &signal);
+            assert!((shown[0] - offset).abs() < 1e-3, "{signal}: {shown:?}");
+            assert!(rows
+                .iter()
+                .skip(1)
+                .step_by(2)
+                .all(|volts| *volts <= 7.0 + 1e-9));
+        }
+        // A coil makes something like a triangle from a square wave, bent a little.
+        for frequency in [200.0, 1000.0, 5000.0] {
+            let signal = format!(r#""frequency":{frequency}"#);
+            let (_, shown) = with_coil(&signal);
+            // In half a period, the current goes from -a to a: i = 0.5 (1 - k exp(-x)).
+            let half = 10.0 / 0.02 / (2.0 * frequency);
+            let k = 2.0 / (1.0 + lab_num::exp(-half));
+            let once = (1.0 - lab_num::exp(-half)) / half;
+            let twice = (1.0 - lab_num::exp(-2.0 * half)) / (2.0 * half);
+            let square = 0.25 * (1.0 - 2.0 * k * once + k * k * twice);
+            close(shown[2], square.sqrt(), &signal);
+            close(shown[1], 10.0 * square, &signal);
+        }
+        // Very short pulses: a triangle on top of something nearly constant.
+        let (_, shown) = with_coil(r#""waveform":"pulse","frequency":1000,"duty":0.01"#);
+        assert!((shown[0] / 0.005 - 1.0).abs() < 1e-4, "{shown:?}");
+    }
+
+    /// A graph joins the recorded moments with straight lines.
+    #[test]
+    fn a_recording_shows_bent_curves() {
+        let area = |rows: &[f64]| {
+            let rows: Vec<&[f64]> = rows.chunks(2).collect();
+            let length = rows[rows.len() - 1][0] - rows[0][0];
+            let pairs = rows.windows(2);
+            let sum: f64 = pairs
+                .map(|two| (two[1][0] - two[0][0]) * (two[0][1] + two[1][1]) / 2.0)
+                .sum();
+            sum / length
+        };
+        for frequency in [100.0, 1000.0] {
+            let (rows, shown) = with_coil(&format!(r#""frequency":{frequency}"#));
+            let mean = area(&rows);
+            assert!((mean / shown[1] - 1.0).abs() < 0.01, "{mean} {shown:?}");
+        }
+    }
+
+    #[test]
+    fn mean_squares_follow_the_averages() {
+        let scene = br#"{"subject":"circuit","parts":[
+            {"id":"g","type":"circuit.signalGenerator","props":{"waveform":"triangle",
+                "frequency":50,"amplitude":5,"offset":0,"phase":0,"duty":0.5,
+                "internalResistance":0}},
+            {"id":"r","type":"circuit.resistor","props":{"resistance":100,"maxPower":100}}],
+            "connections":[["g.plus","r.a"],["r.b","g.minus"]]}"#;
+        let mut host = Host::default();
+        host.open(scene).unwrap();
+        let wanted = br#"{"quantities":["r.current"],"averages":["r.voltage","r.power"],
+            "squares":true}"#;
+        host.select(1, wanted).unwrap();
+        assert_eq!(host.values.len(), 5);
+        // However the caller divides one period.
+        for piece in [2e7f64, 1.3e6, 7e6] {
+            let (mut volts, mut squares, mut passed) = (0.0f64, 0.0f64, 0.0);
+            while passed < 2e7 {
+                let next = piece.min(2e7 - passed);
+                host.advance(1, next, 1000, 0.0).unwrap();
+                volts += next * host.values[1];
+                squares += next * host.values[3];
+                passed += next;
+            }
+            assert!((volts / 2e7).abs() < 1e-6, "{volts}");
+            assert!((squares / 2e7 * 3.0 / 25.0 - 1.0).abs() < 1e-6, "{squares}");
+        }
     }
 
     #[test]

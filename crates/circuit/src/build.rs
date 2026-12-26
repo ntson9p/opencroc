@@ -668,7 +668,7 @@ impl Builder<'_> {
             move |v| f64::from(v.digital.broken[part] > 0),
         );
         self.detect(Action::Break { part }, move |v| {
-            if v.digital.broken[part] > 0 {
+            if protected || v.digital.broken[part] > 0 {
                 -1.0
             } else {
                 v.z[state] - BREAKS
@@ -741,4 +741,4 @@ pub const KIRCHHOFF: &str = "Kirchhoff's laws with the equations of each part";
 /// Current of a battery that counts as none.
 const NO_CURRENT: f64 = 1e-9;
 /// Slightly above 1, so that a part exactly at its limit lasts for ever.
-const BREAKS: f64 = 1.0 + 1e-6;
+pub const BREAKS: f64 = 1.0 + 1e-6;

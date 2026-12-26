@@ -5,6 +5,7 @@
 //! in `settle`: capacitors keep their voltage and coils their current, and the
 //! rest of the circuit is solved again.
 
+use crate::build::BREAKS;
 use crate::equations::{rates, temperatures, Stage};
 use crate::method::{CORRECTION, ERROR, GAMMA, GUESSES, STAGES, TIMES, TREND, WEIGHTS};
 use crate::network::{
@@ -20,12 +21,18 @@ use std::rc::Rc;
 
 /// Steps per period of the fastest sine.
 const STEPS_PER_PERIOD: f64 = 60.0;
+/// Steps between two corners or jumps of any other wave. The method itself would
+/// often need a single one, but the power is a curve, and graphs have to show it.
+const STEPS_PER_SIDE: f64 = 12.0;
 /// Longest step in nanoseconds, if no supply asks for shorter ones.
 const LONGEST_STEP: f64 = 1e7;
 /// Allowed error of one step, as a part of the largest recent value.
 const TOLERANCE: f64 = 2e-6;
 /// A part whose load and heating stay below this does not break soon.
 const WARM: f64 = 0.9;
+/// The heat of a protected part does not rise further, where 1 is enough to break.
+/// So it cools down soon, but not between two peaks of an alternating current.
+const HOTTEST: f64 = 1.1;
 /// Error in volts that a solution between the ends of a step may have.
 const ROUGH: f64 = 1e-6;
 /// The same for a solution whose currents did not balance.
@@ -88,6 +95,8 @@ pub struct Simulation {
     pub tolerance: f64,
     /// Longest step in nanoseconds.
     longest: u64,
+    /// The same for each wave with corners or jumps, see `Network::sides`.
+    sides: Vec<[u64; 2]>,
     /// Working memory for one step.
     slopes: [Vec<f64>; STAGES],
     base: Vec<f64>,
@@ -129,6 +138,12 @@ pub struct Simulation {
     found: Vec<f64>,
 }
 
+/// Longest step between two corners that are so many nanoseconds apart. A little more,
+/// so that nothing is left over because of rounding.
+fn side_step(nanos: f64) -> u64 {
+    (nanos / STEPS_PER_SIDE).min(LONGEST_STEP) as u64 + 2
+}
+
 impl Simulation {
     pub fn new(net: Network) -> Self {
         let digital = net.start();
@@ -165,6 +180,7 @@ impl Simulation {
             } else {
                 LONGEST_STEP as u64
             },
+            sides: net.sides().map(|two| two.map(side_step)).collect(),
             slopes: std::array::from_fn(|_| vec![0.0; states]),
             base: vec![0.0; states],
             points: std::array::from_fn(|_| (vec![0.0; net.is_node.len()], vec![0.0; states])),
@@ -586,7 +602,26 @@ impl Simulation {
                 next.z[k] = z;
             }
             next.rates[k] = self.slopes[STAGES - 1][k];
-            self.seen.push(k);
+            // A notice does not need shorter steps.
+            if !heating.protected {
+                self.seen.push(k);
+                continue;
+            }
+            next.z[k] = next.z[k].min(HOTTEST);
+            next.rates[k] = decay * (end - next.z[k]);
+            let part = heating.part;
+            let is_hot = next.z[k] > BREAKS;
+            if is_hot != (next.digital.overloaded[part] > 0) {
+                let last = View {
+                    x: &self.points[STAGES - 2].0,
+                    z: &self.points[STAGES - 2].1,
+                    flows: &self.flows[STAGES - 2],
+                    ..from.view()
+                };
+                let worst = 1 + net.parts[part].worst(&last) as u32;
+                let digital = Rc::make_mut(&mut next.digital);
+                digital.overloaded[part] = if is_hot { worst } else { 0 };
+            }
         }
     }
 
@@ -643,7 +678,10 @@ impl Simulation {
     pub fn next(&mut self, from: &State) -> Result<State, Trouble> {
         self.arrival = None;
         let until = self.next_change(from);
-        let wish = from.next_step.min(self.longest);
+        let sides = self.sides.iter().zip(&from.digital.breaks);
+        let side = sides.map(|(sides, next)| sides[(next % 2) as usize]);
+        let longest = side.fold(self.longest, u64::min);
+        let wish = from.next_step.min(longest);
         let mut nanos = wish.min(until - from.time).max(1);
         // A step that ends early at a planned moment says nothing against the
         // length that was wished for.
@@ -951,15 +989,9 @@ impl Simulation {
                     }
                 }
                 Action::Break { part } => {
-                    let mut worst = (0.0, 0);
-                    for (number, rating) in self.net.parts[part].ratings.iter().enumerate() {
-                        let load = (rating.load)(&view);
-                        if load > worst.0 {
-                            worst = (load, number);
-                        }
-                    }
+                    let worst = self.net.parts[part].worst(&view);
                     let digital = Rc::make_mut(&mut state.digital);
-                    digital.broken[part] = 1 + worst.1 as u32;
+                    digital.broken[part] = 1 + worst as u32;
                     effect = Effect::Contacts;
                 }
                 Action::Trip { contact, flag } => {

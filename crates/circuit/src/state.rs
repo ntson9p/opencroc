@@ -155,6 +155,7 @@ impl State {
             &mut digital.sense,
             &mut digital.memory,
             &mut digital.broken,
+            &mut digital.overloaded,
         ] {
             for item in list {
                 words.small(item)?;
@@ -224,7 +225,8 @@ impl State {
             && binary(&digital.sense)
             && digital.modes.first() == Some(&1)
             && digital.sense.first() == Some(&1)
-            && (0..net.parts.len()).all(|part| digital.broken[part] <= ratings(part))
+            && (0..net.parts.len())
+                .all(|part| digital.broken[part].max(digital.overloaded[part]) <= ratings(part))
             && self.averaging.period.to_bits() == net.period().to_bits()
             && self.averaging.origin <= self.time
             && self.averaging.finished <= self.time
