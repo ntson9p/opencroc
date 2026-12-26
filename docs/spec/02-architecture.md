@@ -148,6 +148,10 @@ Calculation is compared with a [yardstick](../../tests/speed/yardstick/README.md
 - A service worker keeps the app and every opened lab available offline. Updates install on the next start, never during use.
 - The app warns that clearing browser data deletes saved labs, and offers a "download all" button.
 
+## Where the site lives
+
+GitHub Pages (D17). The app only uses relative addresses, so it works in any folder. Other sites of the same account share the browser's storage with it. Therefore all names there begin with `virtual-lab`. They never change, not even with the name of the product, because people would lose their labs.
+
 ## Security and privacy
 
 - No accounts, cookies, analytics, ads or third-party requests.

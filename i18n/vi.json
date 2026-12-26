@@ -1,6 +1,6 @@
 {
   "about.free": "Phần mềm tự do theo giấy phép AGPL-3.0.",
-  "about.privacy": "Không cần tài khoản, không cookie, không theo dõi. Các bài thí nghiệm của bạn chỉ lưu trong trình duyệt này.",
+  "about.privacy": "Không cần tài khoản, không cookie, không theo dõi. Các bài thí nghiệm của bạn chỉ lưu trong trình duyệt này. Như với mọi trang web, nơi lưu trữ trang thấy được địa chỉ mạng của thiết bị.",
   "about.source": "Mã nguồn",
   "about.title": "Giới thiệu {name}",
   "accuracy.checked": "Đã kiểm tra: các phép thử tự động so sánh những giá trị như thế này với giá trị tham chiếu được tính mà không dùng ứng dụng. Sai số lớn nhất dự kiến: {tolerance}",

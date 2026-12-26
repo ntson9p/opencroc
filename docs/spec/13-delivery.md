@@ -41,6 +41,7 @@ Chemistry data collection starts right after M1 (D13), because it is slow and in
 - [ ] AI agents manage with the tools ([test](../../tests/agents/README.md))
 - [ ] No copied artwork or text ([01](01-product.md#originality-rules))
 - [ ] Public launch only: codename replaced, and the new name checked for trademark conflicts
+- [ ] Public launch only: final address chosen ([how](../publishing.md#before-the-first-time))
 
 ## Risks
 
@@ -61,8 +62,8 @@ These do not block M0. The default applies unless the owner decides otherwise.
 
 | Question | Default |
 |---|---|
-| Public product name | Decide before R1 launch |
+| Public product name | Decide before R1 launch. "OpenLab" is taken in our field: laboratory software of Agilent, a virtual science lab for schools on Meta Quest, and a teaching platform of a college in New York (searched on 26 December 2026) |
 | May the app also be used under later versions of the AGPL? | No ("AGPL-3.0-only"). Easy to widen now; hard once others have contributed |
-| Where the site is hosted | Decide before the R1 launch. Nothing is hosted until then (D14) |
+| Address of the site on GitHub Pages (D17) | Decide together with the name. It must not change afterwards ([why](../publishing.md#before-the-first-time)) |
 | Must contributors sign an agreement allowing later relicensing? | No; contributors certify that the work is theirs |
 | Who confirms the Vietnamese translation? | Marked as machine-translated until a native speaker confirms it |

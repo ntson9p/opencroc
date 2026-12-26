@@ -1,6 +1,6 @@
 {
   "about.free": "Free software under the AGPL-3.0 licence.",
-  "about.privacy": "No account, no cookies, no tracking. Your labs stay in this browser.",
+  "about.privacy": "No account, no cookies, no tracking. Your labs stay in this browser. As with every website, its host sees the network address of your device.",
   "about.source": "Source code",
   "about.title": "About {name}",
   "accuracy.checked": "Checked: automatic tests compare such values with references that were worked out without the app. Largest expected error: {tolerance}",

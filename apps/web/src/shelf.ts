@@ -2,7 +2,7 @@ import type { Translator } from "@lab/bench";
 import { checkLab, type LabFile, type LocalText, packLab, withUsedImages, zip } from "@lab/model";
 import { forgetLink } from "./address.ts";
 import { download, fileNameFor } from "./files.ts";
-
+import { ours } from "./names.ts";
 import { Listeners, type Workbench } from "./workbench.ts";
 
 /** One line in the list "My labs". */
@@ -26,7 +26,7 @@ export interface ShelfState {
 const PAUSE = 500;
 /** After a reload, the old page may need a moment to let go of its lab. */
 const PATIENCE = 1000;
-const TAB_KEY = "lab";
+const TAB_KEY = ours("lab");
 const STORES = ["entries", "labs", "images"] as const;
 
 /** Turns the events of a database request into a promise. */
@@ -44,7 +44,7 @@ const finished = (transaction: IDBTransaction): Promise<void> =>
   });
 
 function openDatabase(): Promise<IDBDatabase> {
-  const request = indexedDB.open("labs", 1);
+  const request = indexedDB.open(ours("labs"), 1);
   request.onupgradeneeded = () => {
     for (const store of STORES) request.result.createObjectStore(store);
   };
@@ -79,7 +79,7 @@ function hold(id: string, patience: number): Hold {
   const options = patience > 0 ? { signal: AbortSignal.timeout(patience) } : { ifAvailable: true };
   const granted = new Promise<boolean>((resolve) => {
     navigator.locks
-      .request(`lab ${id}`, options, (lock) => {
+      .request(ours(id), options, (lock) => {
         resolve(lock !== null);
         return lock ? released : undefined;
       })
@@ -140,7 +140,7 @@ export class Shelf {
     else storeTab(undefined);
     this.#workbench.changes.subscribe(() => this.#changed());
     this.#changed();
-    this.#news = new BroadcastChannel("labs");
+    this.#news = new BroadcastChannel(ours("labs"));
     this.#news.onmessage = ({ data }) => {
       if (data === this.#state.id) this.#forget();
     };

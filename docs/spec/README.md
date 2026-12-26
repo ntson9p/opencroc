@@ -43,9 +43,11 @@ This is the source of truth for what we build and how we know it is correct. If 
 | D11 | Supplies are almost ideal by default: 0.01 Ω inside | Results match textbooks within 0.1%, and a short circuit still has an answer. Lessons on internal resistance set a higher value |
 | D12 | Overloaded parts break after overheating briefly, and then stop conducting | Lamps survive their switch-on surge. The time until breaking is graded "trend only" |
 | D13 | Chemistry data collection starts right after M1 | M1 concentrates on circuits |
-| D14 | Nothing unfinished is published. There is no public test version before R1 | The app and the MCP server are built and tested, but neither hosted nor uploaded to a package registry. Where the site lives is decided before the R1 launch |
+| D14 | Nothing unfinished is published. There is no public test version before R1 | The app and the MCP server are built and tested, but neither hosted nor uploaded to a package registry. Where the site lives: D17 |
 | D15 | Reactions that no target syllabus names stay, and are marked "beyond the syllabus" | The syllabus sections of every reaction must be complete before R4, or the marks would be wrong ([08](08-chemistry.md#beyond-the-syllabus)) |
 | D16 | Vietnamese chemical names: those of the 2018 curriculum come first, such as "sulfuric acid". The older ones, such as "axit sunfuric", can still be searched | All Vietnamese names are checked once more before R4 ([08](08-chemistry.md#names-of-substances)) |
+| D17 | The web app is hosted on GitHub Pages | Static files in a folder that may lie beside other sites. How it is done: [publishing](../publishing.md) |
+| D18 | After R1 is built, its launch comes first. R2 (optics and mechanics) and R1.x (more circuit parts) are both wanted, but later | Every report to the owner names both as open, until they have begun |
 
 ## Decisions made while writing (owner may change them)
 

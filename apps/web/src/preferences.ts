@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react";
+import { ours } from "./names.ts";
 
 /** How circuit symbols look. School books combine rectangular resistors with shaped gates. */
 export const SYMBOLS = ["school", "iec", "ansi"] as const;
@@ -21,7 +22,7 @@ const isAmerican = () =>
 /** Storage can be blocked. Choices then last until the page closes. */
 export function readStored(key: string): string | undefined {
   try {
-    return localStorage.getItem(key) ?? undefined;
+    return localStorage.getItem(ours(key)) ?? undefined;
   } catch {
     return undefined;
   }
@@ -29,7 +30,7 @@ export function readStored(key: string): string | undefined {
 
 export function store(key: string, value: string): void {
   try {
-    localStorage.setItem(key, value);
+    localStorage.setItem(ours(key), value);
   } catch {
     // See above.
   }

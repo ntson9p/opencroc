@@ -189,7 +189,7 @@ test("a closed database is opened again, and nothing is missing in it", async ({
   await page.evaluate(
     () =>
       new Promise((resolve) => {
-        indexedDB.deleteDatabase("labs").onsuccess = resolve;
+        indexedDB.deleteDatabase("virtual-lab labs").onsuccess = resolve;
       }),
   );
   await addPart(page);
@@ -308,7 +308,7 @@ test("one lab that is too large does not keep the others from being downloaded",
   await twoLabs(page);
   // Such a lab can only come from an earlier version of the app.
   await page.evaluate(async () => {
-    const open = indexedDB.open("labs");
+    const open = indexedDB.open("virtual-lab labs");
     await new Promise((resolve) => {
       open.onsuccess = resolve;
     });
