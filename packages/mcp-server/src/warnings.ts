@@ -192,7 +192,7 @@ function limitOf(part: Part | undefined, limit: string | undefined, parts: Regis
   return `${limit} (${shown(typeof value === "number" ? value : prop.default, prop.unit)})`;
 }
 
-/** Why a part has broken, or will break or trip, without the full stop. */
+/** Why a part has broken, tripped or is overloaded, or will be so, without the full stop. */
 export function brokenBecause(
   { code, part: id, limit }: EngineNotice,
   scene: Scene,
@@ -200,7 +200,8 @@ export function brokenBecause(
   soon = false,
 ): string {
   const part = scene.parts.find((one) => one.id === id);
-  const [is, long] = soon ? ["is", ""] : ["was", " for too long"];
+  const isNow = soon || code === "circuit.overloaded";
+  const [is, long] = isNow ? ["is", ""] : ["was", " for too long"];
   if (part?.type === "circuit.fuse" || code === "circuit.tripped") {
     const [will, has] = code === "circuit.tripped" ? ["trip", "has tripped"] : ["blow", "blew"];
     const verb = soon ? `will ${will}` : has;
@@ -223,13 +224,12 @@ export function noticeText(
   parts: Registry,
   others: readonly EngineNotice[] = [],
 ): string {
-  const { code, part: id, limit } = notice;
-  const part = scene.parts.find((one) => one.id === id);
+  const { code, part: id } = notice;
   switch (code) {
     case "circuit.broken":
       return `${brokenBecause(notice, scene, parts)}. No current flows through it now. Change the cause first. Then replace it (replacePart), or begin again (run_lab with "restart": true).`;
     case "circuit.overloaded":
-      return `${id} is overloaded: ${limitOf(part, limit, parts)} is exceeded. ${NOT_BROKEN} Change the circuit so that it stays within the limit.`;
+      return `${brokenBecause(notice, scene, parts)}. ${NOT_BROKEN} Change the circuit so that it stays within the limit.`;
     case "circuit.shortCircuit":
       return `${id} is short-circuited: almost nothing limits its current. Put something that uses energy between its points, such as a resistor or a lamp.`;
     case "circuit.noGround":

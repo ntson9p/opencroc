@@ -65,12 +65,14 @@ export interface Looking {
 const isBroken = ({ code }: EngineNotice) => code === "circuit.broken" || code === TRIPPED;
 const isOverloaded = ({ code }: EngineNotice) => code === "circuit.overloaded";
 
-/** Moments at which to look whether something has happened: ten in the first second. */
-const between = (after: number) => (after < SECOND * (1 - 1e-9) ? SECOND / 10 : SECOND);
-const nextLook = (after: number) =>
-  (Math.floor(after / between(after) + 1e-6) + 1) * between(after);
+/**
+ * Time between two looks whether something has happened. With slow alternating current,
+ * a protected part may only be overloaded for a part of each period.
+ */
+const EACH = SECOND / 10;
+const nextLook = (after: number) => (Math.floor(after / EACH + 1e-6) + 1) * EACH;
 const roundedUp = (after: number) => {
-  const step = after <= SECOND ? SECOND / 10 : SECOND;
+  const step = after <= SECOND ? EACH : SECOND;
   return Math.ceil(after / step - 1e-6) * step;
 };
 

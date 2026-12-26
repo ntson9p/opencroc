@@ -261,6 +261,37 @@ describe("notices", () => {
     expect(notices[0].notices).toMatchObject([{ code: "circuit.overloaded", part: "r1" }]);
   });
 
+  test.each([
+    [0.5, 11],
+    [1, 12.5],
+    [3, 11.5],
+  ])("a part that is only overloaded at the peaks of %s Hz", async (frequency, maxPower) => {
+    const { lab, warnings } = await build([
+      ...mains({ frequency }, { resistance: 12, maxPower }),
+      { command: "setScene", settings: { protectParts: true } },
+    ]);
+    const quantities = ["r1.power"];
+    const { events } = await ask("run_lab", { lab, seconds: 9, samples: 181, quantities });
+    expect(events).toHaveLength(1);
+    const [, within] =
+      /^Within the next (\d) s, r1 will be overloaded/.exec(about(warnings)[0] ?? "") ?? [];
+    expect(Number(within)).toBeGreaterThanOrEqual(events[0].time - 0.1);
+    expect(Number(within)).toBeLessThan(events[0].time + 1.1);
+  });
+
+  test("an overloaded lamp says how much would be right", async () => {
+    const { lab, warnings } = await build([
+      add("b1", "battery", { voltage: 12 }),
+      add("l1", "lamp", { ratedVoltage: 6, ratedPower: 3 }),
+      ...wires("b1.plus - l1.a", "l1.b - b1.minus"),
+      { command: "setScene", settings: { protectParts: true } },
+    ]);
+    const why = "because its power is more than maxOverload (2) times its ratedPower (3 W).";
+    expect(warnings.join()).toContain(`l1 will be overloaded, ${why}`);
+    const measured = await ask("measure", { lab, wait: 3, quantities: ["l1.power"] });
+    expect(measured.events[0].message).toContain(`l1 is overloaded, ${why}`);
+  });
+
   test("a circuit breaker that will trip", async () => {
     const { lab, warnings } = await build([
       ...mains({}, { resistance: 5 }).slice(0, 2),
