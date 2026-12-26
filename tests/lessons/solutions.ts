@@ -266,12 +266,39 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
           await me.wire("lamp1.b switch3.a", "lamp2.b switch3.a", "switch3.b battery1.minus");
           await me.run(1);
         },
+        // First at a wrong place, and closed again
+        async (me) => {
+          await me.click("switch1");
+          await me.insert("switch3", "switch", "battery1.plus switch1.a");
+          await me.run(1);
+          await me.click("switch3");
+          await me.unwire("battery1.plus switch3.a", "battery1.plus switch2.a");
+          await me.add("switch4", "switch");
+          await me.wire("battery1.plus switch4.a", "switch4.b switch3.a", "switch4.b switch2.a");
+          await me.run(1);
+        },
+        // One lies beside the circuit, and another one is used.
+        async (me) => {
+          await me.click("switch1");
+          await me.add("switch3", "switch");
+          await me.unwire("battery1.plus switch1.a", "battery1.plus switch2.a");
+          await me.add("switch4", "switch");
+          await me.wire("battery1.plus switch4.a", "switch4.b switch1.a", "switch4.b switch2.a");
+          await me.run(1);
+        },
       ],
       wrong: [
         // Only in the loop of lamp 1
         async (me) => {
           await me.click("switch1");
           await me.insert("switch3", "switch", "battery1.plus switch1.a");
+          await me.run(1);
+        },
+        // One switch more for each lamp
+        async (me) => {
+          await me.click("switch1");
+          await me.insert("switch3", "switch", "battery1.plus switch1.a");
+          await me.insert("switch4", "switch", "battery1.plus switch2.a");
           await me.run(1);
         },
         // The switch lies there, and nothing leads to it yet.
@@ -1076,8 +1103,11 @@ export const SOLUTIONS: Readonly<Record<string, readonly Solution[]>> = {
         await me.click("belt");
         await me.run(0.3);
         if (me.read("warning.lit") > 0) throw new Error("It warns although the belt is fastened.");
-        await me.click("belt", "seated");
-        await me.run(0.3);
+        for (const input of ["seated", "belt"]) {
+          await me.click(input);
+          await me.run(0.3);
+          if (me.read("warning.lit") > 0) throw new Error("It warns although nobody sits there.");
+        }
       },
       wrong: [
         // Whoever looks only at the engine was right in both cases before.

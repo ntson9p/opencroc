@@ -189,8 +189,8 @@
       },
       {
         "text": {
-          "en": "Let the engine run, and fasten the belt. The lamp must go out.\n\nThen open the belt and leave the seat empty. The lamp must stay dark then too.",
-          "vi": "Để động cơ chạy và thắt dây an toàn. Đèn phải tắt.\n\nSau đó tháo dây an toàn và để ghế trống. Khi đó đèn cũng không được sáng."
+          "en": "Let the engine run, and fasten the belt. The lamp must go out.\n\nThen empty the seat, and open the belt after that. The lamp must stay dark then too.",
+          "vi": "Hãy để động cơ chạy và thắt dây an toàn. Đèn phải tắt.\n\nSau đó để ghế trống rồi mới tháo dây an toàn. Khi đó đèn cũng không được sáng."
         },
         "scene": "scene3",
         "checks": [

@@ -55,8 +55,8 @@
       },
       {
         "text": {
-          "en": "12 V is the effective value, also called root-mean-square (r.m.s.): this direct voltage gives the same power. Scene 2 shows why it is not the average, which would be zero.\n\nPress “Run”, again with “Speed” 0.01×. How does the power of the resistor change? Compare its peak with its mean.",
-          "vi": "12 V là giá trị hiệu dụng: hiệu điện thế một chiều này cho cùng công suất. Cảnh 2 cho thấy vì sao đó không phải là giá trị trung bình, vốn bằng không.\n\nHãy bấm “Chạy”, lại với “Tốc độ” 0,01×. Công suất của điện trở thay đổi thế nào? Hãy so sánh giá trị cực đại với giá trị trung bình của nó."
+          "en": "12 V is the effective value, also called root-mean-square (r.m.s.): this direct voltage gives the same power. Scene 2 shows why it is not the average, which would be zero.\n\nChoose “Speed” 0.01× again and press “Run”. How does the power of the resistor change? Compare its peak with its mean.",
+          "vi": "12 V là giá trị hiệu dụng: hiệu điện thế một chiều này cho cùng công suất. Cảnh 2 cho thấy vì sao đó không phải là giá trị trung bình, vốn bằng không.\n\nHãy chọn lại “Tốc độ” 0,01× rồi bấm “Chạy”. Công suất của điện trở thay đổi thế nào? Hãy so sánh giá trị cực đại với giá trị trung bình của nó."
         },
         "scene": "scene2",
         "checks": [

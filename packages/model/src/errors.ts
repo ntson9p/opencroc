@@ -4,6 +4,7 @@ export const LAB_ERROR_CODES = [
   "file.imagesTooLarge",
   "file.invalid",
   "file.newer",
+  "file.noPicture",
   "file.notALab",
   "file.tooLarge",
   "link.damaged",

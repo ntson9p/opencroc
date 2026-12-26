@@ -44,6 +44,10 @@
             "parts": ["battery1", "switch2", "lamp2"]
           },
           {
+            "type": "loop",
+            "parts": ["switch1", "lamp1", "lamp2", "switch2"]
+          },
+          {
             "type": "value",
             "quantity": "lamp1.brightness",
             "min": 0.8
@@ -79,17 +83,18 @@
           "vi": "Hai đèn được mắc song song. Mỗi đèn có vòng riêng và nhận đủ 6 V. Vì thế hai đèn không ảnh hưởng đến nhau.\n\nBây giờ hãy thêm công tắc thứ ba để tắt cả hai đèn cùng lúc. Công tắc 1 và 2 vẫn đóng. Phải đặt công tắc mới ở đâu?"
         },
         "hint": {
-          "en": "Which wire carries the current of both lamps? Look directly at the battery.",
-          "vi": "Dây nào mang dòng điện của cả hai đèn? Hãy nhìn ngay cạnh bộ pin."
+          "en": "Which wire carries the current of both lamps? Look directly at the battery. Remove switches that you have tried elsewhere.",
+          "vi": "Dây nào mang dòng điện của cả hai đèn? Hãy nhìn ngay cạnh bộ pin. Nhớ gỡ các công tắc em đã thử ở chỗ khác."
         },
         "checks": [
           {
-            "type": "loop",
-            "parts": ["battery1", "switch3", "switch1", "lamp1"]
+            "type": "parts",
+            "part": "circuit.switch",
+            "count": 3
           },
           {
             "type": "loop",
-            "parts": ["battery1", "switch3", "switch2", "lamp2"]
+            "parts": ["switch1", "lamp1", "lamp2", "switch2"]
           },
           {
             "type": "property",

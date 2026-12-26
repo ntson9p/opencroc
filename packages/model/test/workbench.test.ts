@@ -410,6 +410,21 @@ describe("WB-51 checks of an activity", () => {
     const pairs = run(more.lab, add("r1", "resistor"), add("r2", "resistor"));
     const two = run(pairs.lab, join("r1.a", "r2.a"), join("r1.b", "r2.b")).lab;
     expect(loop(two, "l1", "l2", "r1", "r2")).toBe(false);
+    // A closed switch joins its two points like a wire, but only if nobody asks for it.
+    const set = (part: string, value: boolean): Command => ({
+      command: "setProp",
+      ...in1,
+      part,
+      name: "closed",
+      value,
+    });
+    expect(loop(run(more.lab, set("s", false)).lab, "b1", "l1")).toBe(false);
+    const closed = run(more.lab, set("s", true)).lab;
+    expect(loop(closed, "b1", "l1")).toBe(true);
+    expect(loop(closed, "b1", "s", "l1")).toBe(true);
+    const beside = run(closed, add("s2", "switch"), join("s2.a", "l1.a"), join("s2.b", "l1.b"));
+    expect(loop(beside.lab, "b1", "l1")).toBe(true);
+    expect(loop(run(beside.lab, set("s2", true)).lab, "b1", "l1")).toBe(false);
     // Parts with three points have no two sides.
     const three = run(lampCircuit, add("p", "potentiometer")).lab;
     expect(loop(three, "p", "l1")).toBe(false);

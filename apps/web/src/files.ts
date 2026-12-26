@@ -38,6 +38,7 @@ export interface ChosenImage {
  */
 export function encoded(canvas: HTMLCanvasElement, wanted: string): Blob {
   const [head = "", data = ""] = canvas.toDataURL(wanted, 0.9).split(",");
+  if (!data) throw new LabError("file.noPicture", "This browser could not make the picture.");
   const bytes = Uint8Array.from(atob(data), (letter) => letter.charCodeAt(0));
   // Browsers that cannot write a format write PNG instead.
   return new Blob([bytes], { type: /^data:([^;]*)/.exec(head)?.[1] ?? "" });

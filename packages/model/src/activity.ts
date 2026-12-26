@@ -60,9 +60,16 @@ export function checkHolds(
   }
 }
 
-/** Whether these parts, and only wires between them, form one closed loop. */
+const SWITCH = "circuit.switch";
+
+/** Whether these parts, and only wires or closed switches between them, form one closed loop. */
 function isLoop(ids: readonly string[], scene: Scene, parts: Registry): boolean {
-  const nets = netsOf(scene);
+  const closed = scene.parts.filter(
+    ({ id, type, props }) =>
+      parts.find(type)?.type === SWITCH && props.closed === true && !ids.includes(id),
+  );
+  const joined = closed.map(({ id }) => [`${id}.a`, `${id}.b`] as const);
+  const nets = netsOf({ connections: [...scene.connections, ...joined] });
   /** The two nets that each part joins. */
   const links = ids.map((id) => {
     const part = scene.parts.find((one) => one.id === id);

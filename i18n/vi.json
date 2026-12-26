@@ -144,6 +144,7 @@
   "error.file.imagesTooLarge": "Các ảnh của bài thí nghiệm này gộp lại sẽ quá lớn. Hãy bỏ bớt một ảnh hoặc chọn ảnh nhỏ hơn.",
   "error.file.invalid": "Bài thí nghiệm này có lỗi nên không mở được.",
   "error.file.newer": "Bài thí nghiệm này được tạo bằng phiên bản mới hơn của ứng dụng.",
+  "error.file.noPicture": "Trình duyệt này không tạo được ảnh. Hãy lưu thành hình vẽ (SVG).",
   "error.file.notALab": "Tệp này không phải là bài thí nghiệm.",
   "error.file.tooLarge": "Bài thí nghiệm này quá lớn.",
   "error.link.damaged": "Liên kết này không đầy đủ. Hãy xin lại liên kết hoặc xin tệp.",

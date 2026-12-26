@@ -179,6 +179,29 @@ test("WB-45: the bench as PNG at twice the size, as SVG, and on paper", async ({
   await expect(page).toHaveTitle(/^1 page, [1-9]\d+ wide$/);
 });
 
+test("WB-45: a very large bench still fits on a picture, and an empty one is never saved", async ({
+  page,
+}) => {
+  const far = [part("text1", [-1500, -1200]), part("text2", [1500, 1200])];
+  await openLabIn(page, labOf(far, []));
+  const png = await downloaded(page, () => choose(page, "Save as a picture (PNG)"));
+  const [width, height] = [png.bytes.readUInt32BE(16), png.bytes.readUInt32BE(20)];
+  // The limit of iPhones and iPads
+  expect(width * height).toBeLessThanOrEqual(2 ** 24);
+  expect(width * height).toBeGreaterThan(2 ** 23);
+  // What browsers answer if they cannot do it
+  await page.evaluate(() => {
+    HTMLCanvasElement.prototype.toDataURL = () => "data:,";
+  });
+  let saved = false;
+  page.on("download", () => {
+    saved = true;
+  });
+  await choose(page, "Save as a picture (PNG)");
+  await expect(page.getByText(/^This browser could not make the picture\./)).toBeVisible();
+  expect(saved).toBe(false);
+});
+
 test("WB-50, WB-51, WB-53: an activity leads through a lab and checks what was done", async ({
   page,
 }) => {

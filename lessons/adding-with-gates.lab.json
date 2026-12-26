@@ -103,7 +103,7 @@
       {
         "text": {
           "en": "This is a half adder. In longer numbers, a carry can arrive from the place before. Adding three digits needs a full adder.\n\nScene 2 has the half adder for A and B. Add C to its sum with a second half adder, and join the two carries. Press “Run” and test 1 + 1 + 1 = 11.",
-          "vi": "Đây là mạch cộng bán phần. Với số dài hơn, còn có thể có số nhớ từ hàng trước. Cộng ba chữ số cần mạch cộng toàn phần.\n\nCảnh 2 có mạch bán phần cho A và B. Cộng C vào tổng bằng mạch bán phần thứ hai rồi ghép hai số nhớ. Bấm “Chạy”, thử 1 + 1 + 1 = 11."
+          "vi": "Đây là mạch cộng bán phần. Với số dài hơn, còn có thể có số nhớ từ hàng trước. Cộng ba chữ số với nhau cần mạch cộng toàn phần.\n\nCảnh 2 có mạch bán phần cho A và B. Cộng C vào tổng bằng mạch bán phần thứ hai rồi ghép hai số nhớ. Bấm “Chạy”, thử 1 + 1 + 1 = 11."
         },
         "hint": {
           "en": "You need one more XOR gate, one more AND gate, and an OR gate for the two carries.",

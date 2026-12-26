@@ -12,8 +12,9 @@ import type { Bench } from "./bench.ts";
 import { encoded } from "./files.ts";
 import type { Pictures } from "./pictures.ts";
 
-/** Browsers refuse larger canvases, in pixels. */
-const MOST_PIXELS = 8000;
+/** Browsers refuse larger canvases: pixels along one side, and all pixels on iPhones and iPads. */
+const LONGEST = 8000;
+const MOST_PIXELS = 2 ** 24;
 
 /** The colours for paper, whatever the screen shows at the moment. */
 function paperTheme() {
@@ -49,10 +50,14 @@ export function toSvg(bench: Bench, pictures: Pictures, title: string): string {
 export function toPng(bench: Bench): Blob {
   const { box, look } = prepared(bench);
   const [width, height] = [box.right - box.left, box.bottom - box.top];
-  const scale = Math.min(2 * DEFAULT_SCALE, MOST_PIXELS / Math.max(width, height));
+  const scale = Math.min(
+    2 * DEFAULT_SCALE,
+    LONGEST / Math.max(width, height),
+    Math.sqrt(MOST_PIXELS / (width * height)),
+  );
   const canvas = document.createElement("canvas");
-  canvas.width = Math.ceil(width * scale);
-  canvas.height = Math.ceil(height * scale);
+  canvas.width = Math.floor(width * scale);
+  canvas.height = Math.floor(height * scale);
   const context = canvas.getContext("2d");
   if (!context) throw new Error("This browser cannot draw.");
   const size = { width: canvas.width, height: canvas.height };

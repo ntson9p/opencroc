@@ -144,6 +144,7 @@
   "error.file.imagesTooLarge": "The images of this lab would be too large together. Remove one, or choose a smaller one.",
   "error.file.invalid": "This lab has a mistake in it and cannot be opened.",
   "error.file.newer": "This lab was made with a newer version of the app.",
+  "error.file.noPicture": "This browser could not make the picture. Save it as a drawing (SVG) instead.",
   "error.file.notALab": "This file is not a lab.",
   "error.file.tooLarge": "This lab is too large.",
   "error.link.damaged": "This link is incomplete. Ask for it again, or ask for the file.",

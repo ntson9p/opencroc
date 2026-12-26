@@ -41,7 +41,7 @@
       {
         "text": {
           "en": "Together they need 13.9 A, so the wire in the fuse melts. Here this happens at once. A real fuse can stand so small an overload for an hour or longer.\n\nIn scene 2, the cable to the kettle has a damaged place: closing the switch “Damage” lets both wires touch. Press “Run” and do it. What blows, and how fast?",
-          "vi": "Cả hai cùng cần 13,9 A nên dây chì nóng chảy. Ở đây, việc đó xảy ra ngay. Cầu chì thật có thể chịu được mức quá tải nhỏ như vậy một giờ hoặc lâu hơn.\n\nTrong cảnh 2, dây cáp dẫn đến ấm nước có một chỗ bị hỏng: đóng công tắc “Chỗ hỏng” thì hai dây chạm nhau. Bấm “Chạy” và thử. Cái gì bị đứt, và nhanh đến mức nào?"
+          "vi": "Cả hai cùng cần 13,9 A nên dây chì nóng chảy. Ở đây, việc đó xảy ra ngay. Cầu chì thật có thể chịu được mức quá tải nhỏ như vậy trong một giờ hoặc lâu hơn.\n\nTrong cảnh 2, dây cáp dẫn đến ấm nước có một chỗ bị hỏng: đóng công tắc “Chỗ hỏng” thì hai dây chạm nhau. Bấm “Chạy” và thử. Cái gì bị đứt, và nhanh đến mức nào?"
         },
         "scene": "scene2",
         "checks": [

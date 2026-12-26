@@ -203,7 +203,7 @@ An activity belongs to a lab. Each step has a text and may have a picture, a sce
 |---|---|
 | `value` | A quantity, or the time since the last reset, lies between a lower and an upper limit. At least one limit is needed |
 | `connected` | Wires join two connection points, directly or through others |
-| `loop` | These parts, with nothing but wires between them, form one closed loop, in any order and either way round. Two parts side by side are a loop as well. Only for parts with two connection points |
+| `loop` | These parts, with nothing but wires between them, form one closed loop, in any order and either way round. A closed switch that is not named counts as a wire. Two parts side by side are a loop as well. Only for parts with two connection points |
 | `property` | A property has a given value |
 | `parts` | At least so many parts of a type are in the scene |
 | `rows` | A table has at least so many different rows that are not empty |
