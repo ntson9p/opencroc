@@ -59,12 +59,18 @@ function settingsText(part: Part, definition: PartDefinition | undefined): strin
     .join(", ");
 }
 
+const few = (ends: readonly string[]) =>
+  (ends.length > 12 ? [...ends.slice(0, 12), "others"] : ends).join(", ");
+
+/** First what a point has a wire to, because only that can be removed. */
 function wiresText(part: Part, definition: PartDefinition, scene: Scene, wiring: Wiring): string {
   return portsOf(part, definition, scene)
     .map((name) => {
-      const others = joinedTo(wiring, `${part.id}.${name}`);
-      const some = others.length > 12 ? [...others.slice(0, 12), "and others"] : others;
-      return `${name} → ${some.join(", ") || "nothing"}`;
+      const end = `${part.id}.${name}`;
+      const wires = wiring.wires.get(end) ?? [];
+      const further = joinedTo(wiring, end).filter((other) => !wires.includes(other));
+      const more = further.length > 0 ? ` (and through them ${few(further)})` : "";
+      return `${name} → ${few(wires) || "nothing"}${more}`;
     })
     .join("; ");
 }

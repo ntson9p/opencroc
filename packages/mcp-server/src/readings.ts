@@ -48,11 +48,13 @@ export function quantitiesCalled(
         return { name, unit };
       }
     }
+    const setting = definition && Object.hasOwn(definition.props, key) ? key : undefined;
     const known = Object.keys(quantities);
     const [first] = ports;
     return fail(
       [
         `${id} does not measure "${key.slice(0, 64)}".`,
+        setting === undefined ? "" : "That is a setting. draw_lab describes it.",
         known.length > 0 ? `It measures: ${listed(known)}.` : `It measures nothing itself.`,
         first === undefined
           ? ""

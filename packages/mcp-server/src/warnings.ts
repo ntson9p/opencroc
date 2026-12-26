@@ -19,6 +19,8 @@ export interface Wiring {
   readonly nets: ReadonlyMap<string, number>;
   /** The points of parts in each net. */
   readonly ends: readonly (readonly string[])[];
+  /** What each point has a wire to, corners included. */
+  readonly wires: ReadonlyMap<string, readonly string[]>;
 }
 
 export function wiringOf(scene: Scene): Wiring {
@@ -29,7 +31,12 @@ export function wiringOf(scene: Scene): Wiring {
     ends[net] ??= [];
     if (!corners.has(splitEnd(end)[0])) ends[net].push(end);
   }
-  return { nets, ends };
+  const wires = new Map<string, string[]>();
+  for (const [from, to] of scene.connections) {
+    wires.set(from, [...(wires.get(from) ?? []), to]);
+    wires.set(to, [...(wires.get(to) ?? []), from]);
+  }
+  return { nets, ends, wires };
 }
 
 /** The other points that wires join to this one. */
@@ -47,7 +54,7 @@ export interface Loose {
 const list = (names: readonly string[]) =>
   names.length < 2 ? names.join() : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 
-/** Points that lead nowhere. */
+/** Points that lead nowhere, and parts that wires lead around. */
 export function looseEnds(scene: Scene, parts: Registry): Loose {
   const wiring = wiringOf(scene);
   const warnings: string[] = [];
@@ -58,6 +65,21 @@ export function looseEnds(scene: Scene, parts: Registry): Loose {
     if (!definition || part.type === JUNCTION) continue;
     const ports = portsOf(part, definition, scene).map((name) => `${part.id}.${name}`);
     const free = ports.filter((end) => joinedTo(wiring, end).length === 0);
+    const [a = "", b = ""] = ports;
+    // Of a supply, the engine says that it is short-circuited.
+    const isBypassed =
+      ports.length === 2 &&
+      free.length === 0 &&
+      wiring.nets.get(a) === wiring.nets.get(b) &&
+      definition.group !== "supplies";
+    if (isBypassed) {
+      const which = wiring.wires.get(a)?.includes(b)
+        ? `the wire between ${a} and ${b}`
+        : "one of them";
+      warnings.push(
+        `Wires join both points of ${part.id}, so no current flows through it. Remove ${which} with disconnect.`,
+      );
+    }
     if (free.length === 0) continue;
     unconnected.push(...free);
     loose.add(part.id);

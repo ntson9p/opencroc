@@ -89,7 +89,7 @@ export class ChatApp {
     });
     await page.route("**/chat.html", (route) =>
       route.fulfill({
-        contentType: "text/html",
+        contentType: "text/html; charset=utf-8",
         body: `<!doctype html><title>Chat</title><style>body{margin:20px}iframe{width:100%;max-width:640px;height:150px;border:0}</style><iframe title="Live lab" sandbox="allow-scripts"></iframe><script type="module">${this.#script}</script>`,
       }),
     );

@@ -171,7 +171,65 @@ describe("edit_lab", () => {
       ],
     });
     const after = await ask("measure", { lab, wait: 5, quantities: [`${created[0]}.current`] });
-    expect(after.quantities[`${created[0]}.current`].value).toBeGreaterThan(0.1);
+    // The same kind of lamp, not the usual one of 6 V: 1 W at 3 V.
+    expect(after.quantities[`${created[0]}.current`].value).toBeCloseTo(1 / 3, 2);
+  });
+
+  test("a new part of another type, or with other settings", async () => {
+    const { lab } = await build([
+      ...LOOP,
+      { command: "setPart", part: "r1", text: "Mine" },
+      { command: "setProp", part: "r1", name: "maxPower", value: 1 },
+    ]);
+    const swap = async (command: object) => {
+      const { created } = await ask("edit_lab", {
+        lab,
+        commands: [{ command: "replacePart", ...command }],
+      });
+      const { json } = await ask("export_lab", { lab });
+      const all = (typeof json === "string" ? JSON.parse(json) : json).scenes[0].parts;
+      return all.find(({ id }: { id: string }) => id === created[0]);
+    };
+    expect(await swap({ part: "r1", type: "resistor", id: "r2", props: { resistance: "2 kΩ" } }))
+      // What was not said stays as it was.
+      .toMatchObject({ props: { resistance: 2000, maxPower: 1 }, text: { en: "Mine" } });
+    const lamp = await swap({ part: "r2", type: "lamp", id: "l1", props: { ratedVoltage: "3 V" } });
+    expect(lamp.props).toEqual({ ratedVoltage: 3 });
+    expect(lamp).not.toHaveProperty("text");
+    const wrong = [{ command: "replacePart", part: "l1", type: "lamp", props: { volts: 3 } }];
+    expect(await refused("edit_lab", { lab, commands: wrong })).toMatch(
+      /^Command 1 \(replacePart\): .*"volts"/,
+    );
+  });
+
+  test("tells wires from what they only lead to", async () => {
+    const { lab } = await build([...LOOP, ...wires("r1.a - r1.b")]);
+    const { json } = await ask("export_lab", { lab });
+    const { contents } = await ask("create_lab", { lab: json });
+    expect(contents).toContain(
+      "| a → b1.plus, r1.b (and through them b1.minus); b → b1.minus, r1.a (and through them b1.plus) |",
+    );
+    expect(contents).toContain("| plus → r1.a (and through them r1.b, b1.minus); minus → r1.b");
+  });
+
+  test("the name of a file is not the name of a lab", async () => {
+    expect(await refused("draw_lab", { lab: "lamps.lab.json" })).toBe(
+      '"lamps.lab.json" is a file, not a lab that is open. Open it with create_lab and "file". Its reply has the name of the lab.',
+    );
+  });
+
+  test("a wire that does not exist, although both points belong together", async () => {
+    const { lab } = await build([...LOOP, ...wires("r1.a - r1.b")]);
+    const commands = [{ command: "disconnect", from: "b1.plus", to: "r1.b" }];
+    expect(await refused("edit_lab", { lab, commands })).toBe(
+      'Command 1 (disconnect): There is no wire between "b1.plus" and "r1.b". Wires of b1.plus: r1.a. Wires of r1.b: b1.minus, r1.a.',
+    );
+    const bare = [{ command: "removePart", part: "b1" }, add("l1", "lamp")];
+    await ask("edit_lab", { lab, commands: bare });
+    const other = [{ command: "disconnect", from: "l1.a", to: "r1.b" }];
+    expect(await refused("edit_lab", { lab, commands: other })).toMatch(
+      /Wires of l1\.a: none\. Wires of r1\.b: r1\.a\.$/,
+    );
   });
 });
 
@@ -192,6 +250,30 @@ describe("warnings while building", () => {
       /l1\.b is not connected\. Connect it to complete the circuit\./,
     );
     expect(warnings.join("\n")).toMatch(/b1\.minus is not connected/);
+  });
+
+  test("a part whose points are joined by wires", async () => {
+    const direct = await build([
+      ...LOOP,
+      add("l1", "lamp"),
+      ...wires("r1.b - l1.a", "l1.a - l1.b"),
+    ]);
+    expect(direct.warnings).toEqual([
+      "Wires join both points of l1, so no current flows through it. Remove the wire between l1.a and l1.b with disconnect.",
+    ]);
+    const around = await build([
+      ...LOOP,
+      add("sw", "switch"),
+      ...wires("sw.a - r1.b", "r1.b - b1.minus", "b1.minus - sw.b"),
+    ]);
+    expect(around.warnings.join("\n")).toMatch(
+      /^Wires join both points of sw, so no current flows through it\. Remove one of them with disconnect\.$/m,
+    );
+    // The engine says more about a short circuit.
+    const supply = await build([...LOOP, ...wires("b1.plus - b1.minus")]);
+    expect(supply.warnings.filter((text: string) => text.includes("b1"))).toEqual([
+      expect.stringMatching(/^b1 is short-circuited/),
+    ]);
   });
 
   test("free points of larger parts are only listed", async () => {

@@ -98,6 +98,8 @@ The commands are those of the [file format](09-file-format.md#commands), with so
 - `at` may be left out: the part gets a free place, see [Placing parts](#placing-parts).
 - Texts may be plain: `"text": "Hello"` counts as English.
 - Values may have units.
+- `replacePart` may have `props`. If the type stays the same, everything else stays as it was: the new lamp is like the broken one. The new part has a new name, which `created` gives.
+- If there is no wire to `disconnect`, the message lists the wires that both points have.
 
 All commands together count, or none. An error says which command failed: "Command 3 (connect): …".
 
@@ -165,6 +167,7 @@ Input: `lab`, `file`, `overwrite`.
 | Situation | Message (example) |
 |---|---|
 | A part has no wire | "`l1` is not connected. Connect l1.a and l1.b." |
+| Wires join both points of a part, except a supply | "Wires join both points of `l1`, so no current flows through it. Remove the wire between l1.a and l1.b with disconnect." |
 | A part with two points has one free | "`l1.b` is not connected. Connect it to complete the circuit." |
 | Points of other parts are free | No warning, only listed in `unconnected`, because this is often intended |
 | Supply without a closed way | "The circuit of `b1` is not complete, so no current flows. …" with the open switches in this circuit, if there are any |
@@ -177,7 +180,7 @@ A supply with a free point gets only one of these warnings: the one about its po
 
 ## Description of a scene
 
-A text for somebody who does not see the picture. One line for each part: `id`, type, settings that differ from the usual or are written next to the part, to what each point is connected, and at this moment current, voltage, and what is broken, closed or lit. More than 60 parts: without the measured values. More than 200 parts: only the first 200, and how many more there are.
+A text for somebody who does not see the picture. One line for each part: `id`, type, settings that differ from the usual or are written next to the part, the wires of each point and in brackets what else they join it to, and at this moment current, voltage, and what is broken, closed or lit. More than 60 parts: without the measured values. More than 200 parts: only the first 200, and how many more there are.
 
 ## Placing parts
 

@@ -83,6 +83,11 @@ export class Labs {
   find(handle: string): OpenLab {
     const open = this.#labs.get(handle);
     if (!open) {
+      if (/\.(lab|json)$/i.test(handle)) {
+        return fail(
+          `"${handle.slice(0, 100)}" is a file, not a lab that is open. Open it with create_lab and "file". Its reply has the name of the lab.`,
+        );
+      }
       return fail(
         `There is no lab "${handle.slice(0, 40)}". Labs are kept until this program ends, and only the ${this.#most} used last. Make one with create_lab.`,
       );

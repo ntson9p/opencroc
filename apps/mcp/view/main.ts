@@ -344,7 +344,7 @@ new IntersectionObserver(([entry]) => {
   if (entry?.isIntersecting === false) hide();
 }).observe(find("bench"));
 // The agent may have changed the lab since then.
-document.addEventListener("pointerenter", () => player.refresh());
+document.documentElement.addEventListener("pointerenter", () => player.refresh());
 window.addEventListener("focus", () => player.refresh());
 
 let told = "";

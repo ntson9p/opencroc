@@ -41,7 +41,7 @@ export const commandInput = z
     command: z
       .enum(COMMAND_NAMES)
       .describe(
-        "addPart {type, id?, props?, at?, rotation?, flipped?, text?} · removePart {part} · movePart {part, at?, rotation?, flipped?} · setPart {part, text?, locked?} · replacePart {part, type, id?}: a new part in the same place with the same wires · setProp {part, name, value} · connect {from, to} · disconnect {from, to} · addDisplay / setDisplay {display} · removeDisplay {display: id} · addScene {subject, id?, title?} · removeScene {scene} · setScene {settings?, title?, locked?} · setLab {title?, level?}",
+        "addPart {type, id?, props?, at?, rotation?, flipped?, text?} · removePart {part} · movePart {part, at?, rotation?, flipped?} · setPart {part, text?, locked?} · replacePart {part, type, id?, props?}: a new part with a new name, in the same place, with the same wires, and with the same settings if the type is the same · setProp {part, name, value} · connect {from, to} · disconnect {from, to} · addDisplay / setDisplay {display} · removeDisplay {display: id} · addScene {subject, id?, title?} · removeScene {scene} · setScene {settings?, title?, locked?} · setLab {title?, level?}",
       ),
     scene: z.string().optional().describe("Default: the first scene"),
     type: z.string().optional().describe('Part type such as "circuit.lamp"'),
@@ -186,6 +186,39 @@ function commandFrom(input: Fields, lab: Lab, parts: Registry): Command {
   return fail(`${problem}. Its fields: ${needed.join(", ")} (? means optional).`);
 }
 
+/**
+ * What an agent expects of a new part in the place of an old one: a new lamp is like the
+ * old one, unless somebody says otherwise. The app has other ways to show and set this.
+ */
+function settingsFor(command: Command, given: unknown, before: Lab, id: string, parts: Registry) {
+  if (command.command !== "replacePart" || command.with !== undefined) return [];
+  const { scene, part, type } = command;
+  const old = before.scenes.find((one) => one.id === scene)?.parts.find((one) => one.id === part);
+  const isSame = old !== undefined && old.type === type;
+  const props = { ...(isSame ? old.props : {}), ...(isObject(given) ? given : {}) };
+  const settings: Fields[] = Object.entries(props).map(([name, value]) => {
+    const prop = parts.find(String(type))?.props[name];
+    return { command: "setProp", scene, part: id, name, value: withUnits(value, prop, name) };
+  });
+  if (isSame && old.text) settings.push({ command: "setPart", scene, part: id, text: old.text });
+  return settings;
+}
+
+/** Descriptions name everything that is joined. Only wires can be removed. */
+function wiresAt(end: string, { connections }: Pick<Scene, "connections">): string {
+  const others = connections.flatMap(([a, b]) => (a === end ? [b] : b === end ? [a] : []));
+  return `Wires of ${end}: ${others.join(", ") || "none"}.`;
+}
+
+/** Everything that goes wrong with a command. Some reasons are only clear with the lab. */
+function reason(error: unknown, command: Command | undefined, lab: Lab): string {
+  const isMissing = error instanceof LabError && error.code === "command.noConnection";
+  if (!isMissing || command?.command !== "disconnect") return explain(error);
+  const { from, to } = command;
+  const scene = lab.scenes.find(({ id }) => id === command.scene) ?? { connections: [] };
+  return `There is no wire between "${from}" and "${to}". ${wiresAt(from, scene)} ${wiresAt(to, scene)}`;
+}
+
 /** Parts without a place of their own, by scene. */
 export type LooseParts = ReadonlyMap<string, Loose>;
 
@@ -251,10 +284,15 @@ export function edit(
   const places = new Places(loose);
   const touched = new Set<string>();
   for (const [index, input] of inputs.entries()) {
+    let command: Command | undefined;
     try {
-      const command = commandFrom(input, next, parts);
+      const { props, ...others } = input;
+      const isNew = input.command === "replacePart";
+      command = commandFrom(isNew ? others : input, next, parts);
       const result = applyCommands(next, [command], parts);
-      next = result.lab;
+      const [id = ""] = result.created;
+      const settings = settingsFor(command, isNew ? props : undefined, next, id, parts);
+      next = applyCommands(result.lab, settings as unknown as Command[], parts).lab;
       created.push(...result.created);
       places.follow(command, input, result.created);
       if ("scene" in command) touched.add(command.scene);
@@ -262,7 +300,8 @@ export function edit(
       if (!(error instanceof Problem || error instanceof LabError)) throw error;
       const name = String(input.command).slice(0, 40);
       const more = inputs.length > 1 ? " Nothing has been changed." : "";
-      throw new Problem(`Command ${index + 1} (${name}): ${explain(error)}${more}`);
+      const why = reason(error, command, next);
+      throw new Problem(`Command ${index + 1} (${name}): ${why}${more}`);
     }
   }
   const scenes = next.scenes.map((scene) => {
