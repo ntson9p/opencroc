@@ -6,14 +6,13 @@ export {
   type Slide,
   slideTo,
 } from "./operating.ts";
+export { embedded, imageType, paperBox, scopeTrace } from "./paper.ts";
 export { type Measurable, type Measurement, measurable, Readings } from "./readings.ts";
 export {
-  autoScope,
   lowerBound,
   MOMENTS,
   MOMENTS_FOR_SOUND,
   niceAbove,
-  type Screen,
   speedForGraphs,
 } from "./scope.ts";
 export { onThemeChange, readTheme } from "./theme.ts";

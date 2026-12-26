@@ -47,8 +47,9 @@ If the scene has errors of instruments (`systematicError`, `randomError`), value
 ## Replies
 
 - Every reply is one JSON object, once as text and once as structured content. `draw_lab` also has a picture.
+- An error is only text.
 - `warnings` say what probably does not work as intended, and what to do. `notes` explain a value.
-- An error is a normal reply marked as an error, so that the agent can read it. It says what is wrong **and what to do next**.
+- An error is a normal reply marked as an error, so that the agent can read it. It says what is wrong **and what to do next**. Wrong input is such an error too, and names the fields that the tool takes.
 - Field names and messages are English. Names of parts are in the wanted `language`.
 - Replies stay small. Whatever would be longer is an error that says how to get it in another way.
 
@@ -84,7 +85,7 @@ Output: `name`, `symbol`, `level`, `group`, `points` with their place on the par
 Input: `lab` (a lab as JSON) **or** `file` (its name in the folder) or neither; `title`.
 
 - Without a lab: an empty one with one scene `s1` for circuits, level `standard`.
-- Output: `lab`, `version` 1, `scenes`. If the lab is not empty, also `contents` ([below](#description-of-a-scene)), `warnings`, `unconnected` and `untrustedText`.
+- Output: `lab`, `version` 1, `scenes`. If the lab is not empty, also `contents` ([below](#description-of-a-scene)), `warnings`, `unconnected` and `untrustedText`. They describe the first scene; a note names it if there are others.
 - A lab with mistakes is refused, with the place of the first one.
 
 ### edit_lab
@@ -104,14 +105,14 @@ Output: `version` (one more than before), `created` (names of new parts, display
 
 ### run_lab
 
-Input: `lab`, `scene`, `seconds` (up to 1,000,000), `quantities` (1 to 20), `samples` (2 to 200, default 50), `restart`.
+Input: `lab`, `scene`, `seconds` (up to 1,000,000), `quantities` (1 to 20), `samples` (2 to 200, default 51, which gives round distances such as 0.1 s in 5 s), `restart`.
 
 - Moves the clock on by exactly `seconds`.
 - `time`: moments at equal distances, the first one at the beginning and the last one at the end. `values` are those at these moments, not averages.
 - For each quantity: `values`, `min`, `max`, `average`, `final`, `unit`, `grade`, `tolerance`. Least, greatest and average value count every step of the engine, not only the samples.
 - `effective`: only for voltages and currents that change direction all the time. With an alternating supply, `average` and `effective` cover as many whole periods as fit into the run.
 - If something happens between the samples, a note says so: the least or greatest value is further than 5% of the whole range outside of the samples.
-- `events`: what broke, or was overloaded, short-circuited or without ground, with the first sample at which it was seen, and when it was over.
+- `events`: what broke, or was overloaded, short-circuited or without ground, with the first sample at which it was seen, and when it was over. What lasts comes first. Whatever was so during the whole run is a warning instead.
 - If the calculation cannot go on, or takes too long, the reply holds everything up to that moment, and `stopped` says when and why. The clock stands there.
 
 ### measure
@@ -129,6 +130,8 @@ Input: `lab`, `scene`, `quantities` (1 to 50), `wait` (seconds; default 0).
 
   For the last two, `now` is added: the value at this moment. The periods are those that follow this moment. The clock does not move for that.
 - **Still changing.** If a value will differ by more than 1% and by more than its tolerance one second later, a warning says so, with that value, and proposes `wait` or `run_lab`. A cold lamp takes several times its usual current for a moment, and an agent that measures at time 0 must learn this.
+- **Going up and down.** If a value repeats itself without an alternating supply, as in a flashing circuit, a warning gives its least and greatest value during the next second.
+- **Breaking soon.** If a part will break within the next second, a warning says so. The values are those before that.
 - `events` as in `run_lab`, if `wait` is used.
 
 ### sweep
@@ -145,7 +148,8 @@ Input: `lab`, `scene`, `property` (such as `r1.resistance`), `values` (1 to 100)
 Input: `lab`, `scene`, `format` (`png` or `svg`; default `png`), `file`, `overwrite`, `language`.
 
 - Output: the picture at this moment, and `description`.
-- The picture shows what the app would export as a picture. A PNG is at most 1,600 pixels wide or high. It uses the letters of European languages, Vietnamese and Greek. Others appear as empty boxes in a PNG, but not in an SVG.
+- The picture shows what the app would export as a picture, with arrows for currents. An oscilloscope shows what follows this moment. A PNG is at most 1,600 pixels wide or high. It uses the letters of European languages, Vietnamese and Greek. Others appear as empty boxes in a PNG, but not in an SVG.
+- A scene of another subject is drawn without values.
 - With `file`, the picture is saved in the folder. A PNG is shown in the reply all the same. An SVG is only in the reply if it has no `file`, and is refused if it has more than 100,000 characters.
 
 ### export_lab
@@ -169,15 +173,19 @@ Input: `lab`, `file`, `overwrite`.
 | Overloaded (protected) part, missing ground | What the engine says, and what to change |
 | Loop without resistance, two different supplies | What the engine says, and what to change |
 
+A supply with a free point gets only one of these warnings: the one about its point. At most 20 warnings and 60 free points are listed, and then how many more there are.
+
 ## Description of a scene
 
-A text for somebody who does not see the picture. One line for each part: `id`, type, settings that differ from the usual or are written next to the part, to what each point is connected, and at this moment current, voltage, and what is broken, closed or lit. More than 60 parts: without the measured values.
+A text for somebody who does not see the picture. One line for each part: `id`, type, settings that differ from the usual or are written next to the part, to what each point is connected, and at this moment current, voltage, and what is broken, closed or lit. More than 60 parts: without the measured values. More than 200 parts: only the first 200, and how many more there are.
 
 ## Placing parts
 
 Parts without a place are laid out so that wires are short and rarely cross:
 
 - What lies one after the other in a circuit is in one row. Parallel branches are rows below each other. A supply is in the top row.
+- Signals go from the left to the right: logic inputs, gates, what shows the result.
+- What leads to the upper point of a larger part, such as a collector, lies above what leads to its other points.
 - A part whose first point lies further along the way is mirrored.
 - Rows have at most 6 parts, 70 mm apart. No two parts overlap.
 - Parts with a place, given by a file, by `at` or by `movePart`, are never moved. New parts are placed below them.
@@ -220,8 +228,19 @@ For chat apps that support [MCP Apps](https://modelcontextprotocol.io/extensions
 - Switches, sliders, buttons and other parts that are used by clicking work as in the app, also with the keyboard. Nothing can be built or removed.
 - It starts **paused**, so that the clock does not run away from the agent. It pauses if it cannot be seen.
 - It is the **same lab** as that of the agent: the same clock and the same switches. After the user has changed something, the view tells the agent what it was.
-- Chat apps do not allow WebAssembly in such views. So the program calculates, and the view asks it for short pieces ahead of time, with a tenth tool, `play_lab`. That tool is only offered to chat apps that support views, and is marked as "for the view only", so that the agent does not see it.
+- Chat apps do not allow WebAssembly in such views. So the program calculates, and the view asks it for short pieces ahead of time, with a tenth tool, `play_lab` ([below](#play_lab)). That tool is only offered to chat apps that support views, and is marked as "for the view only", so that the agent does not see it.
 - It loads nothing from the network.
+
+### play_lab
+
+Input: `lab`, `scene`; `version` that the view knows; `now`, the simulated nanoseconds that it shows; `quantities` and `sums` of them that it needs; `commands` for what the user has used; `restart`; `seconds` (0 to 5).
+
+- **The clock goes back** to `now` first, because pieces are calculated ahead of what the user sees. So a switch acts at the moment that the user saw, and a paused lab stands at the moment that is shown. If the agent has used the clock since then, its moment counts, and the view follows.
+- Then come `restart` and `commands`: only `setProp`, because nothing can be built in the view.
+- If the lab is not the `version` that the view knows, the reply holds the scene. If somebody else has changed it, the view does not know its names yet, so the reply holds nothing else.
+- `seconds` 0 shows this moment. Otherwise the reply holds 25 frames per second (10 if there are more than 500 values): the average of each value during each frame, and every third frame what instruments show. A value that stays the same is one number.
+- If the calculation is slower than the time, the piece is shorter, and the view plays slowly. Accuracy never changes.
+- A scene that cannot be calculated has a `problem` with its code, for which the view has words in its language.
 
 ## Protocol
 

@@ -1,4 +1,4 @@
-import type { Scene } from "@lab/model";
+import { circuitParts, type Scene } from "@lab/model";
 
 /** Graphs get at most this many moments per second on the screen. */
 export const MOMENTS = 200 * 60;
@@ -119,14 +119,14 @@ export function lowerBound(sorted: readonly number[], value: number): number {
   return low;
 }
 
+const SOURCES = new Set(["circuit.acSupply", "circuit.signalGenerator", "circuit.clock"]);
+
 /** Frequencies of all sources in a scene, in hertz. */
 function frequenciesOf(scene: Scene): number[] {
-  const sources = new Set(["circuit.acSupply", "circuit.signalGenerator", "circuit.clock"]);
   return scene.parts
-    .filter(({ type }) => sources.has(type))
-    .map(({ type, props }) =>
-      typeof props.frequency === "number" ? props.frequency : type === "circuit.clock" ? 1 : 50,
-    );
+    .filter(({ type }) => SOURCES.has(type))
+    .map(({ type, props }) => props.frequency ?? circuitParts.find(type)?.props.frequency?.default)
+    .filter((frequency) => typeof frequency === "number");
 }
 
 /**

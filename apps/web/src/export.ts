@@ -1,7 +1,6 @@
-import { FONT, readTheme } from "@lab/bench";
+import { FONT, paperBox, readTheme } from "@lab/bench";
 import {
   type Box,
-  boundsOf,
   CanvasPen,
   DEFAULT_SCALE,
   type Look,
@@ -12,8 +11,6 @@ import {
 import type { Bench } from "./bench.ts";
 import type { Pictures } from "./pictures.ts";
 
-/** Around everything, in millimetres. */
-const MARGIN = 8;
 /** Browsers refuse larger canvases, in pixels. */
 const MOST_PIXELS = 8000;
 
@@ -28,14 +25,8 @@ function paperTheme() {
 }
 
 function prepared(bench: Bench): { box: Box; look: Look } {
-  const box = boundsOf(bench.drawing) ?? { left: -20, top: -20, right: 20, bottom: 20 };
   return {
-    box: {
-      left: box.left - MARGIN,
-      top: box.top - MARGIN,
-      right: box.right + MARGIN,
-      bottom: box.bottom + MARGIN,
-    },
+    box: paperBox(bench.drawing),
     look: { ...bench.look(), theme: paperTheme(), pixel: 1 / DEFAULT_SCALE },
   };
 }

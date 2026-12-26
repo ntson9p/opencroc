@@ -1,4 +1,11 @@
-import { autoScope, FONT, onThemeChange, readTheme, SceneWords, type Translator } from "@lab/bench";
+import {
+  FONT,
+  onThemeChange,
+  readTheme,
+  SceneWords,
+  scopeTrace,
+  type Translator,
+} from "@lab/bench";
 import {
   applyCommands,
   type Command,
@@ -586,18 +593,8 @@ export class Bench {
   #trace(part: string, quantities: readonly string[]): Trace {
     const { recording, runner } = this.workbench;
     const channels = quantities.map((name) => recording.values(`${part}.${name}`));
-    const screen = autoScope(recording.times, channels, 0.1 * runner.state.speed);
-    if (!screen) return { lines: [], captions: [] };
-    const { translator } = this.#showing;
-    const [first, second] = screen.scales;
-    const per = (value: number, unit: string) => translator.exact(value, unit);
-    return {
-      lines: screen.lines,
-      captions: [
-        `${per(first ?? 1, "V")}, ${per(second ?? first ?? 1, "V")}`,
-        `${per(screen.time, "s")}`,
-      ],
-    };
+    const usual = 0.1 * runner.state.speed;
+    return scopeTrace(recording.times, channels, usual, this.#showing.translator);
   }
 
   #recolour(): void {

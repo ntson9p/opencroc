@@ -1,13 +1,6 @@
+import { embedded, imageType } from "@lab/bench";
 import type { Picture } from "@lab/render";
 import { Listeners, type Workbench } from "./workbench.ts";
-
-const KINDS: Readonly<Record<string, string>> = {
-  png: "image/png",
-  jpg: "image/jpeg",
-  webp: "image/webp",
-};
-
-const typeOf = (name: string) => KINDS[name.split(".").at(-1) ?? ""] ?? "";
 
 interface Loaded {
   readonly data: Uint8Array;
@@ -39,13 +32,7 @@ export class Pictures {
   /** The picture as text, for files that must not depend on anything else. */
   embedded(name: string): string {
     const data = this.#workbench.file.assets.get(name);
-    if (!data) return "";
-    let bytes = "";
-    // In pieces, because functions cannot take a million arguments.
-    for (let at = 0; at < data.length; at += 8192) {
-      bytes += String.fromCharCode(...data.subarray(at, at + 8192));
-    }
-    return `data:${typeOf(name)};base64,${btoa(bytes)}`;
+    return data ? embedded(name, data) : "";
   }
 
   #load(name: string): Loaded | undefined {
@@ -55,7 +42,7 @@ export class Pictures {
     if (old) URL.revokeObjectURL(old.url);
     this.#loaded.delete(name);
     if (!data) return undefined;
-    const blob = new Blob([data as Uint8Array<ArrayBuffer>], { type: typeOf(name) });
+    const blob = new Blob([data as Uint8Array<ArrayBuffer>], { type: imageType(name) });
     const url = URL.createObjectURL(blob);
     const entry: Loaded = { data, url, picture: undefined };
     this.#loaded.set(name, entry);

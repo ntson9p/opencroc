@@ -82,8 +82,12 @@ export class EngineModule {
   }
 
   static async compile(bytes: BufferSource): Promise<EngineModule> {
-    const { instance } = await WebAssembly.instantiate(bytes, {});
-    return new EngineModule(instance.exports);
+    return EngineModule.copy(await WebAssembly.compile(bytes));
+  }
+
+  /** A copy with its own memory. This is much faster than compiling again. */
+  static async copy(compiled: WebAssembly.Module): Promise<EngineModule> {
+    return new EngineModule((await WebAssembly.instantiate(compiled, {})).exports);
   }
 
   open(scene: EngineScene): EngineSession {
