@@ -1,10 +1,10 @@
 import { EngineFailure, type EngineNotice } from "@lab/engine-client";
 import { type Lab, LabError, type LabFile, type Scene } from "@lab/model";
-import type { Sum } from "./drawing.ts";
+import type { Recorded, Sum } from "./drawing.ts";
 import type { Job } from "./measuring.ts";
 import { explain, fail } from "./problem.ts";
 import { Reader } from "./readings.ts";
-import { shownFor, unitIn } from "./showing.ts";
+import { recordFor, shownFor, unitIn } from "./showing.ts";
 import type { Film } from "./simulation.ts";
 import { rounded } from "./values.ts";
 
@@ -15,6 +15,9 @@ const MANY = 500;
 const SECOND = 1e9;
 /** Milliseconds of calculation per piece. Then the view plays what there is. */
 const PATIENCE = 1500;
+
+/** More points than this cannot be seen on the small screen of an oscilloscope. */
+const SCREEN_POINTS = 500;
 
 /** One number if it stays the same, otherwise one for each frame. */
 type Course = number | readonly number[];
@@ -34,11 +37,14 @@ export interface Piece {
   /** Places of quantities of which only the trend is right. Missing if it is as before. */
   readonly trends?: readonly number[];
   readonly notices: readonly EngineNotice[];
+  /** What oscilloscopes see from the end of this piece on. */
+  readonly recorded?: Recorded;
 }
 
 export interface PlayInput {
   readonly quantities: readonly string[];
   readonly sums: readonly Sum[];
+  readonly recorded: readonly string[];
   /** 0 shows this moment. */
   readonly seconds: number;
 }
@@ -50,8 +56,34 @@ function courses(rows: readonly ArrayLike<number>[], units: readonly string[]): 
   });
 }
 
+/** At most so many moments, at equal distances. */
+function thinned({ times, channels }: Recorded): Recorded {
+  const [first = 0, last = 0] = [times[0], times.at(-1)];
+  if (times.length <= SCREEN_POINTS) return tidy(times, channels);
+  const step = (last - first) / (SCREEN_POINTS - 1);
+  let at = 0;
+  const places = Array.from({ length: SCREEN_POINTS }, (_, i) => {
+    while ((times[at + 1] ?? Number.POSITIVE_INFINITY) <= first + i * step) at += 1;
+    return at;
+  });
+  const chosen = (list: readonly number[]) => places.map((place) => list[place] ?? 0);
+  return tidy(chosen(times), channels.map(chosen));
+}
+
+const tidy = (times: readonly number[], channels: readonly (readonly number[])[]): Recorded => ({
+  // More digits, because a late moment and a short period need them.
+  times: times.map((time) => Number(time.toPrecision(12))),
+  channels: channels.map((values) => values.map((value) => rounded(value, "V"))),
+});
+
 /** Calculates what the live view plays next. */
-export async function play(job: Job, { quantities, sums, seconds }: PlayInput): Promise<Piece> {
+export async function play(job: Job, input: PlayInput): Promise<Piece> {
+  const piece = await piecePlayed(job, input);
+  if (input.recorded.length === 0) return piece;
+  return { ...piece, recorded: thinned(await recordFor(job, input.recorded)) };
+}
+
+async function piecePlayed(job: Job, { quantities, sums, seconds }: PlayInput): Promise<Piece> {
   const { lab, scene, parts, simulation, work } = job;
   const units = [
     ...quantities.map((name) => unitIn(name, scene, parts)),

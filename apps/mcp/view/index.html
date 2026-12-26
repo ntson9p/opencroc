@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live lab</title>
+  </head>
+  <body>
+    <main>
+      <div id="bench">
+        <canvas role="img" hidden></canvas>
+        <img id="picture" alt="" hidden />
+        <div id="controls"></div>
+      </div>
+      <div id="bar" role="toolbar" hidden>
+        <button type="button" id="play"></button>
+        <button type="button" id="reset"></button>
+        <span id="time" role="timer"></span>
+        <span class="gap"></span>
+        <button type="button" id="open" hidden></button>
+      </div>
+      <ul id="messages" aria-live="polite"></ul>
+      <ul id="parts" class="hidden"></ul>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

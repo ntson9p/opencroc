@@ -75,6 +75,18 @@ describe("play_lab", () => {
     expect(paused.values[0]).toBeCloseTo(exact.quantities["c1.voltage"].value, 3);
   });
 
+  test("does not go back to before the last change", async () => {
+    const { ask, build } = desk();
+    const { lab, version } = await build(CHARGING);
+    const quantities = ["c1.voltage"];
+    await ask("play_lab", { lab, version, quantities, seconds: 1 });
+    const commands = [{ command: "setProp", part: "b1", name: "voltage", value: 5 }];
+    const input = { lab, version, quantities, commands, now: 0.4e9, seconds: 1 };
+    const changed = await ask("play_lab", input);
+    const back = { lab, version: changed.version, quantities, now: 0.3e9 };
+    expect(await ask("play_lab", back)).toMatchObject({ time: 0.4e9 });
+  });
+
   test("the clock of the agent counts, if it was used meanwhile", async () => {
     const { ask, build } = desk();
     const { lab, version } = await build(CHARGING);
@@ -168,6 +180,38 @@ describe("play_lab", () => {
     expect(shown.scene.parts).toHaveLength(2);
   });
 
+  test("a user can undo what cannot be calculated", async () => {
+    const { ask, build } = desk();
+    const { lab, version } = await build([
+      add("b1", "battery", { voltage: 6, internalResistance: 0 }),
+      add("r1", "resistor", { resistance: 100 }),
+      add("b2", "battery", { voltage: 9, internalResistance: 1 }),
+      ...wires("b1.plus - r1.a", "r1.b - b1.minus", "b1.plus - b2.plus"),
+      ...wires("b2.minus - b1.minus"),
+    ]);
+    const quantities = ["r1.current"];
+    const set = (value: number) => [
+      { command: "setProp", part: "b2", name: "internalResistance", value },
+    ];
+    await ask("play_lab", { lab, version, quantities, seconds: 1 });
+    const now = 0.2 * SECOND;
+    const bad = await ask("play_lab", {
+      lab,
+      version,
+      now,
+      quantities,
+      commands: set(0),
+    });
+    expect(bad).toMatchObject({ time: now, problem: { code: "circuit.conflict" } });
+    const input = { lab, version: bad.version, now, quantities };
+    // Looking again does not help.
+    expect(await ask("play_lab", input)).toMatchObject({ time: now, problem: {} });
+    const good = await ask("play_lab", { ...input, commands: set(1) });
+    expect(good).not.toHaveProperty("problem");
+    expect(good.time).toBe(now);
+    expect(good.values[0]).toBeCloseTo(0.06, 6);
+  });
+
   test("a slow calculation gives a shorter piece", async () => {
     let now = 0;
     const slow = desk({
@@ -181,6 +225,39 @@ describe("play_lab", () => {
     const piece = await slow.ask("play_lab", input);
     expect(piece.frames).toBeGreaterThan(0);
     expect(piece.frames).toBeLessThan(25);
+  });
+
+  test("gives what an oscilloscope sees at the end of a piece", async () => {
+    const { ask, build } = desk();
+    const { lab, version } = await build([
+      add("s1", "acSupply", { rmsVoltage: 10, frequency: 50 }),
+      add("r1", "resistor", { resistance: 1000 }),
+      ...wires("s1.plus - r1.a", "r1.b - s1.minus"),
+    ]);
+    const input = { lab, version, quantities: ["r1.voltage"], recorded: ["r1.voltage"] };
+    const { recorded, time, every, frames } = await ask("play_lab", { ...input, seconds: 1 });
+    const [voltages = []] = recorded.channels;
+    expect(recorded.times.length).toBeLessThanOrEqual(500);
+    expect(voltages).toHaveLength(recorded.times.length);
+    expect(recorded.times[0]).toBeGreaterThanOrEqual((time + every * frames) / SECOND);
+    expect(Math.max(...voltages)).toBeCloseTo(10 * Math.SQRT2, 1);
+    for (const [i, t] of recorded.times.entries()) {
+      expect(voltages[i]).toBeCloseTo(10 * Math.SQRT2 * Math.sin(2 * Math.PI * 50 * t), 0);
+    }
+    // Looking ahead does not move the clock.
+    const { time: after } = await ask("measure", { lab, quantities: ["r1.voltage"] });
+    expect(after).toBeCloseTo((time + every * frames) / SECOND, 9);
+  });
+
+  test("gives a link that opens the lab in the app", async () => {
+    const { ask, build } = desk({ app: "https://example.org/" });
+    const { lab } = await build(LOOP);
+    expect(await ask("play_lab", { lab })).toMatchObject({ hasLink: true });
+    const { link } = await ask("play_lab", { lab, link: true });
+    expect(link).toBe((await ask("export_lab", { lab })).link);
+    const without = desk();
+    const { lab: other } = await without.build(LOOP);
+    expect(await without.ask("play_lab", { lab: other })).toMatchObject({ hasLink: false });
   });
 
   test("is not offered to agents", () => {

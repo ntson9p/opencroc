@@ -5,23 +5,39 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
-import { Client } from "@modelcontextprotocol/client";
+import { Client, type ClientCapabilities } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { afterEach, describe, expect, test } from "vitest";
 import brand from "../../../brand.json" with { type: "json" };
 
 // The finished program, as people start it. `npm run build` makes it.
 const PROGRAM = fileURLToPath(new URL("../dist/server.js", import.meta.url));
+const VIEW = fileURLToPath(new URL("../dist/live.html", import.meta.url));
+
+const CONNECTS =
+  /\bfetch\s*\(|\bWebSocket\b|\bXMLHttpRequest\b|\bEventSource\b|node:(net|https?|http2|dgram|dns|tls|child_process)|\bimport\s*\(/;
 
 const cleanUp: (() => unknown)[] = [];
 afterEach(async () => {
   for (const action of cleanUp.splice(0).reverse()) await action();
 });
 
-async function connect(version: "2025-11-25" | "2026-07-28", args: string[] = []) {
+/** What apps say that can show views. */
+const VIEWS = {
+  extensions: { "io.modelcontextprotocol/ui": { mimeTypes: ["text/html;profile=mcp-app"] } },
+};
+
+async function connect(
+  version: "2025-11-25" | "2026-07-28",
+  args: string[] = [],
+  capabilities: ClientCapabilities = {},
+) {
   const client = new Client(
     { name: "test", version: "1" },
-    version === "2026-07-28" ? { versionNegotiation: { mode: "auto" } } : {},
+    {
+      capabilities,
+      ...(version === "2026-07-28" ? { versionNegotiation: { mode: "auto" } } : {}),
+    },
   );
   const transport = new StdioClientTransport({
     command: process.execPath,
@@ -121,6 +137,31 @@ describe.each(["2025-11-25", "2026-07-28"] as const)("a client of version %s", (
       content: [{ type: "text", text: error.message }],
     }));
     expect(unknown.isError).toBe(true);
+  });
+
+  test("shows a live view in apps that can do so, and only there", async () => {
+    const client = await connect(version, [], VIEWS);
+    const { tools } = await client.listTools();
+    const about = Object.fromEntries(tools.map(({ name, _meta }) => [name, _meta?.ui]));
+    expect(about).toMatchObject({
+      draw_lab: { resourceUri: "ui://lab/live.html" },
+      play_lab: { visibility: ["app"] },
+    });
+    expect(about.measure).toBeUndefined();
+    const { resources } = await client.listResources();
+    expect(resources).toMatchObject([
+      { uri: "ui://lab/live.html", mimeType: "text/html;profile=mcp-app" },
+    ]);
+    const { contents } = await client.readResource({ uri: "ui://lab/live.html" });
+    const [page] = contents as { text: string; mimeType: string }[];
+    expect(page?.mimeType).toBe("text/html;profile=mcp-app");
+    expect(page?.text).toBe(await readFile(VIEW, "utf8"));
+    await expect(client.readResource({ uri: "ui://lab/other.html" })).rejects.toThrow();
+
+    const other = await connect(version);
+    const { tools: without } = await other.listTools();
+    expect(without.map(({ name }) => name)).not.toContain("play_lab");
+    expect(without.every(({ _meta }) => _meta?.ui === undefined)).toBe(true);
   });
 
   test("saves files only in the chosen folder", async () => {
@@ -258,9 +299,11 @@ describe("the program", () => {
       "node:util",
     ]);
     // Comments of libraries mention some of these.
-    const text = code.replace(/^\s*(\/\/|\/?\*).*$/gm, "");
-    expect(text).not.toMatch(
-      /\bfetch\s*\(|\bWebSocket\b|\bXMLHttpRequest\b|\bEventSource\b|node:(net|https?|http2|dgram|dns|tls|child_process)|\bimport\s*\(/,
-    );
+    expect(code.replace(/^\s*(\/\/|\/?\*).*$/gm, "")).not.toMatch(CONNECTS);
+
+    const view = await readFile(VIEW, "utf8");
+    // A boolean, because the whole page would not be a helpful message.
+    expect(/<link|\ssrc=|@import|url\(["']?(https?:)?\/\//.test(view)).toBe(false);
+    expect(CONNECTS.test(view)).toBe(false);
   });
 });

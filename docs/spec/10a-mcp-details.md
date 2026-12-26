@@ -230,17 +230,19 @@ For chat apps that support [MCP Apps](https://modelcontextprotocol.io/extensions
 - It is the **same lab** as that of the agent: the same clock and the same switches. After the user has changed something, the view tells the agent what it was.
 - Chat apps do not allow WebAssembly in such views. So the program calculates, and the view asks it for short pieces ahead of time, with a tenth tool, `play_lab` ([below](#play_lab)). That tool is only offered to chat apps that support views, and is marked as "for the view only", so that the agent does not see it.
 - It loads nothing from the network.
+- If the program does not know the lab any more, for example in an old chat, the view says so and shows the last picture. So does a chat app that does not let views call tools.
 
 ### play_lab
 
-Input: `lab`, `scene`; `version` that the view knows; `now`, the simulated nanoseconds that it shows; `quantities` and `sums` of them that it needs; `commands` for what the user has used; `restart`; `seconds` (0 to 5).
+Input: `lab`, `scene`; `version` that the view knows; `now`, the simulated nanoseconds that it shows; `quantities` and `sums` of them that it needs; `recorded` for oscilloscopes; `commands` for what the user has used; `restart`; `seconds` (0 to 5); `link`.
 
 - **The clock goes back** to `now` first, because pieces are calculated ahead of what the user sees. So a switch acts at the moment that the user saw, and a paused lab stands at the moment that is shown. If the agent has used the clock since then, its moment counts, and the view follows.
 - Then come `restart` and `commands`: only `setProp`, because nothing can be built in the view.
 - If the lab is not the `version` that the view knows, the reply holds the scene. If somebody else has changed it, the view does not know its names yet, so the reply holds nothing else.
 - `seconds` 0 shows this moment. Otherwise the reply holds 25 frames per second (10 if there are more than 500 values): the average of each value during each frame, and every third frame what instruments show. A value that stays the same is one number.
+- `recorded` holds what oscilloscopes see from the end of the piece on, with at most 500 moments. So their screens change about once per second.
 - If the calculation is slower than the time, the piece is shorter, and the view plays slowly. Accuracy never changes.
-- A scene that cannot be calculated has a `problem` with its code, for which the view has words in its language.
+- A scene that cannot be calculated has a `problem` with its code, for which the view has words in its language. The user can still change settings, because one of them may be the reason.
 
 ## Protocol
 

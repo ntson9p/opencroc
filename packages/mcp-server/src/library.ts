@@ -6,7 +6,6 @@ import {
   type PropDefinition,
   type Registry,
 } from "@lab/model";
-import { typeCalled } from "./commands.ts";
 import { fail } from "./problem.ts";
 import { signsText } from "./signs.ts";
 
@@ -99,6 +98,20 @@ function closest(type: string, parts: Registry): string[] {
   return [...new Set([...near, ...found])].slice(0, 5).map((one) => one.type);
 }
 
+/** Finds a part also without the name of the subject: "lamp" is "circuit.lamp". */
+function typeCalled(name: string, parts: Registry): PartDefinition | undefined {
+  return parts.find(name) ?? parts.find(`circuit.${name}`) ?? parts.find(`common.${name}`);
+}
+
+/** Finds a part, or says which ones have a similar name. */
+export function partCalled(name: string, parts: Registry): PartDefinition {
+  const definition = typeCalled(name, parts);
+  if (definition) return definition;
+  const near = closest(name, parts);
+  const guess = near.length > 0 ? ` Did you mean ${near.join(" or ")}?` : "";
+  return fail(`There is no part "${name.slice(0, 100)}".${guess} find_parts lists all types.`);
+}
+
 function settingOf(name: string, prop: PropDefinition, language: string) {
   const label = inLanguage(prop.name, language);
   switch (prop.kind) {
@@ -140,15 +153,6 @@ function describe(definition: PartDefinition, language: string) {
 
 export function describeAll(types: readonly string[], language: string, parts: Registry) {
   return {
-    parts: types.map((type) => {
-      const definition = typeCalled(type, parts);
-      if (definition) return describe(definition, language);
-      const near = closest(type, parts);
-      return fail(
-        `There is no part "${type.slice(0, 100)}". ${
-          near.length > 0 ? `Did you mean ${near.join(" or ")}?` : ""
-        } find_parts lists all types.`.replace("  ", " "),
-      );
-    }),
+    parts: types.map((type) => describe(partCalled(type, parts), language)),
   };
 }

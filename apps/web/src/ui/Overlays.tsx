@@ -1,3 +1,4 @@
+import { noticeText } from "@lab/bench";
 import { EngineFailure } from "@lab/engine-client";
 import { hasErrors, type Point } from "@lab/model";
 import { toCanvas } from "@lab/render";
@@ -6,7 +7,6 @@ import { type Bench, partButtonId } from "../bench.ts";
 import { useNumbers, useRun, useTools, useWords, useWorkbench } from "../hooks.ts";
 import { useTranslator } from "../i18n.ts";
 import { placeCallouts } from "../logic/callouts.ts";
-import { noticeText } from "./notices.ts";
 import { PropInput } from "./PropInput.tsx";
 
 /** Keeps an element at a place on the bench, without drawing the page anew. */

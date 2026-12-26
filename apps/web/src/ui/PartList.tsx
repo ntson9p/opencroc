@@ -1,4 +1,11 @@
-import { mayOperate, operationOf, type SceneWords, slideTo, type Translator } from "@lab/bench";
+import {
+  mayOperate,
+  noticeText,
+  operationOf,
+  type SceneWords,
+  slideTo,
+  type Translator,
+} from "@lab/bench";
 import { type Command, JUNCTION, type Part } from "@lab/model";
 import { sliderScale } from "@lab/render";
 import { type KeyboardEvent, useEffect, useRef } from "react";
@@ -8,8 +15,6 @@ import { useTranslator } from "../i18n.ts";
 import { flip, GRID, turn } from "../logic/building.ts";
 
 import { cornersBetween } from "../logic/wiring.ts";
-
-import { noticeText } from "./notices.ts";
 
 const ARROWS: Readonly<Record<string, readonly [number, number]>> = {
   ArrowLeft: [-GRID, 0],

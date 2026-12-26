@@ -174,6 +174,14 @@ export function createTools(options: ToolOptions): Tools {
   const labs = new Labs(limits.labs, engines, parts);
   const app = options.app?.replace(/#.*$/, "");
 
+  /** For the live view, which says in its own words why there is none. */
+  const linkFor = ({ lab, assets }: OpenLab) => {
+    try {
+      return { link: `${app ?? ""}${labToHash({ lab, assets })}` };
+    } catch (error) {
+      return { linkProblem: problemOf(error) };
+    }
+  };
   const needFolder = (): Folder =>
     folder ??
     fail(
@@ -578,25 +586,36 @@ export function createTools(options: ToolOptions): Tools {
           .array(z.array(z.tuple([z.int().min(0), z.number()])))
           .max(limits.playedQuantities)
           .default([]),
+        recorded: z
+          .array(z.string())
+          .max(limits.recordedQuantities)
+          .default([])
+          .describe("For oscilloscopes: what follows at the end of the piece"),
         commands: z.array(z.record(z.string(), z.unknown())).max(20).default([]),
         restart: z.boolean().default(false),
         seconds: z.number().min(0).max(5).default(0).describe("0 shows this moment"),
+        link: z.boolean().default(false).describe("Also the link that opens the lab in the app"),
       }),
       run: (input, work) =>
         inLab(input.lab, async (open) => {
           const known = open.version;
           const id = sceneCalled(open.lab, input.scene).id;
-          const { commands, now, quantities, sums, seconds } = input;
+          const { commands, now, quantities, sums, recorded, seconds } = input;
           let job = jobFor(open, id, work);
           const about = () => ({
             version: open.version,
             ...(input.version === open.version
               ? {}
-              : sceneFor(open.lab, sceneCalled(open.lab, id), open.assets)),
+              : {
+                  ...sceneFor(open.lab, sceneCalled(open.lab, id), open.assets),
+                  hasLink: app !== undefined,
+                }),
+            ...(input.link ? linkFor(open) : {}),
           });
           try {
-            await job.simulation.use(job.lab, job.scene);
-            if (now !== undefined) await job.simulation.back(now, work);
+            if (now !== undefined && !(await problemIn(job))) {
+              await job.simulation.back(now, work);
+            }
             if (input.restart) job.simulation.restart();
             if (commands.length > 0) {
               checkOperation(commands);
@@ -606,7 +625,10 @@ export function createTools(options: ToolOptions): Tools {
             }
             // The view does not know the names of a scene that somebody else has changed.
             const isOld = input.version !== known;
-            const piece = await play(job, isOld ? NOTHING : { quantities, sums, seconds });
+            const piece = await play(
+              job,
+              isOld ? NOTHING : { quantities, sums, recorded, seconds },
+            );
             return { data: { ...about(), ...piece } };
           } catch (error) {
             if (error instanceof Problem) throw error;
@@ -616,6 +638,17 @@ export function createTools(options: ToolOptions): Tools {
         }),
     }),
   };
+
+  /** A scene that cannot be calculated has no past, but people can still change it. */
+  async function problemIn({ simulation, lab, scene }: Job): Promise<boolean> {
+    try {
+      await simulation.use(lab, scene);
+      return false;
+    } catch (error) {
+      problemOf(error);
+      return true;
+    }
+  }
 
   return {
     list: ({ views = false } = {}) =>
@@ -669,7 +702,7 @@ export function createTools(options: ToolOptions): Tools {
 }
 
 /** Only where the clock stands and what is wrong. */
-const NOTHING = { quantities: [], sums: [], seconds: 0 };
+const NOTHING = { quantities: [], sums: [], recorded: [], seconds: 0 };
 
 /** Keeps the type of the input for `run`. */
 function tool<Input extends z.ZodType>(one: Tool<Input>): Tool {

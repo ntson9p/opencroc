@@ -14,6 +14,8 @@ export const LIMITS = {
   measuredQuantities: 50,
   /** What the live view asks for: up to ten for each part. */
   playedQuantities: 5000,
+  /** Two channels for each of some oscilloscopes. */
+  recordedQuantities: 16,
   sweepValues: 100,
   sweepQuantities: 10,
   describedTypes: 20,

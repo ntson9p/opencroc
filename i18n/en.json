@@ -353,6 +353,9 @@
   "table.unit": "Unit",
   "value.no": "no",
   "value.yes": "yes",
+  "view.gone": "The live lab is no longer available. This is the last picture of it.",
+  "view.loading": "Loading the lab…",
+  "view.open": "Open in the app",
   "wire.current": "Current",
   "wire.voltage": "Voltage against 0 V"
 }

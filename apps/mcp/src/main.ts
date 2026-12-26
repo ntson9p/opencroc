@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { engineLoader } from "@lab/engine-client/node";
 import { createTools, openFolder, serve } from "@lab/mcp-server";
 import { standardParts } from "@lab/model";
@@ -36,6 +37,7 @@ async function main(args: readonly string[]): Promise<void> {
     tools,
     name: brand.name,
     version: about.version,
+    view: { name: "Live lab", html: () => readFile(beside("live.html"), "utf8") },
     onError: report,
   });
 }

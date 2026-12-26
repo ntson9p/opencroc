@@ -1,3 +1,4 @@
+export { NoticeBoard, noticeText } from "./notices.ts";
 export {
   mayChange,
   mayOperate,

@@ -1,6 +1,6 @@
 import type { EngineNotice } from "@lab/engine-client";
 import { expect, test } from "vitest";
-import { NoticeBoard } from "../src/logic/notices.ts";
+import { NoticeBoard } from "../src/notices.ts";
 
 const notice = (code: string, part: string): EngineNotice => ({
   code: `circuit.${code}`,

@@ -19,9 +19,10 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Builds the engines and starts the app |
-| `npm run build` | Builds everything into `apps/web/dist` |
+| `npm run build` | Builds the app into `apps/web/dist` and the MCP program into `apps/mcp/dist` |
+| `npm run build:mcp` | Builds only the MCP program |
 | `npm run check` | Types, style, repository rules, download size. Needs a build first |
-| `npm test` | Tests in Node.js |
+| `npm test` | Tests in Node.js. They also test the built MCP program, so build first |
 | `npm run test:rust` | Tests of the engines |
 | `npm run test:browser` | Tests in Chromium, Firefox, WebKit and a phone layout. `BROWSERS=chromium` runs one |
 | `npm run test:speed` | Drawing 200 moving parts, and calculating circuits, on a slow computer. Close other programs first |
@@ -35,6 +36,14 @@ For the chemistry data:
 |---|---|
 | `npm run check:chemistry` | Complete, balanced, sources agree. With `-- --all`, lists what is missing or not confirmed |
 | `node tools/verify-chemistry.ts <folder>` | Downloads the sources and finds every quoted value in them again |
+
+To try the MCP program, build it and add it to an AI app as a local server with this command:
+
+```bash
+node apps/mcp/dist/server.js --folder <a folder for labs and pictures>
+```
+
+`--help` lists all options. AI apps that support MCP Apps also show the live view. `npm run test:browser` shows it in a small chat app, `tests/browser/chat.ts`.
 
 For the circuit engine:
 
@@ -57,16 +66,21 @@ Recording again is needed after every change that affects the last digits. Do it
 | `crates/circuit` | The circuit engine |
 | `crates/placeholder` | A small engine that only exists to test the rest |
 | `crates/wasm` | The border between Rust and JavaScript |
+| `crates/picture` | Turns drawings into PNG pictures, for the MCP program |
 | `packages/model` | Lab files, commands, undo, links |
 | `packages/engine-client` | Runs engines in the background and controls time |
 | `packages/render` | Artwork and drawing |
+| `packages/bench` | What the app and the live view share: words, readings, switches, the moving stage |
+| `packages/mcp-server` | The tools for AI agents |
 | `apps/web` | The app |
+| `apps/mcp` | The MCP program, with its drawing and its live view for chat apps |
 | `data/parts` | One file per part: names, properties, limits |
 | `data/chemistry` | Substances, ions and constants, with a source for every value. [How to add one](data/chemistry/README.md) |
 | `i18n` | Every text of the app |
 | `tests/reference` | Trusted values |
 | `tests/recorded` | Exact results of our own engines, to notice any difference between devices |
 | `tests/files` | Old lab files that must stay readable |
+| `tests/agents` | How well AI agents manage with the tools |
 
 ## Rules
 

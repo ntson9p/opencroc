@@ -4,7 +4,6 @@ import {
   commandSchema,
   type Lab,
   LabError,
-  type PartDefinition,
   type PropDefinition,
   type Registry,
   type Scene,
@@ -12,6 +11,7 @@ import {
   type Value,
 } from "@lab/model";
 import { z } from "zod";
+import { partCalled } from "./library.ts";
 import { LIMITS } from "./limits.ts";
 import { type Loose, placed } from "./placing.ts";
 import { explain, fail, Problem } from "./problem.ts";
@@ -65,11 +65,6 @@ export const commandInput = z
 
 const isObject = (value: unknown): value is Fields =>
   typeof value === "object" && value !== null && !Array.isArray(value);
-
-/** Finds a type also without the name of the subject: "lamp" is "circuit.lamp". */
-export function typeCalled(name: string, parts: Registry): PartDefinition | undefined {
-  return parts.find(name) ?? parts.find(`circuit.${name}`) ?? parts.find(`common.${name}`);
-}
 
 function withUnits(value: unknown, prop: PropDefinition | undefined, what: string): unknown {
   return prop?.kind === "number" && typeof value === "string"
@@ -130,7 +125,7 @@ function commandFrom(input: Fields, lab: Lab, parts: Registry): Command {
     return type === undefined ? undefined : parts.find(type);
   };
   if (typeof full.type === "string" && has("type")) {
-    full = { ...full, type: typeCalled(full.type, parts)?.type ?? full.type };
+    full = { ...full, type: partCalled(full.type, parts).type };
   }
   switch (command) {
     case "addPart": {

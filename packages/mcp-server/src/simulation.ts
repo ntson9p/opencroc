@@ -289,7 +289,8 @@ export class Simulation {
   async back(nanos: number, work: Work): Promise<void> {
     const session = this.#running();
     if (session.time !== this.#played || nanos >= session.time) return;
-    const mark = this.#marks.findLast(({ time }) => time <= nanos);
+    // Not to before the last change, because the lab was another one then.
+    const mark = this.#marks.findLast(({ time }) => time <= nanos) ?? this.#marks[0];
     if (!mark) return;
     this.#guard(() => session.restore(mark.state));
     this.#marks = this.#marks.filter(({ time }) => time <= mark.time);

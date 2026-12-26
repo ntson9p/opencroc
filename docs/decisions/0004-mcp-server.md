@@ -35,6 +35,10 @@ So `crates/picture` turns SVG into PNG. It has a WebAssembly file of its own, so
 
 Chat apps show a view in a closed frame whose rules do not allow WebAssembly. So the engine cannot run there. The program calculates, and the view asks it for pieces of about a second and plays them. This also means that there is only one lab: what the user switches in the view is what the agent measures next.
 
+A piece has 25 frames per second. The dots of the current move more smoothly than that, because the view moves them itself, from the current of each frame.
+
+The view speaks with the chat app through about 150 lines of our own instead of the official App library, which would add about 260 KB to the 440 KB of the view. The tests use the official library on the other side, so they notice if ours gets something wrong.
+
 ## A measurement looks ahead
 
 An agent does not see that a lamp is still heating up. If it measures at time 0, it gets the switch-on current, which is several times too high, and reports it. So `measure` looks one second ahead, on a copy, and warns if the value will change.
