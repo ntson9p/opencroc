@@ -86,7 +86,7 @@
         },
         "hint": {
           "en": "You can also click the lamp in the list, and then the wire. Lamps one behind the other in the same loop are connected in series.",
-          "vi": "Em cũng có thể bấm vào bóng đèn trong danh sách rồi bấm vào đoạn dây. Các bóng đèn liền nhau trong cùng một vòng là mắc nối tiếp."
+          "vi": "Em cũng có thể bấm vào bóng đèn trong danh sách rồi bấm vào đoạn dây. Các bóng đèn nối liên tiếp nhau trong cùng một vòng gọi là mắc nối tiếp."
         },
         "checks": [
           {

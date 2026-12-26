@@ -12,7 +12,7 @@ No simulator is perfectly accurate. Our promise is: **every number is checked, o
 
 A result takes the lowest grade of everything it depends on.
 
-The ±x is itself tested with random circuits. About 0.014% of all checked readings are further off than it says, mostly values that are practically zero ([details](../decisions/0002-circuit-time-method.md#result)).
+The ±x is itself tested with random circuits. About 0.014% of all checked readings are further off than it says, mostly values that are practically zero ([details](../decisions/0002-circuit-time-method.md#result)). This was measured with 60,000 circuits. In the 10,000 of the accuracy page it is 0.026%, because a few circuits decide.
 
 ## What "no expert review" means (D9)
 
@@ -50,17 +50,17 @@ ngspice and PHREEQC are test tools only and are not shipped with the app. PHREEQ
 
 ## Accuracy page
 
-Each release publishes a page, created by the build, listing every test, its tolerance, the largest error found, and the share of results in each grade.
+Each release publishes a page, created by the build. It lists every reference circuit with its tolerance and the largest error found, the share of results in each grade, and what the other kinds of test do. It says only what the tests really do: a reader must not believe that the readings of their own circuit were compared with anything.
 
 There is one file for each language, `accuracy.<language>.html`, beside the app. It needs no JavaScript and works offline. The settings and the explanation of each reading lead to it. It shows, in this order:
 
 | Part | Contents |
 |---|---|
-| What the numbers mean | The two grades, and what nobody has done: no teacher or scientist has reviewed the app (D9). The tests compare the app with the equations of its models. Real parts differ from these, often by several percent |
-| Grades | How many kinds of readings are checked, and the name of each one that is a trend only |
+| What the numbers mean | The two grades, and what nobody has done: no teacher or scientist has reviewed the app (D9), nor a person the translation if that is so. The tests compare the app with the equations of its models. Real parts differ from these, often by several percent |
+| Grades | How many kinds of readings are checked, the name of each one that is a trend only, and when all readings are |
 | Reference circuits | One row for each: what it shows, where the right values come from, how many values are compared, how far they may be off and how far the worst one is. The least accurate come first, measured by the share of what is allowed |
-| Random circuits | How many were tried, how many have no solution, and how often the result is further off than it should be |
-| Other tests | Deliberate mistakes, repeatability, activities, speed |
+| Random circuits | How many were tried, how many have no solution, how many could be compared with a finer calculation of the same engine, and how often the result is further off than it should be |
+| Other tests | Deliberate mistakes, repeatability, energy, activities, speed |
 
 The errors come from `tests/recorded/accuracy.json`, which the tests of the engine write. Another test fails if it does not fit the engine any more, so every change of the accuracy can be seen in the change of the code that causes it. The texts of the reference circuits are in the files themselves, their translations in `tests/reference/translations/`.
 

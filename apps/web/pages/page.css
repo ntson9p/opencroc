@@ -126,6 +126,12 @@ pre {
 /* Wide tables move on their own, so the text around them stays in place. */
 .wide {
   overflow-x: auto;
+  /* A shadow at each side where there is more to see. The paper moves over it at the end. */
+  background:
+    linear-gradient(to right, var(--surface) 40%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 40%, transparent) right / 2.5rem 100% no-repeat local,
+    linear-gradient(to right, var(--edge), transparent) left / 0.75rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--edge), transparent) right / 0.75rem 100% no-repeat scroll;
 }
 
 table {
@@ -150,6 +156,7 @@ thead th {
 
 tbody {
   border-bottom: 1px solid var(--line);
+  break-inside: avoid;
 }
 
 tbody th {

@@ -8,7 +8,7 @@ import {
   type Terms,
   terms,
 } from "../../../tools/licences.ts";
-import { html, page } from "./html.ts";
+import { type Html, html, page } from "./html.ts";
 
 export const LICENCES_FILE = "licences.html";
 
@@ -19,7 +19,7 @@ const OURS = [
   ["licences.activities", "CC-BY-SA-4.0"],
 ] as const;
 
-const text = (title: string, licence: string, content: string) => html`<details>
+const text = (title: string | Html, licence: string, content: string) => html`<details>
 <summary>${title} <small>${licence}</small></summary>
 <pre>${content}</pre>
 </details>
@@ -33,11 +33,16 @@ export function licencesPage(): string {
     ...standardLibrary(),
   ]);
   const translators = LANGUAGES.map((language) => new Translator(language));
-  const inAll = (key: Parameters<Translator["text"]>[0]) =>
-    translators.map((translator) => translator.text(key)).join(" · ");
+  type Key = Parameters<Translator["text"]>[0];
+  /** In all languages, each one marked for those who listen to the page. */
+  const inAll = (key: Key) =>
+    html`${translators.map(
+      (translator, index) =>
+        html`${index > 0 ? " · " : ""}<span lang="${translator.language}">${translator.text(key)}</span>`,
+    )}`;
   return page(
     "en",
-    `${inAll("licences.title")} – ${brand.name}`,
+    `${translators.map((one) => one.text("licences.title")).join(" · ")} – ${brand.name}`,
     html`<header><a href="./">${brand.name}</a></header>
 <main>
 <h1>${inAll("licences.title")}</h1>

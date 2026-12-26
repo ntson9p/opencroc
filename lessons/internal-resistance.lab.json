@@ -72,7 +72,7 @@
       {
         "text": {
           "en": "The largest power is about 4.2 W, when the load has the same resistance as the inside of the battery. But then the battery heats itself with 4.2 W too: only 50% of the energy arrives.\n\nWhich share arrives with a load of 10 Ω? Why do we want batteries with a small internal resistance?",
-          "vi": "Công suất lớn nhất là khoảng 4,2 W, khi tải có điện trở bằng điện trở trong của bộ pin. Nhưng khi đó bộ pin cũng tự làm nóng mình với 4,2 W: chỉ 50% năng lượng đến được tải.\n\nVới tải 10 Ω, bao nhiêu phần trăm đến được tải? Vì sao ta muốn bộ pin có điện trở trong nhỏ?"
+          "vi": "Công suất lớn nhất là khoảng 4,2 W, khi tải có điện trở bằng điện trở trong của bộ pin. Nhưng khi đó công suất toả nhiệt bên trong bộ pin cũng là 4,2 W: chỉ 50% năng lượng đến được tải.\n\nVới tải 10 Ω, bao nhiêu phần trăm đến được tải? Vì sao ta muốn bộ pin có điện trở trong nhỏ?"
         },
         "hint": {
           "en": "The same current flows through both, so the energy divides like the resistances.",

@@ -12,6 +12,8 @@ test("WB-54: the examples are grouped by level, in their order, with sections of
   await page.goto("/");
   await choose(page, "Examples");
   const dialog = page.getByRole("dialog");
+  // Whoever has no mouse begins at the top of the list, not at the button below it.
+  await expect(dialog.getByRole("heading", { level: 2 })).toBeFocused();
   const levels = { starter: /^Starter/, standard: /^Standard/, advanced: /^Advanced/ };
   for (const [level, name] of Object.entries(levels)) {
     const labs = (order[level] ?? []).map((file) => parseLab(read(`${file}.lab.json`)));
@@ -54,8 +56,14 @@ for (const [locale, language] of [
         for (const [i, step] of (lab.activity?.steps ?? []).entries()) {
           await page.locator(".activity .steps button").nth(i).click();
           await expect(text).toContainText(step.text[language]?.split("\n")[0] ?? "");
-          const hidden = await text.evaluate((all) => all.scrollHeight - all.clientHeight);
-          expect(hidden, `step ${i + 1}`).toBeLessThanOrEqual(0);
+          // The app uses the letters of the device. Those of DejaVu Sans are among the widest.
+          const hidden = await text.evaluate((all) =>
+            ["", "DejaVu Sans"].map((font) => {
+              document.documentElement.style.fontFamily = font;
+              return all.scrollHeight - all.clientHeight;
+            }),
+          );
+          expect(Math.max(...hidden), `step ${i + 1}: ${hidden}`).toBeLessThanOrEqual(0);
         }
       });
     }

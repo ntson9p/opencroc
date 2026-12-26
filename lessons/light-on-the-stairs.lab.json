@@ -15,7 +15,7 @@
       {
         "text": {
           "en": "You switch the light on downstairs, and off upstairs. Two-way switches can do that: each joins its single end to one of its two other ends.\n\nJoin the switches with two wires: upper end to upper end, lower end to lower end.",
-          "vi": "Em bật đèn ở dưới nhà và tắt ở trên lầu. Công tắc hai ngả làm được điều đó: nó nối đầu đơn với một trong hai đầu còn lại.\n\nHãy nối hai công tắc bằng hai dây: đầu trên với đầu trên, đầu dưới với đầu dưới."
+          "vi": "Em bật đèn ở tầng dưới và tắt ở tầng trên. Công tắc hai ngả làm được điều đó: nó nối đầu đơn với một trong hai đầu còn lại.\n\nHãy nối hai công tắc bằng hai dây: đầu trên với đầu trên, đầu dưới với đầu dưới."
         },
         "checks": [
           {
@@ -33,11 +33,11 @@
       {
         "text": {
           "en": "Press “Run”. You are downstairs, and it is dark. Switch the light on there.",
-          "vi": "Bấm “Chạy”. Em đang ở dưới nhà và trời tối. Hãy bật đèn ở đó."
+          "vi": "Bấm “Chạy”. Em đang ở tầng dưới và trời tối. Hãy bật đèn ở đó."
         },
         "hint": {
           "en": "Click the switch with the name Downstairs.",
-          "vi": "Bấm vào công tắc có tên Dưới nhà."
+          "vi": "Bấm vào công tắc có tên Tầng dưới."
         },
         "checks": [
           {
@@ -55,7 +55,7 @@
       {
         "text": {
           "en": "Now you are upstairs. Switch the light off there.",
-          "vi": "Bây giờ em đã lên lầu. Hãy tắt đèn ở đó."
+          "vi": "Bây giờ em đã lên tầng trên. Hãy tắt đèn ở đó."
         },
         "checks": [
           {
@@ -104,7 +104,7 @@
           "at": [-75, -20],
           "text": {
             "en": "Downstairs",
-            "vi": "Dưới nhà"
+            "vi": "Tầng dưới"
           },
           "props": {}
         },
@@ -115,7 +115,7 @@
           "flipped": true,
           "text": {
             "en": "Upstairs",
-            "vi": "Trên lầu"
+            "vi": "Tầng trên"
           },
           "props": {
             "position": "b"

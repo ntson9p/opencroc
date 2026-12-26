@@ -286,6 +286,26 @@ describe("the program", () => {
     expect(texts.out).toContain("--folder");
   });
 
+  test("comes with the licence of everything in it", async () => {
+    const list = await readFile(
+      fileURLToPath(new URL("../dist/licences.md", import.meta.url)),
+      "utf8",
+    );
+    const headings = [...list.matchAll(/^## (.*)$/gm)].flatMap(([, names = ""]) =>
+      names.split(", "),
+    );
+    const listed = new Set(headings.map((name) => name.replace(/ \S+$/, "")));
+    const code = await readFile(PROGRAM, "utf8");
+    const inside = [...code.matchAll(/^\/\/ .*node_modules\/((?:@[^/]+\/)?[^/]+)\//gm)];
+    expect(inside.length).toBeGreaterThan(5);
+    for (const [, name = ""] of inside) expect(listed).toContain(name);
+    // These two are hidden in the package of another one. The third only paints.
+    for (const name of ["ajv", "fast-uri", "resvg"]) expect(listed).toContain(name);
+    for (const holder of ["The Fastify team", "Google LLC", "Alexander Huszagh"]) {
+      expect(list).toContain(holder);
+    }
+  });
+
   test("has nothing in it that could open a connection", async () => {
     const code = await readFile(PROGRAM, "utf8");
     const modules = [...code.matchAll(/^import .* from "([^"]+)";$/gm)].map(([, name]) => name);

@@ -166,7 +166,7 @@
       {
         "text": {
           "en": "With letters, your circuit is X = E AND S AND NOT B. A truth table lists every combination. For two inputs it has 4 rows, and for three inputs 8.\n\nWrite down all 8 rows. In how many of them does the lamp warn?",
-          "vi": "Viết bằng chữ cái, mạch của em là X = E AND S AND NOT B. Bảng chân trị liệt kê mọi cách kết hợp. Với hai đầu vào, bảng có 4 hàng, còn với ba đầu vào là 8 hàng.\n\nHãy viết cả 8 hàng. Đèn nhắc trong bao nhiêu hàng?"
+          "vi": "Gọi E là động cơ chạy, S là có người ngồi, B là đã thắt dây an toàn thì mạch của em là X = E AND S AND NOT B. Bảng chân lí liệt kê mọi cách kết hợp. Với hai đầu vào, bảng có 4 hàng, còn với ba đầu vào là 8 hàng.\n\nHãy viết cả 8 hàng. Đèn nhắc trong bao nhiêu hàng?"
         },
         "scene": "scene3"
       }
@@ -257,7 +257,7 @@
           "at": [110, 0],
           "text": {
             "en": "Warning",
-            "vi": "Nhắc nhở"
+            "vi": "Đèn nhắc"
           },
           "props": {}
         }
@@ -319,7 +319,7 @@
           "at": [130, 0],
           "text": {
             "en": "Warning",
-            "vi": "Nhắc nhở"
+            "vi": "Đèn nhắc"
           },
           "props": {}
         }

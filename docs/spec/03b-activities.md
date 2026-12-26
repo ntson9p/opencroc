@@ -56,7 +56,7 @@ Checked by tests:
 3. Nothing breaks and no problem is reported, unless that is the topic.
 4. Starter activities use only parts of the starter level, standard activities none of the advanced level.
 5. English and Vietnamese have the same numbers. Each text uses the decimal sign of its language.
-6. A step has at most 320 characters and a hint at most 220, in both languages. On the reference laptop, every step fits beside the bench without scrolling. Starter activities have sentences of at most 20 words in English.
+6. A step has at most 320 characters and a hint at most 220, in both languages. On the reference laptop, every step fits beside the bench without scrolling, even with wide letters such as those of DejaVu Sans. Starter activities have sentences of at most 20 words in English.
 7. Buttons and parts are called what they are called in the app, in both languages. No text on the bench lies on another part or text.
 8. Sections of a syllabus exist ([`data/syllabuses.json`](../../data/syllabuses.json)).
 

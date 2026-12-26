@@ -15,7 +15,7 @@
       {
         "text": {
           "en": "The generator slowly changes its voltage from −6 V to 6 V and back. “Graph 1” below the bench shows the current through the resistor against the voltage across it.\n\nSketch the curve that you expect. Then press “Run” and wait 20 s.",
-          "vi": "Máy phát thay đổi chậm hiệu điện thế từ −6 V đến 6 V rồi ngược lại. “Đồ thị 1” phía dưới bàn cho thấy cường độ dòng điện qua điện trở theo hiệu điện thế giữa hai đầu của nó.\n\nHãy phác hoạ đường mà em dự đoán. Sau đó bấm “Chạy” và đợi 20 s."
+          "vi": "Máy phát tín hiệu thay đổi chậm hiệu điện thế từ −6 V đến 6 V rồi ngược lại. “Đồ thị 1” phía dưới bàn cho thấy cường độ dòng điện qua điện trở theo hiệu điện thế giữa hai đầu của nó.\n\nHãy phác hoạ đường mà em dự đoán. Sau đó bấm “Chạy” và đợi 20 s."
         },
         "hint": {
           "en": "If you do not want to wait, choose a higher “Speed”.",

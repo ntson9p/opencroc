@@ -3,7 +3,7 @@
   "version": 1,
   "title": {
     "en": "A light that only works one way round",
-    "vi": "Chiếc đèn chỉ sáng theo một chiều"
+    "vi": "Đèn chỉ sáng khi mắc đúng chiều"
   },
   "level": "starter",
   "seed": 1,
@@ -74,7 +74,7 @@
       {
         "text": {
           "en": "An LED needs the right direction and something that limits its current. In return, it needs far less current than a filament lamp.\n\nWhere do you see LEDs every day?",
-          "vi": "Đèn LED cần đúng chiều và cần một thứ hạn chế dòng điện. Bù lại, nó cần dòng điện nhỏ hơn nhiều so với bóng đèn sợi đốt.\n\nHằng ngày em thấy đèn LED ở đâu?"
+          "vi": "Đèn LED phải được mắc đúng chiều và cần có linh kiện hạn chế dòng điện. Bù lại, nó cần dòng điện nhỏ hơn nhiều so với bóng đèn sợi đốt.\n\nHằng ngày em thấy đèn LED ở đâu?"
         }
       }
     ]

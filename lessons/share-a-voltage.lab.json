@@ -81,7 +81,7 @@
       {
         "text": {
           "en": "3 V would be right for a small lamp. Connect the lamp beside the voltmeter. Will it shine? Give a reason before you try.",
-          "vi": "3 V sẽ vừa cho một bóng đèn nhỏ. Hãy nối bóng đèn song song với vôn kế. Đèn có sáng không? Hãy nêu lí do trước khi thử."
+          "vi": "3 V là vừa đủ cho một bóng đèn nhỏ. Hãy nối bóng đèn song song với vôn kế. Đèn có sáng không? Hãy nêu lí do trước khi thử."
         },
         "scene": "scene2",
         "checks": [
@@ -100,7 +100,7 @@
       {
         "text": {
           "en": "The lamp stays dark, and the voltmeter shows almost nothing. Compared with the potentiometer, the lamp has a tiny resistance. Both in parallel have even less, so they get only a tiny share.\n\nWhy does a voltmeter not disturb the divider? What must be true for everything else that you connect to it?",
-          "vi": "Đèn vẫn tối và vôn kế chỉ gần như bằng không. So với chiết áp, bóng đèn có điện trở rất nhỏ. Cả hai mắc song song còn nhỏ hơn nữa, nên chỉ nhận một phần rất nhỏ.\n\nVì sao vôn kế không làm ảnh hưởng đến mạch chia? Những thứ khác nối vào mạch phải thoả mãn điều gì?"
+          "vi": "Đèn vẫn tối và số chỉ của vôn kế gần như bằng không. So với chiết áp, bóng đèn có điện trở rất nhỏ. Cả hai mắc song song có điện trở còn nhỏ hơn nữa, nên chỉ nhận một phần rất nhỏ.\n\nVì sao vôn kế không làm ảnh hưởng đến mạch chia? Những thứ khác nối vào mạch phải thoả mãn điều gì?"
         },
         "scene": "scene2"
       }

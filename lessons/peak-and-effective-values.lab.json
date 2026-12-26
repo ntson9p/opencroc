@@ -74,7 +74,7 @@
         },
         "hint": {
           "en": "Choose “Speed” 1×, press “Run”, and set the waveform of the generator to square.",
-          "vi": "Chọn “Tốc độ” 1×, bấm “Chạy”, và đặt dạng sóng của máy phát thành sóng vuông."
+          "vi": "Chọn “Tốc độ” 1×, bấm “Chạy”, và đặt dạng sóng của máy phát tín hiệu thành sóng vuông."
         },
         "scene": "scene3",
         "checks": [

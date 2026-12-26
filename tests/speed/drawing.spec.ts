@@ -84,8 +84,30 @@ function circuit(): Lab {
   return applyCommands({ ...empty, scenes }, add, standardParts).lab;
 }
 
+/** The offline copy of the app would answer before the test can. */
+test.use({ serviceWorkers: "block" });
+
+/** Makes each answer of the calculation, which has its own thread, take so many times longer. */
+const slower = (rate: number) => `{
+  const answer = self.postMessage.bind(self);
+  let start = 0;
+  self.addEventListener("message", () => { start = performance.now(); });
+  self.postMessage = (...message) => {
+    const end = start + (performance.now() - start) * ${rate};
+    while (performance.now() < end);
+    answer(...message);
+  };
+}\n`;
+
 /** Opens and runs a lab in a browser that is slowed down. */
 async function start(page: Page, lab: Lab, parts: number, rate: number) {
+  // The browser only offers to slow down the page itself, not its other threads.
+  let slowed = false;
+  await page.route(/\/worker-[^/]+\.js$/, async (route) => {
+    const response = await route.fetch();
+    slowed = true;
+    await route.fulfill({ response, body: slower(rate) + (await response.text()) });
+  });
   await page.goto("/");
   await openFile(page, "speed.lab", Buffer.from(packLab({ lab, assets: new Map() })));
   await expect(partsOn(page)).toHaveCount(parts);
@@ -94,6 +116,7 @@ async function start(page: Page, lab: Lab, parts: number, rate: number) {
   await devtools.send("Performance.enable");
   await page.getByRole("button", { name: "Run", exact: true }).click();
   await page.waitForTimeout(1000);
+  expect(slowed).toBe(true);
   const metric = async (wanted: string) => {
     const { metrics } = await devtools.send("Performance.getMetrics");
     return metrics.find(({ name }) => name === wanted)?.value ?? Number.NaN;

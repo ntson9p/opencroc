@@ -3,7 +3,7 @@
   "version": 1,
   "title": {
     "en": "Is current used up?",
-    "vi": "Dòng điện có bị dùng hết không?"
+    "vi": "Dòng điện có bị hao hụt không?"
   },
   "level": "starter",
   "seed": 1,
@@ -15,7 +15,7 @@
       {
         "text": {
           "en": "The current flows through ammeter A1, then through the lamp, then through A2. Will A2 show less than A1? Write down what you think.\n\nThen press “Run”, close the switch and compare.",
-          "vi": "Dòng điện chạy qua ampe kế A1, rồi qua bóng đèn, rồi qua A2. A2 có chỉ ít hơn A1 không? Hãy viết ra ý kiến của em.\n\nSau đó bấm “Chạy”, đóng công tắc và so sánh."
+          "vi": "Dòng điện chạy qua ampe kế A1, rồi qua bóng đèn, rồi qua A2. Số chỉ của A2 có nhỏ hơn của A1 không? Hãy viết ra ý kiến của em.\n\nSau đó bấm “Chạy”, đóng công tắc và so sánh."
         },
         "checks": [
           {
@@ -35,7 +35,7 @@
       {
         "text": {
           "en": "Both show 200 mA. The lamp does not use up current. What it takes from the current is energy.\n\nNow connect A3 and lamp 2 one behind the other. Then join this row to the two ends of lamp 1.",
-          "vi": "Cả hai đều chỉ 200 mA. Bóng đèn không dùng hết dòng điện. Thứ mà nó nhận từ dòng điện là năng lượng.\n\nBây giờ hãy nối A3 và đèn 2 liền nhau. Sau đó nối dãy này vào hai đầu của đèn 1."
+          "vi": "Số chỉ của cả hai đều là 200 mA. Bóng đèn không làm hao hụt dòng điện. Thứ mà nó nhận từ dòng điện là năng lượng.\n\nBây giờ hãy mắc nối tiếp A3 với đèn 2. Sau đó nối dãy này vào hai đầu của đèn 1."
         },
         "hint": {
           "en": "You need three wires. One joins A3 and lamp 2. One joins the left ends of A3 and lamp 1. One joins the right ends of the two lamps.",
@@ -58,7 +58,7 @@
       {
         "text": {
           "en": "A1 now shows 400 mA, and A3 shows 200 mA. How much flows through lamp 1? Find the points where the current divides and where it comes together.\n\nWhat will A1 show with a third lamp beside these two? Decide, then try.",
-          "vi": "Bây giờ A1 chỉ 400 mA, còn A3 chỉ 200 mA. Bao nhiêu chạy qua đèn 1? Hãy tìm điểm mà dòng điện chia ra và điểm mà nó nhập lại.\n\nA1 sẽ chỉ bao nhiêu nếu có thêm bóng thứ ba bên cạnh hai bóng này? Hãy dự đoán rồi thử."
+          "vi": "Bây giờ A1 chỉ 400 mA, còn A3 chỉ 200 mA. Cường độ dòng điện qua đèn 1 là bao nhiêu? Hãy tìm điểm mà dòng điện chia ra và điểm mà nó nhập lại.\n\nA1 sẽ chỉ bao nhiêu nếu có thêm bóng thứ ba bên cạnh hai bóng này? Hãy dự đoán rồi thử."
         },
         "hint": {
           "en": "Take a lamp from the list. Join its two ends to the two ends of lamp 1.",

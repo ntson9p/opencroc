@@ -35,7 +35,7 @@ Graphs and tables are not on the bench but in a panel below it, which opens when
 
 | Topic | Rule |
 |---|---|
-| Adding | **Drag** from the library. Or **click** a part in the library and click where it should go; Escape cancels. Or press **Enter** on it, or click it a second time: it is placed on the free spot that is nearest to the middle of the view |
+| Adding | **Drag** from the library. Or **click** a part in the library and click where it should go; Escape cancels. Or press **Enter** on it, or click it a second time: it is placed on the free spot that is nearest to the middle of the view, not on a part and not on a wire |
 | Library | Shows the parts up to the level of the lab. "Show parts of all levels" and a search show all of them |
 | Names | Parts are numbered by the letter of their symbol, such as R1 and R2. A name counts within one scene |
 | Grid | 5 mm. Holding Alt switches all snapping off |

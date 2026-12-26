@@ -15,7 +15,7 @@
       {
         "text": {
           "en": "The lamp is made for 4.5 V, but one cell has only 1.5 V. Press “Run”. How bright is the lamp?\n\nHow many cells does it need? Write down your answer.",
-          "vi": "Bóng đèn được làm cho 4,5 V, nhưng một pin chỉ có 1,5 V. Bấm “Chạy”. Đèn sáng thế nào?\n\nNó cần bao nhiêu pin? Hãy viết câu trả lời."
+          "vi": "Bóng đèn được thiết kế để dùng với 4,5 V, nhưng một pin chỉ có 1,5 V. Bấm “Chạy”. Đèn sáng thế nào?\n\nNó cần bao nhiêu pin? Hãy viết câu trả lời."
         }
       },
       {
@@ -25,7 +25,7 @@
         },
         "hint": {
           "en": "Does the voltmeter show 0 V? Then the second cell is the wrong way round. Undo that, and put it beside the first cell at the bottom.",
-          "vi": "Vôn kế chỉ 0 V à? Vậy là pin thứ hai bị ngược chiều. Hãy hoàn tác rồi đặt nó bên cạnh pin thứ nhất ở phía dưới."
+          "vi": "Vôn kế chỉ 0 V phải không? Vậy là pin thứ hai bị mắc ngược. Hãy hoàn tác rồi đặt nó bên cạnh pin thứ nhất ở phía dưới."
         },
         "checks": [
           {
@@ -72,7 +72,7 @@
       {
         "text": {
           "en": "Two cells gave 3 V together, and the third one worked against them. So only 1.5 V were left.\n\nLook into a torch or a remote control. How many cells are in it? Which voltage do they give together?",
-          "vi": "Hai pin cùng cho 3 V, còn pin thứ ba chống lại chúng. Vì vậy chỉ còn 1,5 V.\n\nHãy mở một chiếc đèn pin hoặc điều khiển từ xa. Bên trong có bao nhiêu pin? Chúng cho hiệu điện thế tổng cộng là bao nhiêu?"
+          "vi": "Hai pin cùng cho 3 V, còn pin thứ ba tác dụng ngược lại. Vì vậy chỉ còn 1,5 V.\n\nHãy mở một chiếc đèn pin hoặc điều khiển từ xa. Bên trong có bao nhiêu pin? Chúng cho hiệu điện thế tổng cộng là bao nhiêu?"
         },
         "scene": "scene2"
       }

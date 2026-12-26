@@ -15,11 +15,11 @@
       {
         "text": {
           "en": "Computers add in the binary system: 0 + 0 = 0, 0 + 1 = 1, 1 + 0 = 1 and 1 + 1 = 10, which means sum 0 and carry 1.\n\nWrite down the truth table, choose two gates, and build a circuit that is right in all four cases. Then set A and B high.",
-          "vi": "Máy tính cộng trong hệ nhị phân: 0 + 0 = 0, 0 + 1 = 1, 1 + 0 = 1 và 1 + 1 = 10, tức là tổng 0 và nhớ 1.\n\nHãy viết bảng chân trị, chọn hai cổng và lắp một mạch đúng trong cả bốn trường hợp. Sau đó đặt A và B ở mức cao."
+          "vi": "Máy tính cộng trong hệ nhị phân: 0 + 0 = 0, 0 + 1 = 1, 1 + 0 = 1 và 1 + 1 = 10, tức là tổng 0 và số nhớ 1.\n\nHãy viết bảng chân lí, chọn hai cổng và lắp một mạch đúng trong cả bốn trường hợp. Sau đó đặt A và B ở mức cao."
         },
         "hint": {
           "en": "The carry needs both inputs. The sum needs exactly one of them.",
-          "vi": "Nhớ cần cả hai đầu vào. Tổng cần đúng một trong hai."
+          "vi": "Số nhớ cần cả hai đầu vào. Tổng cần đúng một trong hai."
         },
         "checks": [
           {
@@ -75,7 +75,7 @@
       {
         "text": {
           "en": "This is a half adder. In longer numbers, a carry can also arrive from the place before. Then three digits must be added: a full adder.\n\nIn scene 2, the half adder for A and B is ready. Add C to its sum with a second half adder, and join the two carries. Then test 1 + 1 + 1 = 11.",
-          "vi": "Đây là mạch cộng bán phần. Với số dài hơn, còn có thể có nhớ từ hàng trước. Khi đó phải cộng ba chữ số: mạch cộng toàn phần.\n\nTrong cảnh 2 đã có mạch cộng bán phần cho A và B. Hãy cộng C vào tổng của nó bằng mạch bán phần thứ hai, rồi ghép hai số nhớ. Sau đó thử 1 + 1 + 1 = 11."
+          "vi": "Đây là mạch cộng bán phần. Với số dài hơn, còn có thể có số nhớ từ hàng trước. Khi đó phải cộng ba chữ số: mạch cộng toàn phần.\n\nTrong cảnh 2 đã có mạch cộng bán phần cho A và B. Hãy cộng C vào tổng của nó bằng mạch bán phần thứ hai, rồi ghép hai số nhớ. Sau đó thử 1 + 1 + 1 = 11."
         },
         "hint": {
           "en": "You need one more XOR gate, one more AND gate, and an OR gate for the two carries.",
@@ -113,7 +113,7 @@
       {
         "text": {
           "en": "Switch A off. Which result do you expect for 0 + 1 + 1?",
-          "vi": "Hãy tắt A. Em mong đợi kết quả nào cho 0 + 1 + 1?"
+          "vi": "Hãy tắt A. Em dự đoán kết quả nào cho 0 + 1 + 1?"
         },
         "scene": "scene2",
         "checks": [
@@ -221,7 +221,7 @@
       {
         "text": {
           "en": "The four lamps show 1, and the carry stands for the missing 16. Four digits reach only to 15. If a program ignores the carry, its result is wrong: an overflow.\n\nWhich is the largest number with 8 digits? How many full adders does a computer need for numbers with 64 digits?",
-          "vi": "Bốn đèn chỉ 1, và số nhớ thay cho 16 còn thiếu. Bốn chữ số chỉ đến được 15. Nếu một chương trình bỏ qua số nhớ thì kết quả sai: hiện tượng tràn số.\n\nSố lớn nhất có 8 chữ số nhị phân là bao nhiêu? Máy tính cần bao nhiêu mạch cộng toàn phần cho số có 64 chữ số nhị phân?"
+          "vi": "Bốn đèn cho thấy số 1: số nhớ, có giá trị 16, bị thiếu. Với bốn chữ số, ta chỉ viết được đến 15. Nếu một chương trình bỏ qua số nhớ thì kết quả sai: hiện tượng tràn số.\n\nSố lớn nhất có 8 chữ số nhị phân là bao nhiêu? Máy tính cần bao nhiêu mạch cộng toàn phần cho số có 64 chữ số nhị phân?"
         },
         "scene": "scene3"
       }

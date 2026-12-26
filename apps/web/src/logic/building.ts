@@ -276,7 +276,19 @@ function planInsert(
 
 /** The nearest place around `at` where nothing lies yet. Of two equally near ones, the right or lower. */
 export function freePlace(drawing: Drawing, at: Point, [width, height]: Point): Point {
-  const boxes = drawing.parts.map(boxOf);
+  // A part on a wire that it is not connected to would look as if it were.
+  const lines = drawing.wires.flatMap(({ points }) =>
+    points.slice(1).map((to, index): Box => {
+      const from = points[index] ?? to;
+      return {
+        left: Math.min(from[0], to[0]) - GRID,
+        right: Math.max(from[0], to[0]) + GRID,
+        top: Math.min(from[1], to[1]) - GRID,
+        bottom: Math.max(from[1], to[1]) + GRID,
+      };
+    }),
+  );
+  const boxes = [...drawing.parts.map(boxOf), ...lines];
   const step = [Math.max(width + 10, 50), Math.max(height + 20, 50)] as const;
   const clear = ([x, y]: Point) =>
     boxes.every(

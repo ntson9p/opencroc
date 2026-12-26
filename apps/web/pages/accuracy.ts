@@ -27,6 +27,7 @@ export interface Accuracy {
     readonly circuits: number;
     readonly solved: number;
     readonly unsolved: number;
+    readonly contradictory: number;
     readonly compared: number;
     readonly overHalfPercent: number;
     readonly readings: number;
@@ -112,9 +113,10 @@ export function accuracyPage(
   const found = all.flatMap((circuit) => circuit.found);
   const { grades, mistakes, random } = accuracy;
 
-  const source = ({ origin, second }: Circuit) => {
+  const source = ({ origin, second, found }: Circuit) => {
     if (origin === "ngspice") return "ngspice";
-    const first = text(`tests.source.${origin}`);
+    const isMixed = origin === "logic" && found.some(([kind]) => kind !== "logic");
+    const first = text(isMixed ? "tests.source.mixed" : `tests.source.${origin}`);
     return second ? text("tests.source.second", { source: first }) : first;
   };
   const row = (circuit: Circuit): Html => {
@@ -149,7 +151,7 @@ ${cells.map((cell, index) =>
 
   const figure = (value: string, name: string) =>
     html`<div><dt>${name}</dt><dd>${value}</dd></div>`;
-  const other = (key: "same" | "mistakes" | "activities" | "speed", params = {}) =>
+  const other = (key: "same" | "mistakes" | "energy" | "activities" | "speed", params = {}) =>
     html`<dt>${text(`tests.${key}`)}</dt><dd>${text(`tests.${key}.about`, params)}</dd>`;
   const link = (path: string, key: TextKey) =>
     html`<a href="${brand.repository}/blob/HEAD/${path}">${text(key)}</a>`;
@@ -171,7 +173,7 @@ ${cells.map((cell, index) =>
 </header>
 <main>
 <h1>${title}</h1>
-<p>${text("tests.intro", { name: brand.name })}</p>
+${languages[language].reviewed ? "" : html`<p>${text("tests.translated")}</p>\n`}<p>${text("tests.intro", { name: brand.name })}</p>
 <dl class="figures">
 ${figure(count(all.length), text("tests.figure.circuits"))}
 ${figure(count(found.reduce((sum, [, { values }]) => sum + values, 0)), text("tests.figure.values"))}
@@ -215,12 +217,10 @@ ${all.map((circuit) => html`<tbody>${row(circuit)}</tbody>\n`)}
 </table>
 </div>
 <h2>${text("tests.random")}</h2>
-<p>${text("tests.random.about", {
-      ...random,
-      impossible: random.circuits - random.solved - random.unsolved,
-    })}</p>
+<p>${text("tests.random.about", { ...random })}</p>
 <p>${text("tests.random.finer", { compared: random.compared, over: random.overHalfPercent })}</p>
 <p>${text("tests.random.stated", {
+      compared: random.compared,
       worse: random.worseThanStated,
       readings: random.readings,
       share: percent(random.worseThanStated / random.readings),
@@ -229,6 +229,7 @@ ${all.map((circuit) => html`<tbody>${row(circuit)}</tbody>\n`)}
 <dl>
 ${other("mistakes", { count: mistakes })}
 ${other("same")}
+${other("energy")}
 ${other("activities", { count: lessons.length })}
 ${other("speed")}
 </dl>

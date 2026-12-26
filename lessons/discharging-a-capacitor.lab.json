@@ -37,7 +37,7 @@
       },
       {
         "text": {
-          "en": "The voltage falls quickly at first, then more slowly. Why does the current in the lower strip fall together with it?\n\nThe area under the current is the charge that has flowed. Set mark A at the beginning and mark B at the end, choose the line of the current, and compare the area with Q = C·U.",
+          "en": "The voltage falls quickly at first, then more slowly. Why does the current in the lower strip fall with it?\n\nThe area under the current is the charge that has flowed. Set mark A at the beginning and mark B at the end, choose the current, and compare the area with Q = C·U.",
           "vi": "Lúc đầu hiệu điện thế giảm nhanh, sau đó chậm dần. Vì sao dòng điện ở phần dưới giảm cùng với nó?\n\nDiện tích dưới đường dòng điện là điện lượng đã chạy qua. Đặt mốc A ở đầu và mốc B ở cuối, chọn đường của dòng điện, rồi so sánh diện tích với Q = C·U."
         },
         "hint": {

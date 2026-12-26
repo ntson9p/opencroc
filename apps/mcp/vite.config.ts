@@ -1,6 +1,13 @@
 import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
-import { crates, ourLicence, packages, standardLibrary, terms } from "../../tools/licences.ts";
+import {
+  builtInto,
+  crates,
+  ourLicence,
+  packages,
+  standardLibrary,
+  terms,
+} from "../../tools/licences.ts";
 
 /** What the program loads from its own folder while it runs. */
 const FILES = {
@@ -8,7 +15,6 @@ const FILES = {
   "fonts/noto-sans-regular.ttf": "fonts/noto-sans-regular.ttf",
   "fonts/noto-sans-semibold.ttf": "fonts/noto-sans-semibold.ttf",
   "fonts/noto-sans-math.ttf": "fonts/noto-sans-math.ttf",
-  "fonts/README.md": "fonts/README.md",
 };
 
 const files: Plugin = {
@@ -21,6 +27,9 @@ const files: Plugin = {
         source: readFileSync(new URL(from, import.meta.url)),
       });
     }
+    const about = readFileSync(new URL("fonts/README.md", import.meta.url), "utf8");
+    const source = about.replace(/\((\.\.\/)+LICENSES\/[^)]+\)/, "(../licences.md)");
+    this.emitFile({ type: "asset", fileName: "fonts/README.md", source });
   },
 };
 
@@ -28,14 +37,19 @@ const files: Plugin = {
 const OURS = [
   ["This program", "AGPL-3.0-only"],
   ["Its tools for agents, the calculation and the file format", "Apache-2.0"],
-  ["Fonts: Noto Sans and Noto Sans Math by the Noto Project Authors", "OFL-1.1"],
+  ["Fonts: parts of Noto Sans 2.015 and Noto Sans Math 3.000", "OFL-1.1"],
 ] as const;
 
 const licences: Plugin = {
   name: "licences",
-  generateBundle() {
+  generateBundle(_, bundle) {
+    const files = Object.values(bundle)
+      .flatMap((file) => (file.type === "chunk" ? file.moduleIds : []))
+      .filter((id) => id.startsWith("/") || /^[A-Z]:/.test(id))
+      .map((id) => id.replace(/\?.*$/, ""));
     const works = [
       ...packages("apps/mcp"),
+      ...builtInto(files),
       ...crates("lab-wasm", "lab-picture"),
       ...standardLibrary(),
     ];

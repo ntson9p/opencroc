@@ -91,6 +91,8 @@ fn random() -> Json {
         "circuits": CIRCUITS,
         "solved": sum(&|tally| tally.solved as usize),
         "unsolved": sum(&Tally::unsolved),
+        // Settings that do not fit together, and wires around supplies.
+        "contradictory": sum(&|tally| tally.with("BadValue") + tally.with("CircuitConflict")),
         "withBrokenParts": sum(&|tally| tally.broken as usize),
         "compared": sum(&|tally| tally.errors_found.len()),
         "overHalfPercent": over(5e-3),

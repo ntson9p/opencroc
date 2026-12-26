@@ -3,7 +3,7 @@
   "version": 1,
   "title": {
     "en": "Where is the other half?",
-    "vi": "Một nửa kia ở đâu?"
+    "vi": "Nửa còn lại đi đâu?"
   },
   "level": "advanced",
   "seed": 1,
@@ -69,7 +69,7 @@
       {
         "text": {
           "en": "The area is a triangle: W = ½·Q·U = ½·C·U².\n\nHow much energy will the capacitor store at 12 V: 18 mJ, 36 mJ or 72 mJ? Decide, set the battery to 12 V, press “Reset” and “Run”.",
-          "vi": "Diện tích là một tam giác: W = ½·Q·U = ½·C·U².\n\nỞ 12 V, tụ điện sẽ tích trữ bao nhiêu năng lượng: 18 mJ, 36 mJ hay 72 mJ? Hãy dự đoán, đặt bộ pin ở 12 V, bấm “Đặt lại” rồi “Chạy”."
+          "vi": "Phần diện tích đó là một hình tam giác: W = ½·Q·U = ½·C·U².\n\nỞ 12 V, tụ điện sẽ tích trữ bao nhiêu năng lượng: 18 mJ, 36 mJ hay 72 mJ? Hãy dự đoán, đặt bộ pin ở 12 V, bấm “Đặt lại” rồi “Chạy”."
         },
         "checks": [
           {

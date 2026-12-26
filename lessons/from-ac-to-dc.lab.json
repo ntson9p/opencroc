@@ -15,7 +15,7 @@
       {
         "text": {
           "en": "A phone needs direct current, but the socket gives alternating current. Here, one diode stands between the supply and the load.\n\nSketch the voltage across the load. Then choose “Speed” 0.01×, press “Run” and compare with “Graph 1”.",
-          "vi": "Điện thoại cần dòng điện một chiều, nhưng ổ điện cho dòng điện xoay chiều. Ở đây, một đi-ốt nằm giữa nguồn và tải.\n\nHãy phác hoạ hiệu điện thế trên tải. Sau đó chọn “Tốc độ” 0,01×, bấm “Chạy” và so sánh với “Đồ thị 1”."
+          "vi": "Điện thoại cần dòng điện một chiều, nhưng ổ điện cho dòng điện xoay chiều. Ở đây, một đi-ốt nằm giữa nguồn và tải.\n\nHãy phác hoạ hiệu điện thế giữa hai đầu tải. Sau đó chọn “Tốc độ” 0,01×, bấm “Chạy” và so sánh với “Đồ thị 1”."
         },
         "checks": [
           {
@@ -42,7 +42,7 @@
       {
         "text": {
           "en": "Now both halves arrive, as humps in the same direction. The peak is a little lower, because the current always passes two diodes instead of one.\n\nThe voltage still falls to zero 100 times per second. How can a capacitor help? Connect it in parallel with the load.",
-          "vi": "Bây giờ cả hai nửa đều đến nơi, thành những bướu cùng một chiều. Đỉnh thấp hơn một chút vì dòng điện luôn đi qua hai đi-ốt thay vì một.\n\nHiệu điện thế vẫn giảm về không 100 lần mỗi giây. Tụ điện giúp được gì? Hãy mắc nó song song với tải."
+          "vi": "Bây giờ cả hai nửa đều đến được tải, thành những chỏm sóng cùng một chiều. Đỉnh thấp hơn một chút vì dòng điện luôn đi qua hai đi-ốt thay vì một.\n\nHiệu điện thế vẫn giảm về không 100 lần mỗi giây. Tụ điện giúp được gì? Hãy mắc nó song song với tải."
         },
         "scene": "scene2",
         "checks": [
@@ -56,7 +56,7 @@
       {
         "text": {
           "en": "The capacitor feeds the load between the humps. What remains is called ripple.\n\nSet the capacitor to 2.2 mF. What happens to the ripple? Look also at the lower strip: when does a current still flow through the bridge?",
-          "vi": "Tụ điện cung cấp cho tải giữa các bướu. Phần còn nhấp nhô gọi là độ gợn.\n\nHãy đặt tụ điện thành 2,2 mF. Độ gợn thay đổi thế nào? Hãy nhìn cả phần dưới: bây giờ khi nào còn có dòng điện chạy qua cầu?"
+          "vi": "Tụ điện cung cấp dòng điện cho tải giữa các chỏm sóng. Phần còn nhấp nhô gọi là độ gợn.\n\nHãy đặt tụ điện thành 2,2 mF. Độ gợn thay đổi thế nào? Hãy nhìn cả phần dưới: bây giờ khi nào còn có dòng điện chạy qua cầu?"
         },
         "hint": {
           "en": "If you type 2.2m, the app understands 2.2 mF.",

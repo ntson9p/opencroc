@@ -189,10 +189,14 @@ pub struct Tally {
 impl Tally {
     /// Circuits that the engine gave up without naming a part.
     pub fn unsolved(&self) -> usize {
+        self.with("CircuitUnsolved") + self.with("CircuitTooFast")
+    }
+
+    /// Circuits with this error.
+    pub fn with(&self, code: &str) -> usize {
         let errors = self.errors.iter();
-        let vague = errors
-            .filter(|(name, _)| name.ends_with("CircuitUnsolved") || name.ends_with("TooFast"));
-        vague.map(|(_, circuits)| circuits.len()).sum()
+        let same = errors.filter(|(name, _)| name.ends_with(code));
+        same.map(|(_, circuits)| circuits.len()).sum()
     }
 
     fn error(&mut self, seed: u64, when: &str, error: &EngineError) {

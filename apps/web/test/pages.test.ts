@@ -1,7 +1,9 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { fileURLToPath } from "node:url";
 import { LANGUAGES, type Language, Translator } from "@lab/bench";
 import { describe, expect, test } from "vitest";
-import { crates, packages, standardLibrary, terms } from "../../../tools/licences.ts";
+import { builtInto, crates, packages, standardLibrary, terms } from "../../../tools/licences.ts";
 import { type Accuracy, accuracyFile, accuracyPage } from "../pages/accuracy.ts";
 import { html } from "../pages/html.ts";
 import { LICENCES_FILE, licencesPage } from "../pages/licences.ts";
@@ -128,7 +130,57 @@ describe("licences", () => {
     }
     // Our own.
     expect(page).toContain("GNU AFFERO GENERAL PUBLIC LICENSE");
+    for (const heading of page.match(/<h[12]>.*?<\/h[12]>/gs) ?? []) {
+      expect(heading.match(/lang="\w+"/g)).toEqual(LANGUAGES.map((one) => `lang="${one}"`));
+    }
     expect(LICENCES_PAGE).toBe(`./${LICENCES_FILE}`);
+  });
+
+  test("notices inside single files are there, whoever they come from", () => {
+    const textOf = (name: string) => crates("lab-wasm").find((one) => one.name === name)?.text;
+    // Code by others, with terms of its own, and with another author than the rest.
+    expect(textOf("libm")).toMatch(/provided that this notice\s+is preserved/);
+    expect(textOf("serde_json")).toContain("copyright Alexander Huszagh");
+    // Only what the comments say, not the program.
+    expect(textOf("libm")).not.toContain("pub fn");
+  });
+
+  test("what others have built into their own package is found", () => {
+    const folder = mkdtempSync(`${tmpdir()}/licences-`);
+    try {
+      const file = `${folder}/a.js`;
+      const from = "//#region ../../node_modules/.pnpm/";
+      writeFileSync(
+        file,
+        `${from}fast-uri@3.1.9/node_modules/fast-uri/index.js\nlet a;\n` +
+          `${from}ajv-formats@3.0.1_ajv@8.18.0/node_modules/ajv-formats/dist/index.js\nlet b;\n`,
+      );
+      const found = builtInto([file]);
+      expect(found.map(({ name, version }) => `${name} ${version}`)).toEqual([
+        "fast-uri 3.1.9",
+        "ajv-formats 3.0.1",
+      ]);
+      expect(found[0]?.text).toContain("The Fastify team");
+      // Nobody has looked for the licence of this one yet.
+      writeFileSync(
+        file,
+        "// node_modules/.pnpm/@some+thing@1.2.3/node_modules/@some/thing/a.js\n",
+      );
+      expect(() => builtInto([file])).toThrow("@some/thing@1.2.3");
+      writeFileSync(file, "// node_modules/unknown/a.js\n");
+      expect(() => builtInto([file])).toThrow("unknown@");
+    } finally {
+      rmSync(folder, { recursive: true });
+    }
+    // Nothing in the packages of the app itself.
+    const files = packages("apps/web").flatMap(({ name }) => {
+      const at = new URL(`node_modules/${name}/`, root);
+      return readdirSync(at, { recursive: true, encoding: "utf8" })
+        .filter((path) => /\.[cm]?js$/.test(path))
+        .map((path) => fileURLToPath(new URL(path, at)));
+    });
+    expect(files.length).toBeGreaterThan(20);
+    expect(builtInto(files)).toEqual([]);
   });
 
   test("the same text appears once, for everything that has it", () => {

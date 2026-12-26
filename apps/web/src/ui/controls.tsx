@@ -62,9 +62,12 @@ export function Dialog({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useId();
+  const startsAtTop = useRef(large);
   useLayoutEffect(() => {
     const window = dialog.current;
     window?.showModal();
+    // Long lists arrive a moment later. Otherwise the focus would start below them.
+    if (startsAtTop.current) window?.querySelector<HTMLElement>("h2")?.focus();
     return () => {
       // Closing gives the focus back. If somebody has closed it already, the focus may have
       // moved on since then, and must stay there.
@@ -83,7 +86,9 @@ export function Dialog({
       aria-labelledby={heading}
       onClose={onClose}
     >
-      <h2 id={heading}>{title}</h2>
+      <h2 id={heading} tabIndex={large ? -1 : undefined}>
+        {title}
+      </h2>
       {children}
     </dialog>
   );

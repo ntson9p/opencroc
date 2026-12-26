@@ -489,6 +489,33 @@ test("WB-01 a new part finds a free place near the middle", () => {
   }
 });
 
+test("WB-01 a new part does not cover a wire", () => {
+  // A wide loop: the middle of the upper wire is where the new part would go.
+  const lab = labOf(
+    add("b", "battery", [0, 80]),
+    add("l", "lamp", [120, 0]),
+    join("b.minus", "l.a"),
+    join("b.plus", "l.b"),
+  );
+  const drawing = drawingOf(sceneOf(lab));
+  const lines = drawing.wires.flatMap(({ points }) =>
+    points.slice(1).map((to, i) => [points[i] ?? to, to] as const),
+  );
+  expect(lines.length).toBeGreaterThan(4);
+  for (const [from, to] of lines) {
+    const middle: Point = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+    const at = freePlace(drawing, middle, [40, 20]);
+    for (const [a, b] of lines) {
+      const beside =
+        Math.max(a[0], b[0]) <= at[0] - 20 ||
+        Math.min(a[0], b[0]) >= at[0] + 20 ||
+        Math.max(a[1], b[1]) <= at[1] - 10 ||
+        Math.min(a[1], b[1]) >= at[1] + 10;
+      expect(beside, `${at} lies on ${a} to ${b}`).toBe(true);
+    }
+  }
+});
+
 test("wherever parts are dropped, connections of others stay as they were", async () => {
   const base = labOf(
     add("b", "battery", [0, 0]),
