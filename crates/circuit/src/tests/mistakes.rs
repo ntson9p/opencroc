@@ -73,7 +73,7 @@ fn delays(slow: bool, by: f64) -> Rc<Spoil> {
     })
 }
 
-fn mistakes() -> Vec<(&'static str, Rc<Spoil>)> {
+pub fn mistakes() -> Vec<(&'static str, Rc<Spoil>)> {
     vec![
         // Resistors, supplies and contacts.
         (

@@ -154,4 +154,4 @@ Calculation is compared with a [yardstick](../../tests/speed/yardstick/README.md
 - A strict content security policy blocks unknown scripts and connections.
 - Lab files are untrusted input: check the schema, limit sizes, escape text, and accept only PNG, JPEG and WebP images. SVG import is not allowed.
 - Lab files contain no executable code.
-- Each release publishes its dependency list and licences.
+- The build puts a list of everything that a program contains into it, with the text of each licence: npm packages, Rust crates and the standard library of Rust. In the app it is the page `licences.html`, which the settings lead to; in the MCP program it is `licences.md`.

@@ -6,12 +6,14 @@ use super::*;
 use lab_num::selftest::BitHash;
 
 /// Steady values: 0.1%.
-const STEADY: f64 = 1e-3;
+pub const STEADY: f64 = 1e-3;
 /// Changing values: 0.5% of the peak.
-const CHANGING: f64 = 5e-3;
+pub const CHANGING: f64 = 5e-3;
 
 pub struct Sample {
     pub quantity: String,
+    /// `steady`, `changing` or `logic`.
+    pub kind: String,
     pub time: u64,
     pub expected: f64,
     pub allowed: f64,
@@ -44,6 +46,7 @@ fn read(path: PathBuf) -> Reference {
     let mut quantities = Vec::new();
     for check in list(&json["checks"]) {
         let quantity = check["quantity"].as_str().unwrap();
+        let kind = check["kind"].as_str().unwrap();
         quantities.push(quantity.to_owned());
         let times = list(&check["times"]);
         let values = list(&check["values"]);
@@ -51,7 +54,7 @@ fn read(path: PathBuf) -> Reference {
         assert!(!times.is_empty(), "{name} {quantity}");
         for (time, value) in times.iter().zip(&values) {
             let expected = value.as_f64().unwrap();
-            let allowed = match check["kind"].as_str().unwrap() {
+            let allowed = match kind {
                 "steady" => {
                     let scale = check["scale"].as_f64().filter(|_| expected.abs() <= 0.0);
                     STEADY * scale.unwrap_or(expected.abs())
@@ -62,6 +65,7 @@ fn read(path: PathBuf) -> Reference {
             };
             samples.push(Sample {
                 quantity: quantity.to_owned(),
+                kind: kind.to_owned(),
                 time: time.as_u64().unwrap(),
                 expected,
                 allowed,
@@ -189,7 +193,7 @@ fn bits(reference: &Reference) -> String {
     format!("{:016x}", hash.finish())
 }
 
-fn hashes() -> BTreeMap<String, String> {
+pub fn hashes() -> BTreeMap<String, String> {
     let circuits = all().into_iter();
     circuits.map(|r| (r.name.clone(), bits(&r))).collect()
 }

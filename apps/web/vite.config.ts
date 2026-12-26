@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import brand from "../../brand.json" with { type: "json" };
+import { pages } from "./pages/plugin.ts";
 
 /** Only our own files may load or run, even if an attacker finds a way to add HTML. */
 const POLICY = [
@@ -82,7 +83,7 @@ const offline: Plugin = {
 export default defineConfig({
   // Relative addresses work on any host and in any folder.
   base: "./",
-  plugins: [react(), page, offline],
+  plugins: [react(), page, pages, offline],
   worker: { format: "es" },
   build: {
     target: ["chrome109", "edge109", "firefox115", "safari16.4"],

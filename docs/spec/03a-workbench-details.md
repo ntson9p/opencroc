@@ -208,6 +208,10 @@ An activity belongs to a lab. Each step has a text and may have a picture, a sce
 
 Checks are looked at ten times per second. What a student has done is not stored in the lab.
 
+The app brings its own activities along, see [03b](03b-activities.md). "Examples" in the top bar lists them by level, with their syllabus sections.
+
+A lab opens with its first graph or table. One that is added later comes to the front.
+
 An activity states its author, licence and syllabus sections. Its level is that of the lab, and its languages are those of its texts.
 
 ## Saving and sharing

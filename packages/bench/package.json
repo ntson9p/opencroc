@@ -6,7 +6,8 @@
   "license": "AGPL-3.0-only",
   "exports": {
     ".": "./src/index.ts",
-    "./colours.css": "./src/colours.css"
+    "./colours.css": "./src/colours.css",
+    "./translator": "./src/translator.ts"
   },
   "dependencies": {
     "@lab/engine-client": "0.0.0",

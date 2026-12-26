@@ -1,6 +1,6 @@
 import type { Language } from "@lab/bench";
 import brand from "../../../../brand.json" with { type: "json" };
-import { useTranslator } from "../i18n.ts";
+import { accuracyPage, LICENCES_PAGE, useTranslator } from "../i18n.ts";
 import { SYMBOLS, usePreferences } from "../preferences.ts";
 import { Check, Choice, Dialog } from "./controls.tsx";
 import { LanguageChoice } from "./Header.tsx";
@@ -38,12 +38,20 @@ export function SettingsDialog({
         />
       </div>
       <h3>{translator.text("about.title", { name: brand.name })}</h3>
-      <p>{translator.text("accuracy.reviewed")}</p>
+      <p>
+        {translator.text("accuracy.reviewed")}{" "}
+        <a href={accuracyPage(translator.language)} target="_blank" rel="noreferrer">
+          {translator.text("accuracy.tests")}
+        </a>
+      </p>
       <p>{translator.text("about.privacy")}</p>
       <p>
         {translator.text("about.free")}{" "}
         <a href={brand.repository} target="_blank" rel="noreferrer">
           {translator.text("about.source")}
+        </a>{" "}
+        <a href={LICENCES_PAGE} target="_blank" rel="noreferrer">
+          {translator.text("licences.title")}
         </a>
       </p>
       <form method="dialog" className="row end">

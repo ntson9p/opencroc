@@ -1,5 +1,6 @@
 //! Tests from the outside: scenes in, quantities out.
 
+mod accuracy;
 mod balance;
 mod edits;
 mod guards;

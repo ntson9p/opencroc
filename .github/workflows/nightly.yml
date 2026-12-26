@@ -25,6 +25,7 @@ jobs:
           export FIRST="${FIRST:-$((GITHUB_RUN_NUMBER * 10000))}"
           echo "Circuits from number $FIRST"
           cargo test --profile checked -p lab-circuit random -- --nocapture
+          cargo test --profile checked -p lab-circuit as_the_page_says -- --ignored
         env:
           RANDOM_CIRCUITS: ${{ inputs.circuits || '10000' }}
           FIRST: ${{ inputs.first }}

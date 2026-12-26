@@ -1,0 +1,1822 @@
+{
+  "about": "How far the circuit engine is off, for the accuracy page. Errors are parts of the value, or of the peak if the value changes. Written by crates/circuit/src/tests/accuracy.rs.",
+  "circuits": {
+    "ac-power": {
+      "changing": {
+        "error": 1.5e-6,
+        "values": 65
+      },
+      "steady": {
+        "error": 2.9e-10,
+        "values": 9
+      }
+    },
+    "ac-supply-with-coil": {
+      "changing": {
+        "error": 5e-6,
+        "values": 90
+      }
+    },
+    "adder-sum-with-carry": {
+      "logic": {
+        "error": 0.0,
+        "values": 54
+      }
+    },
+    "battery-runs-empty": {
+      "changing": {
+        "error": 0.00047,
+        "values": 42
+      },
+      "steady": {
+        "error": 1e-10,
+        "values": 8
+      }
+    },
+    "bell": {
+      "changing": {
+        "error": 8.2e-7,
+        "values": 32
+      }
+    },
+    "bell-behind-a-resistor": {
+      "changing": {
+        "error": 5.1e-7,
+        "values": 68
+      }
+    },
+    "binary-counter": {
+      "logic": {
+        "error": 0.0,
+        "values": 378
+      }
+    },
+    "bipolar-transistors-overload-break": {
+      "logic": {
+        "error": 0.0,
+        "values": 16
+      },
+      "steady": {
+        "error": 5.6e-8,
+        "values": 48
+      }
+    },
+    "bridge-rectifier": {
+      "changing": {
+        "error": 3.2e-8,
+        "values": 76
+      }
+    },
+    "bridge-rectifier-breaks-on-ac": {
+      "changing": {
+        "error": 2.3e-8,
+        "values": 40
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      }
+    },
+    "bridge-rectifier-smoothed": {
+      "changing": {
+        "error": 0.000011,
+        "values": 60
+      }
+    },
+    "bridge-rectifiers-overload-break": {
+      "logic": {
+        "error": 0.0,
+        "values": 8
+      },
+      "steady": {
+        "error": 7.7e-10,
+        "values": 20
+      }
+    },
+    "buzzer": {
+      "steady": {
+        "error": 1.7e-10,
+        "values": 8
+      }
+    },
+    "buzzer-for-12-volts": {
+      "steady": {
+        "error": 2.1e-10,
+        "values": 16
+      }
+    },
+    "capacitor-changed-while-charged": {
+      "changing": {
+        "error": 3.7e-7,
+        "values": 54
+      }
+    },
+    "capacitor-charging": {
+      "changing": {
+        "error": 0.000019,
+        "values": 65
+      }
+    },
+    "capacitor-discharge": {
+      "changing": {
+        "error": 5.2e-6,
+        "values": 62
+      }
+    },
+    "capacitor-overload-on-current-source": {
+      "changing": {
+        "error": 3.7e-6,
+        "values": 31
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      },
+      "steady": {
+        "error": 7.4e-10,
+        "values": 6
+      }
+    },
+    "capacitor-overvoltage-breaks": {
+      "logic": {
+        "error": 0.0,
+        "values": 10
+      },
+      "steady": {
+        "error": 1e-10,
+        "values": 4
+      }
+    },
+    "capacitor-power": {
+      "changing": {
+        "error": 1.2e-6,
+        "values": 108
+      }
+    },
+    "cell-is-charged-beyond-full": {
+      "changing": {
+        "error": 8.4e-7,
+        "values": 20
+      },
+      "steady": {
+        "error": 1.1e-11,
+        "values": 16
+      }
+    },
+    "cell-runs-down-and-is-charged": {
+      "changing": {
+        "error": 0.00045,
+        "values": 56
+      }
+    },
+    "charging-a-cell": {
+      "steady": {
+        "error": 2.1e-10,
+        "values": 10
+      }
+    },
+    "chips-forget-without-supply": {
+      "logic": {
+        "error": 0.0,
+        "values": 338
+      },
+      "steady": {
+        "error": 8e-8,
+        "values": 52
+      }
+    },
+    "circuit-breaker": {
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      },
+      "steady": {
+        "error": 4.2e-11,
+        "values": 15
+      }
+    },
+    "circuit-breaker-and-coil": {
+      "changing": {
+        "error": 1.7e-7,
+        "values": 28
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 13
+      }
+    },
+    "clock-and-inputs-without-delay": {
+      "logic": {
+        "error": 0.0,
+        "values": 34
+      }
+    },
+    "clock-gets-another-frequency": {
+      "logic": {
+        "error": 0.0,
+        "values": 84
+      }
+    },
+    "clock-high-at-the-start": {
+      "logic": {
+        "error": 0.0,
+        "values": 70
+      }
+    },
+    "clock-signal": {
+      "logic": {
+        "error": 0.0,
+        "values": 51
+      },
+      "steady": {
+        "error": 4.7e-11,
+        "values": 17
+      }
+    },
+    "cmos-inverter": {
+      "steady": {
+        "error": 2.4e-10,
+        "values": 12
+      }
+    },
+    "cmos-memory-cells": {
+      "steady": {
+        "error": 1e-9,
+        "values": 81
+      }
+    },
+    "coil-changed-while-running": {
+      "changing": {
+        "error": 2.5e-7,
+        "values": 54
+      }
+    },
+    "coil-current-growth": {
+      "changing": {
+        "error": 5.3e-7,
+        "values": 45
+      }
+    },
+    "coil-loses-its-path": {
+      "changing": {
+        "error": 2.6e-7,
+        "values": 48
+      },
+      "steady": {
+        "error": 1e-14,
+        "values": 3
+      }
+    },
+    "coil-with-protection-diode": {
+      "changing": {
+        "error": 8e-7,
+        "values": 49
+      }
+    },
+    "coils-overload-break": {
+      "changing": {
+        "error": 1.6e-7,
+        "values": 40
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 20
+      }
+    },
+    "common-emitter-amplifier": {
+      "changing": {
+        "error": 1.9e-7,
+        "values": 63
+      }
+    },
+    "comparator-hysteresis": {
+      "changing": {
+        "error": 2.5e-10,
+        "values": 20
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 20
+      },
+      "steady": {
+        "error": 4e-11,
+        "values": 20
+      }
+    },
+    "comparator-light-switch": {
+      "logic": {
+        "error": 0.0,
+        "values": 5
+      },
+      "steady": {
+        "error": 5.9e-9,
+        "values": 15
+      }
+    },
+    "comparator-pulse-width": {
+      "changing": {
+        "error": 6.1e-6,
+        "values": 44
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 22
+      }
+    },
+    "comparator-start": {
+      "logic": {
+        "error": 0.0,
+        "values": 14
+      },
+      "steady": {
+        "error": 4.4e-11,
+        "values": 14
+      }
+    },
+    "count-to-six": {
+      "logic": {
+        "error": 0.0,
+        "values": 45
+      }
+    },
+    "current-mirror": {
+      "steady": {
+        "error": 9.4e-10,
+        "values": 6
+      }
+    },
+    "current-source": {
+      "steady": {
+        "error": 1e-8,
+        "values": 15
+      }
+    },
+    "d-flip-flop": {
+      "logic": {
+        "error": 0.0,
+        "values": 120
+      }
+    },
+    "darlington-touch-switch": {
+      "steady": {
+        "error": 1.3e-6,
+        "values": 12
+      }
+    },
+    "darlingtons-overload-break": {
+      "logic": {
+        "error": 0.0,
+        "values": 8
+      },
+      "steady": {
+        "error": 6.3e-8,
+        "values": 24
+      }
+    },
+    "decade-counter": {
+      "logic": {
+        "error": 0.0,
+        "values": 280
+      }
+    },
+    "diode-current-voltage-curve": {
+      "steady": {
+        "error": 1.8e-9,
+        "values": 46
+      }
+    },
+    "diodes-overload-break": {
+      "logic": {
+        "error": 0.0,
+        "values": 20
+      },
+      "steady": {
+        "error": 2.2e-9,
+        "values": 36
+      }
+    },
+    "diodes-with-other-forward-voltages": {
+      "steady": {
+        "error": 1.8e-9,
+        "values": 32
+      }
+    },
+    "double-pole-switch": {
+      "logic": {
+        "error": 0.0,
+        "values": 3
+      },
+      "steady": {
+        "error": 6.8e-11,
+        "values": 12
+      }
+    },
+    "edits-at-the-same-moment": {
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      },
+      "steady": {
+        "error": 2.5e-11,
+        "values": 8
+      }
+    },
+    "edits-at-time-zero": {
+      "changing": {
+        "error": 1.2e-7,
+        "values": 33
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 11
+      }
+    },
+    "edits-taken-back": {
+      "changing": {
+        "error": 1.1e-10,
+        "values": 22
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 21
+      },
+      "steady": {
+        "error": 1.6e-8,
+        "values": 20
+      }
+    },
+    "eight-bit-adder": {
+      "logic": {
+        "error": 0.0,
+        "values": 100
+      }
+    },
+    "electromagnet": {
+      "changing": {
+        "error": 2.4e-7,
+        "values": 39
+      }
+    },
+    "electromagnet-with-parallel-resistor": {
+      "changing": {
+        "error": 1.3e-7,
+        "values": 60
+      }
+    },
+    "emitter-follower": {
+      "steady": {
+        "error": 3e-9,
+        "values": 6
+      }
+    },
+    "energy-from-supplies": {
+      "changing": {
+        "error": 2.9e-10,
+        "values": 40
+      },
+      "steady": {
+        "error": 4.1e-10,
+        "values": 32
+      }
+    },
+    "flip-flop-nmos": {
+      "steady": {
+        "error": 0.00036,
+        "values": 36
+      }
+    },
+    "flip-flop-npn": {
+      "steady": {
+        "error": 7.9e-10,
+        "values": 44
+      }
+    },
+    "flyback-converter": {
+      "changing": {
+        "error": 1.3e-6,
+        "values": 130
+      }
+    },
+    "four-bit-adder": {
+      "logic": {
+        "error": 0.0,
+        "values": 2816
+      }
+    },
+    "full-adder-from-gates": {
+      "logic": {
+        "error": 0.0,
+        "values": 16
+      }
+    },
+    "fuse": {
+      "logic": {
+        "error": 0.0,
+        "values": 5
+      },
+      "steady": {
+        "error": 6e-11,
+        "values": 8
+      }
+    },
+    "gate-delays": {
+      "logic": {
+        "error": 0.0,
+        "values": 97
+      }
+    },
+    "gates-hold-each-other": {
+      "logic": {
+        "error": 0.0,
+        "values": 68
+      }
+    },
+    "gates-with-four-inputs": {
+      "logic": {
+        "error": 0.0,
+        "values": 102
+      }
+    },
+    "gates-with-three-inputs": {
+      "logic": {
+        "error": 0.0,
+        "values": 54
+      }
+    },
+    "gates-with-two-inputs": {
+      "logic": {
+        "error": 0.0,
+        "values": 50
+      }
+    },
+    "ground-as-return-path": {
+      "steady": {
+        "error": 9.2e-10,
+        "values": 12
+      }
+    },
+    "half-wave-rectifier": {
+      "changing": {
+        "error": 3.5e-8,
+        "values": 57
+      }
+    },
+    "half-wave-rectifier-smoothed": {
+      "changing": {
+        "error": 0.00001,
+        "values": 44
+      }
+    },
+    "hand-generator": {
+      "changing": {
+        "error": 9.2e-12,
+        "values": 3
+      },
+      "steady": {
+        "error": 1.7e-10,
+        "values": 12
+      }
+    },
+    "hand-generator-and-ammeter": {
+      "steady": {
+        "error": 2e-10,
+        "values": 15
+      }
+    },
+    "heater-and-buzzer-overload-break": {
+      "changing": {
+        "error": 2.5e-6,
+        "values": 20
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 8
+      },
+      "steady": {
+        "error": 1.3e-10,
+        "values": 20
+      }
+    },
+    "heater-loses-heat": {
+      "changing": {
+        "error": 2.1e-10,
+        "values": 22
+      },
+      "steady": {
+        "error": 9.9e-11,
+        "values": 12
+      }
+    },
+    "heater-temperature": {
+      "changing": {
+        "error": 9.7e-10,
+        "values": 27
+      },
+      "steady": {
+        "error": 9.6e-11,
+        "values": 12
+      }
+    },
+    "ideal-transformer": {
+      "changing": {
+        "error": 2.1e-7,
+        "values": 85
+      }
+    },
+    "internal-resistance": {
+      "steady": {
+        "error": 4e-10,
+        "values": 30
+      }
+    },
+    "jk-flip-flop": {
+      "logic": {
+        "error": 0.0,
+        "values": 62
+      }
+    },
+    "johnson-counter": {
+      "logic": {
+        "error": 0.0,
+        "values": 152
+      }
+    },
+    "lamp-changed-while-hot": {
+      "changing": {
+        "error": 9e-6,
+        "values": 68
+      }
+    },
+    "lamp-current-voltage-curve": {
+      "steady": {
+        "error": 0.000012,
+        "values": 24
+      }
+    },
+    "lamp-overload-breaks": {
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      },
+      "steady": {
+        "error": 4e-8,
+        "values": 5
+      }
+    },
+    "lamp-overload-limit": {
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      },
+      "steady": {
+        "error": 2.1e-10,
+        "values": 10
+      }
+    },
+    "lamp-switch-on": {
+      "changing": {
+        "error": 2.8e-6,
+        "values": 48
+      }
+    },
+    "lamp-warms-up": {
+      "changing": {
+        "error": 0.000011,
+        "values": 56
+      }
+    },
+    "lamps-in-parallel": {
+      "steady": {
+        "error": 3.4e-10,
+        "values": 20
+      }
+    },
+    "lamps-in-series": {
+      "steady": {
+        "error": 3.8e-8,
+        "values": 14
+      }
+    },
+    "latch-from-nor-gates": {
+      "logic": {
+        "error": 0.0,
+        "values": 16
+      }
+    },
+    "lc-oscillation": {
+      "changing": {
+        "error": 4e-6,
+        "values": 72
+      }
+    },
+    "ldr-divider": {
+      "steady": {
+        "error": 9.9e-9,
+        "values": 18
+      }
+    },
+    "led-overload-breaks": {
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      },
+      "steady": {
+        "error": 1.5e-10,
+        "values": 12
+      }
+    },
+    "led-with-resistor": {
+      "steady": {
+        "error": 2.9e-9,
+        "values": 16
+      }
+    },
+    "limited-charge": {
+      "changing": {
+        "error": 0.000068,
+        "values": 33
+      }
+    },
+    "logic-drives-led": {
+      "logic": {
+        "error": 0.0,
+        "values": 3
+      },
+      "steady": {
+        "error": 1.7e-10,
+        "values": 6
+      }
+    },
+    "logic-input-at-half-the-supply": {
+      "logic": {
+        "error": 0.0,
+        "values": 10
+      }
+    },
+    "logic-input-threshold": {
+      "logic": {
+        "error": 0.0,
+        "values": 6
+      },
+      "steady": {
+        "error": 9.3e-11,
+        "values": 6
+      }
+    },
+    "logic-inputs-from-own-ground": {
+      "logic": {
+        "error": 0.0,
+        "values": 112
+      },
+      "steady": {
+        "error": 1.1e-7,
+        "values": 56
+      }
+    },
+    "logic-output-under-load": {
+      "logic": {
+        "error": 0.0,
+        "values": 9
+      },
+      "steady": {
+        "error": 1e-10,
+        "values": 12
+      }
+    },
+    "logic-settles-at-the-start": {
+      "logic": {
+        "error": 0.0,
+        "values": 39
+      },
+      "steady": {
+        "error": 4.7e-11,
+        "values": 3
+      }
+    },
+    "losses-in-contacts": {
+      "logic": {
+        "error": 0.0,
+        "values": 2
+      },
+      "steady": {
+        "error": 1.5e-10,
+        "values": 24
+      }
+    },
+    "loudspeaker": {
+      "changing": {
+        "error": 8.1e-7,
+        "values": 13
+      },
+      "steady": {
+        "error": 2.1e-6,
+        "values": 6
+      }
+    },
+    "loudspeaker-power": {
+      "changing": {
+        "error": 1.1e-6,
+        "values": 57
+      },
+      "steady": {
+        "error": 6.5e-6,
+        "values": 3
+      }
+    },
+    "mains-power-supply": {
+      "changing": {
+        "error": 4.3e-6,
+        "values": 110
+      }
+    },
+    "mosfet-pairs-without-enough-gain": {
+      "steady": {
+        "error": 7.3e-10,
+        "values": 32
+      }
+    },
+    "mosfets-overload-break": {
+      "logic": {
+        "error": 0.0,
+        "values": 12
+      },
+      "steady": {
+        "error": 1.1e-10,
+        "values": 30
+      }
+    },
+    "motor-changed-while-running": {
+      "changing": {
+        "error": 1.2e-6,
+        "values": 124
+      }
+    },
+    "motor-overload-breaks": {
+      "changing": {
+        "error": 6.5e-6,
+        "values": 52
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      }
+    },
+    "motor-speed-control": {
+      "changing": {
+        "error": 1.4e-7,
+        "values": 36
+      }
+    },
+    "motor-start": {
+      "changing": {
+        "error": 2.2e-7,
+        "values": 64
+      }
+    },
+    "motor-with-friction": {
+      "changing": {
+        "error": 1.3e-6,
+        "values": 90
+      }
+    },
+    "motor-with-load": {
+      "steady": {
+        "error": 7.9e-7,
+        "values": 12
+      }
+    },
+    "multivibrator-equal-halves": {
+      "changing": {
+        "error": 0.000012,
+        "values": 84
+      }
+    },
+    "multivibrator-pnp": {
+      "changing": {
+        "error": 0.000053,
+        "values": 90
+      }
+    },
+    "multivibrator-unequal-halves": {
+      "changing": {
+        "error": 0.000091,
+        "values": 102
+      }
+    },
+    "new-frequency-keeps-phase": {
+      "changing": {
+        "error": 7.1e-11,
+        "values": 63
+      }
+    },
+    "night-light": {
+      "steady": {
+        "error": 4.4e-7,
+        "values": 12
+      }
+    },
+    "nmos-body-diode": {
+      "steady": {
+        "error": 9.1e-11,
+        "values": 9
+      }
+    },
+    "nmos-output-curves": {
+      "steady": {
+        "error": 2.4e-10,
+        "values": 23
+      }
+    },
+    "npn-switch": {
+      "steady": {
+        "error": 1.6e-8,
+        "values": 16
+      }
+    },
+    "ntc-thermistor": {
+      "steady": {
+        "error": 1.5e-8,
+        "values": 15
+      }
+    },
+    "ohmmeter": {
+      "logic": {
+        "error": 0.0,
+        "values": 3
+      },
+      "steady": {
+        "error": 6.4e-9,
+        "values": 5
+      }
+    },
+    "ohms-law": {
+      "steady": {
+        "error": 3.4e-10,
+        "values": 30
+      }
+    },
+    "op-amp-buffer": {
+      "steady": {
+        "error": 6.7e-9,
+        "values": 6
+      }
+    },
+    "op-amp-chooses-a-rail": {
+      "steady": {
+        "error": 3.7e-6,
+        "values": 12
+      }
+    },
+    "op-amp-difference": {
+      "steady": {
+        "error": 1.4e-9,
+        "values": 3
+      }
+    },
+    "op-amp-feedback-reversed": {
+      "steady": {
+        "error": 1e-8,
+        "values": 6
+      }
+    },
+    "op-amp-input-resistance": {
+      "steady": {
+        "error": 1.3e-6,
+        "values": 6
+      }
+    },
+    "op-amp-integrator": {
+      "changing": {
+        "error": 1e-10,
+        "values": 34
+      }
+    },
+    "op-amp-inverting": {
+      "changing": {
+        "error": 9.7e-10,
+        "values": 54
+      }
+    },
+    "op-amp-leaves-its-balance": {
+      "changing": {
+        "error": 0.000015,
+        "values": 29
+      },
+      "steady": {
+        "error": 4.8e-11,
+        "values": 3
+      }
+    },
+    "op-amp-limited-bandwidth": {
+      "changing": {
+        "error": 3.5e-6,
+        "values": 20
+      }
+    },
+    "op-amp-non-inverting": {
+      "steady": {
+        "error": 1.9e-8,
+        "values": 17
+      }
+    },
+    "op-amp-oscillator": {
+      "changing": {
+        "error": 9.4e-6,
+        "values": 20
+      },
+      "steady": {
+        "error": 0.0,
+        "values": 20
+      }
+    },
+    "op-amp-oscillator-from-rest": {
+      "changing": {
+        "error": 0.000048,
+        "values": 22
+      },
+      "steady": {
+        "error": 0.0,
+        "values": 22
+      }
+    },
+    "op-amp-oscillator-real": {
+      "changing": {
+        "error": 0.0018,
+        "values": 34
+      }
+    },
+    "op-amp-output-limits": {
+      "steady": {
+        "error": 1.9e-9,
+        "values": 6
+      }
+    },
+    "op-amp-schmitt-trigger": {
+      "changing": {
+        "error": 1.3e-10,
+        "values": 19
+      },
+      "steady": {
+        "error": 6.7e-9,
+        "values": 38
+      }
+    },
+    "op-amp-schmitt-trigger-start": {
+      "steady": {
+        "error": 0.000017,
+        "values": 26
+      }
+    },
+    "op-amp-slew-rate": {
+      "changing": {
+        "error": 8.2e-6,
+        "values": 19
+      }
+    },
+    "op-amp-stays-in-balance": {
+      "changing": {
+        "error": 6.9e-6,
+        "values": 23
+      },
+      "steady": {
+        "error": 0.0,
+        "values": 10
+      }
+    },
+    "op-amp-summing": {
+      "steady": {
+        "error": 1.6e-6,
+        "values": 4
+      }
+    },
+    "op-amp-uneven-rails": {
+      "steady": {
+        "error": 5.9e-9,
+        "values": 8
+      }
+    },
+    "oscilloscope": {
+      "changing": {
+        "error": 5e-7,
+        "values": 28
+      }
+    },
+    "overload-with-a-pause": {
+      "logic": {
+        "error": 0.0,
+        "values": 7
+      },
+      "steady": {
+        "error": 0.0,
+        "values": 14
+      }
+    },
+    "parallel-resonance": {
+      "changing": {
+        "error": 1.1e-6,
+        "values": 48
+      },
+      "steady": {
+        "error": 8.9e-7,
+        "values": 2
+      }
+    },
+    "phase-is-added": {
+      "changing": {
+        "error": 4.2e-10,
+        "values": 60
+      }
+    },
+    "pieces-with-their-own-zero": {
+      "changing": {
+        "error": 5.1e-10,
+        "values": 56
+      },
+      "steady": {
+        "error": 1.2e-9,
+        "values": 32
+      }
+    },
+    "pmos-high-side-switch": {
+      "steady": {
+        "error": 5.3e-8,
+        "values": 9
+      }
+    },
+    "pmos-in-both-directions": {
+      "steady": {
+        "error": 2.4e-10,
+        "values": 20
+      }
+    },
+    "pnp-switch": {
+      "steady": {
+        "error": 2.7e-8,
+        "values": 11
+      }
+    },
+    "polarity-reversal": {
+      "steady": {
+        "error": 2.2e-10,
+        "values": 15
+      }
+    },
+    "potential-divider": {
+      "steady": {
+        "error": 0.00001,
+        "values": 40
+      }
+    },
+    "potentiometer-overload-breaks": {
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      },
+      "steady": {
+        "error": 3.2e-10,
+        "values": 10
+      }
+    },
+    "potentiometer-power": {
+      "steady": {
+        "error": 1.6e-9,
+        "values": 24
+      }
+    },
+    "protected-parts": {
+      "logic": {
+        "error": 0.0,
+        "values": 15
+      },
+      "steady": {
+        "error": 1.3e-10,
+        "values": 10
+      }
+    },
+    "ptc-thermistor": {
+      "steady": {
+        "error": 1.2e-9,
+        "values": 14
+      }
+    },
+    "push-pull-output": {
+      "changing": {
+        "error": 1.1e-7,
+        "values": 60
+      }
+    },
+    "rc-high-pass": {
+      "changing": {
+        "error": 9.8e-7,
+        "values": 16
+      }
+    },
+    "rc-low-pass": {
+      "changing": {
+        "error": 1.2e-6,
+        "values": 34
+      }
+    },
+    "relay-driver": {
+      "changing": {
+        "error": 8e-7,
+        "values": 38
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      },
+      "steady": {
+        "error": 8.6e-11,
+        "values": 14
+      }
+    },
+    "relay-reaction-time": {
+      "changing": {
+        "error": 8.5e-7,
+        "values": 36
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 17
+      },
+      "steady": {
+        "error": 1.6e-10,
+        "values": 34
+      }
+    },
+    "relay-short-pulse": {
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      },
+      "steady": {
+        "error": 6.5e-11,
+        "values": 24
+      }
+    },
+    "relay-that-holds-itself": {
+      "logic": {
+        "error": 0.0,
+        "values": 5
+      },
+      "steady": {
+        "error": 1.2e-8,
+        "values": 15
+      }
+    },
+    "relay-thresholds": {
+      "logic": {
+        "error": 0.0,
+        "values": 5
+      },
+      "steady": {
+        "error": 4.5e-9,
+        "values": 25
+      }
+    },
+    "relay-without-protection-diode": {
+      "changing": {
+        "error": 4e-7,
+        "values": 16
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 15
+      },
+      "steady": {
+        "error": 1.8e-10,
+        "values": 33
+      }
+    },
+    "relays-overload-break": {
+      "logic": {
+        "error": 0.0,
+        "values": 16
+      },
+      "steady": {
+        "error": 2.1e-8,
+        "values": 30
+      }
+    },
+    "resistor-overload-breaks": {
+      "logic": {
+        "error": 0.0,
+        "values": 8
+      },
+      "steady": {
+        "error": 2.7e-11,
+        "values": 12
+      }
+    },
+    "resistor-overload-on-ac": {
+      "changing": {
+        "error": 2.1e-10,
+        "values": 20
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      }
+    },
+    "ring-of-three-inverters": {
+      "logic": {
+        "error": 0.0,
+        "values": 60
+      }
+    },
+    "ripple-counter": {
+      "logic": {
+        "error": 0.0,
+        "values": 90
+      }
+    },
+    "rlc-above-resonance": {
+      "changing": {
+        "error": 5.1e-7,
+        "values": 30
+      },
+      "steady": {
+        "error": 4.6e-6,
+        "values": 4
+      }
+    },
+    "rlc-critically-damped": {
+      "changing": {
+        "error": 9.8e-7,
+        "values": 30
+      }
+    },
+    "rlc-overdamped": {
+      "changing": {
+        "error": 8.6e-7,
+        "values": 30
+      }
+    },
+    "rlc-resonance": {
+      "changing": {
+        "error": 8.1e-7,
+        "values": 30
+      },
+      "steady": {
+        "error": 7.4e-6,
+        "values": 4
+      }
+    },
+    "rlc-underdamped": {
+      "changing": {
+        "error": 9.2e-6,
+        "values": 45
+      }
+    },
+    "rms-after-new-frequency": {
+      "changing": {
+        "error": 2.1e-10,
+        "values": 16
+      },
+      "steady": {
+        "error": 9.3e-9,
+        "values": 18
+      }
+    },
+    "rms-during-the-first-new-period": {
+      "changing": {
+        "error": 3.2e-6,
+        "values": 72
+      }
+    },
+    "rms-of-two-frequencies": {
+      "steady": {
+        "error": 2.9e-7,
+        "values": 36
+      }
+    },
+    "rms-without-supply": {
+      "changing": {
+        "error": 8.3e-6,
+        "values": 33
+      }
+    },
+    "schmitt-inverter": {
+      "logic": {
+        "error": 0.0,
+        "values": 48
+      }
+    },
+    "schmitt-inverter-start": {
+      "logic": {
+        "error": 0.0,
+        "values": 18
+      }
+    },
+    "schmitt-oscillator": {
+      "changing": {
+        "error": 0.00001,
+        "values": 18
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 18
+      }
+    },
+    "semiconductor-overload-breaks": {
+      "logic": {
+        "error": 0.0,
+        "values": 18
+      },
+      "steady": {
+        "error": 9.2e-6,
+        "values": 14
+      }
+    },
+    "sensors-overload-break": {
+      "logic": {
+        "error": 0.0,
+        "values": 16
+      },
+      "steady": {
+        "error": 2.8e-10,
+        "values": 40
+      }
+    },
+    "series-and-parallel-resistors": {
+      "steady": {
+        "error": 3.1e-10,
+        "values": 14
+      }
+    },
+    "shift-register": {
+      "logic": {
+        "error": 0.0,
+        "values": 232
+      }
+    },
+    "shift-register-value": {
+      "logic": {
+        "error": 0.0,
+        "values": 78
+      }
+    },
+    "short-pulses-disappear": {
+      "logic": {
+        "error": 0.0,
+        "values": 56
+      }
+    },
+    "signal-generator-energy": {
+      "changing": {
+        "error": 2.4e-10,
+        "values": 55
+      }
+    },
+    "slow-fuse": {
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      },
+      "steady": {
+        "error": 2.7e-10,
+        "values": 10
+      }
+    },
+    "solar-cell": {
+      "steady": {
+        "error": 2.6e-10,
+        "values": 30
+      }
+    },
+    "solenoid": {
+      "logic": {
+        "error": 0.0,
+        "values": 5
+      },
+      "steady": {
+        "error": 5.9e-8,
+        "values": 10
+      }
+    },
+    "solenoid-reaction-time": {
+      "changing": {
+        "error": 0.000033,
+        "values": 48
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 13
+      }
+    },
+    "split-supply": {
+      "steady": {
+        "error": 1.9e-10,
+        "values": 8
+      }
+    },
+    "square-wave-into-rc": {
+      "changing": {
+        "error": 1.7e-7,
+        "values": 40
+      }
+    },
+    "sr-latch": {
+      "logic": {
+        "error": 0.0,
+        "values": 28
+      }
+    },
+    "switches": {
+      "logic": {
+        "error": 0.0,
+        "values": 18
+      },
+      "steady": {
+        "error": 3.4e-10,
+        "values": 42
+      }
+    },
+    "timer-555-astable": {
+      "changing": {
+        "error": 0.000011,
+        "values": 21
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 21
+      },
+      "steady": {
+        "error": 0.000011,
+        "values": 21
+      }
+    },
+    "timer-555-control-and-reset": {
+      "logic": {
+        "error": 0.0,
+        "values": 12
+      },
+      "steady": {
+        "error": 0.000026,
+        "values": 24
+      }
+    },
+    "timer-555-monostable": {
+      "changing": {
+        "error": 0.000017,
+        "values": 20
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 20
+      },
+      "steady": {
+        "error": 0.000018,
+        "values": 20
+      }
+    },
+    "timer-555-reaction-time": {
+      "changing": {
+        "error": 0.0019,
+        "values": 23
+      },
+      "logic": {
+        "error": 0.0,
+        "values": 23
+      }
+    },
+    "timer-555-reset-level": {
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      },
+      "steady": {
+        "error": 9.1e-9,
+        "values": 12
+      }
+    },
+    "transformer": {
+      "changing": {
+        "error": 2.2e-6,
+        "values": 76
+      }
+    },
+    "transformer-loses-primary-path": {
+      "changing": {
+        "error": 1.2e-6,
+        "values": 109
+      }
+    },
+    "transformer-loses-secondary-path": {
+      "changing": {
+        "error": 8.9e-7,
+        "values": 84
+      }
+    },
+    "transformer-with-loose-coupling": {
+      "changing": {
+        "error": 8.7e-7,
+        "values": 95
+      }
+    },
+    "transistor-bias-point": {
+      "steady": {
+        "error": 1.1e-8,
+        "values": 18
+      }
+    },
+    "triangle-wave-into-rl": {
+      "changing": {
+        "error": 1.4e-7,
+        "values": 20
+      }
+    },
+    "two-batteries-two-loops": {
+      "steady": {
+        "error": 2.2e-10,
+        "values": 16
+      }
+    },
+    "two-capacitors-share-charge": {
+      "changing": {
+        "error": 1.5e-6,
+        "values": 40
+      }
+    },
+    "two-digit-counter": {
+      "logic": {
+        "error": 0.0,
+        "values": 57
+      }
+    },
+    "two-way-switching": {
+      "steady": {
+        "error": 6.4e-11,
+        "values": 25
+      }
+    },
+    "voltage-across-broken-parts": {
+      "logic": {
+        "error": 0.0,
+        "values": 20
+      },
+      "steady": {
+        "error": 1.5e-9,
+        "values": 69
+      }
+    },
+    "voltage-doubler": {
+      "changing": {
+        "error": 9.9e-7,
+        "values": 57
+      }
+    },
+    "voltage-rails": {
+      "steady": {
+        "error": 6.8e-10,
+        "values": 16
+      }
+    },
+    "voltage-regulator": {
+      "steady": {
+        "error": 3.1e-10,
+        "values": 24
+      }
+    },
+    "voltage-regulator-for-3-volts": {
+      "steady": {
+        "error": 5.5e-10,
+        "values": 16
+      }
+    },
+    "waveforms": {
+      "changing": {
+        "error": 1.1e-9,
+        "values": 120
+      }
+    },
+    "wheatstone-bridge": {
+      "steady": {
+        "error": 2e-8,
+        "values": 10
+      }
+    },
+    "wired-logic-split-supply": {
+      "logic": {
+        "error": 0.0,
+        "values": 4
+      },
+      "steady": {
+        "error": 5e-8,
+        "values": 6
+      }
+    },
+    "wired-logic-starts-and-stops": {
+      "logic": {
+        "error": 0.0,
+        "values": 8
+      },
+      "steady": {
+        "error": 1e-8,
+        "values": 8
+      }
+    },
+    "wired-logic-supply": {
+      "logic": {
+        "error": 0.0,
+        "values": 5
+      },
+      "steady": {
+        "error": 0.00001,
+        "values": 12
+      }
+    },
+    "wired-logic-supply-current": {
+      "logic": {
+        "error": 0.0,
+        "values": 2
+      },
+      "steady": {
+        "error": 1e-6,
+        "values": 18
+      }
+    },
+    "zener-clipper": {
+      "changing": {
+        "error": 1.9e-7,
+        "values": 57
+      }
+    },
+    "zener-diode-curve": {
+      "steady": {
+        "error": 1.3e-8,
+        "values": 21
+      }
+    },
+    "zener-diodes-overload-break": {
+      "logic": {
+        "error": 0.0,
+        "values": 8
+      },
+      "steady": {
+        "error": 3.7e-10,
+        "values": 16
+      }
+    },
+    "zener-regulator": {
+      "steady": {
+        "error": 7.7e-10,
+        "values": 17
+      }
+    }
+  },
+  "engine": "ab42d0841266cb05",
+  "grades": {
+    "checked": 244,
+    "trendOnly": [
+      "circuit.bell.broken",
+      "circuit.bell.loudness",
+      "circuit.bridgeRectifier.broken",
+      "circuit.buzzer.broken",
+      "circuit.buzzer.loudness",
+      "circuit.capacitor.broken",
+      "circuit.darlington.broken",
+      "circuit.diode.broken",
+      "circuit.electrolyticCapacitor.broken",
+      "circuit.electromagnet.broken",
+      "circuit.fuse.broken",
+      "circuit.heater.broken",
+      "circuit.lamp.brightness",
+      "circuit.lamp.broken",
+      "circuit.ldr.broken",
+      "circuit.led.brightness",
+      "circuit.led.broken",
+      "circuit.loudspeaker.broken",
+      "circuit.loudspeaker.soundLevel",
+      "circuit.motor.broken",
+      "circuit.nmos.broken",
+      "circuit.npn.broken",
+      "circuit.ntcThermistor.broken",
+      "circuit.pmos.broken",
+      "circuit.pnp.broken",
+      "circuit.potentiometer.broken",
+      "circuit.ptcThermistor.broken",
+      "circuit.relayDpdt.broken",
+      "circuit.relaySpdt.broken",
+      "circuit.resistor.broken",
+      "circuit.schottkyDiode.broken",
+      "circuit.solenoid.broken",
+      "circuit.variableResistor.broken",
+      "circuit.zenerDiode.broken"
+    ]
+  },
+  "mistakes": 56,
+  "random": {
+    "circuits": 10000,
+    "compared": 907,
+    "overHalfPercent": 3,
+    "overHundredthPercent": 10,
+    "overTenthPercent": 7,
+    "readings": 1240981,
+    "solved": 9667,
+    "unsolved": 8,
+    "withBrokenParts": 620,
+    "worseThanStated": 323
+  }
+}

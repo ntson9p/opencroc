@@ -168,27 +168,27 @@ fn wrong(engine: &CircuitEngine, state: &State, definitions: &BTreeMap<String, J
 }
 
 #[derive(Default, Debug)]
-struct Tally {
-    solved: u32,
+pub struct Tally {
+    pub solved: u32,
     /// Numbers of the circuits.
     errors: BTreeMap<String, Vec<u64>>,
     unbalanced: Vec<u64>,
-    broken: u32,
+    pub broken: u32,
     /// Runs that were repeated from a saved state.
     compared: u32,
     wrong: Vec<String>,
     /// Readings with a tolerance, and how many of them are worse than that.
-    promises: u32,
-    broken_promises: u32,
+    pub promises: u32,
+    pub broken_promises: u32,
     /// Circuits in which one of these is not practically zero.
     noticeable: u32,
     /// Largest error of each circuit, and its number.
-    errors_found: Vec<(f64, u64)>,
+    pub errors_found: Vec<(f64, u64)>,
 }
 
 impl Tally {
     /// Circuits that the engine gave up without naming a part.
-    fn unsolved(&self) -> usize {
+    pub fn unsolved(&self) -> usize {
         let errors = self.errors.iter();
         let vague = errors
             .filter(|(name, _)| name.ends_with("CircuitUnsolved") || name.ends_with("TooFast"));
@@ -201,7 +201,7 @@ impl Tally {
     }
 }
 
-fn try_circuit(seed: u64, definitions: &BTreeMap<String, Json>, tally: &mut Tally) {
+pub fn try_circuit(seed: u64, definitions: &BTreeMap<String, Json>, tally: &mut Tally) {
     let scene = circuit(&mut Random(seed), definitions);
     let mut engine = match CircuitEngine::load(&scene) {
         Ok(engine) => engine,
@@ -258,8 +258,10 @@ fn shown() -> usize {
 }
 
 /// Shares the circuits between all processors. One tally per processor.
-fn side_by_side(work: impl Fn(u64, &mut Tally) + Sync) -> Vec<Tally> {
-    let (first, count) = numbers();
+pub fn side_by_side(
+    (first, count): (u64, u64),
+    work: impl Fn(u64, &mut Tally) + Sync,
+) -> Vec<Tally> {
     let threads = std::thread::available_parallelism().map_or(1, usize::from);
     std::thread::scope(|scope| {
         let workers: Vec<_> = (0..threads as u64)
@@ -285,7 +287,9 @@ fn side_by_side(work: impl Fn(u64, &mut Tally) + Sync) -> Vec<Tally> {
 fn random_circuits_solve_or_give_a_named_error() {
     let (_, count) = numbers();
     let definitions = definitions();
-    let tallies = side_by_side(|seed, tally| try_circuit(seed, &definitions, tally));
+    let tallies = side_by_side(numbers(), |seed, tally| {
+        try_circuit(seed, &definitions, tally)
+    });
     let solved: u32 = tallies.iter().map(|tally| tally.solved).sum();
     let broken: u32 = tallies.iter().map(|tally| tally.broken).sum();
     println!("{solved} of {count} solved, {broken} of them with broken parts");
@@ -434,7 +438,9 @@ fn try_edits(seed: u64, definitions: &BTreeMap<String, Json>, tally: &mut Tally)
 #[test]
 fn random_circuits_can_be_edited_and_saved() {
     let definitions = definitions();
-    let tallies = side_by_side(|seed, tally| try_edits(seed, &definitions, tally));
+    let tallies = side_by_side(numbers(), |seed, tally| {
+        try_edits(seed, &definitions, tally)
+    });
     let edits: u32 = tallies.iter().map(|tally| tally.solved).sum();
     let (_, count) = numbers();
     let compared: u32 = tallies.iter().map(|tally| tally.compared).sum();
@@ -589,43 +595,44 @@ fn compare(scene: &SceneInput) -> Option<(f64, Promises)> {
 }
 
 /// Compares a tenth of the circuits, because this takes long.
-///
+pub fn try_finer(seed: u64, definitions: &BTreeMap<String, Json>, tally: &mut Tally) {
+    if !seed.is_multiple_of(10) {
+        return;
+    }
+    let scene = circuit(&mut Random(seed), definitions);
+    let Some((error, promises)) = compare(&scene) else {
+        return;
+    };
+    let Promises {
+        count,
+        broken,
+        noticeable,
+        worst,
+    } = promises;
+    tally.errors_found.push((error, seed));
+    tally.promises += count;
+    tally.broken_promises += broken;
+    if let Some((most, k)) = worst {
+        let firsts = CircuitEngine::load(&scene).unwrap().firsts;
+        let part = firsts.partition_point(|first| *first <= k) - 1;
+        let kind = &scene.parts[part].kind;
+        let number = k - firsts[part];
+        let text = format!(
+            "{broken}, {noticeable} of them over 1e-8, {most:.1e} times at most: {kind} reading {number}"
+        );
+        tally.noticeable += u32::from(noticeable > 0);
+        tally.wrong.push(format!("circuit {seed}: {text}"));
+    }
+}
+
 /// Some random circuits have no exact answer: an unstable balance can tip over at
 /// any moment, and a node that only leakage holds next to a short circuit of
 /// hundreds of amperes has no certain potential.
 #[test]
 fn random_circuits_agree_with_a_much_finer_calculation() {
     let definitions = definitions();
-    let tallies = side_by_side(|seed, tally| {
-        let scene = circuit(&mut Random(seed), &definitions);
-        if seed % 10 != 0 {
-            return;
-        }
-        if let Some((
-            error,
-            Promises {
-                count,
-                broken,
-                noticeable,
-                worst,
-            },
-        )) = compare(&scene)
-        {
-            tally.errors_found.push((error, seed));
-            tally.promises += count;
-            tally.broken_promises += broken;
-            if let Some((most, k)) = worst {
-                let firsts = CircuitEngine::load(&scene).unwrap().firsts;
-                let part = firsts.partition_point(|first| *first <= k) - 1;
-                let kind = &scene.parts[part].kind;
-                let number = k - firsts[part];
-                let text = format!(
-                    "{broken}, {noticeable} of them over 1e-8, {most:.1e} times at most: {kind} reading {number}"
-                );
-                tally.noticeable += u32::from(noticeable > 0);
-                tally.wrong.push(format!("circuit {seed}: {text}"));
-            }
-        }
+    let tallies = side_by_side(numbers(), |seed, tally| {
+        try_finer(seed, &definitions, tally);
     });
     let promises: u32 = tallies.iter().map(|tally| tally.promises).sum();
     let broken: u32 = tallies.iter().map(|tally| tally.broken_promises).sum();

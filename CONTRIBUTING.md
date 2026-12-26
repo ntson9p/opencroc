@@ -53,9 +53,9 @@ For the circuit engine:
 | `RANDOM_CIRCUITS=10000 cargo test --profile checked -p lab-circuit random -- --nocapture` | 10,000 random circuits, as every night |
 | `cargo test --profile checked -p lab-circuit margins -- --ignored --nocapture` | How close each reference circuit comes to its tolerance |
 | `CIRCUITS=73 cargo test --profile checked -p lab-circuit smallest -- --ignored --nocapture` | Removes everything from random circuit 73 that does not matter for its result |
-| `cargo test --profile checked -p lab-circuit record -- --ignored` | Records the exact results again |
+| `cargo test --profile checked -p lab-circuit record -- --ignored` | Records the exact results again, and the errors that the accuracy page shows |
 
-Recording again is needed after every change that affects the last digits. Do it only when all other tests pass, and say in the change why the digits differ.
+Recording again is needed after every change that affects the last digits. Do it only when all other tests pass, and say in the change why the digits differ. If an error on the accuracy page became larger, say why that is acceptable.
 
 ## Where things are
 
@@ -72,13 +72,14 @@ Recording again is needed after every change that affects the last digits. Do it
 | `packages/render` | Artwork and drawing |
 | `packages/bench` | What the app and the live view share: words, readings, switches, the moving stage |
 | `packages/mcp-server` | The tools for AI agents |
-| `apps/web` | The app |
+| `apps/web` | The app. `pages` has the pages beside it: accuracy and licences |
 | `apps/mcp` | The MCP program, with its drawing and its live view for chat apps |
 | `data/parts` | One file per part: names, properties, limits |
 | `data/chemistry` | Substances, ions and constants, with a source for every value. [How to add one](data/chemistry/README.md) |
 | `i18n` | Every text of the app |
 | `tests/reference` | Trusted values |
-| `tests/recorded` | Exact results of our own engines, to notice any difference between devices |
+| `tests/recorded` | Exact results of our own engines, to notice any difference between devices, and how far they are off |
+| `lessons` | The activities in the app. `order.json` lists them by level. `tests/lessons/solutions.ts` works through each one |
 | `tests/files` | Old lab files that must stay readable |
 | `tests/agents` | How well AI agents manage with the tools |
 

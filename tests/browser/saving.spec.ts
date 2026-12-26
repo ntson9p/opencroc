@@ -273,5 +273,7 @@ test("after the first visit the app works without a network", async ({
   // Files that are only loaded when they are needed are there as well.
   await choose(page, "Examples");
   await expect(page.getByRole("dialog").getByRole("listitem")).not.toHaveCount(0);
+  await page.goto("/accuracy.vi.html");
+  await expect(page.getByRole("table")).toBeVisible();
   await context.setOffline(false);
 });

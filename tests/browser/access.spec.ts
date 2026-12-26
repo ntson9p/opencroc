@@ -440,3 +440,48 @@ test("the app starts with the language of the browser", async ({ browser }) => {
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");
   await context.close();
 });
+
+test("the results of all tests and the licences can be read, in each language", async ({
+  page,
+}) => {
+  for (const address of ["/accuracy.en.html", "/accuracy.vi.html", "/licences.html"]) {
+    await page.goto(address);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await check(page);
+    // Only the table may be wider than the screen.
+    await page.setViewportSize({ width: 320, height: 640 });
+    const tooWide = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(tooWide, address).toBe(0);
+    await page.setViewportSize({ width: 1366, height: 768 });
+  }
+});
+
+test("the settings and each reading lead to the results of all tests", async ({ page }) => {
+  await page.goto("/");
+  await openLabIn(page, labOf([part("resistor1", [0, 0])]));
+  await choose(page, "Settings");
+  const links = page.getByRole("dialog").getByRole("link");
+  const [licences] = await Promise.all([
+    page.waitForEvent("popup"),
+    links.filter({ hasText: "Licences" }).click(),
+  ]);
+  await expect(licences.getByText("react-dom")).toBeVisible();
+  await expect(links.filter({ hasText: "Results of all tests" })).toHaveAttribute(
+    "href",
+    "./accuracy.en.html",
+  );
+  await close(page);
+
+  await partsOn(page, /^Resistor/).focus();
+  await page.keyboard.press("Enter");
+  await showArea(page, "Properties");
+  await page.getByRole("button", { name: "How accurate is this? Current" }).click();
+  const [results] = await Promise.all([
+    page.waitForEvent("popup"),
+    page.getByRole("link", { name: "Results of all tests" }).click(),
+  ]);
+  await expect(results.getByRole("heading", { level: 1 })).toHaveText(/^How accurate is/);
+  await expect(results.getByRole("rowheader")).toHaveCount(232);
+});

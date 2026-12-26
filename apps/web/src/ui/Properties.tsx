@@ -16,7 +16,7 @@ import {
 import { useId, useState } from "react";
 import brand from "../../../../brand.json" with { type: "json" };
 import { useNumbers, useTools, useWords, useWorkbench } from "../hooks.ts";
-import { useTranslator } from "../i18n.ts";
+import { accuracyPage, useTranslator } from "../i18n.ts";
 import { graphOf } from "../logic/displays.ts";
 
 import { removeWire, type Wire } from "../logic/wiring.ts";
@@ -211,13 +211,23 @@ function ReadingRow({
                 {translator.text("accuracy.method", { method: translator.method(about.method) })}
               </p>
               <p>
-                {about.sources.map((source) => (
-                  <a key={source} href={`${brand.repository}/blob/HEAD/${source}`}>
-                    {translator.text(
-                      source.startsWith("tests/") ? "accuracy.tests" : "accuracy.source",
-                    )}
-                  </a>
-                ))}
+                {about.sources.map((source) => {
+                  const isTest = source.startsWith("tests/");
+                  return (
+                    <a
+                      key={source}
+                      href={
+                        isTest
+                          ? accuracyPage(translator.language)
+                          : `${brand.repository}/blob/HEAD/${source}`
+                      }
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {translator.text(isTest ? "accuracy.tests" : "accuracy.source")}
+                    </a>
+                  );
+                })}
               </p>
               <p>{translator.text("accuracy.reviewed")}</p>
             </>
